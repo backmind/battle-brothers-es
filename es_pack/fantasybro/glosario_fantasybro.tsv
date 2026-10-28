@@ -98,7 +98,7 @@ Slime	Limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Slime
 Smash	Aplastar	entidad	scripts\entity\tactical\enemies\xxsum_fiend.nut	
 Spiderkin Hatchling	Cría arácnida	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Spiderkin Warrior	Guerrero arácnido	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
-Tactician	Estratega	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Tactician	Táctico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	como en Reforged: con los dos mods cargados la tabla es una sola
 Tiger	Tigre	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Tree of Life	Árbol de la vida	entidad	scripts\entity\world\locations\xxtreetown_location.nut	
 Tyrant Beetle	Escarabajo tirano	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -220,7 +220,7 @@ Hextech Rifle	Rifle hextech	objeto	scripts\items\weapons\xxrifle.nut
 Hextech Rifle (Named)	Rifle hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxrifle.nut	
 Hextech Staff	Bastón hextech	objeto	scripts\items\weapons\xxmstaff.nut	
 Hextech Staff (Named)	Bastón hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxmstaff.nut	
-Hwarang Helmet	Casco hwarang	objeto	scripts\items\helmets\xxhat_hwaranghat.nut	contiene: Helmet
+Hwarang Helmet	Yelmo hwarangobjeto	scripts\items\helmets\xxhat_hwaranghat.nut	contiene: Helmet
 Impaled Throwing Spear (Named)	Lanza arrojadiza empaladora (de renombre)	objeto	scripts\items\weapons\named\uq_throwing_spear.nut	contiene: Throwing Spear
 Kasa	Kasa	objeto	scripts\items\helmets\xxhat_kasa.nut	
 Kasaya	Kasaya	objeto	scripts\items\armor\xxmonkrobe.nut	
