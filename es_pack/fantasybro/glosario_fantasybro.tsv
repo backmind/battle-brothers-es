@@ -43,15 +43,15 @@ Elf Sentinel	Centinela elfo	entidad	scripts\!mods_preload\!config\mod_xx_string.
 Elite Goblin	Goblin de élite	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Enhanced Rotation	Rotación mejorada	entidad	scripts\entity\tactical\enemies\xxmob_battlemaster.nut	contiene: Rotation; base: Rotation = Rotación
 Faceless	Sin rostro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
-Fantasy Town	Ciudad Fantasía	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: nombre del pueblo nuevo
+Fantasy Town	Ciudad Fantasía	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:nombre del pueblo nuevo
 Feral Hive	Colmena salvaje	entidad	scripts\entity\world\locations\xxghoultown_location.nut	
 Fiend	Engendro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Finger of Davkul	Dedo de Davkul	entidad	scripts\entity\tactical\enemies\xxmob_finger.nut	
-Fire Jinn	Djinn de fuego	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Jinn
+Fire Jinn	Djinn de fuego	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Jinn
 Frost Wolf	Lobo de escarcha	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Fungal Giant	Gigante fúngico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Fungal Zombie	Zombi fúngico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Zombie = Zombi
-Giant Slime	Limo gigante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Slime
+Giant Slime	Limo gigante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
 Giant Toad	Sapo gigante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Goblin Knight	Caballero goblin	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Goblin Overlord	Señor supremo goblin	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -67,9 +67,9 @@ Irregular	Irregular	entidad	scripts\entity\tactical\enemies\xxmob_amazon.nut	hab
 Jade Armored Amazon	Amazona de armadura de jade	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Jormungandr	Jörmungandr	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Killer Bear	Oso asesino	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
-King Slime	Rey limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Slime
+King Slime	Rey limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
 Lich Lord	Señor liche	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Lich = liche
-Lightning Jinn	Djinn del rayo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Jinn
+Lightning Jinn	Djinn del rayo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Jinn
 Lizardman	Hombre lagarto	entidad	scripts\events\events\scenario\xxcustom_hero_intro_event.nut	
 Lore	Saber	entidad	scripts\entity\tactical\enemies\xxmob_beast.nut	habilidad de la bestia
 Mastermind	Mente maestra	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -94,7 +94,7 @@ Rogue	Pícaro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: t
 Ruined Town	Pueblo en ruinas	entidad	scripts\entity\world\locations\xxruinedtown_location.nut	
 Shadow Nightmare	Pesadilla sombría	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Skull Wraith	Espectro calavera	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Wraith = Espectro
-Slime	Limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Slime
+Slime	Limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
 Smash	Aplastar	entidad	scripts\entity\tactical\enemies\xxsum_fiend.nut	
 Spiderkin Hatchling	Cría arácnida	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Spiderkin Warrior	Guerrero arácnido	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -106,8 +106,8 @@ Unknown Knight	Caballero desconocido	entidad	scripts\!mods_preload\!config\mod_x
 Vampire Guard	Guardia vampiro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Venomorph	Venomorfo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Wendigo	Wendigo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
-Werebeast	Hombre bestia	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Werebeast
-Wizard King	Rey hechicero	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	DUDA: Legends dice Wizard = Mago
+Werebeast	Hombre bestia	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Werebeast
+Wizard King	Rey hechicero	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Legends dice Wizard = Mago
 Wizard Tower	Torre del mago	entidad	scripts\entity\world\locations\xxmagetown_location.nut	Legends: Wizard = Mago
 Wokou Ronin	Ronin wokou	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Wokou Samurai	Samurái wokou	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -152,8 +152,8 @@ In Extreme Weather	Con tiempo extremo	habilidad	scripts\skills\effects\sb_rain_e
 Infinite and Endless Debuff	Penalización infinita e interminable	habilidad	scripts\skills\effects\ai_ddebuff_effect.nut	
 Inside the Mantlet	Tras el mantelete	habilidad	scripts\skills\effects\ai_mantlet_effect.nut	
 Instant Move	Movimiento instantáneo	habilidad	scripts\skills\actives\ai_earthmove.nut	
-Lance Charge	Carga con lanzón	habilidad	scripts\skills\actives\xxitem_heavylancebb_skill.nut	contiene: Lance; DUDA: Lance; base: Lance = Lanzón
-Lance Thrust	Estocada de lanzón	habilidad	scripts\skills\actives\xxitem_heavylanceaa_skill.nut	contiene: Lance; DUDA: Lance; base: Lance = Lanzón
+Lance Charge	Carga con lanzón	habilidad	scripts\skills\actives\xxitem_heavylancebb_skill.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
+Lance Thrust	Estocada de lanzón	habilidad	scripts\skills\actives\xxitem_heavylanceaa_skill.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
 Limited Life	Vida limitada	habilidad	scripts\skills\effects\ai_selfkill_effect.nut	
 Meteor Whip	Látigo meteoro	habilidad	scripts\skills\actives\xxitem_meteoraa_skill.nut	
 Mortal Wound	Herida mortal	habilidad	scripts\skills\effects\ai_mortalwound_effect.nut	
@@ -214,8 +214,8 @@ Gambling Item (Helmet)	Objeto de azar (casco)	objeto	scripts\items\misc\xxsc_hel
 Goedendag (Named)	Goedendag (de renombre)	objeto	scripts\items\weapons\named\uq_goedendag.nut	
 Golem Shield	Escudo de gólem	objeto	scripts\items\shields\named\xxmob_shield_golem.nut	
 Guardian Necklace	Collar del guardián	objeto	scripts\items\accessory\xxsilvertrophy.nut	
-Heavy Lance	Lanzón pesado	objeto	scripts\items\weapons\xxheavylance.nut	contiene: Lance; DUDA: Lance; base: Lance = Lanzón
-Heavy Lance (Named)	Lanzón pesado (de renombre)	objeto	scripts\items\weapons\named\uq_xxheavylance.nut	contiene: Lance; DUDA: Lance
+Heavy Lance	Lanzón pesado	objeto	scripts\items\weapons\xxheavylance.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
+Heavy Lance (Named)	Lanzón pesado (de renombre)	objeto	scripts\items\weapons\named\uq_xxheavylance.nut	contiene: Lance; firmado:Lance
 Hextech Rifle	Rifle hextech	objeto	scripts\items\weapons\xxrifle.nut	
 Hextech Rifle (Named)	Rifle hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxrifle.nut	
 Hextech Staff	Bastón hextech	objeto	scripts\items\weapons\xxmstaff.nut	
@@ -269,11 +269,11 @@ Skill Scroll	Pergamino de habilidad	objeto	scripts\items\misc\xxsbook_z.nut
 Spiked Impaler (Named)	Empalador puntiagudo (de renombre)	objeto	scripts\items\weapons\named\uq_goblin_crossbow.nut	contiene: Spiked Impaler
 Staff Sling (Named)	Fustíbalo (de renombre)	objeto	scripts\items\weapons\named\uq_staff_sling.nut	contiene: Staff Sling
 Torch	Antorcha	objeto	scripts\items\weapons\xxtorch.nut	
-Transmog Kit (Armor)	Kit de transfiguración (armadura)	objeto	scripts\items\misc\xxtransmog_armor.nut	DUDA: Transmog
-Transmog Kit (Disabled)	Kit de transfiguración (desactivado)	objeto	scripts\items\misc\xxtransmog_armor.nut	DUDA: Transmog
-Transmog Kit (Helmet)	Kit de transfiguración (casco)	objeto	scripts\items\misc\xxtransmog_helmet.nut	contiene: Helmet; DUDA: Transmog
-Trasmog Armor	Armadura de transfiguración	objeto	scripts\items\armor\xxtransmog_armor_out.nut	DUDA: Transmog; errata del original (Trasmog)
-Trasmog Helmet	Casco de transfiguración	objeto	scripts\items\helmets\xxtransmog_helmet_out.nut	contiene: Helmet; DUDA: Transmog; errata del original (Trasmog)
+Transmog Kit (Armor)	Kit de transfiguración (armadura)	objeto	scripts\items\misc\xxtransmog_armor.nut	firmado:Transmog
+Transmog Kit (Disabled)	Kit de transfiguración (desactivado)	objeto	scripts\items\misc\xxtransmog_armor.nut	firmado:Transmog
+Transmog Kit (Helmet)	Kit de transfiguración (casco)	objeto	scripts\items\misc\xxtransmog_helmet.nut	contiene: Helmet; firmado:Transmog
+Trasmog Armor	Armadura de transfiguración	objeto	scripts\items\armor\xxtransmog_armor_out.nut	firmado:Transmog; errata del original (Trasmog)
+Trasmog Helmet	Casco de transfiguración	objeto	scripts\items\helmets\xxtransmog_helmet_out.nut	contiene: Helmet; firmado:Transmog; errata del original (Trasmog)
 War Horse	Caballo de guerra	objeto	scripts\items\shields\xxhorse_shield.nut	
 Warboar	Jabalí de guerra	objeto	scripts\items\shields\xxwarboar_shield.nut	
 Warrior Cape	Capa de guerrero	objeto	scripts\items\armor_upgrades\xxcape_upgrade.nut	
@@ -283,7 +283,7 @@ X Cultist Skull Hammer	X Martillo de calavera cultista	objeto	scripts\items\weap
 X Eastern Nomad Bow	X Arco nómada oriental	objeto	scripts\items\weapons\named\xx_mob_hunsbow.nut	contiene: Nomad
 X Eastern Pike	X Pica oriental	objeto	scripts\items\weapons\named\xx_mob_hunspike.nut	
 X Fake Weapon	X Arma falsa	objeto	scripts\items\weapons\named\xx_mob_fakeweapon15.nut	
-X Goblin Lance	X Lanzón goblin	objeto	scripts\items\weapons\named\xx_mob_goblinpike.nut	contiene: Goblin; Lance; DUDA: Lance
+X Goblin Lance	X Lanzón goblin	objeto	scripts\items\weapons\named\xx_mob_goblinpike.nut	contiene: Goblin; Lance; firmado:Lance
 X Katana	X Katana	objeto	scripts\items\weapons\named\xx_mob_katana.nut	
 X Mage Staff	X Bastón de mago	objeto	scripts\items\weapons\named\xx_mob_magicstaff.nut	
 X Orc Longbow	X Arco largo orco	objeto	scripts\items\weapons\named\xx_mob_orcbow.nut	

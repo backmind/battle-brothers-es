@@ -174,12 +174,12 @@ local pairs = [
     // context: gt.Const.Strings.FT.FantasyTownName
     {
         en = "Fantasy Town"
-        es = ""
+        es = "Ciudad Fantasía"
     }
     // context: gt.Const.Strings.FT.PortalGateName
     {
         en = "Portal Gate"
-        es = ""
+        es = "Puerta del portal"
     }
     // context: gt.Const.Strings.FT.PortalGateText
     {
@@ -201,184 +201,184 @@ local pairs = [
     // context: gt.Const.Strings.FT.M1
     {
         en = "Demon Grunt"
-        es = ""
+        es = "Demonio raso"
     }
     // context: gt.Const.Strings.FT.M2
     {
         en = "Pretender"
-        es = ""
+        es = "Pretendiente"
     }
     // context: gt.Const.Strings.FT.M3
     {
         en = "Elder Alp"
-        es = ""
+        es = "Alp anciano"
     }
     // context: gt.Const.Strings.FT.M4
     {
         en = "Shadow Nightmare"
-        es = ""
+        es = "Pesadilla sombría"
     }
     // context: gt.Const.Strings.FT.M5
     {
         en = "Obsidian Guard"
-        es = ""
+        es = "Guardia de obsidiana"
     }
     // context: gt.Const.Strings.FT.M6
     {
         en = "Lich Lord"
-        es = ""
+        es = "Señor liche"
     }
     // context: gt.Const.Strings.FT.M7
     {
         en = "Wizard King"
-        es = ""
+        es = "Rey hechicero"
     }
     // context: gt.Const.Strings.FT.M8
     {
         en = "Tactician"
-        es = ""
+        es = "Táctico"
     }
     // context: gt.Const.Strings.FT.M9
     {
         en = "Barbarian High Elder"
-        es = ""
+        es = "Sumo anciano bárbaro"
     }
     // context: gt.Const.Strings.FT.M10
     {
         en = "Ahool"
-        es = ""
+        es = "Ahool"
     }
     // context: gt.Const.Strings.FT.M11
     {
         en = "Battle Master"
-        es = ""
+        es = "Maestro de batalla"
     }
     // context: gt.Const.Strings.FT.M12
     {
         en = "Killer Bear"
-        es = ""
+        es = "Oso asesino"
     }
     // context: gt.Const.Strings.FT.M13
     {
         en = "Werebeast"
-        es = ""
+        es = "Hombre bestia"
     }
     // context: gt.Const.Strings.FT.M14
     {
         en = "Black Swordsman"
-        es = ""
+        es = "Espadachín negro"
     }
     // context: gt.Const.Strings.FT.M15
     {
         en = "Black Dragon"
-        es = ""
+        es = "Dragón negro"
     }
     // context: gt.Const.Strings.FT.M16
     {
         en = "Black Orc"
-        es = ""
+        es = "Orco negro"
     }
     // context: gt.Const.Strings.FT.M17
     {
         en = "Blood Sucker"
-        es = ""
+        es = "Chupasangre"
     }
     // context: gt.Const.Strings.FT.M18
     {
         en = "Razor Boar"
-        es = ""
+        es = "Jabalí navaja"
     }
     // context: gt.Const.Strings.FT.M19
     {
         en = "-Mimic"
-        es = ""
+        es = "-Imitador"
     }
     // context: gt.Const.Strings.FT.M20
     {
         en = "Jormungandr"
-        es = ""
+        es = "Jörmungandr"
     }
     // context: gt.Const.Strings.FT.M21
     {
         en = "Prophet"
-        es = ""
+        es = "Profeta"
     }
     // context: gt.Const.Strings.FT.M22
     {
         en = "Tyrant Beetle"
-        es = ""
+        es = "Escarabajo tirano"
     }
     // context: gt.Const.Strings.FT.M23
     {
         en = "Cultist Champion"
-        es = ""
+        es = "Campeón cultista"
     }
     // context: gt.Const.Strings.FT.M24
     {
         en = "Cultist Zealot"
-        es = ""
+        es = "Zelote cultista"
     }
     // context: gt.Const.Strings.FT.M25
     {
         en = "Cultist Priestess"
-        es = ""
+        es = "Sacerdotisa cultista"
     }
     // context: gt.Const.Strings.FT.M26
     {
         en = "Faceless"
-        es = ""
+        es = "Sin rostro"
     }
     // context: gt.Const.Strings.FT.M27
     {
         en = "Abyssal Lord"
-        es = ""
+        es = "Señor abisal"
     }
     // context: gt.Const.Strings.FT.M28
     {
         en = "Demon Lord"
-        es = ""
+        es = "Señor demonio"
     }
     // context: gt.Const.Strings.FT.M29
     {
         en = "Red Dragon"
-        es = ""
+        es = "Dragón rojo"
     }
     // context: gt.Const.Strings.FT.M30
     {
         en = "Dullahan"
-        es = ""
+        es = "Dullahan"
     }
     // context: gt.Const.Strings.FT.M31
     {
         en = "Elf"
-        es = ""
+        es = "Elfo"
     }
     // context: gt.Const.Strings.FT.M32
     {
         en = "Elf Lord"
-        es = ""
+        es = "Señor elfo"
     }
     // context: gt.Const.Strings.FT.M33
     {
         en = "Elf Sentinel"
-        es = ""
+        es = "Centinela elfo"
     }
     // en = "Headtaker"
     // en base_es
     // context: gt.Const.Strings.FT.M35
     {
         en = "Fungal Zombie"
-        es = ""
+        es = "Zombi fúngico"
     }
     // context: gt.Const.Strings.FT.M36
     {
         en = "Fungal Giant"
-        es = ""
+        es = "Gigante fúngico"
     }
     // context: gt.Const.Strings.FT.M37
     {
         en = "Raksasa"
-        es = ""
+        es = "Raksasa"
     }
     // context: gt.Const.Strings.FT.M38
     {
@@ -388,17 +388,17 @@ local pairs = [
     // context: gt.Const.Strings.FT.M39
     {
         en = "Goblin Overlord"
-        es = ""
+        es = "Señor supremo goblin"
     }
     // context: gt.Const.Strings.FT.M40
     {
         en = "Elite Goblin"
-        es = ""
+        es = "Goblin de élite"
     }
     // context: gt.Const.Strings.FT.M41
     {
         en = "Golem"
-        es = ""
+        es = "Gólem"
     }
     // context: gt.Const.Strings.FT.M42
     {
@@ -408,57 +408,57 @@ local pairs = [
     // context: gt.Const.Strings.FT.M43
     {
         en = "Hell Ranger"
-        es = ""
+        es = "Guardabosques infernal"
     }
     // context: gt.Const.Strings.FT.M44
     {
         en = "Cavalry"
-        es = ""
+        es = "Caballería"
     }
     // context: gt.Const.Strings.FT.M45
     {
         en = "Heavy Cavalry"
-        es = ""
+        es = "Caballería pesada"
     }
     // context: gt.Const.Strings.FT.M46
     {
         en = "Eastern Marauder"
-        es = ""
+        es = "Merodeador oriental"
     }
     // context: gt.Const.Strings.FT.M47
     {
         en = "Dynasty Guard"
-        es = ""
+        es = "Guardia de la dinastía"
     }
     // context: gt.Const.Strings.FT.M48
     {
         en = "Hwarang"
-        es = ""
+        es = "Hwarang"
     }
     // context: gt.Const.Strings.FT.M49
     {
         en = "Lightning Jinn"
-        es = ""
+        es = "Djinn del rayo"
     }
     // context: gt.Const.Strings.FT.M50
     {
         en = "Fire Jinn"
-        es = ""
+        es = "Djinn de fuego"
     }
     // context: gt.Const.Strings.FT.M51
     {
         en = "Grand Knight"
-        es = ""
+        es = "Gran caballero"
     }
     // context: gt.Const.Strings.FT.M52
     {
         en = "Abyssal Tentacle"
-        es = ""
+        es = "Tentáculo abisal"
     }
     // context: gt.Const.Strings.FT.M53
     {
         en = "Tiger"
-        es = ""
+        es = "Tigre"
     }
     // en = "Lion"
     // en base_es
@@ -470,104 +470,104 @@ local pairs = [
     // context: gt.Const.Strings.FT.M56
     {
         en = "Brain Leech"
-        es = ""
+        es = "Sanguijuela cerebral"
     }
     // context: gt.Const.Strings.FT.M57
     {
         en = "Ogre"
-        es = ""
+        es = "Ogro"
     }
     // context: gt.Const.Strings.FT.M58
     {
         en = "Orc Wild Hunter"
-        es = ""
+        es = "Cazador salvaje orco"
     }
     // context: gt.Const.Strings.FT.M59
     {
         en = "Orc Overlord"
-        es = ""
+        es = "Señor supremo orco"
     }
     // context: gt.Const.Strings.FT.M60
     {
         en = "Orc Destroyer"
-        es = ""
+        es = "Destructor orco"
     }
     // context: gt.Const.Strings.FT.M61
     {
         en = "Monk Fighter"
-        es = ""
+        es = "Monje luchador"
     }
     // context: gt.Const.Strings.FT.M62
     {
         en = "Slime"
-        es = ""
+        es = "Limo"
     }
     // context: gt.Const.Strings.FT.M63
     {
         en = "Giant Slime"
-        es = ""
+        es = "Limo gigante"
     }
     // context: gt.Const.Strings.FT.M64
     {
         en = "King Slime"
-        es = ""
+        es = "Rey limo"
     }
     // en = "Smasher"
     // en base_es
     // context: gt.Const.Strings.FT.M66
     {
         en = "Spiderkin Hatchling"
-        es = ""
+        es = "Cría arácnida"
     }
     // context: gt.Const.Strings.FT.M67
     {
         en = "Demon Spider"
-        es = ""
+        es = "Araña demoníaca"
     }
     // context: gt.Const.Strings.FT.M68
     {
         en = "Broodmother"
-        es = ""
+        es = "Madre de la nidada"
     }
     // context: gt.Const.Strings.FT.M69
     {
         en = "Spiderkin Warrior"
-        es = ""
+        es = "Guerrero arácnido"
     }
     // context: gt.Const.Strings.FT.M70
     {
         en = "Cryomancer"
-        es = ""
+        es = "Criomante"
     }
     // context: gt.Const.Strings.FT.M71
     {
         en = "Rogue"
-        es = ""
+        es = "Pícaro"
     }
     // context: gt.Const.Strings.FT.M72
     {
         en = "Giant Toad"
-        es = ""
+        es = "Sapo gigante"
     }
     // context: gt.Const.Strings.FT.M73
     {
         en = "Higher Vampire"
-        es = ""
+        es = "Vampiro superior"
     }
     // context: gt.Const.Strings.FT.M74
     {
         en = "Vampire Guard"
-        es = ""
+        es = "Guardia vampiro"
     }
     // context: gt.Const.Strings.FT.M75
     {
         en = "Wendigo"
-        es = ""
+        es = "Wendigo"
     }
     // context: gt.Const.Strings.FT.M76
     {
         en = "Frost Wolf"
-        es = ""
+        es = "Lobo de escarcha"
     }
     // context: gt.Const.Strings.FT.M77
     {
@@ -577,22 +577,22 @@ local pairs = [
     // context: gt.Const.Strings.FT.M78
     {
         en = "Wokou Ronin"
-        es = ""
+        es = "Ronin wokou"
     }
     // context: gt.Const.Strings.FT.M79
     {
         en = "Wokou Samurai"
-        es = ""
+        es = "Samurái wokou"
     }
     // context: gt.Const.Strings.FT.M80
     {
         en = "Goblin Knight"
-        es = ""
+        es = "Caballero goblin"
     }
     // context: gt.Const.Strings.FT.M81
     {
         en = "Fiend"
-        es = ""
+        es = "Engendro"
     }
     // context: gt.Const.Strings.FT.M82
     {
@@ -602,57 +602,57 @@ local pairs = [
     // context: gt.Const.Strings.FT.M83
     {
         en = "Unknown Knight"
-        es = ""
+        es = "Caballero desconocido"
     }
     // context: gt.Const.Strings.FT.M84
     {
         en = "Skull Wraith"
-        es = ""
+        es = "Espectro calavera"
     }
     // context: gt.Const.Strings.FT.M85
     {
         en = "Mastermind"
-        es = ""
+        es = "Mente maestra"
     }
     // context: gt.Const.Strings.FT.M86
     {
         en = "Minotauros"
-        es = ""
+        es = "Minotauro"
     }
     // context: gt.Const.Strings.FT.M87
     {
         en = "Carrion Worm"
-        es = ""
+        es = "Gusano carroñero"
     }
     // context: gt.Const.Strings.FT.M88
     {
         en = "Venomorph"
-        es = ""
+        es = "Venomorfo"
     }
     // context: gt.Const.Strings.FT.M89
     {
         en = "Basilisk"
-        es = ""
+        es = "Basilisco"
     }
     // context: gt.Const.Strings.FT.M90
     {
         en = "Amazon"
-        es = ""
+        es = "Amazona"
     }
     // context: gt.Const.Strings.FT.M91
     {
         en = "Jade Armored Amazon"
-        es = ""
+        es = "Amazona de armadura de jade"
     }
     // context: gt.Const.Strings.FT.M92
     {
         en = "Blade Mistress"
-        es = ""
+        es = "Maestra de la espada"
     }
     // context: gt.Const.Strings.FT.M93
     {
         en = "Northern Knight"
-        es = ""
+        es = "Caballero del norte"
     }
     // FILE: scripts\!mods_preload\mod_xxpreload.nut
     // context: ::mods_registerMod()
@@ -936,7 +936,7 @@ local pairs = [
     // context: xxmob_amazon.onInit.ssk.m.Name
     {
         en = "Irregular"
-        es = ""
+        es = "Irregular"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_arcane.nut
     // context: xxmob_arcane.onDeath.Tactical.EventLog.log()
@@ -982,7 +982,7 @@ local pairs = [
     // context: xxmob_bat.onInit.ssk.m.Name
     {
         en = "Rend"
-        es = ""
+        es = "Desgarrar"
     }
     // en = "<actor:str_tag> feasts on a corpse"
     // en base_es
@@ -990,13 +990,13 @@ local pairs = [
     // context: xxmob_battlemaster.onInit.xrota.m.Name
     {
         en = "Enhanced Rotation"
-        es = ""
+        es = "Rotación mejorada"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_beast.nut
     // context: xxmob_beast.onInit.bh.m.Name
     {
         en = "Lore"
-        es = ""
+        es = "Saber"
     }
     // en = "Bite"
     // en base_es
@@ -1046,7 +1046,7 @@ local pairs = [
     // context: xxmob_finger.create.m.Name
     {
         en = "Finger of Davkul"
-        es = ""
+        es = "Dedo de Davkul"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_goblin.nut
     // context: xxmob_goblin.onTurnStart.m.Name
@@ -1082,7 +1082,7 @@ local pairs = [
     // context: xxmob_ogre.onInit.bh.m.Name
     {
         en = "Overwhelming Strike"
-        es = ""
+        es = "Golpe abrumador"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_orchunter.nut
     // context: xxmob_orchunter.onTurnEnd.spawn.m.Name
@@ -1118,7 +1118,7 @@ local pairs = [
     // context: xxsum_fiend.onInit.ssk.m.Name
     {
         en = "Smash"
-        es = ""
+        es = "Aplastar"
     }
     // FILE: scripts\entity\tactical\objects\xx_statue.nut
     // en = "top"
@@ -1134,7 +1134,7 @@ local pairs = [
     // context: xxblackdragontown_location.onSpawned.m.Name
     {
         en = "Black Dragon Nest"
-        es = ""
+        es = "Nido del dragón negro"
     }
     // FILE: scripts\entity\world\locations\xxblackstatuetown_location.nut
     // context: xxblackstatuetown_location.getDescription
@@ -1145,7 +1145,7 @@ local pairs = [
     // context: xxblackstatuetown_location.onSpawned.m.Name
     {
         en = "Black Rock Statue"
-        es = ""
+        es = "Estatua de roca negra"
     }
     // FILE: scripts\entity\world\locations\xxculttown_location.nut
     // context: xxculttown_location.getDescription
@@ -1156,7 +1156,7 @@ local pairs = [
     // context: xxculttown_location.onSpawned.m.Name
     {
         en = "Cultist Hideout"
-        es = ""
+        es = "Escondite cultista"
     }
     // FILE: scripts\entity\world\locations\xxdarkstartown_location.nut
     // context: xxdarkstartown_location.getDescription
@@ -1167,7 +1167,7 @@ local pairs = [
     // context: xxdarkstartown_location.onSpawned.m.Name
     {
         en = "Dark Star"
-        es = ""
+        es = "Estrella oscura"
     }
     // FILE: scripts\entity\world\locations\xxdragontown_location.nut
     // context: xxdragontown_location.getDescription
@@ -1178,7 +1178,7 @@ local pairs = [
     // context: xxdragontown_location.onSpawned.m.Name
     {
         en = "Dragon Nest"
-        es = ""
+        es = "Nido de dragón"
     }
     // FILE: scripts\entity\world\locations\xxghoultown_location.nut
     // context: xxghoultown_location.getDescription
@@ -1189,7 +1189,7 @@ local pairs = [
     // context: xxghoultown_location.onSpawned.m.Name
     {
         en = "Feral Hive"
-        es = ""
+        es = "Colmena salvaje"
     }
     // FILE: scripts\entity\world\locations\xxinfidungeon_location.nut
     // context: xxinfidungeon_location.getDescription
@@ -1200,7 +1200,7 @@ local pairs = [
     // context: xxinfidungeon_location.onSpawned.m.Name
     {
         en = "Abyssal Pit"
-        es = ""
+        es = "Foso abisal"
     }
     // FILE: scripts\entity\world\locations\xxknighttown_location.nut
     // context: xxknighttown_location.getDescription
@@ -1211,7 +1211,7 @@ local pairs = [
     // context: xxknighttown_location.onSpawned.m.Name
     {
         en = "Great Battlefield"
-        es = ""
+        es = "Gran campo de batalla"
     }
     // FILE: scripts\entity\world\locations\xxmagetown_location.nut
     // context: xxmagetown_location.getDescription
@@ -1222,7 +1222,7 @@ local pairs = [
     // context: xxmagetown_location.onSpawned.m.Name
     {
         en = "Wizard Tower"
-        es = ""
+        es = "Torre del mago"
     }
     // FILE: scripts\entity\world\locations\xxogretown_location.nut
     // context: xxogretown_location.getDescription
@@ -1233,7 +1233,7 @@ local pairs = [
     // context: xxogretown_location.onSpawned.m.Name
     {
         en = "Ogre Den"
-        es = ""
+        es = "Guarida del ogro"
     }
     // FILE: scripts\entity\world\locations\xxruinedtown_location.nut
     // context: xxruinedtown_location.getDescription
@@ -1244,7 +1244,7 @@ local pairs = [
     // context: xxruinedtown_location.onSpawned.m.Name
     {
         en = "Ruined Town"
-        es = ""
+        es = "Pueblo en ruinas"
     }
     // FILE: scripts\entity\world\locations\xxswordtown_location.nut
     // context: xxswordtown_location.getDescription
@@ -1255,7 +1255,7 @@ local pairs = [
     // context: xxswordtown_location.onSpawned.m.Name
     {
         en = "Hall of Proof"
-        es = ""
+        es = "Sala de la prueba"
     }
     // FILE: scripts\entity\world\locations\xxthieftown_location.nut
     // context: xxthieftown_location.getDescription
@@ -1266,7 +1266,7 @@ local pairs = [
     // context: xxthieftown_location.onSpawned.m.Name
     {
         en = "City of Thieves"
-        es = ""
+        es = "Ciudad de los ladrones"
     }
     // FILE: scripts\entity\world\locations\xxtreetown_location.nut
     // context: xxtreetown_location.getDescription
@@ -1277,7 +1277,7 @@ local pairs = [
     // context: xxtreetown_location.onSpawned.m.Name
     {
         en = "Tree of Life"
-        es = ""
+        es = "Árbol de la vida"
     }
     // FILE: scripts\entity\world\locations\xxwolftown_location.nut
     // context: xxwolftown_location.getDescription
@@ -1288,7 +1288,7 @@ local pairs = [
     // context: xxwolftown_location.onSpawned.m.Name
     {
         en = "Wolves Den"
-        es = ""
+        es = "Guarida de lobos"
     }
     // FILE: scripts\entity\world\locations\xxztown_location.nut
     // context: xxztown_location.getDescription
@@ -1299,7 +1299,7 @@ local pairs = [
     // context: xxztown_location.onSpawned.m.Name
     {
         en = "Bounty Ground"
-        es = ""
+        es = "Campo de recompensas"
     }
     // FILE: scripts\entity\world\settlements\buildings\xxarena_building.nut
     // context: xxarena_building.create.m.Description
@@ -2847,7 +2847,7 @@ local pairs = [
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.Text
     {
         en = "Lizardman"
-        es = ""
+        es = "Hombre lagarto"
     }
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.getResult
     {
@@ -2931,7 +2931,7 @@ local pairs = [
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.Text
     {
         en = "Dwarf"
-        es = ""
+        es = "Enano"
     }
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.getResult
     {
@@ -2971,7 +2971,7 @@ local pairs = [
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.Text
     {
         en = "Elf Female"
-        es = ""
+        es = "Elfa"
     }
     // context: xxcustom_hero_intro_event.create.m.Screens.push().Options.Text
     {
@@ -4165,7 +4165,7 @@ local pairs = [
     // context: xx_potion_nice.create.m.Name
     {
         en = "Phoenix Potion"
-        es = ""
+        es = "Poción de fénix"
     }
     // context: xx_potion_nice.create.m.Description
     {
@@ -4176,7 +4176,7 @@ local pairs = [
     // context: xxbloodring.create.m.Name
     {
         en = "Blood Ring"
-        es = ""
+        es = "Anillo de sangre"
     }
     // context: xxbloodring.create.m.Description
     {
@@ -4198,7 +4198,7 @@ local pairs = [
     // context: xxdefring.create.m.Name
     {
         en = "Ring of Protection"
-        es = ""
+        es = "Anillo de protección"
     }
     // context: xxdefring.create.m.Description
     {
@@ -4226,7 +4226,7 @@ local pairs = [
     // context: xxgoldtrophy.create.m.Name
     {
         en = "Conqueror's Sash"
-        es = ""
+        es = "Faja del conquistador"
     }
     // context: xxgoldtrophy.create.m.Description
     {
@@ -4251,7 +4251,7 @@ local pairs = [
     // context: xxsilvertrophy.create.m.Name
     {
         en = "Guardian Necklace"
-        es = ""
+        es = "Collar del guardián"
     }
     // context: xxsilvertrophy.create.m.Description
     {
@@ -4267,7 +4267,7 @@ local pairs = [
     // context: xxuquiver.create.m.Name
     {
         en = "Nightshade Quiver"
-        es = ""
+        es = "Carcaj de belladona"
     }
     // context: xxuquiver.create.m.Description
     {
@@ -4294,7 +4294,7 @@ local pairs = [
     // context: xxdress.create.m.Name
     {
         en = "Dress"
-        es = ""
+        es = "Vestido"
     }
     // context: xxdress.create.m.Description
     {
@@ -4305,7 +4305,7 @@ local pairs = [
     // context: xxmonkrobe.create.m.Name
     {
         en = "Kasaya"
-        es = ""
+        es = "Kasaya"
     }
     // context: xxmonkrobe.create.m.Description
     {
@@ -4316,7 +4316,7 @@ local pairs = [
     // context: xxsamuraiarmor.create.m.Name
     {
         en = "Samurai Armor"
-        es = ""
+        es = "Armadura de samurái"
     }
     // context: xxsamuraiarmor.create.m.Description
     {
@@ -4442,7 +4442,7 @@ local pairs = [
     // context: xxtransmog_armor_out.create.m.Name
     {
         en = "Trasmog Armor"
-        es = ""
+        es = "Armadura de transfiguración"
     }
     // context: xxtransmog_armor_out.create.m.Description
     {
@@ -4488,7 +4488,7 @@ local pairs = [
     // context: xxwokoulightarmor.create.m.Name
     {
         en = "Wokou Light Armor"
-        es = ""
+        es = "Armadura ligera wokou"
     }
     // context: xxwokoulightarmor.create.m.Description
     {
@@ -4499,7 +4499,7 @@ local pairs = [
     // context: xxcape_upgrade.create.m.Name
     {
         en = "Warrior Cape"
-        es = ""
+        es = "Capa de guerrero"
     }
     // context: xxcape_upgrade.create.m.Description
     {
@@ -4547,7 +4547,7 @@ local pairs = [
     // context: xxhat_hunshat.create.m.Name
     {
         en = "Eatern Nomad Hat"
-        es = ""
+        es = "Sombrero de nómada oriental"
     }
     // context: xxhat_hunshat.create.m.Description
     {
@@ -4558,7 +4558,7 @@ local pairs = [
     // context: xxhat_hunshelm.create.m.Name
     {
         en = "Eastern Helm"
-        es = ""
+        es = "Yelmo oriental"
     }
     // context: xxhat_hunshelm.create.m.Description
     {
@@ -4569,7 +4569,7 @@ local pairs = [
     // context: xxhat_hwaranghat.create.m.Name
     {
         en = "Hwarang Helmet"
-        es = ""
+        es = "Yelmo hwarangobjeto"
     }
     // context: xxhat_hwaranghat.create.m.Description
     {
@@ -4580,7 +4580,7 @@ local pairs = [
     // context: xxhat_kasa.create.m.Name
     {
         en = "Kasa"
-        es = ""
+        es = "Kasa"
     }
     // context: xxhat_kasa.create.m.Description
     {
@@ -4591,7 +4591,7 @@ local pairs = [
     // context: xxhat_samurai.create.m.Name
     {
         en = "Samurai Helm"
-        es = ""
+        es = "Yelmo de samurái"
     }
     // context: xxhat_samurai.create.m.Description
     {
@@ -4602,13 +4602,13 @@ local pairs = [
     // context: xxknighthelm.create.m.Name
     {
         en = "Knight Helm"
-        es = ""
+        es = "Yelmo de caballero"
     }
     // FILE: scripts\items\helmets\xxtransmog_helmet_out.nut
     // context: xxtransmog_helmet_out.create.m.Name
     {
         en = "Trasmog Helmet"
-        es = ""
+        es = "Casco de transfiguración"
     }
     // FILE: scripts\items\helmets\xxtransmog_helmet_out_davkul.nut
     // en = "Glimpse of Davkul"
@@ -4641,7 +4641,7 @@ local pairs = [
     // context: xx11_lvlpotion.create.m.Name
     {
         en = "Potion of Transcendence"
-        es = ""
+        es = "Poción de trascendencia"
     }
     // context: xx11_lvlpotion.create.m.Description
     {
@@ -4657,7 +4657,7 @@ local pairs = [
     // context: xxchangepotion.create.m.Name
     {
         en = "Appearance Change Potion"
-        es = ""
+        es = "Poción de cambio de aspecto"
     }
     // context: xxchangepotion.create.m.Description
     {
@@ -4674,7 +4674,7 @@ local pairs = [
     // context: xxlimitpotion.create.m.Name
     {
         en = "Limit Break Potion"
-        es = ""
+        es = "Poción de rebasar límites"
     }
     // context: xxlimitpotion.create.m.Description
     {
@@ -4685,7 +4685,7 @@ local pairs = [
     // context: xxmysteriouspotion.create.m.Name
     {
         en = "Mysterious Potion"
-        es = ""
+        es = "Poción misteriosa"
     }
     // context: xxmysteriouspotion.create.m.Description
     {
@@ -4696,7 +4696,7 @@ local pairs = [
     // context: xxnakedpotion.create.m.Name
     {
         en = "Naked Potion"
-        es = ""
+        es = "Poción de desnudez"
     }
     // context: xxnakedpotion.create.m.Description
     {
@@ -4709,7 +4709,7 @@ local pairs = [
     // context: xxpotion_of_oblivion.create.m.Name
     {
         en = "Lesser Potion of Oblivion"
-        es = ""
+        es = "Poción del Olvido menor"
     }
     // context: xxpotion_of_oblivion.create.m.Description
     {
@@ -4720,7 +4720,7 @@ local pairs = [
     // context: xxrecallstone.create.m.Name
     {
         en = "Recall Stone"
-        es = ""
+        es = "Piedra de retorno"
     }
     // context: xxrecallstone.create.m.Description
     {
@@ -4731,7 +4731,7 @@ local pairs = [
     // context: xxreforged.create.m.Name
     {
         en = "Reforged Stone"
-        es = ""
+        es = "Piedra de reforja"
     }
     // context: xxreforged.create.m.Description
     {
@@ -4744,7 +4744,7 @@ local pairs = [
     // context: xxreputation.create.m.Name
     {
         en = "Potion of Reputation"
-        es = ""
+        es = "Poción de reputación"
     }
     // context: xxreputation.create.m.Description
     {
@@ -4755,7 +4755,7 @@ local pairs = [
     // context: xxsbook.create.m.Name
     {
         en = "Skill Book"
-        es = ""
+        es = "Libro de habilidades"
     }
     // context: xxsbook.create.m.Description
     {
@@ -4766,7 +4766,7 @@ local pairs = [
     // context: xxsbook_se.create.m.Name
     {
         en = "Epic Skill Book"
-        es = ""
+        es = "Libro de habilidades épico"
     }
     // context: xxsbook_se.create.m.Description
     {
@@ -4777,7 +4777,7 @@ local pairs = [
     // context: xxsbook_z.create.m.Name
     {
         en = "Skill Scroll"
-        es = ""
+        es = "Pergamino de habilidad"
     }
     // context: xxsbook_z.getTooltip.result.push().text
     {
@@ -4793,7 +4793,7 @@ local pairs = [
     // context: xxsc_armor.create.m.Name
     {
         en = "Gambling Item (Armor)"
-        es = ""
+        es = "Objeto de azar (armadura)"
     }
     // context: xxsc_armor.create.m.Description
     {
@@ -4811,7 +4811,7 @@ local pairs = [
     // context: xxsc_helmet.create.m.Name
     {
         en = "Gambling Item (Helmet)"
-        es = ""
+        es = "Objeto de azar (casco)"
     }
     // context: xxsc_helmet.create.m.Description
     {
@@ -4834,7 +4834,7 @@ local pairs = [
     // context: xxtransmog_armor.create.m.Name
     {
         en = "Transmog Kit (Armor)"
-        es = ""
+        es = "Kit de transfiguración (armadura)"
     }
     // context: xxtransmog_armor.create.m.Description
     {
@@ -4874,7 +4874,7 @@ local pairs = [
     // context: xxtransmog_helmet.create.m.Name
     {
         en = "Transmog Kit (Helmet)"
-        es = ""
+        es = "Kit de transfiguración (casco)"
     }
     // context: xxtransmog_helmet.create.m.Description
     {
@@ -4895,7 +4895,7 @@ local pairs = [
     // context: xxuscroll.create.m.Name
     {
         en = "Enhancement Scroll"
-        es = ""
+        es = "Pergamino de mejora"
     }
     // context: xxuscroll.create.m.Description
     {
@@ -4906,7 +4906,7 @@ local pairs = [
     // context: xxmob_shield_elemental.create.m.Name
     {
         en = "Dullahan Shield"
-        es = ""
+        es = "Escudo de dullahan"
     }
     // context: xxmob_shield_elemental.onShieldHit.Tactical.EventLog.log()
     {
@@ -4919,13 +4919,13 @@ local pairs = [
     // context: xxmob_shield_golem.create.m.Name
     {
         en = "Golem Shield"
-        es = ""
+        es = "Escudo de gólem"
     }
     // FILE: scripts\items\shields\xxbigbird_shield.nut
     // context: xxbigbird_shield.create.m.Name
     {
         en = "Divine Beast Lumina"
-        es = ""
+        es = "Bestia divina Lumina"
     }
     // context: xxbigbird_shield.create.m.Description
     {
@@ -4951,7 +4951,7 @@ local pairs = [
     // context: xxheavyhorse_shield.create.m.Name
     {
         en = "Armored War Horse"
-        es = ""
+        es = "Caballo de guerra acorazado"
     }
     // context: xxheavyhorse_shield.create.m.Description
     {
@@ -4962,7 +4962,7 @@ local pairs = [
     // context: xxhorse_shield.create.m.Name
     {
         en = "War Horse"
-        es = ""
+        es = "Caballo de guerra"
     }
     // context: xxhorse_shield.create.m.Description
     {
@@ -4973,7 +4973,7 @@ local pairs = [
     // context: xxmantlet_shield.create.m.Name
     {
         en = "Mantlet"
-        es = ""
+        es = "Mantelete"
     }
     // context: xxmantlet_shield.create.m.Description
     {
@@ -4986,7 +4986,7 @@ local pairs = [
     // context: xxwarboar_shield.create.m.Name
     {
         en = "Warboar"
-        es = ""
+        es = "Jabalí de guerra"
     }
     // context: xxwarboar_shield.create.m.Description
     {
@@ -4997,7 +4997,7 @@ local pairs = [
     // context: uq_firelance.create.m.Name
     {
         en = "Fire Lance (Named)"
-        es = ""
+        es = "Lanza de fuego (de renombre)"
     }
     // context: uq_firelance.create.m.Description
     {
@@ -5008,7 +5008,7 @@ local pairs = [
     // context: uq_goblin_crossbow.create.m.Name
     {
         en = "Spiked Impaler (Named)"
-        es = ""
+        es = "Empalador puntiagudo (de renombre)"
     }
     // en = "A large and heavy crossbow with menacing spikes in front. More like a minitature ballista, it shoots stakes with enough force to knock back a target hit."
     // en base_es
@@ -5020,7 +5020,7 @@ local pairs = [
     // context: uq_goblin_notched_blade.create.m.Name
     {
         en = "Notched Blade (Named)"
-        es = ""
+        es = "Hoja mellada (de renombre)"
     }
     // en = "A long curved knife with a one sided blade used for slashing, hacking and stabbing at weak spots."
     // en base_es
@@ -5038,7 +5038,7 @@ local pairs = [
     // context: uq_goedendag.create.m.Name
     {
         en = "Goedendag (Named)"
-        es = ""
+        es = "Goedendag (de renombre)"
     }
     // en = "A metal-reinforced club with a spike at the top. Can be used to thrust at the enemy, or pummel them into submission."
     // en base_es
@@ -5058,7 +5058,7 @@ local pairs = [
     // context: uq_lute.create.m.Name
     {
         en = "Lute (Named)"
-        es = ""
+        es = "Laúd (de renombre)"
     }
     // en = "A musical instrument that, if in the right hands, is capable of producing pleasant sounds with its vibrating strings."
     // en base_es
@@ -5081,7 +5081,7 @@ local pairs = [
     // context: uq_nomad_sling.create.m.Name
     {
         en = "Nomad Sling (Named)"
-        es = ""
+        es = "Honda nómada (de renombre)"
     }
     // en = "A leather sling on a metal-reinforced staff, used to hurl stones at the enemy. With stones abundant everywhere, it will never run out of ammunition."
     // en base_es
@@ -5091,7 +5091,7 @@ local pairs = [
     // context: uq_obsidian_dagger.create.m.Name
     {
         en = "Obsidian Dagger (Named)"
-        es = ""
+        es = "Daga de obsidiana (de renombre)"
     }
     // en = "A hermit witch gave you this stone dagger after tempering it with your blood. Reflections in its glass seem to move on their own, but this is clearly a trick of the eye. Very curiously, however, blood never seems to dry if it rests upon the obsidian."
     // en base_es
@@ -5110,7 +5110,7 @@ local pairs = [
     // context: uq_staff_sling.create.m.Name
     {
         en = "Staff Sling (Named)"
-        es = ""
+        es = "Fustíbalo (de renombre)"
     }
     // en = "A leather sling on a staff, used to hurl stones at the enemy. With stones abundant everywhere, it will never run out of ammunition."
     // en base_es
@@ -5118,7 +5118,7 @@ local pairs = [
     // context: uq_throwing_spear.create.m.Name
     {
         en = "Impaled Throwing Spear (Named)"
-        es = ""
+        es = "Lanza arrojadiza empaladora (de renombre)"
     }
     // context: uq_throwing_spear.create.m.Description
     {
@@ -5138,7 +5138,7 @@ local pairs = [
     // context: uq_xxarcanespear.create.m.Name
     {
         en = "Arcane Staff (Named)"
-        es = ""
+        es = "Bastón arcano (de renombre)"
     }
     // context: uq_xxarcanespear.create.m.Description
     {
@@ -5154,7 +5154,7 @@ local pairs = [
     // context: uq_xxbamboospear.create.m.Name
     {
         en = "Bamboo Spear (Named)"
-        es = ""
+        es = "Lanza de bambú (de renombre)"
     }
     // context: uq_xxbamboospear.create.m.Description
     {
@@ -5171,7 +5171,7 @@ local pairs = [
     // context: uq_xxcestus.create.m.Name
     {
         en = "Cestus (Named)"
-        es = ""
+        es = "Cesto (de renombre)"
     }
     // context: uq_xxcestus.create.m.Description
     {
@@ -5192,7 +5192,7 @@ local pairs = [
     // context: uq_xxdragonsw.create.m.Name
     {
         en = "Dragon Slayer (Named)"
-        es = ""
+        es = "Matadragones (de renombre)"
     }
     // context: uq_xxdragonsw.create.m.Description
     {
@@ -5210,7 +5210,7 @@ local pairs = [
     // context: uq_xxheavylance.create.m.Name
     {
         en = "Heavy Lance (Named)"
-        es = ""
+        es = "Lanzón pesado (de renombre)"
     }
     // context: uq_xxheavylance.create.m.Description
     {
@@ -5226,7 +5226,7 @@ local pairs = [
     // context: uq_xxkatar.create.m.Name
     {
         en = "Katar (Named)"
-        es = ""
+        es = "Katar (de renombre)"
     }
     // context: uq_xxkatar.create.m.Description
     {
@@ -5239,7 +5239,7 @@ local pairs = [
     // context: uq_xxkusarigama.create.m.Name
     {
         en = "Kusarigama (Named)"
-        es = ""
+        es = "Kusarigama (de renombre)"
     }
     // context: uq_xxkusarigama.create.m.Description
     {
@@ -5257,7 +5257,7 @@ local pairs = [
     // context: uq_xxmagicstaff.create.m.Name
     {
         en = "Magic Staff (Named)"
-        es = ""
+        es = "Bastón mágico (de renombre)"
     }
     // context: uq_xxmagicstaff.create.m.Description
     {
@@ -5275,7 +5275,7 @@ local pairs = [
     // context: uq_xxmeteor.create.m.Name
     {
         en = "Meteor Hammer (Named)"
-        es = ""
+        es = "Martillo meteoro (de renombre)"
     }
     // context: uq_xxmeteor.create.m.Description
     {
@@ -5286,7 +5286,7 @@ local pairs = [
     // context: uq_xxmstaff.create.m.Name
     {
         en = "Hextech Staff (Named)"
-        es = ""
+        es = "Bastón hextech (de renombre)"
     }
     // context: uq_xxmstaff.create.m.Description
     {
@@ -5297,7 +5297,7 @@ local pairs = [
     // context: uq_xxnodachi.create.m.Name
     {
         en = "Nodachi (Named)"
-        es = ""
+        es = "Nodachi (de renombre)"
     }
     // context: uq_xxnodachi.create.m.Description
     {
@@ -5322,7 +5322,7 @@ local pairs = [
     // context: uq_xxrifle.create.m.Name
     {
         en = "Hextech Rifle (Named)"
-        es = ""
+        es = "Rifle hextech (de renombre)"
     }
     // context: uq_xxrifle.create.m.Description
     {
@@ -5333,7 +5333,7 @@ local pairs = [
     // context: uq_xxringblade.create.m.Name
     {
         en = "Ring Blade (Named)"
-        es = ""
+        es = "Hoja anular (de renombre)"
     }
     // context: uq_xxringblade.create.m.Description
     {
@@ -5344,7 +5344,7 @@ local pairs = [
     // context: uq_xxruneblade.create.m.Name
     {
         en = "Rune Glaive (Named)"
-        es = ""
+        es = "Guja rúnica (de renombre)"
     }
     // context: uq_xxruneblade.create.m.Description
     {
@@ -5362,7 +5362,7 @@ local pairs = [
     // context: uq_xxshuriken.create.m.Name
     {
         en = "Shuriken (Named)"
-        es = ""
+        es = "Shuriken (de renombre)"
     }
     // context: uq_xxshuriken.create.m.Description
     {
@@ -5378,7 +5378,7 @@ local pairs = [
     // context: xx_mob_fakeweapon15.create.m.Name
     {
         en = "X Fake Weapon"
-        es = ""
+        es = "X Arma falsa"
     }
     // context: xx_mob_fakeweapon15.create.m.Description
     {
@@ -5389,73 +5389,73 @@ local pairs = [
     // context: xx_mob_goblinpike.create.m.Name
     {
         en = "X Goblin Lance"
-        es = ""
+        es = "X Lanzón goblin"
     }
     // FILE: scripts\items\weapons\named\xx_mob_hunsbow.nut
     // context: xx_mob_hunsbow.create.m.Name
     {
         en = "X Eastern Nomad Bow"
-        es = ""
+        es = "X Arco nómada oriental"
     }
     // FILE: scripts\items\weapons\named\xx_mob_hunspike.nut
     // context: xx_mob_hunspike.create.m.Name
     {
         en = "X Eastern Pike"
-        es = ""
+        es = "X Pica oriental"
     }
     // FILE: scripts\items\weapons\named\xx_mob_katana.nut
     // context: xx_mob_katana.create.m.Name
     {
         en = "X Katana"
-        es = ""
+        es = "X Katana"
     }
     // FILE: scripts\items\weapons\named\xx_mob_katar.nut
     // context: xx_mob_katar.create.m.Name
     {
         en = "X Rogue Katar"
-        es = ""
+        es = "X Katar de pícaro"
     }
     // FILE: scripts\items\weapons\named\xx_mob_magicstaff.nut
     // context: xx_mob_magicstaff.create.m.Name
     {
         en = "X Mage Staff"
-        es = ""
+        es = "X Bastón de mago"
     }
     // FILE: scripts\items\weapons\named\xx_mob_orcbow.nut
     // context: xx_mob_orcbow.create.m.Name
     {
         en = "X Orc Longbow"
-        es = ""
+        es = "X Arco largo orco"
     }
     // FILE: scripts\items\weapons\named\xx_mob_ringblade_a.nut
     // context: xx_mob_ringblade_a.create.m.Name
     {
         en = "X Ring Blade A"
-        es = ""
+        es = "X Hoja anular A"
     }
     // FILE: scripts\items\weapons\named\xx_mob_ringblade_b.nut
     // context: xx_mob_ringblade_b.create.m.Name
     {
         en = "X Ring Blade B"
-        es = ""
+        es = "X Hoja anular B"
     }
     // FILE: scripts\items\weapons\named\xx_mob_scythe.nut
     // context: xx_mob_scythe.create.m.Name
     {
         en = "X Scythe"
-        es = ""
+        es = "X Guadaña"
     }
     // FILE: scripts\items\weapons\named\xx_mob_skullhammer.nut
     // context: xx_mob_skullhammer.create.m.Name
     {
         en = "X Cultist Skull Hammer"
-        es = ""
+        es = "X Martillo de calavera cultista"
     }
     // FILE: scripts\items\weapons\named\xxcrosslance.nut
     // context: xxcrosslance.create.m.Name
     {
         en = "Cross Spear"
-        es = ""
+        es = "Lanza cruzada"
     }
     // context: xxcrosslance.create.m.Description
     {
@@ -5476,7 +5476,7 @@ local pairs = [
     // context: xxorc_axe_two_handed.create.m.Name
     {
         en = "Ogre Slayer"
-        es = ""
+        es = "Matador de ogros"
     }
     // context: xxorc_axe_two_handed.create.m.Description
     {
@@ -5489,7 +5489,7 @@ local pairs = [
     // context: xxorc_flail_two_handed.create.m.Name
     {
         en = "Overlord's Human Crusher"
-        es = ""
+        es = "Aplastahumanos del señor supremo"
     }
     // context: xxorc_flail_two_handed.create.m.Description
     {
@@ -5505,7 +5505,7 @@ local pairs = [
     // context: xxscythe.create.m.Name
     {
         en = "Death's Scythe"
-        es = ""
+        es = "Guadaña de la muerte"
     }
     // context: xxscythe.create.m.Description
     {
@@ -5523,25 +5523,25 @@ local pairs = [
     // context: xxarcanespear.create.m.Name
     {
         en = "Arcane Staff"
-        es = ""
+        es = "Bastón arcano"
     }
     // FILE: scripts\items\weapons\xxbamboospear.nut
     // context: xxbamboospear.create.m.Name
     {
         en = "Bamboo Spear"
-        es = ""
+        es = "Lanza de bambú"
     }
     // FILE: scripts\items\weapons\xxcestus.nut
     // context: xxcestus.create.m.Name
     {
         en = "Cestus"
-        es = ""
+        es = "Cesto"
     }
     // FILE: scripts\items\weapons\xxdeadbook.nut
     // context: xxdeadbook.create.m.Name
     {
         en = "Book of the Dead"
-        es = ""
+        es = "Libro de los muertos"
     }
     // context: xxdeadbook.create.m.Description
     {
@@ -5559,13 +5559,13 @@ local pairs = [
     // context: xxdragonsw.create.m.Name
     {
         en = "Dragon Slayer"
-        es = ""
+        es = "Matadragones"
     }
     // FILE: scripts\items\weapons\xxheavylance.nut
     // context: xxheavylance.create.m.Name
     {
         en = "Heavy Lance"
-        es = ""
+        es = "Lanzón pesado"
     }
     // context: xxheavylance.getTooltip.ret.push().text
     {
@@ -5582,13 +5582,13 @@ local pairs = [
     // context: xxkusarigama.create.m.Name
     {
         en = "Kusarigama"
-        es = ""
+        es = "Kusarigama"
     }
     // FILE: scripts\items\weapons\xxlefts.nut
     // context: xxlefts.create.m.Name
     {
         en = "Dual-Wield Weapon"
-        es = ""
+        es = "Arma doble"
     }
     // context: xxlefts.create.m.Description
     {
@@ -5608,55 +5608,55 @@ local pairs = [
     // context: xxmagicstaff.create.m.Name
     {
         en = "Magic Staff"
-        es = ""
+        es = "Bastón mágico"
     }
     // FILE: scripts\items\weapons\xxmeteor.nut
     // context: xxmeteor.create.m.Name
     {
         en = "Meteor Hammer"
-        es = ""
+        es = "Martillo meteoro"
     }
     // FILE: scripts\items\weapons\xxmstaff.nut
     // context: xxmstaff.create.m.Name
     {
         en = "Hextech Staff"
-        es = ""
+        es = "Bastón hextech"
     }
     // FILE: scripts\items\weapons\xxnodachi.nut
     // context: xxnodachi.create.m.Name
     {
         en = "Nodachi"
-        es = ""
+        es = "Nodachi"
     }
     // FILE: scripts\items\weapons\xxrifle.nut
     // context: xxrifle.create.m.Name
     {
         en = "Hextech Rifle"
-        es = ""
+        es = "Rifle hextech"
     }
     // FILE: scripts\items\weapons\xxringblade.nut
     // context: xxringblade.create.m.Name
     {
         en = "Ring Blade"
-        es = ""
+        es = "Hoja anular"
     }
     // FILE: scripts\items\weapons\xxruneblade.nut
     // context: xxruneblade.create.m.Name
     {
         en = "Rune Glaive"
-        es = ""
+        es = "Guja rúnica"
     }
     // FILE: scripts\items\weapons\xxshuriken.nut
     // context: xxshuriken.create.m.Name
     {
         en = "Shuriken"
-        es = ""
+        es = "Shuriken"
     }
     // FILE: scripts\items\weapons\xxtorch.nut
     // context: xxtorch.create.m.Name
     {
         en = "Torch"
-        es = ""
+        es = "Antorcha"
     }
     // context: xxtorch.create.m.Description
     {
@@ -5685,7 +5685,7 @@ local pairs = [
     // context: xxcustom_hero_scenario.create.m.Name
     {
         en = "Fantasy Scenario"
-        es = ""
+        es = "Origen de fantasía"
     }
     // context: xxcustom_hero_scenario.create.m.Description
     {
@@ -5696,13 +5696,13 @@ local pairs = [
     // context: ai_blackdragon_skill.create.m.Name
     {
         en = "Black Dragon Attack"
-        es = ""
+        es = "Ataque del dragón negro"
     }
     // FILE: scripts\skills\actives\ai_blackdragonbreath_skill.nut
     // context: ai_blackdragonbreath_skill.create.m.Name
     {
         en = "Poison Breath"
-        es = ""
+        es = "Aliento venenoso"
     }
     // context: ai_blackdragonbreath_skill.onApply.p.Type
     {
@@ -5718,13 +5718,13 @@ local pairs = [
     // context: ai_boar_passive.create.m.Name
     {
         en = "Boar Passive"
-        es = ""
+        es = "Pasiva de jabalí"
     }
     // FILE: scripts\skills\actives\ai_charge_mino.nut
     // context: ai_charge_mino.create.m.Name
     {
         en = "Horned Charge"
-        es = ""
+        es = "Carga con cuernos"
     }
     // en = "<actor:str_tag> charges and is repelled"
     // en base_es
@@ -5736,7 +5736,7 @@ local pairs = [
     // context: ai_damaged_move.create.m.Name
     {
         en = "Runaway Steed"
-        es = ""
+        es = "Montura desbocada"
     }
     // FILE: scripts\skills\actives\ai_damaged_passive.nut
     // en = "Rage"
@@ -5747,7 +5747,7 @@ local pairs = [
     // context: ai_deathwind_skill.create.m.Name
     {
         en = "Death Wind"
-        es = ""
+        es = "Viento de muerte"
     }
     // context: ai_deathwind_skill.create.m.KilledString
     {
@@ -5765,7 +5765,7 @@ local pairs = [
     // context: ai_dragonbreath_skill.create.m.Name
     {
         en = "Dragon Breath"
-        es = ""
+        es = "Aliento de dragón"
     }
     // en = "fire"
     // context: ai_dragonbreath_skill.onApply.p.Tooltip
@@ -5777,7 +5777,7 @@ local pairs = [
     // context: ai_dragontail_skill.create.m.Name
     {
         en = "Dragon Tail Slam"
-        es = ""
+        es = "Golpe de cola de dragón"
     }
     // en = "Crushed"
     // en base_es
@@ -5785,7 +5785,7 @@ local pairs = [
     // context: ai_earthmove.create.m.Name
     {
         en = "Instant Move"
-        es = ""
+        es = "Movimiento instantáneo"
     }
     // en = "<actor:str_tag> uses Darkflight"
     // en base_es
@@ -5793,7 +5793,7 @@ local pairs = [
     // context: ai_horsecharge.create.m.Name
     {
         en = "Forceful Rush"
-        es = ""
+        es = "Embestida violenta"
     }
     // context: ai_horsecharge.onUse.Tactical.EventLog.log()
     {
@@ -5815,19 +5815,19 @@ local pairs = [
     // context: ai_jinn_skill.create.m.Name
     {
         en = "Elemental Attack"
-        es = ""
+        es = "Ataque elemental"
     }
     // FILE: scripts\skills\actives\ai_lightning_skill.nut
     // context: ai_lightning_skill.create.m.Name
     {
         en = "Supreme Blast"
-        es = ""
+        es = "Explosión suprema"
     }
     // FILE: scripts\skills\actives\ai_magicspear.nut
     // context: ai_magicspear.create.m.Name
     {
         en = "Arcane Bolt"
-        es = ""
+        es = "Proyectil arcano"
     }
     // FILE: scripts\skills\actives\ai_meleeshoot.nut
     // en = "Attack"
@@ -5835,7 +5835,7 @@ local pairs = [
     // context: ai_mob_scythe_skill.create.m.Name
     {
         en = "Special Attack"
-        es = ""
+        es = "Ataque especial"
     }
     // context: ai_mob_scythe_skill.create.m.Description
     {
@@ -5852,7 +5852,7 @@ local pairs = [
     // context: ai_poisonbleed_passive.create.m.Name
     {
         en = "Bleeding Poison"
-        es = ""
+        es = "Veneno sangrante"
     }
     // FILE: scripts\skills\actives\ai_psv_northknight.nut
     // context: ai_psv_northknight.onTargetHit.Tactical.EventLog.log()
@@ -5873,7 +5873,7 @@ local pairs = [
     // context: ai_psv_spiderdemon.create.m.Name
     {
         en = "Spider Attack"
-        es = ""
+        es = "Ataque de araña"
     }
     // FILE: scripts\skills\actives\ai_punch.nut
     // context: ai_punch.onUse.Tactical.EventLog.log()
@@ -5887,7 +5887,7 @@ local pairs = [
     // context: ai_punch_alp.create.m.Name
     {
         en = "True Nightmare"
-        es = ""
+        es = "Verdadera pesadilla"
     }
     // en = "<actor:str_tag> is horrified"
     // en base_es
@@ -5910,7 +5910,7 @@ local pairs = [
     // context: ai_punch_barbarian_elder.create.m.Name
     {
         en = "Barbarian Savage Magic"
-        es = ""
+        es = "Magia salvaje bárbara"
     }
     // context: ai_punch_barbarian_elder.onUse.Tactical.EventLog.log()
     {
@@ -5923,30 +5923,30 @@ local pairs = [
     // context: ai_punch_basilisk.create.m.Name
     {
         en = "Basilisk Attack"
-        es = ""
+        es = "Ataque de basilisco"
     }
     // context: ai_punch_basilisk.onUse.m.Name
     {
         en = "Breath"
-        es = ""
+        es = "Aliento"
     }
     // FILE: scripts\skills\actives\ai_punch_beetle.nut
     // context: ai_punch_beetle.create.m.Name
     {
         en = "Cross Slice"
-        es = ""
+        es = "Tajo cruzado"
     }
     // FILE: scripts\skills\actives\ai_punch_golem.nut
     // context: ai_punch_golem.create.m.Name
     {
         en = "Golem Attack"
-        es = ""
+        es = "Ataque de gólem"
     }
     // FILE: scripts\skills\actives\ai_punch_sandlich.nut
     // context: ai_punch_sandlich.create.m.Name
     {
         en = "Spell"
-        es = ""
+        es = "Hechizo"
     }
     // en = "Electrocuted"
     // en base_es
@@ -5958,7 +5958,7 @@ local pairs = [
     // context: ai_punch_subzero.create.m.Name
     {
         en = "Frost Blast"
-        es = ""
+        es = "Ráfaga de escarcha"
     }
     // FILE: scripts\skills\actives\ai_punch_swing.nut
     // en = "Sweeping Strike"
@@ -5974,7 +5974,7 @@ local pairs = [
     // context: ai_punch_toad.create.m.Name
     {
         en = "Toad Attack"
-        es = ""
+        es = "Ataque de sapo"
     }
     // en = "<user:str_tag> devours <entity:str_tag>"
     // en base_es
@@ -8641,7 +8641,7 @@ local pairs = [
     // context: xxitem_arcanespearaa_skill.create.m.Name
     {
         en = "Arcane Bolts"
-        es = ""
+        es = "Proyectiles arcanos"
     }
     // context: xxitem_arcanespearaa_skill.create.m.Description
     {
@@ -8662,7 +8662,7 @@ local pairs = [
     // context: xxitem_cestusaa_skill.create.m.Name
     {
         en = "Improved Unarmed Strike"
-        es = ""
+        es = "Golpe sin armas mejorado"
     }
     // context: xxitem_cestusaa_skill.create.m.Description
     {
@@ -8689,7 +8689,7 @@ local pairs = [
     // context: xxitem_deadbookaa_skill.create.m.Name
     {
         en = "Death Ritual"
-        es = ""
+        es = "Ritual de muerte"
     }
     // context: xxitem_deadbookaa_skill.create.m.Description
     {
@@ -8712,7 +8712,7 @@ local pairs = [
     // context: xxitem_dragonswaa_skill.create.m.Name
     {
         en = "Dragon Slash"
-        es = ""
+        es = "Tajo de dragón"
     }
     // context: xxitem_dragonswaa_skill.create.m.Description
     {
@@ -8723,7 +8723,7 @@ local pairs = [
     // context: xxitem_dragonswbb_skill.create.m.Name
     {
         en = "Cull the Swarm"
-        es = ""
+        es = "Diezmar el enjambre"
     }
     // context: xxitem_dragonswbb_skill.create.m.Description
     {
@@ -8742,7 +8742,7 @@ local pairs = [
     // context: xxitem_heavylanceaa_skill.create.m.Name
     {
         en = "Lance Thrust"
-        es = ""
+        es = "Estocada de lanzón"
     }
     // context: xxitem_heavylanceaa_skill.create.m.Description
     {
@@ -8758,7 +8758,7 @@ local pairs = [
     // context: xxitem_heavylancebb_skill.create.m.Name
     {
         en = "Lance Charge"
-        es = ""
+        es = "Carga con lanzón"
     }
     // context: xxitem_heavylancebb_skill.create.m.Description
     {
@@ -8774,7 +8774,7 @@ local pairs = [
     // context: xxitem_horseaa_skill.create.m.Name
     {
         en = "Turning Movement"
-        es = ""
+        es = "Movimiento de giro"
     }
     // context: xxitem_horseaa_skill.create.m.Description
     {
@@ -8792,7 +8792,7 @@ local pairs = [
     // context: xxitem_kataraa_skill.create.m.Name
     {
         en = "Stab and Slash"
-        es = ""
+        es = "Estocada y tajo"
     }
     // context: xxitem_kataraa_skill.create.m.Description
     {
@@ -8828,7 +8828,7 @@ local pairs = [
     // context: xxitem_leftsaa_skill.create.m.Name
     {
         en = "Dual Attack"
-        es = ""
+        es = "Ataque doble"
     }
     // context: xxitem_leftsaa_skill.create.m.Description
     {
@@ -8848,7 +8848,7 @@ local pairs = [
     // context: xxitem_magicstaffaa_skill.create.m.Name
     {
         en = "Arcane Bash"
-        es = ""
+        es = "Golpe arcano"
     }
     // context: xxitem_magicstaffaa_skill.create.m.Description
     {
@@ -8861,7 +8861,7 @@ local pairs = [
     // context: xxitem_mantlet_skill.create.m.Name
     {
         en = "Discard Mantlet"
-        es = ""
+        es = "Soltar el mantelete"
     }
     // context: xxitem_mantlet_skill.create.m.Description
     {
@@ -8872,7 +8872,7 @@ local pairs = [
     // context: xxitem_meteoraa_skill.create.m.Name
     {
         en = "Meteor Whip"
-        es = ""
+        es = "Látigo meteoro"
     }
     // context: xxitem_meteoraa_skill.create.m.Description
     {
@@ -8890,7 +8890,7 @@ local pairs = [
     // context: xxitem_mstaffaa_skill.create.m.Name
     {
         en = "Energy Blast"
-        es = ""
+        es = "Explosión de energía"
     }
     // context: xxitem_mstaffaa_skill.create.m.Description
     {
@@ -8906,7 +8906,7 @@ local pairs = [
     // context: xxitem_potion_nice.create.m.Name
     {
         en = "Use Phoenix Potion"
-        es = ""
+        es = "Usar poción de fénix"
     }
     // context: xxitem_potion_nice.onUse.Tactical.EventLog.log()
     {
@@ -8930,7 +8930,7 @@ local pairs = [
     // context: xxitem_rifleaa_skill.create.m.Name
     {
         en = "Shoot"
-        es = ""
+        es = "Disparar"
     }
     // context: xxitem_rifleaa_skill.create.m.Description
     {
@@ -8951,7 +8951,7 @@ local pairs = [
     // context: xxitem_ringbladeaa_skill.create.m.Name
     {
         en = "Blade Cutting"
-        es = ""
+        es = "Corte de hoja"
     }
     // en = "A swift slashing attack dealing average damage."
     // en base_es
@@ -8964,7 +8964,7 @@ local pairs = [
     // context: xxitem_ringbladebb_skill.create.m.Name
     {
         en = "Throw Blade"
-        es = ""
+        es = "Arrojar hoja"
     }
     // context: xxitem_ringbladebb_skill.create.m.Description
     {
@@ -8985,7 +8985,7 @@ local pairs = [
     // context: xxitem_shurikenaa_skill.create.m.Name
     {
         en = "Throw Shuriken"
-        es = ""
+        es = "Arrojar shuriken"
     }
     // context: xxitem_shurikenaa_skill.create.m.Description
     {
@@ -9017,7 +9017,7 @@ local pairs = [
     // context: xxitem_torch_skill.create.m.Name
     {
         en = "Throw Torch"
-        es = ""
+        es = "Arrojar antorcha"
     }
     // context: xxitem_torch_skill.create.m.Description
     {
@@ -9046,17 +9046,17 @@ local pairs = [
     // context: xxitem_xxuquiveraa_skill.onUpdate.mm.m.Name
     {
         en = "Nightshade Quiver (Powder)"
-        es = ""
+        es = "Carcaj de belladona (pólvora)"
     }
     // context: xxitem_xxuquiveraa_skill.onUpdate.mm.m.Name
     {
         en = "Nightshade Quiver (Bolts)"
-        es = ""
+        es = "Carcaj de belladona (virotes)"
     }
     // context: xxitem_xxuquiveraa_skill.onUpdate.mm.m.Name
     {
         en = "Nightshade Quiver (Arrows)"
-        es = ""
+        es = "Carcaj de belladona (flechas)"
     }
     // FILE: scripts\skills\actives\xxzzchaospotion_skill.nut
     // context: xxzzchaospotion_skill.getTooltip.s0
@@ -9186,7 +9186,7 @@ local pairs = [
     // context: xxhero_background.create.m.Name
     {
         en = "Adventurer"
-        es = ""
+        es = "Aventurero"
     }
     // context: xxhero_background.create.m.BackgroundDescription
     {
@@ -9212,7 +9212,7 @@ local pairs = [
     // context: xxherocrimson_background.create.m.Name
     {
         en = "Crimson Knight"
-        es = ""
+        es = "Caballero carmesí"
     }
     // context: xxherocrimson_background.create.m.BackgroundDescription
     {
@@ -9272,7 +9272,7 @@ local pairs = [
     // context: xxherodslayer_background.create.m.Name
     {
         en = "Demon Slayer"
-        es = ""
+        es = "Cazademonios"
     }
     // context: xxherodslayer_background.create.m.BackgroundDescription
     {
@@ -9312,7 +9312,7 @@ local pairs = [
     // context: xxherohighelf_background.create.m.Name
     {
         en = "High Elf"
-        es = ""
+        es = "Alto elfo"
     }
     // context: xxherohighelf_background.create.m.BackgroundDescription
     {
@@ -9337,7 +9337,7 @@ local pairs = [
     // context: xxheroroc_background.create.m.Name
     {
         en = "Sky Warden"
-        es = ""
+        es = "Guardián del cielo"
     }
     // context: xxheroroc_background.create.m.BackgroundDescription
     {
@@ -9357,7 +9357,7 @@ local pairs = [
     // context: xxheroroyal_background.create.m.Name
     {
         en = "Royalty"
-        es = ""
+        es = "Realeza"
     }
     // context: xxheroroyal_background.create.m.BackgroundDescription
     {
@@ -9411,7 +9411,7 @@ local pairs = [
     // context: xxi_female_background.create.m.Name
     {
         en = "Female Villager"
-        es = ""
+        es = "Aldeana"
     }
     // context: xxi_female_background.create.m.BackgroundDescription
     {
@@ -9445,7 +9445,7 @@ local pairs = [
     // context: ai_ddebuff_effect.create.m.Name
     {
         en = "Infinite and Endless Debuff"
-        es = ""
+        es = "Penalización infinita e interminable"
     }
     // context: ai_ddebuff_effect.create.m.Description
     {
@@ -9479,7 +9479,7 @@ local pairs = [
     // context: ai_mantlet_effect.create.m.Name
     {
         en = "Inside the Mantlet"
-        es = ""
+        es = "Tras el mantelete"
     }
     // en = "<v:val_tag> Ranged Defense"
     // en base_es
@@ -9487,13 +9487,13 @@ local pairs = [
     // context: ai_minderking_effect.create.m.Name
     {
         en = "Parasitized"
-        es = ""
+        es = "Parasitado"
     }
     // FILE: scripts\skills\effects\ai_mortalwound_effect.nut
     // context: ai_mortalwound_effect.create.m.Name
     {
         en = "Mortal Wound"
-        es = ""
+        es = "Herida mortal"
     }
     // context: ai_mortalwound_effect.create.m.Description
     {
@@ -9531,7 +9531,7 @@ local pairs = [
     // context: ai_pain_effect.create.m.Name
     {
         en = "Pain"
-        es = ""
+        es = "Dolor"
     }
     // context: ai_pain_effect.getDescription
     {
@@ -9565,7 +9565,7 @@ local pairs = [
     // context: ai_riposte_effect.create.m.Name
     {
         en = "Advanced Riposte"
-        es = ""
+        es = "Contraataque avanzado"
     }
     // context: ai_riposte_effect.getDescription
     {
@@ -9582,7 +9582,7 @@ local pairs = [
     // context: ai_selfkill_effect.create.m.Name
     {
         en = "Limited Life"
-        es = ""
+        es = "Vida limitada"
     }
     // context: ai_selfkill_effect.getName
     {
@@ -9602,7 +9602,7 @@ local pairs = [
     // context: ai_soaked_effect.create.m.Name
     {
         en = "Soaked"
-        es = ""
+        es = "Empapado"
     }
     // context: ai_soaked_effect.getDescription
     {
@@ -9624,7 +9624,7 @@ local pairs = [
     // context: ai_stun_effect.create.m.Name
     {
         en = "Unable To Act"
-        es = ""
+        es = "Incapaz de actuar"
     }
     // context: ai_stun_effect.getDescription
     {
@@ -9659,7 +9659,7 @@ local pairs = [
     // context: sb_blessing_effect_a.create.m.Name
     {
         en = "Blessing"
-        es = ""
+        es = "Bendición"
     }
     // context: sb_blessing_effect_a.create.m.Description
     {
@@ -9680,19 +9680,19 @@ local pairs = [
     // context: sb_bloodlust_effect.create.m.Name
     {
         en = "Blood Lust"
-        es = ""
+        es = "Sed de sangre"
     }
     // FILE: scripts\skills\effects\sb_concent_effect.nut
     // context: sb_concent_effect.create.m.Name
     {
         en = "Concentration"
-        es = ""
+        es = "Concentración"
     }
     // FILE: scripts\skills\effects\sb_demon_effect.nut
     // context: sb_demon_effect.create.m.Name
     {
         en = "Demonized"
-        es = ""
+        es = "Demonizado"
     }
     // context: sb_demon_effect.create.m.Description
     {
@@ -9703,7 +9703,7 @@ local pairs = [
     // context: sb_frenzy_caster_effect.create.m.Name
     {
         en = "Wicked Frenzy (Caster)"
-        es = ""
+        es = "Frenesí perverso (lanzador)"
     }
     // context: sb_frenzy_caster_effect.create.m.Description
     {
@@ -9714,7 +9714,7 @@ local pairs = [
     // context: sb_frenzy_target_effect.create.m.Name
     {
         en = "Wicked Frenzy (Target)"
-        es = ""
+        es = "Frenesí perverso (objetivo)"
     }
     // context: sb_frenzy_target_effect.create.m.Description
     {
@@ -9725,7 +9725,7 @@ local pairs = [
     // context: sb_frostblast_effect.create.m.Name
     {
         en = "Chilled (Frost Blast)"
-        es = ""
+        es = "Enfriado (Ráfaga de escarcha)"
     }
     // en = "This character has been chilled to the bone by cold. With their limbs frozen stiff, it takes a great deal of effort to move in a coordinated fashion. The effect will slowly wear off over <turnsleft:val_tag> more turn(s)."
     // en base_es
@@ -9737,7 +9737,7 @@ local pairs = [
     // context: sb_great_effect.create.m.Name
     {
         en = "Great Awakening"
-        es = ""
+        es = "Gran despertar"
     }
     // context: sb_great_effect.create.m.Description
     {
@@ -9748,7 +9748,7 @@ local pairs = [
     // context: sb_rain_effect.create.m.Name
     {
         en = "In Extreme Weather"
-        es = ""
+        es = "Con tiempo extremo"
     }
     // context: sb_rain_effect.create.m.Description
     {
@@ -9759,7 +9759,7 @@ local pairs = [
     // context: sb_sguard_effect.create.m.Name
     {
         en = "Shield Guard"
-        es = ""
+        es = "Guardia de escudo"
     }
     // context: sb_sguard_effect.create.m.Description
     {
@@ -9775,7 +9775,7 @@ local pairs = [
     // context: sb_snake_caster_effect.create.m.Name
     {
         en = "Entangled (Caster)"
-        es = ""
+        es = "Enredado (lanzador)"
     }
     // context: sb_snake_caster_effect.create.m.Description
     {
@@ -9814,13 +9814,13 @@ local pairs = [
     // context: sb_unlrage_effect.create.m.Name
     {
         en = "Unleash the Rage"
-        es = ""
+        es = "Desatar la furia"
     }
     // FILE: scripts\skills\effects\sbq23_rebuild_effect.nut
     // context: sbq23_rebuild_effect.create.m.Name
     {
         en = "Rebuilding"
-        es = ""
+        es = "Reconstrucción"
     }
     // context: sbq23_rebuild_effect.getDescription
     {
@@ -9833,7 +9833,7 @@ local pairs = [
     // context: sbq25_battlescar_effect.create.m.Name
     {
         en = "Battle Scar"
-        es = ""
+        es = "Cicatriz de batalla"
     }
     // context: sbq25_battlescar_effect.create.m.Description
     {
@@ -9850,7 +9850,7 @@ local pairs = [
     // context: sbq8_domi_effect.create.m.Name
     {
         en = "Entrapped"
-        es = ""
+        es = "Atrapado"
     }
     // context: sbq8_domi_effect.create.m.Description
     {
@@ -9867,7 +9867,7 @@ local pairs = [
     // context: xxdefring.create.m.Name
     {
         en = "Ring of Protection (Disabled)"
-        es = ""
+        es = "Anillo de protección (desactivado)"
     }
     // context: xxdefring.create.m.Description
     {
@@ -9878,7 +9878,7 @@ local pairs = [
     // context: xxcape_upgrade.create.m.Name
     {
         en = "Warrior Cape (Disabled)"
-        es = ""
+        es = "Capa de guerrero (desactivada)"
     }
     // context: xxcape_upgrade.create.m.Description
     {
@@ -9889,31 +9889,31 @@ local pairs = [
     // context: xxsc_armor.create.m.Name
     {
         en = "Gambling Item (Disabled)"
-        es = ""
+        es = "Objeto de azar (desactivado)"
     }
     // FILE: scripts\items\misc\xxtransmog_armor.nut
     // context: xxtransmog_armor.create.m.Name
     {
         en = "Transmog Kit (Disabled)"
-        es = ""
+        es = "Kit de transfiguración (desactivado)"
     }
     // FILE: scripts\items\weapons\xxlefts.nut
     // context: xxlefts.create.m.Name
     {
         en = "Left Handed Sword (Disabled)"
-        es = ""
+        es = "Espada de mano izquierda (desactivada)"
     }
     // FILE: scripts\items\weapons\xxkatar.nut
     // context: xxkatar.create.m.Name
     {
         en = "Katar (Reforged Mod)"
-        es = ""
+        es = "Katar (mod Reforged)"
     }
     // FILE: scripts\items\weapons\xxringblade.nut
     // context: xxringblade.create.m.Name
     {
         en = "Ring Blade (Reforged Mod)"
-        es = ""
+        es = "Hoja anular (mod Reforged)"
     }
     // context: xxringblade.create.m.Categories
     {
