@@ -1,7 +1,11 @@
 """Traduce por la API de lotes (Message Batches) los lotes que parte lotes.py.
 
 Uso:
-    PYTHONUTF8=1 uv run --with anthropic python es_pack/tools/api_lotes.py --mod stronghold <orden>
+    PYTHONUTF8=1 uv run --with anthropic python es_pack/tools/api_lotes.py --mod stronghold
+        [--modelo opus|fable] [--esfuerzo low|medium|high|xhigh|max] <orden>
+
+Sin --modelo usa Opus 5.5 y sin --esfuerzo, high. `recoger` necesita el mismo
+--modelo que `enviar` para calcular bien el coste.
 
   coste    cuenta los tokens de entrada de cada petición (gratis) y estima el coste
   enviar   manda un mensaje por lote pendiente y guarda el id en lotes/batch.txt
@@ -25,9 +29,12 @@ from anthropic.types.messages.batch_create_params import Request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lotes  # noqa: E402
 
-MODELO = "claude-opus-5-5"
-# Precio de Opus 5.5 por millón de tokens con el 50 % de descuento de los lotes.
-PRECIO_ENTRADA, PRECIO_SALIDA = 2.00, 10.00
+# Precio por millón de tokens (entrada, salida) con el 50 % de descuento de los lotes;
+# las peticiones sueltas cuestan el doble.
+MODELOS = {"opus": ("claude-opus-5-5", 2.00, 10.00),
+           "fable": ("claude-fable-5-1", 5.00, 25.00)}
+MODELO, PRECIO_ENTRADA, PRECIO_SALIDA = MODELOS["opus"]
+ESFUERZO = "high"
 BLOQUE_RE = re.compile(r"```[a-z]*\n(.*?)\n```", re.S)
 
 
@@ -51,7 +58,7 @@ def pendientes():
 def params(system, lote):
     return MessageCreateParamsNonStreaming(
         model=MODELO, max_tokens=64000,
-        output_config={"effort": "high"},
+        output_config={"effort": ESFUERZO},
         system=system,
         messages=[{"role": "user", "content": lote.read_text(encoding="utf-8")}])
 
@@ -159,7 +166,7 @@ def revisar(client, n=2):
     entrada = salida = 0
     for i, trozo in enumerate(trozos_corpus(n), 1):
         with client.messages.stream(
-                model=MODELO, max_tokens=64000, output_config={"effort": "high"},
+                model=MODELO, max_tokens=64000, output_config={"effort": ESFUERZO},
                 system=system, messages=[{"role": "user", "content": trozo}]) as stream:
             msg = stream.get_final_message()
         texto = "".join(b.text for b in msg.content if b.type == "text")
@@ -173,10 +180,16 @@ def revisar(client, n=2):
 
 
 def main(argv=None):
+    global MODELO, PRECIO_ENTRADA, PRECIO_SALIDA, ESFUERZO
     argv = sys.argv[1:] if argv is None else argv
-    if argv[:1] == ["--mod"] and len(argv) > 1:
-        lotes.usar_mod(argv[1])
-        argv = argv[2:]
+    while argv[:1] in (["--mod"], ["--modelo"], ["--esfuerzo"]) and len(argv) > 1:
+        opcion, valor, argv = argv[0], argv[1], argv[2:]
+        if opcion == "--mod":
+            lotes.usar_mod(valor)
+        elif opcion == "--modelo":
+            MODELO, PRECIO_ENTRADA, PRECIO_SALIDA = MODELOS[valor]
+        else:
+            ESFUERZO = valor
     ordenes = {"coste": coste, "enviar": enviar, "recoger": recoger, "directo": directo,
                "revisar": revisar}
     if argv[:1] == ["revisar"] and len(argv) == 2 and argv[1].isdigit():
