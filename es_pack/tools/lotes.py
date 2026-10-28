@@ -116,15 +116,23 @@ def es_pantalla(b):
 
 
 PANTALLA_RE = re.compile(r"setScreen\(\)|Screens\.hook\(\)")
+# "Unit.RF.BanditThug", "UnitBlock.RF.Bandit": claves de Dynamic Spawns (Reforged).
+IDENTIFICADOR_RE = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+")
+
+
+def es_identificador(en):
+    """Clave con puntos y sin espacios, que el juego no muestra nunca."""
+    return bool(IDENTIFICADOR_RE.fullmatch(en))
 
 
 def cribar(texto, base):
     """Cambia por `// en = "..."` cada par cuyo `en` ya traduce base_es.nut
-    o que es un identificador de pantalla."""
+    o que es un identificador (de pantalla o con puntos)."""
     lineas = texto.split("\n")
     n = 0
     for b in reversed(bloques(texto)):
-        motivo = "en base_es" if b.en in base else "identificador de pantalla" if es_pantalla(b) else None
+        motivo = ("en base_es" if b.en in base else "identificador de pantalla" if es_pantalla(b)
+                  else "identificador con puntos" if es_identificador(b.en) else None)
         if motivo:
             literal = EN_LINEA_RE.search(b.texto).group(1)
             lineas[b.inicio:b.fin + 1] = ["    // en = %s" % literal, "    // " + motivo]
@@ -136,7 +144,10 @@ def cribar(texto, base):
 # la convención de la 1.0 (nombres opacos tal cual, transparentes traducidos)
 # y no entran en el glosario; los términos son nombres de cosas del juego.
 LISTA_RE = re.compile(r"Names|NameList|Mottos|Titles\b|\.extend\(\)|Array\.rand")
-TERMINO_RE = re.compile(r"\.m\.Name$|\(\)\.Name$|PerkName\.|EntityType\.addNew|\.m\.Title$|setTitle|LegendArmorLayers|\.Name$")
+# Table\.merge\(\)\.\w+$: Reforged define sus nombres de ventaja con
+# ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo = "Tempo"}).
+TERMINO_RE = re.compile(r"\.m\.Name$|\(\)\.Name$|PerkName\.|EntityType\.addNew|\.m\.Title$|setTitle|LegendArmorLayers|\.Name$"
+                        r"|Table\.merge\(\)\.\w+$")
 MARCAS_RE = re.compile(r"[%<\[{]")
 ESPACIOS_RAROS_RE = re.compile(r"[\t\n\r]")  # romperían el TSV del glosario
 
@@ -428,6 +439,8 @@ def token_es_valido(token, en_tokens):
     return bool(m) and m.group(1) in sufijos
 IGNORADO_RE = re.compile(r'^    // en = ("(?:[^"\\]|\\.)*")(.*)$')
 COLOR_RE = re.compile(r"\[color=")
+# [Resolve|Concept.Bravery], [$ $|Perk+perk_nimble]: enlaces de Nested Tooltips.
+ENLACE_RE = re.compile(r"\[([^\[\]|]+)\|([A-Za-z]\w*[.+][^\[\]|]*)\]")
 
 
 @dataclass
@@ -481,6 +494,13 @@ def problemas_formales(en, es, texto):
         res.append("[img] distinto")
     if len(COLOR_RE.findall(en)) != len(COLOR_RE.findall(es)) or en.count("[/color]") != es.count("[/color]"):
         res.append("[color] distinto")
+    # Enlaces de Nested Tooltips: la clave se copia tal cual, y el texto también
+    # si lleva `$` (lo rellena el juego con el nombre de lo enlazado). Su barra
+    # no es de variante.
+    enlaces = lambda s: sorted((t if "$" in t else "", k) for t, k in ENLACE_RE.findall(s))
+    if enlaces(en) != enlaces(es):
+        res.append("enlaces [texto|clave] distintos")
+    en, es = ENLACE_RE.sub("", en), ENLACE_RE.sub("", es)
     variantes = lambda s: (len(ABRE_RE.findall(s)), len(CIERRA_RE.findall(s)), s.count("|"))
     if variantes(en) != variantes(es):
         res.append("variantes: en %s, es %s" % (variantes(en), variantes(es)))

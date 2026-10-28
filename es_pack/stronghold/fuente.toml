@@ -1,0 +1,6 @@
+# Stronghold de TaroEld, tal como lo baja Nexus (mods/324); el zip se busca en DATA_DIR.
+zip = "mod_stronghold-324-2-18-1-1777832897.zip"
+sha256 = "de49aed889f489170ee5d1eb0fddec8091a1fa979fb1284c4a2a89d479dd0358"
+etiqueta = "2.18.1"
+rutas = ["scripts", "mod_stronghold"]
+mod_id = "mod_stronghold"

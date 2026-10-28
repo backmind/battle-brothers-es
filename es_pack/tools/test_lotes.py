@@ -68,6 +68,16 @@ def test_cribar_identificadores_de_pantalla():
     assert len(bloques(texto)) == 3
 
 
+def test_cribar_identificadores_con_puntos():
+    # Dynamic Spawns (Reforged) nombra sus unidades "Unit.RF.BanditThug".
+    ids = FIXTURE.replace('en = "Already done"', 'en = "Unit.RF.BanditThug"')
+    texto, n = cribar(ids, set())
+    assert n == 1
+    assert '    // en = "Unit.RF.BanditThug"\n    // identificador con puntos\n' in texto
+    for visible in ("e.g. a sword", "Hand Axe.", "v1.2", "See also: Morale."):
+        assert not lotes.es_identificador(visible)
+
+
 def test_cribar_sin_coincidencias_es_identidad():
     assert cribar(FIXTURE, set()) == (FIXTURE, 0)
 
@@ -166,6 +176,9 @@ def test_grupo_por_contexto():
     assert lotes.grupo(_b("Seance", contexto="activesDefs.push().Name")) == "termino"
     assert lotes.grupo(_b("Join us!", contexto="x.create.m.Screens.push().Options.Text")) == "resto"
     assert lotes.grupo(_b("Cat")) == "resto"
+    # Reforged: ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo = "Tempo"})
+    assert lotes.grupo(_b("Tempo", contexto="::MSU.Table.merge().RF_Tempo")) == "termino"
+    assert lotes.grupo(_b("Gain", contexto="::MSU.Table.merge().RF_Tempo.::UPD.getDescription().Fluff")) == "resto"
 
 
 def test_categoria():
@@ -390,6 +403,26 @@ def test_rechaza_variantes_rotas(entorno):
 
 def test_rechaza_barra_sin_espacios(entorno):
     _rechaza(entorno, _swing("%name% lanza un tajo a su enemigo con {un hacha de mano|un hacha}."))
+
+
+def _formales(en, es):
+    return lotes.problemas_formales(en, es, "    {\n        en = %s\n        es = %s\n    }"
+                                    % (lotes.literal(en), lotes.literal(es)))
+
+
+def test_enlace_anidado_no_es_variante():
+    # Nested Tooltips (Reforged): [texto visible|Concept.X]; la barra no es de variante.
+    en = "Gain [Resolve|Concept.Bravery] and [$ $|Perk+perk_nimble] {a | b}."
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a | b}.") == []
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a|b}.") != []
+
+
+def test_enlace_anidado_conserva_la_clave_y_el_dolar():
+    en = "Gain [Resolve|Concept.Bravery] with [$ $|Perk+perk_nimble]."
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] con [$ $|Perk+perk_nimble].") == []
+    assert _formales(en, "Gana [Resolución|Concept.Resolve] con [$ $|Perk+perk_nimble].") != []
+    assert _formales(en, "Gana Resolución con [$ $|Perk+perk_nimble].") != []
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] con [Ágil|Perk+perk_nimble].") != []
 
 
 def test_rechaza_en_del_base(entorno):
