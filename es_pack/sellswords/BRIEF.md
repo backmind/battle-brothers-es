@@ -43,6 +43,8 @@ Lo que el juego base y Legends ya fijaron y el glosario automático no recoge, p
 | Resolve, Initiative | Resolución, Iniciativa |
 | Armor penetration | penetración de armadura |
 | Morale; Wavering, Breaking, Fleeing | moral; Vacilante, Viniéndose abajo, Huyendo |
+| morale check | prueba de moral |
+| free attack; attack of opportunity | ataque gratuito; ataque de oportunidad (Legends los distingue) |
 | Staggered, Dazed, Stunned, Distracted | Tambaleante, Atontado, Aturdido, Distraído |
 | Bleeding | Sangrando (efecto); sangrado |
 | Zone of Control | Zona de Control |
