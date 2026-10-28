@@ -8,8 +8,8 @@ Uso:
   recoger  si el lote de la API ha terminado, escribe cada NNNN.nut con la respuesta
   directo  cancela el lote de la API y manda cada petición suelta (el doble de
            precio, pero en minutos y no en horas)
-  revisar  segunda pasada contra el inglés sobre el corpus ya fusionado;
-           deja los hallazgos en lotes/revision_N.jsonl
+  revisar [N]  segunda pasada contra el inglés sobre el corpus ya fusionado,
+           en N trozos (2 por defecto); deja los hallazgos en lotes/revision_N.jsonl
 
 La clave sale de ANTHROPIC_API_KEY. Lo devuelto se fusiona después con
 `lotes.py --mod <mod> fusionar N`, que valida cada lote.
@@ -152,12 +152,12 @@ def trozos_corpus(n=2):
     return trozos + [actual]
 
 
-def revisar(client):
-    """Segunda pasada contra el inglés; escribe lotes/revision_N.jsonl."""
+def revisar(client, n=2):
+    """Segunda pasada contra el inglés en n trozos; escribe lotes/revision_N.jsonl."""
     glosario = lotes.GLOSARIO_LEGENDS.read_text(encoding="utf-8")
     system = sistema() + "\n\n# Glosario del mod\n\n" + glosario + "\n\n" + REVISION
     entrada = salida = 0
-    for i, trozo in enumerate(trozos_corpus(), 1):
+    for i, trozo in enumerate(trozos_corpus(n), 1):
         with client.messages.stream(
                 model=MODELO, max_tokens=64000, output_config={"effort": "high"},
                 system=system, messages=[{"role": "user", "content": trozo}]) as stream:
@@ -179,6 +179,8 @@ def main(argv=None):
         argv = argv[2:]
     ordenes = {"coste": coste, "enviar": enviar, "recoger": recoger, "directo": directo,
                "revisar": revisar}
+    if argv[:1] == ["revisar"] and len(argv) == 2 and argv[1].isdigit():
+        return revisar(anthropic.Anthropic(), int(argv[1]))
     if len(argv) != 1 or argv[0] not in ordenes:
         sys.exit(__doc__)
     ordenes[argv[0]](anthropic.Anthropic())
