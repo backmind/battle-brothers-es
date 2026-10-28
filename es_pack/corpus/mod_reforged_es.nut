@@ -3892,12 +3892,12 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Angler
     {
         en = "Angler"
-        es = ""
+        es = "Pescador"
     }
     // context: ::MSU.Table.merge().RF_BattleFervor
     {
         en = "Battle Fervor"
-        es = ""
+        es = "Fervor de batalla"
     }
     // context: ::MSU.Table.merge().RF_BackToBasics
     {
@@ -3907,32 +3907,32 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_CalculatedStrikes
     {
         en = "Calculated Strikes"
-        es = ""
+        es = "Golpes calculados"
     }
     // context: ::MSU.Table.merge().RF_CheapTrick
     {
         en = "Cheap Trick"
-        es = ""
+        es = "Truco sucio"
     }
     // context: ::MSU.Table.merge().RF_Command
     {
         en = "Command"
-        es = ""
+        es = "Mando"
     }
     // context: ::MSU.Table.merge().RF_Skirmisher
     {
         en = "Skirmisher"
-        es = ""
+        es = "Hostigador"
     }
     // context: ::MSU.Table.merge().RF_BearDown
     {
         en = "Bear Down"
-        es = ""
+        es = "Presión implacable"
     }
     // context: ::MSU.Table.merge().RF_BestialVigor
     {
         en = "Bestial Vigor"
-        es = ""
+        es = "Vigor bestial"
     }
     // context: ::MSU.Table.merge().RF_BetweenTheEyes
     {
@@ -3942,27 +3942,27 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_BetweenTheRibs
     {
         en = "Between the Ribs"
-        es = ""
+        es = "Entre las costillas"
     }
     // context: ::MSU.Table.merge().RF_Blitzkrieg
     {
         en = "Blitzkrieg"
-        es = ""
+        es = "Guerra relámpago"
     }
     // context: ::MSU.Table.merge().RF_Bloodlust
     {
         en = "Bloodlust"
-        es = ""
+        es = "Sed de sangre"
     }
     // context: ::MSU.Table.merge().RF_DeathDealer
     {
         en = "Death Dealer"
-        es = ""
+        es = "Sembrador de muerte"
     }
     // context: ::MSU.Table.merge().RF_Bolster
     {
         en = "Bolster"
-        es = ""
+        es = "Reforzar"
     }
     // context: ::MSU.Table.merge().RF_BoneBreaker
     {
@@ -3972,14 +3972,14 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Bully
     {
         en = "Bully"
-        es = ""
+        es = "Matón"
     }
     // en = "Bulwark"
     // en base_es
     // context: ::MSU.Table.merge().RF_Finesse
     {
         en = "Finesse"
-        es = ""
+        es = "Finura"
     }
     // context: ::MSU.Table.merge().RF_Centurion
     {
@@ -3989,62 +3989,62 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Combo
     {
         en = "Combo"
-        es = ""
+        es = "Combo"
     }
     // context: ::MSU.Table.merge().RF_ConcussiveStrikes
     {
         en = "Concussive Strikes"
-        es = ""
+        es = "Golpes conmocionantes"
     }
     // context: ::MSU.Table.merge().RF_Decanus
     {
         en = "Decanus"
-        es = ""
+        es = "Decano"
     }
     // context: ::MSU.Table.merge().RF_Decisive
     {
         en = "Decisive"
-        es = ""
+        es = "Decisivo"
     }
     // context: ::MSU.Table.merge().RF_DeepCuts
     {
         en = "Deep Cuts"
-        es = ""
+        es = "Cortes profundos"
     }
     // context: ::MSU.Table.merge().RF_DeepImpact
     {
         en = "Deep Impact"
-        es = ""
+        es = "Impacto profundo"
     }
     // context: ::MSU.Table.merge().RF_DentArmor
     {
         en = "Dent Armor"
-        es = ""
+        es = "Abollar armadura"
     }
     // context: ::MSU.Table.merge().RF_DiscoveredTalent
     {
         en = "Discovered Talent"
-        es = ""
+        es = "Talento descubierto"
     }
     // context: ::MSU.Table.merge().RF_Dismantle
     {
         en = "Dismantle"
-        es = ""
+        es = "Desmantelar"
     }
     // context: ::MSU.Table.merge().RF_Dismemberment
     {
         en = "Dismemberment"
-        es = ""
+        es = "Desmembramiento"
     }
     // context: ::MSU.Table.merge().RF_DoubleStrike
     {
         en = "Double Strike"
-        es = ""
+        es = "Golpe doble"
     }
     // context: ::MSU.Table.merge().RF_DynamicDuo
     {
         en = "Dynamic Duo"
-        es = ""
+        es = "Dúo dinámico"
     }
     // context: ::MSU.Table.merge().RF_EnGarde
     {
@@ -4054,109 +4054,109 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Entrenched
     {
         en = "Entrenched"
-        es = ""
+        es = "Atrincherado"
     }
     // context: ::MSU.Table.merge().RF_ExploitOpening
     {
         en = "Exploit Opening"
-        es = ""
+        es = "Aprovechar la apertura"
     }
     // context: ::MSU.Table.merge().RF_ExudeConfidence
     {
         en = "Exude Confidence"
-        es = ""
+        es = "Rebosar confianza"
     }
     // context: ::MSU.Table.merge().RF_FailedPotential
     {
         en = "Failed Potential"
-        es = ""
+        es = "Potencial frustrado"
     }
     // context: ::MSU.Table.merge().RF_FamilyPride
     {
         en = "Family Pride"
-        es = ""
+        es = "Orgullo familiar"
     }
     // context: ::MSU.Table.merge().RF_FeralRage
     {
         en = "Feral Rage"
-        es = ""
+        es = "Furia salvaje"
     }
     // context: ::MSU.Table.merge().RF_FlailSpinner
     {
         en = "Flail Spinner"
-        es = ""
+        es = "Giro de mayal"
     }
     // context: ::MSU.Table.merge().RF_FlamingArrows
     {
         en = "Flaming Arrows"
-        es = ""
+        es = "Flechas en llamas"
     }
     // context: ::MSU.Table.merge().RF_FollowUp
     {
         en = "Follow Up"
-        es = ""
+        es = "Seguimiento"
     }
     // context: ::MSU.Table.merge().RF_FormidableApproach
     {
         en = "Formidable Approach"
-        es = ""
+        es = "Avance temible"
     }
     // context: ::MSU.Table.merge().RF_FreshAndFurious
     {
         en = "Fresh and Furious"
-        es = ""
+        es = "Fresco y furioso"
     }
     // context: ::MSU.Table.merge().RF_FromAllSides
     {
         en = "From all Sides"
-        es = ""
+        es = "Desde todos los flancos"
     }
     // context: ::MSU.Table.merge().RF_FruitsOfLabor
     {
         en = "Fruits of Labor"
-        es = ""
+        es = "Frutos del trabajo"
     }
     // context: ::MSU.Table.merge().RF_Ghostlike
     {
         en = "Ghostlike"
-        es = ""
+        es = "Fantasmal"
     }
     // context: ::MSU.Table.merge().RF_HaleAndHearty
     {
         en = "Hale and Hearty"
-        es = ""
+        es = "Sano y fuerte"
     }
     // context: ::MSU.Table.merge().RF_TrickstersPurses
     {
         en = "Trickster's Purses"
-        es = ""
+        es = "Bolsas del embaucador"
     }
     // context: ::MSU.Table.merge().RF_HipShooter
     {
         en = "Hip Shooter"
-        es = ""
+        es = "Tirador desde la caderageneral"
     }
     // context: ::MSU.Table.merge().RF_HoldSteady
     {
         en = "Hold Steady"
-        es = ""
+        es = "Mantenerse firme"
     }
     // context: ::MSU.Table.merge().RF_Hybridization
     {
         en = "Hybridization"
-        es = ""
+        es = "Hibridación"
     }
     // context: ::MSU.Table.merge().RF_Supporter
     {
         en = "Supporter"
-        es = ""
+        es = "Respaldo"
     }
     // en = "Inspiring Presence"
     // en base_es
     // context: ::MSU.Table.merge().RF_IronSights
     {
         en = "Iron Sights"
-        es = ""
+        es = "Miras de hierro"
     }
     // context: ::MSU.Table.merge().RF_Kingfisher
     {
@@ -4166,58 +4166,58 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_KingOfAllWeapons
     {
         en = "King of all Weapons"
-        es = ""
+        es = "Rey de todas las armas"
     }
     // context: ::MSU.Table.merge().RF_Legatus
     {
         en = "Legatus"
-        es = ""
+        es = "Legado"
     }
     // context: ::MSU.Table.merge().RF_Leverage
     {
         en = "Leverage"
-        es = ""
+        es = "Palanca"
     }
     // en = "Line Breaker"
     // en base_es
     // context: ::MSU.Table.merge().RF_Poise
     {
         en = "Poise"
-        es = ""
+        es = "Aplomo"
     }
     // en = "Long Reach"
     // en base_es
     // context: ::MSU.Table.merge().RF_ManOfSteel
     {
         en = "Man of Steel"
-        es = ""
+        es = "Hombre de acero"
     }
     // context: ::MSU.Table.merge().RF_Marksmanship
     {
         en = "Marksmanship"
-        es = ""
+        es = "Puntería"
     }
     // en = "Mauler"
     // en base_es
     // context: ::MSU.Table.merge().RF_Menacing
     {
         en = "Menacing"
-        es = ""
+        es = "Amenazante"
     }
     // context: ::MSU.Table.merge().RF_Mentor
     {
         en = "Mentor"
-        es = ""
+        es = "Mentor"
     }
     // context: ::MSU.Table.merge().RF_NailedIt
     {
         en = "Nailed It"
-        es = ""
+        es = "Clavado"
     }
     // context: ::MSU.Table.merge().RF_OffhandTraining
     {
         en = "Offhand Training"
-        es = ""
+        es = "Entrenamiento de la mano secundaria"
     }
     // context: ::MSU.Table.merge().RF_Opportunist
     {
@@ -4227,12 +4227,12 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_PassingStep
     {
         en = "Passing Step"
-        es = ""
+        es = "Paso cruzado"
     }
     // context: ::MSU.Table.merge().RF_PatternRecognition
     {
         en = "Pattern Recognition"
-        es = ""
+        es = "Reconocimiento de patrones"
     }
     // en = "Phalanx"
     // en base_es
@@ -4251,32 +4251,32 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Rattle
     {
         en = "Rattle"
-        es = ""
+        es = "Zarandear"
     }
     // context: ::MSU.Table.merge().RF_RealizedPotential
     {
         en = "Realized Potential"
-        es = ""
+        es = "Potencial realizado"
     }
     // context: ::MSU.Table.merge().RF_Rebuke
     {
         en = "Rebuke"
-        es = ""
+        es = "Escarmiento"
     }
     // context: ::MSU.Table.merge().RF_RisingStar
     {
         en = "Rising Star"
-        es = ""
+        es = "Estrella en ascenso"
     }
     // context: ::MSU.Table.merge().RF_Sanguinary
     {
         en = "Sanguinary"
-        es = ""
+        es = "Sanguinario"
     }
     // context: ::MSU.Table.merge().RF_SavageStrength
     {
         en = "Savage Strength"
-        es = ""
+        es = "Fuerza salvaje"
     }
     // context: ::MSU.Table.merge().RF_SecondWind
     {
@@ -4286,22 +4286,22 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_ShieldSergeant
     {
         en = "Shield Sergeant"
-        es = ""
+        es = "Sargento de escudos"
     }
     // context: ::MSU.Table.merge().RF_SmallTarget
     {
         en = "Small Target"
-        es = ""
+        es = "Blanco pequeño"
     }
     // context: ::MSU.Table.merge().RF_SoulLink
     {
         en = "Soul Link"
-        es = ""
+        es = "Vínculo de almas"
     }
     // context: ::MSU.Table.merge().RF_SteadyBrace
     {
         en = "Steady Brace"
-        es = ""
+        es = "Apoyo firme"
     }
     // context: ::MSU.Table.merge().RF_StrengthInNumbers
     {
@@ -4311,17 +4311,17 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_SurvivalInstinct
     {
         en = "Survival Instinct"
-        es = ""
+        es = "Instinto de supervivencia"
     }
     // context: ::MSU.Table.merge().RF_SweepingStrikes
     {
         en = "Sweeping Strikes"
-        es = ""
+        es = "Golpes de barrido"
     }
     // context: ::MSU.Table.merge().RF_SwiftStabs
     {
         en = "Swift Stabs"
-        es = ""
+        es = "Puñaladas rápidas"
     }
     // en = "Blade Dancer"
     // en base_es
@@ -4333,34 +4333,34 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_SwordmasterJuggernaut
     {
         en = "Juggernaut"
-        es = ""
+        es = "Arrollador"
     }
     // context: ::MSU.Table.merge().RF_SwordmasterMetzger
     {
         en = "Metzger"
-        es = ""
+        es = "Metzger"
     }
     // context: ::MSU.Table.merge().RF_SwordmasterPrecise
     {
         en = "Precise"
-        es = ""
+        es = "Preciso"
     }
     // en = "Reaper"
     // en base_es
     // context: ::MSU.Table.merge().RF_SwordmasterVersatileSwordsman
     {
         en = "Versatile Swordsman"
-        es = ""
+        es = "Espadachín versátil"
     }
     // context: ::MSU.Table.merge().RF_TargetPractice
     {
         en = "Target Practice"
-        es = ""
+        es = "Práctica de tiro"
     }
     // context: ::MSU.Table.merge().RF_Tempo
     {
         en = "Tempo"
-        es = ""
+        es = "Tempo"
     }
     // context: ::MSU.Table.merge().RF_TerrifyingVisage
     {
@@ -4370,72 +4370,72 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_TheRushOfBattle
     {
         en = "The Rush of Battle"
-        es = ""
+        es = "El fragor de la batalla"
     }
     // context: ::MSU.Table.merge().RF_ThroughTheGaps
     {
         en = "Through the Gaps"
-        es = ""
+        es = "Por las rendijas"
     }
     // context: ::MSU.Table.merge().RF_ThroughTheRanks
     {
         en = "Through the Ranks"
-        es = ""
+        es = "Entre las filas"
     }
     // context: ::MSU.Table.merge().RF_TrickShooter
     {
         en = "Trick Shooter"
-        es = ""
+        es = "Tirador artero"
     }
     // context: ::MSU.Table.merge().RF_TripArtist
     {
         en = "Trip Artist"
-        es = ""
+        es = "Experto en zancadillas"
     }
     // context: ::MSU.Table.merge().RF_Unstoppable
     {
         en = "Unstoppable"
-        es = ""
+        es = "Imparable"
     }
     // context: ::MSU.Table.merge().RF_Retribution
     {
         en = "Retribution"
-        es = ""
+        es = "Represalia"
     }
     // context: ::MSU.Table.merge().RF_VengefulSpite
     {
         en = "Vengeful Spite"
-        es = ""
+        es = "Rencor vengativo"
     }
     // context: ::MSU.Table.merge().RF_Vigilant
     {
         en = "Vigilant"
-        es = ""
+        es = "Vigilante"
     }
     // context: ::MSU.Table.merge().RF_VigorousAssault
     {
         en = "Vigorous Assault"
-        es = ""
+        es = "Asalto vigoroso"
     }
     // context: ::MSU.Table.merge().RF_WeaponMaster
     {
         en = "Weapon Master"
-        es = ""
+        es = "Maestro de armas"
     }
     // context: ::MSU.Table.merge().RF_WearThemDown
     {
         en = "Wear Them Down"
-        es = ""
+        es = "Desgastarlos"
     }
     // context: ::MSU.Table.merge().RF_WearsItWell
     {
         en = "Wears it Well"
-        es = ""
+        es = "Lo lleva bien"
     }
     // context: ::MSU.Table.merge().RF_WhirlingDeath
     {
         en = "Whirling Death"
-        es = ""
+        es = "Torbellino de muerte"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
@@ -8581,7 +8581,7 @@ local pairs = [
     // context: return_item_contract.q.create.create.m.Name
     {
         en = "Return Stolen Item"
-        es = ""
+        es = "Recuperar el objeto robado"
     }
     // context: return_item_contract.q.createScreens.createScreens.option.Text
     {
@@ -9060,7 +9060,7 @@ local pairs = [
     // context: sallet_helmet.q.create.create.m.Name
     {
         en = "Open Faced Sallet Helmet"
-        es = ""
+        es = "Yelmo celada de cara abierta"
     }
     // FILE: mod_reforged\hooks\items\item.nut
     // context: item.q.getTooltip.getTooltip.childrenEntry.blueprints.map().text.::Reforged.Mod.Tooltips.parseString().format()
@@ -9122,13 +9122,13 @@ local pairs = [
     // context: metal_round_shield.q.create.create.m.Name
     {
         en = "Sipar"
-        es = ""
+        es = "Sipar"
     }
     // FILE: mod_reforged\hooks\items\shields\oriental\southern_light_shield.nut
     // context: southern_light_shield.q.create.create.m.Name
     {
         en = "Adarga"
-        es = ""
+        es = "Adarga"
     }
     // FILE: mod_reforged\hooks\items\shields\shield.nut
     // context: shield.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
@@ -10018,7 +10018,7 @@ local pairs = [
     // context: split_shield.q.create.create.m.Name
     {
         en = "Smash Shield"
-        es = ""
+        es = "Destrozar escudo"
     }
     // context: split_shield.q.create.create.m.Description
     {
@@ -10093,7 +10093,7 @@ local pairs = [
     // context: tail_slam_big_skill.q.create.create.m.Name
     {
         en = "Tail Thresh"
-        es = ""
+        es = "Trillar con la cola"
     }
     // context: tail_slam_big_skill.q.create.create.m.Description
     {
@@ -10115,7 +10115,7 @@ local pairs = [
     // context: tail_slam_split_skill.q.create.create.m.Name
     {
         en = "Tail Split"
-        es = ""
+        es = "Dividir con la cola"
     }
     // context: tail_slam_split_skill.q.create.create.m.Description
     {
@@ -10603,7 +10603,7 @@ local pairs = [
     // context: fake_charmed_effect.q.create.create.m.Name
     {
         en = "Enthralled"
-        es = ""
+        es = "Hechizado"
     }
     // context: fake_charmed_effect.q.create.create.m.Description
     {
@@ -10761,7 +10761,7 @@ local pairs = [
     // context: nine_lives_effect.q.create.create.m.Name
     {
         en = "Heightened Reflexes (Nine Lives)"
-        es = ""
+        es = "Reflejos mejorados (Nueve vidas)"
     }
     // FILE: mod_reforged\hooks\skills\effects\possessed_undead_effect.nut
     // context: possessed_undead_effect.q.create.create.m.Description.::Reforged.Mod.Tooltips.parseString()
@@ -10844,7 +10844,7 @@ local pairs = [
     // context: swallowed_whole_effect.q.create.create.m.Name
     {
         en = "Full Belly"
-        es = ""
+        es = "Barriga llena"
     }
     // context: swallowed_whole_effect.q.create.create.m.Description
     {
@@ -11196,7 +11196,7 @@ local pairs = [
     // context: golem_racial.q.create.create.m.Name
     {
         en = "Golem"
-        es = ""
+        es = "Gólem"
     }
     // context: golem_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
     {
@@ -12463,7 +12463,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Rooted.::MSU.Class.BasicTooltip()
     {
         en = "Rooted"
-        es = ""
+        es = "Inmovilizado"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Rooted.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12494,7 +12494,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Perk.::MSU.Class.BasicTooltip()
     {
         en = "Perk"
-        es = ""
+        es = "Ventaja"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Perk.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12504,7 +12504,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StatusEffect.::MSU.Class.BasicTooltip()
     {
         en = "Status Effect"
-        es = ""
+        es = "Efecto de estado"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StatusEffect.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12514,7 +12514,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Injury.::MSU.Class.BasicTooltip()
     {
         en = "Injury"
-        es = ""
+        es = "Lesión"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Injury.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12524,7 +12524,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryTemporary.::MSU.Class.BasicTooltip()
     {
         en = "Temporary Injury"
-        es = ""
+        es = "Lesión temporal"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryTemporary.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12534,7 +12534,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryPermanent.::MSU.Class.BasicTooltip()
     {
         en = "Permanent Injury"
-        es = ""
+        es = "Lesión permanente"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryPermanent.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12544,7 +12544,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryThreshold.::MSU.Class.BasicTooltip()
     {
         en = "Injury Threshold"
-        es = ""
+        es = "Umbral de lesiones"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryThreshold.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12563,7 +12563,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachIgnoreOffensive.::MSU.Class.BasicTooltip()
     {
         en = "Offensive Reach Ignore"
-        es = ""
+        es = "Ignorar envergadura en ataque"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachIgnoreOffensive.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12573,7 +12573,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachIgnoreDefensive.::MSU.Class.BasicTooltip()
     {
         en = "Defensive Reach Ignore"
-        es = ""
+        es = "Ignorar envergadura en defensa"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachIgnoreDefensive.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12590,7 +12590,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachDisadvantage.::MSU.Class.BasicTooltip()
     {
         en = "Reach Disadvantage"
-        es = ""
+        es = "Inferioridad de envergadura"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ReachDisadvantage.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12600,7 +12600,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().PerkTier.::MSU.Class.BasicTooltip()
     {
         en = "Perk Tier"
-        es = ""
+        es = "Nivel de ventaja"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().PerkTier.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12610,7 +12610,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StackMultiplicatively.::MSU.Class.BasicTooltip()
     {
         en = "Stacking Multiplicatively"
-        es = ""
+        es = "Acumulación multiplicativa"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StackMultiplicatively.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12620,7 +12620,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StackAdditively.::MSU.Class.BasicTooltip()
     {
         en = "Stacking Additively"
-        es = ""
+        es = "Acumulación aditiva"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().StackAdditively.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12630,7 +12630,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().CharacterAttribute.::MSU.Class.BasicTooltip()
     {
         en = "Character Attribute"
-        es = ""
+        es = "Atributo"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().CharacterAttribute.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12640,7 +12640,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().BaseAttribute.::MSU.Class.BasicTooltip()
     {
         en = "Base Attribute"
-        es = ""
+        es = "Atributo base"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().BaseAttribute.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12650,7 +12650,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().CurrentAttribute.::MSU.Class.BasicTooltip()
     {
         en = "Current Attribute"
-        es = ""
+        es = "Atributo actual"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().CurrentAttribute.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12660,7 +12660,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Surrounding.::MSU.Class.BasicTooltip()
     {
         en = "Surrounding"
-        es = ""
+        es = "Rodear"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Surrounding.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12670,7 +12670,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().FatigueRecovery.::MSU.Class.BasicTooltip()
     {
         en = "Fatigue Recovery"
-        es = ""
+        es = "Recuperación de Fatigaconcepto"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().FatigueRecovery.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12680,7 +12680,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().AOE.::MSU.Class.BasicTooltip()
     {
         en = "Area of Effect"
-        es = ""
+        es = "Área de efecto"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().AOE.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12690,7 +12690,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Fatality.::MSU.Class.BasicTooltip()
     {
         en = "Fatality"
-        es = ""
+        es = "Golpe fatal"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Fatality.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12700,7 +12700,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Turn.::MSU.Class.BasicTooltip()
     {
         en = "Turn"
-        es = ""
+        es = "Turno"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Turn.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12717,7 +12717,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ZoneOfControl.::MSU.Class.BasicTooltip()
     {
         en = "Zone of Control"
-        es = ""
+        es = "Zona de Control"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().ZoneOfControl.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12727,7 +12727,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().BagSlots.::MSU.Class.BasicTooltip()
     {
         en = "Bag Slots"
-        es = ""
+        es = "Huecos de bolsa"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().BagSlots.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12739,7 +12739,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().HybridWeapon.::MSU.Class.BasicTooltip()
     {
         en = "Hybrid Weapon"
-        es = ""
+        es = "Arma híbrida"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().HybridWeapon.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12749,7 +12749,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Trait.::MSU.Class.BasicTooltip()
     {
         en = "Trait"
-        es = ""
+        es = "Rasgo"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Trait.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
@@ -12819,7 +12819,7 @@ local pairs = [
     // context: ::Reforged.Name
     {
         en = "Reforged Mod"
-        es = ""
+        es = "Reforged Mod"
     }
     // context: ::Reforged.DebugFlag.AI
     {
@@ -12849,7 +12849,7 @@ local pairs = [
     // context: ::Reforged.Assets.Name
     {
         en = "Reforged Mod Assets"
-        es = ""
+        es = "Reforged Mod Assets"
     }
     // FILE: scripts\ai\tactical\behaviors\ai_rf_cover_ally.nut
     // context: ai_rf_cover_ally.::inherit().onExecute.logString
@@ -12948,7 +12948,7 @@ local pairs = [
     // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.m.Name
     {
         en = "Guard's Repel"
-        es = ""
+        es = "Repeler del guardia"
     }
     // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
@@ -13506,7 +13506,7 @@ local pairs = [
     // context: rf_dodge_potion_item.::inherit().create.m.Name
     {
         en = "Phantom Draught"
-        es = ""
+        es = "Brebaje fantasma"
     }
     // context: rf_dodge_potion_item.::inherit().create.m.Description
     {
@@ -13521,7 +13521,7 @@ local pairs = [
     // context: rf_warmth_potion_item.::inherit().create.m.Name
     {
         en = "Fireblood Tonic"
-        es = ""
+        es = "Tónico de sangre de fuego"
     }
     // context: rf_warmth_potion_item.::inherit().create.m.Description
     {
@@ -13537,7 +13537,7 @@ local pairs = [
     // context: rf_breastplate.::inherit().create.m.Name
     {
         en = "Breastplate"
-        es = ""
+        es = "Coraza"
     }
     // context: rf_breastplate.::inherit().create.m.Description
     {
@@ -13559,7 +13559,7 @@ local pairs = [
     // context: rf_breastplate_harness.::inherit().create.m.Name
     {
         en = "Breastplate Harness"
-        es = ""
+        es = "Arnés de coraza"
     }
     // context: rf_breastplate_harness.::inherit().create.m.Description
     {
@@ -13570,7 +13570,7 @@ local pairs = [
     // context: rf_brigandine_armor.::inherit().create.m.Name
     {
         en = "Brigandine Armor"
-        es = ""
+        es = "Brigantina"
     }
     // context: rf_brigandine_armor.::inherit().create.m.Description
     {
@@ -13581,7 +13581,7 @@ local pairs = [
     // context: rf_brigandine_harness.::inherit().create.m.Name
     {
         en = "Brigandine Harness"
-        es = ""
+        es = "Arnés de brigantina"
     }
     // context: rf_brigandine_harness.::inherit().create.m.Description
     {
@@ -13592,7 +13592,7 @@ local pairs = [
     // context: rf_brigandine_shirt.::inherit().create.m.Name
     {
         en = "Brigandine Shirt"
-        es = ""
+        es = "Camisa de brigantina"
     }
     // context: rf_brigandine_shirt.::inherit().create.m.Description
     {
@@ -13603,19 +13603,19 @@ local pairs = [
     // context: rf_draugr_crude_metal_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Crude Metal Armor"
-        es = ""
+        es = "Armadura de metal tosca de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_decorated_metal_armor.nut
     // context: rf_draugr_decorated_metal_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Decorated Metal Armor"
-        es = ""
+        es = "Armadura de metal decorada de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_fur_mantle.nut
     // context: rf_draugr_fur_mantle.::inherit().create.m.Name
     {
         en = "Barrowkin Fur Mantle"
-        es = ""
+        es = "Manto de piel de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_hide_and_bones_shirt.nut
     // context: rf_draugr_hide_and_bones_shirt.::inherit().create.m.Name
@@ -13644,31 +13644,31 @@ local pairs = [
     // context: rf_draugr_leather_wraps.::inherit().create.m.Name
     {
         en = "Barrowkin Leather Wraps"
-        es = ""
+        es = "Retazos de cuero de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_metal_armor.nut
     // context: rf_draugr_metal_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Metal Armor"
-        es = ""
+        es = "Armadura de metal de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_pauldron_armor.nut
     // context: rf_draugr_pauldron_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Pauldron"
-        es = ""
+        es = "Espaldar de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_pauldron_fur_armor.nut
     // context: rf_draugr_pauldron_fur_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Pauldron with Fur"
-        es = ""
+        es = "Espaldar con piel de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_runic_metal_armor.nut
     // context: rf_draugr_runic_metal_armor.::inherit().create.m.Name
     {
         en = "Barrowkin Runic Metal Armor"
-        es = ""
+        es = "Armadura de metal rúnica de túmulo"
     }
     // context: rf_draugr_runic_metal_armor.::inherit().create.m.Description
     {
@@ -13691,13 +13691,13 @@ local pairs = [
     // context: rf_draugr_skull_mantle.::inherit().create.m.Name
     {
         en = "Barrowkin Skull Mantle"
-        es = ""
+        es = "Manto de calaveras de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_skull_wraps.nut
     // context: rf_draugr_skull_wraps.::inherit().create.m.Name
     {
         en = "Barrowkin Skull Wraps"
-        es = ""
+        es = "Retazos con calaveras de túmulo"
     }
     // FILE: scripts\items\armor\rf_draugr\rf_draugr_white_bear_fur_mantle.nut
     // context: rf_draugr_white_bear_fur_mantle.::inherit().create.m.Name
@@ -13709,13 +13709,13 @@ local pairs = [
     // context: rf_draugr_wolf_fur_mantle.::inherit().create.m.Name
     {
         en = "Barrowkin Wolf Fur Mantle"
-        es = ""
+        es = "Manto de piel de lobo de túmulo"
     }
     // FILE: scripts\items\armor\rf_foreign_plate_harness.nut
     // context: rf_foreign_plate_harness.::inherit().create.m.Name
     {
         en = "Foreign Plate Harness"
-        es = ""
+        es = "Arnés con placas extranjero"
     }
     // context: rf_foreign_plate_harness.::inherit().create.m.Description
     {
@@ -13726,7 +13726,7 @@ local pairs = [
     // context: rf_heavy_plate_harness.::inherit().create.m.Name
     {
         en = "Heavy Plate Harness"
-        es = ""
+        es = "Arnés con placas pesado"
     }
     // context: rf_heavy_plate_harness.::inherit().create.m.Description
     {
@@ -13737,7 +13737,7 @@ local pairs = [
     // context: rf_kastenbrust_plate_harness.::inherit().create.m.Name
     {
         en = "Kastenbrust Plate Harness"
-        es = ""
+        es = "Arnés con placas Kastenbrust"
     }
     // context: rf_kastenbrust_plate_harness.::inherit().create.m.Description
     {
@@ -13748,7 +13748,7 @@ local pairs = [
     // context: rf_reinforced_footman_armor.::inherit().create.m.Name
     {
         en = "Reinforced Footman Armor"
-        es = ""
+        es = "Armadura de soldado a pie reforzada"
     }
     // context: rf_reinforced_footman_armor.::inherit().create.m.Description
     {
@@ -13759,7 +13759,7 @@ local pairs = [
     // context: rf_vampire_lord_armor.::inherit().create.m.Name
     {
         en = "Necrosavant Lord Chestpiece"
-        es = ""
+        es = "Peto del señor necrosavante"
     }
     // context: rf_vampire_lord_armor.::inherit().create.m.Description
     {
@@ -13770,7 +13770,7 @@ local pairs = [
     // context: rf_heraldic_cape_upgrade.::inherit().create.m.Name
     {
         en = "Heraldic Cape"
-        es = ""
+        es = "Capa heráldica"
     }
     // context: rf_heraldic_cape_upgrade.::inherit().create.m.Description
     {
@@ -13792,7 +13792,7 @@ local pairs = [
     // context: rf_closed_bascinet.::inherit().create.m.Name
     {
         en = "Closed Bascinet with Mail"
-        es = ""
+        es = "Bascinete cerrado con malla"
     }
     // context: rf_closed_bascinet.::inherit().create.m.Description
     {
@@ -13803,7 +13803,7 @@ local pairs = [
     // context: rf_conical_billed_helmet.::inherit().create.m.Name
     {
         en = "Conical Billed Helmet"
-        es = ""
+        es = "Yelmo cónico con pico"
     }
     // context: rf_conical_billed_helmet.::inherit().create.m.Description
     {
@@ -13814,7 +13814,7 @@ local pairs = [
     // context: rf_draugr_antler_headband.::inherit().create.m.Name
     {
         en = "Barrowkin Antler Headband"
-        es = ""
+        es = "Diadema de astas de túmulo"
     }
     // context: rf_draugr_antler_headband.::inherit().create.m.Description
     {
@@ -13825,7 +13825,7 @@ local pairs = [
     // context: rf_draugr_antler_helmet.::inherit().create.m.Name
     {
         en = "Barrowkin Antler Helmet"
-        es = ""
+        es = "Yelmo de astas de túmulo"
     }
     // context: rf_draugr_antler_helmet.::inherit().create.m.Description
     {
@@ -13836,7 +13836,7 @@ local pairs = [
     // context: rf_draugr_claw_headband.::inherit().create.m.Name
     {
         en = "Barrowkin Claw Headband"
-        es = ""
+        es = "Diadema de garras de túmulo"
     }
     // context: rf_draugr_claw_headband.::inherit().create.m.Description
     {
@@ -13847,7 +13847,7 @@ local pairs = [
     // context: rf_draugr_decorated_nasal_helmet.::inherit().create.m.Name
     {
         en = "Barrowkin Decorated Nasal Helmet"
-        es = ""
+        es = "Yelmo nasal decorado de túmulo"
     }
     // context: rf_draugr_decorated_nasal_helmet.::inherit().create.m.Description
     {
@@ -13858,37 +13858,37 @@ local pairs = [
     // context: rf_draugr_dentated_headband.::inherit().create.m.Name
     {
         en = "Barrowkin Dentated Headband"
-        es = ""
+        es = "Diadema dentada de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_headband.nut
     // context: rf_draugr_headband.::inherit().create.m.Name
     {
         en = "Barrowkin Headband"
-        es = ""
+        es = "Diadema de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_headwrap.nut
     // context: rf_draugr_headwrap.::inherit().create.m.Name
     {
         en = "Barrowkin Headwrap"
-        es = ""
+        es = "Turbante de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_heavy_horned_helmet.nut
     // context: rf_draugr_heavy_horned_helmet.::inherit().create.m.Name
     {
         en = "Barrowkin Heavy Horned Helmet"
-        es = ""
+        es = "Yelmo con cuernos pesado de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_horned_helmet.nut
     // context: rf_draugr_horned_helmet.::inherit().create.m.Name
     {
         en = "Barrowkin Horned Helmet"
-        es = ""
+        es = "Yelmo con cuernos de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_light_horned_helmet.nut
     // context: rf_draugr_light_horned_helmet.::inherit().create.m.Name
     {
         en = "Barrowkin Light Horned Helmet"
-        es = ""
+        es = "Yelmo con cuernos ligero de túmulo"
     }
     // context: rf_draugr_light_horned_helmet.::inherit().create.m.Description
     {
@@ -13899,13 +13899,13 @@ local pairs = [
     // context: rf_draugr_ritual_headpiece.::inherit().create.m.Name
     {
         en = "Barrowkin Ritual Headpiece"
-        es = ""
+        es = "Tocado ritual de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_skull_headdress.nut
     // context: rf_draugr_skull_headdress.::inherit().create.m.Name
     {
         en = "Barrowkin Skull Headdress"
-        es = ""
+        es = "Tocado de calavera de túmulo"
     }
     // context: rf_draugr_skull_headdress.::inherit().create.m.Description
     {
@@ -13916,13 +13916,13 @@ local pairs = [
     // context: rf_draugr_white_bear_headpiece.::inherit().create.m.Name
     {
         en = "Barrowkin White Bear Headpiece"
-        es = ""
+        es = "Cabeza de oso blanco de túmulo"
     }
     // FILE: scripts\items\helmets\rf_draugr\rf_draugr_wolf_headpiece.nut
     // context: rf_draugr_wolf_headpiece.::inherit().create.m.Name
     {
         en = "Barrowkin Wolf Headpiece"
-        es = ""
+        es = "Cabeza de lobo de túmulo"
     }
     // FILE: scripts\items\helmets\rf_great_helm.nut
     // context: rf_great_helm.::inherit().create.m.Name
@@ -13939,14 +13939,14 @@ local pairs = [
     // context: rf_greatsword_helm.::inherit().create.m.Name
     {
         en = "Duelist's  Helmet"
-        es = ""
+        es = "Yelmo de duelista"
     }
     // en = "helmet"
     // FILE: scripts\items\helmets\rf_half_closed_sallet.nut
     // context: rf_half_closed_sallet.::inherit().create.m.Name
     {
         en = "Half Closed Sallet"
-        es = ""
+        es = "Celada semicerrada"
     }
     // context: rf_half_closed_sallet.::inherit().create.m.Description
     {
@@ -13979,7 +13979,7 @@ local pairs = [
     // context: rf_hounskull_bascinet_with_mail.::inherit().create.m.Name
     {
         en = "Hounskull Bascinet with Mail"
-        es = ""
+        es = "Bascinete de hocico de perro con malla"
     }
     // context: rf_hounskull_bascinet_with_mail.::inherit().create.m.Description
     {
@@ -13990,7 +13990,7 @@ local pairs = [
     // context: rf_padded_conical_billed_helmet.::inherit().create.m.Name
     {
         en = "Padded Conical Billed Helmet"
-        es = ""
+        es = "Yelmo cónico con pico acolchado"
     }
     // context: rf_padded_conical_billed_helmet.::inherit().create.m.Description
     {
@@ -14001,7 +14001,7 @@ local pairs = [
     // context: rf_padded_sallet_helmet.::inherit().create.m.Name
     {
         en = "Padded Sallet Helmet"
-        es = ""
+        es = "Yelmo celada acolchado"
     }
     // context: rf_padded_sallet_helmet.::inherit().create.m.Description
     {
@@ -14012,7 +14012,7 @@ local pairs = [
     // context: rf_padded_scale_helmet.::inherit().create.m.Name
     {
         en = "Padded Scale Helmet"
-        es = ""
+        es = "Yelmo de escamas acolchado"
     }
     // context: rf_padded_scale_helmet.::inherit().create.m.Description
     {
@@ -14023,7 +14023,7 @@ local pairs = [
     // context: rf_padded_skull_cap.::inherit().create.m.Name
     {
         en = "Padded Skull Cap"
-        es = ""
+        es = "Casquete acolchado"
     }
     // context: rf_padded_skull_cap.::inherit().create.m.Description
     {
@@ -14053,7 +14053,7 @@ local pairs = [
     // context: rf_sallet_helmet_with_bevor.::inherit().create.m.Name
     {
         en = "Sallet Helmet with Bevor"
-        es = ""
+        es = "Yelmo celada con babera"
     }
     // context: rf_sallet_helmet_with_bevor.::inherit().create.m.Description
     {
@@ -14064,7 +14064,7 @@ local pairs = [
     // context: rf_sallet_helmet_with_mail.::inherit().create.m.Name
     {
         en = "Sallet Helmet with Mail"
-        es = ""
+        es = "Yelmo celada con malla"
     }
     // context: rf_sallet_helmet_with_mail.::inherit().create.m.Description
     {
@@ -14075,7 +14075,7 @@ local pairs = [
     // context: rf_scale_helmet.::inherit().create.m.Name
     {
         en = "Scale Helmet"
-        es = ""
+        es = "Yelmo de escamas"
     }
     // context: rf_scale_helmet.::inherit().create.m.Description
     {
@@ -14097,7 +14097,7 @@ local pairs = [
     // context: rf_skull_cap_with_mail.::inherit().create.m.Name
     {
         en = "Skull Cap with Mail"
-        es = ""
+        es = "Casquete con malla"
     }
     // context: rf_skull_cap_with_mail.::inherit().create.m.Description
     {
@@ -14108,7 +14108,7 @@ local pairs = [
     // context: rf_skull_cap_with_rondels.::inherit().create.m.Name
     {
         en = "Skull Cap with Rondels"
-        es = ""
+        es = "Casquete con rodelas"
     }
     // context: rf_skull_cap_with_rondels.::inherit().create.m.Description
     {
@@ -14119,7 +14119,7 @@ local pairs = [
     // context: rf_snubnose_bascinet_with_mail.::inherit().create.m.Name
     {
         en = "Snubnose Bascinet with Mail"
-        es = ""
+        es = "Bascinete chato con malla"
     }
     // context: rf_snubnose_bascinet_with_mail.::inherit().create.m.Description
     {
@@ -14130,7 +14130,7 @@ local pairs = [
     // context: rf_vampire_lord_helmet.::inherit().create.m.Name
     {
         en = "Necrosavant Lord Crown"
-        es = ""
+        es = "Corona del señor necrosavante"
     }
     // context: rf_vampire_lord_helmet.::inherit().create.m.Description
     {
@@ -14141,7 +14141,7 @@ local pairs = [
     // context: rf_visored_bascinet.::inherit().create.m.Name
     {
         en = "Visored Bascinet"
-        es = ""
+        es = "Bascinete con visor"
     }
     // context: rf_visored_bascinet.::inherit().create.m.Description
     {
@@ -14152,7 +14152,7 @@ local pairs = [
     // context: rf_geist_tear_item.::inherit().create.m.Name
     {
         en = "Geist Tear"
-        es = ""
+        es = "Lágrima de geist"
     }
     // context: rf_geist_tear_item.::inherit().create.m.Description
     {
@@ -14163,7 +14163,7 @@ local pairs = [
     // context: rf_hollenhund_bones_item.::inherit().create.m.Name
     {
         en = "Hollenhund Bones"
-        es = ""
+        es = "Huesos de hollenhund"
     }
     // context: rf_hollenhund_bones_item.::inherit().create.m.Description
     {
@@ -14177,7 +14177,7 @@ local pairs = [
     // context: rf_banshee_potion_item.::inherit().create.m.Name
     {
         en = "Potion of Serenity"
-        es = ""
+        es = "Poción de serenidad"
     }
     // context: rf_banshee_potion_item.::inherit().create.m.Description
     {
@@ -14190,7 +14190,7 @@ local pairs = [
     // context: rf_draugr_round_shield.create.m.Name
     {
         en = "Barrowkin Round Shield"
-        es = ""
+        es = "Escudo redondo de túmulo"
     }
     // context: rf_draugr_round_shield.create.m.Description
     {
@@ -14201,7 +14201,7 @@ local pairs = [
     // context: rf_grave_chill_bomb_item.::inherit().create.m.Name
     {
         en = "Gravedust Pot"
-        es = ""
+        es = "Olla de polvo de tumba"
     }
     // context: rf_grave_chill_bomb_item.::inherit().create.m.Description
     {
@@ -14216,7 +14216,7 @@ local pairs = [
     // context: rf_orc_mace_2h.::inherit().create.m.Name
     {
         en = "Skull Crusher"
-        es = ""
+        es = "Aplastacráneos"
     }
     // context: rf_orc_mace_2h.::inherit().create.m.Description
     {
@@ -14293,7 +14293,7 @@ local pairs = [
     // context: rf_battle_axe.::inherit().create.m.Name
     {
         en = "Battle Axe"
-        es = ""
+        es = "Hacha de batalla"
     }
     // context: rf_battle_axe.::inherit().create.m.Description
     {
@@ -14304,7 +14304,7 @@ local pairs = [
     // context: rf_draugr_axe.::inherit().create.m.Name
     {
         en = "Barrowkin Axe"
-        es = ""
+        es = "Hacha de túmulo"
     }
     // context: rf_draugr_axe.::inherit().create.m.Description
     {
@@ -14315,7 +14315,7 @@ local pairs = [
     // context: rf_draugr_battle_axe.::inherit().create.m.Name
     {
         en = "Barrowkin Battle Axe"
-        es = ""
+        es = "Hacha de batalla de túmulo"
     }
     // context: rf_draugr_battle_axe.::inherit().create.m.Description
     {
@@ -14326,7 +14326,7 @@ local pairs = [
     // context: rf_draugr_cleaver.::inherit().create.m.Name
     {
         en = "Barrowkin Cleaver"
-        es = ""
+        es = "Cuchilla de túmulo"
     }
     // context: rf_draugr_cleaver.::inherit().create.m.Description
     {
@@ -14337,7 +14337,7 @@ local pairs = [
     // context: rf_draugr_greataxe.::inherit().create.m.Name
     {
         en = "Barrowkin Greataxe"
-        es = ""
+        es = "Gran hacha de túmulo"
     }
     // context: rf_draugr_greataxe.::inherit().create.m.Description
     {
@@ -14348,7 +14348,7 @@ local pairs = [
     // context: rf_draugr_shaman_staff.::inherit().create.m.Name
     {
         en = "Barrow Seer's Staff"
-        es = ""
+        es = "Bastón del vidente del túmulo"
     }
     // context: rf_draugr_shaman_staff.::inherit().create.m.Description
     {
@@ -14359,7 +14359,7 @@ local pairs = [
     // context: rf_draugr_sword.::inherit().create.m.Name
     {
         en = "Ancestral Sword"
-        es = ""
+        es = "Espada ancestral"
     }
     // context: rf_draugr_sword.::inherit().create.m.Description
     {
@@ -14370,7 +14370,7 @@ local pairs = [
     // context: rf_draugr_voulge.::inherit().create.m.Name
     {
         en = "Barrowkin Long Blade"
-        es = ""
+        es = "Hoja larga de túmulo"
     }
     // context: rf_draugr_voulge.::inherit().create.m.Description
     {
@@ -14418,7 +14418,7 @@ local pairs = [
     // context: rf_poleaxe.::inherit().create.m.Name
     {
         en = "Poleaxe"
-        es = ""
+        es = "Hacha de armas"
     }
     // context: rf_poleaxe.::inherit().create.m.Description
     {
@@ -14431,7 +14431,7 @@ local pairs = [
     // context: rf_poleflail.::inherit().create.m.Name
     {
         en = "Poleflail"
-        es = ""
+        es = "Mayal de asta"
     }
     // context: rf_poleflail.::inherit().create.m.Description
     {
@@ -14442,7 +14442,7 @@ local pairs = [
     // context: rf_reinforced_wooden_poleflail.::inherit().create.m.Name
     {
         en = "Reinforced Wooden Poleflail"
-        es = ""
+        es = "Mayal de asta de madera reforzado"
     }
     // context: rf_reinforced_wooden_poleflail.::inherit().create.m.Description
     {
@@ -14464,7 +14464,7 @@ local pairs = [
     // context: rf_two_handed_falchion.::inherit().create.m.Name
     {
         en = "Two-Handed Falchion"
-        es = ""
+        es = "Bracamarte a dos manos"
     }
     // context: rf_two_handed_falchion.::inherit().create.m.Description
     {
@@ -14484,19 +14484,19 @@ local pairs = [
     // context: pgc_rf_exclusive_1.::inherit().create.m.Name
     {
         en = "Exclusive"
-        es = ""
+        es = "Exclusivo"
     }
     // FILE: scripts\mods\mod_reforged\perk_group_collections\pgc_rf_fighting_style.nut
     // context: pgc_rf_fighting_style.::inherit().create.m.Name
     {
         en = "Fighting Style"
-        es = ""
+        es = "Estilo de combate"
     }
     // FILE: scripts\mods\mod_reforged\perk_group_collections\pgc_rf_shared_1.nut
     // context: pgc_rf_shared_1.::inherit().create.m.Name
     {
         en = "Shared"
-        es = ""
+        es = "Compartido"
     }
     // FILE: scripts\mods\mod_reforged\perk_group_collections\pgc_rf_weapon.nut
     // context: pgc_rf_weapon.::inherit().create.m.Name
@@ -14523,13 +14523,13 @@ local pairs = [
     // context: pg_rf_knave.::inherit().create.m.Name
     {
         en = "Knave"
-        es = ""
+        es = "Bribón"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_laborer.nut
     // context: pg_rf_laborer.::inherit().create.m.Name
     {
         en = "Laborer"
-        es = ""
+        es = "Jornalero"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_light_armor.nut
     // en = "Light Armor"
@@ -14541,13 +14541,13 @@ local pairs = [
     // context: pg_rf_pauper.::inherit().create.m.Name
     {
         en = "Pauper"
-        es = ""
+        es = "Indigente"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_power.nut
     // context: pg_rf_power.::inherit().create.m.Name
     {
         en = "Powerful Strikes"
-        es = ""
+        es = "Golpes poderosos"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_raider.nut
     // en = "Raider"
@@ -14556,25 +14556,25 @@ local pairs = [
     // context: pg_rf_ranged.::inherit().create.m.Name
     {
         en = "Ranged Combat"
-        es = ""
+        es = "Combate a distancia"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_soldier.nut
     // context: pg_rf_soldier.::inherit().create.m.Name
     {
         en = "Soldier"
-        es = ""
+        es = "Soldado"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_swift.nut
     // context: pg_rf_swift.::inherit().create.m.Name
     {
         en = "Swift Strikes"
-        es = ""
+        es = "Golpes rápidos"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_tactician.nut
     // context: pg_rf_tactician.::inherit().create.m.Name
     {
         en = "Tactician"
-        es = ""
+        es = "Táctico"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_throwing.nut
     // context: pg_rf_throwing.::inherit().create.m.Name
@@ -14589,7 +14589,7 @@ local pairs = [
     // context: pg_rf_trained.::inherit().create.m.Name
     {
         en = "Trained"
-        es = ""
+        es = "Entrenado"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_trapper.nut
     // en = "Trapper"
@@ -14604,13 +14604,13 @@ local pairs = [
     // context: pg_rf_vigorous.::inherit().create.m.Name
     {
         en = "Vigorous"
-        es = ""
+        es = "Vigoroso"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\pg_rf_wildling.nut
     // context: pg_rf_wildling.::inherit().create.m.Name
     {
         en = "Wildling"
-        es = ""
+        es = "Salvaje"
     }
     // FILE: scripts\mods\mod_reforged\perk_groups\special\pg_special_rf_back_to_basics.nut
     // context: pg_special_rf_back_to_basics.::inherit().create.m.Name
@@ -14628,7 +14628,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario.::inherit().create.m.Name
     {
         en = "Reforged - Old Swordmaster"
-        es = ""
+        es = "Reforged - Viejo maestro espadachín"
     }
     // context: rf_old_swordmaster_scenario.::inherit().create.m.Description
     {
@@ -14648,7 +14648,7 @@ local pairs = [
     // context: rf_random_solo.create.m.Name
     {
         en = "Reforged - Random Solo"
-        es = ""
+        es = "Reforged - Solitario aleatorio"
     }
     // context: rf_random_solo.create.m.Description
     {
@@ -14664,7 +14664,7 @@ local pairs = [
     // context: rf_random_trio.create.m.Name
     {
         en = "Reforged - Random Trio"
-        es = ""
+        es = "Reforged - Trío aleatorio"
     }
     // context: rf_random_trio.create.m.Description
     {
@@ -14677,7 +14677,7 @@ local pairs = [
     // context: rf_adjust_dented_armor_ally_skill.::inherit().create.m.Name
     {
         en = "Adjust Ally's Dented Armor"
-        es = ""
+        es = "Ajustar la armadura abollada de un aliado"
     }
     // context: rf_adjust_dented_armor_ally_skill.::inherit().create.m.Description
     {
@@ -14693,7 +14693,7 @@ local pairs = [
     // context: rf_adjust_dented_armor_skill.::inherit().create.m.Name
     {
         en = "Adjust Dented Armor"
-        es = ""
+        es = "Ajustar armadura abollada"
     }
     // context: rf_adjust_dented_armor_skill.::inherit().create.m.Description
     {
@@ -14704,7 +14704,7 @@ local pairs = [
     // context: rf_ancestral_summons_skill.create.m.Name
     {
         en = "Ancestral Summons"
-        es = ""
+        es = "Llamada ancestral"
     }
     // context: rf_ancestral_summons_skill.create.m.Description
     {
@@ -14732,7 +14732,7 @@ local pairs = [
     // context: rf_arrow_to_the_knee_skill.::inherit().create.m.Name
     {
         en = "Arrow to the Knee"
-        es = ""
+        es = "Flechazo en la rodilla"
     }
     // context: rf_arrow_to_the_knee_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -14748,7 +14748,7 @@ local pairs = [
     // context: rf_bearded_blade_skill.::inherit().create.m.Name
     {
         en = "Bearded Blade"
-        es = ""
+        es = "Hoja barbada"
     }
     // context: rf_bearded_blade_skill.::inherit().create.m.Description
     {
@@ -14868,7 +14868,7 @@ local pairs = [
     // context: rf_cleaving_split_skill.::inherit().create.m.Name
     {
         en = "Cleaving Split"
-        es = ""
+        es = "Dividir con cuchilla"
     }
     // en = "A wide-swinging overhead attack performed for maximum reach rather than force that can hit two tiles in a straight line."
     // en base_es
@@ -14890,7 +14890,7 @@ local pairs = [
     // context: rf_cleaving_swing_skill.::inherit().create.m.Name
     {
         en = "Cleaving Swing"
-        es = ""
+        es = "Corte amplio con cuchilla"
     }
     // en = "Swinging the weapon in a wide arc that hits three adjacent tiles in counter-clockwise order. Be careful around your own men unless you want to relieve your payroll!"
     // en base_es
@@ -14941,7 +14941,7 @@ local pairs = [
     // context: rf_cover_ally_skill.::inherit().create.m.Name
     {
         en = "Cover Ally"
-        es = ""
+        es = "Cubrir a un aliado"
     }
     // context: rf_cover_ally_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15025,7 +15025,7 @@ local pairs = [
     // context: rf_dynamic_duo_select_partner_skill.::inherit().create.m.Name
     {
         en = "Select Partner"
-        es = ""
+        es = "Elegir compañero"
     }
     // context: rf_dynamic_duo_select_partner_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15046,7 +15046,7 @@ local pairs = [
     // context: rf_dynamic_duo_shuffle_skill.::inherit().create.m.Name
     {
         en = "Shuffle"
-        es = ""
+        es = "Intercambio"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15130,7 +15130,7 @@ local pairs = [
     // context: rf_en_garde_toggle_skill.::inherit().create.m.Name
     {
         en = "Toggle En Garde"
-        es = ""
+        es = "Alternar En guardia"
     }
     // context: rf_en_garde_toggle_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15155,7 +15155,7 @@ local pairs = [
     // context: rf_encourage_skill.::inherit().create.m.Name
     {
         en = "Encourage"
-        es = ""
+        es = "Alentar"
     }
     // context: rf_encourage_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15183,7 +15183,7 @@ local pairs = [
     // context: rf_ethereal_bite_skill.::inherit().create.m.Name
     {
         en = "Ethereal Bite"
-        es = ""
+        es = "Mordisco etéreo"
     }
     // context: rf_ethereal_bite_skill.::inherit().create.m.Description
     {
@@ -15201,7 +15201,7 @@ local pairs = [
     // context: rf_flaming_arrows_skill.::inherit().create.m.Name
     {
         en = "Flaming Arrow"
-        es = ""
+        es = "Flecha en llamas"
     }
     // context: rf_flaming_arrows_skill.::inherit().create.m.Description
     {
@@ -15251,7 +15251,7 @@ local pairs = [
     // context: rf_gain_ground_skill.::inherit().create.m.Name
     {
         en = "Gain Ground"
-        es = ""
+        es = "Ganar terreno"
     }
     // context: rf_gain_ground_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15308,7 +15308,7 @@ local pairs = [
     // context: rf_great_cleave_skill.::inherit().create.m.Name
     {
         en = "Great Cleave"
-        es = ""
+        es = "Gran tajo"
     }
     // FILE: scripts\skills\actives\rf_halberd_impale_skill.nut
     // context: rf_halberd_impale_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
@@ -15322,13 +15322,13 @@ local pairs = [
     // context: rf_halberd_sunder_skill.::inherit().create.m.Name
     {
         en = "Sunder"
-        es = ""
+        es = "Hendir"
     }
     // FILE: scripts\skills\actives\rf_heavy_cleave_skill.nut
     // context: rf_heavy_cleave_skill.::inherit().create.m.Name
     {
         en = "Heavy Cleave"
-        es = ""
+        es = "Tajo pesado"
     }
     // context: rf_heavy_cleave_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15387,7 +15387,7 @@ local pairs = [
     // context: rf_hook_shield_skill.::inherit().create.m.Name
     {
         en = "Hook Shield"
-        es = ""
+        es = "Enganchar escudo"
     }
     // context: rf_hook_shield_skill.::inherit().create.m.Description
     {
@@ -15437,7 +15437,7 @@ local pairs = [
     // context: rf_line_breaker_onslaught_skill.::inherit().create.m.Name
     {
         en = "Line Breaker (Onslaught)"
-        es = ""
+        es = "Rompelíneas (Embestida)"
     }
     // FILE: scripts\skills\actives\rf_line_breaker_skill.nut
     // context: rf_line_breaker_skill.::inherit().create.m.Description
@@ -15449,7 +15449,7 @@ local pairs = [
     // context: rf_move_under_cover_skill.::inherit().create.m.Name
     {
         en = "Move Under Cover"
-        es = ""
+        es = "Avanzar a cubierto"
     }
     // context: rf_move_under_cover_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15460,7 +15460,7 @@ local pairs = [
     // context: rf_net_pull_skill.::inherit().create.m.Name
     {
         en = "Net Pull"
-        es = ""
+        es = "Tirar de la red"
     }
     // context: rf_net_pull_skill.::inherit().create.m.Description
     {
@@ -15567,7 +15567,7 @@ local pairs = [
     // context: rf_pocket_sand_skill.::inherit().create.m.Name
     {
         en = "Throw Pocket Sand"
-        es = ""
+        es = "Lanzar arena de bolsillo"
     }
     // context: rf_pocket_sand_skill.::inherit().getTooltip.ret.push().text
     {
@@ -15614,7 +15614,7 @@ local pairs = [
     // context: rf_sanguine_curse_skill.::inherit().create.m.Name
     {
         en = "Sanguine Curse"
-        es = ""
+        es = "Maldición sanguínea"
     }
     // context: rf_sanguine_curse_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -15680,7 +15680,7 @@ local pairs = [
     // context: rf_sling_item_dummy_skill.::inherit().create.m.Name
     {
         en = "Sling Item"
-        es = ""
+        es = "Lanzar objeto con honda"
     }
     // context: rf_sling_item_dummy_skill.::inherit().create.m.Description
     {
@@ -15712,7 +15712,7 @@ local pairs = [
     // context: rf_sword_thrust_skill.::inherit().create.m.Name
     {
         en = "Sword Thrust"
-        es = ""
+        es = "Punzada de espada"
     }
     // context: rf_sword_thrust_skill.::inherit().create.m.Description
     {
@@ -15733,7 +15733,7 @@ local pairs = [
     // context: rf_swordmaster_charge_skill.::inherit().create.m.Name
     {
         en = "Juggernaut Charge"
-        es = ""
+        es = "Carga arrolladora"
     }
     // context: rf_swordmaster_charge_skill.::inherit().create.m.Description
     {
@@ -15828,7 +15828,7 @@ local pairs = [
     // context: rf_swordmaster_push_through_skill.::inherit().create.m.Name
     {
         en = "Push Through"
-        es = ""
+        es = "Abrirse paso"
     }
     // context: rf_swordmaster_push_through_skill.::inherit().create.m.Description
     {
@@ -15866,7 +15866,7 @@ local pairs = [
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().create.m.Name
     {
         en = "Stance: Half Swording"
-        es = ""
+        es = "Postura: Media espada"
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().create.m.Description
     {
@@ -15898,7 +15898,7 @@ local pairs = [
     // context: rf_swordmaster_stance_meisterhau_skill.::inherit().create.m.Name
     {
         en = "Stance: Meisterhau"
-        es = ""
+        es = "Postura: Meisterhau"
     }
     // context: rf_swordmaster_stance_meisterhau_skill.::inherit().create.m.Description
     {
@@ -15919,7 +15919,7 @@ local pairs = [
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().create.m.Name
     {
         en = "Stance: Reverse Grip"
-        es = ""
+        es = "Postura: Agarre invertido"
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().create.m.Description
     {
@@ -15991,7 +15991,7 @@ local pairs = [
     // context: rf_take_aim_skill.::inherit().create.m.Name
     {
         en = "Take Aim"
-        es = ""
+        es = "Apuntar"
     }
     // context: rf_take_aim_skill.::inherit().create.m.Description
     {
@@ -16014,7 +16014,7 @@ local pairs = [
     // context: rf_throw_grave_chill_bomb_skill.::inherit().create.m.Name
     {
         en = "Throw Gravedust Pot"
-        es = ""
+        es = "Lanzar olla de polvo de tumba"
     }
     // context: rf_throw_grave_chill_bomb_skill.::inherit().create.m.Description
     {
@@ -16078,13 +16078,13 @@ local pairs = [
     // context: rf_old_swordmaster_background.::inherit().create.m.Name
     {
         en = "Old Swordmaster"
-        es = ""
+        es = "Viejo maestro espadachín"
     }
     // FILE: scripts\skills\backgrounds\rf_renowned_swordmaster_background.nut
     // context: rf_renowned_swordmaster_background.::inherit().create.m.Name
     {
         en = "Renowned Swordmaster"
-        es = ""
+        es = "Maestro espadachín renombrado"
     }
     // en = "the Legend"
     // en base_es
@@ -16158,7 +16158,7 @@ local pairs = [
     // context: rf_banshee_potion_effect.::inherit().create.m.Name
     {
         en = "Serene Mind"
-        es = ""
+        es = "Mente serena"
     }
     // context: rf_banshee_potion_effect.::inherit().create.m.Description
     {
@@ -16186,7 +16186,7 @@ local pairs = [
     // context: rf_barrow_chant_debuff_effect.::inherit().create.m.Name
     {
         en = "Affected by Barrow Chant"
-        es = ""
+        es = "Afectado por el canto del túmulo"
     }
     // context: rf_barrow_chant_debuff_effect.::inherit().create.m.Description
     {
@@ -16216,7 +16216,7 @@ local pairs = [
     // context: rf_barrow_chant_effect.::inherit().create.m.Name
     {
         en = "Barrow Chant"
-        es = ""
+        es = "Canto del túmulo"
     }
     // context: rf_barrow_chant_effect.::inherit().create.m.Description
     {
@@ -16321,7 +16321,7 @@ local pairs = [
     // context: rf_centurion_command_effect.::inherit().create.m.Name
     {
         en = "Centurion Command"
-        es = ""
+        es = "Orden del centurión"
     }
     // context: rf_centurion_command_effect.::inherit().create.m.Description
     {
@@ -16364,13 +16364,13 @@ local pairs = [
     // context: rf_commanded_effect.::inherit().create.m.Name
     {
         en = "Commanded by an ally"
-        es = ""
+        es = "Bajo las órdenes de un aliado"
     }
     // FILE: scripts\skills\effects\rf_covered_by_ally_effect.nut
     // context: rf_covered_by_ally_effect.::inherit().create.m.Name
     {
         en = "Covered by Ally"
-        es = ""
+        es = "Cubierto por un aliado"
     }
     // context: rf_covered_by_ally_effect.::inherit().create.m.Description
     {
@@ -16381,7 +16381,7 @@ local pairs = [
     // context: rf_covering_ally_effect.::inherit().create.m.Name
     {
         en = "Covering an Ally"
-        es = ""
+        es = "Cubriendo a un aliado"
     }
     // context: rf_covering_ally_effect.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16427,7 +16427,7 @@ local pairs = [
     // context: rf_decanus_command_effect.::inherit().create.m.Name
     {
         en = "Decanus Command"
-        es = ""
+        es = "Orden del decano"
     }
     // context: rf_decanus_command_effect.::inherit().create.m.Description
     {
@@ -16486,7 +16486,7 @@ local pairs = [
     // context: rf_dented_armor_effect.::inherit().create.m.Name
     {
         en = "Dented Armor"
-        es = ""
+        es = "Armadura abollada"
     }
     // context: rf_dented_armor_effect.::inherit().create.m.Description
     {
@@ -16518,7 +16518,7 @@ local pairs = [
     // context: rf_dismantled_effect.::inherit().create.m.Name
     {
         en = "Dismantled Armor"
-        es = ""
+        es = "Armadura desmantelada"
     }
     // context: rf_dismantled_effect.::inherit().create.m.Description
     {
@@ -16567,7 +16567,7 @@ local pairs = [
     // context: rf_draugr_restless_effect.::inherit().create.m.Name
     {
         en = "Restless"
-        es = ""
+        es = "Inquieto"
     }
     // context: rf_draugr_restless_effect.::inherit().create.m.Description
     {
@@ -16597,7 +16597,7 @@ local pairs = [
     // context: rf_encumbrance_effect.::inherit().create.m.Name
     {
         en = "Encumbrance"
-        es = ""
+        es = "Sobrecarga"
     }
     // context: rf_encumbrance_effect.::inherit().create.m.Description
     {
@@ -16629,7 +16629,7 @@ local pairs = [
     // context: rf_ethereal_shroud_effect.::inherit().create.m.Name
     {
         en = "Ethereal Shroud"
-        es = ""
+        es = "Mortaja etérea"
     }
     // context: rf_ethereal_shroud_effect.::inherit().create.m.Description
     {
@@ -16645,7 +16645,7 @@ local pairs = [
     // context: rf_faction_banner_effect.::inherit().create.m.Name
     {
         en = "For the realm!"
-        es = ""
+        es = "¡Por el reino!"
     }
     // context: rf_faction_banner_effect.::inherit().create.m.Description
     {
@@ -16661,7 +16661,7 @@ local pairs = [
     // context: rf_falcon_released_effect.::inherit().create.m.Name
     {
         en = "Falcon Released"
-        es = ""
+        es = "Halcón liberado"
     }
     // context: rf_falcon_released_effect.::inherit().create.m.Description
     {
@@ -16733,7 +16733,7 @@ local pairs = [
     // context: rf_frostbound_effect.::inherit().create.m.Name
     {
         en = "Frostbound"
-        es = ""
+        es = "Escarchado"
     }
     // context: rf_frostbound_effect.::inherit().create.m.Description
     {
@@ -16765,7 +16765,7 @@ local pairs = [
     // context: rf_grave_chill_effect.::inherit().create.m.Name
     {
         en = "Grave Chill"
-        es = ""
+        es = "Frío sepulcral"
     }
     // context: rf_grave_chill_effect.::inherit().create.m.Description
     {
@@ -16818,7 +16818,7 @@ local pairs = [
     // context: rf_grieving_malaise_effect.::inherit().create.m.Name
     {
         en = "Grieving Malaise"
-        es = ""
+        es = "Pesar doliente"
     }
     // context: rf_grieving_malaise_effect.::inherit().create.m.Description
     {
@@ -16848,7 +16848,7 @@ local pairs = [
     // context: rf_hold_steady_effect.::inherit().create.m.Name
     {
         en = "Holding Steady"
-        es = ""
+        es = "Manteniéndose firme"
     }
     // context: rf_hold_steady_effect.::inherit().create.m.Description
     {
@@ -16892,7 +16892,7 @@ local pairs = [
     // context: rf_hooked_shield_effect.::inherit().create.m.Name
     {
         en = "Hooked Shield"
-        es = ""
+        es = "Escudo enganchado"
     }
     // context: rf_hooked_shield_effect.::inherit().create.m.Description
     {
@@ -16934,7 +16934,7 @@ local pairs = [
     // context: rf_inspired_by_champion_effect.::inherit().create.m.Name
     {
         en = "Inspired by nearby Champion"
-        es = ""
+        es = "Inspirado por un campeón cercano"
     }
     // context: rf_inspired_by_champion_effect.::inherit().create.m.Description
     {
@@ -16952,7 +16952,7 @@ local pairs = [
     // context: rf_legatus_command_effect.::inherit().create.m.Name
     {
         en = "Legatus Command"
-        es = ""
+        es = "Orden del legado"
     }
     // context: rf_legatus_command_effect.::inherit().create.m.Description
     {
@@ -16984,7 +16984,7 @@ local pairs = [
     // context: rf_mentors_presence_effect.::inherit().create.m.Name
     {
         en = "Mentor's Presence"
-        es = ""
+        es = "Presencia del mentor"
     }
     // context: rf_mentors_presence_effect.::inherit().create.m.Description
     {
@@ -17021,7 +17021,7 @@ local pairs = [
     // context: rf_numbness_effect.::inherit().create.m.Name
     {
         en = "Numbness"
-        es = ""
+        es = "Entumecimiento"
     }
     // context: rf_numbness_effect.::inherit().create.m.Description
     {
@@ -17060,7 +17060,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().create.m.Name
     {
         en = "Swordmaster's Finesse"
-        es = ""
+        es = "Finura del maestro espadachín"
     }
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().create.m.Description
     {
@@ -17197,7 +17197,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_recruit_effect.::inherit().create.m.Name
     {
         en = "Swordmaster's Training"
-        es = ""
+        es = "Entrenamiento del maestro espadachín"
     }
     // context: rf_old_swordmaster_scenario_recruit_effect.::inherit().create.m.Description
     {
@@ -17254,7 +17254,7 @@ local pairs = [
     // context: rf_rattled_effect.::inherit().create.m.Name
     {
         en = "Rattled"
-        es = ""
+        es = "Zarandeado"
     }
     // context: rf_rattled_effect.::inherit().create.m.Description
     {
@@ -17336,7 +17336,7 @@ local pairs = [
     // context: rf_sapling_harvest_effect.::inherit().create.m.Name
     {
         en = "Sapling Harvest"
-        es = ""
+        es = "Cosecha de retoños"
     }
     // context: rf_sapling_harvest_effect.::inherit().getDescription.::Reforged.Mod.Tooltips.parseString()
     {
@@ -17379,7 +17379,7 @@ local pairs = [
     // context: rf_take_aim_effect.::inherit().create.m.Name
     {
         en = "Taking Aim"
-        es = ""
+        es = "Apuntando"
     }
     // context: rf_take_aim_effect.::inherit().create.m.Description
     {
@@ -17461,7 +17461,7 @@ local pairs = [
     // context: rf_unnerving_presence_effect.::inherit().create.m.Name
     {
         en = "Unnerving Presence"
-        es = ""
+        es = "Presencia inquietante"
     }
     // context: rf_unnerving_presence_effect.::inherit().create.m.Description
     {
@@ -17504,7 +17504,7 @@ local pairs = [
     // context: rf_whimpering_veil_effect.::inherit().create.m.Name
     {
         en = "Whimpering Veil"
-        es = ""
+        es = "Velo gimiente"
     }
     // context: rf_whimpering_veil_effect.::inherit().create.m.Description
     {
@@ -17534,7 +17534,7 @@ local pairs = [
     // context: rf_worn_down_effect.::inherit().create.m.Name
     {
         en = "Worn Down"
-        es = ""
+        es = "Desgastado"
     }
     // context: rf_worn_down_effect.::inherit().create.m.Description
     {
@@ -17559,7 +17559,7 @@ local pairs = [
     // context: rf_black_eye_injury.::inherit().create.m.Name
     {
         en = "Black Eye"
-        es = ""
+        es = "Ojo morado"
     }
     // context: rf_black_eye_injury.::inherit().create.m.Description
     {
@@ -17577,7 +17577,7 @@ local pairs = [
     // context: rf_dislocated_jaw_injury.::inherit().create.m.Name
     {
         en = "Dislocated Jaw"
-        es = ""
+        es = "Mandíbula dislocada"
     }
     // context: rf_dislocated_jaw_injury.::inherit().create.m.Description
     {
@@ -17602,7 +17602,7 @@ local pairs = [
     // context: rf_heat_stroke_injury.::inherit().create.m.Name
     {
         en = "Heat Stroke"
-        es = ""
+        es = "Golpe de calor"
     }
     // context: rf_heat_stroke_injury.::inherit().create.m.Description
     {
@@ -18826,7 +18826,7 @@ local pairs = [
     // context: rf_goblin_wolfrider_racial.::inherit().create.m.Name
     {
         en = "Riding a Wolf"
-        es = ""
+        es = "Montando un lobo"
     }
     // context: rf_goblin_wolfrider_racial.::inherit().create.m.Description
     {
@@ -18919,7 +18919,7 @@ local pairs = [
     // context: rf_inspiring_presence_buff_effect.::inherit().create.m.Name
     {
         en = "Feeling Inspired"
-        es = ""
+        es = "Inspirado"
     }
     // context: rf_inspiring_presence_buff_effect.::inherit().create.m.Description
     {
@@ -18932,7 +18932,7 @@ local pairs = [
     // context: rf_naked.::inherit().create.m.Name
     {
         en = "Naked"
-        es = ""
+        es = "Desnudo"
     }
     // context: rf_naked.::inherit().create.m.Description
     {
@@ -18969,7 +18969,7 @@ local pairs = [
     // context: rf_polearm_adjacency.::inherit().create.m.Name
     {
         en = "Crowded"
-        es = ""
+        es = "Apretujado"
     }
     // context: rf_polearm_adjacency.::inherit().create.m.Description
     {
