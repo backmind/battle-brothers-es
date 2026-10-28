@@ -1,0 +1,188 @@
+"""Traduce por la API de lotes (Message Batches) los lotes que parte lotes.py.
+
+Uso:
+    PYTHONUTF8=1 uv run --with anthropic python es_pack/tools/api_lotes.py --mod stronghold <orden>
+
+  coste    cuenta los tokens de entrada de cada petición (gratis) y estima el coste
+  enviar   manda un mensaje por lote pendiente y guarda el id en lotes/batch.txt
+  recoger  si el lote de la API ha terminado, escribe cada NNNN.nut con la respuesta
+  directo  cancela el lote de la API y manda cada petición suelta (el doble de
+           precio, pero en minutos y no en horas)
+  revisar  segunda pasada contra el inglés sobre el corpus ya fusionado;
+           deja los hallazgos en lotes/revision_N.jsonl
+
+La clave sale de ANTHROPIC_API_KEY. Lo devuelto se fusiona después con
+`lotes.py --mod <mod> fusionar N`, que valida cada lote.
+"""
+import re
+import sys
+from pathlib import Path
+
+import anthropic
+from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
+from anthropic.types.messages.batch_create_params import Request
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lotes  # noqa: E402
+
+MODELO = "claude-opus-5-5"
+# Precio de Opus 5.5 por millón de tokens con el 50 % de descuento de los lotes.
+PRECIO_ENTRADA, PRECIO_SALIDA = 2.00, 10.00
+BLOQUE_RE = re.compile(r"```[a-z]*\n(.*?)\n```", re.S)
+
+
+def sistema():
+    """BRIEF del mod y las secciones de CONTRIBUTING que cita: el modelo no
+    puede abrir ficheros, así que va todo en el prompt."""
+    brief = (lotes.LEGENDS / "BRIEF.md").read_text(encoding="utf-8")
+    contributing = (lotes.REPO / "CONTRIBUTING.md").read_text(encoding="utf-8")
+    inicio = contributing.index("## El formato")
+    fin = contributing.index("## Antes de abrir el pull request")
+    return (brief + "\n\n# Del CONTRIBUTING del pack\n\n" + contributing[inicio:fin]
+            + "\nDevuelve solo el lote completo dentro de un bloque ```squirrel, sin texto antes ni después.")
+
+
+def pendientes():
+    """Los lotes que siguen como los dejó `partir`."""
+    return [f for f in sorted(lotes.LOTES.glob("[0-9][0-9][0-9][0-9].nut"))
+            if f.read_bytes() == f.with_suffix(".orig.nut").read_bytes()]
+
+
+def params(system, lote):
+    return MessageCreateParamsNonStreaming(
+        model=MODELO, max_tokens=64000,
+        output_config={"effort": "high"},
+        system=system,
+        messages=[{"role": "user", "content": lote.read_text(encoding="utf-8")}])
+
+
+def coste(client):
+    system = sistema()
+    total = 0
+    for f in pendientes():
+        n = client.messages.count_tokens(model=MODELO, system=system,
+                                         messages=[{"role": "user", "content": f.read_text(encoding="utf-8")}]).input_tokens
+        total += n
+        print("%s: %d tokens de entrada" % (f.name, n))
+    # La salida es el lote reescrito más el razonamiento: se estima en el doble de la entrada.
+    estimado = total * PRECIO_ENTRADA / 1e6 + 2 * total * PRECIO_SALIDA / 1e6
+    print("entrada total: %d tokens; coste estimado: %.2f USD" % (total, estimado))
+
+
+def enviar(client):
+    system = sistema()
+    lotes_ = pendientes()
+    if not lotes_:
+        sys.exit("no hay lotes pendientes")
+    batch = client.messages.batches.create(
+        requests=[Request(custom_id=f.stem, params=params(system, f)) for f in lotes_])
+    (lotes.LOTES / "batch.txt").write_text(batch.id, encoding="utf-8")
+    print("lote de la API %s con %d peticiones" % (batch.id, len(lotes_)))
+
+
+def recoger(client):
+    batch_id = (lotes.LOTES / "batch.txt").read_text(encoding="utf-8").strip()
+    batch = client.messages.batches.retrieve(batch_id)
+    if batch.processing_status != "ended":
+        sys.exit("%s sigue en %s: %s" % (batch_id, batch.processing_status, batch.request_counts))
+    entrada = salida = 0
+    for r in client.messages.batches.results(batch_id):
+        if r.result.type != "succeeded":
+            print("%s: %s" % (r.custom_id, r.result.type))
+            continue
+        e, s = escribir_respuesta(r.custom_id, r.result.message)
+        entrada, salida = entrada + e, salida + s
+    print("tokens: %d de entrada, %d de salida; coste: %.2f USD"
+          % (entrada, salida, entrada * PRECIO_ENTRADA / 1e6 + salida * PRECIO_SALIDA / 1e6))
+
+
+def escribir_respuesta(nombre, msg):
+    """Escribe el lote devuelto; devuelve (entrada, salida) en tokens."""
+    texto = "".join(b.text for b in msg.content if b.type == "text")
+    m = BLOQUE_RE.search(texto)
+    if msg.stop_reason != "end_turn" or not m:
+        print("%s: sin lote en la respuesta (stop_reason=%s)" % (nombre, msg.stop_reason))
+    else:
+        lotes.escribir(lotes.LOTES / (nombre + ".nut"), m.group(1) + "\n")
+        print("%s: escrito" % nombre)
+    return msg.usage.input_tokens, msg.usage.output_tokens
+
+
+def directo(client):
+    """Sin lotes de la API: el doble de precio, pero responde en minutos.
+    Cancela el lote pendiente, si lo hay."""
+    batch_txt = lotes.LOTES / "batch.txt"
+    if batch_txt.exists():
+        client.messages.batches.cancel(batch_txt.read_text(encoding="utf-8").strip())
+        batch_txt.unlink()
+    system = sistema()
+    entrada = salida = 0
+    for f in pendientes():
+        with client.messages.stream(**params(system, f)) as stream:
+            e, s = escribir_respuesta(f.stem, stream.get_final_message())
+        entrada, salida = entrada + e, salida + s
+    print("tokens: %d de entrada, %d de salida; coste: %.2f USD"
+          % (entrada, salida, 2 * (entrada * PRECIO_ENTRADA / 1e6 + salida * PRECIO_SALIDA / 1e6)))
+
+
+REVISION = """Ahora no traduces: revisas una traducción ya hecha. Recibes un trozo del corpus
+de Rosetta con cada par en/es. Compara cada `es` con su `en` y busca errores de
+sentido, omisiones, marcas o variables (<x:str>, %s, [color], \\n) que no casen,
+términos que se aparten del glosario, incoherencias entre pares del mismo trozo,
+erratas y faltas de ortografía o de tildes, y castellano poco natural.
+
+No propongas cambios de gusto: si el `es` es correcto y natural, no lo listes.
+Devuelve solo líneas JSON, una por hallazgo, dentro de un bloque ```jsonl:
+{"en": "<el en exacto>", "es": "<el es actual>", "propuesta": "<es corregido>", "severidad": "alta|media|baja", "motivo": "<una frase>"}
+Alta: cambia el sentido, rompe una marca o es una falta de ortografía. Media:
+término fuera del glosario o incoherencia. Baja: naturalidad. Si no hay nada,
+devuelve el bloque vacío."""
+
+
+def trozos_corpus(n=2):
+    """Parte el corpus en n trozos por fichero de origen, de tamaño parecido."""
+    texto = lotes.CORPUS_LEGENDS.read_text(encoding="utf-8")
+    partes = re.split(r"(?m)^(?=    // FILE: )", texto)
+    objetivo, trozos, actual = len(texto) / n, [], ""
+    for p in partes:
+        if actual and len(actual) + len(p) > objetivo and len(trozos) < n - 1:
+            trozos.append(actual)
+            actual = ""
+        actual += p
+    return trozos + [actual]
+
+
+def revisar(client):
+    """Segunda pasada contra el inglés; escribe lotes/revision_N.jsonl."""
+    glosario = lotes.GLOSARIO_LEGENDS.read_text(encoding="utf-8")
+    system = sistema() + "\n\n# Glosario del mod\n\n" + glosario + "\n\n" + REVISION
+    entrada = salida = 0
+    for i, trozo in enumerate(trozos_corpus(), 1):
+        with client.messages.stream(
+                model=MODELO, max_tokens=64000, output_config={"effort": "high"},
+                system=system, messages=[{"role": "user", "content": trozo}]) as stream:
+            msg = stream.get_final_message()
+        texto = "".join(b.text for b in msg.content if b.type == "text")
+        m = BLOQUE_RE.search(texto)
+        destino = lotes.LOTES / ("revision_%d.jsonl" % i)
+        lotes.escribir(destino, (m.group(1) + "\n") if m else texto)
+        print("%s: %s (stop_reason=%s)" % (destino.name, "escrito" if m else "sin bloque", msg.stop_reason))
+        entrada, salida = entrada + msg.usage.input_tokens, salida + msg.usage.output_tokens
+    print("tokens: %d de entrada, %d de salida; coste: %.2f USD"
+          % (entrada, salida, 2 * (entrada * PRECIO_ENTRADA / 1e6 + salida * PRECIO_SALIDA / 1e6)))
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--mod"] and len(argv) > 1:
+        lotes.usar_mod(argv[1])
+        argv = argv[2:]
+    ordenes = {"coste": coste, "enviar": enviar, "recoger": recoger, "directo": directo,
+               "revisar": revisar}
+    if len(argv) != 1 or argv[0] not in ordenes:
+        sys.exit(__doc__)
+    ordenes[argv[0]](anthropic.Anthropic())
+
+
+if __name__ == "__main__":
+    main()

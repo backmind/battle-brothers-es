@@ -14,3 +14,5 @@ __pycache__/
 # Traducción de Legends: el clon de la fuente y los lotes se regeneran con lotes.py
 es_pack/legends/fuente/
 es_pack/legends/lotes/
+es_pack/fantasybro/fuente/
+es_pack/fantasybro/lotes/
