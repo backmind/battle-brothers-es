@@ -1,0 +1,27 @@
+en	es	categoria	file	nota
+Find a mythical recipe	Encontrar una receta mítica	contrato	scripts\contracts\contracts\stronghold_find_waterskin_recipe_contract.nut
+Find the legendary trainer	Encontrar al instructor legendario	contrato	scripts\contracts\contracts\stronghold_free_trainer_contract.nut
+Free the mercenaries	Liberar a los mercenarios	contrato	scripts\contracts\contracts\stronghold_free_mercenaries_contract.nut
+Field of War	Campo de Guerra	entidad	scripts\entity\world\locations\legendary\stronghold_trainer_location.nut
+Management	Administración	entidad	scripts\entity\world\settlements\buildings\stronghold_management_building.nut
+Army of the dead	Ejército de los muertos	faccion	mod_stronghold\const\stronghold_faction_defs.nut
+City State Army	Ejército de la ciudad-estado	faccion	mod_stronghold\const\stronghold_faction_defs.nut
+Noble Army	Ejército noble	faccion	mod_stronghold\const\stronghold_faction_defs.nut
+Armorsmith	Armero	general	mod_stronghold\const\stronghold_building_defs.nut
+Basic Camp	Campamento básico	general	mod_stronghold\const\stronghold_base_visuals.nut
+Brigand Fort	Fuerte de bandidos	general	mod_stronghold\const\stronghold_base_visuals.nut
+Castle	Castillo	general	mod_stronghold\stronghold_settings.nut
+Collector	Recolector	general	mod_stronghold\const\stronghold_location_defs.nut
+Fishing Village	Aldea de pescadores	general	mod_stronghold\const\stronghold_base_visuals.nut
+Fort	Fuerte	general	mod_stronghold\stronghold_settings.nut
+Hamlet	Aldea	general	mod_stronghold\stronghold_settings.nut
+Militia Trainingcamp	Campo de instrucción de la milicia	general	mod_stronghold\const\stronghold_location_defs.nut	contiene: Militia
+Ore Smelter	Fundición de mineral	general	mod_stronghold\const\stronghold_location_defs.nut
+Outpost	Puesto avanzado	general	mod_stronghold\stronghold_settings.nut
+Port	Puerto	general	mod_stronghold\const\stronghold_building_defs.nut
+Recruits	Reclutas	general	mod_stronghold\const\stronghold_building_defs.nut
+Troop Quarters	Alojamiento de tropas	general	mod_stronghold\const\stronghold_location_defs.nut
+Warehouse	Almacén	general	mod_stronghold\const\stronghold_location_defs.nut
+Well fed	Bien alimentado	habilidad	scripts\skills\effects_world\stronghold_well_fed_effect.nut
+Stronghold	Bastión	general	mod_stronghold\stronghold_settings.nut	nivel 4 y la base del jugador; el nombre del mod se queda en inglés
+stronghold	bastión	general	mod_stronghold\stronghold_settings.nut	la base del jugador («your stronghold», «tu bastión»)
