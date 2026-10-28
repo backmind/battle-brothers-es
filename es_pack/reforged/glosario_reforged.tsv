@@ -4,17 +4,17 @@ Bag Slots	Huecos de bolsa	concepto	mod_reforged\msu_systems\nested_tooltips.nut
 Base Attribute	Atributo base	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Character Attribute	Atributo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Current Attribute	Atributo actual	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
-Defensive Reach Ignore		concepto	mod_reforged\msu_systems\nested_tooltips.nut	DUDA 1
+Defensive Reach Ignore	Ignorar envergadura en defensa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
 Disabled	Incapacitado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Fatality	Golpe fatal	concepto	mod_reforged\msu_systems\nested_tooltips.nut	decapitación o destripamiento al matar
-Fatigue Recovery	Recuperación de fatiga	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Fatigue Recovery	Recuperación de Fatigaconcepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Hybrid Weapon	Arma híbrida	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Injury	Lesión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
-Injury Threshold	Umbral de lesión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends: umbral de lesiones
+Injury Threshold	Umbral de lesiones	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends: umbral de lesiones
 Melee Defense	Defensa cuerpo a cuerpo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
 Melee Skill	Habilidad cuerpo a cuerpo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
 Morale Check	Prueba de moral	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base dice «Estado Moral», que es otra cosa
-Offensive Reach Ignore		concepto	mod_reforged\msu_systems\nested_tooltips.nut	DUDA 1
+Offensive Reach Ignore	Ignorar envergadura en ataque	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
 Perk	Ventaja	concepto	mod_reforged\msu_systems\nested_tooltips.nut	perk = ventaja
 Perk Group	Grupo de ventajas	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends
 Perk Groups	Grupos de ventajas	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends; JS de Reforged
@@ -22,9 +22,9 @@ Perk Tier	Nivel de ventaja	concepto	mod_reforged\msu_systems\nested_tooltips.nut
 Permanent Injury	Lesión permanente	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
 Ranged Defense	Defensa a distancia	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
 Ranged Skill	Habilidad a distancia	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
-Reach		concepto	mod_reforged\msu_systems\nested_tooltips.nut	DUDA 1
-Reach Advantage	Ventaja del alcance	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base (perk vanilla); depende de DUDA 1
-Reach Disadvantage		concepto	mod_reforged\msu_systems\nested_tooltips.nut	DUDA 1
+Reach	Envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10; Range = alcance
+Reach Advantage	Superioridad de envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10; el en suelto choca con la ventaja vanilla del base («Ventaja del alcance»)
+Reach Disadvantage	Inferioridad de envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10
 Rooted	Inmovilizado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base mezcla Enraizado e Inmovilización
 Round	Ronda	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Sight Distance	Distancia de visión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
@@ -80,7 +80,7 @@ From all Sides	Desde todos los flancos	general	mod_reforged\hooks\config\strings
 Fruits of Labor	Frutos del trabajo	general	mod_reforged\hooks\config\strings.nut	
 Ghostlike	Fantasmal	general	mod_reforged\hooks\config\strings.nut	
 Hale and Hearty	Sano y fuerte	general	mod_reforged\hooks\config\strings.nut	
-Hip Shooter	Tirador a la cadera	general	mod_reforged\hooks\config\strings.nut	
+Hip Shooter	Tirador desde la caderageneral	mod_reforged\hooks\config\strings.nut	
 Hold Steady	Mantenerse firme	general	mod_reforged\hooks\config\strings.nut	
 Hybridization	Hibridación	general	mod_reforged\hooks\config\strings.nut	
 Iron Sights	Miras de hierro	general	mod_reforged\hooks\config\strings.nut	
@@ -97,7 +97,7 @@ Nailed It	Clavado	general	mod_reforged\hooks\config\strings.nut
 Offhand Training	Entrenamiento de la mano secundaria	general	mod_reforged\hooks\config\strings.nut	
 Passing Step	Paso cruzado	general	mod_reforged\hooks\config\strings.nut	
 Pattern Recognition	Reconocimiento de patrones	general	mod_reforged\hooks\config\strings.nut	
-Poise		general	mod_reforged\hooks\config\strings.nut	DUDA 2
+Poise	Aplomo	general	mod_reforged\hooks\config\strings.nut	propietario, 29/10
 Precise	Preciso	general	mod_reforged\hooks\config\strings.nut	
 Rattle	Zarandear	general	mod_reforged\hooks\config\strings.nut	DUDA 5
 Realized Potential	Potencial realizado	general	mod_reforged\hooks\config\strings.nut	

@@ -72,7 +72,7 @@ Lo que fijaron la traducción del juego base y la de Legends, más lo propio de 
 | Action Points (AP) | Puntos de acción (PA) |
 | Fatigue | Fatiga |
 | Maximum Fatigue | Fatiga máxima |
-| Fatigue Recovery | Recuperación de fatiga |
+| Fatigue Recovery | recuperación de Fatiga |
 | Resolve | Resolución |
 | Initiative | Iniciativa |
 | Melee Skill, Ranged Skill | Habilidad cuerpo a cuerpo, Habilidad a distancia |
@@ -82,12 +82,17 @@ Lo que fijaron la traducción del juego base y la de Legends, más lo propio de 
 | chance to hit, hitchance | probabilidad de acertar |
 | Morale, morale check | moral, prueba de moral |
 | Zone of Control | Zona de Control |
-| free attack, attack of opportunity | ataque gratuito |
+| free attack, attack of opportunity | ataque de oportunidad (así lo dice el base) |
+| Reach (alcance cuerpo a cuerpo de un arma) | Envergadura |
+| Reach Advantage, Reach Disadvantage | Superioridad de envergadura, Inferioridad de envergadura |
+| Range (distancia en casillas) | alcance |
+| Poise | Aplomo |
+| Rattle, Rattled | Zarandear, Zarandeado |
 | turn, round | turno, ronda |
 | Wait | Esperar |
 | status effect | efecto de estado |
 | injury, temporary injury, permanent injury | lesión, lesión temporal, lesión permanente |
-| Injury Threshold | umbral de lesión |
+| Injury Threshold | umbral de lesiones |
 | stack (de un efecto) | acumulación |
 | perk | ventaja |
 | perk point | punto de ventaja |
