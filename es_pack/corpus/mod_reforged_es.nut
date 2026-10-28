@@ -19051,5 +19051,62 @@ local pairs = [
         en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
         es = ""
     }
+    // FILE: (a mano) coletillas que Reforged pega a textos del base; Rosetta ve el texto compuesto
+    // mod_reforged/hooks/scenarios/world/beast_hunters_scenario.nut: create() suma una línea a la descripción
+    {
+        en = "[p=c][img]gfx/ui/events/event_122.png[/img][/p][p]You and your men make your living by hunting down the many beasts that beset villages on the fringes of civilization. It's dangerous work, but it pays well enough, and there's always a bigger beast to slay and more crowns to earn.\n\n[color=#bcad8c]Beast Slayers:[/color] Start with three beast slayers and decent equipment, as well as some beast trophies.\n[color=#bcad8c]Expert Trackers:[/color] See tracks from further away.\n[color=#bcad8c]Expert Skinners:[/color] Each beast you slay has a 50% chance to drop an additional trophy.\n[color=#bcad8c]Prejudice:[/color] Most people don't trust your kind, so you get 10% worse prices.\n[color=#bcad8c]Brave Hunters:[/color] All recruits have access to the Fortified Mind perk.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_122.png[/img][/p][p]Con tus hombres te ganas la vida cazando bestias que acosan las aldeas al borde de la civilización. Es peligroso pero rentable, y no faltan bestias mayores que matar ni coronas que ganar.\n\n[color=#dda21f]Cazadores de bestias:[/color] Comienza con tres cazadores de bestias, equipo decente y algunos trofeos.\n[color=#dda21f]Rastreadores expertos:[/color] Ves huellas desde más lejos.\n[color=#dda21f]Desolladores expertos:[/color] Cada bestia que mates tiene un [color=#1e861e]50%[/color] de probabilidad de soltar un trofeo más.\n[color=#dda21f]Prejuicio:[/color] Casi nadie se fía de los tuyos, así que obtienes precios un [color=#a22424]10%[/color] peores.\n[color=#dda21f]Cazadores valientes:[/color] Todos los reclutas tienen acceso a la ventaja Mentalidad fuerte.[/p]"
+    }
+    // mod_reforged/hooks/scenarios/world/militia_scenario.nut: create() suma una línea a la descripción
+    {
+        en = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]It started as a ragtag militia made up of anyone brave or desperate enough to volunteer for defending their homes, but has grown into a small army. An army that needs to be fed each day. Perhaps the militia's services could be rented out?\n\n[color=#bcad8c]Peasant Army:[/color] Start with a roster of 12 poorly equipped peasants.\n[color=#bcad8c]Human Wave[/color]: Take up to 16 men into battle at once, and have up to 25 in your roster.\n[color=#bcad8c]Dirty Peasants[/color]: Can never hire anyone that isn't a lowborn peasant.\n[color=#bcad8c]Militia:[/color] All recruits have access to the Militia perk group.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]Empezó como una milicia improvisada de cualquiera lo bastante valiente o desesperado para defender su hogar, pero ha crecido hasta ser un pequeño ejército. Un ejército que hay que alimentar cada día. ¿Y si se alquilaran los servicios de la milicia?\n\n[color=#dda21f]Ejército de campesinos:[/color] Comienza con una lista de 12 campesinos mal equipados.\n[color=#dda21f]Marea humana[/color]: Lleva hasta [color=#1e861e]16[/color] hombres a la batalla a la vez y ten hasta [color=#1e861e]25[/color] en tu lista.\n[color=#dda21f]Sucios plebeyos[/color]: Nunca podrás contratar a nadie que no sea un campesino o plebeyo.\n[color=#dda21f]Milicia:[/color] Todos los reclutas tienen acceso al grupo de ventajas Milicia.[/p]"
+    }
+    // mod_reforged/hooks/scenarios/world/raiders_scenario.nut: create() suma una línea a la descripción
+    {
+        en = "[p=c][img]gfx/ui/events/event_139.png[/img][/p][p]For all your adult life you've been raiding and pillaging in these lands. But with the local peasantry poor as mice, you may want to finally expand into the profitable field of mercenary work - that is, if your potential employers are willing to forgive your past transgressions.\n\n[color=#bcad8c]Warband:[/color] Start with three experienced barbarians.\n[color=#bcad8c]Pillagers:[/color] You have a higher chance to get any items from slain enemies as loot.\n[color=#bcad8c]Outlaws:[/color] Start with bad relations to most human factions.\n[color=#bcad8c]Adrenaline:[/color] All recruits have access to the Adrenaline perk.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_139.png[/img][/p][p]Llevas toda tu vida adulta saqueando estas tierras. Pero con los campesinos de aquí más pobres que las ratas, quizá quieras pasarte al lucrativo oficio de mercenario, si tus posibles empleadores están dispuestos a perdonar tus fechorías.\n\n[color=#dda21f]Banda de guerra:[/color] Comienza con tres bárbaros experimentados.\n[color=#dda21f]Pillaje:[/color] Es más probable que los enemigos abatidos dejen objetos como botín.\n[color=#dda21f]Forajidos:[/color] Comienzas con malas relaciones con la mayoría de las facciones humanas.\n[color=#dda21f]Adrenalina:[/color] Todos los reclutas tienen acceso a la ventaja Adrenalina.[/p]"
+    }
+    // mod_reforged/hooks/scenarios/world/rangers_scenario.nut: create() suma una línea a la descripción
+    {
+        en = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]For years you've made a decent living by poaching in the local woods, evading your lord's men by being quick on your feet. But pickings have become slimmer and slimmer, and you're faced with a decision - how to make a living when all you know is how to use a bow?\n\n[color=#bcad8c]Hunters:[/color] Start with a group of three woodsmen.\n[color=#bcad8c]Expert Scouts:[/color] You move faster and can always get a scouting report for any enemies near you.\n[color=#bcad8c]Travel Light:[/color] You can carry fewer items in your company's inventory.\n[color=#bcad8c]Pathfinders:[/color] All recruits have access to the Pathfinder perk.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]Durante años te has ganado bien la vida cazando furtivamente, esquivando a los hombres de tu señor gracias a tus pies ligeros. Pero la caza escasea cada vez más y debes decidir: ¿cómo ganarte la vida si solo sabes usar un arco?\n\n[color=#dda21f]Cazadores:[/color] Comienza con tres guardabosques.\n[color=#dda21f]Exploradores expertos:[/color] Te mueves más rápido y siempre obtienes un informe de exploración de los enemigos cercanos.\n[color=#dda21f]Viaje ligero:[/color] Puedes llevar menos objetos en el inventario de tu compañía.\n[color=#dda21f]Rastreadores:[/color] Todos los reclutas tienen acceso a la ventaja Rastreador.[/p]"
+    }
+    // mod_reforged/hooks/items/armor_upgrades/direwolf_pelt_upgrade.nut: enlaces y coletilla sobre el texto vanilla
+    {
+        mode = "pattern"
+        en = "Reduces the [Resolve|Concept.Bravery] of any opponent [engaged|Concept.ZoneOfControl] in melee by <v:int_tag> during [morale checks|Concept.Morale]"
+        es = "Reduce la [Resolución|Concept.Bravery] de cualquier oponente [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo en <v> durante las [pruebas de moral|Concept.Morale]"
+    }
+    // mod_reforged/hooks/skills/actives/fire_handgonne_skill.nut: coletilla sobre la última línea de getRangedTooltip
+    {
+        mode = "pattern"
+        en = "Has a <v:val_tag> chance to hit bystanders at the same or lower height level as well. This chance is unaffected by objects or characters in the line of fire"
+        es = "Tiene una probabilidad del <v> de golpear a adyacentes en el mismo nivel de altura o en uno inferior. Esta probabilidad no se ve afectada por objetos ni personajes en la línea de fuego"
+    }
+    // la misma, si la línea vanilla ya acaba en punto
+    {
+        mode = "pattern"
+        en = "Has a <v:val_tag> chance to hit bystanders at the same or lower height level as well.. This chance is unaffected by objects or characters in the line of fire"
+        es = "Tiene una probabilidad del <v> de golpear a adyacentes en el mismo nivel de altura o en uno inferior. Esta probabilidad no se ve afectada por objetos ni personajes en la línea de fuego"
+    }
+    // scripts/skills/special/rf_direct_damage_limiter.nut: coletilla sobre la línea de daño vanilla
+    {
+        mode = "pattern"
+        en = "Inflicts <dmin:int_tag> - <dmax:int_tag> damage to hitpoints, of which <zero:int_tag> - <dimax:int_tag> can ignore armor, with a <c:val_tag> chance of completely ignoring armor"
+        es = "Inflige <dmin> - <dmax> de daño a los puntos de vida, de los cuales <zero> - <dimax> pueden ignorar armadura, con una probabilidad del <c> de ignorarla por completo"
+    }
+    // la misma, sobre la variante vanilla que depende de las heridas
+    {
+        mode = "pattern"
+        en = "Inflicts <dmin:val_tag> - <dmax:val_tag> damage depending on how wounded the target already is, of which <zmin:int_tag> - <zmax:val_tag> can ignore armor, with a <c:val_tag> chance of completely ignoring armor"
+        es = "Inflige <dmin> - <dmax> de daño dependiendo de lo herido que esté el objetivo, del cual <zmin> - <zmax> puede ignorar armadura, con una probabilidad del <c> de ignorarla por completo"
+    }
+    // mod_reforged/hooks/entity/world/settlement.nut: entry.text += " and noticed" (la lista va debajo)
+    {
+        mode = "pattern"
+        en = "You were there <when:str> and noticed"
+        es = "Estuviste allí <when:t> y viste"
+    }
 ]
 ::Rosetta.add(rosetta, pairs);

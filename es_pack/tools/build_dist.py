@@ -42,7 +42,14 @@ CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 # extrajo (su etiqueta es la version que se declara a Rosetta). Van en el mismo
 # zip, y el preload solo carga cada una si su mod esta instalado; un test
 # comprueba que el preload las conoce todas.
-MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml"}
+MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
+        # Reforged y sus dependencias con texto propio, cada una con su corpus.
+        "mod_modular_vanilla": REPO / "es_pack" / "modular_vanilla" / "fuente.toml",
+        "mod_stack_based_skills": REPO / "es_pack" / "stack_based_skills" / "fuente.toml",
+        "mod_nested_tooltips": REPO / "es_pack" / "nested_tooltips" / "fuente.toml",
+        "mod_dynamic_perks": REPO / "es_pack" / "dynamic_perks" / "fuente.toml",
+        "mod_upd": REPO / "es_pack" / "upd" / "fuente.toml",
+        "mod_reforged": REPO / "es_pack" / "reforged" / "fuente.toml"}
 # Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
 # fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
 # bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
@@ -85,6 +92,11 @@ LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 2, "TOKENS": 1, "VARIANTES": 16}
 LINEA_BASE_MODS = {
     "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
 }
+# Reforged y sus dependencias, sin traducir todavía: los 22 DUP_VECINO son los
+# del base, que el chequeo cuenta junto a cada corpus. Se revisa al traducirlos.
+for _id in ("mod_modular_vanilla", "mod_stack_based_skills", "mod_nested_tooltips",
+            "mod_dynamic_perks", "mod_upd", "mod_reforged"):
+    LINEA_BASE_MODS[_id] = {"DUP_VECINO": 22}
 
 
 def entrada_zip(arco):

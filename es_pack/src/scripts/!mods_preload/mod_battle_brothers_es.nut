@@ -170,3 +170,63 @@ mod.queue(">mod_legends", ">mod_rosetta", ">mod_Jimmys_Tooltips_legends", functi
     ::include("mod_battle_brothers_es/titulos_es");
     ::include("mod_battle_brothers_es/legends");
 });
+
+// Reforged y las dependencias suyas que traen texto propio. Cada dependencia es
+// un mod que pueden usar otros, así que lleva su corpus y se carga si está.
+mod.queue(">mod_modular_vanilla", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_modular_vanilla")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_modular_vanilla_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+mod.queue(">mod_stack_based_skills", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_stack_based_skills")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_stack_based_skills_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+// Antes de Reforged: Reforged ya pasa textos por parseString mientras carga.
+mod.queue(">mod_nested_tooltips", ">mod_rosetta", "<mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_nested_tooltips")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_nested_tooltips_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/nested_tooltips");
+});
+
+mod.queue(">mod_dynamic_perks", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_dynamic_perks")) return;
+    // Textos escritos en el JS de Dynamic Perks y de Reforged.
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/reforged_es.js");
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_dynamic_perks_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/dynamic_perks");
+});
+
+// Después del envoltorio de ::UPD.getDescription de Rosetta y antes de Reforged,
+// que compone sus descripciones de ventajas al cargar.
+mod.queue(">mod_upd", ">mod_rosetta", "<mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_upd")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_upd_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/upd");
+});
+
+// El corpus de Reforged va antes de Reforged, no después como el de Legends:
+// Rosetta traduce cada trozo de una descripción de ventaja cuando Reforged la
+// compone, y eso pasa mientras Reforged carga.
+mod.queue("<mod_reforged", ">mod_rosetta", ">mod_upd", ">mod_nested_tooltips", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_reforged_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+mod.queue(">mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    ::include("mod_battle_brothers_es/reforged");
+});
