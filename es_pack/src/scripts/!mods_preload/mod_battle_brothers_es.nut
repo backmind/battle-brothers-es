@@ -170,3 +170,13 @@ mod.queue(">mod_legends", ">mod_rosetta", ">mod_Jimmys_Tooltips_legends", functi
     ::include("mod_battle_brothers_es/titulos_es");
     ::include("mod_battle_brothers_es/legends");
 });
+
+// Sellswords Updated es un submod de Legends: su corpus y su enganche van tras
+// él y tras Legends, que ya ha cargado el corpus de Legends y su enganche. Sus
+// ajustes de lista los traduce la capa JS de Legends (legends_es.js).
+mod.queue(">mod_sellswords", ">mod_legends", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_sellswords") || !::Hooks.hasMod("mod_legends")) return;
+    ::include("mod_battle_brothers_es/mod_sellswords_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/sellswords");
+});

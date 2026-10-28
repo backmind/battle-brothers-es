@@ -246,7 +246,26 @@
 		'One Ingredient Available': 'Un ingrediente disponible',
 		'Always': 'Siempre',
 		'Default': 'Por defecto',
-		'Limited': 'Limitado'
+		'Limited': 'Limitado',
+		// Sellswords: compañías hostiles y la ventaja de su origen. Su código
+		// compara el valor inglés (mod_sellswords.nut, sellswords_scenario.nut).
+		'Enabled until destroyed': 'Activado hasta su destrucción',
+		'Back to Basics': 'Volver a lo básico',
+		'Backstabber': 'Oportunista',
+		'Berserker': 'Berserker',
+		'Dodge': 'Esquivar',
+		'Escape Artist': 'Escapista',
+		'Footwork': 'Juego de pies',
+		'Fortified Mind': 'Mentalidad fuerte',
+		'Mind Over Body': 'Mente sobre cuerpo',
+		'Nine Lives': 'Nueve vidas',
+		'Pathfinder': 'Rastreador',
+		'Quick Hands': 'Manos ágiles',
+		'Rotation': 'Rotación',
+		'Steel Brow': 'Cabeza dura',
+		'Student': 'Estudiante',
+		'Thrives in Chaos': 'Prosperar en el caos',
+		'Underdog': 'Desvalido'
 	};
 
 	var traduceBoton = function (_ajuste)

@@ -15430,5 +15430,43 @@ local pairs = [
         en = "<this.Const.UI.getColorizedEntityName(this.getContainer().getActor())> reflected <reflectedDamage> damage back to <this.Const.UI.getColorizedEntityName(_attacker)> due to their thorns"
         es = ""
     }
+    // Textos que SSU compone a trozos con += y que el extractor solo ve por
+    // piezas. Los añade el pack, con la frase entera tal como sale en partida.
+    // FILE: mod_sellswords\hooks\ui\screens\tooltip\tooltip_events.nut
+    // context: el temporizador de la arena (tooltip del edificio)
+    {
+        mode = "pattern"
+        en = "New fight in <d:int> day and <h:int> hours"
+        es = "Nuevo combate en <d> día y <h> horas"
+    }
+    {
+        mode = "pattern"
+        en = "New fight in <d:int> days and <h:int> hours"
+        es = "Nuevo combate en <d> días y <h> horas"
+    }
+    {
+        mode = "pattern"
+        en = "New fight in <h:int> hours"
+        es = "Nuevo combate en <h> horas"
+    }
+    // FILE: mod_sellswords\hooks\skills\perks\perk_legend_muscularity.nut
+    // context: getUnactivatedPerkTooltipHints, con daga (una línea) y con el resto de armas (dos)
+    {
+        mode = "pattern"
+        en = "Bonus damage based on current Hitpoints and equipped Weapon:\n• At most [color=%positive%]<a:int>[/color] (<ap:int> AP or less)"
+        es = "Daño adicional según los Puntos de vida actuales y el arma equipada:\n• Como máximo [color=%positive%]<a>[/color] (<ap> PA o menos)"
+    }
+    {
+        mode = "pattern"
+        en = "Bonus damage based on current Hitpoints and equipped Weapon:\n• At most [color=%positive%]<a:int>[/color] (5 AP or less)\n• At least [color=%positive%]<b:int>[/color] (6 AP or more)"
+        es = "Daño adicional según los Puntos de vida actuales y el arma equipada:\n• Como máximo [color=%positive%]<a>[/color] (5 PA o menos)\n• Como mínimo [color=%positive%]<b>[/color] (6 PA o más)"
+    }
+    // FILE: scripts\skills\effects\ptr_armor_fatigue_recovery_effect.nut
+    // context: getName, con el peso y la espera
+    {
+        mode = "pattern"
+        en = "Encumbrance[color=%negative%] (<w:val>[/color]  [color=%positive%]<t:int>[/color][color=%negative%])[/color]"
+        es = "Sobrecarga[color=%negative%] (<w>[/color]  [color=%positive%]<t>[/color][color=%negative%])[/color]"
+    }
 ]
 ::Rosetta.add(rosetta, pairs);
