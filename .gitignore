@@ -14,5 +14,7 @@ __pycache__/
 # Traducción por lotes de cada mod: la fuente y los lotes se regeneran con lotes.py
 es_pack/legends/fuente/
 es_pack/legends/lotes/
+es_pack/stronghold/fuente/
+es_pack/stronghold/lotes/
 es_pack/reforged/fuente/
 es_pack/reforged/lotes/

@@ -7,7 +7,8 @@ Sin --mod trabaja con Legends. Cada mod tiene su carpeta es_pack/<mod>/ y su
 corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
 
   extraer [--forzar]  clona la fuente fijada en es_pack/legends/fuente.toml
-            (o abre el zip que fija, en DATA_DIR y con su sha256),
+            (o abre los zips que fija, en DATA_DIR y con su sha256: el
+            mod y sus addons, cada uno por separado, y une sus pares),
             saca el corpus con el extractor de Rosetta y criba lo que ya
             traduce base_es.nut: Rosetta tiene una sola tabla por idioma con el
             `en` como clave, así que un `en` repetido entre corpus sobra en el
@@ -713,6 +714,57 @@ def git(*args):
     subprocess.run(["git", *args], check=True)
 
 
+def abrir_zips(fuente, carpeta, destino):
+    """Comprueba el sha256 de cada zip de fuente.toml y, si `destino` no
+    existe, extrae cada uno en su subcarpeta (destino/1, destino/2...).
+    `zip` y `sha256` son un texto o dos listas paralelas: el mod principal
+    y sus addons. Devuelve las subcarpetas en el orden de fuente.toml."""
+    zips, shas = fuente["zip"], fuente["sha256"]
+    if isinstance(zips, str):
+        zips, shas = [zips], [shas]
+    assert len(zips) == len(shas), "fuente.toml: `zip` y `sha256` con distinta longitud"
+    for nombre, sha in zip(zips, shas):
+        if hashlib.sha256((carpeta / nombre).read_bytes()).hexdigest() != sha:
+            sys.exit("%s no tiene el sha256 que fija fuente.toml" % (carpeta / nombre))
+    carpetas = [destino / str(i) for i in range(1, len(zips) + 1)]
+    if not destino.exists():
+        for nombre, sub in zip(zips, carpetas):
+            with zipfile.ZipFile(carpeta / nombre) as zf:
+                zf.extractall(sub)
+    return carpetas
+
+
+def unir(textos):
+    """Une las salidas del extractor de varias fuentes (el mod y sus addons).
+
+    Rosetta busca por el `en` y no por fichero: un addon que sustituye un
+    fichero del principal no quita sus textos, que siguen saliendo sin el
+    addon. Se quedan todos los pares del primero; de cada fuente siguiente,
+    los que traen un `en` nuevo, con su `// FILE:` y su contexto.
+    """
+    primero, *resto = textos
+    lineas = primero.split("\n")
+    cierre = len(lineas) - 1 - lineas[::-1].index("]")
+    vistos = {b.en for b in bloques(primero)}
+    nuevas = []
+    for texto in resto:
+        lo = texto.split("\n")
+        quitar = set()
+        for b in bloques(texto):
+            if b.en in vistos:
+                quitar.update(range(b.inicio, b.fin + 1))
+                if b.contexto:
+                    quitar.add(b.inicio - 1)
+        cuerpo = [l for i, l in enumerate(lo[lo.index("local pairs = [") + 1:len(lo) - 1 - lo[::-1].index("]")],
+                                         start=lo.index("local pairs = [") + 1) if i not in quitar]
+        # Un // FILE: que se ha quedado sin pares sobra.
+        cuerpo = [l for i, l in enumerate(cuerpo)
+                  if not (FILE_RE.match(l) and (i + 1 == len(cuerpo) or FILE_RE.match(cuerpo[i + 1])))]
+        vistos |= {b.en for b in bloques(texto)}
+        nuevas += cuerpo
+    return "\n".join(lineas[:cierre] + nuevas + lineas[cierre:])
+
+
 def extraer(forzar):
     if CORPUS_LEGENDS.exists() and not forzar:
         hechos = [b for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")) if b.es]
@@ -722,13 +774,9 @@ def extraer(forzar):
 
     fuente = tomllib.loads(FUENTE_TOML.read_text(encoding="utf-8"))
     if "zip" in fuente:
-        zip_ = Path(os.environ.get("DATA_DIR", "")) / fuente["zip"]
-        if hashlib.sha256(zip_.read_bytes()).hexdigest() != fuente["sha256"]:
-            sys.exit("%s no tiene el sha256 que fija fuente.toml" % zip_)
-        if not FUENTE.exists():
-            with zipfile.ZipFile(zip_) as z:
-                z.extractall(FUENTE)
+        carpetas = abrir_zips(fuente, Path(os.environ.get("DATA_DIR", "")), FUENTE)
     else:
+        carpetas = [FUENTE]
         if not FUENTE.exists():
             git("clone", "--depth", "1", "--branch", fuente["etiqueta"], "--filter=blob:none",
                 "--sparse", fuente["repo"], str(FUENTE))
@@ -741,15 +789,22 @@ def extraer(forzar):
 
     # Se extrae desde dentro de la copia con "." para que los // FILE: queden
     # relativos (scripts\...), como en base_es.nut, y no con la ruta local.
-    with tempfile.TemporaryDirectory() as tmp:
-        copia_extraible(FUENTE, Path(tmp), fuente["rutas"])
-        salida = subprocess.run(
-            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
-            cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
-    sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
-    if salida.returncode:
-        sys.exit("el extractor terminó con código %d" % salida.returncode)
-    texto = salida.stdout.decode("utf-8").replace("\r\n", "\n")
+    textos = []
+    for carpeta in carpetas:
+        with tempfile.TemporaryDirectory() as tmp:
+            copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
+            salida = subprocess.run(
+                [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
+                cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
+        sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
+        if salida.returncode:
+            sys.exit("el extractor terminó con código %d" % salida.returncode)
+        textos.append(salida.stdout.decode("utf-8").replace("\r\n", "\n"))
+    texto = unir(textos)
+    del_principal = {b.en for b in bloques(textos[0])}
+    for i, t in enumerate(textos[1:], start=2):
+        print("pares del zip %d que no están en el principal: %d"
+              % (i, len({b.en for b in bloques(t)} - del_principal)))
     texto, n = CABECERA_MOD_RE.subn(
         'mod = {id = "%s", version = "%s"}' % (fuente["mod_id"], fuente["etiqueta"]), texto)
     assert n == 1, "la cabecera del extractor ha cambiado"
