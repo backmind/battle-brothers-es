@@ -12,6 +12,10 @@ Uso:
   estado   dice en qué está el lote de la API
   recoger  si ha terminado, escribe revision/hallazgos_<corpus>.jsonl con cada
            hallazgo completado con el par entero y su línea en el corpus
+  verificar enviar [--contar] | verificar recoger
+           segunda pasada sobre las altas y las medias de sentido, omisión y
+           marca: veredicto, corrección mínima y frase inglesa que la sostiene;
+           deja revision/verificacion_<corpus>.jsonl
 
 Cada par del trozo va numerado con `// #N` (N es su orden en el corpus), y el
 modelo devuelve el número, el fragmento exacto del `es` y su sustituto. Las
@@ -264,7 +268,8 @@ def enviar(client, solo):
 
 
 def estado(client):
-    b = client.messages.batches.retrieve(BATCH.read_text(encoding="utf-8").strip())
+    ruta = SALIDA / "batch_verificacion.txt" if "--verificacion" in sys.argv else BATCH
+    b = client.messages.batches.retrieve(ruta.read_text(encoding="utf-8").strip())
     print(b.id, b.processing_status, b.request_counts, b.created_at)
 
 
@@ -318,6 +323,101 @@ def recoger(client):
                     + uso[3] * P_CACHE_LECTURA) / 1e6))
 
 
+VERIFICACION = """Ahora no buscas errores nuevos: verificas hallazgos de una primera
+pasada, que exageran a menudo. Debajo va cada par afectado entero (`en` y `es`,
+tal como están en el fichero) y, debajo de cada par, los hallazgos con su clave `k`.
+Para cada hallazgo, con el inglés delante:
+- `confirmado` si el error es real y la corrección es segura;
+- `dudoso` si hay un error pero la corrección es discutible o cambia más de lo que hace falta;
+- `descartado` si el `es` actual es correcto, si es gusto, si contradice las sutilezas
+  verificadas o los guiños, o si el inglés no lo sostiene.
+Reduce la corrección a lo mínimo: `es_min` es el trozo literal más corto del `es`
+del par que aparece una sola vez en él, y `propuesta_min` lo sustituye corrigiendo
+solo el error, sin reescribir lo que estaba bien. `en_frase` es la frase o trozo
+literal del `en` que sostiene la decisión (vacío si es una falta de ortografía pura).
+Devuelve solo un bloque ```jsonl con una línea por hallazgo:
+{"k": "<clave>", "veredicto": "confirmado|dudoso|descartado", "severidad": "alta|media|baja", "en_frase": "...", "es_min": "...", "propuesta_min": "...", "motivo": "<una frase en castellano>"}"""
+
+VERIF_CHARS = 70000
+
+
+def a_verificar(corpus):
+    hs = [json.loads(l) for l in (SALIDA / ("hallazgos_%s.jsonl" % corpus)).read_text(encoding="utf-8").splitlines() if l]
+    return [h for h in hs if "en_par" in h and (h["severidad"] == "alta" or (
+        h["severidad"] == "media" and h.get("tipo") in ("sentido", "omision", "marca")))]
+
+
+def peticiones_verificacion(corpus):
+    """Agrupa los hallazgos por par y los pares en peticiones de unos VERIF_CHARS."""
+    por_par = {}
+    for n, h in enumerate(a_verificar(corpus)):
+        h["k"] = "%s:%d:%d" % (corpus, h["id"], n)
+        por_par.setdefault(h["id"], []).append(h)
+    grupos, actual, tam = [], [], 0
+    for pid in sorted(por_par):
+        hs = por_par[pid]
+        bloque = "## Par #%d\nen = \"%s\"\nes = \"%s\"\n" % (pid, hs[0]["en_par"], hs[0]["es_par"])
+        for h in hs:
+            bloque += json.dumps({c: h.get(c) for c in ("k", "es", "propuesta", "severidad", "tipo", "motivo")},
+                                 ensure_ascii=False) + "\n"
+        if actual and tam + len(bloque) > VERIF_CHARS:
+            grupos.append(actual)
+            actual, tam = [], 0
+        actual.append(bloque)
+        tam += len(bloque)
+    if actual:
+        grupos.append(actual)
+    return [VERIFICACION + "\n\n" + "\n".join(g) for g in grupos]
+
+
+def verificar(client, solo, accion):
+    ruta = SALIDA / "batch_verificacion.txt"
+    if accion == "enviar":
+        s = sistema()
+        reqs = [Request(custom_id="v%s_%02d" % (c, k), params=MessageCreateParamsNonStreaming(
+                    model=MODELO, max_tokens=MAX_TOKENS, output_config={"effort": ESFUERZO},
+                    system=s, messages=[{"role": "user", "content": texto}]))
+                for c in solo for k, texto in enumerate(peticiones_verificacion(c), 1)]
+        if "--contar" in sys.argv:
+            n = sum(contar(client, r["params"]["messages"][0]["content"]) for r in reqs)
+            print("%d peticiones, %d tokens de entrada sin el sistema" % (len(reqs), n))
+            return
+        batch = client.messages.batches.create(requests=reqs)
+        escribir(ruta, batch.id + "\n")
+        print("lote de verificación %s con %d peticiones" % (batch.id, len(reqs)))
+        return
+    batch_id = ruta.read_text(encoding="utf-8").strip()
+    b = client.messages.batches.retrieve(batch_id)
+    if b.processing_status != "ended":
+        sys.exit("%s sigue en %s: %s" % (batch_id, b.processing_status, b.request_counts))
+    por_corpus, uso = {}, [0, 0, 0, 0]
+    for r in client.messages.batches.results(batch_id):
+        if r.result.type != "succeeded":
+            print("%s: %s" % (r.custom_id, r.result.type))
+            continue
+        msg = r.result.message
+        u = msg.usage
+        uso = [uso[0] + u.input_tokens, uso[1] + u.output_tokens,
+               uso[2] + (u.cache_creation_input_tokens or 0), uso[3] + (u.cache_read_input_tokens or 0)]
+        hs = hallazgos_de("".join(bl.text for bl in msg.content if bl.type == "text"))
+        por_corpus.setdefault(r.custom_id[1:].rsplit("_", 1)[0], []).extend(hs)
+        print("%s: %d veredictos (stop_reason=%s)" % (r.custom_id, len(hs), msg.stop_reason))
+    for corpus, vs in por_corpus.items():
+        orig = {"%s:%d:%d" % (corpus, h["id"], n): h for n, h in enumerate(a_verificar(corpus))}
+        lineas = []
+        for v in vs:
+            h = orig.get(v.get("k"))
+            if h:
+                v.update({"id": h["id"], "linea": h["linea"], "patron": h["patron"], "tipo": h.get("tipo"),
+                          "es_orig": h["es"], "propuesta_orig": h["propuesta"], "severidad_orig": h["severidad"],
+                          "min_unico": h["es_par"].count(v.get("es_min") or "\0") == 1})
+            lineas.append(json.dumps(v, ensure_ascii=False))
+        escribir(SALIDA / ("verificacion_%s.jsonl" % corpus), "\n".join(lineas) + "\n")
+    print("tokens: %d de entrada, %d de salida, %d de escritura y %d de lectura de caché; coste: %.2f USD"
+          % (*uso, (uso[0] * P_ENTRADA + uso[1] * P_SALIDA + uso[2] * P_CACHE_ESCRITURA
+                    + uso[3] * P_CACHE_LECTURA) / 1e6))
+
+
 def escribir(ruta, texto):
     ruta.write_bytes(texto.encode("utf-8"))
 
@@ -332,6 +432,9 @@ def main(argv=None):
         else:
             ESFUERZO = argv[1]
         argv = argv[2:]
+    argv = [a for a in argv if a not in ("--verificacion", "--contar")]
+    if argv[:1] == ["verificar"] and len(argv) >= 2 and argv[1] in ("enviar", "recoger"):
+        return verificar(anthropic.Anthropic(), solo, argv[1])
     if len(argv) != 1:
         sys.exit(__doc__)
     orden = argv[0]

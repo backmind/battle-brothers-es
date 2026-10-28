@@ -1,0 +1,101 @@
+# Revisión de los corpus: lo que queda para el propietario
+
+Revisión del 28/10/2026 de `base_es.nut` y `mod_legends_es.nut` contra el inglés con Fable 5.1 (`es_pack/tools/revisar_corpus.py`), con una segunda pasada de verificación. Las altas comprobadas ya están aplicadas en la rama `revision-corpus`. Aquí van las que necesitan una decisión y una selección de medias; el resto está en `hallazgos_<corpus>.jsonl` (primera pasada) y `verificacion_<corpus>.jsonl` (veredicto y corrección mínima).
+
+## Colores cambiados en Legends (una decisión para 88 pares)
+
+En 88 pares de `mod_legends_es.nut` (ninguno en base) el castellano cambia el token de color del inglés: casi siempre `%negative%` por `%positive%` en reducciones que benefician al jugador (por ejemplo, #6305: «reduced by [color=%negative%]90%[/color]» con «se reduce un [color=%positive%]90%[/color]»), y en #9072 un `#135213` fijo en lugar de `%positive%`. No rompe nada en pantalla, pero va contra «los tokens se copian tal cual». Propuesta: devolver los 88 al color del inglés por script, comprobando par a par que solo cambia el token. Pares (número de orden en el corpus, el `// #N` de `revisar_corpus.py`): 1855, 1861, 1863, 1865, 1874, 1918, 1920, 1934, 1939, 1940, 1999, 2003, 2015, 2017, 2034, 2039, 2090, 2148, 2154, 3444, 3445, 3447, 3448, 3469, 3470, 6305, 6307, 6308, 6309, 6323, 6328, 6336, 6353, 8861, 8970, 9072, 9073, 9082, 9083, 9084, 9085, 9103, 9160, 9166, 9186, 9187, 9188, 9189, 9190, 9215, 9216, 9240, 9575, 9609, 9610, 9621, 10854, 12022, 12121, 12127, 12779, 12865, 12921, 12970, 12984, 13090, 13092, 13093, 13097, 13101, 13102, 13103, 13157, 13158, 13160, 13259, 13299, 13300, 13304, 13376, 13390, 13391, 13459, 13926, 13927, 13970, 14026, 14219.
+
+## Añadidos del castellano que el inglés no tiene
+
+Frases o variantes de la traducción de la comunidad, o de una versión antigua del texto, sin pareja en el inglés actual. Quitarlas iguala el número de variantes; conservarlas puede ser un guiño.
+
+| Par | Inglés | Castellano actual | Propuesta | Motivo |
+|---|---|---|---|---|
+| base #5802 | You nod. Business is business and, in this case, you'll be getting none. |  ¦ %employer% te hace señas para entrar. Está de pie con un escribano que parece listo para tejer una historia. Tu empleador cruza los brazos.%SPEECH_ON%La gente está ha… | (quitar) | El inglés tiene cuatro variantes y el castellano cinco; la sobrante viene del par de media paga y contradice este desenlace sin pago. |
+| base #5988 | You shrug and turn to the %companyname%.%SPEECH_ON%If they wish to die, then so be it. To arms, men!%SPEECH_OFF% | \x7bEncoges los hombros y te diriges a los hombres de %companyname%.%SPEECH_ON%Si desean morir, que así sea. ¡A las armas!%SPEECH_OFF% ¦ Honor, le dices. aunque eso sign… | Encoges los hombros y te diriges a los hombres de %companyname%.%SPEECH_ON%Si desean morir, que así sea. ¡A las armas, hombres!%SPEECH_OFF% | El castellano añade un bloque de variantes anidado (llaves y barra de más) con contenido inventado y una minúscula tras punto; el inglés tiene una sola versión. |
+| base #6118 | He nods.%SPEECH_ON%Yes. Good. I was thinking about payment for your task earlier. ¦ He smiles. |   ¦ Se endereza.%SPEECH_ON%Entonces, el pago. | (quitar) | El es tiene una variante («Se endereza») que este en no tiene: nueve barras frente a ocho. |
+| base #10842 | pieces of his armor grinding and clanking against each other. He nods. | Su figura es como ver a un oso pardo parándose en dos patas para intimidar a una jauría de lobos, y es francamente aterradora.  | (quitar) | Frase entera inventada entre el estirón y el asentimiento; el inglés no la tiene. |
+| base #11483 | I will keep my shire-borer in its pants.%SPEECH_OFF% | Más le vale que sea así. Porque serás tú mismo quien lo bañe en alquitrán esta vez. | (quitar) | Dos frases añadidas que el inglés no tiene. |
+| base #12265 | scouting, tracking or running down routing enemies. This one wears a heavy hide coat | , aunque es un poco más lento que sus hermanos del sur más ágiles |  en desbandada | Añade una comparación inventada y omite «routing». |
+| base #12438 | A leather vest ontop of a cloth tunic for improved protection. |  Popular entre los cazadores y ayudantes de caravana. | (quitar) | Frase añadida que el inglés no tiene y que no es ningún guiño. |
+| base #13738 | A well-balanced long sword with a double-edged blade. |  Ornamentada y en buen estado, probablemente haya sido perteneciente a un noble que nunca estuvo en el campo de batalla. | (quitar) | Frase inventada que el inglés no tiene, además forzada («haya sido perteneciente»). |
+| base #13778 | A long, quadrangular spike designed to pierce through weakpoints in armor. |  Cuando los caballeros están en combate cercano sin sus espadas, tratarán de clavar esta arma en el visor del casco de su enemigo. Bastante brutal. | (quitar) | Dos frases añadidas que no existen en el inglés. |
+| base #14001 | so he hopes to changes that with this whole new sellswording schtick. | REALMENTE espera cambiar eso con este nuevo negocio de mercenario. Después de todo, ese hijo no va a mantenerse solo. | espera cambiar eso con este nuevo negocio de mercenario. | Énfasis y frase final añadidos que el inglés no tiene. |
+| base #14002 | enjoys carousing ladies at the pub and chasing skirt in the church. | , coquetear en la iglesia, y tocar y componer canciones, tanto épicas historias, como baladas de doncella despechada. De lo más variado. |  y coquetear en la iglesia. | Añade canciones y comentarios que no están en el inglés; se elimina solo lo añadido. |
+| base #14959 | But on a rainy afternoon he took one baaa too many: he had to do something beyond just stare at sheep all day. ¦ Unfortunately, rumors of what he did |  ¦ Una mañana se despertó cubierto de sangre de oveja, entrañas y lana sangrienta y con vísceras. Los lobos aullaban alegremente a lo lejos. Resulta que había contado un… | (quitar) | El inglés de la versión sureña no tiene esta variante: el bloque tiene 14 alternativas en el en y 15 en el es. |
+| base #15005 | Son to a \x7bbutcher ¦ soldier\x7d | Hijo de un \x7bminero ¦ escudero ¦ caballero ¦ peón\x7d | Hijo de un \x7bcarnicero ¦ soldado\x7d | La variante sureña tiene dos opciones (carnicero, soldado) y el es copia las cuatro norteñas. |
+| base #15005 | While %name%'s brothers fancied being warriors and heroes, %name% thought of himself as a future dresser of viziers. | Mientras las hermanas de %name% se imaginaban guerreras y heroínas, %name% se veía a sí mismo como el futuro sastre de reyes. | Mientras los hermanos de %name% se imaginaban guerreros y héroes, %name% se veía a sí mismo como el futuro sastre de visires. | El inglés sureño dice «brothers» y «viziers»; el es copia la versión norteña. |
+| base #10719 | They shoulda bet on my pride.%SPEECH_OFF%He falls unconscious. | por mi.%SPEECH_OFF%Luego cae inconsciente. Maldito hijo de perra. Si que es bueno. | por mi orgullo.%SPEECH_OFF%Luego cae inconsciente. | Falta «orgullo» (y «mi» sin tilde queda colgado) y se añaden dos frases que el inglés no tiene. |
+| base #11522 | The rest of the men bowl over with laughter.\x7d |  ¦ Mientras están alrededor de la fogata, %minstrel% el juglar se acerca con su laúd en la mano a la tenue luz que brindan las llamas.%SPEECH_ON%¿Saben? Esta fogata me r… | (quitar) | La séptima variante no existe en el inglés y rompe la regla de igual número de barras, pero parece un homenaje deliberado de la comunidad (no rompe el juego): el propietario debe decidir si se quita o se conserva, y si … |
+| base #11775 | and you, for some reason, actually agreed. |  Quizá sea capaz de regenerar su propio brazo si se lo amputan, quien sabe. | (quitar) | La frase es un añadido sin base en el inglés, pero tiene pinta de chiste deliberado de la comunidad como otros del glosario; si se conserva, al menos «quien sabe» debe ir con tilde («quién sabe»). |
+| base #11827 | The man pushes his machine off the edge, hopping into its seat at the last moment. They both tip over the precipice and there's a brief scream. But, against all odds, th… | ¦ %SPEECH_ON%Lo hice, por los dioses, lo hice. ¡Miradm... %SPEECH_OFF% | ¦ El hombre empuja su máquina por el borde, saltando al asiento en el último momento. Ambos se precipitan al vacío y se oye un grito breve. Pero, contra todo pronóstico,… | La segunda variante omite todo el arranque del inglés y usa el imperativo peninsular «mirad». |
+
+## Sentido dudoso o inglés ambiguo
+
+El error es probable, pero la corrección depende de una lectura del inglés que no es segura.
+
+| Par | Inglés | Castellano actual | Propuesta | Motivo |
+|---|---|---|---|---|
+| base #5265 | Understandable. But not pursuable. | no desable | no aceptable | «desable» no existe; «aceptable» recoge el sentido de que no puede dar curso a la petición. |
+| base #5295 | There isn't much around which has you uneasy. | No hay mucho alrededor que te haga sentir incómodo. | No hay mucho alrededor, lo cual te inquieta. | Es la ausencia de cosas lo que inquieta; la traducción dice que nada inquieta. |
+| base #5406 | though its ordinary thaumaturgical arrangements have been replaced with garlic and onions | taumaturgicos habituales esta recargada | taumatúrgicos habituales está recargado | Faltan las tildes de «taumatúrgicos» y «está», y «recargada» no concuerda con «amuleto». |
+| base #9659 | Inspect the stump. | muñón | tocón | El evento gira en torno a un tocón de árbol, no a un muñón. |
+| base #10941 | His shadows traverses with great danger. | a otras | peligro | Falta «peligro» y la frase queda truncada e ininteligible. |
+| base #11655 | Gimp.%SPEECH_OFF%Just 'Gimp'? | Chulo.%SPEECH_OFF%¿Solo 'Chulo'? | Gimp.%SPEECH_OFF%¿Solo 'Gimp'? | «Gimp» es el esclavo de cuero (guiño a Pulp Fiction), no el proxeneta: «chulo» invierte su papel respecto a la proxeneta que es su ama. |
+| base #14866 | the barbarians and nomads share a similar lifestyle, culture, language, religion, laws, struggles, conflicts, and general appearances aside | comparten un estilo de vida, cultura, idioma, religión, leyes, luchas, conflictos y apariencias generales similares, a excepción de algunos 'pequeñisimos' detalles | son muy parecidos, dejando a un lado el estilo de vida, la cultura, el idioma, la religión, las leyes, las luchas, los conflictos y el aspecto general | El inglés dice con ironía que no comparten nada («aside»); el castellano afirma que lo comparten todo, y además «pequeñísimos» va sin tilde. |
+| legends #11957 | Sacrifices a small amount of protection for increased breathing and sight, and cost. | Sacrifica un poco de protección, y también de coste, a cambio de respirar y ver mejor. | Sacrifica un poco de protección a cambio de respirar y ver mejor, y cuesta más. | «Increased ... cost» significa que el yelmo cuesta más; el castellano dice que se sacrifica coste, es decir, que es más barato. |
+| legends #8411 | the bemused sellsword looks at you shrewdly | astuta y divertida | astuta y perpleja | «Bemused» es perplejo, no divertido; se corrige el adjetivo sin marcar el género del mercenario, que el inglés no fija. |
+| legends #8501 | I could not deign myself to a task of such lowness | de tan poca importancia | tan vil | «Lowness» es bajeza o vileza, de ahí que no pueda «rebajarse»; «poca importancia» cambia el sentido. |
+
+## Registro y crudeza
+
+El castellano se aparta del nivel del original, por arriba o por abajo.
+
+| Par | Inglés | Castellano actual | Propuesta | Motivo |
+|---|---|---|---|---|
+| base #9749 | We prefer to call her cunt. | Nosotros preferimos llamarla de otra manera. | Nosotras preferimos llamarla puta. | El es suaviza el insulto y usa masculino para una bruja; el error es real, pero la palabra exacta del insulto en castellano neutro es discutible. |
+| legends #10362 | Farkin' 'ell | ¡Me cago en todo! | ¡Maldita sea! | «Fark» es eufemismo cómico, y el es sube el registro con una expresión soez y marcadamente peninsular. |
+
+## Omisiones de grado medio
+
+Medias confirmadas por la verificación donde el castellano pierde más texto del inglés.
+
+| Par | Inglés | Castellano actual | Propuesta | Motivo |
+|---|---|---|---|---|
+| base #5212 | that uncoiling brittleness that the links make, the snickering of metal that makes one think they could so easily be free. Instead, a very not-free man pleads at you. | Escuchas el distintivo sonido de cadenas. Un hombre encadenado te suplica. | Escuchas el distintivo sonido de cadenas, esa fragilidad de los eslabones al desenrollarse, ese tintineo del metal que hace pensar que uno podría liberarse con facilidad… | Se omite toda la descripción de las cadenas y el contraste «free / not-free» con que juega el original. |
+| base #11781 | they saw fit to hire you to do exactly that for them. You will traverse the land, hiring a formidable band of mercenaries, and help these peculiar men accomplish their s… | consideraron que serías adecuado para ayudarlos con sus tareas científicas | decidieron contratarte para que hicieras justo eso por ellos. Recorrerás estas tierras reclutando una formidable banda de mercenarios y ayudarás a estos hombres peculiar… | Se omiten la contratación y el reclutamiento de la banda, que son la premisa del origen. |
+| base #5786 | Some are covered in blood, others have been shielded from the combat. | perro herido. %randombrother% | perro herido. Algunos están cubiertos de sangre; a otros los han mantenido a salvo del combate. %randombrother% | Se omite una frase del original. |
+| base #9874 | You reach out to the hound and it lifts it head to you as though you were another threat. | El perro te mira con sus ojos cansados, pero parece que comprende tu gesto. Tu mano se encuentra con su cabeza, y el perro, aunque agotado, permite que lo acaricies. Los… | Tiendes la mano hacia el perro y este alza la cabeza como si fueras otra amenaza. Sus ojos asoman, negros, entre una melena enmarañada que aún gotea sangre. Las ovejas, … | El es es una paráfrasis libre que pierde la amenaza, la sangre y la palma extendida e inventa frases; hay que retraducir el párrafo. |
+| base #5814 | This will be like spearing fish in a barrel. | justo como imaginabas. Ahora | justo como imaginabas. Esto será como arponear peces en un barril. Ahora | Se omite una frase completa del original. |
+| base #5085 | half covered in mud and half in leaves and all in unintentional camouflage | cubiertos de barro y medio de hojas | medio cubiertos de barro y medio de hojas, todo un camuflaje involuntario | Falta el primer «medio» (la frase actual no se sostiene) y se omite el remate del camuflaje involuntario. |
+| base #4773 | a young and nervous archer being slapped upside the head | arquero joven y nervioso, ¡y junto | arquero joven y nervioso al que le dan un golpe en la cabeza, ¡y junto | Se omite que al arquero le sacuden la cabeza por el disparo fallido. |
+| base #12100 | the jugglers juggle which is sorta old-hat but whatever | los malabaristas hacen malabares, | los malabaristas hacen malabares, que ya está muy visto pero bueno, | Se omite el inciso sarcástico del narrador. |
+| base #13841 | knows where to go for current events to take advantage of and well-paying contracts both | sabe dónde acudir para tomar ventaja y contratos bien remunerados por igual | sabe dónde acudir tanto para encontrar situaciones de las que sacar provecho como contratos bien pagados | Se pierde «current events» y la frase actual queda incoherente. |
+| base #5992 | %objective%'s defenders died on a battlefield, but if anything it was a field of mercy. Behind the walls of their fort remains almost nothing of value | %objective% fue derrotada en un campo de batalla, pero si algo quedó claro, es que detrás de los muros de su fortaleza no quedaba casi nada de valor | Los defensores de %objective% murieron en un campo de batalla, pero, si acaso, fue un campo de misericordia. Detrás de los muros de su fortaleza no queda casi nada de va… | Se pierde la idea central de que morir en combate fue una misericordia comparado con lo que había tras los muros. |
+| base #9246 | lest he make a belt out of yer cock and a breast plate out of yer... | temiendo que pueda hacer algo inapropiado. | no sea que se haga un cinturón con tu verga y un peto con tu... | Se omite y suaviza la broma cruda del original. |
+| base #5915 | %employer% will be expecting more proof than just one head, after all. | alguna prueba | más pruebas que una sola cabeza | Se omite «more proof than just one head», que justifica la orden a la compañía. |
+| base #3378 | Gain an additional stacking <v:val_tag> chance to hit with each attack that misses an opponent. | Obtén un <v> de probabilidad adicional de golpear con cada ataque que esquive tu oponente. | Obtén un <v> acumulable de probabilidad adicional de golpear con cada ataque que falle contra un oponente. | Se omite «stacking», clave de la ventaja, y «misses» no es que el oponente esquive. |
+| base #12240 | running down routing enemies | perseguir a los enemigos. | perseguir a los enemigos en desbandada. | Se omite «routing»: persigue a los que huyen. |
+
+## Sentido de grado medio
+
+Medias de sentido confirmadas por la verificación con una corrección breve, en el orden del corpus.
+
+| Par | Inglés | Castellano actual | Propuesta | Motivo |
+|---|---|---|---|---|
+| base #5986 | I'll be seeing the lot of you in the next life. | Los veré a todos en el infierno, traidores... | Los veré a todos en la otra vida. | El inglés dice «la otra vida» sin insultar; el castellano añade «infierno» y «traidores» que no están en el original. |
+| base #5992 | some belligerent lieutenant with a stick up his ass | con aires de grandeza | con un palo metido en el culo | El original es crudo y el castellano lo rebaja; el registro se mide contra el inglés. |
+| base #5117 | that could get a lot of good men killed | poner a muchos buenos hombres en peligro | costar la vida a muchos buenos hombres | El inglés habla de muertes, no de peligro; se rebaja la amenaza. |
+| base #5144 | He's shittin'. What a fucker. | Está defecando. Qué tipo tan despreciable. | Está cagando. Qué cabrón. | «Defecando» y «tipo despreciable» suavizan mucho el registro soez del mercenario. |
+| base #5170 | He nods and fetches a servant to go get your pay. | Asientes con la cabeza y él llama | Él asiente y llama | Quien asiente es el empleador, no el capitán. |
+| base #14688 | Pigsties, stables, and ungated pens | Vallas | Pocilgas | «Pigsties» son pocilgas; «vallas» es un sentido distinto. |
+| base #14688 | to help feed his dozen kids and two wives | sus docenas de hijos | su docena de hijos | El inglés habla de una docena de hijos, no de varias docenas. |
+| base #14699 | Raised by his firebrand father | padre inflamado | padre exaltado | «Firebrand» es un exaltado o agitador; «inflamado» es calco que no se entiende. |
+| base #14714 | %name% was involved in a 'diving' incident and received a year long ban from the pits | un incidente de 'inmersión' | un incidente de 'tongo' | «Diving» es dejarse ganar, lo que explica la sanción; «inmersión» no tiene sentido en un foso de lucha. |
+| base #14741 | After brigands ruined his written works | saqueadores del desierto | bandidos | El inglés dice «brigands»; «saqueadores del desierto» viene de la variante sureña. |
+| base #14760 | Born in the hinterlands of %randomtown% | las tierras baldías | los alrededores | «Hinterlands» es el campo que rodea al pueblo; «Tierras Baldías» traduce «Barrens» en el glosario y confunde con ese bioma. |
+| base #14820 | A militiaman like %name% is only raised in times of need. | solo se cría | solo se recluta | «Raised» aquí es levantar o reclutar una milicia, no criar a una persona. |
+| base #14820 | He's not the best soldier you've ever seen, but he is earnest. | pero es trabajo honesto | pero pone empeño | «Earnest» califica al hombre (aplicado, sincero), no al trabajo. |
+| base #14847 | truth! My shameful talent is to - ferociously! - knit. | componer ferozmente | tejer ferozmente | «Knit» es tejer; «componer» pierde el chiste del talento ridículo. |
+| base #14868 | the Desert Scourge | el Buitre del Desierto | el Azote del Desierto | «Scourge» es azote, no buitre; el título no está entre los guiños conservados. |
