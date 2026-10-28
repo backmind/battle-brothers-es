@@ -1,0 +1,6 @@
+# Unified Perk Descriptions, dependencia de Reforged con texto propio. Sin licencia declarada (28/10/2026).
+repo = "https://github.com/Battle-Modders/Unified-Perk-Descriptions.git"
+etiqueta = "0.1.2"
+commit = "142b407cdf1849f11c040780710937722cfdba60"
+rutas = ["scripts", "upd"]
+mod_id = "mod_upd"

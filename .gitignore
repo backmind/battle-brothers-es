@@ -18,3 +18,14 @@ es_pack/stronghold/fuente/
 es_pack/stronghold/lotes/
 es_pack/reforged/fuente/
 es_pack/reforged/lotes/
+# Dependencias de Reforged con texto propio
+es_pack/modular_vanilla/fuente/
+es_pack/modular_vanilla/lotes/
+es_pack/nested_tooltips/fuente/
+es_pack/nested_tooltips/lotes/
+es_pack/dynamic_perks/fuente/
+es_pack/dynamic_perks/lotes/
+es_pack/upd/fuente/
+es_pack/upd/lotes/
+es_pack/stack_based_skills/fuente/
+es_pack/stack_based_skills/lotes/

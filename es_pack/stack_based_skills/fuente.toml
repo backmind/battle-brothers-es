@@ -1,0 +1,6 @@
+# Stack Based Skills, dependencia de Reforged con texto propio. Sin licencia declarada (28/10/2026).
+repo = "https://github.com/Battle-Modders/stack-based-skills.git"
+etiqueta = "0.5.3"
+commit = "34d1f4fefc3af7434f7d08a1acfe89a6a51b3592"
+rutas = ["scripts", "mod_stack_based_skills"]
+mod_id = "mod_stack_based_skills"

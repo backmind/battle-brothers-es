@@ -1,0 +1,6 @@
+# Dynamic Perks, dependencia de Reforged con texto propio. Sin licencia declarada (28/10/2026).
+repo = "https://github.com/Battle-Modders/Dynamic-Perks-Framework.git"
+etiqueta = "0.5.1"
+commit = "5146a111a8bf7ffa1f65bbdaafcf2b77da1ffa48"
+rutas = ["scripts", "dynamic_perks"]
+mod_id = "mod_dynamic_perks"
