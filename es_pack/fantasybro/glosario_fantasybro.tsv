@@ -220,7 +220,7 @@ Hextech Rifle	Rifle hextech	objeto	scripts\items\weapons\xxrifle.nut
 Hextech Rifle (Named)	Rifle hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxrifle.nut	
 Hextech Staff	Bastón hextech	objeto	scripts\items\weapons\xxmstaff.nut	
 Hextech Staff (Named)	Bastón hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxmstaff.nut	
-Hwarang Helmet	Yelmo hwarangobjeto	scripts\items\helmets\xxhat_hwaranghat.nut	contiene: Helmet
+Hwarang Helmet	Yelmo hwarang	objeto	scripts\items\helmets\xxhat_hwaranghat.nut	contiene: Helmet
 Impaled Throwing Spear (Named)	Lanza arrojadiza empaladora (de renombre)	objeto	scripts\items\weapons\named\uq_throwing_spear.nut	contiene: Throwing Spear
 Kasa	Kasa	objeto	scripts\items\helmets\xxhat_kasa.nut	
 Kasaya	Kasaya	objeto	scripts\items\armor\xxmonkrobe.nut	
