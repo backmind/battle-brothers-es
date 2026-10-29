@@ -91,6 +91,9 @@ LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 LINEA_BASE_MODS = {
     "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
+    # Stronghold desde el 29/10. DUP_VECINO 22 es el del base: checks.revisar lo
+    # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
+    "mod_stronghold": {"DUP_VECINO": 22},
     # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
     # con su nombre en inglés y en coreano, y las dos dan el mismo es.
     "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 22},
