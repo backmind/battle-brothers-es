@@ -98,4 +98,9 @@ igual("-Mimic, xxmob_clone", ::Rosetta.translate("Hans-Mimic"), "Hans-Imitador")
 igual("el Que no muere, xxmob_necromancer", ::Rosetta.translate("Wiederganger the Undying"),
       "Wiederganger el Que no muere");
 
+print("=== porcentaje dentro de color (ai_ddebuff_effect) ===\n");
+// Squirrel imprime 7 * 0.01 * 100 como «7»; el % va dentro de la captura :val_tag.
+local pct = 7 * 0.01 * 100 + "%";
+igual("daño recibido", ::Rosetta.translate("[color=#8f1e1e]" + pct + "[/color] More Damage Taken"),
+      "[color=#8f1e1e]7%[/color] más de daño recibido");
 print("FALLOS: " + ::probe.fallos + "\n");

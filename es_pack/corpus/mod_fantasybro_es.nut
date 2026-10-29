@@ -9095,9 +9095,11 @@ local pairs = [
     // context: ai_ddebuff_effect.getTooltip.text
     {
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Count * 0.01 * 100 + "%[/color] More Damage Taken"
-        // DUDA: el color y el porcentaje quedan como dos capturas seguidas (solo las separa el cierre de la etiqueta) y el runtime no lo acepta; traducción propuesta: "[color=<color>]<pct>%[/color] más de daño recibido"
-        en = "[color=<this.Const.UI.Color.NegativeValue>]<this.m.Count*0.01*100>%[/color] More Damage Taken"
-        es = ""
+        // Color, cifra y `%` en una captura :val_tag. Un `[color=<c:str>]` al principio deja la regla con la clave
+        // «[color=», que ninguna cadena produce, y con un `%` literal tras :val la captura se lo come y no casa.
+        mode = "pattern"
+        en = "<pct:val_tag> More Damage Taken"
+        es = "<pct> más de daño recibido"
     }
     // FILE: scripts\skills\effects\ai_mantlet_effect.nut
     // context: ai_mantlet_effect.create.m.Name
