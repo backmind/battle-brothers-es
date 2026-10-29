@@ -13,28 +13,25 @@ local pairs = [
     // context: setting.page.addBooleanSetting()
     {
         en = "Enable Logging"
-        es = ""
+        es = "Activar el registro"
     }
     // context: setting.page.addBooleanSetting()
     {
         en = "Print to log when adding/removing a skill."
-        es = ""
+        es = "Escribe en el registro cuando se añade o se quita una habilidad."
     }
     // context: page.addStringSetting()
     {
         en = "Skill ID"
-        es = ""
+        es = "ID de habilidad"
     }
     // context: page.addStringSetting()
     {
         en = "Logging will trigger only for this skill id"
-        es = ""
+        es = "El registro solo se activará para este ID de habilidad"
     }
     // FILE: scripts\!mods_preload\mod_stack_based_skills.nut
     // context: ::StackBasedSkills.Name
-    {
-        en = "Stack Based Skills"
-        es = ""
-    }
+    // en = "Stack Based Skills"  // nombre del mod, no se traduce
 ]
 ::Rosetta.add(rosetta, pairs);

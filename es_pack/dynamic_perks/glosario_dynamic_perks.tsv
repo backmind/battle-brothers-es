@@ -1,0 +1,6 @@
+en	es	categoria	file	nota
+Dynamic Perks Framework (DPF)		perk	scripts\!mods_preload\dynamic_perks.nut	
+Loose Perks		perk	scripts\ui\screens\dpf_perk_overview_screen.nut	
+Not initialized Perk Group		perk	scripts\mods\mod_dynamic_perks\classes\perk_group.nut	
+Special		perk	scripts\ui\screens\dpf_perk_overview_screen.nut	
+Uninitialized perk group collection		perk	scripts\mods\mod_dynamic_perks\classes\perk_group_collection.nut	

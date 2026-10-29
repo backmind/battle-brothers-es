@@ -9,12 +9,7 @@ local rosetta = {
 local pairs = [
     // FILE: mod_modular_vanilla\hooks\config\character_backgrounds.nut
     // context: ::MSU.Table.merge().__MV_generateHireableCharacterBackgroundsList.::isKindOf()
-    {
-        // else if (::isKindOf(obj, "attached_location") || ::isKindOf(obj, "building") || ::isKindOf(obj, "situation"))
-        mode = "pattern"
-        en = "<::isKindOf(obj, , , building)||::isKindOf(obj, , , situation)>"
-        es = ""
-    }
+    // en = "<::isKindOf(obj, , , building)||::isKindOf(obj, , , situation)>"  // expresión de código
     // FILE: mod_modular_vanilla\hooks\entity\tactical\actor.nut
     // en = "Suffered an injury"
     // en base_es
@@ -32,10 +27,7 @@ local pairs = [
     // en base_es
     // FILE: mod_modular_vanilla\hooks\items\armor\named\named_armor.nut
     // context: named_armor.q.getBaseItemFields.getBaseItemFields
-    {
-        en = "Condition"
-        es = ""
-    }
+    // en = "Condition"  // nombre de campo que se copia entre objetos (getBaseItemFields)
     // FILE: mod_modular_vanilla\hooks\items\helmets\named\named_helmet.nut
     // en = "Armor"
     // en base_es
@@ -43,10 +35,7 @@ local pairs = [
     // en base_es
     // FILE: mod_modular_vanilla\hooks\items\weapons\named\named_weapon.nut
     // context: named_weapon.q.getBaseItemFields.getBaseItemFields
-    {
-        en = "Ammo"
-        es = ""
-    }
+    // en = "Ammo"  // nombre de campo que se copia entre objetos (getBaseItemFields)
     // FILE: mod_modular_vanilla\hooks\skills\actives\fire_mortar_skill.nut
     // en = "<actor:str_tag> fires a shell high in the air"
     // en base_es
@@ -70,29 +59,20 @@ local pairs = [
     // context: character_screen.q.helper_isActionAllowed.helper_isActionAllowed.error
     {
         en = "Source Item is not changable in battle."
-        es = ""
+        es = "El objeto de origen no se puede cambiar en combate."
     }
     // context: character_screen.q.helper_isActionAllowed.helper_isActionAllowed.error
     {
         en = "Destination Item is not changable in battle."
-        es = ""
+        es = "El objeto de destino no se puede cambiar en combate."
     }
     // FILE: mod_modular_vanilla\mod_conflicts.nut
     // context: ::ModularVanilla.MH.conflictWith()
-    {
-        en = "tnf_modRNG [Overwrites attackEntity and getHitchance vanilla functions]"
-        es = ""
-    }
+    // en = "tnf_modRNG [Overwrites attackEntity and getHitchance vanilla functions]"  // aviso de conflicto que pinta Modern Hooks sin pasar por Rosetta
     // context: conflicts
-    {
-        en = "Better Combat Log is incompatible with Modular Vanilla as it overwrites actor.checkMorale and breaks Modular Vanilla functionality. For a compatible mod that shows morale checks in the combat log use MoraleCheck Log by UnauthorizedShell from https://www.nexusmods.com/battlebrothers/mods/663"
-        es = ""
-    }
+    // en = "Better Combat Log is incompatible with Modular Vanilla as it overwrites actor.checkMorale and breaks Modular Vanilla functionality. For a compatible mod that shows morale checks in the combat log use MoraleCheck Log by UnauthorizedShell from https://www.nexusmods.com/battlebrothers/mods/663"  // aviso de Hooks.errorAndQuit, que pinta Modern Hooks sin pasar por Rosetta
     // FILE: scripts\!mods_preload\mod_modular_vanilla.nut
     // context: ::ModularVanilla.Name
-    {
-        en = "Modular Vanilla"
-        es = ""
-    }
+    // en = "Modular Vanilla"  // nombre del mod, no se traduce
 ]
 ::Rosetta.add(rosetta, pairs);
