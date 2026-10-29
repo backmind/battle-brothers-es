@@ -555,6 +555,35 @@ def test_acepta_patron_desde_porcentaje_s():
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
 
 
+def test_acepta_pista_convertida_en_capturas_y_texto():
+    # Texto literal dentro de un color (Reforged): <o:tag>texto<c:tag>, como pide
+    # la guía de Rosetta; el texto de alrededor de la pista no cambia.
+    orig = lotes.bloques(_mini('        en = "<::MSU.Text.colorNegative(This perk cannot be refunded.)>"\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "<o:tag>This perk cannot be refunded.<c:tag>"\n'
+                                      '        es = "<o>Esta ventaja no se puede reembolsar.<c>"'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+    orig = lotes.bloques(_mini('        en = "Gain <::MSU.Text.colorizeMultWithText(x)> damage"\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Gain <o:tag><v:val> more<c:tag> damage"\n'
+                                      '        es = "Ganas <o><v> más<c> de daño"'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+
+
+def test_rechaza_pista_convertida_que_toca_el_texto_de_alrededor():
+    orig = lotes.bloques(_mini('        en = "Gain <::MSU.Text.colorizeMultWithText(x)> damage"\n        es = ""'))
+    for en in ("Get <o:tag><v:val> more<c:tag> damage", "Gain <o:tag><v:val> more<c:tag> damage!",
+               "Gain more damage"):
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "x"' % en))
+        assert lotes.validar(orig, nuevo, set(), [])[0] != [], en
+
+
+def test_enlace_con_capturas_en_la_clave():
+    en = "Ruined [<name:str>|WorldEntity+<id:int>] nearby"
+    patron = lambda es: lotes.problemas_formales(en, es, '    {\n        mode = "pattern"\n        en = %s\n        es = %s\n    }'
+                                                  % (lotes.literal(en), lotes.literal(es)))
+    assert patron("[<name>|WorldEntity+<id>] en ruinas cerca") == []
+    assert patron("[<name>|WorldEntity+<otro>] en ruinas cerca") != []
+
+
 def test_rechaza_patron_desde_porcentaje_s_que_cambia_el_texto():
     orig = lotes.bloques(_mini('        en = "Drive the nomads away from %s."\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Drive <who:str> away from <town:str>."\n        es = "Expulsa a <who> de <town>."'))
