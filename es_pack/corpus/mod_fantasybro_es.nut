@@ -6251,7 +6251,7 @@ local pairs = [
     // context: sb_earthquake_skill.getTooltip.ret.push().text
     {
         en = "Negative effects: Staggered (-50% initiative), Expose Weakness (-10 defense, 2 turn), Morale Check (50% chance)"
-        es = "Efectos negativos: Tambaleante (-50% de iniciativa), Debilidad expuesta (-10 de defensa, 2 turnos), Chequeo de moral (50% de probabilidad)"
+        es = "Efectos negativos: Tambaleante (-50% de iniciativa), Debilidad expuesta (-10 de defensa, 2 turnos), Prueba de moral (50% de probabilidad)"
     }
     // context: sb_earthquake_skill.getTooltip.ret.push().text
     {
@@ -7543,7 +7543,7 @@ local pairs = [
     // context: sbp_hardenskin_skill.getTooltip.ret.push().text
     {
         en = "When the head and body slots are empty: No morale check triggered upon losing hitpoints"
-        es = "Con las ranuras de cabeza y cuerpo vacías: no se hacen chequeos de moral al perder puntos de vida"
+        es = "Con las ranuras de cabeza y cuerpo vacías: no se hacen pruebas de moral al perder puntos de vida"
     }
     // FILE: scripts\skills\actives\sbp_headcollector_skill.nut
     // context: sbp_headcollector_skill.create.m.Name
