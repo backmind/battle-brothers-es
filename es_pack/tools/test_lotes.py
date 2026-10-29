@@ -590,6 +590,22 @@ def test_rechaza_patron_desde_porcentaje_s_que_cambia_el_texto():
     assert lotes.validar(orig, nuevo, set(), [])[0] != []
 
 
+def test_acepta_el_porcentaje_doble_de_format_como_uno():
+    # format() deja "20%" en partida donde el código escribe "20%%".
+    orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "Pay 20%% more to <perk>."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Pay 20% more to <perk:str>."\n        es = "Paga un 20% más a <perk>."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+    orig = lotes.bloques(_mini('        en = "Wages are 20%% higher."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        en = "Wages are 20% higher."\n        es = "La paga es un 20% más alta."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+
+
+def test_el_porcentaje_doble_no_abre_otros_cambios():
+    orig = lotes.bloques(_mini('        en = "Wages are 20%% higher."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        en = "Wages are 30% higher."\n        es = "La paga es un 30% más alta."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] != []
+
+
 def test_porcentaje_s_no_confunde_tokens_que_empiezan_por_s():
     orig = lotes.bloques(_mini('        en = "Attack: [color=%skill%]<mhSkill.getName()>[/color]"\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Attack: [color=%skill%]<skill:str>[/color]"\n        es = "Ataque: [color=%skill%]<skill>[/color]"'))
