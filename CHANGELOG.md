@@ -5,6 +5,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 ## [Sin publicar]
 
 - **«Prueba de moral»** en todas partes. La misma mecánica salía como «chequeo», «tirada» o «comprobación de moral», y su nombre como habilidad decía «Estado Moral».
+- **«Alijo» en todas partes.** El inventario de la compañía se llamaba «alijo» en su botón, pero «inventario» o «almacén» en una cincuentena de textos: la ventana de despedir a un hermano, los avisos al mover objetos, las provisiones de Legends, los espacios que dan los accesorios y los burros… Ahora es siempre «alijo».
 - **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.
 - **Los campeones, con el título en castellano.** El juego pega el título al nombre de algunos campeones al crearlos, y en combate salían en inglés: «Mukhtar the Desert Raider». Ahora salen «Mukhtar el Asaltante del Desierto», y lo mismo los nobles, los jefes nómadas y el campeón bárbaro de su contrato.
 

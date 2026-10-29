@@ -651,6 +651,7 @@ Skewer	Espetón	general	scripts\config\item_names.nut
 Slayers	Asesinos	general	scripts\config\item_names.nut	
 Splitter	Partidor	general	scripts\config\item_names.nut	
 Standard Bearers	Abanderados	general	scripts\config\strings.nut	
+Stash	Alijo	general	ui/screens/character	«stash» es siempre «alijo», como en la interfaz («Alijo/Suelo»); «inventory» es «inventario»
 Swordmasters	Maestros espadachines	general	scripts\config\strings.nut	
 Undead Scourge	Plaga de No-muertos	general	scripts\ui\screens\tooltip\tooltip_events.nut	
 Unhold	Trol	general	scripts\config\strings.nut	

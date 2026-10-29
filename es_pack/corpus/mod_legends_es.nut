@@ -10623,7 +10623,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendSpawnZombieMed
     {
         en = "\nOrganize the remains before you raise it so that your creation is better suited to the work it is given. Sturdier in both form and function.\n\n[color=%active%][u]Active:[/u][/color]\n• Requires [color=%negative%]20[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.\n\n• Taking this perk adds [color=%positive%]+30[/color] medicine to your stash and increases total medicine by [color=%positive%]+30[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = "\nOrdena los restos antes de alzarlos para que tu creación se adapte mejor a la tarea que se le encomiende. Más resistente tanto en forma como en función.\n\n[color=%active%][u]Activo:[/u][/color]\n• Requiere [color=%negative%]20[/color] Puntos de vida para invocar y [color=%negative%]1[/color] unidad de carroña humana.\n\n• Elegir esta ventaja añade [color=%positive%]+30[/color] de medicina a tu inventario y aumenta la medicina total en [color=%positive%]+30[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
+        es = "\nOrdena los restos antes de alzarlos para que tu creación se adapte mejor a la tarea que se le encomiende. Más resistente tanto en forma como en función.\n\n[color=%active%][u]Activo:[/u][/color]\n• Requiere [color=%negative%]20[/color] Puntos de vida para invocar y [color=%negative%]1[/color] unidad de carroña humana.\n\n• Elegir esta ventaja añade [color=%positive%]+30[/color] de medicina a tu alijo y aumenta la medicina total en [color=%positive%]+30[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpawnZombieHigh
     {
@@ -10822,12 +10822,12 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendSkillfulStacking
     {
         en = "\nBy creating neat stacks and tying them down well you can carry more gear.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]12[/color] additional stash spaces and [color=%positive%]+9[/color] Fatigue.\n"
-        es = "\nApilando el equipo con orden y atándolo bien puedes cargar con más.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]12[/color] espacios de inventario adicionales y [color=%positive%]+9[/color] de Fatiga.\n"
+        es = "\nApilando el equipo con orden y atándolo bien puedes cargar con más.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]12[/color] espacios adicionales en el alijo y [color=%positive%]+9[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendEfficientPacking
     {
         en = "\nArranging gear in just the right way, you're able to squeeze more things into the same space.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]8[/color] additional stash spaces and [color=%positive%]+6[/color] Fatigue.\n"
-        es = "\nColocando el equipo de la manera justa, consigues meter más cosas en el mismo espacio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]8[/color] espacios de inventario adicionales y [color=%positive%]+6[/color] de Fatiga.\n"
+        es = "\nColocando el equipo de la manera justa, consigues meter más cosas en el mismo espacio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]8[/color] espacios adicionales en el alijo y [color=%positive%]+6[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAmmoBinding
     {
@@ -11545,7 +11545,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendSummonBear
     {
         en = "\nEndless communion with the animals has won you the trust of the bears.\n\n[color=%active%][u]Active:[/u][/color]\n• Adds a pet bear to your stash, make sure you have space before taking this perk.\n\n• Unlocks an event to tame bears in the woods.\n"
-        es = "\nTu comunión constante con los animales te ha ganado la confianza de los osos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Añade un oso domesticado a tu inventario; asegúrate de tener espacio antes de elegir esta ventaja.\n\n• Desbloquea un evento para domar osos en el bosque.\n"
+        es = "\nTu comunión constante con los animales te ha ganado la confianza de los osos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Añade un oso domesticado a tu alijo; asegúrate de tener espacio antes de elegir esta ventaja.\n\n• Desbloquea un evento para domar osos en el bosque.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSummonCatapult
     {
@@ -11630,7 +11630,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendBarterGreed
     {
         en = "\nThis character is keen to guard the horde of gold the company has accumulated — and intends to protect it with their life.\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every 10,000 crowns you have in your stash:\n- Gain [color=%positive%]+1[/color] to Melee Skill and Ranged Skill.\n- Gain [color=%positive%]+1[/color] as Melee Defense and Ranged Defense.\n- Gain [color=%positive%]+1.5[/color] to Resolve.\n- Gain [color=%positive%]+1.5[/color] to Initiative.\n\n• The Bonus gained from Crowns is capped at 160000.\n\n• Additionally, your global Barter is divided by [color=%negative%](1 + Brothers with this perk)[/color] at all times.\n"
-        es = "\nEste personaje vela con celo por el tesoro de oro que ha acumulado la compañía, y piensa protegerlo con su vida.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada 10,000 coronas que tengas en tu inventario:\n- Obtienes [color=%positive%]+1[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia.\n- Obtienes [color=%positive%]+1[/color] de Defensa cuerpo a cuerpo y Defensa a distancia.\n- Obtienes [color=%positive%]+1.5[/color] de Resolución.\n- Obtienes [color=%positive%]+1.5[/color] de Iniciativa.\n\n• La bonificación obtenida por las coronas tiene un límite de 160000.\n\n• Además, tu Regateo global se divide en todo momento entre [color=%negative%](1 + hermanos con esta ventaja)[/color].\n"
+        es = "\nEste personaje vela con celo por el tesoro de oro que ha acumulado la compañía, y piensa protegerlo con su vida.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada 10.000 coronas que tengas en tu alijo:\n- Obtienes [color=%positive%]+1[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia.\n- Obtienes [color=%positive%]+1[/color] de Defensa cuerpo a cuerpo y Defensa a distancia.\n- Obtienes [color=%positive%]+1.5[/color] de Resolución.\n- Obtienes [color=%positive%]+1.5[/color] de Iniciativa.\n\n• La bonificación obtenida por las coronas tiene un límite de 160000.\n\n• Además, tu Regateo global se divide en todo momento entre [color=%negative%](1 + hermanos con esta ventaja)[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfLife
     {
@@ -40420,7 +40420,7 @@ local pairs = [
     // context: ::Const.TipOfTheDay
     {
         en = "Use 'ALT' + 'Right Click' to mark items for repair in your stash. Items equipped by your mercenaries are repaired automatically."
-        es = "Usa 'ALT' + 'Clic derecho' para marcar objetos de tu almacén para reparar. Los objetos que llevan equipados tus mercenarios se reparan automáticamente."
+        es = "Usa 'ALT' + 'Clic derecho' para marcar objetos de tu alijo para reparar. Los objetos que llevan equipados tus mercenarios se reparan automáticamente."
     }
     // context: ::Const.TipOfTheDay
     {
@@ -40529,7 +40529,7 @@ local pairs = [
     // context: ::Const.TipOfTheDay
     {
         en = "Your stash and resource size is determined by the people you hire."
-        es = "El tamaño de tu almacén y de tus recursos depende de la gente que contrates."
+        es = "El tamaño de tu alijo y de tus recursos depende de la gente que contrates."
     }
     // context: ::Const.TipOfTheDay
     {
@@ -51808,7 +51808,7 @@ local pairs = [
         // text = "Provides [color=%positive%]+" + this.m.StashModifier + "[/color] stash spaces. If you remove this accessory, spaces at the bottom of the stash will be lost, along with any items in those spaces."
         mode = "pattern"
         en = "Provides [color=%positive%]+<v:int>[/color] stash spaces. If you remove this accessory, spaces at the bottom of the stash will be lost, along with any items in those spaces."
-        es = "Proporciona [color=%positive%]+<v>[/color] espacios de inventario. Si quitas este accesorio, se perderán los espacios del final del inventario, junto con los objetos que haya en ellos."
+        es = "Proporciona [color=%positive%]+<v>[/color] espacios en el alijo. Si quitas este accesorio, se perderán los espacios del final del alijo, junto con los objetos que haya en ellos."
     }
     // FILE: mod_legends\hooks\items\accessory\alp_trophy_item.nut
     // en = "image"
@@ -52042,13 +52042,13 @@ local pairs = [
     // context: cured_rations_item.o.create.m.Description
     {
         en = "Provisions. These rations consist of assorted, well cured meats and vegetables that are sealed in small boxes. The ideal provision to take with you on long journeys and expeditions. Can be eaten in battle to provide up to 5 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash."
-        es = "Provisiones. Estas raciones consisten en carnes y verduras variadas y bien curadas, selladas en pequeñas cajas. La provisión ideal para llevar en viajes largos y expediciones. Se pueden comer en combate para obtener hasta 5 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usarán como provisiones si se dejan en el inventario de la compañía."
+        es = "Provisiones. Estas raciones consisten en carnes y verduras variadas y bien curadas, selladas en pequeñas cajas. La provisión ideal para llevar en viajes largos y expediciones. Se pueden comer en combate para obtener hasta 5 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usarán como provisiones si se dejan en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\cured_venison_item.nut
     // context: cured_venison_item.o.create.m.Description
     {
         en = "Provisions. A cured chunk of venison preserved by salt. Fine food for a travelling sellsword. Can be eaten in battle to provide healing and fatigue recovery over ten turns. Will be used as provisions if left in the company stash"
-        es = "Provisiones. Un trozo de venado curado, conservado en sal. Buena comida para un mercenario en camino. Se puede comer en combate para obtener curación y recuperación de fatiga a lo largo de diez turnos. Se usará como provisión si se deja en el inventario de la compañía"
+        es = "Provisiones. Un trozo de venado curado, conservado en sal. Buena comida para un mercenario en camino. Se puede comer en combate para obtener curación y recuperación de fatiga a lo largo de diez turnos. Se usará como provisión si se deja en el alijo de la compañía"
     }
     // FILE: mod_legends\hooks\items\supplies\dates_item.nut
     // context: dates_item.o.create.m.Name
@@ -52059,25 +52059,25 @@ local pairs = [
     // context: dates_item.o.create.m.Description
     {
         en = "Provisions. Dried dates are common in the south. These sweet, dried fruits are high energy and well preserved. They are dried to preserve them longer. Can be eaten in battle to provide up to 2 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash."
-        es = "Provisiones. Los dátiles secos son comunes en el sur. Estas frutas dulces y secas son muy energéticas y se conservan bien. Se secan para que duren más. Se pueden comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usarán como provisiones si se dejan en el inventario de la compañía."
+        es = "Provisiones. Los dátiles secos son comunes en el sur. Estas frutas dulces y secas son muy energéticas y se conservan bien. Se secan para que duren más. Se pueden comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usarán como provisiones si se dejan en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\dried_fish_item.nut
     // context: dried_fish_item.o.create.m.Description
     {
         en = "Provisions. Fish is a common and filling food in coastal regions. It is dried to preserve it. Can be eaten in battle to provide up to 2 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash."
-        es = "Provisiones. El pescado es un alimento común y saciante en las regiones costeras. Se seca para conservarlo. Se puede comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. El pescado es un alimento común y saciante en las regiones costeras. Se seca para conservarlo. Se puede comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\dried_fruits_item.nut
     // context: dried_fruits_item.o.create.m.Description
     {
         en = "Provisions. Fruits from orchards are both tasty and nutritious. They are dried to preserve them longer. Can be eaten in battle to provide up to 3 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash."
-        es = "Provisiones. La fruta de los huertos es sabrosa y nutritiva. Se seca para que dure más. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. La fruta de los huertos es sabrosa y nutritiva. Se seca para que dure más. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\dried_lamb_item.nut
     // context: dried_lamb_item.o.create.m.Description
     {
         en = "Provisions. Dried Lamb is a speciality and a highy sought-after food in the south. A real treat for any hungry mercenary. Can be eaten in battle to provide up to 3 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash."
-        es = "Provisiones. El Cordero seco es una especialidad y un alimento muy codiciado en el sur. Todo un manjar para cualquier mercenario hambriento. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. El Cordero seco es una especialidad y un alimento muy codiciado en el sur. Todo un manjar para cualquier mercenario hambriento. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se usará como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\fermented_unhold_heart_item.nut
     // en = "Provisions. Once a delicacy for barbarian kings of the north who wished to embolden their virility, fermented unhold heart tastes distinctively awful."
@@ -52086,13 +52086,13 @@ local pairs = [
     // context: ground_grains_item.o.create.m.Description
     {
         en = "Provisions. Various kinds of grounded grain that will be cooked up with water or milk for a daily meal. It is satiating but tasteless. Can be eaten in battle to provide up to 1 healing and fatigue recovery over ten turns, based on the amount remaining. Will be gradually used as provisions if left in the company stash."
-        es = "Provisiones. Diversos tipos de grano molido que se cuecen con agua o leche para la comida diaria. Sacia, pero no sabe a nada. Se puede comer en combate para obtener hasta 1 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. Diversos tipos de grano molido que se cuecen con agua o leche para la comida diaria. Sacia, pero no sabe a nada. Se puede comer en combate para obtener hasta 1 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\mead_item.nut
     // context: mead_item.o.create.m.Description
     {
         en = "Provisions. An alcoholic beverage made from honey. Both durable and tasty. Can be drunk in battle to grant +9% resolve, melee and ranged skill. At the expense of -36% initiative and -18% melee defense and ranged defense, the effect lasts for three turns. Will be used as provisions while travelling if left in the company stash."
-        es = "Provisiones. Una bebida alcohólica hecha con miel. Duradera y sabrosa. Se puede beber en combate para obtener +9% de Resolución, Habilidad cuerpo a cuerpo y Habilidad a distancia, a costa de -36% de Iniciativa y -18% de Defensa cuerpo a cuerpo y Defensa a distancia; el efecto dura tres turnos. Se usará como provisión durante los viajes si se deja en el inventario de la compañía."
+        es = "Provisiones. Una bebida alcohólica hecha con miel. Duradera y sabrosa. Se puede beber en combate para obtener +9% de Resolución, Habilidad cuerpo a cuerpo y Habilidad a distancia, a costa de -36% de Iniciativa y -18% de Defensa cuerpo a cuerpo y Defensa a distancia; el efecto dura tres turnos. Se usará como provisión durante los viajes si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\pickled_mushrooms_item.nut
     // en = "Provisions. Swampy regions offer little food, but pickled mushrooms are a favoured provision for travelers in these areas."
@@ -52107,7 +52107,7 @@ local pairs = [
     // context: rice_item.o.create.m.Description
     {
         en = "Provisions. Rice is cheap and readily available in the south. Spiced up with various herbs it becomes a tasty dish. Can be eaten in battle to provide up to 2 healing and fatigue recovery over ten turns, based on the amount remaining. Will be gradually used as provisions if left in the company stash."
-        es = "Provisiones. El arroz es barato y abunda en el sur. Sazonado con diversas hierbas se convierte en un plato sabroso. Se puede comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. El arroz es barato y abunda en el sur. Sazonado con diversas hierbas se convierte en un plato sabroso. Se puede comer en combate para obtener hasta 2 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\roots_and_berries_item.nut
     // context: roots_and_berries_item.o.create.m.Name
@@ -52118,13 +52118,13 @@ local pairs = [
     // context: roots_and_berries_item.o.create.m.Description
     {
         en = "Provisions. Dried roots and berries are not the most exciting of rations but easy to come by and durable. Can be eaten in battle to provide up to 1 healing and fatigue recovery over ten turns, based on the amount remaining. Will be gradually used as provisions if left in the company stash."
-        es = "Provisiones. Las raíces y bayas secas no son las raciones más emocionantes, pero son fáciles de conseguir y duraderas. Se pueden comer en combate para obtener hasta 1 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irán usando como provisiones si se dejan en el inventario de la compañía."
+        es = "Provisiones. Las raíces y bayas secas no son las raciones más emocionantes, pero son fáciles de conseguir y duraderas. Se pueden comer en combate para obtener hasta 1 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irán usando como provisiones si se dejan en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\smoked_ham_item.nut
     // context: smoked_ham_item.o.create.m.Description
     {
         en = "Provisions. There are many ways to preserve food. This piece of ham has been treated in a smoking hut. Can be eaten in battle to provide up to 3 healing and fatigue recovery over ten turns, based on the amount remaining. Will be gradually used as provisions if left in the company stash."
-        es = "Provisiones. Hay muchas formas de conservar la comida. Este trozo de jamón se ha curado en un ahumadero. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el inventario de la compañía."
+        es = "Provisiones. Hay muchas formas de conservar la comida. Este trozo de jamón se ha curado en un ahumadero. Se puede comer en combate para obtener hasta 3 de curación y recuperación de fatiga a lo largo de diez turnos, según la cantidad restante. Se irá usando como provisión si se deja en el alijo de la compañía."
     }
     // FILE: mod_legends\hooks\items\supplies\strange_meat_item.nut
     // en = "Provisions. Meat of indefinable origin. Eating this may seem risky, but is preferable to starving."
@@ -52133,7 +52133,7 @@ local pairs = [
     // context: wine_item.o.create.m.Description
     {
         en = "Provisions. Wine made from squashed and fermented grapes. Both elaborate to produce and expensive to buy. Can be drunk in battle to gain +6% resolve, melee and ranged skill, at the expense of -12% initiative, melee and ranged defense. Will be used as provisions if left in the company stash"
-        es = "Provisiones. Vino hecho de uvas prensadas y fermentadas. Costoso de elaborar y caro de comprar. Se puede beber en combate para obtener +6% de Resolución, Habilidad cuerpo a cuerpo y Habilidad a distancia, a costa de -12% de Iniciativa, Defensa cuerpo a cuerpo y Defensa a distancia. Se usará como provisión si se deja en el inventario de la compañía"
+        es = "Provisiones. Vino hecho de uvas prensadas y fermentadas. Costoso de elaborar y caro de comprar. Se puede beber en combate para obtener +6% de Resolución, Habilidad cuerpo a cuerpo y Habilidad a distancia, a costa de -12% de Iniciativa, Defensa cuerpo a cuerpo y Defensa a distancia. Se usará como provisión si se deja en el alijo de la compañía"
     }
     // FILE: mod_legends\hooks\items\tools\acid_flask_item.nut
     // context: acid_flask_item.o.create.m.Description
@@ -59543,12 +59543,12 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "The world is mostly at peace and has been for several generations, many goods are plentiful and life is fruitful — for most. \n\n Prices are 5% better than normal and you will gain a base +10% from contract payments. \nQuantity of recruits is doubled and deserters will give their equipment to the company stash when they leave. \n\nRecommended for players new to the game or have played little of Vanilla at all."
-        es = "El mundo vive casi por completo en paz, y así ha sido durante varias generaciones; abundan muchos bienes y la vida es próspera, para la mayoría. \n\n Los precios son un 5% mejores de lo normal y obtendrás una base de +10% en los pagos de contratos. \nLa cantidad de reclutas se duplica y los desertores dejarán su equipo en el almacén de la compañía al marcharse. \n\nRecomendado para jugadores que empiezan en el juego o que apenas han jugado al juego base."
+        es = "El mundo vive casi por completo en paz, y así ha sido durante varias generaciones; abundan muchos bienes y la vida es próspera, para la mayoría. \n\n Los precios son un 5% mejores de lo normal y obtendrás una base de +10% en los pagos de contratos. \nLa cantidad de reclutas se duplica y los desertores dejarán su equipo en el alijo de la compañía al marcharse. \n\nRecomendado para jugadores que empiezan en el juego o que apenas han jugado al juego base."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "Join the world at a time of relative stability, provides for a balanced playing experience with some challenges. \n\n You will only have a base healing and repair rate of 66% outside camp. \nQuantity of recruits is increased by half and deserters will give their equipment to the company stash when they leave. \n\nRecommended for those who are new to legends and have mastered Vanilla at expert difficulty."
-        es = "Llegas al mundo en una época de relativa estabilidad; ofrece una experiencia de juego equilibrada con algunos desafíos. \n\n Fuera del campamento solo tendrás una tasa base de curación y reparación del 66%. \nLa cantidad de reclutas aumenta un 50% y los desertores dejarán su equipo en el almacén de la compañía al marcharse. \n\nRecomendado para quienes son nuevos en Legends y dominan el juego base en dificultad Experto."
+        es = "Llegas al mundo en una época de relativa estabilidad; ofrece una experiencia de juego equilibrada con algunos desafíos. \n\n Fuera del campamento solo tendrás una tasa base de curación y reparación del 66%. \nLa cantidad de reclutas aumenta un 50% y los desertores dejarán su equipo en el alijo de la compañía al marcharse. \n\nRecomendado para quienes son nuevos en Legends y dominan el juego base en dificultad Experto."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
@@ -59565,7 +59565,7 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "You'll start with more crowns, stash space and resources of your chosen story origin. \n\nRecommended for new players or those who do not wish to manage their inventory at all."
-        es = "Empezarás con más coronas, espacio de almacén y recursos del origen que hayas elegido. \n\nRecomendado para jugadores nuevos o para quienes no quieren gestionar su inventario en absoluto."
+        es = "Empezarás con más coronas, espacio en el alijo y recursos del origen que hayas elegido. \n\nRecomendado para jugadores nuevos o para quienes no quieren gestionar su inventario en absoluto."
     }
     // en = "Medium Starting Funds"
     // en base_es
@@ -59579,7 +59579,7 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "You'll start with reduced stash space and no bonus resources for your starting story origin. \n\nRecommended for experienced players who wish to build their company from the ground up by themselves."
-        es = "Empezarás con menos espacio de almacén y sin recursos adicionales para tu origen inicial. \n\nRecomendado para jugadores experimentados que quieren levantar su compañía desde cero por sí mismos."
+        es = "Empezarás con menos espacio en el alijo y sin recursos adicionales para tu origen inicial. \n\nRecomendado para jugadores experimentados que quieren levantar su compañía desde cero por sí mismos."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
@@ -66283,12 +66283,12 @@ local pairs = [
         // La suma llega entera a Rosetta; los trozos de abajo no llegan nunca solos.
         mode = "pattern"
         en = "This tent repairs damaged items in your stash and equipped fighers. Equipment is repaired one item at time in the order they were queued.At the end of a battle, any damaged equipped gear is added to the front of the repair queue.\n\nItems will repair very slowly when not camped. Camping increases the speed even with no one assigned. Default repair speed is based on game combat difficulty.The more people assigned to the repair tent, the quicker the repairs. Mercenaries with repair skills increase the speed even further and may save you tools.\n\nBuying an upgraded tent from a settlement will increase repair speed by [color=<pos1:str>]33%[/color] and increase tool efficiency by [color=<pos2:str>]33%[/color] (1 tool repairs 20 instead of 15)."
-        es = "Esta tienda repara los objetos dañados de tu inventario y los que llevan equipados los combatientes. El equipo se repara de uno en uno, en el orden en que se puso en cola. Al final de una batalla, todo el equipo dañado que se lleve puesto pasa al principio de la cola de reparación.\n\nLos objetos se reparan muy despacio cuando no se está acampado. Acampar aumenta la velocidad aunque no haya nadie asignado. La velocidad de reparación por defecto depende de la dificultad de combate de la partida. Cuantas más personas asignadas a la tienda de reparación, más rápidas serán las reparaciones. Los mercenarios con habilidades de reparación aumentan aún más la velocidad y pueden ahorrarte herramientas.\n\nComprar una tienda mejorada en un asentamiento aumenta la velocidad de reparación un [color=<pos1>]33%[/color] y la eficiencia de las herramientas un [color=<pos2>]33%[/color] (1 herramienta repara 20 en lugar de 15)."
+        es = "Esta tienda repara los objetos dañados de tu alijo y los que llevan equipados los combatientes. El equipo se repara de uno en uno, en el orden en que se puso en cola. Al final de una batalla, todo el equipo dañado que se lleve puesto pasa al principio de la cola de reparación.\n\nLos objetos se reparan muy despacio cuando no se está acampado. Acampar aumenta la velocidad aunque no haya nadie asignado. La velocidad de reparación por defecto depende de la dificultad de combate de la partida. Cuantas más personas asignadas a la tienda de reparación, más rápidas serán las reparaciones. Los mercenarios con habilidades de reparación aumentan aún más la velocidad y pueden ahorrarte herramientas.\n\nComprar una tienda mejorada en un asentamiento aumenta la velocidad de reparación un [color=<pos1>]33%[/color] y la eficiencia de las herramientas un [color=<pos2>]33%[/color] (1 herramienta repara 20 en lugar de 15)."
     }
     // context: repair_building.getDescription
     {
         en = "This tent repairs damaged items in your stash and equipped fighers. Equipment is repaired one item at time in the order they were queued."
-        es = "Esta tienda repara los objetos dañados de tu inventario y los que llevan equipados los combatientes. El equipo se repara de uno en uno, en el orden en que se puso en cola."
+        es = "Esta tienda repara los objetos dañados de tu alijo y los que llevan equipados los combatientes. El equipo se repara de uno en uno, en el orden en que se puso en cola."
     }
     // context: repair_building.getDescription
     {
@@ -67132,14 +67132,14 @@ local pairs = [
         // @composicion: desc += ... (8 trozos).
         // La suma llega entera a Rosetta; los trozos de abajo no llegan nunca solos.
         en = "Repairing equipment takes tools. Break down and reuse equipment in your stash to create tools to repair other gear. Once an item reaches zero durability, it will be consumed and destroyed. Every 30 durability equals a tool. \n\nThe more people assigned to the tent, the quicker items will be salvaged. People with salvage skills increase the speed further.\n\nThe salvage tent can be upgraded by purchasing a salvage cart from a settlement merchant. An upgraded tent has a 15% increase in salvage speed and every 10 durability equals a tool.\n\nHolding Alt and right clicking on an item in your inventory can send it to your repair or salvage queues"
-        es = "Reparar el equipo requiere herramientas. Desmonta y reaprovecha el equipo de tu almacén para crear herramientas con las que reparar otro equipo. Cuando un objeto llega a cero de durabilidad, se consume y se destruye. Cada 30 de durabilidad equivalen a una herramienta. \n\nCuantas más personas se asignen a la tienda, más rápido se desguazarán los objetos. Las personas con habilidades de desguace aumentan aún más la velocidad.\n\nLa tienda de desguace puede mejorarse comprando un carro de desguace a un mercader de algún asentamiento. Una tienda mejorada aumenta un 15% la velocidad de desguace y cada 10 de durabilidad equivalen a una herramienta.\n\nSi mantienes pulsado Alt y haces clic derecho sobre un objeto de tu inventario, puedes enviarlo a la cola de reparación o a la de desguace"
+        es = "Reparar el equipo requiere herramientas. Desmonta y reaprovecha el equipo de tu alijo para crear herramientas con las que reparar otro equipo. Cuando un objeto llega a cero de durabilidad, se consume y se destruye. Cada 30 de durabilidad equivalen a una herramienta. \n\nCuantas más personas se asignen a la tienda, más rápido se desguazarán los objetos. Las personas con habilidades de desguace aumentan aún más la velocidad.\n\nLa tienda de desguace puede mejorarse comprando un carro de desguace a un mercader de algún asentamiento. Una tienda mejorada aumenta un 15% la velocidad de desguace y cada 10 de durabilidad equivalen a una herramienta.\n\nSi mantienes pulsado Alt y haces clic derecho sobre un objeto de tu inventario, puedes enviarlo a la cola de reparación o a la de desguace"
     }
     // context: workshop_building.getDescription.desc
     {
         // desc = desc + "Repairing equipment takes tools. Break down and reuse equipment in your stash to create tools to repair other gear. ";
         mode = "pattern"
         en = "<desc:str>Repairing equipment takes tools. Break down and reuse equipment in your stash to create tools to repair other gear. "
-        es = "<desc>Reparar el equipo requiere herramientas. Desmonta y reaprovecha el equipo de tu almacén para crear herramientas con las que reparar otro equipo. "
+        es = "<desc>Reparar el equipo requiere herramientas. Desmonta y reaprovecha el equipo de tu alijo para crear herramientas con las que reparar otro equipo. "
     }
     // context: workshop_building.getDescription.desc
     {
@@ -70251,7 +70251,7 @@ local pairs = [
     // context: legend_blacksmith_craft_armor.create.m.Screens.push().start.Options.push().Text
     {
         en = "Use the Iron we have in stash instead"
-        es = "Usa mejor el hierro que tenemos en el almacén"
+        es = "Usa mejor el hierro que tenemos en el alijo"
     }
     // context: legend_blacksmith_craft_armor.create.m.Screens.push().Text
     {
@@ -70296,7 +70296,7 @@ local pairs = [
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]%blacksmith% thumbs their tools in an idle manner, they pick up the iron ingots in the company stash and weigh them with their eyes. You can already tell that there is much more at work here than it seems, at it is only when %Blacksmith% notices you standing there that they put their plan into motion. %SPEECH_ON%I've been ponderin' this for some time capt'n, I see you lot running around in yer' fancy cloaks killin' all them strange folk comin' from the ground and it got me thinkin'. Me da' used to serve the order way back when — he showed me 'is sword a few times and I think, with your 'elp I could make it work. All I need is your eyes and this 'ere iron.%SPEECH_OFF% You make sustained eye contact with %Blacksmith% %SPEECH_ON%Okay, maybe a few crowns as well.%SPEECH_OFF%"
-        es = "[img]gfx/ui/events/event_05.png[/img]%blacksmith% manosea sus herramientas distraídamente, toma los lingotes de hierro del almacén de la compañía y los sopesa con la mirada. Ya te das cuenta de que aquí se trama más de lo que parece, y solo cuando %Blacksmith% advierte tu presencia pone su plan en marcha. %SPEECH_ON%Llevo un tiempo dándole vueltas a esto, capi. Los veo a ustedes corriendo por ahí con sus capas elegantes, matando a toda esa gente rara que sale de la tierra, y me puse a pensar. Mi viejo sirvió a la orden hace muchísimo; me enseñó su espada unas cuantas veces y creo que, con tu ayuda, podría hacerla funcionar. Solo necesito tus ojos y este hierro de aquí.%SPEECH_OFF% Le sostienes la mirada a %Blacksmith% sin pestañear %SPEECH_ON%Bueno, puede que también unas cuantas coronas.%SPEECH_OFF%"
+        es = "[img]gfx/ui/events/event_05.png[/img]%blacksmith% manosea sus herramientas distraídamente, toma los lingotes de hierro del alijo de la compañía y los sopesa con la mirada. Ya te das cuenta de que aquí se trama más de lo que parece, y solo cuando %Blacksmith% advierte tu presencia pone su plan en marcha. %SPEECH_ON%Llevo un tiempo dándole vueltas a esto, capi. Los veo a ustedes corriendo por ahí con sus capas elegantes, matando a toda esa gente rara que sale de la tierra, y me puse a pensar. Mi viejo sirvió a la orden hace muchísimo; me enseñó su espada unas cuantas veces y creo que, con tu ayuda, podría hacerla funcionar. Solo necesito tus ojos y este hierro de aquí.%SPEECH_OFF% Le sostienes la mirada a %Blacksmith% sin pestañear %SPEECH_ON%Bueno, puede que también unas cuantas coronas.%SPEECH_OFF%"
     }
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Options.Text
     {
@@ -70385,7 +70385,7 @@ local pairs = [
     // context: legend_blacksmith_reforges_orc_cleaver_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]While at a short rest, %blacksmith% is ideally amusing %themselves_blacksmith% by digging through the company stash — reorganising various items to be in better order. Eventually %they_blacksmith% come across a worn orc cleaver that has seen better days. %blacksmith% notices you and brings the weapon to your attention. %SPEECH_ON%If I were two foot taller and about half as smart I'd say this is almost a decent weapon.%SPEECH_OFF% The blacksmith carefully turns the blade in %their_blacksmith% hands, inspecting every angle as an artist would a painting. %SPEECH_ON%There's a warp running along the blade and the spine 'as a crack in it, you've got a really bad amount of edge damage around the tip here as well. On top of that — it is far too heavy to swing and I can barely hold it in one hand. If I swung this thing too hard I'd likely go with it...%SPEECH_OFF% %blacksmith% scratches %their_blacksmith% chin and gently puts the blade back in the cart. %SPEECH_ON%I don't know what its made of, but I can have a try at just reforging the whole thing if you give me a thousand crowns to cover my materials and I can start right now — but the blade may already be too far gone...%SPEECH_OFF%"
-        es = "[img]gfx/ui/events/event_05.png[/img]Durante un breve descanso, %blacksmith% se entretiene hurgando en el almacén de la compañía: reorganiza varios objetos para tenerlos mejor ordenados. Al final da con una cuchilla orca desgastada que ha conocido tiempos mejores. %blacksmith% repara en ti y te enseña el arma. %SPEECH_ON%Si midiera dos pies más y fuera la mitad de list%o_blacksmith%, diría que esto es casi un arma decente.%SPEECH_OFF% %Art_blacksmith% herrer%o_blacksmith% gira la hoja con cuidado entre las manos, examinando cada ángulo como un artista examinaría un cuadro. %SPEECH_ON%Tiene una torcedura a lo largo de la hoja y el lomo está rajado, y aquí, cerca de la punta, el filo está muy mellado. Encima, pesa demasiado para blandirla y apenas puedo sostenerla con una mano. Si la blandiera con demasiada fuerza, seguramente saldría volando con ella...%SPEECH_OFF% %blacksmith% se rasca la barbilla y vuelve a dejar con cuidado la hoja en el carro. %SPEECH_ON%No sé de qué está hecha, pero puedo intentar reforjarla entera si me das mil coronas para cubrir los materiales, y puedo empezar ahora mismo, aunque puede que la hoja ya no tenga remedio...%SPEECH_OFF%"
+        es = "[img]gfx/ui/events/event_05.png[/img]Durante un breve descanso, %blacksmith% se entretiene hurgando en el alijo de la compañía: reorganiza varios objetos para tenerlos mejor ordenados. Al final da con una cuchilla orca desgastada que ha conocido tiempos mejores. %blacksmith% repara en ti y te enseña el arma. %SPEECH_ON%Si midiera dos pies más y fuera la mitad de list%o_blacksmith%, diría que esto es casi un arma decente.%SPEECH_OFF% %Art_blacksmith% herrer%o_blacksmith% gira la hoja con cuidado entre las manos, examinando cada ángulo como un artista examinaría un cuadro. %SPEECH_ON%Tiene una torcedura a lo largo de la hoja y el lomo está rajado, y aquí, cerca de la punta, el filo está muy mellado. Encima, pesa demasiado para blandirla y apenas puedo sostenerla con una mano. Si la blandiera con demasiada fuerza, seguramente saldría volando con ella...%SPEECH_OFF% %blacksmith% se rasca la barbilla y vuelve a dejar con cuidado la hoja en el carro. %SPEECH_ON%No sé de qué está hecha, pero puedo intentar reforjarla entera si me das mil coronas para cubrir los materiales, y puedo empezar ahora mismo, aunque puede que la hoja ya no tenga remedio...%SPEECH_OFF%"
     }
     // context: legend_blacksmith_reforges_orc_cleaver_event.create.m.Screens.push().Options.Text
     {
@@ -75781,7 +75781,7 @@ local pairs = [
     // context: legend_armor_upgrade.getTooltip.result.push().text
     {
         en = "Hold Shift and drag onto an armor in the stash to attach."
-        es = "Mantén Mayús y arrastra sobre una armadura del almacén para acoplarlo."
+        es = "Mantén Mayús y arrastra sobre una armadura del alijo para acoplarlo."
     }
     // context: legend_armor_upgrade.getTooltip.result.push().text
     {
@@ -76283,7 +76283,7 @@ local pairs = [
     // context: legend_helmet_upgrade.getTooltip.result.push().text
     {
         en = "Hold Shift and drag onto a helmet in the stash to attach."
-        es = "Mantén Mayús y arrastra sobre un casco del almacén para acoplarlo."
+        es = "Mantén Mayús y arrastra sobre un casco del alijo para acoplarlo."
     }
     // context: legend_helmet_upgrade.getTooltip.result.push().text
     {
@@ -84277,7 +84277,7 @@ local pairs = [
         // text = "Donkeys provide [color=%positive%]+" + stashModifier + "[/color] stash space, [color=%positive%]+" + this.m.Modifiers.Ammo + "[/color] maximum ammunition storage, [color=%positive%]+" + this.m.Modifiers.Meds + "[/color] maximum medicine capacity,  [color=%positive%]+" + this.m.Modifiers.ArmorParts + "[/color] maximum armor parts. These can be increased with perks (may take a moment for the increases to register). "
         mode = "pattern"
         en = "Donkeys provide [color=%positive%]+<stash:int>[/color] stash space, [color=%positive%]+<ammo:int>[/color] maximum ammunition storage, [color=%positive%]+<meds:int>[/color] maximum medicine capacity,  [color=%positive%]+<parts:int>[/color] maximum armor parts. These can be increased with perks (may take a moment for the increases to register). "
-        es = "Los burros dan [color=%positive%]+<stash>[/color] espacios de inventario, [color=%positive%]+<ammo>[/color] de capacidad máxima de munición, [color=%positive%]+<meds>[/color] de capacidad máxima de medicina y [color=%positive%]+<parts>[/color] de capacidad máxima de herramientas. Se pueden aumentar con ventajas (los aumentos pueden tardar un momento en registrarse). "
+        es = "Los burros dan [color=%positive%]+<stash>[/color] espacios en el alijo, [color=%positive%]+<ammo>[/color] de capacidad máxima de munición, [color=%positive%]+<meds>[/color] de capacidad máxima de medicina y [color=%positive%]+<parts>[/color] de capacidad máxima de herramientas. Se pueden aumentar con ventajas (los aumentos pueden tardar un momento en registrarse). "
     }
     // context: legend_donkey_background.onBuildDescription
     {

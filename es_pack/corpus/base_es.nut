@@ -71168,7 +71168,7 @@ local pairs = [
     }
     {
         en = "Failed to acquire stash."
-        es = "No se pudo acceder al almacén."
+        es = "No se pudo acceder al alijo."
     }
     {
         en = "Failed to acquire ground items."
@@ -71184,7 +71184,7 @@ local pairs = [
     }
     {
         en = "Failed to find stash item."
-        es = "No se pudo encontrar el objeto del almacén."
+        es = "No se pudo encontrar el objeto del alijo."
     }
     {
         en = "Failed to remove item from bag."
@@ -71208,7 +71208,7 @@ local pairs = [
     }
     {
         en = "Failed to equip stash item."
-        es = "No se pudo equipar el objeto del almacén."
+        es = "No se pudo equipar el objeto del alijo."
     }
     {
         en = "Failed to put item into bag."
@@ -71220,7 +71220,7 @@ local pairs = [
     }
     {
         en = "Failed to put stash item into bag."
-        es = "No se pudo colocar el objeto del almacén en el bolsillo."
+        es = "No se pudo colocar el objeto del alijo en el bolsillo."
     }
     {
         en = "Item already within bag."
@@ -71244,7 +71244,7 @@ local pairs = [
     }
     {
         en = "Not enough stash space."
-        es = "No hay suficiente espacio en el almacén."
+        es = "No hay suficiente espacio en el alijo."
     }
     {
         en = "Only the active entity is allowed to change items."
@@ -71428,7 +71428,7 @@ local pairs = [
     }
     {
         en = "Place item in stash"
-        es = "Dejar objeto en el inventario"
+        es = "Dejar objeto en el alijo"
     }
     {
         // text = "Place item in bag ([b][color=" + this.Const.UI.Color.PositiveValue + "]" + _activeEntity.getItems().getActionCost([
@@ -71462,7 +71462,7 @@ local pairs = [
     }
     {
         en = "Put item into stash"
-        es = "Dejar objeto en el inventario"
+        es = "Dejar objeto en el alijo"
     }
     {
         en = "Stash is full"
@@ -71815,7 +71815,7 @@ local pairs = [
     }
     {
         en = "Shows the current and maximum load of the stash, your global inventory."
-        es = "Muestra la carga actual y máxima del inventario, tu inventario global."
+        es = "Muestra la carga actual y máxima del alijo, tu inventario global."
     }
     {
         en = "Men in formation"
@@ -73543,7 +73543,7 @@ local pairs = [
     {
         // @composicion
         en = "Whether keybinds should be blocked when you are writing text.\nBy default, writing text in something like a 'change name' popup will still allow normal game keybinds to work. For example, writing a 'c' would open the stash screen.\nMSU disables game keybinds when you're writing something, but there might be issues with some mods.\nKeep this enabled unless you're having issues with keybinds not working properly."
-        es = "Si se bloquean los atajos mientras escribes texto.\nEn el juego base, escribir en una ventana como la de cambiar el nombre sigue activando los atajos normales. Por ejemplo, escribir una 'c' abriría el almacén.\nMSU desactiva los atajos del juego mientras escribes, pero puede dar problemas con algunos mods.\nDéjalo activado salvo que algún atajo deje de funcionar como debe."
+        es = "Si se bloquean los atajos mientras escribes texto.\nEn el juego base, escribir en una ventana como la de cambiar el nombre sigue activando los atajos normales. Por ejemplo, escribir una 'c' abriría el alijo.\nMSU desactiva los atajos del juego mientras escribes, pero puede dar problemas con algunos mods.\nDéjalo activado salvo que algún atajo deje de funcionar como debe."
     }
     {
         // @composicion

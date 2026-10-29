@@ -435,7 +435,7 @@ CharacterScreenLeftPanelHeaderModule.prototype.createDismissDialogContent = func
 
 	result.append(titleLabel);
 
-	var textLabel = $('<div class="label text-font-medium font-color-description font-style-normal">' + selectedBrother[CharacterScreenIdentifier.Entity.Character.Name] + ' te dejará de forma permanente y colocará <br/>su equipo actual en el inventario.</div>');
+	var textLabel = $('<div class="label text-font-medium font-color-description font-style-normal">' + selectedBrother[CharacterScreenIdentifier.Entity.Character.Name] + ' te dejará de forma permanente y colocará <br/>su equipo actual en el alijo.</div>');
 	result.append(textLabel);
 
 	// ---
