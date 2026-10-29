@@ -186,33 +186,15 @@ local pairs = [
         es = "noventa"
     }
     // context: ::Reforged.Text.getNumberAsText.getPart
-    {
-        // str += units[_n / 100] + " hundred";
-        // DUDA: las centenas castellanas son irregulares (cien, doscientos, quinientos) y la pieza capturada puede ser compuesta; no sale con un patrón, pide un gancho sobre getNumberAsText
-        mode = "pattern"
-        en = "<units[_n/100]> hundred"
-        es = ""
-    }
+    // en = "<units[_n/100]> hundred"  // lo cubre el enganche de getNumberAsText
     // context: ::Reforged.Text.getNumberAsText.getPart
     // en = " and "  // pieza de una concatenación (getNumberAsText), nunca se muestra sola
     // context: ::Reforged.Text.getNumberAsText
-    {
-        // ret += getPart(n / 1000000) + " million";
-        // DUDA: «un millón» frente a «dos millones» y la pieza capturada puede ser compuesta («twenty five»); no sale con un patrón, pide un gancho sobre getNumberAsText
-        mode = "pattern"
-        en = "<getPart(n/1000000)> million"
-        es = ""
-    }
+    // en = "<getPart(n/1000000)> million"  // lo cubre el enganche de getNumberAsText
     // context: ::Reforged.Text.getNumberAsText
     // en = " "  // pieza de una concatenación (getNumberAsText), nunca se muestra sola
     // context: ::Reforged.Text.getNumberAsText
-    {
-        // ret += getPart(n / 1000) + " thousand";
-        // DUDA: «mil» frente a «un mil» y la pieza capturada puede ser compuesta («twenty five»); no sale con un patrón, pide un gancho sobre getNumberAsText
-        mode = "pattern"
-        en = "<getPart(n/1000)> thousand"
-        es = ""
-    }
+    // en = "<getPart(n/1000)> thousand"  // lo cubre el enganche de getNumberAsText
     // context: ::Reforged.Text.getDayHourString.dayHourString
     {
         en = "1 day and "
@@ -4480,11 +4462,9 @@ local pairs = [
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
-        // Footer = ::MSU.Text.colorNegative("This perk ONLY works with melee non-AOE attacks that have a Base Maximum Range of 1 tile, with the exception of [$ $|Skill+lunge_skill].")
-        // DUDA: la pista envuelve la frase entera en colorNegative; como patrón solo cabría una captura que se tragaría cualquier texto coloreado. Pide un par literal con el [color=...] real de MSU o un gancho. Propuesta de texto: «Esta ventaja SOLO funciona con ataques cuerpo a cuerpo sin área de efecto que tengan un alcance máximo base de 1 casilla, con la excepción de [$ $|Skill+lunge_skill].»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This perk ONLY works with melee non-AOE attacks that have a Base Maximum Range of 1 tile, with the exception of [$ $|Skill+lunge_skill].)>"
-        es = ""
+        en = "<o:tag>This perk ONLY works with melee non-AOE attacks that have a Base Maximum Range of 1 tile, with the exception of [$ $|Skill+lunge_skill].<c:tag>"
+        es = "<o>Esta ventaja SOLO funciona con ataques cuerpo a cuerpo sin área de efecto que tengan un alcance máximo base de 1 casilla, con la excepción de [$ $|Skill+lunge_skill].<c>"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
@@ -4899,11 +4879,9 @@ local pairs = [
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
-        // Footer = ::MSU.Text.colorNegative("This perk cannot be refunded.") // This line is new, rest is the same
-        // DUDA: la pista envuelve la frase entera en colorNegative; como patrón solo cabría una captura que se tragaría cualquier texto coloreado. Pide un par literal con el [color=...] real de MSU o un gancho. Propuesta de texto: «Esta ventaja no se puede reembolsar.»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This perk cannot be refunded.)>"
-        es = ""
+        en = "<o:tag>This perk cannot be refunded.<c:tag>"
+        es = "<o>Esta ventaja no se puede reembolsar.<c>"
     }
     // en = "Gifted"
     // en base_es
@@ -5577,11 +5555,9 @@ local pairs = [
     }
     // context: ::MSU.Table.merge().RF_DiscoveredTalent.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
-        // Footer = ::MSU.Text.colorNegative("This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.")
-        // DUDA: la pista envuelve la frase entera en colorNegative; como patrón solo cabría una captura que se tragaría cualquier texto coloreado. Pide un par literal con el [color=...] real de MSU o un gancho. Propuesta de texto: «Esta ventaja no se puede elegir después de haber gastado un punto de ventaja en otra. Esta ventaja no se puede reembolsar.»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.)>"
-        es = ""
+        en = "<o:tag>This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.<c:tag>"
+        es = "<o>Esta ventaja no se puede elegir después de haber gastado un punto de ventaja en otra. Esta ventaja no se puede reembolsar.<c>"
     }
     // context: ::MSU.Table.merge().RF_Dismantle.::UPD.getDescription().Fluff
     {
@@ -6742,11 +6718,9 @@ local pairs = [
     }
     // context: ::MSU.Table.merge().RF_SwordmasterBladeDancer.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
-        // Footer = ::MSU.Text.colorNegative("You can only pick ONE perk from the Swordmaster perk group.")
-        // DUDA: la pista envuelve la frase entera en colorNegative; como patrón solo cabría una captura que se tragaría cualquier texto coloreado. Pide un par literal con el [color=...] real de MSU o un gancho. Propuesta de texto: «Solo puedes elegir UNA ventaja del grupo de ventajas Maestro espadachín.»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(You can only pick ONE perk from the Swordmaster perk group.)>"
-        es = ""
+        en = "<o:tag>You can only pick ONE perk from the Swordmaster perk group.<c:tag>"
+        es = "<o>Solo puedes elegir UNA ventaja del grupo de ventajas Maestro espadachín.<c>"
     }
     // context: ::MSU.Table.merge().RF_SwordmasterGrappler.::UPD.getDescription().Fluff
     {
@@ -7699,9 +7673,8 @@ local pairs = [
     }
     // context: ::Const.World.LocationNames.RF_DraugrFane
     {
-        // DUDA: «Kingsunder» admite dos lecturas: «kings under» (reyes bajo tierra) o «king-sunder» (que parte reyes); ¿«La Bóveda de los Reyes Enterrados», «La Bóveda del Quebrantarreyes» o dejarlo opaco?
         en = "The Vault of Kingsunder"
-        es = ""
+        es = "La Bóveda de Kingsunder"
     }
     // context: ::Const.World.LocationNames.RF_DraugrFane
     {
@@ -7966,20 +7939,11 @@ local pairs = [
     // FILE: mod_reforged\hooks\contracts\contract.nut
     // en = "Negotiation"
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
-    {
-        // DUDA: trozo de «Offered by %s%s%s»; solo, nunca casa con el texto mostrado. Hace falta un patrón de la frase completa.
-        // local characterString = ::MSU.isNull(this.getCharacter()) ? "someone" : format("[%s|Tooltip+%s]", this.getCharacter().getName(), ::Reforged.Mod.Tooltips.parseTooltip([{id = 1, type = "title", text = this.getCharacter().getName()}]));
-        en = "someone"
-        es = ""
-    }
+    // en = "someone"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
     // en = "[<this.getCharacter().getName()>|Tooltip+<::Reforged.Mod.Tooltips.parseTooltip([{id=1, type=title, text=this.getCharacter().getName()}])>]"  // enlace con el nombre del personaje y su tooltip; trozo sin texto traducible
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.homeString
-    {
-        // DUDA: trozo de «Offered by %s%s%s»; solo, nunca casa con el texto mostrado. Hace falta un patrón de la frase completa.
-        en = " somewhere"
-        es = ""
-    }
+    // en = " somewhere"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.homeString
     {
         // DUDA: trozo de «Offered by %s%s%s»; solo, nunca casa con el texto mostrado. Hace falta un patrón de la frase completa.
@@ -8005,39 +7969,15 @@ local pairs = [
         es = ""
     }
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        en = " then "
-        es = ""
-    }
+    // en = " then "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        // ret += i == 0 ? "Around " : "around ";
-        en = "Around "
-        es = ""
-    }
+    // en = "Around "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        // ret += i == 0 ? "Around " : "around ";
-        en = "around "
-        es = ""
-    }
+    // en = "around "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        // ret += i == 0 ? "Around the " : "around the ";
-        en = "Around the "
-        es = ""
-    }
+    // en = "Around the "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        // ret += i == 0 ? "Around the " : "around the ";
-        en = "around the "
-        es = ""
-    }
+    // en = "around the "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
     {
         // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; el tipo de terreno llegaría en inglés.
@@ -8069,11 +8009,7 @@ local pairs = [
         es = ""
     }
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        en = "there"
-        es = ""
-    }
+    // en = "there"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
     {
         // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; el tipo de terreno llegaría en inglés.
@@ -8083,12 +8019,7 @@ local pairs = [
         es = ""
     }
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; solo, nunca casa con el texto mostrado.
-        // ret += ::MSU.isEqual(::World.State.getCurrentTown(), origin) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(origin);
-        en = "here"
-        es = ""
-    }
+    // en = "here"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText.format()
     {
         // DUDA: trozo de una frase montada por concatenación; los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
@@ -8310,27 +8241,15 @@ local pairs = [
     // FILE: mod_reforged\hooks\contracts\contracts\restore_location_contract.nut
     // context: restore_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: la captura del id va dentro de la clave del enlace y el validador compara la clave en bruto (`<id:int>` frente a `<id>`), así que rechaza el patrón. Propuesta: en = "Ruined [<name:str>|WorldEntity+<id:int>] nearby", es = "[<name>|WorldEntity+<id>] en ruinas, aquí cerca".
-        // format("Ruined [%s|WorldEntity+%i] %s",
-        //  this.m.Location.getRealName(),
-        //  this.m.Location.getID(),
-        //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "nearby" : "near " + ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
-        // )
         mode = "pattern"
-        en = "Ruined [<this.m.Location.getRealName()>|WorldEntity+<this.m.Location.getID()>] nearby"
-        es = ""
+        en = "Ruined [<name:str>|WorldEntity+<id:int>] nearby"
+        es = "[<name>|WorldEntity+<id>] en ruinas, aquí cerca"
     }
     // context: restore_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: la captura del id va dentro de la clave del enlace y el validador compara la clave en bruto (`<id:int>` frente a `<id>`), así que rechaza el patrón. Propuesta: en = "Ruined [<name:str>|WorldEntity+<id:int>] near <home:tag>", es = "[<name>|WorldEntity+<id>] en ruinas, cerca de <home>".
-        // format("Ruined [%s|WorldEntity+%i] %s",
-        //  this.m.Location.getRealName(),
-        //  this.m.Location.getID(),
-        //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "nearby" : "near " + ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
-        // )
         mode = "pattern"
-        en = "Ruined [<this.m.Location.getRealName()>|WorldEntity+<this.m.Location.getID()>] near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
-        es = ""
+        en = "Ruined [<name:str>|WorldEntity+<id:int>] near <home:tag>"
+        es = "[<name>|WorldEntity+<id>] en ruinas, cerca de <home>"
     }
     // FILE: mod_reforged\hooks\contracts\contracts\return_item_contract.nut
     // context: return_item_contract.q.create.create.m.Name
@@ -8390,11 +8309,7 @@ local pairs = [
     // en base_es
     // FILE: mod_reforged\hooks\entity\tactical\actor.nut
     // context: actor.q.getTooltip.getTooltip.text.::Reforged.Mod.Tooltips.parseString().::MSU.String.replace()
-    {
-        // DUDA: es el texto de sustitución que String.replace mete dentro de otra frase del tooltip; solo no casa con nada visible.
-        en = " [again|Concept.Wait] "
-        es = ""
-    }
+    // en = " [again|Concept.Wait] "  // trozo que solo se ve dentro de otra frase
     // FILE: mod_reforged\hooks\entity\tactical\enemies\kraken.nut
     // en = "Beast of Beasts"
     // en base_es
@@ -8417,18 +8332,12 @@ local pairs = [
     // FILE: mod_reforged\hooks\entity\world\settlement.nut
     // context: settlement.q.RF_getLastVisitInfoTooltip.RF_getLastVisitInfoTooltip.entry.text.format()
     {
-        // DUDA: el «hace cuánto» (getDaysAgoAsText) llega en inglés y no sé si tiene par literal para `:t`; además le sigue el trozo « and noticed».
-        // text = format("You were there %s", ::Reforged.Text.getDaysAgoAsText(::World.getTime().Days - this.getFlags().get("RF_LastVisitDay")))
         mode = "pattern"
-        en = "You were there <::Reforged.Text.getDaysAgoAsText(::World.getTime().Days-this.getFlags().get(RF_LastVisitDay))>"
-        es = ""
+        en = "You were there <when:str>"
+        es = "Estuviste allí <when:t>"
     }
     // context: settlement.q.RF_getLastVisitInfoTooltip.RF_getLastVisitInfoTooltip
-    {
-        // DUDA: trozo que se concatena a «You were there ...»; solo, nunca casa con el texto mostrado.
-        en = " and noticed"
-        es = ""
-    }
+    // en = " and noticed"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano «You were there <when:str> and noticed»
     // context: settlement.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString().::Reforged.NestedTooltips.getNestedObjectName()
     // en = "func:RF_getTooltip,contentType:settlement-status-effect"  // parámetros de enlace de tooltip, no se muestran
     // FILE: mod_reforged\hooks\entity\world\settlements\buildings\situations\situation.nut
@@ -8448,19 +8357,15 @@ local pairs = [
     }
     // context: situation.q.getTooltip.getTooltip.str.format()
     {
-        // DUDA: el extractor dejó el format sin resolver; el texto real es «Is expected to last <plazo>», con el plazo de getDaysRemainingText en inglés, y no veo cómo convertirlo sin cambiar el `en`.
-        // str = format("Is expected to %s " + ::Reforged.Text.getDaysRemainingText(d), stackedSituations.len() == 1 || (contracts.len() == 0 && i == 0) ? "last" : "be partially resolved in");
         mode = "pattern"
-        en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), last)>"
-        es = ""
+        en = "Is expected to last <when:str>"
+        es = "Se espera que dure <when:t>"
     }
     // context: situation.q.getTooltip.getTooltip.str.format()
     {
-        // DUDA: el extractor dejó el format sin resolver; el texto real es «Is expected to be partially resolved in <plazo>», con el plazo en inglés, y no veo cómo convertirlo sin cambiar el `en`.
-        // str = format("Is expected to %s " + ::Reforged.Text.getDaysRemainingText(d), stackedSituations.len() == 1 || (contracts.len() == 0 && i == 0) ? "last" : "be partially resolved in");
         mode = "pattern"
-        en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), be partially resolved in)>"
-        es = ""
+        en = "Is expected to be partially resolved in <when:str>"
+        es = "Se espera que se resuelva en parte en <when:t>"
     }
     // FILE: mod_reforged\hooks\entity\world\settlements\buildings\tavern_building.nut
     // en = "The patrons talk about this and that."
@@ -8558,11 +8463,9 @@ local pairs = [
     }
     // context: tactical_state.q.executeEntitySkill.executeEntitySkill.::Tactical.EventLog.log().::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color; un patrón `<x:str_tag>` casaría con cualquier texto coloreado suelto del registro de combate, y partirlo en etiqueta y texto cambia el `en`.
-        // ::Tactical.EventLog.log(::MSU.Text.colorNegative("Already executing a skill!"));
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Already executing a skill!)>"
-        es = ""
+        en = "<o:tag>Already executing a skill!<c:tag>"
+        es = "<o>¡Ya está ejecutando una habilidad!<c>"
     }
     // FILE: mod_reforged\hooks\factions\faction.nut
     // en = "Relations: <playerrelationastext:str>"
@@ -8577,9 +8480,8 @@ local pairs = [
     // FILE: mod_reforged\hooks\factions\faction_manager.nut
     // context: faction_manager.q.RF_createDraugr.RF_createDraugr.f.setName()
     {
-        // DUDA: nombre de la facción draugr; el glosario tiene «Barrowkin» con la DUDA 3 del propietario (en objetos va como «de túmulo»), y como nombre de facción hace falta un sustantivo.
         en = "Barrowkin"
-        es = ""
+        es = "Barrowkin"
     }
     // FILE: mod_reforged\hooks\items\accessory\accessory.nut
     // en = "Maximum Fatigue <mod:val_tag>"
@@ -8608,25 +8510,13 @@ local pairs = [
     // en = "Resolve"
     // en base_es
     // context: RF_getResolveTooltipText._text.::String.replace()
-    {
-        // DUDA: texto de sustitución que String.replace mete en la frase del tooltip del pellejo; solo no casa con nada visible. Hace falta un patrón de la frase completa.
-        en = "[Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "[Resolve|Concept.Bravery]"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano del pelaje de lobo huargo
     // context: RF_getResolveTooltipText._text.::String.replace()
     // en = "engaged"  // cadena que busca String.replace dentro de otro texto, no se muestra sola
     // context: RF_getResolveTooltipText._text.::String.replace()
-    {
-        // DUDA: texto de sustitución que String.replace mete en la frase del tooltip del pellejo; solo no casa con nada visible. Hace falta un patrón de la frase completa.
-        en = "[engaged|Concept.ZoneOfControl]"
-        es = ""
-    }
+    // en = "[engaged|Concept.ZoneOfControl]"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano del pelaje de lobo huargo
     // context: RF_getResolveTooltipText
-    {
-        // DUDA: trozo que se añade al final de la frase del tooltip del pellejo; solo no casa con nada visible. Hace falta un patrón de la frase completa.
-        en = " during [morale checks|Concept.Morale]"
-        es = ""
-    }
+    // en = " during [morale checks|Concept.Morale]"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano del pelaje de lobo huargo
     // FILE: mod_reforged\hooks\items\helmets\sallet_helmet.nut
     // context: sallet_helmet.q.create.create.m.Name
     {
@@ -8730,13 +8620,7 @@ local pairs = [
     // en base_es
     // FILE: mod_reforged\hooks\items\weapons\weapon.nut
     // context: weapon.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: el extractor dejó la suma sin resolver; el texto real es «Has a [reach|Concept.Reach] of <n>» y convertirlo exige cambiar el texto literal del `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString("Has a [reach|Concept.Reach] of ") + this.m.Reach
-        mode = "pattern"
-        en = "<::Reforged.Mod.Tooltips.parseString(Has a [reach|Concept.Reach] of ) + this.m.Reach>"
-        es = ""
-    }
+    // en = "<::Reforged.Mod.Tooltips.parseString(Has a [reach|Concept.Reach] of ) + this.m.Reach>"  // lo cubre el par a mano del texto que entra en parseString
     // context: weapon.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "The first swap every [turn|Concept.Turn] to/from this weapon costs no [Action Points|Concept.ActionPoints]"
@@ -8774,11 +8658,7 @@ local pairs = [
     // en = "<properties[>get<attributeName]>"  // nombre de función construido en código, no se muestra
     // FILE: mod_reforged\hooks\retinue\followers\blacksmith_follower.nut
     // context: blacksmith_follower.q.create.create.m.Effects[0].::MSU.String.replace()
-    {
-        // DUDA: trozo que String.replace mete en el efecto vanilla del herrero; solo no casa con nada visible. Hace falta el texto completo del efecto.
-        en = ", weapons"
-        es = ""
-    }
+    // en = ", weapons"  // trozo que solo se ve dentro de otra frase
     // FILE: mod_reforged\hooks\retinue\followers\drill_sergeant_follower.nut
     // context: drill_sergeant_follower.q.create.m.Effects[0]
     {
@@ -8822,11 +8702,9 @@ local pairs = [
     // en base_es
     // context: aimed_shot.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color que contiene un enlace; `str_tag` no atraviesa corchetes y partirlo en etiqueta y texto cambia el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used because this character is [engaged in melee|Concept.ZoneOfControl]"))
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used because this character is [engaged in melee|Concept.ZoneOfControl])>"
-        es = ""
+        en = "<o:tag>Cannot be used because this character is [engaged in melee|Concept.ZoneOfControl]<c:tag>"
+        es = "<o>No se puede usar porque este personaje está [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl]<c>"
     }
     // FILE: mod_reforged\hooks\skills\actives\alp_teleport_skill.nut
     // context: alp_teleport_skill.q.create.create.m.Description
@@ -8941,11 +8819,7 @@ local pairs = [
     // en = "Can hit up to 6 targets"
     // en base_es
     // context: fire_handgonne_skill.q.getTooltip.getTooltip
-    {
-        // DUDA: trozo que se añade al final de otra frase del tooltip; solo no casa con nada visible. Hace falta un patrón de la frase completa.
-        en = ". This chance is unaffected by objects or characters in the line of fire"
-        es = ""
-    }
+    // en = ". This chance is unaffected by objects or characters in the line of fire"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano del handgonne
     // en = "Has <ammo:val_tag> shots left"
     // en base_es
     // en = "<open:tag>Needs a non-empty powder bag equipped<close:tag>"
@@ -8954,11 +8828,9 @@ local pairs = [
     // en base_es
     // context: fire_handgonne_skill.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color que contiene un enlace; `str_tag` no atraviesa corchetes y partirlo en `<open:tag>...<close:tag>` cambia el `en`, que el validador rechaza.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee"))
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee)>"
-        es = ""
+        en = "<o:tag>Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee<c:tag>"
+        es = "<o>No se puede usar porque este personaje está [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
     // FILE: mod_reforged\hooks\skills\actives\fire_mortar_skill.nut
     // context: fire_mortar_skill.q.create.create.m.Description
@@ -9273,11 +9145,9 @@ local pairs = [
     }
     // context: line_breaker.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color que contiene un enlace; `str_tag` no atraviesa corchetes y partirlo en `<open:tag>...<close:tag>` cambia el `en`, que el validador rechaza.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used while [rooted|Concept.Rooted]"))
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used while [rooted|Concept.Rooted])>"
-        es = ""
+        en = "<o:tag>Cannot be used while [rooted|Concept.Rooted]<c:tag>"
+        es = "<o>No se puede usar estando [inmovilizado|Concept.Rooted]<c>"
     }
     // FILE: mod_reforged\hooks\skills\actives\load_mortar_skill.nut
     // context: load_mortar_skill.q.create.create.m.Description
@@ -9422,13 +9292,7 @@ local pairs = [
     }
     // FILE: mod_reforged\hooks\skills\actives\rupture.nut
     // context: rupture.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // entry.text = ::Reforged.Mod.Tooltips.parseString("Inflicts [$ $|Skill+bleeding_effect] when dealing at least " + ::MSU.Text.colorDamage(::Const.Combat.MinDamageToApplyBleeding) + " damage to [Hitpoints|Concept.Hitpoints]")
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de hyena_bite_skill de este lote («Inflicts [$ $|Skill+bleeding_effect] when dealing at least <dmg:val_tag> damage...»), y la fusión rechaza los `en` repetidos; este sobra.
-        mode = "pattern"
-        en = "Inflicts [$ $|Skill+bleeding_effect] when dealing at least <::MSU.Text.colorDamage(::Const.Combat.MinDamageToApplyBleeding)> damage to [Hitpoints|Concept.Hitpoints]"
-        es = ""
-    }
+    // en = "Inflicts [$ $|Skill+bleeding_effect] when dealing at least <::MSU.Text.colorDamage(::Const.Combat.MinDamageToApplyBleeding)> damage to [Hitpoints|Concept.Hitpoints]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\actives\serpent_bite_skill.nut
     // context: serpent_bite_skill.q.create.create.m.Description
     {
@@ -9475,13 +9339,7 @@ local pairs = [
         es = "<actor> usa Muro de escudos gracias a la ventaja Sargento de escudos de <owner>"
     }
     // context: shieldwall.q.RF_checkForShieldSergeant.RF_checkForShieldSergeant.::Tactical.EventLog.log()
-    {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " uses Shieldwall due to " + ::Const.UI.getColorizedEntityName(hasPerk ? actor : ally) + "\'s Shield Sergeant perk");
-        // DUDA: tras convertir la pista queda el mismo `en` que el par anterior («<actor:str_tag> uses Shieldwall due to <owner:str_tag>'s Shield Sergeant perk»), y la fusión rechaza los `en` repetidos; este sobra.
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> uses Shieldwall due to <::Const.UI.getColorizedEntityName(ally)>'s Shield Sergeant perk"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(actor)> uses Shieldwall due to <::Const.UI.getColorizedEntityName(ally)>'s Shield Sergeant perk"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\actives\shoot_bolt.nut
     // en = "Has <ammo:int_tag> bolts left"
     // en base_es
@@ -9489,11 +9347,9 @@ local pairs = [
     // en base_es
     // context: shoot_bolt.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color; `<x:str_tag>` casaría con cualquier texto coloreado suelto, y el `<open:tag>...<close:tag>` que usa el base cambia el `en`, que el validador rechaza. Propuesta: «Debe recargarse antes de volver a disparar».
-        // text = ::MSU.Text.colorNegative("Must be reloaded before shooting again")
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Must be reloaded before shooting again)>"
-        es = ""
+        en = "<o:tag>Must be reloaded before shooting again<c:tag>"
+        es = "<o>Debe recargarse antes de volver a disparar<c>"
     }
     // FILE: mod_reforged\hooks\skills\actives\sleep_skill.nut
     // context: sleep_skill.q.create.create.m.Description
@@ -10109,13 +9965,7 @@ local pairs = [
         es = "Este personaje ha sido hechizado. Ya no controla sus actos y es una marioneta que no tiene más remedio que obedecer a su amo."
     }
     // context: fake_charmed_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de berserker_rage_effect de este lote («<v:val_tag> [Resolve|Concept.Bravery]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+20") + " [Resolve|Concept.Bravery]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+20)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+20)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\gruesome_feast_effect.nut
     // context: gruesome_feast_effect.q.create.create.m.Description
     {
@@ -10165,13 +10015,7 @@ local pairs = [
         es = "<v> de daño máximo"
     }
     // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de berserker_rage_effect de este lote («<v:val_tag> [Initiative|Concept.Initiative]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-15") + " [Initiative|Concept.Initiative]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorNegative(-15)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorNegative(-15)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\hex_master_effect.nut
     // context: hex_master_effect.q.create.create.m.Description
     {
@@ -10199,72 +10043,24 @@ local pairs = [
     }
     // FILE: mod_reforged\hooks\skills\effects\lone_wolf_effect.nut
     // context: lone_wolf_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Skill|Concept.MeleeSkill]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: lone_wolf_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Skill|Concept.RangeSkill]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Ranged Skill|Concept.RangeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Ranged Skill|Concept.RangeSkill]"  // mismo patrón que otro par de este corpus
     // context: lone_wolf_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Melee Defense|Concept.MeleeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: lone_wolf_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Ranged Defense|Concept.RangeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: lone_wolf_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BonusMult) + " [Resolve|Concept.Bravery]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BonusMult)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\net_effect.nut
     // en = "<open:tag>Unable to move<close:tag>"
     // en base_es
     // context: net_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.MeleeDefenseMult) + " [Melee Defense|Concept.MeleeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.MeleeDefenseMult)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.MeleeDefenseMult)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: net_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.RangedDefenseMult) + " [Ranged Defense|Concept.RangeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.RangedDefenseMult)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.RangedDefenseMult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: net_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InitiativeMult) + " [Initiative|Concept.Initiative]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.InitiativeMult)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.InitiativeMult)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\nine_lives_effect.nut
     // context: nine_lives_effect.q.create.create.m.Name
     {
@@ -10285,29 +10081,11 @@ local pairs = [
         es = "Los [Puntos de acción|Concept.ActionPoints] máximos pasan a ser <v>"
     }
     // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de gruesome_feast_effect de este lote («<v:val_tag> [Ranged Defense|Concept.RangeDefense]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10") + " [Ranged Defense|Concept.RangeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+10)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+10)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de berserker_rage_effect de este lote («<v:val_tag> [Initiative|Concept.Initiative]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+50") + " [Initiative|Concept.Initiative]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+50)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+50)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de berserker_rage_effect de este lote («All damage received is reduced by <v:val_tag>»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = "All damage received is reduced by " + ::MSU.Text.colorNegative("25%")
-        mode = "pattern"
-        en = "All damage received is reduced by <::MSU.Text.colorNegative(25%)>"
-        es = ""
-    }
+    // en = "All damage received is reduced by <::MSU.Text.colorNegative(25%)>"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\possessing_undead_effect.nut
     // context: possessing_undead_effect.q.create.create.m.Description
     {
@@ -10337,22 +10115,10 @@ local pairs = [
         es = "<actor> mantiene Muro de escudos gracias a la ventaja Sargento de escudos de <owner>"
     }
     // context: shieldwall_effect.q.onTurnStart.onTurnStart.::Tactical.EventLog.log()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par anterior («<actor:str_tag> retains Shieldwall due to <owner:str_tag>'s Shield Sergeant perk»), y la fusión rechaza los `en` repetidos; este sobra.
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " retains Shieldwall due to " + ::Const.UI.getColorizedEntityName(hasPerk ? actor : ally) + "\'s Shield Sergeant perk");
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> retains Shieldwall due to <::Const.UI.getColorizedEntityName(ally)>'s Shield Sergeant perk"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(actor)> retains Shieldwall due to <::Const.UI.getColorizedEntityName(ally)>'s Shield Sergeant perk"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\smoke_effect.nut
     // context: smoke_effect.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de gruesome_feast_effect de este lote («<v:val_tag> [Ranged Defense|Concept.RangeDefense]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // entry.text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + this.m.RangedDefenseBonus) + " [Ranged Defense|Concept.RangeDefense]");
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + this.m.RangedDefenseBonus)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + this.m.RangedDefenseBonus)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\swallowed_whole_effect.nut
     // context: swallowed_whole_effect.q.create.create.m.Name
     {
@@ -10385,21 +10151,9 @@ local pairs = [
         es = "A este personaje lo ha provocado <name>"
     }
     // context: taunted_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de gruesome_feast_effect de este lote («<v:val_tag> [Melee Defense|Concept.MeleeDefense]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.getMeleeDefenseModifier(), {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getMeleeDefenseModifier(), {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getMeleeDefenseModifier(), {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: taunted_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // DUDA: tras convertir la pista queda el mismo `en` que el par de gruesome_feast_effect de este lote («<v:val_tag> [Ranged Defense|Concept.RangeDefense]»), y la fusión rechaza los `en` repetidos; este sobra.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.getRangedDefenseModifier(), {AddSign = true}) + " [Ranged Defense|Concept.RangeDefense]")
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getRangedDefenseModifier(), {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getRangedDefenseModifier(), {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\perks\perk_battle_forged.nut
     // context: perk_battle_forged.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -10507,11 +10261,9 @@ local pairs = [
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // DUDA: todo el texto es un único valor con color que termina en el nombre de la ventaja; `str_tag` no traduce lo de dentro y partirlo en `<open:tag>...<close:tag>` cambia el `en`.
-        // text = ::MSU.Text.colorNegative("This character\'s body and head armor are too heavy to gain any benefit from " + this.m.Name)
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any benefit from  + this.m.Name)>"
-        es = ""
+        en = "<o:tag>This character's body and head armor are too heavy to gain any benefit from <name:str>[/color]"
+        es = "<o>La armadura corporal y de cabeza de este personaje pesa demasiado para beneficiarse de <name:t>[/color]"
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -10520,11 +10272,9 @@ local pairs = [
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorPositive()
     {
-        // DUDA: el extractor dejó la suma sin resolver; el texto real es «[color]Effective Hitpoints: [/color]<actual> / <máximo>» y convertirlo exige cambiar el texto literal del `en`.
-        // text = ::MSU.Text.colorPositive("Effective Hitpoints: ") + currHPString + " / " + maxHPString
         mode = "pattern"
-        en = "<::MSU.Text.colorPositive(Effective Hitpoints: ) + currHPString> / <maxHPString>"
-        es = ""
+        en = "<o:tag>Effective Hitpoints: <c:tag><cur:str> / <max:str>"
+        es = "<o>Puntos de vida efectivos: <c><cur> / <max>"
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.format()
     {
@@ -10659,11 +10409,9 @@ local pairs = [
     // en base_es
     // context: flesh_golem_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // DUDA: colorizeMultWithText mete dentro del color un texto inglés («15% more»/«less»), que `str_tag` no traduce; no veo cómo convertirlo sin cambiar el `en`.
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.InjuryThresholdMult) + " [Injury Threshold|Concept.InjuryThreshold]")
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.InjuryThresholdMult)> [Injury Threshold|Concept.InjuryThreshold]"
-        es = ""
+        en = "<v:val_tag> more [Injury Threshold|Concept.InjuryThreshold]"
+        es = "<v> más de [Umbral de lesiones|Concept.InjuryThreshold]"
     }
     // context: flesh_golem_racial.q.getTooltip.getTooltip.ret.extend().text
     {
@@ -10812,12 +10560,7 @@ local pairs = [
         es = "Al inicio de cada [turno|Concept.Turn], este personaje recupera un <v> de sus [Puntos de vida|Concept.Hitpoints] máximos"
     }
     // context: unhold_racial.q.getTooltip.getTooltip.roundsForInitiativeBonus
-    {
-        // DUDA: «few» es el valor que se mete en la frase de abajo cuando no hay combate; solo no casa con nada, y traducirlo con `:t` rompería la regla cuando el valor es un número.
-        // local roundsForInitiativeBonus = ::Tactical.isActive() ? (::Tactical.State.isScenarioMode() ? 3 : 2) : "few";
-        en = "few"
-        es = ""
-    }
+    // en = "few"  // trozo que solo se ve dentro de otra frase
     // context: unhold_racial.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("[Turn|Concept.Turn] order is determined with " + ::MSU.Text.colorPositive("+40") + " [Initiative|Concept.Initiative] during the first " + roundsForInitiativeBonus + " [rounds|Concept.Round]")
@@ -10892,11 +10635,9 @@ local pairs = [
     }
     // context: skill.q.getHitFactors.getHitFactors.ret.push().text.format()
     {
-        // text = format("%s chance to hit head for %s damage", ::MSU.Text.colorizeValue(headshotChance, {AddPercent = true}), ::MSU.Text.colorizeMultWithText(headshotDamageMult))
-        // DUDA: colorizeMultWithText añade «more» o «less» al porcentaje y no sé si va dentro o fuera del color; sin verlo no sé qué captura usar ni cómo traducir esa palabra. Propuesta si va dentro y se resuelve: «<chance> de probabilidad de acertar a la cabeza con <mult> de daño».
         mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(headshotChance, {AddPercent=true})> chance to hit head for <::MSU.Text.colorizeMultWithText(headshotDamageMult)> damage"
-        es = ""
+        en = "<c:val_tag> chance to hit head for <v:val_tag> more damage"
+        es = "<c> de probabilidad de acertar en la cabeza con un <v> más de daño"
     }
     // context: skill.q.contains()
     // en = "create"  // argumento de q.contains() en el código, no se muestra
@@ -11014,11 +10755,9 @@ local pairs = [
     }
     // context: bleeder_trait.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
     {
-        // entry.text = ::Reforged.Mod.Tooltips.parseString("The effects of [$ $|Skill+bleeding_effect] are " + ::MSU.Text.colorNegative("doubled"));
-        // DUDA: la palabra coloreada «doubled» queda dentro de la captura y no se puede traducir con una sola captura por pista. Propuesta: en = «The effects of [$ $|Skill+bleeding_effect] are <v:str_tag>», es = «Los efectos de [$ $|Skill+bleeding_effect] se <v:t>» con un par literal «doubled» = «duplican», si el runtime traduce así el interior de un str_tag.
         mode = "pattern"
-        en = "The effects of [$ $|Skill+bleeding_effect] are <::MSU.Text.colorNegative(doubled)>"
-        es = ""
+        en = "The effects of [$ $|Skill+bleeding_effect] are <o:tag>doubled<c:tag>"
+        es = "Los efectos de [$ $|Skill+bleeding_effect] se <o>duplican<c>"
     }
     // FILE: mod_reforged\hooks\skills\traits\brute_trait.nut
     // context: brute_trait.q.getTooltip.getTooltip.entry.text
@@ -11212,11 +10951,9 @@ local pairs = [
     }
     // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Will be attacked on arrival by:"),
-        // DUDA: el texto entero va dentro del color y la pista es una sola captura, así que no se puede traducir el interior. Haría falta poder escribir en = «<open:tag>Will be attacked on arrival by:<close:tag>», que la regla de una captura por pista no admite. Propuesta: «Será atacado al llegar por:».
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Will be attacked on arrival by:)>"
-        es = ""
+        en = "<o:tag>Will be attacked on arrival by:<c:tag>"
+        es = "<o>Será atacado al llegar por:<c>"
     }
     // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.extraData
     // en = "entityId: <entity.getID()>"  // datos internos de un enlace de Nested Tooltips, no se muestran
@@ -11236,11 +10973,9 @@ local pairs = [
     }
     // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.format()
     {
-        // text = format("Chances %s and %s:", ::MSU.Text.colorPositive("to hit"), ::MSU.Text.colorNegative("to be hit"))
-        // DUDA: «to hit» y «to be hit» son palabras dentro del color y cada pista es una sola captura, así que no se pueden traducir. Propuesta si se admiten etiquetas sueltas: «Probabilidades <de acertar> y <de recibir un golpe>:».
         mode = "pattern"
-        en = "Chances <::MSU.Text.colorPositive(to hit)> and <::MSU.Text.colorNegative(to be hit)>:"
-        es = ""
+        en = "Chances <o1:tag>to hit<c1:tag> and <o2:tag>to be hit<c2:tag>:"
+        es = "Probabilidades <o1>de acertar<c1> y <o2>de recibir un golpe<c2>:"
     }
     // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text
     {
@@ -11264,21 +10999,9 @@ local pairs = [
         es = "Peso del equipo: <weight>"
     }
     // context: tooltip_events.q.getBaseAttributesTooltip.getBaseAttributesTooltip.extra.text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("[Ignore when attacking|Concept.ReachIgnoreOffensive]: ") + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)
-        // DUDA: la pista abarca el enlace y el valor juntos, así que con una sola captura no queda texto que traducir. Haría falta en = «[Ignore when attacking|Concept.ReachIgnoreOffensive]: <v:val_tag>», es = «[Ignorar al atacar|Concept.ReachIgnoreOffensive]: <v>», y no sé qué deja parseString en la cadena final.
-        mode = "pattern"
-        en = "<::Reforged.Mod.Tooltips.parseString([Ignore when attacking|Concept.ReachIgnoreOffensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)>"
-        es = ""
-    }
+    // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when attacking|Concept.ReachIgnoreOffensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().OffensiveReachIgnore)>"  // lo cubre el par a mano del texto que entra en parseString
     // context: tooltip_events.q.getBaseAttributesTooltip.getBaseAttributesTooltip.extra.text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("[Ignore when defending|Concept.ReachIgnoreDefensive]: ") + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)
-        // DUDA: igual que la anterior. Propuesta: «[Ignorar al defender|Concept.ReachIgnoreDefensive]: <v>».
-        mode = "pattern"
-        en = "<::Reforged.Mod.Tooltips.parseString([Ignore when defending|Concept.ReachIgnoreDefensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)>"
-        es = ""
-    }
+    // en = "<::Reforged.Mod.Tooltips.parseString([Ignore when defending|Concept.ReachIgnoreDefensive]: ) + ::MSU.Text.colorizeValue(entity.getCurrentProperties().DefensiveReachIgnore)>"  // lo cubre el par a mano del texto que entra en parseString
     // context: tooltip_events.q.getBaseAttributesTooltip.getBaseAttributesTooltip.ret.text
     {
         // text = "Base: " + ::MSU.Text.colorizeValue(baseValue, {AddSign = baseValue < 0})
@@ -11314,11 +11037,9 @@ local pairs = [
     }
     // context: ::Reforged.InheritHelper.slingItemSkill.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Can not be used because this character is [engaged in melee|Concept.ZoneOfControl]"))
-        // DUDA: la frase entera va dentro del color y la pista es una sola captura, así que no se puede traducir el interior. Propuesta: «No se puede usar porque este personaje está [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl]».
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Can not be used because this character is [engaged in melee|Concept.ZoneOfControl])>"
-        es = ""
+        en = "<o:tag>Can not be used because this character is [engaged in melee|Concept.ZoneOfControl]<c:tag>"
+        es = "<o>No se puede usar porque este personaje está [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl]<c>"
     }
     // FILE: mod_reforged\mod_conflicts.nut
     // context: ::Reforged.HooksMod.conflictWith()
@@ -12150,13 +11871,7 @@ local pairs = [
         es = "Descartar contrato"
     }
     // context: ::Reforged.Mod.Tooltips.setTooltips().Tactical.Button.WaitTurnAllButton.::MSU.Class.CustomTooltip().text.format()
-    {
-        // text = format("Wait Round (%s)", ::MSU.System.Keybinds.KeybindsByMod["mod_reforged"]["Tactical_WaitRound"].getKeyCombinations())
-        // DUDA: el extractor partió la pista por las comillas internas y quedan tres huecos con «mod_reforged» y «Tactical_WaitRound» en medio, así que la conversión a una sola captura no pasa la comprobación. Lo que hace falta es en = «Wait Round (<keys:str>)», es = «Esperar ronda (<keys>)».
-        mode = "pattern"
-        en = "Wait Round (<::MSU.System.Keybinds.KeybindsByMod[>mod_reforged<][>Tactical_WaitRound<].getKeyCombinations()>)"
-        es = ""
-    }
+    // en = "Wait Round (<::MSU.System.Keybinds.KeybindsByMod[>mod_reforged<][>Tactical_WaitRound<].getKeyCombinations()>)"  // el extractor partió la pista; lo cubre el par a mano «Wait Round (<keys:str>)»
     // context: ::Reforged.Mod.Tooltips.setTooltips().Tactical.Button.WaitTurnAllButton.::MSU.Class.CustomTooltip().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Have all your characters use [Wait|Concept.Wait] on their [turn|Concept.Turn]."
@@ -12245,11 +11960,9 @@ local pairs = [
     }
     // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("This skill is only available to " + entityNamePlural + " using a " + weapon.getName())
-        // DUDA: la frase entera va dentro del color y la pista es una sola captura, así que el interior no se puede traducir. Haría falta en = «<open:tag>This skill is only available to <who:str> using a <weapon:str><close:tag>». Propuesta: «Esta habilidad solo está disponible para <who> que usen <weapon>», con <who:t> y <weapon:t> si sus nombres tienen par.
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This skill is only available to  + entityNamePlural +  using a  + weapon.getName())>"
-        es = ""
+        en = "<o:tag>This skill is only available to <who:str> using a <weapon:str>[/color]"
+        es = "<o>Esta habilidad solo está disponible para <who:t> que usen <weapon:t>[/color]"
     }
     // FILE: scripts\entity\tactical\objects\rf_barrows.nut
     // context: rf_barrows.::inherit().getName
@@ -14043,11 +13756,9 @@ local pairs = [
     }
     // context: rf_bestial_vigor_skill.::inherit().getTooltip.ret.extend().text
     {
-        // text = "Is only usable " + ::MSU.Text.colorNegative("once") + " per battle"
-        // DUDA: palabra literal dentro del color; el validador no admite <o:tag>once<c:tag>. Propuesta: «Solo se puede usar <o>una vez<c> por combate»
         mode = "pattern"
-        en = "Is only usable <::MSU.Text.colorNegative(once)> per battle"
-        es = ""
+        en = "Is only usable <o:tag>once<c:tag> per battle"
+        es = "Solo se puede usar <o>una vez<c> por combate"
     }
     // FILE: scripts\skills\actives\rf_between_the_eyes_skill.nut
     // context: rf_between_the_eyes_skill.::inherit().create.m.Description
@@ -14087,11 +13798,9 @@ local pairs = [
     }
     // context: rf_blitzkrieg_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Has already been used by the company this day")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «La compañía ya la ha usado hoy»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Has already been used by the company this day)>"
-        es = ""
+        en = "<o:tag>Has already been used by the company this day<c:tag>"
+        es = "<o>La compañía ya la ha usado hoy<c>"
     }
     // FILE: scripts\skills\actives\rf_cheap_trick_skill.nut
     // context: rf_cheap_trick_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
@@ -14114,13 +13823,7 @@ local pairs = [
         es = "Infliges un <mult> menos de daño con tu siguiente ataque"
     }
     // context: rf_cheap_trick_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative().::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::MSU.Text.colorNegative(::Reforged.Mod.Tooltips.parseString("Can only be used once per [turn|Concept.Turn]"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Solo se puede usar una vez por [turno|Concept.Turn]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorNegative(::Reforged.Mod.Tooltips.parseString(Can only be used once per [turn|Concept.Turn]))>"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorNegative(::Reforged.Mod.Tooltips.parseString(Can only be used once per [turn|Concept.Turn]))>"  // lo cubre el par a mano del texto que entra en parseString
     // FILE: scripts\skills\actives\rf_cleaving_split_skill.nut
     // context: rf_cleaving_split_skill.::inherit().create.m.Name
     {
@@ -14176,13 +13879,7 @@ local pairs = [
         es = "<user> usa Mando"
     }
     // context: rf_command_skill.::inherit().onUse
-    {
-        // logText += " on " + ::Const.UI.getColorizedEntityName(target);
-        // DUDA: fragmento que se concatena al anterior; Rosetta ve la línea entera «<user> uses Command on <target>», que no tiene par propio. Propuesta para ese par: «<user> usa Mando sobre <target>»
-        mode = "pattern"
-        en = " on <::Const.UI.getColorizedEntityName(target)>"
-        es = ""
-    }
+    // en = " on <::Const.UI.getColorizedEntityName(target)>"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano «<user> uses Command on <target>»
     // context: rf_command_skill.::inherit().onUse.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " recovers " + ::MSU.Text.colorPositive(recoveredActionPoints) + " Action Point(s)");
@@ -14215,19 +13912,15 @@ local pairs = [
     }
     // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used while [Rooted|Concept.Rooted]"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando [Inmovilizado|Concept.Rooted]»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used while [Rooted|Concept.Rooted])>"
-        es = ""
+        en = "<o:tag>Cannot be used while [Rooted|Concept.Rooted]<c:tag>"
+        es = "<o>No se puede usar estando [Inmovilizado|Concept.Rooted]<c>"
     }
     // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used when already [$ $|Skill+rf_covering_ally_effect] to an ally"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar si ya tienes el efecto [$ $|Skill+rf_covering_ally_effect]»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used when already [$ $|Skill+rf_covering_ally_effect] to an ally)>"
-        es = ""
+        en = "<o:tag>Cannot be used when already [$ $|Skill+rf_covering_ally_effect] to an ally<c:tag>"
+        es = "<o>No se puede usar si ya tienes el efecto [$ $|Skill+rf_covering_ally_effect]<c>"
     }
     // context: rf_cover_ally_skill.::inherit().onUse.::Tactical.EventLog.log()
     {
@@ -14297,42 +13990,18 @@ local pairs = [
         es = "Una vez por turno, intercambia tu posición con la de tu compañero, siempre que ni tú ni él tengan el efecto [$ $|Skill+stunned_effect] ni estén inmovilizados."
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getCostString.ret
-    {
-        // local ret = "Costs " + (this.m.ActionPointCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign = true, InvertColor = true})) + " [Action Point(s)|Concept.ActionPoints] and builds ";
-        // DUDA: fragmento de getCostString; Rosetta ve la frase entera con el coste de Fatiga, que no tiene par propio. Propuesta: «Cuesta +0 [Punto(s) de acción|Concept.ActionPoints] y acumula »
-        en = "Costs +0 [Action Point(s)|Concept.ActionPoints] and builds "
-        es = ""
-    }
+    // en = "Costs +0 [Action Point(s)|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getCostString.ret
-    {
-        // local ret = "Costs " + (this.m.ActionPointCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign = true, InvertColor = true})) + " [Action Point(s)|Concept.ActionPoints] and builds ";
-        // DUDA: fragmento de getCostString, como el anterior. Propuesta: «Cuesta <ap> [Punto(s) de acción|Concept.ActionPoints] y acumula »
-        mode = "pattern"
-        en = "Costs <::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign=true, InvertColor=true})> [Action Point(s)|Concept.ActionPoints] and builds "
-        es = ""
-    }
+    // en = "Costs <::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign=true, InvertColor=true})> [Action Point(s)|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getCostString
-    {
-        // ret += (this.m.FatigueCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.FatigueCost, {AddSign = true, InvertColor = true})) + " [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile";
-        // DUDA: fragmento de getCostString, como el anterior. Propuesta: «+0 de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida»
-        en = "+0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
-        es = ""
-    }
+    // en = "+0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getCostString
-    {
-        // ret += (this.m.FatigueCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.FatigueCost, {AddSign = true, InvertColor = true})) + " [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile";
-        // DUDA: fragmento de getCostString, como el anterior. Propuesta: «<fat> de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.FatigueCost, {AddSign=true, InvertColor=true})> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.FatigueCost, {AddSign=true, InvertColor=true})> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires a partner")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere un compañero»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a partner)>"
-        es = ""
+        en = "<o:tag>Requires a partner<c:tag>"
+        es = "<o>Requiere un compañero<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text
     {
@@ -14348,35 +14017,27 @@ local pairs = [
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires your partner to be present on the battlefield")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere que tu compañero esté en el campo de batalla»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires your partner to be present on the battlefield)>"
-        es = ""
+        en = "<o:tag>Requires your partner to be present on the battlefield<c:tag>"
+        es = "<o>Requiere que tu compañero esté en el campo de batalla<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires your partner to be next to you")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere que tu compañero esté a tu lado»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires your partner to be next to you)>"
-        es = ""
+        en = "<o:tag>Requires your partner to be next to you<c:tag>"
+        es = "<o>Requiere que tu compañero esté a tu lado<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Cannot be used while rooted")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando inmovilizado»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used while rooted)>"
-        es = ""
+        en = "<o:tag>Cannot be used while rooted<c:tag>"
+        es = "<o>No se puede usar estando inmovilizado<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used more than once per [turn|Concept.Turn]"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar más de una vez por [turno|Concept.Turn]»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used more than once per [turn|Concept.Turn])>"
-        es = ""
+        en = "<o:tag>Cannot be used more than once per [turn|Concept.Turn]<c:tag>"
+        es = "<o>No se puede usar más de una vez por [turno|Concept.Turn]<c>"
     }
     // FILE: scripts\skills\actives\rf_en_garde_toggle_skill.nut
     // context: rf_en_garde_toggle_skill.::inherit().create.m.Name
@@ -14391,19 +14052,15 @@ local pairs = [
     }
     // context: rf_en_garde_toggle_skill.::inherit().getTooltip.ret.push().text
     {
-        // text = "Currently " + (this.m.IsOn ? ::MSU.Text.colorPositive("enabled") : ::MSU.Text.colorNegative("disabled"))
-        // DUDA: palabra literal dentro del color; con <x:str_tag> este par y el siguiente darían el mismo en, y el validador no admite <o:tag>enabled<c:tag>. Propuesta: «Ahora mismo: <o>activada<c>»
         mode = "pattern"
-        en = "Currently <::MSU.Text.colorPositive(enabled)>"
-        es = ""
+        en = "Currently <o:tag>enabled<c:tag>"
+        es = "Ahora mismo: <o>activada<c>"
     }
     // context: rf_en_garde_toggle_skill.::inherit().getTooltip.ret.push().text
     {
-        // text = "Currently " + (this.m.IsOn ? ::MSU.Text.colorPositive("enabled") : ::MSU.Text.colorNegative("disabled"))
-        // DUDA: como el anterior. Propuesta: «Ahora mismo: <o>desactivada<c>»
         mode = "pattern"
-        en = "Currently <::MSU.Text.colorNegative(disabled)>"
-        es = ""
+        en = "Currently <o:tag>disabled<c:tag>"
+        es = "Ahora mismo: <o>desactivada<c>"
     }
     // FILE: scripts\skills\actives\rf_encourage_skill.nut
     // context: rf_encourage_skill.::inherit().create.m.Name
@@ -14489,19 +14146,15 @@ local pairs = [
     }
     // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used while [engaged|Concept.ZoneOfControl] in melee"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used while [engaged|Concept.ZoneOfControl] in melee)>"
-        es = ""
+        en = "<o:tag>Cannot be used while [engaged|Concept.ZoneOfControl] in melee<c:tag>"
+        es = "<o>No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
     // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Only usable with Two-Handed Melee weapons")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Solo se puede usar con armas cuerpo a cuerpo a dos manos»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Only usable with Two-Handed Melee weapons)>"
-        es = ""
+        en = "<o:tag>Only usable with Two-Handed Melee weapons<c:tag>"
+        es = "<o>Solo se puede usar con armas cuerpo a cuerpo a dos manos<c>"
     }
     // FILE: scripts\skills\actives\rf_gain_ground_skill.nut
     // context: rf_gain_ground_skill.::inherit().create.m.Name
@@ -14515,27 +14168,14 @@ local pairs = [
         es = "¡Sigue adelante! Justo después de matar a un objetivo adyacente puedes moverte a su casilla ignorando la [Zona de Control|Concept.ZoneOfControl]."
     }
     // context: rf_gain_ground_skill.::inherit().getCostString.ret
-    {
-        // local ret = "Costs " + (this.m.ActionPointCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign = true, InvertColor = true})) + " [Action Points|Concept.ActionPoints] and builds ";
-        // DUDA: fragmento de getCostString; Rosetta ve la frase entera con el coste de Fatiga, que no tiene par propio. Propuesta: «Cuesta +0 [Puntos de acción|Concept.ActionPoints] y acumula »
-        en = "Costs +0 [Action Points|Concept.ActionPoints] and builds "
-        es = ""
-    }
+    // en = "Costs +0 [Action Points|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_gain_ground_skill.::inherit().getCostString.ret
-    {
-        // local ret = "Costs " + (this.m.ActionPointCost == 0 ? "+0" : ::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign = true, InvertColor = true})) + " [Action Points|Concept.ActionPoints] and builds ";
-        // DUDA: fragmento de getCostString, como el anterior. Propuesta: «Cuesta <ap> [Puntos de acción|Concept.ActionPoints] y acumula »
-        mode = "pattern"
-        en = "Costs <::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign=true, InvertColor=true})> [Action Points|Concept.ActionPoints] and builds "
-        es = ""
-    }
+    // en = "Costs <::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign=true, InvertColor=true})> [Action Points|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_gain_ground_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Can only be used immediately after killing an adjacent target")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Solo se puede usar justo después de matar a un objetivo adyacente»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Can only be used immediately after killing an adjacent target)>"
-        es = ""
+        en = "<o:tag>Can only be used immediately after killing an adjacent target<c:tag>"
+        es = "<o>Solo se puede usar justo después de matar a un objetivo adyacente<c>"
     }
     // FILE: scripts\skills\actives\rf_gouge_skill.nut
     // en = "Gouge"
@@ -14637,11 +14277,9 @@ local pairs = [
     }
     // context: rf_hold_steady_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Has already been used by the company in this battle")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «La compañía ya la ha usado en este combate»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Has already been used by the company in this battle)>"
-        es = ""
+        en = "<o:tag>Has already been used by the company in this battle<c:tag>"
+        es = "<o>La compañía ya la ha usado en este combate<c>"
     }
     // FILE: scripts\skills\actives\rf_hook_shield_skill.nut
     // context: rf_hook_shield_skill.::inherit().create.m.Name
@@ -14776,12 +14414,7 @@ local pairs = [
         es = "Te mueves a una casilla adyacente ignorando la [Zona de Control|Concept.ZoneOfControl]"
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.damageTypeString
-    {
-        // local damageTypeString = this.m.RequiredDamageType == null ? " an attack" : " a " + ::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower() + " attack";
-        // DUDA: fragmento de format("Requires%s%s"); Rosetta solo ve la frase entera coloreada, que no se puede convertir (ver la entrada «Requires...»)
-        en = " an attack"
-        es = ""
-    }
+    // en = " an attack"  // trozo que solo se ve dentro de otra frase
     // context: rf_passing_step_skill.::inherit().getTooltip.damageTypeString
     {
         // local damageTypeString = this.m.RequiredDamageType == null ? " an attack" : " a " + ::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower() + " attack";
@@ -14816,19 +14449,15 @@ local pairs = [
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Can only be used on an empty tile adjacent to an enemy")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Solo se puede usar sobre una casilla vacía adyacente a un enemigo»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Can only be used on an empty tile adjacent to an enemy)>"
-        es = ""
+        en = "<o:tag>Can only be used on an empty tile adjacent to an enemy<c:tag>"
+        es = "<o>Solo se puede usar sobre una casilla vacía adyacente a un enemigo<c>"
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Can only be used immediately after a successful attack")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Solo se puede usar justo después de un ataque con éxito»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Can only be used immediately after a successful attack)>"
-        es = ""
+        en = "<o:tag>Can only be used immediately after a successful attack<c:tag>"
+        es = "<o>Solo se puede usar justo después de un ataque con éxito<c>"
     }
     // FILE: scripts\skills\actives\rf_pocket_sand_skill.nut
     // context: rf_pocket_sand_skill.::inherit().create.m.Name
@@ -14837,13 +14466,7 @@ local pairs = [
         es = "Lanzar arena de bolsillo"
     }
     // context: rf_pocket_sand_skill.::inherit().getTooltip.ret.push().text
-    {
-        // text = "Remaining uses: " + ::MSU.Text.colorNegative("0")
-        // DUDA: convertido daría el mismo en que el par siguiente («Remaining uses: <n:val_tag>») y la fusión rechaza los en repetidos; el siguiente ya cubre este caso
-        mode = "pattern"
-        en = "Remaining uses: <::MSU.Text.colorNegative(0)>"
-        es = ""
-    }
+    // en = "Remaining uses: <::MSU.Text.colorNegative(0)>"  // mismo patrón que otro par de este corpus
     // context: rf_pocket_sand_skill.::inherit().getTooltip.ret.push().text
     {
         // text = "Remaining uses: " + ::MSU.Text.colorPositive(this.getRemainingUses())
@@ -14873,11 +14496,9 @@ local pairs = [
     }
     // context: rf_pummel_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Cannot be used while Rooted")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando Inmovilizado»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used while Rooted)>"
-        es = ""
+        en = "<o:tag>Cannot be used while Rooted<c:tag>"
+        es = "<o>No se puede usar estando Inmovilizado<c>"
     }
     // FILE: scripts\skills\actives\rf_sanguine_curse_skill.nut
     // context: rf_sanguine_curse_skill.::inherit().create.m.Name
@@ -14993,11 +14614,9 @@ local pairs = [
     // FILE: scripts\skills\actives\rf_swordmaster_active_abstract.nut
     // context: rf_swordmaster_active_abstract.::inherit().addEnabledTooltip._tooltip.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires a sword")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere una espada»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a sword)>"
-        es = ""
+        en = "<o:tag>Requires a sword<c:tag>"
+        es = "<o>Requiere una espada<c>"
     }
     // FILE: scripts\skills\actives\rf_swordmaster_charge_skill.nut
     // context: rf_swordmaster_charge_skill.::inherit().create.m.Name
@@ -15029,27 +14648,21 @@ local pairs = [
     }
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires a two-handed non-fencing sword")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere una espada a dos manos que no sea de esgrima»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a two-handed non-fencing sword)>"
-        es = ""
+        en = "<o:tag>Requires a two-handed non-fencing sword<c:tag>"
+        es = "<o>Requiere una espada a dos manos que no sea de esgrima<c>"
     }
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Not usable when [engaged|Concept.ZoneOfControl] in melee"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Not usable when [engaged|Concept.ZoneOfControl] in melee)>"
-        es = ""
+        en = "<o:tag>Not usable when [engaged|Concept.ZoneOfControl] in melee<c:tag>"
+        es = "<o>No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot be used when rooted"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No se puede usar estando inmovilizado»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot be used when rooted)>"
-        es = ""
+        en = "<o:tag>Cannot be used when rooted<c:tag>"
+        es = "<o>No se puede usar estando inmovilizado<c>"
     }
     // en = "<actor:str_tag> charges and is repelled"
     // en base_es
@@ -15123,19 +14736,15 @@ local pairs = [
     // FILE: scripts\skills\actives\rf_swordmaster_stance_abstract_skill.nut
     // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
     {
-        // text = "Currently Active: " + (this.m.IsOn ? ::MSU.Text.colorPositive("Yes") : ::MSU.Text.colorNegative("No"))
-        // DUDA: palabra literal dentro del color; con <x:str_tag> este par y el siguiente darían el mismo en, y el validador no admite <o:tag>Yes<c:tag>. Propuesta: «Activa ahora: <o>Sí<c>»
         mode = "pattern"
-        en = "Currently Active: <::MSU.Text.colorPositive(Yes)>"
-        es = ""
+        en = "Currently Active: <o:tag>Yes<c:tag>"
+        es = "Activa ahora: <o>Sí<c>"
     }
     // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
     {
-        // text = "Currently Active: " + (this.m.IsOn ? ::MSU.Text.colorPositive("Yes") : ::MSU.Text.colorNegative("No"))
-        // DUDA: como el anterior. Propuesta: «Activa ahora: <o>No<c>»
         mode = "pattern"
-        en = "Currently Active: <::MSU.Text.colorNegative(No)>"
-        es = ""
+        en = "Currently Active: <o:tag>No<c:tag>"
+        es = "Activa ahora: <o>No<c>"
     }
     // FILE: scripts\skills\actives\rf_swordmaster_stance_half_swording_skill.nut
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().create.m.Name
@@ -15150,27 +14759,21 @@ local pairs = [
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Removes") + " all attack skills from the currently equipped sword and adds the [$ $|Skill+stab] and [$ $|Skill+puncture] skills. The Stab skill deals " + ::MSU.Text.colorNegative("50%") + " reduced damage")
-        // DUDA: «Removes» es palabra literal dentro del color; el validador no admite <o:tag>Removes<c:tag>. Propuesta: «<o>Retira<c> todas las habilidades de ataque de la espada equipada y añade las habilidades [$ $|Skill+stab] y [$ $|Skill+puncture]. La habilidad Puñalada inflige un <pct> menos de daño»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Removes)> all attack skills from the currently equipped sword and adds the [$ $|Skill+stab] and [$ $|Skill+puncture] skills. The Stab skill deals <::MSU.Text.colorNegative(50%)> reduced damage"
-        es = ""
+        en = "<o1:tag>Removes<c1:tag> all attack skills from the currently equipped sword and adds the [$ $|Skill+stab] and [$ $|Skill+puncture] skills. The Stab skill deals <o2:tag>50%<c2:tag> reduced damage"
+        es = "<o1>Retira<c1> todas las habilidades de ataque de la espada equipada y añade las habilidades [$ $|Skill+stab] y [$ $|Skill+puncture]. La habilidad Puñalada inflige un <o2>50%<c2> menos de daño"
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Lose " + ::MSU.Text.colorNegative("half") + " of your weapon\'s [Reach|Concept.Reach]")
-        // DUDA: palabra literal dentro del color; el validador no admite <o:tag>half<c:tag>. Propuesta: «Pierdes la <o>mitad<c> de la [Envergadura|Concept.Reach] de tu arma»
         mode = "pattern"
-        en = "Lose <::MSU.Text.colorNegative(half)> of your weapon's [Reach|Concept.Reach]"
-        es = ""
+        en = "Lose <o:tag>half<c:tag> of your weapon's [Reach|Concept.Reach]"
+        es = "Pierdes la <o>mitad<c> de la [Envergadura|Concept.Reach] de tu arma"
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires a two-handed sword or a one-handed sword with the offhand free")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere una espada a dos manos o una espada a una mano con la mano secundaria libre»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a two-handed sword or a one-handed sword with the offhand free)>"
-        es = ""
+        en = "<o:tag>Requires a two-handed sword or a one-handed sword with the offhand free<c:tag>"
+        es = "<o>Requiere una espada a dos manos o una espada a una mano con la mano secundaria libre<c>"
     }
     // FILE: scripts\skills\actives\rf_swordmaster_stance_meisterhau_skill.nut
     // context: rf_swordmaster_stance_meisterhau_skill.::inherit().create.m.Name
@@ -15206,11 +14809,9 @@ local pairs = [
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Removes") + " all skills from the currently equipped sword and " + ::MSU.Text.colorPositive("adds") + " the [$ $|Skill+bash] and [$ $|Skill+knock_out] or the [$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill] skills for one-handed and two-handed swords respectively")
-        // DUDA: «Removes» y «adds» son palabras literales dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «<o1>Retira<c1> todas las habilidades de la espada equipada y <o2>añade<c2> las habilidades [$ $|Skill+bash] y [$ $|Skill+knock_out] o [$ $|Skill+cudgel_skill] y [$ $|Skill+strike_down_skill] para espadas a una mano y a dos manos, respectivamente»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Removes)> all skills from the currently equipped sword and <::MSU.Text.colorPositive(adds)> the [$ $|Skill+bash] and [$ $|Skill+knock_out] or the [$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill] skills for one-handed and two-handed swords respectively"
-        es = ""
+        en = "<o1:tag>Removes<c1:tag> all skills from the currently equipped sword and <o2:tag>adds<c2:tag> the [$ $|Skill+bash] and [$ $|Skill+knock_out] or the [$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill] skills for one-handed and two-handed swords respectively"
+        es = "<o1>Retira<c1> todas las habilidades de la espada equipada y <o2>añade<c2> las habilidades [$ $|Skill+bash] y [$ $|Skill+knock_out] o [$ $|Skill+cudgel_skill] y [$ $|Skill+strike_down_skill] para espadas a una mano y a dos manos, respectivamente"
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.skillsString
     {
@@ -15239,11 +14840,9 @@ local pairs = [
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Lose " + ::MSU.Text.colorNegative("one-third") + " of your weapon\'s [Reach|Concept.Reach]")
-        // DUDA: palabra literal dentro del color; el validador no admite <o:tag>one-third<c:tag>. Propuesta: «Pierdes <o>un tercio<c> de la [Envergadura|Concept.Reach] de tu arma»
         mode = "pattern"
-        en = "Lose <::MSU.Text.colorNegative(one-third)> of your weapon's [Reach|Concept.Reach]"
-        es = ""
+        en = "Lose <o:tag>one-third<c:tag> of your weapon's [Reach|Concept.Reach]"
+        es = "Pierdes <o>un tercio<c> de la [Envergadura|Concept.Reach] de tu arma"
     }
     // FILE: scripts\skills\actives\rf_swordmaster_tackle_skill.nut
     // context: rf_swordmaster_tackle_skill.::inherit().create.m.Name
@@ -15286,11 +14885,9 @@ local pairs = [
     }
     // context: rf_take_aim_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires a loaded weapon")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere un arma cargada»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a loaded weapon)>"
-        es = ""
+        en = "<o:tag>Requires a loaded weapon<c:tag>"
+        es = "<o>Requiere un arma cargada<c>"
     }
     // FILE: scripts\skills\actives\rf_throw_grave_chill_bomb_skill.nut
     // context: rf_throw_grave_chill_bomb_skill.::inherit().create.m.Name
@@ -15389,11 +14986,9 @@ local pairs = [
     }
     // context: return_favor_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires being unarmed or armed with a melee weapon")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere ir desarmado o con un arma cuerpo a cuerpo»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires being unarmed or armed with a melee weapon)>"
-        es = ""
+        en = "<o:tag>Requires being unarmed or armed with a melee weapon<c:tag>"
+        es = "<o>Requiere ir desarmado o con un arma cuerpo a cuerpo<c>"
     }
     // context: return_favor_effect.::inherit().onMissed.::Tactical.EventLog.log()
     {
@@ -15483,20 +15078,12 @@ local pairs = [
     }
     // context: rf_barrow_chant_debuff_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Deal " + ::MSU.Text.colorizeMultWithText(1.0 + this.m.DamageMultPerMoraleStateAdd) + " damage per [morale|Concept.Morale] state below Confident")
-        // DUDA: colorizeMultWithText añade «more»/«less» en inglés fuera del color; con una sola captura no se traduce y el validador no deja partir la pista. Propuesta con dos pares: «Infliges un <v> más/menos de daño por cada estado de [moral|Concept.Morale] por debajo de Confiado»
         mode = "pattern"
-        en = "Deal <::MSU.Text.colorizeMultWithText(1.0 + this.m.DamageMultPerMoraleStateAdd)> damage per [morale|Concept.Morale] state below Confident"
-        es = ""
+        en = "Deal <v:val_tag> more damage per [morale|Concept.Morale] state below Confident"
+        es = "Causa un <v> más de daño por cada nivel de [moral|Concept.Morale] por debajo de Confiado"
     }
     // context: rf_barrow_chant_debuff_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Deal " + ::MSU.Text.colorizeMultWithText(damageMult) + " damage")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color), como el anterior. Propuesta: «Infliges un <v> más/menos de daño»
-        mode = "pattern"
-        en = "Deal <::MSU.Text.colorizeMultWithText(damageMult)> damage"
-        es = ""
-    }
+    // en = "Deal <::MSU.Text.colorizeMultWithText(damageMult)> damage"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\effects\rf_barrow_chant_effect.nut
     // context: rf_barrow_chant_effect.::inherit().create.m.Name
     {
@@ -15515,19 +15102,15 @@ local pairs = [
     }
     // context: rf_barrow_chant_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Affected enemies deal " + ::MSU.Text.colorizeMultWithText(1.0 + debuff.m.DamageMultPerMoraleStateAdd) + " damage for each morale state below [Confident|Concept.Morale]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color), como los anteriores. Propuesta: «Los enemigos afectados infligen un <v> más/menos de daño por cada estado de moral por debajo de [Confiado|Concept.Morale]»
         mode = "pattern"
-        en = "Affected enemies deal <::MSU.Text.colorizeMultWithText(1.0 + debuff.m.DamageMultPerMoraleStateAdd)> damage for each morale state below [Confident|Concept.Morale]"
-        es = ""
+        en = "Affected enemies deal <v:val_tag> more damage for each morale state below [Confident|Concept.Morale]"
+        es = "Los enemigos afectados causan un <v> más de daño por cada nivel de moral por debajo de [Confiado|Concept.Morale]"
     }
     // context: rf_barrow_chant_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Upon your death each allied Barrowkin has an individual " + ::MSU.Text.colorizeValue(this.m.RestlessnessChance, {AddPercent = true}) + " chance to become [$ $|Skill+rf_draugr_restless_effect]")
-        // DUDA: «Barrowkin» como criatura no está en el glosario (la DUDA 3 del glosario sigue abierta). Propuesta: «Al morir tú, cada morador de los túmulos aliado tiene una probabilidad individual del <v> de quedar [$ $|Skill+rf_draugr_restless_effect]», con en = "Upon your death each allied Barrowkin has an individual <v:val_tag> chance to become [$ $|Skill+rf_draugr_restless_effect]"
         mode = "pattern"
-        en = "Upon your death each allied Barrowkin has an individual <::MSU.Text.colorizeValue(this.m.RestlessnessChance, {AddPercent=true})> chance to become [$ $|Skill+rf_draugr_restless_effect]"
-        es = ""
+        en = "Upon your death each allied Barrowkin has an individual <v:val_tag> chance to become [$ $|Skill+rf_draugr_restless_effect]"
+        es = "Al morir, cada Barrowkin aliado tiene una probabilidad individual del <v> de quedar [$ $|Skill+rf_draugr_restless_effect]"
     }
     // FILE: scripts\skills\effects\rf_bearded_blade_effect.nut
     // context: rf_bearded_blade_effect.::inherit().create.m.Description
@@ -15564,29 +15147,11 @@ local pairs = [
         es = "Este personaje está preparado para asestar su siguiente ataque justo entre los ojos del objetivo."
     }
     // context: rf_between_the_eyes_effect.::inherit().getTooltip.chanceStr
-    {
-        // chanceStr = "chance equal to " + ::MSU.Text.colorizePct(this.m.MeleeSkillToHeadshotChancePct) + " of [Melee Skill|Concept.MeleeSkill]"
-        // DUDA: fragmento (chanceStr) que se inserta en la frase «The next melee attack has a ...»; Rosetta solo ve la frase entera. Propuesta: «probabilidad igual al <v> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]»
-        mode = "pattern"
-        en = "chance equal to <::MSU.Text.colorizePct(this.m.MeleeSkillToHeadshotChancePct)> of [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "chance equal to <::MSU.Text.colorizePct(this.m.MeleeSkillToHeadshotChancePct)> of [Melee Skill|Concept.MeleeSkill]"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de Between the Eyes
     // context: rf_between_the_eyes_effect.::inherit().getTooltip.chanceStr
-    {
-        // chanceStr = ::MSU.Text.colorizeValue(this.getHeadshotChanceAdd(), {AddSign = true, AddPercent = true}) + " chance"
-        // DUDA: fragmento (chanceStr), como el anterior. Propuesta: «<v> de probabilidad»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getHeadshotChanceAdd(), {AddSign=true, AddPercent=true})> chance"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getHeadshotChanceAdd(), {AddSign=true, AddPercent=true})> chance"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de Between the Eyes
     // context: rf_between_the_eyes_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("The next melee attack has a " + chanceStr + " to hit the head and deals " + ::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult) + " damage on a such a hit")
-        // DUDA: la segunda pista es colorizeMultWithText («more»/«less» en inglés fuera del color) y chanceStr llega en inglés; no se puede convertir con capturas válidas. Propuesta: «El siguiente ataque cuerpo a cuerpo tiene <chance:t> de golpear en la cabeza e inflige un <v> más de daño con ese golpe»
-        mode = "pattern"
-        en = "The next melee attack has a <chanceStr> to hit the head and deals <::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult)> damage on a such a hit"
-        es = ""
-    }
+    // en = "The next melee attack has a <chanceStr> to hit the head and deals <::MSU.Text.colorizeMultWithText(this.m.HeadshotDamageMult)> damage on a such a hit"  // lo cubren los pares a mano de Between the Eyes, uno por cada forma
     // context: rf_between_the_eyes_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
@@ -15725,37 +15290,13 @@ local pairs = [
     // en = "<ragestacks:val_tag> damage dealt"
     // en base_es
     // context: rf_deep_impact_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.SkillMult) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: colorizeMultWithText añade «more»/«less» en inglés fuera del color; con una sola captura no se traduce y el validador no deja partir la pista. Propuesta con dos pares: «<v> más/menos de [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_deep_impact_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.SkillMult) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: colorizeMultWithText, como el anterior. Propuesta: «<v> más/menos de [Defensa cuerpo a cuerpo|Concept.MeleeDefense]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_deep_impact_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.SkillMult) + " [Ranged Skill|Concept.RangeSkill]")
-        // DUDA: colorizeMultWithText, como el anterior. Propuesta: «<v> más/menos de [Habilidad a distancia|Concept.RangeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Ranged Skill|Concept.RangeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Ranged Skill|Concept.RangeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_deep_impact_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.SkillMult) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: colorizeMultWithText, como el anterior. Propuesta: «<v> más/menos de [Defensa a distancia|Concept.RangeDefense]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.SkillMult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\effects\rf_dented_armor_effect.nut
     // context: rf_dented_armor_effect.::inherit().create.m.Name
     {
@@ -15822,21 +15363,9 @@ local pairs = [
         es = "Gracias a un brebaje preparado con esencia de espíritus, a este personaje le resulta más fácil apartarse rápido de los golpes que le llegan."
     }
     // context: rf_dodge_potion_effect.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.MeleeDefenseAdd, {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en este lote (rf_covering_ally_effect), y la fusión rechaza los en repetidos
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.MeleeDefenseAdd, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.MeleeDefenseAdd, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_dodge_potion_effect.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.RangedDefenseAdd, {AddSign = true}) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Ranged Defense|Concept.RangeDefense]», ya traducido en este lote (rf_covering_ally_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.RangedDefenseAdd, {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.RangedDefenseAdd, {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // en = "Will be gone after 1 more battle"
     // en base_es
     // FILE: scripts\skills\effects\rf_draugr_restless_effect.nut
@@ -15847,26 +15376,13 @@ local pairs = [
     }
     // context: rf_draugr_restless_effect.::inherit().create.m.Description
     {
-        // DUDA: «Barrowkin» como criatura no está en el glosario (la DUDA 3 del glosario sigue abierta). Propuesta: «Este morador de los túmulos se ha vuelto inquieto: se mueve más rápido y golpea con una furia implacable.»
         en = "This Barrowkin has become restless, moving faster and striking with relentless fury."
-        es = ""
+        es = "Este Barrowkin se ha vuelto inquieto: se mueve más rápido y golpea con una furia implacable."
     }
     // context: rf_draugr_restless_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_draugr_restless_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Initiative|Concept.Initiative]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Iniciativa|Concept.Initiative]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_draugr_restless_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Gain [$ $|Perk+perk_overwhelm]"
@@ -15969,11 +15485,9 @@ local pairs = [
     }
     // context: rf_follow_up_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Cannot follow up when [engaged|Concept.ZoneOfControl] in melee"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «No puede hacer el seguimiento estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Cannot follow up when [engaged|Concept.ZoneOfControl] in melee)>"
-        es = ""
+        en = "<o:tag>Cannot follow up when [engaged|Concept.ZoneOfControl] in melee<c:tag>"
+        es = "<o>No puede hacer el seguimiento estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
     // context: rf_follow_up_effect.::inherit().proc.::Tactical.EventLog.log()
     {
@@ -15991,21 +15505,9 @@ local pairs = [
         es = "Este personaje recibe ataques que parecen llegar desde todos los flancos. ¡Muy confuso!"
     }
     // context: rf_from_all_sides_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + malus) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en este lote (rf_covering_ally_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorNegative(- + malus)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorNegative(- + malus)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_from_all_sides_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("-" + malus) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Ranged Defense|Concept.RangeDefense]», ya traducido en este lote (rf_covering_ally_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorNegative(- + malus)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorNegative(- + malus)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\effects\rf_frostbound_effect.nut
     // context: rf_frostbound_effect.::inherit().create.m.Name
     {
@@ -16050,29 +15552,11 @@ local pairs = [
         es = "Este personaje siente un escalofrío que le recorre la espalda y le cuesta mucho realizar cualquier acción física."
     }
     // context: rf_grave_chill_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Defensa cuerpo a cuerpo|Concept.MeleeDefense]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_grave_chill_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Ranged Skill|Concept.RangeSkill]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Habilidad a distancia|Concept.RangeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Ranged Skill|Concept.RangeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Ranged Skill|Concept.RangeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_grave_chill_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Defensa a distancia|Concept.RangeDefense]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_grave_chill_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(moveAP, {AddSign = true, InvertColor = true}) + " [Action Points|Concept.ActionPoints] per tile moved")
@@ -16106,20 +15590,12 @@ local pairs = [
         es = "A este personaje lo aflige un dolor profundo y agónico."
     }
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(initiativeMult) + " [Initiative|Concept.Initiative]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Iniciativa|Concept.Initiative]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(initiativeMult)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(initiativeMult)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("Build " + ::MSU.Text.colorizeMultWithText(fatigueEffectMult, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «Acumulas un <v> más/menos de [Fatiga|Concept.Fatigue]»
         mode = "pattern"
-        en = "Build <::MSU.Text.colorizeMultWithText(fatigueEffectMult, {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
+        en = "Build <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "Acumulas un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16138,21 +15614,9 @@ local pairs = [
         es = "Este personaje mantiene la posición ante la embestida del enemigo."
     }
     // context: rf_hold_steady_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en este lote (rf_covering_ally_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_hold_steady_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign = true}) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Ranged Defense|Concept.RangeDefense]», ya traducido en este lote (rf_covering_ally_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.DefenseAdd, {AddSign=true})> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_hold_steady_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorizeValue(this.m.BraveryAdd, {AddSign=true})> [Resolve|Concept.Bravery]"  // mismo patrón que mod_reforged\hooks\skills\effects\berserker_rage_effect.nut
     // context: rf_hold_steady_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
@@ -16221,13 +15685,7 @@ local pairs = [
         es = "Este personaje se siente más valiente en presencia de un glorioso campeón."
     }
     // context: rf_inspired_by_champion_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + this.m.Difference) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en este lote (rf_hold_steady_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + this.m.Difference)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + this.m.Difference)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\effects\rf_legatus_command_effect.nut
     // context: rf_legatus_command_effect.::inherit().create.m.Name
     {
@@ -16254,13 +15712,7 @@ local pairs = [
         es = "<v> menos de [daño|Concept.Hitpoints] recibido"
     }
     // context: rf_legatus_command_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.ResolveBonus, {AddSign = true}) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en este lote (rf_hold_steady_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.ResolveBonus, {AddSign=true})> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.ResolveBonus, {AddSign=true})> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\effects\rf_mentors_presence_effect.nut
     // context: rf_mentors_presence_effect.::inherit().create.m.Name
     {
@@ -16273,13 +15725,7 @@ local pairs = [
         es = "Este personaje está en presencia de su mentor."
     }
     // context: rf_mentors_presence_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.MeleeSkillAdd, {AddSign = true}) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Skill|Concept.MeleeSkill]», ya traducido en el lote 0017 (rf_covering_ally_effect), y la fusión rechaza los en repetidos
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.MeleeSkillAdd, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.MeleeSkillAdd, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_mentors_presence_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "At the start of every [turn|Concept.Turn] become [Confident|Concept.Morale]"
@@ -16312,11 +15758,9 @@ local pairs = [
     }
     // context: rf_numbness_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.DamageTotalMult) + " damage inflicted")
-        // DUDA: colorizeMultWithText añade «more»/«less» en inglés fuera del color; con una sola captura no se traduce y el validador no deja partir la pista. Propuesta con dos pares: «<v> más/menos de daño infligido»
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.DamageTotalMult)> damage inflicted"
-        es = ""
+        en = "<v:val_tag> more damage inflicted"
+        es = "<v> más de daño infligido"
     }
     // context: rf_numbness_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16327,11 +15771,9 @@ local pairs = [
     }
     // context: rf_numbness_effect.::inherit().onAdded.::Tactical.EventLog.log()
     {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " resists being numbed thanks to " + warmth.getName());
-        // DUDA: como patrón «<actor:str_tag> resists being numbed thanks to <item:str>» va antes en el corpus que el par siguiente y se comería su línea («gracias a his unnatural physiology»). Propuesta si se ordena detrás: «<actor> resiste el entumecimiento gracias a <item>»
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> resists being numbed thanks to <warmth.getName()>"
-        es = ""
+        en = "<actor:str_tag> resists being numbed thanks to <item:str>"
+        es = "<actor> resiste el entumecimiento gracias a <item:t>"
     }
     // context: rf_numbness_effect.::inherit().onAdded.::Tactical.EventLog.log()
     {
@@ -16353,36 +15795,16 @@ local pairs = [
     }
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorRed()
     {
-        // text = ::MSU.Text.colorRed("Requires a Sword to be equipped")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere llevar equipada una espada»
         mode = "pattern"
-        en = "<::MSU.Text.colorRed(Requires a Sword to be equipped)>"
-        es = ""
+        en = "<o:tag>Requires a Sword to be equipped<c:tag>"
+        es = "<o>Requiere llevar equipada una espada<c>"
     }
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillBonus, {AddSign = true}) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Skill|Concept.MeleeSkill]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillBonus, {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillBonus, {AddSign = true}) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillBonus, {AddSign = true, AddPercent = true}) + " damage ignores armor")
@@ -16400,21 +15822,9 @@ local pairs = [
         es = "<v> [Fatiga máxima|Concept.Fatigue]"
     }
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(::Math.floor(-skillMalus * 1.5), {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(::Math.floor(-skillMalus*1.5), {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(::Math.floor(-skillMalus*1.5), {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Build " + ::MSU.Text.colorizeMultWithText(1.0 + 2 * skillMalus * 0.01, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «Acumulas un <v> más/menos de [Fatiga|Concept.Fatigue]»
-        mode = "pattern"
-        en = "Build <::MSU.Text.colorizeMultWithText(1.0 + 2*skillMalus*0.01, {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
-    }
+    // en = "Build <::MSU.Text.colorizeMultWithText(1.0 + 2*skillMalus*0.01, {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.push().text
     {
         // text = "The campaign will end if a total of " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruitsMax) + " days pass with fewer than " + ::MSU.Text.colorNegative(this.m.NumRecruitsRequired) + " recruits in your company. Currently " + ::MSU.Text.colorNegative(this.m.DaysWithoutRecruits) + " such days have passed"
@@ -16431,44 +15841,18 @@ local pairs = [
         es = "Este personaje está agotado tras haber participado en una batalla."
     }
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
+    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
+    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Ranged Skill|Concept.RangeSkill]"  // mismo patrón que otro par de este corpus
+    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Defensa cuerpo a cuerpo|Concept.MeleeDefense]»
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
-    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Ranged Skill|Concept.RangeSkill]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Habilidad a distancia|Concept.RangeSkill]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Ranged Skill|Concept.RangeSkill]"
-        es = ""
-    }
-    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Defensa a distancia|Concept.RangeDefense]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
-    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(exhaustionMult) + " [Maximum Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Fatiga máxima|Concept.Fatigue]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Maximum Fatigue|Concept.Fatigue]"
-        es = ""
+        en = "<v:val_tag> more [Maximum Fatigue|Concept.Fatigue]"
+        es = "<v> más de [Fatiga máxima|Concept.Fatigue]"
     }
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
     {
@@ -16495,13 +15879,7 @@ local pairs = [
         es = "Este personaje recibe el entrenamiento de un maestro espadachín muy consumado y gana eficacia en combate al empuñar una espada. Este efecto se fortalece con cada nivel."
     }
     // context: rf_old_swordmaster_scenario_recruit_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillBonus, {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(skillBonus, {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_recruit_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("Upon gaining a [level|Concept.Level], has a %s chance to learn a random [perk|Concept.Perk] from the Sword perk group. Will refund the [perk|Concept.Perk] points spent on already picked [perks|Concept.Perk].", ::MSU.Text.colorizeValue(this.getFreePerkChance(), {AddPercent = true})))
@@ -16523,21 +15901,9 @@ local pairs = [
         es = "Este personaje está listo para abrirse paso entre las filas enemigas."
     }
     // context: rf_onslaught_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(10, {AddSign = true}) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Skill|Concept.MeleeSkill]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(10, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(10, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: rf_onslaught_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(20, {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(20, {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(20, {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_onslaught_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Gain one use of the [$ $|Skill+rf_line_breaker_onslaught_skill] skill"
@@ -16570,13 +15936,7 @@ local pairs = [
     // context: rf_retribution_effect.::inherit().getTooltip.ret.push().text
     // en = "<::MSU.Text.colorPositive(this.m.BonusPerStack + %)> more damage dealt"  // mismo patrón que mod_reforged\hooks\skills\racial\champion_racial.nut
     // context: rf_retribution_effect.::inherit().getTooltip.ret.push().text
-    {
-        // text = ::MSU.Text.colorPositive((this.m.Stacks * this.m.BonusPerStack) + "%") + " more damage dealt"
-        // DUDA: duplicado; convertido daría «<v:val_tag> more damage dealt», el mismo en que el par anterior
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(this.m.Stacks*this.m.BonusPerStack + %)> more damage dealt"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(this.m.Stacks*this.m.BonusPerStack + %)> more damage dealt"  // mismo patrón que otro par de este corpus
     // context: rf_retribution_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon performing an attack or ending the [turn|Concept.Turn]"
@@ -16654,11 +16014,9 @@ local pairs = [
     }
     // context: rf_sprint_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.FatigueMult, {InvertColor = true}) + " [Fatigue|Concept.Fatigue] built per tile traveled")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Fatiga|Concept.Fatigue] acumulada por casilla recorrida»
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.FatigueMult, {InvertColor=true})> [Fatigue|Concept.Fatigue] built per tile traveled"
-        es = ""
+        en = "<v:val_tag> more [Fatigue|Concept.Fatigue] built per tile traveled"
+        es = "<v> más de [Fatiga|Concept.Fatigue] acumulada por casilla recorrida"
     }
     // context: rf_sprint_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16711,11 +16069,9 @@ local pairs = [
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("When wielding a weapon with a [Reach|Concept.Reach] of less than 4, " + ::MSU.Text.colorPositive("gain") + " the difference in [Reach|Concept.Reach] up to 4")
-        // DUDA: palabra literal dentro del color; el validador no admite <o:tag>gain<c:tag>. Propuesta: «Al empuñar un arma con una [Envergadura|Concept.Reach] inferior a 4, <o>ganas<c> la diferencia de [Envergadura|Concept.Reach] hasta 4»
         mode = "pattern"
-        en = "When wielding a weapon with a [Reach|Concept.Reach] of less than 4, <::MSU.Text.colorPositive(gain)> the difference in [Reach|Concept.Reach] up to 4"
-        es = ""
+        en = "When wielding a weapon with a [Reach|Concept.Reach] of less than 4, <o:tag>gain<c:tag> the difference in [Reach|Concept.Reach] up to 4"
+        es = "Al empuñar un arma con una [Envergadura|Concept.Reach] inferior a 4, <o>ganas<c> la diferencia de [Envergadura|Concept.Reach] hasta 4"
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text
     {
@@ -16724,11 +16080,9 @@ local pairs = [
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("Requires an equipped net")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere una red equipada»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires an equipped net)>"
-        es = ""
+        en = "<o:tag>Requires an equipped net<c:tag>"
+        es = "<o>Requiere una red equipada<c>"
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16736,13 +16090,7 @@ local pairs = [
         es = "El siguiente ataque cuerpo a cuerpo contra un objetivo adyacente aplica el efecto [$ $|Skill+staggered_effect] al acertar"
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(4 - weapon.getReach(), {AddSign = true}) + " [Reach|Concept.Reach]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Reach|Concept.Reach]», ya traducido en este lote (rf_rattled_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(4-weapon.getReach(), {AddSign=true})> [Reach|Concept.Reach]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(4-weapon.getReach(), {AddSign=true})> [Reach|Concept.Reach]"  // mismo patrón que otro par de este corpus
     // context: rf_trip_artist_effect.::inherit().onTargetHit.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " has staggered " + ::Const.UI.getColorizedEntityName(_targetEntity));
@@ -16878,13 +16226,7 @@ local pairs = [
         es = "Un impacto violento en la mandíbula la ha dislocado, por lo que respirar o comunicarse resulta doloroso."
     }
     // context: rf_dislocated_jaw_injury.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.FatigueRecoveryModifier, {AddSign = true}) + " [Fatigue Recovery|Concept.FatigueRecovery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Fatigue Recovery|Concept.FatigueRecovery]», ya traducido en este lote (rf_sanguine_curse_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.FatigueRecoveryModifier, {AddSign=true})> [Fatigue Recovery|Concept.FatigueRecovery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.FatigueRecoveryModifier, {AddSign=true})> [Fatigue Recovery|Concept.FatigueRecovery]"  // mismo patrón que otro par de este corpus
     // context: rf_dislocated_jaw_injury.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMult(this.m.BraveryMult) + " less [Resolve|Concept.Bravery] during skill use except attacks")
@@ -16904,21 +16246,13 @@ local pairs = [
         es = "La exposición a un calor intenso ha disparado la temperatura corporal de este personaje hasta niveles peligrosos."
     }
     // context: rf_heat_stroke_injury.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMult(this.m.FatigueEffectMult, {InvertColor = true}) + " more [Fatigue|Concept.Fatigue] built")
-        // DUDA: duplicado; convertido daría «<v:val_tag> more [Fatigue|Concept.Fatigue] built», ya traducido en este lote (rf_worn_down_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMult(this.m.FatigueEffectMult, {InvertColor=true})> more [Fatigue|Concept.Fatigue] built"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMult(this.m.FatigueEffectMult, {InvertColor=true})> more [Fatigue|Concept.Fatigue] built"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_angler.nut
     // context: perk_rf_angler.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("When used at a distance of " + this.m.MaxDistanceForAPCostMult + " or fewer tiles the target must spend " + ::MSU.Text.colorizeMultWithText(this.m.BreakFreeAPCostMult) + " [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]")
-        // DUDA: la segunda pista es colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «Si se usa a <d> casillas o menos, el objetivo debe gastar un <v> más/menos de [Puntos de acción|Concept.ActionPoints] para [$ $|Skill+break_free_skill]»
         mode = "pattern"
-        en = "When used at a distance of <this.m.MaxDistanceForAPCostMult> or fewer tiles the target must spend <::MSU.Text.colorizeMultWithText(this.m.BreakFreeAPCostMult)> [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]"
-        es = ""
+        en = "When used at a distance of <n:int> or fewer tiles the target must spend <v:val_tag> more [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]"
+        es = "Si se usa a <n> casillas o menos, el objetivo tiene que gastar un <v> más de [Puntos de acción|Concept.ActionPoints] para [$ $|Skill+break_free_skill]"
     }
     // FILE: scripts\skills\perks\perk_rf_battle_fervor.nut
     // context: perk_rf_battle_fervor.::inherit().create.m.Description
@@ -16927,13 +16261,7 @@ local pairs = [
         es = "Este personaje no se detendrá ante nada que no sea la victoria absoluta."
     }
     // context: perk_rf_battle_fervor.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(mult) + " [Resolve|Concept.Bravery]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Resolución|Concept.Bravery]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(mult)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(mult)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_battle_fervor.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon losing [Confident|Concept.Morale] morale"
@@ -17020,13 +16348,7 @@ local pairs = [
     }
     // FILE: scripts\skills\perks\perk_rf_concussive_strikes.nut
     // context: perk_rf_concussive_strikes.::inherit().onTargetHit.::Tactical.EventLog.log()
-    {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " has stunned " + ::Const.UI.getColorizedEntityName(_targetEntity) + " for one turn");
-        // DUDA: duplicado; convertido daría «<actor:str_tag> has stunned <attacker:str_tag> for one turn», ya traducido en el lote 0017 (return_favor_effect)
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> has stunned <::Const.UI.getColorizedEntityName(_targetEntity)> for one turn"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(actor)> has stunned <::Const.UI.getColorizedEntityName(_targetEntity)> for one turn"  // mismo patrón que otro par de este corpus
     // context: perk_rf_concussive_strikes.::inherit().onTargetHit.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " struck a blow that leaves " + ::Const.UI.getColorizedEntityName(_targetEntity) + " dazed for " + effect.m.TurnsLeft + " turns");
@@ -17049,13 +16371,7 @@ local pairs = [
         es = "Este personaje es capaz de tomar decisiones rápidas y seguras sin titubear."
     }
     // context: perk_rf_decisive.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(braveryMult) + " [Resolve|Concept.Bravery]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Resolución|Concept.Bravery]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(braveryMult)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(braveryMult)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_decisive.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Skills build up " + ::MSU.Text.colorizeMult(fatigueMult, {InvertColor = true}) + " less [Fatigue|Concept.Fatigue]")
@@ -17098,11 +16414,9 @@ local pairs = [
     }
     // context: perk_rf_deep_cuts.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Will expire upon attacking another target, moving, swapping an item, [waiting|Concept.Wait] or ending a [turn|Concept.Turn], or using any skill except a cutting attack"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Expira al atacar a otro objetivo, moverte, cambiar un objeto, [esperar|Concept.Wait] o terminar un [turno|Concept.Turn], o al usar cualquier habilidad que no sea un ataque cortante»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Will expire upon attacking another target, moving, swapping an item, [waiting|Concept.Wait] or ending a [turn|Concept.Turn], or using any skill except a cutting attack)>"
-        es = ""
+        en = "<o:tag>Will expire upon attacking another target, moving, swapping an item, [waiting|Concept.Wait] or ending a [turn|Concept.Turn], or using any skill except a cutting attack<c:tag>"
+        es = "<o>Expira al atacar a otro objetivo, moverte, cambiar un objeto, [esperar|Concept.Wait] o terminar un [turno|Concept.Turn], o al usar cualquier habilidad que no sea un ataque cortante<c>"
     }
     // FILE: scripts\skills\perks\perk_rf_double_strike.nut
     // context: perk_rf_double_strike.::inherit().create.m.Description
@@ -17129,13 +16443,7 @@ local pairs = [
         es = "En lugar de luchar en una formación grande, este personaje se ha entrenado para luchar en pareja y obtiene bonificaciones mientras solo tenga un aliado cerca."
     }
     // context: perk_rf_dynamic_duo_abstract.::inherit().getTooltip.ret.push().text
-    {
-        // text = "Partner: " + this.m.PartnerSkill.getContainer().getActor().getName()
-        // DUDA: duplicado; convertido daría «Partner: <name:str>», ya traducido en el lote 0016 (rf_dynamic_duo_shuffle_skill)
-        mode = "pattern"
-        en = "Partner: <this.m.PartnerSkill.getContainer().getActor().getName()>"
-        es = ""
-    }
+    // en = "Partner: <this.m.PartnerSkill.getContainer().getActor().getName()>"  // mismo patrón que otro par de este corpus
     // context: perk_rf_dynamic_duo_abstract.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.MeleeSkillModifier, {AddSign = true}) + " [Melee Skill|Concept.MeleeSkill] this [turn|Concept.Turn] against:"),
@@ -17160,29 +16468,11 @@ local pairs = [
         es = "La confianza de este personaje en combate aumenta gracias al apoyo de los aliados adyacentes."
     }
     // context: perk_rf_entrenched.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Ranged Skill|Concept.RangeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Ranged Skill|Concept.RangeSkill]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Ranged Skill|Concept.RangeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Ranged Skill|Concept.RangeSkill]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_entrenched.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Ranged Defense|Concept.RangeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Ranged Defense|Concept.RangeDefense]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Ranged Defense|Concept.RangeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_entrenched.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_exploit_opening.nut
     // context: perk_rf_exploit_opening.::inherit().create.m.Description
     {
@@ -17243,29 +16533,11 @@ local pairs = [
         es = "<v> menos de daño recibido"
     }
     // context: perk_rf_feral_rage.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.RageStacks * this.m.PerStackBraveryModifier, {AddSign = true}) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackBraveryModifier, {AddSign=true})> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackBraveryModifier, {AddSign=true})> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_feral_rage.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.RageStacks * this.m.PerStackInitiativeModifier, {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackInitiativeModifier, {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackInitiativeModifier, {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_feral_rage.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.RageStacks * this.m.PerStackMeleeDefenseModifier, {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackMeleeDefenseModifier, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.RageStacks*this.m.PerStackMeleeDefenseModifier, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // en = "<actor:str_tag> gains rage!"
     // en base_es
     // FILE: scripts\skills\perks\perk_rf_flail_spinner.nut
@@ -17288,11 +16560,9 @@ local pairs = [
     }
     // context: perk_rf_fresh_and_furious.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Disabled until this character uses [$ $|Skill+recover_skill]"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Desactivada hasta que este personaje use [$ $|Skill+recover_skill]»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Disabled until this character uses [$ $|Skill+recover_skill])>"
-        es = ""
+        en = "<o:tag>Disabled until this character uses [$ $|Skill+recover_skill]<c:tag>"
+        es = "<o>Desactivada hasta que este personaje use [$ $|Skill+recover_skill]<c>"
     }
     // context: perk_rf_fresh_and_furious.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -17356,11 +16626,9 @@ local pairs = [
     }
     // context: perk_rf_hybridization.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(format("Has %s chance to hit due to [%s|Perk+%s]", ::MSU.Text.colorizeValue(rangedBonus, {AddSign = true, AddPercent = true}), this.m.Name, this.ClassName))
-        // DUDA: el enlace lleva capturas dentro ([<name:str>|Perk+<cls:word>]) y la comprobación de enlaces exige la misma clave literal en el es, que con capturas no se puede escribir. Propuesta: «Tiene un <v> de probabilidad de acertar gracias a [<name>|Perk+<cls>]»
         mode = "pattern"
-        en = "Has <::MSU.Text.colorizeValue(rangedBonus, {AddSign=true, AddPercent=true})> chance to hit due to [<this.m.Name>|Perk+<this.ClassName>]"
-        es = ""
+        en = "Has <v:val_tag> chance to hit due to [<name:str>|Perk+<cls:word>]"
+        es = "Tiene un <v> de probabilidad de acertar gracias a [<name:t>|Perk+<cls>]"
     }
     // FILE: scripts\skills\perks\perk_rf_iron_sights.nut
     // context: perk_rf_iron_sights.::inherit().isSkillValid.::MSU.isKindOf()
@@ -17393,11 +16661,9 @@ local pairs = [
     }
     // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("This character\'s Head Armor is too damaged")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «La armadura de cabeza de este personaje está demasiado dañada»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This character's Head Armor is too damaged)>"
-        es = ""
+        en = "<o:tag>This character's Head Armor is too damaged<c:tag>"
+        es = "<o>La armadura de cabeza de este personaje está demasiado dañada<c>"
     }
     // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text
     {
@@ -17408,11 +16674,9 @@ local pairs = [
     }
     // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("This character\'s Body Armor is too damaged")
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «La armadura corporal de este personaje está demasiado dañada»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This character's Body Armor is too damaged)>"
-        es = ""
+        en = "<o:tag>This character's Body Armor is too damaged<c:tag>"
+        es = "<o>La armadura corporal de este personaje está demasiado dañada<c>"
     }
     // FILE: scripts\skills\perks\perk_rf_mauler.nut
     // context: perk_rf_mauler.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
@@ -17528,11 +16792,9 @@ local pairs = [
     }
     // context: perk_rf_poise.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
-        // text = ::MSU.Text.colorNegative("This character\'s body and head armor are too heavy to gain any damage reduction from " + this.m.Name)
-        // DUDA: frase entera dentro del color con el nombre de la ventaja concatenado; el validador no admite <o:tag>...<name:str><c:tag>. Propuesta: «La armadura corporal y de cabeza de este personaje pesa demasiado para obtener reducción de daño de <name:t>»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any damage reduction from  + this.m.Name)>"
-        es = ""
+        en = "<o:tag>This character's body and head armor are too heavy to gain any damage reduction from <name:str>[/color]"
+        es = "<o>La armadura corporal y de cabeza de este personaje pesa demasiado para obtener reducción de daño de <name:t>[/color]"
     }
     // FILE: scripts\skills\perks\perk_rf_promised_potential.nut
     // context: perk_rf_promised_potential.::inherit().onUpdateLevel.actor.improveMood()
@@ -17568,11 +16830,9 @@ local pairs = [
     }
     // context: perk_rf_rebuke.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Requires a melee attack that exerts [Zone of Control|Concept.ZoneOfControl]"))
-        // DUDA: frase literal entera dentro del color; el validador no admite <o:tag>...<c:tag>. Propuesta: «Requiere un ataque cuerpo a cuerpo que ejerza [Zona de Control|Concept.ZoneOfControl]»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Requires a melee attack that exerts [Zone of Control|Concept.ZoneOfControl])>"
-        es = ""
+        en = "<o:tag>Requires a melee attack that exerts [Zone of Control|Concept.ZoneOfControl]<c:tag>"
+        es = "<o>Requiere un ataque cuerpo a cuerpo que ejerza [Zona de Control|Concept.ZoneOfControl]<c>"
     }
     // FILE: scripts\skills\perks\perk_rf_retribution.nut
     // context: perk_rf_retribution.::inherit().create.m.Description
@@ -17629,13 +16889,7 @@ local pairs = [
         es = "Al [esperar|Concept.Wait], recupera [Puntos de acción|Concept.ActionPoints] hasta tener <n> [Puntos de acción|Concept.ActionPoints] en total"
     }
     // context: perk_rf_second_wind.::inherit().onWaitTurn.::Tactical.EventLog.log()
-    {
-        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " recovers " + ::MSU.Text.colorPositive(recoveredActionPoints) + " Action Point(s)");
-        // DUDA: duplicado; convertido daría «<target:str_tag> recovers <ap:val_tag> Action Point(s)», ya traducido en el lote 0016 (rf_command_skill)
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> recovers <::MSU.Text.colorPositive(recoveredActionPoints)> Action Point(s)"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(actor)> recovers <::MSU.Text.colorPositive(recoveredActionPoints)> Action Point(s)"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_shield_sergeant.nut
     // context: perk_rf_shield_sergeant.::inherit().onCombatStarted.::Tactical.EventLog.log()
     {
@@ -17651,13 +16905,7 @@ local pairs = [
         es = "Este personaje se mueve más rápido que la mayoría."
     }
     // context: perk_rf_skirmisher.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + initBonus) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + initBonus)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + initBonus)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_skirmisher.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("[Initiative|Concept.Initiative] loss due to built [Fatigue|Concept.Fatigue] is reduced by " + ::MSU.Text.colorPositive("50%"))
@@ -17710,29 +16958,11 @@ local pairs = [
         es = "La destreza marcial de este personaje aumenta cuando lucha junto a aliados adyacentes."
     }
     // context: perk_rf_strength_in_numbers.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Skill|Concept.MeleeSkill]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_strength_in_numbers.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_strength_in_numbers.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + this.getResolveBonus()) + " [Resolve|Concept.Bravery]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Resolve|Concept.Bravery]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + this.getResolveBonus())> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + this.getResolveBonus())> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_survival_instinct.nut
     // context: perk_rf_survival_instinct.::inherit().create.m.Description
     {
@@ -17740,29 +16970,11 @@ local pairs = [
         es = "Los sentidos de este personaje se agudizan ante un peligro mortal."
     }
     // context: perk_rf_survival_instinct.::inherit().getName
-    {
-        // name += "(x" + this.m.HitStacks + " hits, x" + this.m.MissStacks + " misses)";
-        // DUDA: fragmento que se pega al nombre en getName(); Rosetta ve «nombre(x2 hits, x1 misses)» entero, sin par propio. Propuesta: «(x<h> golpes, x<m> fallos)»
-        mode = "pattern"
-        en = "(x<this.m.HitStacks> hits, x<this.m.MissStacks> misses)"
-        es = ""
-    }
+    // en = "(x<this.m.HitStacks> hits, x<this.m.MissStacks> misses)"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano con el nombre
     // context: perk_rf_survival_instinct.::inherit().getName
-    {
-        // name += "(x" + this.m.HitStacks + " hits)";
-        // DUDA: fragmento pegado al nombre, como el anterior. Propuesta: «(x<h> golpes)»
-        mode = "pattern"
-        en = "(x<this.m.HitStacks> hits)"
-        es = ""
-    }
+    // en = "(x<this.m.HitStacks> hits)"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano con el nombre
     // context: perk_rf_survival_instinct.::inherit().getName
-    {
-        // name += "(x" + this.m.MissStacks + " misses)";
-        // DUDA: fragmento pegado al nombre, como el anterior. Propuesta: «(x<m> fallos)»
-        mode = "pattern"
-        en = "(x<this.m.MissStacks> misses)"
-        es = ""
-    }
+    // en = "(x<this.m.MissStacks> misses)"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano con el nombre
     // FILE: scripts\skills\perks\perk_rf_sweeping_strikes.nut
     // context: perk_rf_sweeping_strikes.::inherit().create.m.Description
     {
@@ -17770,13 +16982,7 @@ local pairs = [
         es = "Este personaje blande su arma con amplios movimientos de barrido, lo que dificulta acercarse a él."
     }
     // context: perk_rf_sweeping_strikes.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.ReachBonus, {AddSign = true}) + " [Reach|Concept.Reach]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Reach|Concept.Reach]», ya traducido en el lote 0018
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.ReachBonus, {AddSign=true})> [Reach|Concept.Reach]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.ReachBonus, {AddSign=true})> [Reach|Concept.Reach]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_sweeping_strikes.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.ReachBonus, {AddSign = true}) + " [Reach|Concept.Reach] against attacks from:")
@@ -17818,21 +17024,9 @@ local pairs = [
         es = "Este personaje es excepcionalmente preciso con la espada y es capaz de golpear una y otra vez en los puntos más vulnerables. Este efecto se fortalece con cada [nivel|Concept.Level]."
     }
     // context: perk_rf_swordmaster_precise.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(skillModifier, {AddSign = true}) + " [Melee Skill|Concept.MeleeSkill]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Skill|Concept.MeleeSkill]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(skillModifier, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(skillModifier, {AddSign=true})> [Melee Skill|Concept.MeleeSkill]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_swordmaster_precise.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(defenseModifier, {AddSign = true}) + " [Melee Defense|Concept.MeleeDefense]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Melee Defense|Concept.MeleeDefense]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(defenseModifier, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(defenseModifier, {AddSign=true})> [Melee Defense|Concept.MeleeDefense]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_swordmaster_precise.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMult(1.0 + this.getDirectDamageModifier(), {AddSign = true}) + " damage ignoring armor")
@@ -17847,13 +17041,7 @@ local pairs = [
         es = "Este personaje saca partido de la ventaja de actuar primero en el curso de la batalla."
     }
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(initiativeBonus, {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(initiativeBonus, {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(initiativeBonus, {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.APBonusThisTurn, {AddSign = true}) + " [Action Point(s)|Concept.ActionPoints]")
@@ -17869,19 +17057,15 @@ local pairs = [
     }
     // context: perk_rf_tempo.::inherit().getTooltip.startString
     {
-        // local startString = this.m.RequiredWeaponType == null ? "Attacks" : ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType) + " attacks";
-        // DUDA: fragmento (startString) de las frases con colorizeMultWithText, que tampoco se pueden convertir. Propuesta: «Ataques de <type:t>»
         mode = "pattern"
-        en = "<::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType)> attacks"
-        es = ""
+        en = "<type:str> attacks"
+        es = "Ataques con <type:t>"
     }
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(startString + " build up " + ::MSU.Text.colorizeMultWithText(this.m.FatBonusThisTurn, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<start:t> acumulan un <v> más/menos de [Fatiga|Concept.Fatigue]»
         mode = "pattern"
-        en = "<startString> build up <::MSU.Text.colorizeMultWithText(this.m.FatBonusThisTurn, {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
+        en = "<who:str> build up <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "<who:t> acumulan un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -17889,21 +17073,9 @@ local pairs = [
         es = "La bonificación de [Iniciativa|Concept.Initiative] viene del [turno|Concept.Turn] anterior y expira tras usar una habilidad, al [esperar|Concept.Wait] o al terminar este [turno|Concept.Turn]"
     }
     // context: perk_rf_tempo.::inherit().getTooltip.nextTurnBonus.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.getAPModifier(), {AddSign = true}) + " [Action Points|Concept.ActionPoints]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Action Points|Concept.ActionPoints]», ya traducido en el lote 0018
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getAPModifier(), {AddSign=true})> [Action Points|Concept.ActionPoints]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getAPModifier(), {AddSign=true})> [Action Points|Concept.ActionPoints]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_tempo.::inherit().getTooltip.nextTurnBonus.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(startString + " build up " + ::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<start:t> acumulan un <v> más/menos de [Fatiga|Concept.Fatigue]»
-        mode = "pattern"
-        en = "<startString> build up <::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
-    }
+    // en = "<startString> build up <::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "In the next [turn|Concept.Turn]:"
@@ -17921,21 +17093,9 @@ local pairs = [
     // en = "<name:str> (x<n:int>)"
     // en base_es
     // context: perk_rf_the_rush_of_battle.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+" + bonus) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(+ + bonus)> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(+ + bonus)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_the_rush_of_battle.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Skills build up " + ::MSU.Text.colorPositive(bonus + "%") + " less [Fatigue|Concept.Fatigue]")
-        // DUDA: duplicado; convertido daría «Skills build up <v:val_tag> less [Fatigue|Concept.Fatigue]», ya traducido en el lote 0018 (perk_rf_decisive)
-        mode = "pattern"
-        en = "Skills build up <::MSU.Text.colorPositive(bonus + %)> less [Fatigue|Concept.Fatigue]"
-        es = ""
-    }
+    // en = "Skills build up <::MSU.Text.colorPositive(bonus + %)> less [Fatigue|Concept.Fatigue]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_the_rush_of_battle.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Will lose " + ::MSU.Text.colorNegative(stacksToLose) + " stack(s) at the end of this [turn|Concept.Turn]")
@@ -17956,21 +17116,9 @@ local pairs = [
         es = "Este personaje es como una roca que rueda cuesta abajo. ¡Imparable!"
     }
     // context: perk_rf_unstoppable.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.getAPBonus(), {AddSign = true}) + " [Action Points|Concept.ActionPoints]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Action Points|Concept.ActionPoints]», ya traducido en el lote 0018
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getAPBonus(), {AddSign=true})> [Action Points|Concept.ActionPoints]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getAPBonus(), {AddSign=true})> [Action Points|Concept.ActionPoints]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_unstoppable.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.getInitiativeBonus(), {AddSign = true}) + " [Initiative|Concept.Initiative]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Initiative|Concept.Initiative]», ya traducido en el lote 0017
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.getInitiativeBonus(), {AddSign=true})> [Initiative|Concept.Initiative]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.getInitiativeBonus(), {AddSign=true})> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_unstoppable.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Will expire upon using [Wait|Concept.Wait] or [$ $|Skill+recover_skill] or getting [$ $|Skill+stunned_effect], rooted, or [$ $|Skill+staggered_effect] or ending the [turn|Concept.Turn] with more than " + ::Math.floor(this.getContainer().getActor().getActionPointsMax() / 2) + " [Action Points|Concept.ActionPoints] remaining")
@@ -17993,11 +17141,9 @@ local pairs = [
     }
     // context: perk_rf_vanquisher.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("The next skill used costs " + ::MSU.Text.colorPositive("half") + " [Action Points|Concept.ActionPoints]")
-        // DUDA: palabra literal dentro del color; el validador no admite <o:tag>half<c:tag>. Propuesta: «La siguiente habilidad que uses cuesta la <o>mitad<c> de [Puntos de acción|Concept.ActionPoints]»
         mode = "pattern"
-        en = "The next skill used costs <::MSU.Text.colorPositive(half)> [Action Points|Concept.ActionPoints]"
-        es = ""
+        en = "The next skill used costs <o:tag>half<c:tag> [Action Points|Concept.ActionPoints]"
+        es = "La siguiente habilidad que uses cuesta la <o>mitad<c> de [Puntos de acción|Concept.ActionPoints]"
     }
     // context: perk_rf_vanquisher.::inherit().getTooltip.ret.push().text
     {
@@ -18011,13 +17157,7 @@ local pairs = [
         es = "Este personaje inflige cada vez más daño a medida que mueren aliados cerca de él."
     }
     // context: perk_rf_vengeful_spite.::inherit().getTooltip.ret.push().text
-    {
-        // text = ::MSU.Text.colorPositive(this.getBonus() + "%") + " more damage dealt"
-        // DUDA: duplicado; convertido daría «<v:val_tag> more damage dealt», ya traducido en el lote 0018 (rf_retribution_effect)
-        mode = "pattern"
-        en = "<::MSU.Text.colorPositive(this.getBonus() + %)> more damage dealt"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorPositive(this.getBonus() + %)> more damage dealt"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_vigilant.nut
     // context: perk_rf_vigilant.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
     {
@@ -18025,13 +17165,7 @@ local pairs = [
         es = "Este personaje tiene la vista aguda y los movimientos aún más. Obtiene parte de los [Puntos de acción|Concept.ActionPoints] que no gastó en el [turno|Concept.Turn] anterior."
     }
     // context: perk_rf_vigilant.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.CurrBonus, {AddSign = true}) + " [Action Points|Concept.ActionPoints]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Action Points|Concept.ActionPoints]», ya traducido en el lote 0018
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.CurrBonus, {AddSign=true})> [Action Points|Concept.ActionPoints]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.CurrBonus, {AddSign=true})> [Action Points|Concept.ActionPoints]"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_vigorous_assault.nut
     // context: perk_rf_vigorous_assault.::inherit().create.m.Description
     {
@@ -18047,11 +17181,9 @@ local pairs = [
     }
     // context: perk_rf_vigorous_assault.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString("The next attack builds up " + ::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «El siguiente ataque acumula un <v> más/menos de [Fatiga|Concept.Fatigue]»
         mode = "pattern"
-        en = "The next attack builds up <::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
+        en = "The next attack builds up <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "El siguiente ataque acumula un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // context: perk_rf_vigorous_assault.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -18071,13 +17203,7 @@ local pairs = [
         es = "Los ataques de este personaje son como un torbellino, lo que hace muy peligroso estar cerca de él."
     }
     // context: perk_rf_whirling_death.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(this.m.Stacks, {AddSign = true}) + " [Reach|Concept.Reach]")
-        // DUDA: duplicado; convertido daría «<v:val_tag> [Reach|Concept.Reach]», ya traducido en el lote 0018
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeValue(this.m.Stacks, {AddSign=true})> [Reach|Concept.Reach]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeValue(this.m.Stacks, {AddSign=true})> [Reach|Concept.Reach]"  // mismo patrón que otro par de este corpus
     // context: perk_rf_whirling_death.::inherit().getTooltip.ret.push().text
     {
         en = "Will expire upon swapping your weapon!"
@@ -18088,18 +17214,11 @@ local pairs = [
     // FILE: scripts\skills\racial\rf_draugr_racial.nut
     // context: rf_draugr_racial.::inherit().create.m.Description
     {
-        // DUDA: «Barrowkin» como criatura no está en el glosario (la DUDA 3 del glosario sigue abierta). Propuesta: «Este personaje es un morador de los túmulos.»
         en = "This character is a Barrowkin."
-        es = ""
+        es = "Este personaje es un Barrowkin."
     }
     // context: rf_draugr_racial.::inherit().getTooltip.ret.push().text
-    {
-        // text = ::MSU.Text.colorizeMultWithText(this.m.DamageMult_Burning, {InvertColor = true}) + " burning damage received"
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de daño por fuego recibido»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.DamageMult_Burning, {InvertColor=true})> burning damage received"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.DamageMult_Burning, {InvertColor=true})> burning damage received"  // mismo patrón que otro par de este corpus
     // context: rf_draugr_racial.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Receive " + ::MSU.Text.colorizePct(this.m.DamageReductionPerMoraleState) + " less melee damage per [morale|Concept.Morale] state the attacker is below Steady")
@@ -18204,13 +17323,7 @@ local pairs = [
     // context: rf_direct_damage_limiter.::inherit().onQueryTooltip.entry.text.find()
     // en = "<entry.text.find(of which)!=null&&entry.text.find(can ignore armor)!=null>"  // expresión de código que el extractor tomó por texto; busca subcadenas, no se muestra
     // context: rf_direct_damage_limiter.::inherit().onQueryTooltip
-    {
-        // entry.text += ", with a " + ::MSU.Text.colorPositive(this.m.FullArmorIgnoreChance + "%") + " chance of completely ignoring armor";
-        // DUDA: fragmento que se pega a la línea de daño vanilla; las frases completas ya las cubren los patrones escritos a mano al final del corpus («Inflicts <dmin:int_tag> - ... with a <c:val_tag> chance of completely ignoring armor»)
-        mode = "pattern"
-        en = ", with a <::MSU.Text.colorPositive(this.m.FullArmorIgnoreChance + %)> chance of completely ignoring armor"
-        es = ""
-    }
+    // en = ", with a <::MSU.Text.colorPositive(this.m.FullArmorIgnoreChance + %)> chance of completely ignoring armor"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de la línea de daño
     // FILE: scripts\skills\special\rf_free_dagger_swap.nut
     // context: rf_free_dagger_swap.::inherit().getItemActionCost.::MSU.isKindOf()
     // en = "<::MSU.isKindOf(item, , , weapon)&&item.isWeaponType(::Const.Items.WeaponType.Dagger, true, true)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
@@ -18239,20 +17352,12 @@ local pairs = [
         es = "Este personaje tiene las vergüenzas totalmente al aire, lo que lo pone en una situación bastante incómoda."
     }
     // context: rf_naked.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BraveryMult) + " [Resolve|Concept.Bravery]" + (::Tactical.isActive() ? "" : " during battle"))
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Resolución|Concept.Bravery]»
-        mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BraveryMult)> [Resolve|Concept.Bravery]"
-        es = ""
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BraveryMult)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // context: rf_naked.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
-        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeMultWithText(this.m.BraveryMult) + " [Resolve|Concept.Bravery]" + (::Tactical.isActive() ? "" : " during battle"))
-        // DUDA: colorizeMultWithText («more»/«less» en inglés fuera del color). Propuesta: «<v> más/menos de [Resolución|Concept.Bravery] en combate»
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.BraveryMult)> [Resolve|Concept.Bravery] during battle"
-        es = ""
+        en = "<v:val_tag> more [Resolve|Concept.Bravery] during battle"
+        es = "<v> más de [Resolución|Concept.Bravery] durante el combate"
     }
     // context: rf_naked.::inherit().getTooltip.ret.push().text
     {
@@ -18314,11 +17419,7 @@ local pairs = [
     }
     // FILE: scripts\skills\special\rf_reach.nut
     // context: rf_reach.::inherit().getName
-    {
-        // DUDA: fragmento que se pega al nombre en getName(); Rosetta ve «Reach (Irrelevant)» entero, sin par propio. Propuesta: « (Irrelevante)»
-        en = " (Irrelevant)"
-        es = ""
-    }
+    // en = " (Irrelevant)"  // trozo que solo se ve dentro de otra frase; lo cubre el par a mano «Reach (Irrelevant)»
     // context: rf_reach.::inherit().getTooltip.ret.push().text
     {
         // text = "Current Reach: " + this.getContainer().getActor().getCurrentProperties().getReach()
@@ -18348,11 +17449,9 @@ local pairs = [
     // FILE: scripts\skills\special\rf_undead_injury_receiver.nut
     // context: rf_undead_injury_receiver.::inherit().onQueryTooltip.entry.text.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // entry.text = ::Reforged.Mod.Tooltips.parseString(format("%s [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]", ::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text = ["higher", "lower"]})))
-        // DUDA: colorizeMultWithText con «higher»/«lower» en inglés fuera del color. Propuesta: «[Umbral|Concept.InjuryThreshold] un <v> más alto/bajo para recibir [lesiones|Concept.InjuryTemporary]»
         mode = "pattern"
-        en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
-        es = ""
+        en = "<v:val_tag> higher [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
+        es = "[Umbral|Concept.InjuryThreshold] <v> más alto para recibir [lesiones|Concept.InjuryTemporary]"
     }
     // FILE: (a mano) coletillas que Reforged pega a textos del base; Rosetta ve el texto compuesto
     // mod_reforged/hooks/scenarios/world/beast_hunters_scenario.nut: create() suma una línea a la descripción
@@ -18410,6 +17509,185 @@ local pairs = [
         mode = "pattern"
         en = "You were there <when:str> and noticed"
         es = "Estuviste allí <when:t> y viste"
+    }
+    // FILE: (a mano) textos que Rosetta ve compuestos o que entran en parseString
+    {
+        en = "Has a [reach|Concept.Reach] of "
+        es = "Tiene una [envergadura|Concept.Reach] de "
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> lower [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
+        es = "[Umbral|Concept.InjuryThreshold] <v> más bajo para recibir [lesiones|Concept.InjuryTemporary]"
+    }
+    {
+        en = "[Ignore when attacking|Concept.ReachIgnoreOffensive]: "
+        es = "[Ignorar al atacar|Concept.ReachIgnoreOffensive]: "
+    }
+    {
+        en = "[Ignore when defending|Concept.ReachIgnoreDefensive]: "
+        es = "[Ignorar al defender|Concept.ReachIgnoreDefensive]: "
+    }
+    {
+        en = " [Action Points|Concept.ActionPoints] per tile"
+        es = " [Puntos de acción|Concept.ActionPoints] por casilla"
+    }
+    {
+        mode = "pattern"
+        en = "Wait Round (<keys:str>)"
+        es = "Esperar ronda (<keys>)"
+    }
+    {
+        mode = "pattern"
+        en = "<user:str_tag> uses Command on <target:str_tag>"
+        es = "<user> usa Mando sobre <target>"
+    }
+    {
+        en = "Reach (Irrelevant)"
+        es = "Envergadura (Irrelevante)"
+    }
+    {
+        mode = "pattern"
+        en = "<name:str>(x<h:int> hits, x<m:int> misses)"
+        es = "<name:t>(x<h> golpes, x<m> fallos)"
+    }
+    {
+        mode = "pattern"
+        en = "<name:str>(x<h:int> hits)"
+        es = "<name:t>(x<h> golpes)"
+    }
+    {
+        mode = "pattern"
+        en = "<name:str>(x<m:int> misses)"
+        es = "<name:t>(x<m> fallos)"
+    }
+    {
+        mode = "pattern"
+        en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v:val_tag> more damage on a such a hit"
+        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar en la cabeza y causa un <v> más de daño con ese golpe"
+    }
+    {
+        mode = "pattern"
+        en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v:val_tag> less damage on a such a hit"
+        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar en la cabeza y causa un <v> menos de daño con ese golpe"
+    }
+    {
+        mode = "pattern"
+        en = "The next melee attack has a <c:val_tag> chance to hit the head and deals <v:val_tag> more damage on a such a hit"
+        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar en la cabeza y causa un <v> más de daño con ese golpe"
+    }
+    {
+        mode = "pattern"
+        en = "The next melee attack has a <c:val_tag> chance to hit the head and deals <v:val_tag> less damage on a such a hit"
+        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar en la cabeza y causa un <v> menos de daño con ese golpe"
+    }
+    {
+        en = "Costs +0 [Action Points|Concept.ActionPoints] and builds +0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta +0 [Puntos de acción|Concept.ActionPoints] y acumula +0 de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs +0 [Action Points|Concept.ActionPoints] and builds <fat:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta +0 [Puntos de acción|Concept.ActionPoints] y acumula <fat> de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs <ap:val_tag> [Action Points|Concept.ActionPoints] and builds +0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta <ap> [Puntos de acción|Concept.ActionPoints] y acumula +0 de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs <ap:val_tag> [Action Points|Concept.ActionPoints] and builds <fat:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta <ap> [Puntos de acción|Concept.ActionPoints] y acumula <fat> de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        en = "Costs +0 [Action Point(s)|Concept.ActionPoints] and builds +0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta +0 [Punto(s) de acción|Concept.ActionPoints] y acumula +0 de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs +0 [Action Point(s)|Concept.ActionPoints] and builds <fat:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta +0 [Punto(s) de acción|Concept.ActionPoints] y acumula <fat> de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs <ap:val_tag> [Action Point(s)|Concept.ActionPoints] and builds +0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta <ap> [Punto(s) de acción|Concept.ActionPoints] y acumula +0 de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "Costs <ap:val_tag> [Action Point(s)|Concept.ActionPoints] and builds <fat:val_tag> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
+        es = "Cuesta <ap> [Punto(s) de acción|Concept.ActionPoints] y acumula <fat> de [Fatiga|Concept.Fatigue] respecto al coste de movimiento de la casilla de partida"
+    }
+    {
+        mode = "pattern"
+        en = "<c:val_tag> chance to hit head for <v:val_tag> less damage"
+        es = "<c> de probabilidad de acertar en la cabeza con un <v> menos de daño"
+    }
+    {
+        mode = "pattern"
+        en = "Deal <v:val_tag> less damage per [morale|Concept.Morale] state below Confident"
+        es = "Causa un <v> menos de daño por cada nivel de [moral|Concept.Morale] por debajo de Confiado"
+    }
+    {
+        mode = "pattern"
+        en = "Deal <v:val_tag> less damage"
+        es = "Causa un <v> menos de daño"
+    }
+    {
+        mode = "pattern"
+        en = "Affected enemies deal <v:val_tag> less damage for each morale state below [Confident|Concept.Morale]"
+        es = "Los enemigos afectados causan un <v> menos de daño por cada nivel de moral por debajo de [Confiado|Concept.Morale]"
+    }
+    {
+        mode = "pattern"
+        en = "Build <v:val_tag> less [Fatigue|Concept.Fatigue]"
+        es = "Acumulas un <v> menos de [Fatiga|Concept.Fatigue]"
+    }
+    {
+        mode = "pattern"
+        en = "When used at a distance of <n:int> or fewer tiles the target must spend <v:val_tag> less [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]"
+        es = "Si se usa a <n> casillas o menos, el objetivo tiene que gastar un <v> menos de [Puntos de acción|Concept.ActionPoints] para [$ $|Skill+break_free_skill]"
+    }
+    {
+        mode = "pattern"
+        en = "<who:str> build up <v:val_tag> less [Fatigue|Concept.Fatigue]"
+        es = "<who:t> acumulan un <v> menos de [Fatiga|Concept.Fatigue]"
+    }
+    {
+        mode = "pattern"
+        en = "The next attack builds up <v:val_tag> less [Fatigue|Concept.Fatigue]"
+        es = "El siguiente ataque acumula un <v> menos de [Fatiga|Concept.Fatigue]"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Melee Defense|Concept.MeleeDefense]"
+        es = "<v> menos de [Defensa cuerpo a cuerpo|Concept.MeleeDefense]"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Ranged Defense|Concept.RangeDefense]"
+        es = "<v> menos de [Defensa a distancia|Concept.RangeDefense]"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Resolve|Concept.Bravery]"
+        es = "<v> menos de [Resolución|Concept.Bravery]"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Injury Threshold|Concept.InjuryThreshold]"
+        es = "<v> menos de [Umbral de lesiones|Concept.InjuryThreshold]"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Fatigue|Concept.Fatigue] built per tile traveled"
+        es = "<v> menos de [Fatiga|Concept.Fatigue] acumulada por casilla recorrida"
+    }
+    {
+        mode = "pattern"
+        en = "<v:val_tag> less [Resolve|Concept.Bravery] during battle"
+        es = "<v> menos de [Resolución|Concept.Bravery] durante el combate"
     }
 ]
 ::Rosetta.add(rosetta, pairs);
