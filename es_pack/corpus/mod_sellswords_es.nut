@@ -56,7 +56,7 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "Philip of Swabia"
-        es = "Philip de Suabia"
+        es = "Felipe de Suabia"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -71,7 +71,7 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "René of Anjou"
-        es = "René de Anjou"
+        es = "Renato de Anjou"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -81,7 +81,7 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "Guy of Lusignan"
-        es = "Guy de Lusignan"
+        es = "Guido de Lusignan"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -116,12 +116,12 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "Charles of Anjou"
-        es = "Charles de Anjou"
+        es = "Carlos de Anjou"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "Stephen of Blois"
-        es = "Stephen de Blois"
+        es = "Esteban de Blois"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -131,7 +131,7 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "Fulk IV of Anjou"
-        es = "Fulk IV de Anjou"
+        es = "Fulco IV de Anjou"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -201,7 +201,7 @@ local pairs = [
     // context: ::Const.Strings.crSellsword_EliteNames
     {
         en = "William of Ypres"
-        es = "William de Ypres"
+        es = "Guillermo de Ypres"
     }
     // context: ::Const.Strings.crSellsword_EliteNames
     {
@@ -782,7 +782,7 @@ local pairs = [
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
         en = "the White"
-        es = "la Blanca"
+        es = "el Blanco"
     }
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
@@ -2102,7 +2102,7 @@ local pairs = [
     // context: ::Const.World.Spawn.Troops.crKnightcommander.TitleList
     {
         en = "The Knight Commander"
-        es = "El Caballero comandante"
+        es = "el Caballero comandante"
     }
     // context: ::Const.World.Spawn.Troops.DryadBoss.NameList
     {
@@ -4606,7 +4606,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.crmeleeskill
     {
         en = "\nConfound your foes with deceptive strikes.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When attacking a target, you follow-up with a quick attack that deals [color=%positive%]20%[/color] total damage of the initial attack.\n"
-        es = "\nConfunde a tus enemigos con golpes engañosos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al atacar a un objetivo, lo rematas con un ataque rápido que inflige el [color=%positive%]20%[/color] del daño total del ataque inicial.\n"
+        es = "\nConfunde a tus enemigos con golpes engañosos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al atacar a un objetivo, lo sigues con un ataque rápido que inflige el [color=%positive%]20%[/color] del daño total del ataque inicial.\n"
     }
     // context: ::Const.Strings.PerkName.crrangedskill
     {
@@ -4992,7 +4992,7 @@ local pairs = [
     // context: ::Const.Perks.SpecialTrees.addSpecialPerk()
     {
         en = "Experience in street fighting made him very skilled in grappling."
-        es = "Su experiencia en peleas callejeras lo volvió muy hábil en la lucha cuerpo a cuerpo."
+        es = "Su experiencia en peleas callejeras lo volvió muy hábil en los agarres."
     }
     // FILE: mod_sellswords\config\z_spawnlist_chiruunit.nut
     // context: ::Const.World.Spawn.Noblewithbaron.Name
@@ -5930,7 +5930,7 @@ local pairs = [
     // context: sergeant_badge_item.q.getTooltip.ret.push().text
     {
         en = "[color=%positive%]+1[/color] Resolve per ally wearing a militia armband or sergeant's sash."
-        es = "[color=%positive%]+1[/color] de Resolución por cada aliado que lleve un brazalete de miliciano o una banda de sargento."
+        es = "[color=%positive%]+1[/color] de Resolución por cada aliado que lleve un brazalete de la milicia o una banda de sargento."
     }
     // context: sergeant_badge_item.q.getTooltip.ret.push().text
     {
@@ -6725,7 +6725,7 @@ local pairs = [
         // return "This character is bleeding slowly from multiple recent deep grazes [color=%negative%]" + this.m.Damage + "[/color] hitpoints each turn for [color=%negative%]" + this.m.TurnsLeft + "[/color] more turn(s).";
         mode = "pattern"
         en = "This character is bleeding slowly from multiple recent deep grazes [color=%negative%]<damage:int>[/color] hitpoints each turn for [color=%negative%]<turns:int>[/color] more turn(s)."
-        es = "Este personaje sangra lentamente por varios rasguños profundos recientes: [color=%negative%]<damage>[/color] Puntos de vida cada turno durante [color=%negative%]<turns>[/color] turno(s) más."
+        es = "Este personaje sangra lentamente por varias rozaduras profundas recientes: [color=%negative%]<damage>[/color] Puntos de vida cada turno durante [color=%negative%]<turns>[/color] turno(s) más."
     }
     // FILE: mod_sellswords\hooks\skills\effects\dazed_effect.nut
     // en = "<actor:str_tag> shook off being dazed thanks to his unnatural physiology"
@@ -7113,7 +7113,7 @@ local pairs = [
     // context: legend_stollwurm_blood_effect.q.getTooltip.text
     {
         en = "This character's blood burns with acid, damaging adjacent attackers whenever they deal hitpoint damage or receive hitpoint damage."
-        es = "La sangre de este personaje arde con Ácido, dañando a los atacantes adyacentes cada vez que infligen o reciben daño a los Puntos de vida."
+        es = "La sangre de este personaje arde con ácido, dañando a los atacantes adyacentes cada vez que infligen o reciben daño a los Puntos de vida."
     }
     // FILE: mod_sellswords\hooks\skills\effects\legend_wine_tipsy_effect.nut
     // context: legend_wine_tipsy_effect.q.getDescription
@@ -7169,7 +7169,7 @@ local pairs = [
     // context: lindwurm_potion_effect.q.getTooltip.ret.push().text
     {
         en = "This character's blood burns with acid, damaging adjacent attackers whenever they deal hitpoint damage."
-        es = "La sangre de este personaje arde con Ácido, dañando a los atacantes adyacentes cada vez que infligen daño a los Puntos de vida."
+        es = "La sangre de este personaje arde con ácido, dañando a los atacantes adyacentes cada vez que infligen daño a los Puntos de vida."
     }
     // context: lindwurm_potion_effect.q.getTooltip.ret.push().text
     {
@@ -7872,7 +7872,7 @@ local pairs = [
     // context: ::Mod_Sellswords.HooksMod.queue().settingSellswordsEnable.page.addEnumSetting()
     {
         en = "Enabled - there will be roaming groups of hostile Sellsword companies,\n\nEnabled until destroyed - there will be roaming groups of hostile Sellsword companies, but these parties will stop spawning once you defeat the Legendary Company Tower location,\n\nDisabled - standard non-hostile mercenary parties will spawn."
-        es = "Enabled: habrá grupos itinerantes de compañías de Mercenarios hostiles.\n\nEnabled until destroyed: habrá grupos itinerantes de compañías de Mercenarios hostiles, pero dejarán de aparecer en cuanto derrotes el lugar legendario de la Torre de la Compañía.\n\nDisabled: aparecerán los grupos de mercenarios normales, que no son hostiles."
+        es = "Activado: habrá grupos itinerantes de compañías de Mercenarios hostiles.\n\nActivado hasta su destrucción: habrá grupos itinerantes de compañías de Mercenarios hostiles, pero dejarán de aparecer en cuanto derrotes el lugar legendario de la Torre de la Compañía.\n\nDesactivado: aparecerán los grupos de mercenarios normales, que no son hostiles."
     }
     // context: ::Mod_Sellswords.HooksMod.queue().settingSellswordStrengthMultiplier.page.addRangeSetting()
     {
@@ -7941,7 +7941,7 @@ local pairs = [
     // context: ::Mod_Sellswords.HooksMod.queue().settingSellswordsPerk.page.addEnumSetting()
     {
         en = "Choose a company perk to be added when you recruit a bro for the Sellswords Scenario.\n\nStudent by default."
-        es = "Elige la ventaja de compañía que obtendrá cada hermano que reclutes en el origen Mercenarios.\n\nPor defecto, Student."
+        es = "Elige la ventaja de compañía que obtendrá cada hermano que reclutes en el origen Mercenarios.\n\nPor defecto, Estudiante."
     }
     // FILE: scripts\ai\tactical\behaviors\ai_spawn_ghost_fragment.nut
     // context: ai_spawn_ghost_fragment.::inherit().onExecute.fragment.setName()
@@ -8044,7 +8044,7 @@ local pairs = [
     // context: destroy_rebellions_contract.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_22.png[/img]{The fighting is over and the men idle in a welcome respite. %employer% will be waiting for you back in town. | With the battle over, you survey the corpses littering the field. It is a gruesome sight, yet for some reason, it fills you with joy. The ghastly hills of dead only remind you of the bastards you've yet to rid this horrid world of. People like %employer% should come and see it, but he won't, so you'll have to go and see him instead. | Flesh and bone are scattered across the field, hardly discernible from one owner to the next. Black buzzards cycle overhead, halos of chevron shadows rippling over the dead, the birds waiting for the mourners to clear out. %randombrother% comes to your side and asks if they should start the return trip to %employer%. You leave the sight of the battlefield behind and nod. | A peaceful sort of ruin is made of the dead. Like it was their natural state, stiffened and at a permanent loss, and their whole life was but a fleeting fit of an accident finally come to an end. %randombrother% comes up and asks if you're alright. You're not sure, to be honest, and simply answer that it is time to go see %employer%. | Misshapen men and crooked corpses litter the ground, for battle gives the dead no sovereignty over how one comes to a final rest. The bodiless heads look at most peace, for in battle no man or beast has time to truly hack a neck away, it only comes by the quickest and sharpest of blade swings. A part of you hopes to go with such instant finality, but another part hopes you get the chance to take your killer down with you.\n\n %randombrother% comes to your side and asks for orders. You turn away from the field and tell the %companyname% to get ready to return to %employer%.}"
-        es = "[img]gfx/ui/events/event_22.png[/img]{La lucha ha terminado y los hombres pueden descansar tomándose un merecido respiro. %employer% te estará esperando de vuelta en el pueblo. | Con la batalla terminada, observas los cadáveres esparcidos por el campo. Es una vista espeluznante, pero por alguna razón te llena de alegría. Las colinas macabras de muertos solo te recuerdan a todos los cabrones de los que aún tienes que librar a este mundo horroroso. Gente como %employer% debería venir a verlo, pero no lo hará, así que tendrás que ir a verlo tú. | Carne y huesos esparcidos por el campo, apenas distinguibles de un dueño a otro. Buitres negros acechan en círculos sobre sus cabezas, halos de sombras ondulantes sobre los muertos, las aves esperando a que los dolientes se retiren. %randombrother% se acerca a tu lado y pregunta si deberían comenzar el viaje de regreso a %employer%. Dejas atrás la vista del campo de batalla y asientes. | Los muertos componen una especie de ruina apacible. Como si ese fuera su estado natural, rígidos y perdidos para siempre, y toda su vida no fuera más que una chispa fugaz de un accidente que finalmente llega a su fin. %randombrother% se acerca y pregunta si estás bien. A decir verdad, no estás seguro, y simplemente respondes que es hora de ir a ver a %employer%. | Hombres deformes y cadáveres retorcidos inundan el suelo, ya que la batalla no concede a los muertos soberanía sobre cómo se llega a un descanso final. Las cabezas sin cuerpo son las que más en paz parecen, porque en la batalla ningún hombre o bestia tiene tiempo de cortar un cuello de verdad, solo se logra con los movimientos más rápidos y afilados de la hoja. Parte de ti espera irse con esa misma finalidad instantánea, pero otra parte espera tener la oportunidad de llevarte a tu asesino contigo.\n\n %randombrother% se acerca a tu lado y pregunta por órdenes. Te alejas del campo y le dices a %companyname% que se prepare para regresar con %employer%.}"
+        es = "[img]gfx/ui/events/event_22.png[/img]{La lucha ha terminado y los hombres pueden descansar tomándose un merecido respiro. %employer% te estará esperando de vuelta en el pueblo. | Con la batalla terminada, observas los cadáveres esparcidos por el campo. Es una vista espeluznante, pero por alguna razón te llena de alegría. Las colinas macabras de muertos solo te recuerdan a todos los cabrones de los que aún tienes que librar a este mundo horroroso. Gente como %employer% debería venir a verlo, pero no lo hará, así que tendrás que ir a verlo tú. | Carne y huesos esparcidos por el campo, apenas distinguibles de un dueño a otro. Buitres negros acechan en círculos sobre sus cabezas, halos de sombras ondulantes sobre los muertos, las aves esperando a que los dolientes se retiren. %randombrother% se acerca a tu lado y pregunta si deberían comenzar el viaje de regreso a %employer%. Dejas atrás la vista del campo de batalla y asientes. | Los muertos componen una especie de ruina apacible. Como si ese fuera su estado natural, rígidos y perdidos para siempre, y toda su vida no fuera más que una chispa fugaz de un accidente que finalmente llega a su fin. %randombrother% se acerca y pregunta si estás bien. A decir verdad, no estás seguro, y simplemente respondes que es hora de ir a ver a %employer%. | Hombres deformes y cadáveres retorcidos inundan el suelo, ya que la batalla no concede a los muertos soberanía sobre cómo se llega a un descanso final. Las cabezas sin cuerpo son las que más en paz parecen, porque en la batalla ningún hombre o bestia tiene tiempo de cortar un cuello de verdad, solo se logra con los movimientos más rápidos y afilados de la hoja. Parte de ti espera irse con ese mismo final instantáneo, pero otra parte espera tener la oportunidad de llevarte a tu asesino contigo.\n\n %randombrother% se acerca a tu lado y pregunta por órdenes. Te alejas del campo y le dices a %companyname% que se prepare para regresar con %employer%.}"
     }
     // en = "We head back to the townhall!"
     // en base_es
@@ -9276,7 +9276,7 @@ local pairs = [
     // context: legend_tournament_enter_event.create.m.Screens.push().Options.Text
     {
         en = "An unhold"
-        es = "Un unhold"
+        es = "Un trol"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Options.Text
     {
@@ -9539,7 +9539,7 @@ local pairs = [
     // context: ssu_dryad_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_128.png[/img]For countless generations, the Heartwoods have stood as a haven of untamed nature, protected by the Dryads who dwell within its ancient groves. But the peace of the forest is under siege. Human settlements spread like wildfire, their axes and torches cutting deeper into the heart of the woodland with each passing day. Sacred trees are felled to fuel their forges, and once-pristine streams are polluted by their heedless ways.\n\nThe Dryads have long held their wrath in check, hoping that humans would come to respect the natural order. But patience has given way to fury. The forest stirs, and its guardians rise with it. Warriors from a time long past—each Dryad prepares to defend their ancestral home from the encroaching invaders.\n\nThis is no longer a time for silent protection. The balance of the land has been shattered, and the Dryads will no longer allow the desecration of their sacred home. The invaders will be driven back, their settlements reduced to ruins, and the forest will be restored to its former glory. With the ancient power of nature at their command, the Dryads will fight to reclaim what is rightfully theirs."
-        es = "[img]gfx/ui/events/event_128.png[/img]Durante incontables generaciones, los Bosques del Duramen han sido un refugio de naturaleza indómita, protegido por las dríadas que habitan sus arboledas ancestrales. Pero la paz del bosque está sitiada. Los asentamientos humanos se extienden como un incendio, y sus hachas y antorchas se adentran cada día más en el corazón del bosque. Los árboles sagrados caen para alimentar sus forjas, y los arroyos, antes prístinos, se contaminan con su desidia.\n\nDurante mucho tiempo, las dríadas han contenido su ira con la esperanza de que los humanos llegaran a respetar el orden natural. Pero la paciencia ha dado paso a la furia. El bosque se agita, y sus guardianes se alzan con él. Guerreros de un tiempo muy lejano: cada dríada se prepara para defender su hogar ancestral de los invasores que avanzan.\n\nYa no es tiempo de proteger en silencio. El equilibrio de la tierra se ha roto, y las dríadas no seguirán permitiendo la profanación de su hogar sagrado. Los invasores serán rechazados, sus asentamientos quedarán reducidos a ruinas, y el bosque recuperará su antigua gloria. Con el poder ancestral de la naturaleza a su mando, las dríadas lucharán por recuperar lo que por derecho les pertenece."
+        es = "[img]gfx/ui/events/event_128.png[/img]Durante incontables generaciones, los bosques de duramen han sido un refugio de naturaleza indómita, protegido por las dríadas que habitan sus arboledas ancestrales. Pero la paz del bosque está sitiada. Los asentamientos humanos se extienden como un incendio, y sus hachas y antorchas se adentran cada día más en el corazón del bosque. Los árboles sagrados caen para alimentar sus forjas, y los arroyos, antes prístinos, se contaminan con su desidia.\n\nDurante mucho tiempo, las dríadas han contenido su ira con la esperanza de que los humanos llegaran a respetar el orden natural. Pero la paciencia ha dado paso a la furia. El bosque se agita, y sus guardianes se alzan con él. Guerreros de un tiempo muy lejano: cada dríada se prepara para defender su hogar ancestral de los invasores que avanzan.\n\nYa no es tiempo de proteger en silencio. El equilibrio de la tierra se ha roto, y las dríadas no seguirán permitiendo la profanación de su hogar sagrado. Los invasores serán rechazados, sus asentamientos quedarán reducidos a ruinas, y el bosque recuperará su antigua gloria. Con el poder ancestral de la naturaleza a su mando, las dríadas lucharán por recuperar lo que por derecho les pertenece."
     }
     // context: ssu_dryad_event.create.m.Screens.push().Options.Text
     {
@@ -10362,7 +10362,7 @@ local pairs = [
     // context: cr_mountain_helmet.create.m.Name
     {
         en = "Helmet of the Mountain"
-        es = "Yelmo de la Montaña"
+        es = "Yelmo de la montaña"
     }
     // context: cr_mountain_helmet.onArmorTooltip.result.push().text
     {
@@ -11491,7 +11491,7 @@ local pairs = [
     // context: dryad_bow.create.m.Description
     {
         en = "This hardwood bow, crafted by the skilled hands of the Dryads, is a masterpiece of natural artistry. The bowstring, unique to the Heartwoods, is woven from the finest threads of spider silk."
-        es = "Este arco de madera dura, obra de las hábiles manos de las Dríadas, es una obra maestra del arte natural. La cuerda, exclusiva de los bosques de duramen, está tejida con los hilos más finos de seda de araña."
+        es = "Este arco de madera dura, obra de las hábiles manos de las dríadas, es una obra maestra del arte natural. La cuerda, exclusiva de los bosques de duramen, está tejida con los hilos más finos de seda de araña."
     }
     // context: dryad_bow.getTooltip.result.push().text
     {
@@ -11518,7 +11518,7 @@ local pairs = [
     // context: dryad_flail.create.m.Description
     {
         en = "This two-handed flail crafted by Dryads is a weapon of nature's fury, its long wooden handle entwined with living vines and covered in razor-sharp thorns. When swung in battle, the flail not only delivers crushing blows but also tears through flesh with its barbed spikes"
-        es = "Este mayal a dos manos fabricado por las Dríadas es un arma de la furia de la naturaleza: su largo mango de madera está entrelazado con enredaderas vivas y cubierto de espinas afiladas como cuchillas. Al blandirlo en combate, el mayal no solo asesta golpes demoledores, sino que también desgarra la carne con sus púas"
+        es = "Este mayal a dos manos fabricado por las dríadas es un arma de la furia de la naturaleza: su largo mango de madera está entrelazado con enredaderas vivas y cubierto de espinas afiladas como cuchillas. Al blandirlo en combate, el mayal no solo asesta golpes demoledores, sino que también desgarra la carne con sus púas"
     }
     // FILE: scripts\items\weapons\dryad\dryad_spear.nut
     // context: dryad_spear.create.m.Name
@@ -11529,7 +11529,7 @@ local pairs = [
     // context: dryad_spear.create.m.Description
     {
         en = "A short yet sturdy glaive, crafted from Heartwood by the Dryads. Despite its appearance, the end of the blade holds a dangerously sharp edge."
-        es = "Una guja corta pero robusta, fabricada con duramen por las Dríadas. Pese a su aspecto, el extremo de la hoja guarda un filo peligrosamente cortante."
+        es = "Una guja corta pero robusta, fabricada con duramen por las dríadas. Pese a su aspecto, el extremo de la hoja guarda un filo peligrosamente cortante."
     }
     // FILE: scripts\items\weapons\dryad\dryad_staff.nut
     // context: dryad_staff.create.m.Name
@@ -11540,7 +11540,7 @@ local pairs = [
     // context: dryad_staff.create.m.Description
     {
         en = "A sturdy staff crafted by Dryads from their sacred Heartwood. When exposed to blood, the mystical properties of these staves reveal themselves."
-        es = "Un bastón robusto que las Dríadas fabrican con su sagrado duramen. Al exponerse a la sangre, estos bastones revelan sus propiedades místicas."
+        es = "Un bastón robusto que las dríadas fabrican con su sagrado duramen. Al exponerse a la sangre, estos bastones revelan sus propiedades místicas."
     }
     // FILE: scripts\items\weapons\greenskins\cr_goblin_axe.nut
     // context: cr_goblin_axe.create.m.Name
@@ -12045,7 +12045,7 @@ local pairs = [
     // context: ssu_dryad_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/legend_heartwood.png[/img][/p][p]The Dryads of the wild woods are wary of humans, prefering the company of the fauna and flora that surrounds them. \n\n[color=#bcad8c]Woodborne:[/color] Can cast Dryad magic, summoning woodland beings and imbuing allies with power.\n[color=#bcad8c]Heart of the Forest:[/color] Start the game with a Forest Heart, use this to attune yourself to that of the Greenwoods.\n[color=#bcad8c]Solitary:[/color] The Dryad hates nearly all humans, refusing to recruit anybody except wildlings, herbalists, beast tamers and other practictioners of wild magic.\n[color=#bcad8c]Avatar:[/color] If your Dryad dies, its game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/legend_heartwood.png[/img][/p][p]Las Dríadas de los bosques salvajes desconfían de los humanos y prefieren la compañía de la fauna y la flora que las rodea. \n\n[color=#bcad8c]Nacido del bosque:[/color] Puede lanzar magia de dríada, con la que invoca seres del bosque e imbuye de poder a sus aliados.\n[color=#bcad8c]Corazón del bosque:[/color] Empieza la partida con un Corazón del bosque; úsalo para sintonizarte con el del bosque verde.\n[color=#bcad8c]Solitario:[/color] La Dríada odia a casi todos los humanos y se niega a reclutar a nadie salvo salvajes, herbolarios, domadores de bestias y otros practicantes de la magia salvaje.\n[color=#bcad8c]Avatar:[/color] Si tu Dríada muere, se acabó la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/legend_heartwood.png[/img][/p][p]Las dríadas de los bosques salvajes desconfían de los humanos y prefieren la compañía de la fauna y la flora que las rodea. \n\n[color=#bcad8c]Nacido del bosque:[/color] Puede lanzar magia de dríada, con la que invoca seres del bosque e imbuye de poder a sus aliados.\n[color=#bcad8c]Corazón del bosque:[/color] Empieza la partida con un Corazón del bosque; úsalo para sintonizarte con el del bosque verde.\n[color=#bcad8c]Solitario:[/color] La dríada odia a casi todos los humanos y se niega a reclutar a nadie salvo salvajes, herbolarios, domadores de bestias y otros practicantes de la magia salvaje.\n[color=#bcad8c]Avatar:[/color] Si tu dríada muere, se acabó la partida.[/p]"
     }
     // context: ssu_dryad_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -12088,7 +12088,7 @@ local pairs = [
     // context: break_free_skill.getTooltip.tooltip.push().text
     {
         en = "Escape Artist makes this signficantly easier"
-        es = "Escapista lo hace bastante más fácil"
+        es = "Escapista lo hace considerablemente más fácil"
     }
     // context: break_free_skill.onUse.Tactical.EventLog.logEx()
     {
@@ -12243,7 +12243,7 @@ local pairs = [
         // text = "Inflicts [color=%damage%]" + damage_regular_min + "[/color] - [color=%damage%]" + damage_regular_max * 2 + "[/color] damage depending on how wounded the target already is, of which [color=%damage%]0[/color] - [color=%damage%]" + damage_direct_max + "[/color] can ignore armor"
         mode = "pattern"
         en = "Inflicts [color=%damage%]<crdecap_min:val>[/color] - [color=%damage%]<crdecap_max:val>[/color] damage depending on how wounded the target already is, of which [color=%damage%]0[/color] - [color=%damage%]<crdecap_direct_max:val>[/color] can ignore armor"
-        es = "Inflige [color=%damage%]<crdecap_min>[/color] - [color=%damage%]<crdecap_max>[/color] de daño según lo herido que esté ya el objetivo, del cual [color=%damage%]0[/color] - [color=%damage%]<crdecap_direct_max>[/color] puede ignorar la armadura"
+        es = "Inflige [color=%damage%]<crdecap_min>[/color] - [color=%damage%]<crdecap_max>[/color] de daño según lo herido que esté ya el objetivo, de los cuales [color=%damage%]0[/color] - [color=%damage%]<crdecap_direct_max>[/color] pueden ignorar la armadura"
     }
     // context: crdecapitate.getTooltip.ret.push().text
     {
@@ -12351,7 +12351,7 @@ local pairs = [
     // context: forest_blessing.create.m.Description
     {
         en = "Instill a target with the power of the Forest's Heart for two turns, granting them additional damage and combat ability. Can not be used while engaged in melee."
-        es = "Infunde a un objetivo el poder del Corazón del bosque durante dos turnos, lo que le otorga daño adicional y capacidad de combate. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Infunde a un objetivo el poder del Corazón del bosque durante dos turnos, lo que le otorga daño adicional y capacidad de combate. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: forest_blessing.getTooltip.ret.push().text
     {
@@ -12363,7 +12363,7 @@ local pairs = [
     // context: forest_blessing.getTooltip.ret.push().text
     {
         en = "[color=%positive%]+25%[/color] Damage"
-        es = "[color=%positive%]+25%[/color] Daño"
+        es = "[color=%positive%]+25%[/color] de daño"
     }
     // context: forest_blessing.getTooltip.ret.push().text
     {
@@ -12676,7 +12676,7 @@ local pairs = [
     // context: natural_regrowth.create.m.Description
     {
         en = "Heals a friendly unit, removing all fresh injuries and healing up to 60 health per use. Can not be used while engaged in melee."
-        es = "Cura a una unidad aliada, elimina todas sus lesiones recientes y le cura hasta 60 de salud por uso. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Cura a una unidad aliada, elimina todas sus lesiones recientes y le cura hasta 60 de salud por uso. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: natural_regrowth.getTooltip.ret.push().text
     {
@@ -12709,7 +12709,7 @@ local pairs = [
     // context: puncture_low.getTooltip.ret.extend().text
     {
         en = "Hit chance determined by your targets fatigue, 0% if they are fresh and 100% if they are exhausted. If your target is dazed or parried hitchance is increased by +10%.  If they are stunned or netted you gain +25%. If they are grappled, sleeping, or fleeing you gain +50%. Dagger mastery doubles your chance to hit. These bonuses stack up to 100%.  "
-        es = "La probabilidad de acertar depende de la fatiga del objetivo: 0% si está fresco y 100% si está agotado. Si el objetivo está atontado o contrarrestado, la probabilidad de acertar aumenta un +10%.  Si está aturdido o atrapado en una red, obtienes +25%. Si está agarrado, dormido o huyendo, obtienes +50%. Dominio de la Daga duplica tu probabilidad de acertar. Estas bonificaciones se acumulan hasta el 100%.  "
+        es = "La probabilidad de acertar depende de la Fatiga del objetivo: 0% si está fresco y 100% si está agotado. Si el objetivo está atontado o contrarrestado, la probabilidad de acertar aumenta un +10%.  Si está aturdido o atrapado en una red, obtienes +25%. Si está agarrado, dormido o huyendo, obtienes +50%. Dominio de la Daga duplica tu probabilidad de acertar. Estas bonificaciones se acumulan hasta el 100%.  "
     }
     // FILE: scripts\skills\actives\serrated_axe.nut
     // en = "Execute"
@@ -12802,7 +12802,7 @@ local pairs = [
     // context: summon_dryad_lindy.create.m.Description
     {
         en = "Summons a wood-bound leviathan. Needs a free nearby tile to spawn in. Can not be used while engaged in melee."
-        es = "Invoca a un leviatán ligado al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Invoca a un leviatán ligado al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: summon_dryad_lindy.getTooltip.ret.push().text
     {
@@ -12818,7 +12818,7 @@ local pairs = [
     // context: summon_dryad_snake.create.m.Description
     {
         en = "Summons a wood-bound serpent. Needs a free nearby tile to spawn in. Can not be used while engaged in melee."
-        es = "Invoca a una serpiente ligada al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Invoca a una serpiente ligada al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: summon_dryad_snake.getTooltip.ret.push().text
     {
@@ -12834,7 +12834,7 @@ local pairs = [
     // context: summon_dryad_unhold.create.m.Description
     {
         en = "Summons a woodland protector. Needs a free nearby tile to spawn in. Can not be used while engaged in melee."
-        es = "Invoca a un protector del bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Invoca a un protector del bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: summon_dryad_unhold.getTooltip.ret.push().text
     {
@@ -12850,7 +12850,7 @@ local pairs = [
     // context: summon_dryad_wolf.create.m.Description
     {
         en = "Summons a wood-bound wolf. Needs a free nearby tile to spawn in. Can not be used while engaged in melee."
-        es = "Invoca a un lobo ligado al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está trabado en cuerpo a cuerpo."
+        es = "Invoca a un lobo ligado al bosque. Necesita una casilla libre cercana donde aparecer. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: summon_dryad_wolf.getTooltip.ret.push().text
     {
@@ -13402,7 +13402,7 @@ local pairs = [
     // context: ssu_dryad_avatar_background.::inherit().create.m.Titles
     {
         en = "the Dryad"
-        es = "la Dríada"
+        es = "la dríada"
     }
     // FILE: scripts\skills\backgrounds\ssu_dryad_warrior_background.nut
     // context: ssu_dryad_warrior_background.::inherit().create.m.Name
@@ -13970,12 +13970,12 @@ local pairs = [
     // context: crwhipped_effect.getTooltip.text
     {
         en = "[color=%positive%]+5[/color] Ranged Skill"
-        es = "[color=%positive%]+5[/color] Habilidad a distancia"
+        es = "[color=%positive%]+5[/color] de Habilidad a distancia"
     }
     // context: crwhipped_effect.getTooltip.text
     {
         en = "[color=%positive%]+15[/color] Resolve"
-        es = "[color=%positive%]+15[/color] Resolución"
+        es = "[color=%positive%]+15[/color] de Resolución"
     }
     // context: crwhipped_effect.getTooltip.text
     {
@@ -14384,7 +14384,7 @@ local pairs = [
     // context: croath_effect.getTooltip.ret.text
     {
         en = "[color=%positive%]+15%[/color] Resolve"
-        es = "[color=%positive%]+15%[/color] Resolución"
+        es = "[color=%positive%]+15%[/color] de Resolución"
     }
     // context: croath_effect.getTooltip.ret.text
     {
@@ -18271,7 +18271,7 @@ local pairs = [
         // text = "[color=%positive%]" + this.Math.round(this.getBonus() * 100) + "%[/color] Damage based on current Hitpoints and Fatigue"
         mode = "pattern"
         en = "[color=%positive%]<muscularity_bonus:int>%[/color] Damage based on current Hitpoints and Fatigue"
-        es = "[color=%positive%]<muscularity_bonus>%[/color] Daño según los Puntos de vida y la Fatiga actuales"
+        es = "[color=%positive%]<muscularity_bonus>%[/color] de daño según los Puntos de vida y la Fatiga actuales"
     }
     // FILE: scripts\skills\perks\perk_legend_tumble.nut
     // context: perk_legend_tumble.onTeleportDone.Tactical.EventLog.log()
@@ -18300,7 +18300,7 @@ local pairs = [
         // text = "[color=%positive%]-" + this.m.MalusOne + "%[/color] Melee skill.\n" + "[color=%positive%]-" + this.m.MalusTwo + "%[/color] Melee defense."
         mode = "pattern"
         en = "[color=%positive%]-<radiance_skill_malus:int>%[/color] Melee skill.\n[color=%positive%]-<radiance_defense_malus:int>%[/color] Melee defense."
-        es = "[color=%positive%]-<radiance_skill_malus>%[/color] Habilidad cuerpo a cuerpo.\n[color=%positive%]-<radiance_defense_malus>%[/color] Defensa cuerpo a cuerpo."
+        es = "[color=%positive%]-<radiance_skill_malus>%[/color] de Habilidad cuerpo a cuerpo.\n[color=%positive%]-<radiance_defense_malus>%[/color] de Defensa cuerpo a cuerpo."
     }
     // FILE: scripts\skills\traits\legend_deceiver_trait.nut
     // context: legend_deceiver_trait.create.m.Description
