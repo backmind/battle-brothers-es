@@ -3894,7 +3894,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_HipShooter
     {
         en = "Hip Shooter"
-        es = "Tirador desde la caderageneral"
+        es = "Tirador desde la cadera"
     }
     // context: ::MSU.Table.merge().RF_HoldSteady
     {
@@ -11689,7 +11689,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().FatigueRecovery.::MSU.Class.BasicTooltip()
     {
         en = "Fatigue Recovery"
-        es = "Recuperación de Fatigaconcepto"
+        es = "Recuperación de Fatiga"
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().FatigueRecovery.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
