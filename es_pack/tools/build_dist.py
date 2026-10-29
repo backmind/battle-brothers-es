@@ -44,7 +44,8 @@ CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 # comprueba que el preload las conoce todas.
 MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
         "mod_stronghold": REPO / "es_pack" / "stronghold" / "fuente.toml",
-        "mod_fantasybro": REPO / "es_pack" / "fantasybro" / "fuente.toml"}
+        "mod_fantasybro": REPO / "es_pack" / "fantasybro" / "fuente.toml",
+        "mod_sellswords": REPO / "es_pack" / "sellswords" / "fuente.toml"}
 # Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
 # fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
 # bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
@@ -97,6 +98,11 @@ LINEA_BASE_MODS = {
     # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
     # con su nombre en inglés y en coreano, y las dos dan el mismo es.
     "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 22},
+    # Sellswords: revisados al fusionar los 25 lotes: tokens de género castellanos y
+    # pronombres ingleses omitidos, cifras coloreadas por su efecto para el
+    # jugador (decisión del 24/10), los colores fijos que trae el corpus de
+    # Legends y «Llevo un tiempo» (presente, no «llevó»).
+    "mod_sellswords": {"DUP_VECINO": 22, "RECORTE": 60, "TILDES": 1, "TOKENS": 43},
 }
 
 

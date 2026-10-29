@@ -1498,6 +1498,103 @@ def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
     assert "FALLOS: 0" in salida, salida
 
 
+def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
+    """Corre sq_probe_sellswords.nut con el runtime real de Rosetta y los pares
+    que irían al zip: las descripciones de ventajas que Sellswords retoca (cola
+    de «Favoured Enemy», frase de las Spec*) salen con el castellano de sus
+    trozos, y los textos que compone a trozos (arena, Muscularity, Sobrecarga)
+    casan con su patrón. Necesita un intérprete Squirrel y stdlib; sin ellos,
+    se salta."""
+    import json
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, SRC, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+    from lotes import bloques
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.insert(1, IDS)
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+    assert bloque, "el preload perdió ordenaReglas"
+    orden = tmp_path / "orden.nut"
+    orden.write_bytes(bloque.group(0).encode("utf-8"))
+
+    corpus = REPO / "es_pack" / "corpus"
+    leg = {b.contexto: b for b in bloques((corpus / "mod_legends_es.nut").read_text(encoding="utf-8")) if b.es}
+    sq_str = lambda s: json.dumps(s, ensure_ascii=False)
+    casos, extra = [], []
+    # Spec*: la frase que SSU cambia, en inglés y en el castellano de Legends.
+    for spec in ("SpecAxe", "SpecHammer", "SpecMace", "SpecPolearm", "SpecSpear"):
+        b = leg["::Const.Strings.PerkDescription." + spec]
+        en = b.en.replace("no longer has a penalty", "has a reduced penalty").replace(
+            "no longer have a penalty", "have a reduced penalty")
+        es = b.es.replace("ya no tiene penalización", "tiene una penalización reducida").replace(
+            "ya no tienen penalización", "tienen una penalización reducida")
+        assert en != b.en and es != b.es, spec
+        casos.append([spec + " con la frase de SSU", en, es, "ventaja"])
+    # Cola de «Favoured Enemy»: sus cabezas son de Legends 19.2.51 y no tienen par
+    # en el corpus de 19.4.22, así que el mecanismo se prueba con una cabeza que
+    # sí lo tiene y la cola de SSU, con un castellano de prueba si aún no lo hay.
+    cabeza = leg["::Const.Strings.PerkDescription.SpecAxe"]
+    reembolso = "• When this character reaches a bonus of [color=%positive%]15%[/color], the perk point spent is refunded.\n"
+    ssu = {b.en: b.es for b in bloques((corpus / "mod_sellswords_es.nut").read_text(encoding="utf-8"))}
+    for cola in ("\n\n\n\n" + reembolso, "\n\n\n" + reembolso):
+        assert cola in ssu, "el corpus de Sellswords perdió la cola de Favoured Enemy"
+        es_cola = ssu[cola] or cola.replace(reembolso, "• (prueba) reembolso.\n")
+        if not ssu[cola]:
+            extra.append("{en = %s, es = %s}" % (sq_str(cola), sq_str(es_cola)))
+        casos.append(["Favoured Enemy, cola de %d saltos" % (len(cola) - len(cola.lstrip("\n"))),
+                      cabeza.en + cola + "\n[color=#0b0084]From the X perk group[/color]",
+                      cabeza.es + es_cola + "\n[color=#0b0084]From the X perk group[/color]", "ventaja"])
+    # Sin el par de la cola, el texto sigue entero en inglés, sin mezclar.
+    sin_par = cabeza.en + "\n\n\n• Otra cola sin par.\n"
+    casos.append(["texto de ventaja sin par se queda igual", sin_par, sin_par, "ventaja"])
+    # Patrones de los textos compuestos.
+    pos, neg = "[color=%positive%]", "[color=%negative%]"
+    casos += [[t, en, es, "patron"] for t, en, es in [
+        ("arena, días y horas", "New fight in 2 days and 5 hours", "Nuevo combate en 2 días y 5 horas"),
+        ("arena, un día", "New fight in 1 day and 23 hours", "Nuevo combate en 1 día y 23 horas"),
+        ("arena, horas", "New fight in 7 hours", "Nuevo combate en 7 horas"),
+        ("Muscularity, daga",
+         "Bonus damage based on current Hitpoints and equipped Weapon:\n• At most %s12[/color] (3 AP or less)" % pos,
+         "Daño adicional según los Puntos de vida actuales y el arma equipada:\n• Como máximo %s12[/color] (3 PA o menos)" % pos),
+        ("Muscularity, resto de armas",
+         "Bonus damage based on current Hitpoints and equipped Weapon:\n• At most %s20[/color] (5 AP or less)\n"
+         "• At least %s34[/color] (6 AP or more)" % (pos, pos),
+         "Daño adicional según los Puntos de vida actuales y el arma equipada:\n• Como máximo %s20[/color] (5 PA o menos)\n"
+         "• Como mínimo %s34[/color] (6 PA o más)" % (pos, pos)),
+        ("Sobrecarga", "Encumbrance%s (-12.5[/color]  %s3[/color]%s)[/color]" % (neg, pos, neg),
+         "Sobrecarga%s (-12.5[/color]  %s3[/color]%s)[/color]" % (neg, pos, neg)),
+    ]]
+    texto = ""
+    if extra:
+        texto += ('::Rosetta.add({mod = {id = "sonda", version = "0"}, author = "", lang = "es"}, [%s]);\n'
+                  % ", ".join(extra))
+    texto += "::casos <- [\n%s\n];\n" % ",\n".join("[%s]" % ", ".join(map(sq_str, c)) for c in casos)
+    f_casos = tmp_path / "casos.nut"
+    f_casos.write_bytes(texto.encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), SONDA_PACKS=";".join(str(p) for p in packs),
+               SONDA_ORDEN=str(orden), SONDA_CASOS=str(f_casos))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_sellswords.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
     """Corre sq_probe_legends_textos.nut con el runtime real de Rosetta, los pares
     que irían al zip y el código real de Legends: las descripciones de ventajas y
