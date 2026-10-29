@@ -7945,29 +7945,11 @@ local pairs = [
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.homeString
     // en = " somewhere"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.homeString
-    {
-        // DUDA: trozo de «Offered by %s%s%s»; solo, nunca casa con el texto mostrado. Hace falta un patrón de la frase completa.
-        // homeString = " in " + ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome());
-        mode = "pattern"
-        en = " in <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
-        es = ""
-    }
+    // en = " in <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.factionString
-    {
-        // DUDA: trozo de «Offered by %s%s%s»; solo, nunca casa con el texto mostrado. Hace falta un patrón de la frase completa.
-        // factionString = " of " + ::Reforged.NestedTooltips.getNestedFactionName(faction);
-        mode = "pattern"
-        en = " of <::Reforged.NestedTooltips.getNestedFactionName(faction)>"
-        es = ""
-    }
+    // en = " of <::Reforged.NestedTooltips.getNestedFactionName(faction)>"  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // DUDA: tres capturas pegadas (no válido como patrón) y cada trozo llega en inglés y con enlaces anidados; no veo cómo convertirlo sin saber qué texto exacto ve Rosetta.
-        // return ::Reforged.Mod.Tooltips.parseString(format("Offered by %s%s%s", characterString, factionString, homeString));
-        mode = "pattern"
-        en = "Offered by <characterString><factionString><homeString>"
-        es = ""
-    }
+    // en = "Offered by <characterString><factionString><homeString>"  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOriginText.RF_getOriginText
     // en = " then "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
@@ -7979,55 +7961,19 @@ local pairs = [
     // context: contract.q.RF_getOriginText.RF_getOriginText
     // en = "around the "  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; el tipo de terreno llegaría en inglés.
-        // ret += ::Const.Strings.TerrainShort[destRegion.Type] + " region of " + destRegion.Name;
-        mode = "pattern"
-        en = "<::Const.Strings.TerrainShort[destRegion.Type]> region of <destRegion.Name>"
-        es = ""
-    }
+    // en = "<::Const.Strings.TerrainShort[destRegion.Type]> region of <destRegion.Name>"  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOriginText.RF_getOriginText.format()
-    {
-        // DUDA: trozo de una frase montada por concatenación; los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
-        // ret += format("%s about %s %s of ",
-        //     destRegion != null ? "" : ::Reforged.NestedTooltips.getNestedWorldEntityName(d),
-        //     ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d)) * ::World.getTime().SecondsPerDay),
-        //     ::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]);
-        mode = "pattern"
-        en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "
-        es = ""
-    }
+    // en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOriginText.RF_getOriginText.format()
-    {
-        // DUDA: trozo de una frase montada por concatenación; los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
-        // ret += format("%s about %s %s of ",
-        //     destRegion != null ? "" : ::Reforged.NestedTooltips.getNestedWorldEntityName(d),
-        //     ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d)) * ::World.getTime().SecondsPerDay),
-        //     ::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]);
-        mode = "pattern"
-        en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(d)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "
-        es = ""
-    }
+    // en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(d)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.RF_getTile(d))*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.RF_getTile(origin).getDirection8To(this.RF_getTile(d))]> of "  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOriginText.RF_getOriginText
     // en = "there"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: trozo de una frase montada por concatenación en RF_getOriginText; el tipo de terreno llegaría en inglés.
-        // ret += ::Const.Strings.TerrainShort[originRegion.Type] + " region of " + originRegion.Name;
-        mode = "pattern"
-        en = "<::Const.Strings.TerrainShort[originRegion.Type]> region of <originRegion.Name>"
-        es = ""
-    }
+    // en = "<::Const.Strings.TerrainShort[originRegion.Type]> region of <originRegion.Name>"  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getOriginText.RF_getOriginText
     // en = "here"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText.format()
-    {
-        // DUDA: trozo de una frase montada por concatenación; los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
-        // ret += format(" about %s %s of ", ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile()) * ::World.getTime().SecondsPerDay), ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]);
-        mode = "pattern"
-        en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]> of "
-        es = ""
-    }
+    // en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]> of "  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
     // context: contract.q.RF_getDestinations.RF_getDestinations.::MSU.isIn()
     // en = "<::MSU.isIn(Destination, this.m, true)&&![this.m.Destination]>"  // expresión de código, no es texto
     // context: contract.q.RF_getDestinations.RF_getDestinations.::MSU.isIn()
