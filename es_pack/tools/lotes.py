@@ -542,14 +542,18 @@ def esqueleto(en, marca):
     return re.sub(marca, "\0", en)
 
 
-HUECO_RE = re.compile(r"<[^>]*>|%s(?!\w)")
+# Huecos seguidos, sin texto entre ellos, cuentan como uno: el runtime no admite
+# dos :str pegados (artículo y nombre) ni un <br> literal en un patrón, así que
+# "<name><br>is" solo se puede escribir como "<x:str>is".
+HUECO_RE = re.compile(r"(?:<[^>]*>|%s(?!\w))+")
 CAPTURA_RE = re.compile(r"<\w+:\w+>")
 
 
 def es_conversion(orig, nuevo):
-    """¿`nuevo` es `orig` con cada hueco (pista <expr> o %s de format()) pasado
-    a un tramo con al menos una captura? El texto entre huecos no cambia; dentro
-    del tramo cabe texto literal, como el de un color: <o:tag>texto<c:tag>."""
+    """¿`nuevo` es `orig` con cada hueco (pista <expr> o %s de format(), o una
+    racha de ellos pegados) pasado a un tramo con al menos una captura? El texto
+    entre huecos no cambia; dentro del tramo cabe texto literal, como el de un
+    color: <o:tag>texto<c:tag>."""
     partes = HUECO_RE.split(orig)
     if len(partes) == 1:
         return False
