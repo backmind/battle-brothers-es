@@ -205,7 +205,7 @@ Raze Location	Arrasar ubicación	contrato	scripts\contracts\contracts\raze_attac
 Rebuilding Effort	Labor de reconstrucción	contrato	scripts\contracts\contracts\restore_location_contract.nut	
 Rest in peace.	Descansa en paz.	contrato	scripts\contracts\contracts\patrol_contract.nut	
 Return Item	Recuperar el objeto	contrato	scripts\contracts\contracts\return_item_contract.nut	
-Return after 5 days	Regresa después de 5 día	contrato	scripts\contracts\contracts\privateering_contract.nut	
+Return after 5 days	Regresa después de 5 días	contrato	scripts\contracts\contracts\privateering_contract.nut	
 Righteous. Right.	Noble. Maravilloso.	contrato	scripts\contracts\contracts\hunting_lindwurms_contract.nut	
 Robber Baron	Barón Ladrón	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
 Rook	Torre	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
@@ -288,7 +288,7 @@ We'll take the wardogs.	Tomaremos a los perros de guerra.	contrato	scripts\contr
 We're done here.	Hemos terminado aquí.	contrato	scripts\contracts\contracts\raze_attached_location_contract.nut	
 We're moving out!	¡Nos largamos!	contrato	scripts\contracts\contracts\raid_caravan_contract.nut	
 We're on his trail.	Estamos tras su rastro.	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
-Welcome to the company!	¡Bienvenido a la compañia!	contrato	scripts\contracts\contracts\destroy_orc_camp_contract.nut	
+Welcome to the company!	¡Bienvenido a la compañía!	contrato	scripts\contracts\contracts\destroy_orc_camp_contract.nut	
 Well deserved.	Supongo que ahora deberían llamarme 'el Matarreyes'.	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
 Well, we got paid.	Bueno, al menos han pagado.	contrato	scripts\contracts\contracts\drive_away_nomads_contract.nut	
 Won an important battle	Ganó una batalla importante	contrato	scripts\contracts\contracts\decisive_battle_contract.nut	
@@ -772,7 +772,7 @@ Lorekeeper's Rib Bone	Costilla del Cronista	habilidad	scripts\skills\effects\lor
 Merge Living Sands	Fusionar arenas vivas	habilidad	scripts\skills\actives\merge_golem_skill.nut	
 Mirror Image	Imagen de espejo	habilidad	scripts\skills\actives\summon_mirror_image_skill.nut	
 Mood Check	Estado de ánimo	habilidad	scripts\skills\special\mood_check.nut	
-Morale Check	Estado Moral	habilidad	scripts\skills\special\morale_check.nut	
+Morale Check	Prueba de moral	habilidad	scripts\skills\special\morale_check.nut	
 Move Tail	Mover cola	habilidad	scripts\skills\actives\move_tail_skill.nut	
 Move Tentacle	Mover tentáculo	habilidad	scripts\skills\actives\kraken_move_skill.nut	
 Mutated Circulatory System	Sistema circulatorio Mutado	habilidad	scripts\skills\effects\webknecht_potion_effect.nut	
@@ -780,7 +780,7 @@ Mutated Cornea	Córnea mutada	habilidad	scripts\skills\effects\goblin_overseer_p
 Mutated Glands	Glándulas mutadas	habilidad	scripts\skills\effects\greater_flesh_golem_potion_effect.nut	
 Night Vision	Visión Nocturna	habilidad	scripts\skills\effects\night_vision_effect.nut	
 Nighttime	De noche	habilidad	scripts\skills\skill.nut	
-No Ammunition!	¡Sin munición	habilidad	scripts\skills\special\no_ammo_warning.nut	
+No Ammunition!	¡Sin munición!	habilidad	scripts\skills\special\no_ammo_warning.nut	
 On bad terrain	En mal terreno	habilidad	scripts\skills\skill.nut	
 Only affects undead targets	Solo afecta a objetivos no muertos	habilidad	scripts\skills\actives\throw_holy_water.nut	
 Overhead Strike	Golpe descendente	habilidad	scripts\skills\actives\ghost_overhead_strike.nut	
@@ -1577,7 +1577,7 @@ Wardog Collar	Collar de perro de guerra	objeto	scripts\items\accessory\wardog_it
 Warhound Collar	Collar de mastín de guerra	objeto	scripts\items\accessory\warhound_item.nut	
 Warlord's Helm	Yelmo del Señor de la guerra	objeto	scripts\items\helmets\named\named_conic_helmet_with_faceguard.nut	
 Water Skin	Odre de agua	objeto	scripts\items\special\fountain_of_youth_item.nut	
-Webbed Valuables	Valuables cubiertos de telaraña	objeto	scripts\items\loot\webbed_valuables_item.nut	
+Webbed Valuables	Objetos de valor cubiertos de telaraña	objeto	scripts\items\loot\webbed_valuables_item.nut	
 White Pearls	Perlas blancas	objeto	scripts\items\loot\white_pearls_item.nut	
 White and Blue Paint	Pintura azul y blanca	objeto	scripts\items\misc\paint_white_blue_item.nut	
 Winged Mace	Maza alada	objeto	scripts\items\weapons\winged_mace.nut	
