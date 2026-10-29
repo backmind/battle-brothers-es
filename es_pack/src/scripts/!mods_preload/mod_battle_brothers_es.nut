@@ -189,3 +189,13 @@ mod.queue(">mod_stronghold", ">mod_rosetta", ">mod_msu", function () {
     if (!::Hooks.hasMod("mod_stronghold") || !("Stronghold" in getroottable())) return;
     ::include("mod_battle_brothers_es/stronghold");
 }, ::Hooks.QueueBucket.Late);
+
+// Fantasy Brothers se registra con el mod_hooks antiguo, que Modern Hooks
+// emula, y se encola tras Legends: esta cola va después de él (y de Legends,
+// si está). fantasybro.nut envuelve ::buildTextFromTemplate encadenado.
+mod.queue(">mod_fantasybro", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_fantasybro")) return;
+    ::include("mod_battle_brothers_es/mod_fantasybro_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/fantasybro");
+});

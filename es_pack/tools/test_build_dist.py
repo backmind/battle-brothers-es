@@ -2017,3 +2017,61 @@ def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
         ui = sorted(n for n in z.namelist() if n.startswith("ui/"))
     assert ui == sorted(arco for _, arco in ficheros())
     assert "ui/mods/mod_battle_brothers_es/legends_es.js" in ui
+
+
+def test_el_preload_carga_fantasybro_tras_el_mod():
+    """Fantasy Brothers: su corpus y su enganche se cargan en una cola que va
+    tras mod_fantasybro y Rosetta, solo si el mod está, y el enganche después
+    del corpus (lee sus pares al cargarse)."""
+    from build_dist import MODS, SRC
+
+    assert "mod_fantasybro" in MODS
+    t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    bloque = re.search(r'mod\.queue\(">mod_fantasybro", ">mod_rosetta", function \(\) \{.*?\n\}\);', t, re.S)
+    assert bloque, "el preload no encola Fantasy Brothers tras el mod y Rosetta"
+    b = bloque.group(0)
+    assert '::Hooks.hasMod("mod_fantasybro")' in b
+    corpus = b.index('::include("mod_battle_brothers_es/mod_fantasybro_es")')
+    assert b.index('::include("mod_battle_brothers_es/fantasybro")') > corpus
+    assert (SRC / "mod_battle_brothers_es" / "fantasybro.nut").is_file()
+
+
+def test_sonda_de_lo_que_compone_fantasybro(tmp_path):
+    """Corre sq_probe_fantasybro.nut con el runtime real de Rosetta y los pares
+    que irían al zip: la descripción de un recluta de Fantasy Town (dos
+    fragmentos pegados), la facción del pueblo y las coletillas de nombres
+    tácticos salen en castellano. Necesita un intérprete Squirrel y stdlib; sin
+    ellos, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, SRC, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        if c["id"] not in ("vanilla", "mod_fantasybro"):
+            continue
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.insert(1, IDS)
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+    assert bloque, "el preload perdió ordenaReglas"
+    orden = tmp_path / "orden.nut"
+    orden.write_bytes(bloque.group(0).encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(orden))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_fantasybro.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]

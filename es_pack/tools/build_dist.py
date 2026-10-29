@@ -43,7 +43,8 @@ CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 # zip, y el preload solo carga cada una si su mod esta instalado; un test
 # comprueba que el preload las conoce todas.
 MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
-        "mod_stronghold": REPO / "es_pack" / "stronghold" / "fuente.toml"}
+        "mod_stronghold": REPO / "es_pack" / "stronghold" / "fuente.toml",
+        "mod_fantasybro": REPO / "es_pack" / "fantasybro" / "fuente.toml"}
 # Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
 # fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
 # bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
@@ -90,6 +91,9 @@ LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 LINEA_BASE_MODS = {
     "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
+    # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
+    # con su nombre en inglés y en coreano, y las dos dan el mismo es.
+    "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 22},
 }
 
 

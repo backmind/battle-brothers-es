@@ -1,0 +1,20 @@
+# Fantasy Brothers de cocowing, tal como lo baja Nexus (mods/473). Los zips se
+# buscan en DATA_DIR, que apunta fuera de data (p. ej. "D:/GOG/Battle Brothers/!Downloads").
+# Principal, addon de Legends y addon de Reforged: cada uno se extrae por
+# separado y sus pares se unen (gana el primero con cada `en`).
+# Permisos de Nexus: modificar y mejorar sin permiso ni crédito; subir a otros
+# sitios con crédito a cocowing (se le da siempre). Los recursos de otros autores
+# que cita son gráficos, no texto.
+etiqueta = "6.4"
+rutas = ["scripts"]
+mod_id = "mod_fantasybro"
+zip = [
+    "mod_fantasybro 473 6.4 2026-10-18T08-46Z OyugWCrOe.zip",
+    "mod_fantasybro_z_addon_legend 473 6.4 2026-10-18T08-47Z n0mkg1TnK.zip",
+    "mod_fantasybro_z_addon_reforged 473 6.4 2026-10-18T08-47Z pQ3NwsApN.zip",
+]
+sha256 = [
+    "eef7e97ac59ea8bb990e4adddd254f94a15a8476909b4e65d39b4307a4cd94cf",
+    "274cf42add34701c4e98650f7e928d7ec1d22e03b85cb1926e094ba37ab10986",
+    "fd5df452f454b0b30454133c7307eb6ca079b2cfc25218dd1fd4b4881a12b385",
+]
