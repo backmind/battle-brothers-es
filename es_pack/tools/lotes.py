@@ -558,9 +558,12 @@ def validar(orig, nuevo, base, glosario):
         en, es = campos["en"], campos["es"]
         # Una pista se convierte en patrón sin tocar el texto que la rodea.
         # Las pistas del extractor (<expr>) y el %s de format() son huecos que el patrón captura.
+        # format() deja en partida un solo `%` donde el código escribe `%%`: el
+        # `en` puede llevar ya el `%` que se ve, para que el patrón case.
+        en_visto = o.en.replace("%%", "%")
         conversion = (re.search(r"<|%s(?!\w)", o.en) and "mode" in campos
-                      and esqueleto(o.en, r"<[^>]*>|%s(?!\w)") == esqueleto(en, r"<\w+:\w+>"))
-        if en != o.en and not conversion:
+                      and esqueleto(en_visto, r"<[^>]*>|%s(?!\w)") == esqueleto(en, r"<\w+:\w+>"))
+        if en not in (o.en, en_visto) and not conversion:
             errores.append("%s: el `en` ha cambiado" % donde)
             continue
         if en in base:
