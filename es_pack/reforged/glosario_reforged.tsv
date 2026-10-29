@@ -7,7 +7,7 @@ Current Attribute	Atributo actual	concepto	mod_reforged\msu_systems\nested_toolt
 Defensive Reach Ignore	Ignorar envergadura en defensa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
 Disabled	Incapacitado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Fatality	Golpe fatal	concepto	mod_reforged\msu_systems\nested_tooltips.nut	decapitación o destripamiento al matar
-Fatigue Recovery	Recuperación de Fatigaconcepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Fatigue Recovery	Recuperación de Fatiga	conceptomod_reforged\msu_systems\nested_tooltips.nut	
 Hybrid Weapon	Arma híbrida	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Injury	Lesión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Injury Threshold	Umbral de lesiones	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends: umbral de lesiones
