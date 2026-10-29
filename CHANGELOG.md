@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
+- **«Prueba de moral»** en todas partes. La misma mecánica salía como «chequeo», «tirada» o «comprobación de moral», y su nombre como habilidad decía «Estado Moral».
+- **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.
+- **Los campeones, con el título en castellano.** El juego pega el título al nombre de algunos campeones al crearlos, y en combate salían en inglés: «Mukhtar the Desert Raider». Ahora salen «Mukhtar el Asaltante del Desierto», y lo mismo los nobles, los jefes nómadas y el campeón bárbaro de su contrato.
+
 ## [5.1.0] - 2026-10-27
 
 **El mapa, en castellano.** Hasta ahora el mapa del mundo se quedaba a medias: las regiones salían en inglés y los pueblos con sus nombres alemanes. En esta versión las regiones tienen su rótulo en castellano, los pueblos se llaman como sonarían en un mapa antiguo de nuestra lengua y cada guiño de la traducción original está en la tierra que le corresponde. Para verlo entero, empieza una campaña nueva.
