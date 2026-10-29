@@ -17392,10 +17392,10 @@ local pairs = [
     // context: text.::format()
     {
         // local text = ::format("%s<br>is NOT compatible and will crash your game.", name);
-        // DUDA: mismo problema del «<br>» literal en un patrón (la fusión rechaza la conversión). Propuesta de es: «<name><br>NO es compatible y hará que el juego falle.»
+        // El nombre y el <br> van en una sola captura: el patrón no admite un <br> literal ni dos :str seguidos.
         mode = "pattern"
-        en = "<name><br>is NOT compatible and will crash your game."
-        es = ""
+        en = "<name:str>is NOT compatible and will crash your game."
+        es = "<name>NO es compatible y hará que el juego falle."
     }
     // context: text.::format()
     {
@@ -17414,10 +17414,10 @@ local pairs = [
     // context: text.::format()
     {
         // local text = ::format("%s(%s)<br>is NOT compatible, but has different version(s) that might work, check ", name, mod.ID);
-        // DUDA: mismo problema del «<br>» literal en un patrón (la fusión rechaza la conversión). Propuesta de es: «<name>(<id>)<br>NO es compatible, pero tiene otras versiones que podrían funcionar; consulta »
+        // Detrás, compat.nut suma las versiones («1.2,1.3,»): la última captura las recoge.
         mode = "pattern"
-        en = "<name>(<mod.ID>)<br>is NOT compatible, but has different version(s) that might work, check "
-        es = ""
+        en = "<name:str>(<id:str>)<br:str>is NOT compatible, but has different version(s) that might work, check <versions:str>"
+        es = "<name>(<id>)<br>NO es compatible, pero tiene otras versiones que podrían funcionar; consulta <versions>"
     }
     // context: ::Legends.Mod.Debug.addPopupMessage().::format()
     {

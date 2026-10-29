@@ -620,5 +620,16 @@ print("=== pantallas que Legends rehace o añade ===\n");
     local uno = "Activating this Perk will grant the following Perk Group:\n[color=#0b0084]Sword[/color]";
     comprueba("Adaptativo, un grupo: lo deja al corpus", q.getUnactivatedPerkTooltipHints(@(_a = null) [{type = "hint", text = uno}])()[0].text, uno);
 }
+{
+    // Avisos de compatibilidad de compat.nut, con el <br> que el patrón no puede
+    // llevar literal y las versiones que se suman detrás.
+    local t = @(_s) ::Rosetta.translate(_s);
+    comprueba("compat: sin id", t("Mod Foo<br>is NOT compatible and will crash your game."),
+              "Mod Foo<br>NO es compatible y hará que el juego falle.");
+    comprueba("compat: con id", t("Mod Foo(mod_foo)<br>is NOT compatible and will crash your game."),
+              "Mod Foo(mod_foo)<br>NO es compatible y hará que el juego falle.");
+    comprueba("compat: otras versiones", t("Mod Foo(mod_foo)<br>is NOT compatible, but has different version(s) that might work, check 1.2,1.3,"),
+              "Mod Foo(mod_foo)<br>NO es compatible, pero tiene otras versiones que podrían funcionar; consulta 1.2,1.3,");
+}
 
 print("FALLOS: " + ::probe.fallos + "\n");
