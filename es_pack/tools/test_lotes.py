@@ -568,6 +568,26 @@ def test_acepta_pista_convertida_en_capturas_y_texto():
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
 
 
+def test_acepta_huecos_pegados_en_un_solo_tramo():
+    # Dos huecos sin texto entre ellos (artículo y nombre, o %s y un <br> de
+    # HTML) pueden pasar a un solo tramo: el runtime no admite dos :str
+    # seguidos ni un <br> literal en un patrón.
+    casos = [("<name><br>is NOT compatible.", "<x:str>is NOT compatible.", "<x>NO es compatible."),
+             ("Will spawn <::getArticle(n)><n> here", "Will spawn an <e:str> here", "Hace aparecer un <e> aquí"),
+             ("<name>(<mod.ID>)<br>is NOT", "<name:str>(<id:str>)<br:str>is NOT", "<name>(<id>)<br>NO es")]
+    for orig_en, en, es in casos:
+        orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "%s"\n        es = ""' % orig_en))
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "%s"' % (en, es)))
+        assert lotes.validar(orig, nuevo, set(), [])[0] == [], en
+
+
+def test_huecos_pegados_no_abren_otros_cambios():
+    orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "<name><br>is NOT compatible."\n        es = ""'))
+    for en in ("<x:str>is compatible.", "<x:str>is NOT compatible!", "is NOT compatible."):
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "x"' % en))
+        assert lotes.validar(orig, nuevo, set(), [])[0] != [], en
+
+
 def test_rechaza_pista_convertida_que_toca_el_texto_de_alrededor():
     orig = lotes.bloques(_mini('        en = "Gain <::MSU.Text.colorizeMultWithText(x)> damage"\n        es = ""'))
     for en in ("Get <o:tag><v:val> more<c:tag> damage", "Gain <o:tag><v:val> more<c:tag> damage!",
