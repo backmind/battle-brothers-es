@@ -1,9 +1,14 @@
-"""Prepara la traducción por lotes de un mod grande (hoy, Legends).
+"""Prepara la traducción por lotes de un mod grande (Legends, Stronghold).
 
 Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py <orden>
+    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod legends|stronghold] <orden>
 
-  extraer [--forzar]  clona la fuente fijada en es_pack/legends/fuente.toml,
+Sin --mod trabaja con Legends. Cada mod tiene su carpeta es_pack/<mod>/ y su
+corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
+
+  extraer [--forzar]  clona la fuente fijada en es_pack/legends/fuente.toml
+            (o abre los zips que fija, en DATA_DIR y con su sha256: el
+            mod y sus addons, cada uno por separado, y une sus pares),
             saca el corpus con el extractor de Rosetta y criba lo que ya
             traduce base_es.nut: Rosetta tiene una sola tabla por idioma con el
             `en` como clave, así que un `en` repetido entre corpus sobra en el
@@ -24,6 +29,7 @@ El corpus es la fuente de verdad; todo se escribe por bytes y en LF.
 import ast
 import difflib
 import functools
+import hashlib
 import os
 import re
 import subprocess
@@ -31,6 +37,7 @@ import sys
 import tempfile
 import tomllib
 import unicodedata
+import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from itertools import groupby
@@ -45,6 +52,9 @@ FUENTE_TOML = LEGENDS / "fuente.toml"
 FUENTE = LEGENDS / "fuente"
 LOTES = LEGENDS / "lotes"
 CORPUS_LEGENDS = REPO / "es_pack" / "corpus" / "mod_legends_es.nut"
+# El de Legends aunque se trabaje con otro mod: sus `en` compartidos se
+# prerrellenan con el mismo `es` (la tabla de Rosetta es una por idioma).
+CORPUS_LEGENDS_FIJO = CORPUS_LEGENDS
 ROSETTA_PY = REPO / "vendor" / "rosetta" / "rosetta.py"
 SIN_COMMIT = "<sin fijar>"
 
@@ -106,15 +116,23 @@ def es_pantalla(b):
 
 
 PANTALLA_RE = re.compile(r"setScreen\(\)|Screens\.hook\(\)")
+# "Unit.RF.BanditThug", "UnitBlock.RF.Bandit": claves de Dynamic Spawns (Reforged).
+IDENTIFICADOR_RE = re.compile(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+")
+
+
+def es_identificador(en):
+    """Clave con puntos y sin espacios, que el juego no muestra nunca."""
+    return bool(IDENTIFICADOR_RE.fullmatch(en))
 
 
 def cribar(texto, base):
     """Cambia por `// en = "..."` cada par cuyo `en` ya traduce base_es.nut
-    o que es un identificador de pantalla."""
+    o que es un identificador (de pantalla o con puntos)."""
     lineas = texto.split("\n")
     n = 0
     for b in reversed(bloques(texto)):
-        motivo = "en base_es" if b.en in base else "identificador de pantalla" if es_pantalla(b) else None
+        motivo = ("en base_es" if b.en in base else "identificador de pantalla" if es_pantalla(b)
+                  else "identificador con puntos" if es_identificador(b.en) else None)
         if motivo:
             literal = EN_LINEA_RE.search(b.texto).group(1)
             lineas[b.inicio:b.fin + 1] = ["    // en = %s" % literal, "    // " + motivo]
@@ -126,7 +144,10 @@ def cribar(texto, base):
 # la convención de la 1.0 (nombres opacos tal cual, transparentes traducidos)
 # y no entran en el glosario; los términos son nombres de cosas del juego.
 LISTA_RE = re.compile(r"Names|NameList|Mottos|Titles\b|\.extend\(\)|Array\.rand")
-TERMINO_RE = re.compile(r"\.m\.Name$|\(\)\.Name$|PerkName\.|EntityType\.addNew|\.m\.Title$|setTitle|LegendArmorLayers|\.Name$")
+# Table\.merge\(\)\.\w+$: Reforged define sus nombres de ventaja con
+# ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo = "Tempo"}).
+TERMINO_RE = re.compile(r"\.m\.Name$|\(\)\.Name$|PerkName\.|EntityType\.addNew|\.m\.Title$|setTitle|LegendArmorLayers|\.Name$"
+                        r"|Table\.merge\(\)\.\w+$")
 MARCAS_RE = re.compile(r"[%<\[{]")
 ESPACIOS_RAROS_RE = re.compile(r"[\t\n\r]")  # romperían el TSV del glosario
 
@@ -140,6 +161,20 @@ RUTAS_SIN_TERMINOS = ("character_names.nut", "world_location_names.nut",
                       "\\settlements\\", "\\enemies\\alp.nut")
 GLOSARIO_BASE = LEGENDS / "glosario_base.tsv"
 GLOSARIO_LEGENDS = LEGENDS / "glosario_legends.tsv"
+NOMBRE_MOD = "Legends"
+
+
+def usar_mod(mod):
+    """Apunta las rutas de trabajo a es_pack/<mod>/ y a su corpus."""
+    global LEGENDS, FUENTE_TOML, FUENTE, LOTES, CORPUS_LEGENDS, GLOSARIO_BASE, GLOSARIO_LEGENDS, NOMBRE_MOD
+    LEGENDS = REPO / "es_pack" / mod
+    FUENTE_TOML = LEGENDS / "fuente.toml"
+    FUENTE = LEGENDS / "fuente"
+    LOTES = LEGENDS / "lotes"
+    CORPUS_LEGENDS = REPO / "es_pack" / "corpus" / ("mod_%s_es.nut" % mod)
+    GLOSARIO_BASE = LEGENDS / "glosario_base.tsv"
+    GLOSARIO_LEGENDS = LEGENDS / ("glosario_%s.tsv" % mod)
+    NOMBRE_MOD = mod.capitalize()
 COLUMNAS = ("en", "es", "categoria", "file", "nota")
 
 
@@ -342,8 +377,8 @@ def render_lote(n, etiqueta, lote, glosario, indice):
     que aparecen en él y los pares tal cual están en el corpus, cada uno con
     su `// FILE:`, su `// context:` y, si retoca un texto del base, su pista."""
     texto_en = "\n".join(b.en for b in lote)
-    lineas = ["// LOTE %04d" % n, "// Legends %s" % etiqueta,
-              "// Instrucciones: es_pack/legends/BRIEF.md", "// GLOSARIO:"]
+    lineas = ["// LOTE %04d" % n, "// %s %s" % (NOMBRE_MOD, etiqueta),
+              "// Instrucciones: es_pack/%s/BRIEF.md" % LEGENDS.name, "// GLOSARIO:"]
     for t in terminos_en(texto_en, glosario):
         lineas.append("// %s = %s" % (t.en, t.es or "(pendiente)"))
     file = None
@@ -404,6 +439,8 @@ def token_es_valido(token, en_tokens):
     return bool(m) and m.group(1) in sufijos
 IGNORADO_RE = re.compile(r'^    // en = ("(?:[^"\\]|\\.)*")(.*)$')
 COLOR_RE = re.compile(r"\[color=")
+# [Resolve|Concept.Bravery], [$ $|Perk+perk_nimble]: enlaces de Nested Tooltips.
+ENLACE_RE = re.compile(r"\[([^\[\]|]+)\|([A-Za-z]\w*[.+][^\[\]|]*)\]")
 
 
 @dataclass
@@ -457,6 +494,15 @@ def problemas_formales(en, es, texto):
         res.append("[img] distinto")
     if len(COLOR_RE.findall(en)) != len(COLOR_RE.findall(es)) or en.count("[/color]") != es.count("[/color]"):
         res.append("[color] distinto")
+    # Enlaces de Nested Tooltips: la clave se copia tal cual, y el texto también
+    # si lleva `$` (lo rellena el juego con el nombre de lo enlazado). Su barra
+    # no es de variante.
+    # Una captura dentro de la clave va con tipo en el en y sin él en el es.
+    sin_tipo = lambda k: re.sub(r"<(\w+):\w+>", r"<\1>", k)
+    enlaces = lambda s: sorted((t if "$" in t else "", sin_tipo(k)) for t, k in ENLACE_RE.findall(s))
+    if enlaces(en) != enlaces(es):
+        res.append("enlaces [texto|clave] distintos")
+    en, es = ENLACE_RE.sub("", en), ENLACE_RE.sub("", es)
     variantes = lambda s: (len(ABRE_RE.findall(s)), len(CIERRA_RE.findall(s)), s.count("|"))
     if variantes(en) != variantes(es):
         res.append("variantes: en %s, es %s" % (variantes(en), variantes(es)))
@@ -496,6 +542,25 @@ def esqueleto(en, marca):
     return re.sub(marca, "\0", en)
 
 
+# Huecos seguidos, sin texto entre ellos, cuentan como uno: el runtime no admite
+# dos :str pegados (artículo y nombre) ni un <br> literal en un patrón, así que
+# "<name><br>is" solo se puede escribir como "<x:str>is".
+HUECO_RE = re.compile(r"(?:<[^>]*>|%s(?!\w))+")
+CAPTURA_RE = re.compile(r"<\w+:\w+>")
+
+
+def es_conversion(orig, nuevo):
+    """¿`nuevo` es `orig` con cada hueco (pista <expr> o %s de format(), o una
+    racha de ellos pegados) pasado a un tramo con al menos una captura? El texto
+    entre huecos no cambia; dentro del tramo cabe texto literal, como el de un
+    color: <o:tag>texto<c:tag>."""
+    partes = HUECO_RE.split(orig)
+    if len(partes) == 1:
+        return False
+    m = re.fullmatch("(.+?)".join(map(re.escape, partes)), nuevo, re.S)
+    return bool(m) and all(CAPTURA_RE.search(g) for g in m.groups())
+
+
 def validar(orig, nuevo, base, glosario):
     """(errores, avisos) del lote editado frente a su original."""
     errores, avisos = [], []
@@ -514,9 +579,12 @@ def validar(orig, nuevo, base, glosario):
         en, es = campos["en"], campos["es"]
         # Una pista se convierte en patrón sin tocar el texto que la rodea.
         # Las pistas del extractor (<expr>) y el %s de format() son huecos que el patrón captura.
-        conversion = (re.search(r"<|%s(?!\w)", o.en) and "mode" in campos
-                      and esqueleto(o.en, r"<[^>]*>|%s(?!\w)") == esqueleto(en, r"<\w+:\w+>"))
-        if en != o.en and not conversion:
+        # format() deja en partida un solo `%` donde el código escribe `%%`: el
+        # `en` puede llevar ya el `%` que se ve, para que el patrón case.
+        en_visto = o.en.replace("%%", "%")
+        # Dentro del tramo de una pista cabe texto literal (es_conversion).
+        conversion = "mode" in campos and (es_conversion(o.en, en) or es_conversion(en_visto, en))
+        if en not in (o.en, en_visto) and not conversion:
             errores.append("%s: el `en` ha cambiado" % donde)
             continue
         if en in base:
@@ -582,7 +650,13 @@ def aplicar_glosario():
     """Rellena con el glosario de Legends ya traducido los pares pendientes
     que son exactamente un término."""
     fijados = {t.en: t.es for t in leer_glosario(GLOSARIO_LEGENDS) if t.es}
-    texto = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+    texto, n = rellenar(CORPUS_LEGENDS.read_bytes().decode("utf-8"), fijados)
+    escribir(CORPUS_LEGENDS, texto)
+    return n
+
+
+def rellenar(texto, fijados):
+    """Pone el `es` de `fijados` en los pares pendientes con ese `en`."""
     lineas = texto.split("\n")
     n = 0
     for b in bloques(texto):
@@ -590,8 +664,7 @@ def aplicar_glosario():
             i = next(i for i in range(b.inicio, b.fin + 1) if lineas[i] == '        es = ""')
             lineas[i] = "        es = %s" % literal(fijados[b.en])
             n += 1
-    escribir(CORPUS_LEGENDS, "\n".join(lineas))
-    return n
+    return "\n".join(lineas), n
 
 
 def desverbatim(codigo):
@@ -646,7 +719,15 @@ def copia_extraible(origen, destino, rutas):
         for f in (origen / ruta).rglob("*.nut"):
             dest = destino / f.relative_to(origen)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(desverbatim(f.read_bytes().decode("utf-8")).encode("utf-8"))
+            crudo = f.read_bytes()
+            try:
+                codigo = crudo.decode("utf-8")
+            except UnicodeDecodeError:
+                # Stronghold 2.18.1 tiene una raya en cp1252 (0x97) en un
+                # contrato; en partida ese texto lleva el byte crudo.
+                print("aviso: %s no es UTF-8; se lee como cp1252" % f.relative_to(origen), file=sys.stderr)
+                codigo = crudo.decode("cp1252")
+            dest.write_bytes(desverbatim(codigo).encode("utf-8"))
 
 
 def escribir(path, texto):
@@ -657,6 +738,60 @@ def git(*args):
     subprocess.run(["git", *args], check=True)
 
 
+def abrir_zips(fuente, carpeta, destino):
+    """Comprueba el sha256 de cada zip de fuente.toml y, si `destino` no
+    existe, extrae cada uno en su subcarpeta (destino/1, destino/2...).
+    `zip` y `sha256` son un texto o dos listas paralelas: el mod principal
+    y sus addons. Devuelve las subcarpetas en el orden de fuente.toml.
+    Un solo zip dado como texto se extrae en `destino` mismo, como hacía
+    Stronghold antes de admitir addons."""
+    zips, shas = fuente["zip"], fuente["sha256"]
+    solo = isinstance(zips, str)
+    if solo:
+        zips, shas = [zips], [shas]
+    assert len(zips) == len(shas), "fuente.toml: `zip` y `sha256` con distinta longitud"
+    for nombre, sha in zip(zips, shas):
+        if hashlib.sha256((carpeta / nombre).read_bytes()).hexdigest() != sha:
+            sys.exit("%s no tiene el sha256 que fija fuente.toml" % (carpeta / nombre))
+    carpetas = [destino] if solo else [destino / str(i) for i in range(1, len(zips) + 1)]
+    if not destino.exists():
+        for nombre, sub in zip(zips, carpetas):
+            with zipfile.ZipFile(carpeta / nombre) as zf:
+                zf.extractall(sub)
+    return carpetas
+
+
+def unir(textos):
+    """Une las salidas del extractor de varias fuentes (el mod y sus addons).
+
+    Rosetta busca por el `en` y no por fichero: un addon que sustituye un
+    fichero del principal no quita sus textos, que siguen saliendo sin el
+    addon. Se quedan todos los pares del primero; de cada fuente siguiente,
+    los que traen un `en` nuevo, con su `// FILE:` y su contexto.
+    """
+    primero, *resto = textos
+    lineas = primero.split("\n")
+    cierre = len(lineas) - 1 - lineas[::-1].index("]")
+    vistos = {b.en for b in bloques(primero)}
+    nuevas = []
+    for texto in resto:
+        lo = texto.split("\n")
+        quitar = set()
+        for b in bloques(texto):
+            if b.en in vistos:
+                quitar.update(range(b.inicio, b.fin + 1))
+                if b.contexto:
+                    quitar.add(b.inicio - 1)
+        cuerpo = [l for i, l in enumerate(lo[lo.index("local pairs = [") + 1:len(lo) - 1 - lo[::-1].index("]")],
+                                         start=lo.index("local pairs = [") + 1) if i not in quitar]
+        # Un // FILE: que se ha quedado sin pares sobra.
+        cuerpo = [l for i, l in enumerate(cuerpo)
+                  if not (FILE_RE.match(l) and (i + 1 == len(cuerpo) or FILE_RE.match(cuerpo[i + 1])))]
+        vistos |= {b.en for b in bloques(texto)}
+        nuevas += cuerpo
+    return "\n".join(lineas[:cierre] + nuevas + lineas[cierre:])
+
+
 def extraer(forzar):
     if CORPUS_LEGENDS.exists() and not forzar:
         hechos = [b for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")) if b.es]
@@ -665,27 +800,38 @@ def extraer(forzar):
                      % (CORPUS_LEGENDS.name, len(hechos)))
 
     fuente = tomllib.loads(FUENTE_TOML.read_text(encoding="utf-8"))
-    if not FUENTE.exists():
-        git("clone", "--depth", "1", "--branch", fuente["etiqueta"], "--filter=blob:none",
-            "--sparse", fuente["repo"], str(FUENTE))
-        git("-C", str(FUENTE), "sparse-checkout", "set", *fuente["rutas"])
-    head = subprocess.run(["git", "-C", str(FUENTE), "rev-parse", "HEAD"],
-                          check=True, capture_output=True, text=True).stdout.strip()
-    if head != fuente["commit"]:
-        sys.exit("la fuente está en %s y fuente.toml fija %s; fija el commit o borra %s"
-                 % (head, fuente["commit"], FUENTE))
+    if "zip" in fuente:
+        carpetas = abrir_zips(fuente, Path(os.environ.get("DATA_DIR", "")), FUENTE)
+    else:
+        carpetas = [FUENTE]
+        if not FUENTE.exists():
+            git("clone", "--depth", "1", "--branch", fuente["etiqueta"], "--filter=blob:none",
+                "--sparse", fuente["repo"], str(FUENTE))
+            git("-C", str(FUENTE), "sparse-checkout", "set", *fuente["rutas"])
+        head = subprocess.run(["git", "-C", str(FUENTE), "rev-parse", "HEAD"],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        if head != fuente["commit"]:
+            sys.exit("la fuente está en %s y fuente.toml fija %s; fija el commit o borra %s"
+                     % (head, fuente["commit"], FUENTE))
 
     # Se extrae desde dentro de la copia con "." para que los // FILE: queden
     # relativos (scripts\...), como en base_es.nut, y no con la ruta local.
-    with tempfile.TemporaryDirectory() as tmp:
-        copia_extraible(FUENTE, Path(tmp), fuente["rutas"])
-        salida = subprocess.run(
-            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
-            cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
-    sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
-    if salida.returncode:
-        sys.exit("el extractor terminó con código %d" % salida.returncode)
-    texto = salida.stdout.decode("utf-8").replace("\r\n", "\n")
+    textos = []
+    for carpeta in carpetas:
+        with tempfile.TemporaryDirectory() as tmp:
+            copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
+            salida = subprocess.run(
+                [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
+                cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
+        sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
+        if salida.returncode:
+            sys.exit("el extractor terminó con código %d" % salida.returncode)
+        textos.append(salida.stdout.decode("utf-8").replace("\r\n", "\n"))
+    texto = unir(textos)
+    del_principal = {b.en for b in bloques(textos[0])}
+    for i, t in enumerate(textos[1:], start=2):
+        print("pares del zip %d que no están en el principal: %d"
+              % (i, len({b.en for b in bloques(t)} - del_principal)))
     texto, n = CABECERA_MOD_RE.subn(
         'mod = {id = "%s", version = "%s"}' % (fuente["mod_id"], fuente["etiqueta"]), texto)
     assert n == 1, "la cabecera del extractor ha cambiado"
@@ -699,6 +845,10 @@ def extraer(forzar):
     if dups:
         print("\n".join(dups[:20]))
         sys.exit("%d `en` repetidos tras la criba; la fusión los necesita únicos" % len(dups))
+    if CORPUS_LEGENDS != CORPUS_LEGENDS_FIJO and CORPUS_LEGENDS_FIJO.exists():
+        de_legends = {b.en: b.es for b in bloques(CORPUS_LEGENDS_FIJO.read_text(encoding="utf-8")) if b.es}
+        texto, n = rellenar(texto, de_legends)
+        print("prerrellenados con el corpus de Legends: %d" % n)
     resto = bloques(texto)
     escribir(CORPUS_LEGENDS, texto)
     print("pares totales: %d" % total)
@@ -709,6 +859,9 @@ def extraer(forzar):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--mod"] and len(argv) > 1:
+        usar_mod(argv[1])
+        argv = argv[2:]
     if argv[:1] == ["extraer"]:
         extraer(forzar="--forzar" in argv)
     elif argv[:1] == ["partir"]:

@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lotes
-from lotes import bloques, cribar, duplicados
+from lotes import bloques, cribar, duplicados, unir
 
 FIXTURE = '''if (!("Rosetta" in getroottable())) return;
 
@@ -68,6 +68,16 @@ def test_cribar_identificadores_de_pantalla():
     assert len(bloques(texto)) == 3
 
 
+def test_cribar_identificadores_con_puntos():
+    # Dynamic Spawns (Reforged) nombra sus unidades "Unit.RF.BanditThug".
+    ids = FIXTURE.replace('en = "Already done"', 'en = "Unit.RF.BanditThug"')
+    texto, n = cribar(ids, set())
+    assert n == 1
+    assert '    // en = "Unit.RF.BanditThug"\n    // identificador con puntos\n' in texto
+    for visible in ("e.g. a sword", "Hand Axe.", "v1.2", "See also: Morale."):
+        assert not lotes.es_identificador(visible)
+
+
 def test_cribar_sin_coincidencias_es_identidad():
     assert cribar(FIXTURE, set()) == (FIXTURE, 0)
 
@@ -79,6 +89,52 @@ def test_extraer_se_niega_con_traducciones(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         lotes.extraer(forzar=False)
     assert corpus.read_bytes() == FIXTURE.encode("utf-8")
+
+
+def _zip(path, ficheros):
+    import hashlib
+    import zipfile
+    with zipfile.ZipFile(path, "w") as z:
+        for nombre, contenido in ficheros.items():
+            z.writestr(nombre, contenido)
+    return path.name, hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_abrir_zips_cada_uno_en_su_carpeta(tmp_path):
+    a = _zip(tmp_path / "a.zip", {"scripts/x.nut": "principal"})
+    b = _zip(tmp_path / "b.zip", {"scripts/x.nut": "addon"})
+    carpetas = lotes.abrir_zips({"zip": [a[0], b[0]], "sha256": [a[1], b[1]]}, tmp_path, tmp_path / "f")
+    assert [c.name for c in carpetas] == ["1", "2"]
+    assert (carpetas[0] / "scripts" / "x.nut").read_text() == "principal"
+    assert (carpetas[1] / "scripts" / "x.nut").read_text() == "addon"
+
+
+def test_abrir_zips_un_solo_zip_y_sha_erroneo(tmp_path):
+    nombre, sha = _zip(tmp_path / "a.zip", {"scripts/x.nut": "x"})
+    carpetas = lotes.abrir_zips({"zip": nombre, "sha256": sha}, tmp_path, tmp_path / "f1")
+    assert (carpetas[0] / "scripts" / "x.nut").exists()
+    with pytest.raises(SystemExit):
+        lotes.abrir_zips({"zip": [nombre], "sha256": ["0" * 64]}, tmp_path, tmp_path / "f2")
+    assert not (tmp_path / "f2").exists()
+
+
+ADDON = FIXTURE.replace("scripts\\items\\a.nut", "scripts\\items\\z.nut").replace(
+    'en = "A crude axe"', 'en = "Only in addon"')
+
+
+def test_unir_quita_repetidos_y_conserva_lo_nuevo():
+    unido = unir([FIXTURE, ADDON])
+    b = bloques(unido)
+    assert [x.en for x in b] == ["Hand Axe", "A crude axe", "Already done",
+                                 "Has a range of <range:int> tiles", "Only in addon"]
+    # Gana el primero; el nuevo conserva su FILE y no arrastra contextos ni FILE vacíos.
+    assert b[0].file == "scripts\\items\\a.nut" and b[0].contexto == "a.create.m.Name"
+    assert b[4].file == "scripts\\items\\z.nut" and b[4].contexto is None
+    assert unido.count("// FILE: scripts\\skills\\b.nut") == 1
+    assert unido.count("// context:") == 1
+    assert unido.endswith("]\n::Rosetta.add(rosetta, pairs);\n")
+    assert duplicados(unido) == []
+    assert unir([FIXTURE]) == FIXTURE
 
 
 def test_desverbatim_convierte_y_respeta_lo_demas():
@@ -120,6 +176,9 @@ def test_grupo_por_contexto():
     assert lotes.grupo(_b("Seance", contexto="activesDefs.push().Name")) == "termino"
     assert lotes.grupo(_b("Join us!", contexto="x.create.m.Screens.push().Options.Text")) == "resto"
     assert lotes.grupo(_b("Cat")) == "resto"
+    # Reforged: ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo = "Tempo"})
+    assert lotes.grupo(_b("Tempo", contexto="::MSU.Table.merge().RF_Tempo")) == "termino"
+    assert lotes.grupo(_b("Gain", contexto="::MSU.Table.merge().RF_Tempo.::UPD.getDescription().Fluff")) == "resto"
 
 
 def test_categoria():
@@ -346,6 +405,26 @@ def test_rechaza_barra_sin_espacios(entorno):
     _rechaza(entorno, _swing("%name% lanza un tajo a su enemigo con {un hacha de mano|un hacha}."))
 
 
+def _formales(en, es):
+    return lotes.problemas_formales(en, es, "    {\n        en = %s\n        es = %s\n    }"
+                                    % (lotes.literal(en), lotes.literal(es)))
+
+
+def test_enlace_anidado_no_es_variante():
+    # Nested Tooltips (Reforged): [texto visible|Concept.X]; la barra no es de variante.
+    en = "Gain [Resolve|Concept.Bravery] and [$ $|Perk+perk_nimble] {a | b}."
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a | b}.") == []
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a|b}.") != []
+
+
+def test_enlace_anidado_conserva_la_clave_y_el_dolar():
+    en = "Gain [Resolve|Concept.Bravery] with [$ $|Perk+perk_nimble]."
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] con [$ $|Perk+perk_nimble].") == []
+    assert _formales(en, "Gana [Resolución|Concept.Resolve] con [$ $|Perk+perk_nimble].") != []
+    assert _formales(en, "Gana Resolución con [$ $|Perk+perk_nimble].") != []
+    assert _formales(en, "Gana [Resolución|Concept.Bravery] con [Ágil|Perk+perk_nimble].") != []
+
+
 def test_rechaza_en_del_base(entorno):
     _rechaza(entorno, ('        en = "<this.m.Name> attacks"\n        es = ""',
                        '        mode = "pattern"\n        en = "Already in base"\n        es = "Ya"'))
@@ -476,9 +555,74 @@ def test_acepta_patron_desde_porcentaje_s():
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
 
 
+def test_acepta_pista_convertida_en_capturas_y_texto():
+    # Texto literal dentro de un color (Reforged): <o:tag>texto<c:tag>, como pide
+    # la guía de Rosetta; el texto de alrededor de la pista no cambia.
+    orig = lotes.bloques(_mini('        en = "<::MSU.Text.colorNegative(This perk cannot be refunded.)>"\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "<o:tag>This perk cannot be refunded.<c:tag>"\n'
+                                      '        es = "<o>Esta ventaja no se puede reembolsar.<c>"'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+    orig = lotes.bloques(_mini('        en = "Gain <::MSU.Text.colorizeMultWithText(x)> damage"\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Gain <o:tag><v:val> more<c:tag> damage"\n'
+                                      '        es = "Ganas <o><v> más<c> de daño"'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+
+
+def test_acepta_huecos_pegados_en_un_solo_tramo():
+    # Dos huecos sin texto entre ellos (artículo y nombre, o %s y un <br> de
+    # HTML) pueden pasar a un solo tramo: el runtime no admite dos :str
+    # seguidos ni un <br> literal en un patrón.
+    casos = [("<name><br>is NOT compatible.", "<x:str>is NOT compatible.", "<x>NO es compatible."),
+             ("Will spawn <::getArticle(n)><n> here", "Will spawn an <e:str> here", "Hace aparecer un <e> aquí"),
+             ("<name>(<mod.ID>)<br>is NOT", "<name:str>(<id:str>)<br:str>is NOT", "<name>(<id>)<br>NO es")]
+    for orig_en, en, es in casos:
+        orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "%s"\n        es = ""' % orig_en))
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "%s"' % (en, es)))
+        assert lotes.validar(orig, nuevo, set(), [])[0] == [], en
+
+
+def test_huecos_pegados_no_abren_otros_cambios():
+    orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "<name><br>is NOT compatible."\n        es = ""'))
+    for en in ("<x:str>is compatible.", "<x:str>is NOT compatible!", "is NOT compatible."):
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "x"' % en))
+        assert lotes.validar(orig, nuevo, set(), [])[0] != [], en
+
+
+def test_rechaza_pista_convertida_que_toca_el_texto_de_alrededor():
+    orig = lotes.bloques(_mini('        en = "Gain <::MSU.Text.colorizeMultWithText(x)> damage"\n        es = ""'))
+    for en in ("Get <o:tag><v:val> more<c:tag> damage", "Gain <o:tag><v:val> more<c:tag> damage!",
+               "Gain more damage"):
+        nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "%s"\n        es = "x"' % en))
+        assert lotes.validar(orig, nuevo, set(), [])[0] != [], en
+
+
+def test_enlace_con_capturas_en_la_clave():
+    en = "Ruined [<name:str>|WorldEntity+<id:int>] nearby"
+    patron = lambda es: lotes.problemas_formales(en, es, '    {\n        mode = "pattern"\n        en = %s\n        es = %s\n    }'
+                                                  % (lotes.literal(en), lotes.literal(es)))
+    assert patron("[<name>|WorldEntity+<id>] en ruinas cerca") == []
+    assert patron("[<name>|WorldEntity+<otro>] en ruinas cerca") != []
+
+
 def test_rechaza_patron_desde_porcentaje_s_que_cambia_el_texto():
     orig = lotes.bloques(_mini('        en = "Drive the nomads away from %s."\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Drive <who:str> away from <town:str>."\n        es = "Expulsa a <who> de <town>."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] != []
+
+
+def test_acepta_el_porcentaje_doble_de_format_como_uno():
+    # format() deja "20%" en partida donde el código escribe "20%%".
+    orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "Pay 20%% more to <perk>."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Pay 20% more to <perk:str>."\n        es = "Paga un 20% más a <perk>."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+    orig = lotes.bloques(_mini('        en = "Wages are 20%% higher."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        en = "Wages are 20% higher."\n        es = "La paga es un 20% más alta."'))
+    assert lotes.validar(orig, nuevo, set(), [])[0] == []
+
+
+def test_el_porcentaje_doble_no_abre_otros_cambios():
+    orig = lotes.bloques(_mini('        en = "Wages are 20%% higher."\n        es = ""'))
+    nuevo = lotes.entradas_lote(_mini('        en = "Wages are 30% higher."\n        es = "La paga es un 30% más alta."'))
     assert lotes.validar(orig, nuevo, set(), [])[0] != []
 
 
