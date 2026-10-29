@@ -85,11 +85,11 @@ LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 2, "TOKENS": 1, "VARIANTES": 16}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 LINEA_BASE_MODS = {
     "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
-    # Revisados al fusionar 0001-0016 y 0022-0025: tokens de género castellanos
-    # y pronombres ingleses omitidos, cifras en verde por su efecto para el
-    # jugador (decisión del 24/10) y los colores fijos que trae el corpus de
-    # Legends.
-    "mod_sellswords": {"DUP_VECINO": 22, "RECORTE": 33, "TOKENS": 22},
+    # Revisados al fusionar los 25 lotes: tokens de género castellanos y
+    # pronombres ingleses omitidos, cifras coloreadas por su efecto para el
+    # jugador (decisión del 24/10), los colores fijos que trae el corpus de
+    # Legends y «Llevo un tiempo» (presente, no «llevó»).
+    "mod_sellswords": {"DUP_VECINO": 22, "RECORTE": 60, "TILDES": 1, "TOKENS": 43},
 }
 
 

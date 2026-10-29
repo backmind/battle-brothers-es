@@ -5440,7 +5440,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendDebilitate = "\nAnkles, hands, elbows and knees, you've learned how to fight dirty to secure victory.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which primes your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nAnkles, hands, elbows and knees, you've learned how to fight dirty to secure victory.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which primes your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = "\nTobillos, manos, codos y rodillas. Has aprendido a pelear sucio para asegurarte la victoria.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%negative%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
+        es = "\nTobillos, manos, codos y rodillas. Has aprendido a pelear sucio para asegurarte la victoria.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%positive%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.Duelist
     {
@@ -14800,1154 +14800,1155 @@ local pairs = [
     // context: ::Const.EntityType.BanditVeteran.::Const.EntityType.addNew()
     {
         en = "Bandit Veteran"
-        es = ""
+        es = "Bandido veterano"
     }
     // context: ::Const.EntityType.BanditVeteran.::Const.EntityType.addNew()
     {
         en = "Bandit Veterans"
-        es = ""
+        es = "Bandidos veteranos"
     }
     // context: ::Const.EntityType.BanditWarlord.::Const.EntityType.addNew()
     {
         en = "Bandit Warlord"
-        es = ""
+        es = "Señor de la guerra bandido"
     }
     // context: ::Const.EntityType.BanditWarlord.::Const.EntityType.addNew()
     {
         en = "Bandit Warlords"
-        es = ""
+        es = "Señores de la guerra bandidos"
     }
     // context: ::Const.EntityType.LegendGoblinPlunderer.::Const.EntityType.addNew()
     {
         en = "Goblin Plunderer"
-        es = ""
+        es = "Saqueador goblin"
     }
     // context: ::Const.EntityType.LegendGoblinPlunderer.::Const.EntityType.addNew()
     {
         en = "Goblin Plunderers"
-        es = ""
+        es = "Saqueadores goblins"
     }
     // context: ::Const.EntityType.LegendBarbarianMarauder.::Const.EntityType.addNew()
     {
         en = "Barbarian Marauder"
-        es = ""
+        es = "Merodeador bárbaro"
     }
     // context: ::Const.EntityType.LegendBarbarianMarauder.::Const.EntityType.addNew()
     {
         en = "Barbarian Marauders"
-        es = ""
+        es = "Merodeadores bárbaros"
     }
     // FILE: mod_legends\!!config\actives_defs.nut
     // context: activesDefs.push().Name
     {
         en = "Jump Attack"
-        es = ""
+        es = "Ataque en salto"
     }
     // FILE: mod_legends\!!config\camp_contracts.nut
     // context: ::Legends.CampContracts.IntroBandits.Text
     {
         en = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{A man surprises you by sliding into your shoulder. You just about draw your sword when he quickly explains that a man by the name of %employer% has sought your acquaintance. Sheathing your weapon, you tell the stranger to take you to him - if he's got business, he should tell you himself. The messenger nods and leads the way to a bandit's hideut. | A messenger - a young lad about as tall as a longsword - sprints by you, throwing a scroll into the air as he swings past. You catch it, but by the time you can look for the kid he's already gone. Shrugging, you open the scroll and find the name of %employer%. Directions to a bandit's hideout tag the bottom of the scroll.}"
-        es = ""
+        es = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{Un hombre te sorprende al chocar contra tu hombro. Estás a punto de desenvainar la espada cuando él te explica rápidamente que un hombre llamado %employer% desea conocerte. Envainas el arma y le dices al desconocido que te lleve ante él: si tiene algún asunto, que te lo diga en persona. El mensajero asiente y te guía hasta una guarida de bandidos. | Un mensajero, un muchacho que no es más alto que una espada larga, pasa corriendo a tu lado y lanza un pergamino al aire al pasar. Lo atrapas, pero cuando buscas al chico con la mirada, ya se ha ido. Te encoges de hombros, abres el pergamino y encuentras el nombre de %employer%. Al pie del pergamino hay indicaciones para llegar a una guarida de bandidos.}"
     }
     // context: ::Legends.CampContracts.IntroNecromancers.Text
     {
         en = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{Your fire dims without warning. Flames hiss, shrinking to embers. Then you see a %person_employer% made of shadow and silk, gliding closer. %SPEECH_ON%Don't be alarmed. I need help… not a heart.%SPEECH_OFF% A ritual has gone wrong. Something is feeding on the dead, but it's not %them_employer% doing. %SPEECH_ON%Not everything that reeks of death is mine.%SPEECH_OFF%%They_employer% offers more gold than sense.}"
-        es = ""
+        es = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{Tu fuego mengua sin previo aviso. Las llamas sisean y se reducen a brasas. Entonces ves a %un_employer% %hombre_employer% hech%o_employer% de sombra y seda que se acerca deslizándose. %SPEECH_ON%No te alarmes. Necesito ayuda… no un corazón.%SPEECH_OFF% Un ritual ha salido mal. Algo se está alimentando de los muertos, pero no es obra suya. %SPEECH_ON%No todo lo que apesta a muerte es mío.%SPEECH_OFF%Te ofrece más oro que sensatez.}"
     }
     // context: ::Legends.CampContracts.IntroLegion.Text
     {
         en = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{The camp is punctuated with the sharpening of blades and the creaking of bones. Little other noise is made outside of preparation for the next battle, only accented by quiet servitude. With little ceremony, announcement or forewarning, you find an %person_employer% stepping into the camp. Without a word, they hand you a sealed scroll...}"
-        es = ""
+        es = "[img]gfx/ui/events/legend_camp_hunt.png[/img]{El afilado de las hojas y el crujir de los huesos salpican el campamento. Apenas se oye otro ruido que el de los preparativos para la próxima batalla, acompañados solo por una servidumbre silenciosa. Sin apenas ceremonia, anuncio ni aviso, ves que %un_employer% %hombre_employer% entra en el campamento. Sin decir palabra, te entrega un pergamino sellado...}"
     }
     // FILE: mod_legends\!!config\item_names.nut
     // context: ::Const.Strings.SlingNames
     {
         en = "Dragons Breath"
-        es = ""
+        es = "Aliento de dragón"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Hag Bane"
-        es = ""
+        es = "Ruina de la bruja"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Play"
-        es = ""
+        es = "El juego"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Fool's crown"
-        es = ""
+        es = "Corona del tonto"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Silent Shroud"
-        es = ""
+        es = "La mortaja silenciosa"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Dawning Hope"
-        es = ""
+        es = "La esperanza naciente"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Purifier's"
-        es = ""
+        es = "Del Purificador"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Settling"
-        es = ""
+        es = "El asentamiento"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Quickening"
-        es = ""
+        es = "El avivamiento"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Rising"
-        es = ""
+        es = "El ascenso"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Begger's"
-        es = ""
+        es = "Del Mendigo"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Builder's"
-        es = ""
+        es = "Del Constructor"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Shieldmaiden's"
-        es = ""
+        es = "De la Doncella escudera"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Mistwalker's"
-        es = ""
+        es = "Del Caminante de la niebla"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Stalker's"
-        es = ""
+        es = "Del Acechador"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Setting"
-        es = ""
+        es = "El ocaso"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Crypt Keeper's"
-        es = ""
+        es = "Del Guardacriptas"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Falling"
-        es = ""
+        es = "La caída"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Tamer's"
-        es = ""
+        es = "Del Domador"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Handmaiden's"
-        es = ""
+        es = "De la Doncella"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Slayer's"
-        es = ""
+        es = "Del Matador"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Wanderer's"
-        es = ""
+        es = "Del Errante"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Profiteer's"
-        es = ""
+        es = "Del Especulador"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Stonewatcher's"
-        es = ""
+        es = "Del Vigía de piedra"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "The Shattering"
-        es = ""
+        es = "El quebranto"
     }
     // context: ::Const.Strings.LegendArmorLayers
     {
         en = "Chanter's"
-        es = ""
+        es = "Del Cantor"
     }
     // context: ::Const.Strings.LegendHelmetLayers.extend()
     {
         en = "The Masque"
-        es = ""
+        es = "La máscara"
     }
     // FILE: mod_legends\!!config\perk_strings.nut
     // context: ::Const.Strings.PerkName.LegendDoubleStrike
     {
         en = "Double Strike"
-        es = ""
+        es = "Doble golpe"
     }
     // context: ::Const.Strings.PerkName.LegendCascade
     {
         en = "Cascade strikes"
-        es = ""
+        es = "Golpes en cascada"
     }
     // context: ::Const.Strings.PerkName.LegendValaInscriptionMastery
     {
         en = "Inscription Mastery"
-        es = ""
+        es = "Dominio de las Inscripciones"
     }
     // context: ::Const.Strings.PerkName.LegendValaInscribeWeapon
     {
         en = "Rune Sigils: Weapons"
-        es = ""
+        es = "Sellos rúnicos: Armas"
     }
     // context: ::Const.Strings.PerkName.LegendValaInscribeHelmet
     {
         en = "Rune Sigils: Helmets"
-        es = ""
+        es = "Sellos rúnicos: Yelmos"
     }
     // context: ::Const.Strings.PerkName.LegendValaInscribeArmor
     {
         en = "Rune Sigils: Armors"
-        es = ""
+        es = "Sellos rúnicos: Armaduras"
     }
     // context: ::Const.Strings.PerkName.LegendValaInscribeShield
     {
         en = "Rune Sigils: Shields"
-        es = ""
+        es = "Sellos rúnicos: Escudos"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyGhoul
     {
         en = "Favoured Enemy - Nachzehrer"
-        es = ""
+        es = "Enemigo predilecto - Nachzehrer"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyHexen
     {
         en = "Favoured Enemy - Hexen"
-        es = ""
+        es = "Enemigo predilecto - Hexen"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyAlps
     {
         en = "Favoured Enemy - Alp"
-        es = ""
+        es = "Enemigo predilecto - Alp"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyUnhold
     {
         en = "Favoured Enemy - Unhold"
-        es = ""
+        es = "Enemigo predilecto - Trol"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyLindwurm
     {
         en = "Favoured Enemy - Lindwurm"
-        es = ""
+        es = "Enemigo predilecto - Lindwurm"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyDirewolf
     {
         en = "Favoured Enemy - Direwolf"
-        es = ""
+        es = "Enemigo predilecto - Lobo huargo"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemySpider
     {
         en = "Favoured Enemy - Spider"
-        es = ""
+        es = "Enemigo predilecto - Araña"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemySchrat
     {
         en = "Favoured Enemy - Schrat"
-        es = ""
+        es = "Enemigo predilecto - Schrat"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyOrk
     {
         en = "Favoured Enemy - Orc"
-        es = ""
+        es = "Enemigo predilecto - Orco"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyGoblin
     {
         en = "Favoured Enemy - Goblin"
-        es = ""
+        es = "Enemigo predilecto - Goblin"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyVampire
     {
         en = "Favoured Enemy - Greater Dead"
-        es = ""
+        es = "Enemigo predilecto - Muertos mayores"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemySkeleton
     {
         en = "Favoured Enemy - Ancient Dead"
-        es = ""
+        es = "Enemigo predilecto - Muertos ancestrales"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyZombie
     {
         en = "Favoured Enemy - Wiedergänger"
-        es = ""
+        es = "Enemigo predilecto - Wiederganger"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyNoble
     {
         en = "Favoured Enemy - Noble"
-        es = ""
+        es = "Enemigo predilecto - Noble"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyBandit
     {
         en = "Favoured Enemy - Brigand"
-        es = ""
+        es = "Enemigo predilecto - Bandido"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyBarbarian
     {
         en = "Favoured Enemy - Barbarian"
-        es = ""
+        es = "Enemigo predilecto - Bárbaro"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyArcher
     {
         en = "Favoured Enemy - Archer"
-        es = ""
+        es = "Enemigo predilecto - Arquero"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyMercenary
     {
         en = "Favoured Enemy - Mercenary"
-        es = ""
+        es = "Enemigo predilecto - Mercenario"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyCaravan
     {
         en = "Favoured Enemy - Peasantry"
-        es = ""
+        es = "Enemigo predilecto - Campesinado"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemySoutherner
     {
         en = "Favoured Enemy - Southerner"
-        es = ""
+        es = "Enemigo predilecto - Sureño"
     }
     // context: ::Const.Strings.PerkName.LegendFavouredEnemyNomad
     {
         en = "Favoured Enemy - Nomad"
-        es = ""
+        es = "Enemigo predilecto - Nómada"
     }
     // context: ::Const.Strings.PerkName.LegendRoster
     {
         en = "The Apprentice"
-        es = ""
+        es = "El aprendiz"
     }
     // context: ::Const.Strings.PerkName.LegendRoster2
     {
         en = "The Bodyguards"
-        es = ""
+        es = "Los guardaespaldas"
     }
     // context: ::Const.Strings.PerkName.LegendRoster3
     {
         en = "The Team"
-        es = ""
+        es = "El equipo"
     }
     // context: ::Const.Strings.PerkName.LegendRoster4
     {
         en = "The Squad"
-        es = ""
+        es = "La escuadra"
     }
     // context: ::Const.Strings.PerkName.LegendRoster5
     {
         en = "The Section"
-        es = ""
+        es = "La sección"
     }
     // context: ::Const.Strings.PerkName.LegendRoster6
     {
         en = "The Platoon"
-        es = ""
+        es = "El pelotón"
     }
     // context: ::Const.Strings.PerkName.LegendRoster7
     {
         en = "The Company"
-        es = ""
+        es = "La compañía"
     }
     // context: ::Const.Strings.PerkName.LegendTrophyHunter
     {
         en = "Trophy Hunter"
-        es = ""
+        es = "Cazatrofeos"
     }
     // context: ::Const.Strings.PerkDescription.LegendAnchor
     {
         // ::Const.Strings.PerkDescription.LegendAnchor <- "\nHold your ground!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking [color=%positive%]+5[/color] Melee Skill, Ranged Skill and Melee Defense as long as you have not moved during your turn. You will start combat with 1 stack.\n\n• If you were to receive [color=%status%]Stagger[/color] instead remove a stack.\n";
         mode = "pattern"
         en = "\nHold your ground!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking [color=%positive%]+5[/color] Melee Skill, Ranged Skill and Melee Defense as long as you have not moved during your turn. You will start combat with 1 stack.\n\n• If you were to receive [color=%status%]Stagger[/color] instead remove a stack.\n"
-        es = ""
+        es = "\n¡Mantente firme!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación acumulable de [color=%positive%]+5[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Defensa cuerpo a cuerpo mientras no te hayas movido durante tu turno. Empiezas el combate con 1 acumulación.\n\n• Si fueras a quedar [color=%status%]Tambaleante[/color], en su lugar pierdes una acumulación.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBallistics
     {
         // ::Const.Strings.PerkDescription.LegendBallistics <- "\nThrough familiarity and training with your weapon, you know just how your projectiles will fly.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Crossbows gain a scaling bonus to armor penetration depending on the distance to the target with the highest bonus in melee and the lowest at maximum range for the relevant skill. [color=%skill%]Shoot Bolt[/color] gains up to 20%, while [color=%skill%]Shoot Heavy Bolt[/color] and [color=%skill%]Shoot Stake[/color] gain up to [color=%positive%]+30%[/color] instead.\n\n• The range penalty to hitchance is reduced by [color=%negative%]-2[/color] per tile for all ranged weapons.\n";
         mode = "pattern"
         en = "\nThrough familiarity and training with your weapon, you know just how your projectiles will fly.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Crossbows gain a scaling bonus to armor penetration depending on the distance to the target with the highest bonus in melee and the lowest at maximum range for the relevant skill. [color=%skill%]Shoot Bolt[/color] gains up to 20%, while [color=%skill%]Shoot Heavy Bolt[/color] and [color=%skill%]Shoot Stake[/color] gain up to [color=%positive%]+30%[/color] instead.\n\n• The range penalty to hitchance is reduced by [color=%negative%]-2[/color] per tile for all ranged weapons.\n"
-        es = ""
+        es = "\nGracias a la familiaridad y el entrenamiento con tu arma, sabes exactamente cómo volarán tus proyectiles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las ballestas obtienen una bonificación escalonada a la penetración de armadura según la distancia al objetivo: la mayor, cuerpo a cuerpo, y la menor, al alcance máximo de la habilidad correspondiente. [color=%skill%]Disparar virote[/color] obtiene hasta un 20%, mientras que [color=%skill%]Disparar virote pesado[/color] y [color=%skill%]Disparar estaca[/color] obtienen hasta un [color=%positive%]+30%[/color].\n\n• La penalización por distancia a la probabilidad de impacto se reduce en [color=%negative%]-2[/color] por casilla para todas las armas a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackswing
     {
         // ::Const.Strings.PerkDescription.LegendBackswing <- "\nUse your built up inertia to wreak havoc on the second swing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After performing [color=%skill%]Round Swing[/color], [color=%skill%]Swing[/color], [color=%skill%]Thresh[/color], [color=%skill%]Reap[/color], [color=%skill%]Castigate[/color] and [color=%skill%]Shatter[/color] you can perform a followup for [color=%negative%]-50%[/color] Fatigue and Action Points. [color=%skill%]Swing[/color] Damage is reduced by [color=%negative%]-25%[/color] and for the rest of the skills by [color=%negative%]-50%[/color].\n\n• Moving, ending your turn or waiting will all remove this effect.\n";
         mode = "pattern"
         en = "\nUse your built up inertia to wreak havoc on the second swing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After performing [color=%skill%]Round Swing[/color], [color=%skill%]Swing[/color], [color=%skill%]Thresh[/color], [color=%skill%]Reap[/color], [color=%skill%]Castigate[/color] and [color=%skill%]Shatter[/color] you can perform a followup for [color=%negative%]-50%[/color] Fatigue and Action Points. [color=%skill%]Swing[/color] Damage is reduced by [color=%negative%]-25%[/color] and for the rest of the skills by [color=%negative%]-50%[/color].\n\n• Moving, ending your turn or waiting will all remove this effect.\n"
-        es = ""
+        es = "\nAprovecha la inercia acumulada para causar estragos con el segundo golpe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras realizar [color=%skill%]Golpe circular[/color], [color=%skill%]Corte amplio[/color], [color=%skill%]Trillar[/color], [color=%skill%]Segar[/color], [color=%skill%]Castigar[/color] y [color=%skill%]Destrozar[/color], puedes realizar un golpe de seguimiento con un [color=%negative%]-50%[/color] de Fatiga y Puntos de acción. El daño de [color=%skill%]Corte amplio[/color] se reduce en un [color=%negative%]-25%[/color] y el del resto de habilidades en un [color=%negative%]-50%[/color].\n\n• Moverte, terminar tu turno o esperar elimina este efecto.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDebilitate
     {
         // ::Const.Strings.PerkDescription.LegendDebilitate <- "\nAnkles, hands, elbows and knees, you've learned how to fight dirty to secure victory.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which can prime your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nAnkles, hands, elbows and knees, you've learned how to fight dirty to secure victory.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which can prime your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue.\n"
-        es = ""
+        es = "\nTobillos, manos, codos y rodillas: has aprendido a pelear sucio para asegurarte la victoria.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%positive%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPerfectFocus
     {
         // ::Const.Strings.PerkDescription.LegendPerfectFocus <- "\nTake a deep breath, then get to work.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Perfect Focus[/color] skill which allows the use of all other skills at [color=%negative%]half[/color] the normal Action Point cost (rounded down), but increases Fatigue cost by [color=%positive%]+75%[/color] for one round.\n\n• Costs [color=%negative%]1[/color] AP and [color=%negative%]10[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nTake a deep breath, then get to work.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Perfect Focus[/color] skill which allows the use of all other skills at [color=%negative%]half[/color] the normal Action Point cost (rounded down), but increases Fatigue cost by [color=%positive%]+75%[/color] for one round.\n\n• Costs [color=%negative%]1[/color] AP and [color=%negative%]10[/color] Fatigue.\n"
-        es = ""
+        es = "\nRespira hondo y ponte manos a la obra.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enfoque perfecto[/color], que permite usar todas las demás habilidades a la [color=%negative%]mitad[/color] de su coste normal en Puntos de acción (redondeado hacia abajo), pero aumenta el coste de Fatiga en un [color=%positive%]+75%[/color] durante una ronda.\n\n• Cuesta [color=%negative%]1[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBloodyHarvest
     {
         en = "\nThere's wolves, bears, nachzehrers, and you. All beings of vicious slaughter.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%positive%]50%[/color] of the skill's fatigue cost is translated to Damage and Chance to hit. This accounts for any fatigue reduction or increase.   \n"
-        es = ""
+        es = "\nEstán los lobos, los osos, los nachzehrers y tú. Todos seres de matanza despiadada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]50%[/color] del coste de Fatiga de la habilidad se convierte en daño y probabilidad de impactar. Tiene en cuenta cualquier reducción o aumento de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendImmovableObject
     {
         en = "\nHeavy armor, a trusty shield and your heels dug into the ground and you can weather any storm.\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every 10 points of gear weight from all slot gain [color=%positive%]1[/color] Resolve and [color=%negative%]1%[/color] less damage ignoring armor.\n\n• If you have at least 50 gear weight any attack that would stun you will instead daze you.\n\n• If you have at least 80 gear weight and [color=%perk%]Steel Brow[/color] become immune to knockback and grab.\n"
-        es = ""
+        es = "\nCon armadura pesada, un escudo de confianza y los talones clavados en el suelo, puedes capear cualquier tormenta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada 10 puntos de peso del equipo en todas las ranuras, obtienes [color=%positive%]1[/color] de Resolución y un [color=%positive%]1%[/color] menos de daño queignora la armadura.\n\n• Si tienes al menos 50 de peso de equipo, cualquier ataque que fuera a aturdirte te atontará en su lugar.\n\n• Si tienes al menos 80 de peso de equipo y [color=%perk%]Cabeza dura[/color], te vuelves inmune a los empujones y los agarres.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDoubleStrike
     {
         en = "\nMaster the art of following up for devastating effects.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After landing a hit, the next attack this turn does [color=%positive%]25%[/color] overall damage and it costs [color=%negative%]20%[/color] less Fatigue than normal.\n\n• If the attack misses, the effect is lost.\n"
-        es = ""
+        es = "\nDomina el arte de encadenar ataques para lograr efectos devastadores.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras acertar un golpe, el siguiente ataque de este turno inflige un [color=%positive%]25%[/color] más de daño total y cuesta un [color=%negative%]20%[/color] menos de Fatiga de lo normal.\n\n• Si el ataque falla, el efecto se pierde.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendVengeance
     {
         en = "\n'You've done it now!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• After receiving a blow, the next attack this character attempts will inflict [color=%positive%]+100%[/color] damage to both Hitpoints and armor.\n\n• If the attack misses the effect is wasted. Does not work from friendly fire or any self inflicted damage.\n\n• Additionally a party member or pet dying will trigger the effect.\n"
-        es = ""
+        es = "\n'¡Ahora sí que la hiciste!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras recibir un golpe, el siguiente ataque que intente este personaje infligirá un [color=%positive%]+100%[/color] de daño tanto a los Puntos de vida como a la armadura.\n\n• Si el ataque falla, el efecto se desperdicia. No funciona con el fuego amigo ni con el daño autoinfligido.\n\n• Además, la muerte de un miembro del grupo o de una mascota activa el efecto.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTrophyHunter
     {
         en = "\nEach fight tells a story, with your glory and strength growing in their end.\n\n[color=%passive%][u]Passive:[/u][/color]\n• The gruesome trophies this character has collected will increase their Hitpoints, Fatigue, Resolve and Initiative by 1.\n\n• Will also allow them to terrify their opponents when enganged in melee and increase total Damage Done.\n\n• Total kills over 5 for a given faction will not count.\n"
-        es = ""
+        es = "\nCada combate cuenta una historia, y al final de cada uno crecen tu gloria y tu fuerza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los macabros trofeos que ha reunido este personaje aumentan en 1 sus Puntos de vida, su Fatiga, su Resolución y su Iniciativa.\n\n• También le permiten aterrorizar a sus oponentes en el cuerpo a cuerpo y aumentan el daño total infligido.\n\n• No cuentan las muertes por encima de 5 de una misma facción.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLookout
     {
         // ::Const.Strings.PerkDescription.LegendLookout <- "\nLearn to find your enemies before they find you.\n\n[color=%passive%][u]Passive:[/u][/color]\n• This Character's Vision is increased by [color=%positive%]+1[/color].\n\n• While on duty in the scout tent they grant [color=%positive%]+10%[/color] scouting.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Mark Target[/color] skill.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nLearn to find your enemies before they find you.\n\n[color=%passive%][u]Passive:[/u][/color]\n• This Character's Vision is increased by [color=%positive%]+1[/color].\n\n• While on duty in the scout tent they grant [color=%positive%]+10%[/color] scouting.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Mark Target[/color] skill.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nAprende a encontrar a tus enemigos antes de que te encuentren a ti.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La Visión de este personaje aumenta en [color=%positive%]+1[/color].\n\n• Mientras está de servicio en la tienda de exploradores, otorga un [color=%positive%]+10%[/color] de exploración.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marcar objetivo[/color].\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBoondockBlade
     {
         en = "\nCatch your enemies by suprise\n\n[color=%passive%][u]Passive:[/u][/color]\n• When in a hiding place, such as high grass, gain a bonus of [color=%positive%]+10[/color] to Melee Skill, Ranged Skill, and Melee and Ranged Defense.\n"
-        es = ""
+        es = "\nToma por sorpresa a tus enemigos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al estar en un escondite, como la hierba alta, obtienes una bonificación de [color=%positive%]+10[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, la Defensa cuerpo a cuerpo y la Defensa a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAthlete
     {
         en = "\nYou're a well-rounded athlete!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills by a scaling percentage based on [color=%negative%]20%[/color] of your maximum usable Fatigue. Maximum usable fatigue is your fatigue after gear weight is accounted for.\n"
-        es = ""
+        es = "\n¡Tienes un físico completo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de Fatiga de todas tus habilidades en un porcentaje escalonado basado en el [color=%positive%]20%[/color] de tu Fatiga máxima utilizable. La Fatiga máxima utilizable es tu Fatiga tras descontar el peso del equipo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCascade
     {
         // ::Const.Strings.PerkDescription.LegendCascade <- "\nLet loose a cascade of three striking heads on your opponent striking over or around shield cover.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cascade Strike[/color] skill which deals [color=%negative%]1/2[/color] of your weapon damage [color=%positive%]3[/color] times.\n\n• This skill ignores defense bonuses from shields.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]13[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nLet loose a cascade of three striking heads on your opponent striking over or around shield cover.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cascade Strike[/color] skill which deals [color=%negative%]1/2[/color] of your weapon damage [color=%positive%]3[/color] times.\n\n• This skill ignores defense bonuses from shields.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]13[/color] Fatigue.\n"
-        es = ""
+        es = "\nDesata sobre tu oponente una cascada de tres cabezas contundentes que golpean por encima o alrededor de la cobertura de su escudo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Golpe en cascada[/color], que inflige [color=%positive%]3[/color] veces [color=%negative%]1/2[/color] del daño de tu arma.\n\n• Esta habilidad ignora las bonificaciones a la defensa de los escudos.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]13[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendEvasion
     {
         en = "\n'Excuse me'\n\n[color=%active%][u]Active:[/u][/color]\n• Enables the character to move swiftly and safely through any Zone of Control one turn. The first attack against you will be an automatic miss. Can only be used if your total armor weight is 30 or less.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\n'Con permiso'\n\n[color=%active%][u]Activo:[/u][/color]\n• Permite al personaje moverse con rapidez y seguridad a través de cualquier zona de control durante un turno. El primer ataque contra ti fallará automáticamente. Solo puede usarse si el peso total de tu armadura es de 30 o menos.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDaze
     {
         // ::Const.Strings.PerkDescription.LegendDaze <- "\nAssault the senses of your target with a flurry of colorful movement and sounds.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Daze[/color] skill which applies the [color=%status%]Bewildered[/color] effect on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• [color=%status%]Bewildered[/color] enemies have their Initiative, Fatigue, and damage reduced by [color=%negative%]-50%[/color].\n\n• If you have the [color=%perk%]Taunt[/color] perk, chance to hit is [color=%positive%]doubled[/color].\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nAssault the senses of your target with a flurry of colorful movement and sounds.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Daze[/color] skill which applies the [color=%status%]Bewildered[/color] effect on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• [color=%status%]Bewildered[/color] enemies have their Initiative, Fatigue, and damage reduced by [color=%negative%]-50%[/color].\n\n• If you have the [color=%perk%]Taunt[/color] perk, chance to hit is [color=%positive%]doubled[/color].\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nAsalta los sentidos de tu objetivo con un torbellino de movimientos y sonidos llamativos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Atontar[/color], que aplica el efecto [color=%status%]Perplejo[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de seis casillas.\n\n• Los enemigos [color=%status%]Perplejos[/color] ven reducidos su Iniciativa, su Fatiga y su daño en un [color=%negative%]-50%[/color].\n\n• Si tienes la ventaja [color=%perk%]Provocar[/color], la probabilidad de impactar se [color=%positive%]duplica[/color].\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster
     {
         en = "\n[color=%passive%][u]Passive:[/u][/color]\n• Increase roster size.\n"
-        es = ""
+        es = "\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el tamaño de la plantilla.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster1
     {
         en = "\nDirect your attention to guiding an apprentice into the mercenary world.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increase the company roster size by [color=%positive%]1[/color].\n"
-        es = ""
+        es = "\nDedica tu atención a guiar a un aprendiz por el mundo de los mercenarios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]1[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster2
     {
         en = "\nSpend time training bodyguards to work together.\n\n[color=%passive%][u]Passive:[/u][/color]\n• increases company roster size by [color=%positive%]2[/color].\n"
-        es = ""
+        es = "\nDedica tiempo a entrenar a unos guardaespaldas para que trabajen juntos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster3
     {
         en = "\nSet up team planning, with task lists and prioritisation.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the company roster size by [color=%positive%]3[/color].\n"
-        es = ""
+        es = "\nOrganiza la planificación del equipo, con listas de tareas y prioridades.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]3[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster4
     {
         en = "\nCreate a squad regime, with weekly schedules and drills.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the company roster size by [color=%positive%]4[/color].\n"
-        es = ""
+        es = "\nCrea un régimen de escuadra, con horarios semanales e instrucción.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]4[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster5
     {
         en = "\nOversee the section's financial administration processes, managing pay disputes, disbursements, withholdings and loans.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the company roster size by [color=%positive%]5[/color].\n"
-        es = ""
+        es = "\nSupervisa la administración financiera de la sección: gestiona las disputas por la paga, los desembolsos, las retenciones y los préstamos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]5[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster6
     {
         en = "\nManage the company logistics. Supply rationing, camp structure and waste disposal.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the company roster size by [color=%positive%]6[/color].\n"
-        es = ""
+        es = "\nGestiona la logística de la compañía: el racionamiento de suministros, la organización del campamento y la eliminación de desperdicios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]6[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoster7
     {
         en = "\nImplement platoon organisation techniques. Balancing interteam dynamics, clarifying role responsibilities, creating conflict resolution processes and creating strategic plans.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the company roster size by [color=%positive%]7[/color].\n"
-        es = ""
+        es = "\nAplica técnicas de organización de pelotón: equilibra la dinámica entre equipos, aclara las responsabilidades de cada puesto, crea procesos de resolución de conflictos y elabora planes estratégicos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]7[/color] el tamaño de la plantilla de la compañía.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRelax
     {
         // ::Const.Strings.PerkDescription.LegendRelax <- "\nSooth an ally, halving their Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Relax[/color] skill which reduces accumlated Fatigue by [color=%negative%]50%[/color] for any ally within three tiles.\n\n• Costs [color=%negative%]9[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nSooth an ally, halving their Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Relax[/color] skill which reduces accumlated Fatigue by [color=%negative%]50%[/color] for any ally within three tiles.\n\n• Costs [color=%negative%]9[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nCalma a un aliado y reduce su Fatiga a la mitad.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Relajar[/color], que reduce la Fatiga acumulada en un [color=%negative%]50%[/color] a cualquier aliado a tres casillas o menos.\n\n• Cuesta [color=%negative%]9[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMuscularity
     {
         en = "\nPut your full weight into every blow!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When using Melee Weapons, Unarmed, Throwing and Bows inflict additional damage, scaling based on [color=%positive%]10%[/color] of your current Hitpoints and [color=%positive%]15%[/color] of current Fatigue.\n\n• However, when below [color=%negative%]50%[/color] Hitpoints or Fatigue all damage inflicted will be increased by [color=%positive%]5%[/color] of maximum Hitpoints or [color=%positive%]7.5%[/color] of maximum Fatigue, instead.\n\n• Fatigue calculations are done after gear and values might change in combat.\n"
-        es = ""
+        es = "\n¡Pon todo tu peso en cada golpe!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al usar armas cuerpo a cuerpo, Sin armas, armas arrojadizas y arcos, infliges daño adicional en función del [color=%positive%]10%[/color] de tus Puntos de vida actuales y del [color=%positive%]15%[/color] de tu Fatiga actual.\n\n• Sin embargo, por debajo del [color=%negative%]50%[/color] de Puntos de vida o de Fatiga, todo el daño infligido aumenta en su lugar en un [color=%positive%]5%[/color] de los Puntos de vida máximos o en un [color=%positive%]7.5%[/color] de la Fatiga máxima.\n\n• Los cálculos de Fatiga se hacen después de contar el equipo y los valores pueden cambiar en combate.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantDisharmony
     {
         // ::Const.Strings.PerkDescription.LegendValaChantDisharmony <- "\nA very disagreeable and cacophonous chant can makes it almost impossible for enemies to focus and concentrate properly.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Disharmony[/color] chant which prevents enemies from enforcing Zones of Control while adjacent to the Vala and enemies within 3 tiles of the Vala will be afflicted by a malus to Initiative.\n\n• The debuff to Initiative increases by [color=%negative%]1%[/color] for every 15 points of Resolve and Fatigue the Vala has.\n\n• The reduction weakens by [color=%negative%]25%[/color] per one tile the target is away from the Vala.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA very disagreeable and cacophonous chant can makes it almost impossible for enemies to focus and concentrate properly.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Disharmony[/color] chant which prevents enemies from enforcing Zones of Control while adjacent to the Vala and enemies within 3 tiles of the Vala will be afflicted by a malus to Initiative.\n\n• The debuff to Initiative increases by [color=%negative%]1%[/color] for every 15 points of Resolve and Fatigue the Vala has.\n\n• The reduction weakens by [color=%negative%]25%[/color] per one tile the target is away from the Vala.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUn canto muy desagradable y cacofónico puede hacer casi imposible que los enemigos se concentren como es debido.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Disonancia[/color], que impide a los enemigos adyacentes a la Vala ejercer su Zona de Control y aplica una penalización a la Iniciativa a los enemigos a 3 casillas o menos de la Vala.\n\n• La penalización a la Iniciativa aumenta un [color=%negative%]1%[/color] por cada 15 puntos de Resolución y de Fatiga que tenga la Vala.\n\n• La reducción se debilita un [color=%negative%]25%[/color] por cada casilla que separe al objetivo de la Vala.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInventorAnatomy
     {
         // ::Const.Strings.PerkDescription.LegendInventorAnatomy <- "\nThrough extensive study of the human form, you learn how to fashion replacement parts from wood and metal.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks a series of events that let you create prosthetic body parts to help your mercenaries Resolve their permanent [color=%status%]Injuries[/color] that are presented through random events.\n";
         mode = "pattern"
         en = "\nThrough extensive study of the human form, you learn how to fashion replacement parts from wood and metal.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks a series of events that let you create prosthetic body parts to help your mercenaries Resolve their permanent [color=%status%]Injuries[/color] that are presented through random events.\n"
-        es = ""
+        es = "\nGracias a un extenso estudio de la forma humana, aprendes a fabricar piezas de repuesto de madera y metal.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea una serie de eventos aleatorios que te permiten fabricar prótesis para ayudar a tus mercenarios a superar sus [color=%status%]Heridas[/color] permanentes.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBarrage
     {
         // ::Const.Strings.PerkDescription.LegendBarrage <- "\nLets hope your enemies like fighting in the shade.\n\n[color=%passive%][u]Passive:[/u][/color]\n•[color=%skill%]Sling Stone[/color] will now [color=%skill%]Debilitate[/color] on headshots and [color=%skill%]Baffle[/color] on body shots.\n\n• [color=%skill%]Fire Handgonne[/color] will apply [color=%skill%]Shellshocked[/color] on headshots.\n\n• [color=%skill%]Sling Heavy Stone[/color] will stun on headshots.\n\n• [color=%skill%]Shoot Bolt[/color] and [color=%skill%]Shoot Bolt[/color] will automatically reload on headshots.\n";
         mode = "pattern"
         en = "\nLets hope your enemies like fighting in the shade.\n\n[color=%passive%][u]Passive:[/u][/color]\n•[color=%skill%]Sling Stone[/color] will now [color=%skill%]Debilitate[/color] on headshots and [color=%skill%]Baffle[/color] on body shots.\n\n• [color=%skill%]Fire Handgonne[/color] will apply [color=%skill%]Shellshocked[/color] on headshots.\n\n• [color=%skill%]Sling Heavy Stone[/color] will stun on headshots.\n\n• [color=%skill%]Shoot Bolt[/color] and [color=%skill%]Shoot Bolt[/color] will automatically reload on headshots.\n"
-        es = ""
+        es = "\nEsperemos que a tus enemigos les guste combatir a la sombra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n•[color=%skill%]Lanzar piedra[/color] ahora causará [color=%skill%]Debilitar[/color] con los disparos a la cabeza y [color=%skill%]Desconcertar[/color] con los disparos al cuerpo.\n\n• [color=%skill%]Disparar cañón de mano[/color] aplicará [color=%skill%]Conmocionado[/color] con los disparos a la cabeza.\n\n• [color=%skill%]Lanzar piedra pesada[/color] aturdirá con los disparos a la cabeza.\n\n• [color=%skill%]Disparar virote[/color] y [color=%skill%]Disparar virote[/color] recargarán automáticamente con los disparos a la cabeza.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistButcher
     {
         en = "\nYour skill on the butcher's block seems to be easily translated to chopping limbs on the battlefield.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+2[/color] Bleed damage while using a Butcher's Cleaver.\n\n• When taking [color=%perk%]Cleaver Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Cleavers, but not Whips, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nTu destreza en el tajo de carnicero parece trasladarse con facilidad a cortar miembros en el campo de batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] de probabilidad de impactar y [color=%positive%]+2[/color] de daño por sangrado al usar una Cuchilla de carnicero.\n\n• Al elegir [color=%perk%]Dominio de la Cuchilla[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como cuchillas, salvo los látigos, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistBlacksmith
     {
         en = "\nDiligent practice with the hammer each day has proven to be equally good at crafting armor and finding it's weak points.\n\n[color=%passive%][u]Passive:[/u][/color]\n• While using a Blacksmith's Hammer gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+30%[/color] effectiveness vs armor.\n\n• When taking [color=%perk%]Hammer Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as One Handed Hammers, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nLa práctica diligente con el martillo cada día ha resultado igual de útil para forjar armaduras que para encontrar sus puntos débiles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al usar un Martillo de herrero obtienes [color=%positive%]+12[/color] de probabilidad de impactar y un [color=%positive%]+30%[/color] de eficacia contra la armadura.\n\n• Al elegir [color=%perk%]Dominio del Martillo[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como martillos a una mano, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistPrisoner
     {
         en = "\nLife on the streets has shown you how to properly bury a knife in another person.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using any Knife.\n\n• When taking [color=%perk%]Dagger Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Daggers, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• You will also receive the Deathblow skill and Daggers that already have Deathblow, like Qatal Daggers, will have a buffed version.\n"
-        es = ""
+        es = "\nLa vida en las calles te ha enseñado a clavar bien un cuchillo en otra persona.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] de probabilidad de impactar al usar cualquier cuchillo.\n\n• Al elegir [color=%perk%]Dominio de la Daga[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como dagas, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• También recibes la habilidad Golpe mortal, y las dagas que ya tienen Golpe mortal, como las dagas Qatal, tendrán una versión mejorada.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistMilitia
     {
         en = "\nYou have mastered the trusty spear and you can use it both for dealing damage and keeping enemies at bay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]15%[/color] Melee Damage on Attacks of Opportunity while using a Militia Spear, Wooden Spear and Ancient spear.\n\n• When taking [color=%perk%]Spear Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Spears you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nHas dominado la fiel lanza y puedes usarla tanto para infligir daño como para mantener a raya a los enemigos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] de probabilidad de impactar y un [color=%positive%]15%[/color] de daño cuerpo a cuerpo en los ataques de oportunidad al usar una Lanza de milicia, una Lanza de madera o una Lanza antigua.\n\n• Al elegir [color=%perk%]Dominio de la Lanza[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como lanzas, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistMiner
     {
         en = "\nCracking rocks and cracking skulls aren't that much different.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Two Handed Hammer, Pickaxe or Military Pick.\n\n• When taking [color=%perk%]Hammer Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Two Handed Hammers, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• The bonus will be doubled against Ifrits and Rock Unholds.\n"
-        es = ""
+        es = "\nPartir rocas y partir cráneos no es tan distinto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Martillo a dos manos, un Pico o un Pico militar.\n\n• Al adquirir [color=%perk%]Dominio del Martillo[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Martillos a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• La bonificación se duplica contra Ifrits y Troles de roca.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistFarmhand
     {
         en = "\nYears of using farming tools have given you an understanding of how to stab true and slash in smooth strokes.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+25%[/color] Armor Damage while using a Pitchfork, Wooden Pitchfork, Hoe, Scythe or Wooden Flail.\n\n• When taking [color=%perk%]Polearm Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Polearms, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nAños usando aperos de labranza te han enseñado a apuñalar con tino y a tajar con trazos limpios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y [color=%positive%]+25%[/color] de daño a la armadura al usar una Horca, una Horca de madera, una Azada, una Guadaña o un Mayal de madera.\n\n• Al adquirir [color=%perk%]Dominio de las Armas de asta[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Armas de asta, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistPoacher
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistPoacher <- "\nFrom small game to big bounties.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Wonky Bow or Short Bow.\n\n• When using Armor Piercing Arrows gain [color=%positive%]+25%[/color] armor penetration.\n\n• When using Broad Head Arrows gain [color=%positive%]10%[/color] Bonus Damage and cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to with any weapon.\n\n• The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.\n\n• When taking [color=%perk%]Bow Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Bows, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• The bonus will be doubled against Wolves and Hyenas.\n";
         mode = "pattern"
         en = "\nFrom small game to big bounties.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Wonky Bow or Short Bow.\n\n• When using Armor Piercing Arrows gain [color=%positive%]+25%[/color] armor penetration.\n\n• When using Broad Head Arrows gain [color=%positive%]10%[/color] Bonus Damage and cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to with any weapon.\n\n• The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.\n\n• When taking [color=%perk%]Bow Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Bows, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• The bonus will be doubled against Wolves and Hyenas.\n"
-        es = ""
+        es = "\nDe la caza menor a las grandes recompensas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Arco torcido o un Arco corto.\n\n• Al usar Flechas antiarmadura obtienes [color=%positive%]+25%[/color] de penetración de armadura.\n\n• Al usar Flechas de punta ancha obtienes un [color=%positive%]10%[/color] de daño adicional y causas un [color=%status%]Sangrado[/color] leve pero duradero a cualquier objetivo al que inflijas daño directo a los Puntos de vida con cualquier arma.\n\n• El [color=%status%]Sangrado[/color] inflige [color=%damage%]2[/color] de daño por turno y dura cinco turnos.\n\n• Al adquirir [color=%perk%]Dominio del Arco[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Arcos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• La bonificación se duplica contra Lobos y Hienas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistGravedigger
     {
         en = "\nYou used to dig up graves, now you're digging graves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Shovel.\n\n• When taking [color=%perk%]Mace Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Two Handed Mace, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• If you are using a Shovel you will also receive the Knock Out skill.\n\n• While using a Two Handed Mace, you will also receive the Gravedigging effect, which provides bonuses to Initiative, Damage and Resolve based on the amount of corpses on the battlefield.\n"
-        es = ""
+        es = "\nAntes desenterrabas tumbas; ahora las cavas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar una Pala.\n\n• Al adquirir [color=%perk%]Dominio de la Maza[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Mazas a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• Si usas una Pala, también recibes la habilidad Aturdir.\n\n• Al usar una Maza a dos manos, también recibes el efecto Cavando tumbas, que otorga bonificaciones a la Iniciativa, el daño y la Resolución según la cantidad de cadáveres que haya en el campo de batalla.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistWoodsman
     {
         en = "\nTimber!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Woodcutter's Axe or Handsaw.\n\n• When taking [color=%perk%]Axe Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For non-specialist weapons classified as Two Handed Axes, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• Allows this character to harvest wood while in camp.\n\n• The bonus will be doubled against Schrats.\n"
-        es = ""
+        es = "\n¡Árbol va!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Hacha de leñador o un Serrucho.\n\n• Al adquirir [color=%perk%]Dominio del Hacha[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con armas no especializadas clasificadas como Hachas a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• Permite a este personaje recoger madera mientras está en el campamento.\n\n• La bonificación se duplica contra Schrats.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistHerbalist
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistHerbalist <- "\nCall an 'erbalist...But not for me!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]30%[/color] of lowered threshold to inflict injuries as additional damage to hitpoints while using a Sickle.\n\n• When taking [color=%perk%]Sword Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage. Additionally reduces the Action Point cost of [color=%skill%]Slash[/color] by [color=%negative%]1[/color] when using a Sickle.\n\n• For other weapons classified as One Handed Swords, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n";
         mode = "pattern"
         en = "\nCall an 'erbalist...But not for me!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]30%[/color] of lowered threshold to inflict injuries as additional damage to hitpoints while using a Sickle.\n\n• When taking [color=%perk%]Sword Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage. Additionally reduces the Action Point cost of [color=%skill%]Slash[/color] by [color=%negative%]1[/color] when using a Sickle.\n\n• For other weapons classified as One Handed Swords, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nLlamen a un herbolario... ¡pero no para mí!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y un [color=%positive%]30%[/color] de la reducción del umbral para infligir heridas como daño adicional a los Puntos de vida al usar una Hoz.\n\n• Al adquirir [color=%perk%]Dominio de la Espada[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional. Además, reduce en [color=%negative%]1[/color] el coste en Puntos de acción de [color=%skill%]Corte[/color] al usar una Hoz.\n\n• Con otras armas clasificadas como Espadas a una mano, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistCultist
     {
         en = "\nPractice in the arts of punishment makes the tips of the cattail to inflict horrible injuries with greater accuracy.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+15%[/color] Chance to hit the head and while using Cat o nine tails.\n\n• When taking [color=%perk%]Flail Mastery[/color] or [color=%positive%]Cleaver Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Flails or Whips, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nLa práctica en las artes del castigo hace que las puntas del gato inflijan heridas horribles con mayor precisión.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y [color=%positive%]+15%[/color] a la probabilidad de impactar en la cabeza al usar el Gato de nueve colas.\n\n• Al adquirir [color=%perk%]Dominio del Mayal[/color] o [color=%positive%]Dominio de la Cuchilla[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Mayales o Látigos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistShepherd
     {
         en = "\nSlinger? I hardly knew 'er!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]25%[/color] additional armor damage when using a Sling or Slingshot.\n\n• When taking [color=%perk%]Sling Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Slings, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\n¿Hondero? ¡Es una honda vocación!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y un [color=%positive%]25%[/color] de daño adicional a la armadura al usar una Honda o un Tirachinas.\n\n• Al adquirir [color=%perk%]Dominio de la Honda[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Hondas, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistInventor
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistInventor <- "\nUsing your wits and tools, you've managed to create aids, which help you use unwieldy mechanical weapons with skill and dexterity.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Firearm.\n\n• Reduce AP cost for Handgonne [color=%skill%]Reload[/color] by [color=%negative%]1[/color] and [color=%positive%]10%[/color] bonus damage when taking [color=%perk%]Crossbow Mastery[/color].\n\n• Gain [color=%positive%]+12[/color] chance to hit while using a Firelance.\n\n• When taking [color=%perk%]Spear Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Firearms, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n";
         mode = "pattern"
         en = "\nUsing your wits and tools, you've managed to create aids, which help you use unwieldy mechanical weapons with skill and dexterity.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Firearm.\n\n• Reduce AP cost for Handgonne [color=%skill%]Reload[/color] by [color=%negative%]1[/color] and [color=%positive%]10%[/color] bonus damage when taking [color=%perk%]Crossbow Mastery[/color].\n\n• Gain [color=%positive%]+12[/color] chance to hit while using a Firelance.\n\n• When taking [color=%perk%]Spear Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Firearms, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nCon ingenio y herramientas, has logrado fabricar accesorios que te ayudan a manejar con habilidad y destreza las aparatosas armas mecánicas.\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un arma de fuego.\n\n• Reduce en [color=%negative%]1[/color] el coste en PA de [color=%skill%]Recargar[/color] del Cañón de mano y otorga un [color=%positive%]10%[/color] de daño adicional al adquirir [color=%perk%]Dominio de Ballestas y armas de fuego[/color].\n\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar una Lanza de fuego.\n\n• Al adquirir [color=%perk%]Dominio de la Lanza[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como armas de fuego, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistBodyguard
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistBodyguard <- "\nEating and sleeping with your blade has turned it into an extension of your arm.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit, [color=%positive%]10%[/color] damage for all Melee area of effect attacks and [color=%positive%]20%[/color] damage when [color=%status%]Riposting[/color] when using a Longsword.\n\n• When taking [color=%perk%]Sword Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as a Two-Handed Sword, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n";
         mode = "pattern"
         en = "\nEating and sleeping with your blade has turned it into an extension of your arm.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit, [color=%positive%]10%[/color] damage for all Melee area of effect attacks and [color=%positive%]20%[/color] damage when [color=%status%]Riposting[/color] when using a Longsword.\n\n• When taking [color=%perk%]Sword Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as a Two-Handed Sword, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nComer y dormir con tu espada la ha convertido en una extensión de tu brazo.\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar, un [color=%positive%]10%[/color] de daño en todos los ataques cuerpo a cuerpo de área y un [color=%positive%]20%[/color] de daño al estar [color=%status%]Contraatacando[/color] al usar una Espada larga.\n\n• Al adquirir [color=%perk%]Dominio de la Espada[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Con otras armas clasificadas como Espadas a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistInquisition
     {
         en = "\nNobody expects the Inquisition!\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using Hand Crossbow or Spiked Impaler.\n\n• When taking [color=%perk%]Crossbow Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• Gain [color=%positive%]+12[/color] chance to hit while using a Wooden Stake.\n\n• For other weapons classified as Crossbows, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• While using Crossbows the bonus will be doubled against Hexe and Alps.\n"
-        es = ""
+        es = "\n¡Nadie espera a la Inquisición!\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar una Ballesta de mano o un Empalador puntiagudo.\n\n• Al adquirir [color=%perk%]Dominio de Ballestas y armas de fuego[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar una Estaca de madera.\n\n• Con otras armas clasificadas como Ballestas, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• Al usar Ballestas, la bonificación se duplica contra Hexen y Alps.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistClub
     {
         en = "\nMastering the art of leaning against a wall with a big stick has it's benefits.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+5[/color] fatigue per hit while using a Wooden Stick or Bludgeon.\n\n• When taking [color=%perk%]Mace Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as One-Handed Mace, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nDominar el arte de apoyarse en una pared con un palo bien grande tiene sus ventajas.\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y [color=%positive%]+5[/color] de fatiga por impacto al usar un Garrote de madera o una Maza barreteada.\n\n• Al adquirir [color=%perk%]Dominio de la Maza[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Con otras armas clasificadas como Mazas a una mano, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistSelfdefense
     {
         en = "\nTwist and thrust with your staff to deflect blows and intercept strikes.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]+16[/color] Defense while wielding a pure staves or magic staves.\n\n• When taking [color=%perk%]Polearm Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as a Staff, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color] Defense.\n"
-        es = ""
+        es = "\nGira y empuja con tu bastón para desviar golpes e interceptar ataques.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y [color=%positive%]+16[/color] a la Defensa al empuñar un bastón puro o un bastón mágico.\n\n• Al adquirir [color=%perk%]Dominio de las Armas de asta[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Con otras armas clasificadas como Bastones, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• Al empuñar fustíbalos, instrumentos musicales y otros bastones híbridos, la bonificación es solo de [color=%positive%]+8[/color] a la Defensa.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistRaider
     {
         en = "\nAn axe to the back of the head solves many issues, you even get to keep the loot!\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Crude Axe or Throwing Axe.\n\n• When taking [color=%perk%]Axe Mastery[/color] or [color=%perk%]Throwing Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as One-Handed Axes, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nUn hachazo en la nuca resuelve muchos problemas, ¡y encima te quedas con el botín!\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Hacha tosca o un Hacha arrojadiza.\n\n• Al adquirir [color=%perk%]Dominio del Hacha[/color] o [color=%perk%]Dominio de Armas arrojadizas[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Con otras armas clasificadas como Hachas a una mano, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistSpearfisher
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistSpearfisher <- "\nThrowing a spear and throwing a net is just muscle memory at this point.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Javelins.\n\n• When taking [color=%perk%]Throwing Specialization[/color] gain [color=%positive%]10%[/color] damage.\n\n• Each time you use a throwing weapon, you can use [color=%skill%]Throw Net[/color] for free.\n\n• For other weapons classified as Throwing, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n";
         mode = "pattern"
         en = "\nThrowing a spear and throwing a net is just muscle memory at this point.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using a Javelins.\n\n• When taking [color=%perk%]Throwing Specialization[/color] gain [color=%positive%]10%[/color] damage.\n\n• Each time you use a throwing weapon, you can use [color=%skill%]Throw Net[/color] for free.\n\n• For other weapons classified as Throwing, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n"
-        es = ""
+        es = "\nA estas alturas, lanzar una lanza y lanzar una red es pura memoria muscular.\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar unas Jabalinas.\n\n• Al adquirir [color=%perk%]Dominio de Armas arrojadizas[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Cada vez que usas un arma arrojadiza, puedes usar [color=%skill%]Lanzar red[/color] gratis.\n\n• Con otras armas clasificadas como Armas arrojadizas, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistSharpshooter
     {
         en = "\nThread the needle from this distance? No sweat.\n\n[color=%passive%][u]Specialist Weapon Perk:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]1[/color] additional range while using a Warbow. \n\n• When taking [color=%perk%]Bow Mastery[/color] gain [color=%positive%]10%[/color] damage.\n\n• For other weapons classified as Longbows, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% according to your choice in campaign generation.\n\n• The additional range gained is still subject to vision penalties.\n"
-        es = ""
+        es = "\n¿Enhebrar la aguja desde esta distancia? Pan comido.\n\n[color=%passive%][u]Ventaja de arma de especialista:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y [color=%positive%]1[/color] de alcance adicional al usar un Arco de guerra.\n\n• Al adquirir [color=%perk%]Dominio del Arco[/color] obtienes un [color=%positive%]10%[/color] de daño.\n\n• Con otras armas clasificadas como Arcos largos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta gradualmente hasta el 100% según la opción que elegiste al crear la campaña.\n\n• El alcance adicional sigue sujeto a las penalizaciones de visión.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPiercingShot
     {
         // ::Const.Strings.PerkDescription.LegendPiercingShot <- "\nLaunch a shot so powerful it goes through an additional target.\n\n[color=%passive%][u]Active/Passive:[/u][/color]\n• Unlocks the [color=%skill%]Piercing Shot[/color] skill which allows bows and crossbows to hit two targets in a straight line, but will only do [color=%negative%]50%[/color] damage on the second target.\n\n• Additionally, Handgonnes gain [color=%positive%]+1[/color] range.\n\n• Does not work with throwing weapons.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nLaunch a shot so powerful it goes through an additional target.\n\n[color=%passive%][u]Active/Passive:[/u][/color]\n• Unlocks the [color=%skill%]Piercing Shot[/color] skill which allows bows and crossbows to hit two targets in a straight line, but will only do [color=%negative%]50%[/color] damage on the second target.\n\n• Additionally, Handgonnes gain [color=%positive%]+1[/color] range.\n\n• Does not work with throwing weapons.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nLanza un disparo tan potente que atraviesa a un objetivo más.\n\n[color=%passive%][u]Activo/Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Disparo perforante[/color], que permite a los arcos y las ballestas alcanzar a dos objetivos en línea recta, aunque al segundo solo le inflige un [color=%negative%]50%[/color] del daño.\n\n• Además, los cañones de mano obtienen [color=%positive%]+1[/color] de alcance.\n\n• No funciona con armas arrojadizas.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyGhoul
     {
         en = "\nStudying these monstrosities has given you insights into the strengths and weaknesses of the pallid necrophilic flesh devourers.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting Nachzehrers.\n\n• Additionally, this bonus increases the more Nachzehrers you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Nachzehrers | [color=%positive%]+0.16%[/color]\n  - Skin Ghoul | [color=%positive%]+0.5%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt elite nachzehrers, also known as Skin Ghouls.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nEstudiar a estas monstruosidades te ha permitido conocer los puntos fuertes y débiles de estos pálidos devoradores de carne necrófilos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Nachzehrers.\n\n• Además, esta bonificación aumenta cuantos más Nachzehrers mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Nachzehrers | [color=%positive%]+0.16%[/color]\n  - Necrófago desollado | [color=%positive%]+0.5%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar nachzehrers de élite, también conocidos como Necrófagos desollados.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyHexen
     {
         en = "\nUnderstanding the techniques of the malevolent crones gives you protection against their coven.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and Resolve while fighting hexe.\n\n• Additionally, this bonus increases the more Hexe you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Hexe | [color=%positive%]+0.5%[/color]\n  - Coven Leader | [color=%positive%]+2%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt powerful hexe, also known as a Coven Leader.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nComprender las técnicas de estas brujas malévolas te protege frente a su aquelarre.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Resolución al luchar contra Hexen.\n\n• Además, esta bonificación aumenta cuantas más Hexen mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Hexe | [color=%positive%]+0.5%[/color]\n  - Líder del aquelarre | [color=%positive%]+2%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar a una Hexe poderosa, también conocida como Líder del aquelarre.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyAlps
     {
         en = "\nPreparing for the nightmare creepers gives you techniques against their haggard curses.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and Resolve while fighting alps.\n\n• Additionally, this bonus increases the more alps you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Alp | [color=%positive%]+0.25%[/color]\n  - Demon Alp | [color=%positive%]+1%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt a much stronger demon alp.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nPrepararte para estos acechadores de pesadilla te da técnicas contra sus maldiciones extenuantes.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Resolución al luchar contra Alps.\n\n• Además, esta bonificación aumenta cuantos más Alps mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Alp | [color=%positive%]+0.25%[/color]\n  - Alp demoníaco | [color=%positive%]+1%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar a un Alp demoníaco mucho más fuerte.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyUnhold
     {
         en = "\nThese gigantic ravenous creatures are dangerous but stupid, that can be used to your advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting unholds.\n\n• Additionally, this bonus increases the more unholds you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Unhold (all types) | [color=%positive%]+0.5%[/color]\n  - Rock Unhold | [color=%positive%]+2%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary to hunt armored Mountain Unholds.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nEstas criaturas gigantescas y voraces son peligrosas pero estúpidas, y eso puede jugar a tu favor.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Troles.\n\n• Además, esta bonificación aumenta cuantos más Troles mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Trol (todos los tipos) | [color=%positive%]+0.5%[/color]\n  - Trol de roca | [color=%positive%]+2%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar Troles de montaña acorazados.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyLindwurm
     {
         en = "\nUnderstanding the morphology of these noxious serpents opens up weak spots in their scales.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting lindwurms or serpents.\n\n• Additionally, this bonus increases the more lindwurms or Serpents you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Lindwurm | [color=%positive%]+1%[/color]\n  - Serpent | [color=%positive%]+0.5%[/color]\n  - Stollwurm | [color=%positive%]+2.5%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt a burrowing Stollwurm.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nComprender la morfología de estas serpientes nocivas revela puntos débiles en sus escamas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Lindwurms o Serpientes.\n\n• Además, esta bonificación aumenta cuantos más Lindwurms o Serpientes mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Lindwurm | [color=%positive%]+1%[/color]\n  - Serpiente | [color=%positive%]+0.5%[/color]\n  - Stollwurm | [color=%positive%]+2.5%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar a un Stollwurm excavador.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyDirewolf
     {
         en = "\nThe vicious jaws of a direwolf can tear limbs asunder. In the heat of their blood soaked frenzy, they leave themselves open for counter attack.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting wolves or hyenas.\n\n• Additionally, this bonus increases the more wolves or hyenas you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Direwolf | [color=%positive%]+0.2%[/color]\n  - Hyena | [color=%positive%]+0.2%[/color]\n  - White Direwolf | [color=%positive%]+0.5%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt white wolves.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLas despiadadas fauces de un lobo huargo pueden arrancar miembros de cuajo. En el ardor de su frenesí empapado en sangre, se exponen a un contraataque.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra lobos o hienas.\n\n• Además, esta bonificación aumenta cuantos más lobos o hienas mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Lobo huargo | [color=%positive%]+0.2%[/color]\n  - Hiena | [color=%positive%]+0.2%[/color]\n  - Lobo huargo blanco | [color=%positive%]+0.5%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar lobos blancos.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemySpider
     {
         en = "\nThese skittering deadly arachnids are weak on their own but strong in numbers. However, they can be beaten.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting webknechts.\n\n• Additionally, this bonus increases the more webknechts you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Webknecht | [color=%positive%]+0.125%[/color]\n  - Spider Eggs | [color=%positive%]+0.5%[/color]\n  - Redback | [color=%positive%]+1%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt redback spiders.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nEstos letales arácnidos correteadores son débiles por separado pero fuertes en número. Aun así, se les puede vencer.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Webknechts.\n\n• Además, esta bonificación aumenta cuantos más Webknechts mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Webknecht | [color=%positive%]+0.125%[/color]\n  - Huevos de araña | [color=%positive%]+0.5%[/color]\n  - Araña de lomo rojo | [color=%positive%]+1%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar arañas de lomo rojo.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemySchrat
     {
         en = "\nThe strong branches of a living tree and uncaring mantle of animated stones are deadly foes, but bark and boulder can be felled with the right knowledge.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting schrats or ifrits.\n\n• Additionally, this bonus increases the more schrats or ifrits you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Schrat | [color=%positive%]+1%[/color]\n  - Sapling | [color=%positive%]+0.2%[/color]\n  - Ifrit | [color=%positive%]+0.125%[/color]\n  - Greenwood Schrat | [color=%positive%]+1%[/color]\n  - Greenwood Sapling | [color=%positive%]+0.4%[/color]\n\n• At 15% or more (including the base 5% bonus), you will unlock an extremely difficult legendary contract to hunt an endlessly multiplying Greenwood Schrat.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLas fuertes ramas de un árbol viviente y el manto indiferente de las piedras animadas son enemigos mortales, pero la corteza y la roca pueden abatirse con el conocimiento adecuado.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Schrats o Ifrits.\n\n• Además, esta bonificación aumenta cuantos más Schrats o Ifrits mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Schrat | [color=%positive%]+1%[/color]\n  - Árbol joven | [color=%positive%]+0.2%[/color]\n  - Ifrit | [color=%positive%]+0.125%[/color]\n  - Schrat del bosque verde | [color=%positive%]+1%[/color]\n  - Árbol joven del bosque verde | [color=%positive%]+0.4%[/color]\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario extremadamente difícil para cazar a un Schrat del bosque verde que se multiplica sin fin.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyOrk
     {
         en = "\nThese marauding brutes are a force to be reckoned with, though their fighting style lacks finesse and can be countered with the right techniques.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting orcs.\n\n• Additionally, this bonus increases the more orcs you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Orc Young | [color=%positive%]+0.125%[/color]\n  - Orc Berserker | [color=%positive%]+0.2%[/color]\n  - Orc Warrior | [color=%positive%]+0.2%[/color]\n  - Orc Elite | [color=%positive%]+0.25%[/color]\n  - Orc Behemoth | [color=%positive%]+0.5%[/color]\n  - Orc Warlord | [color=%positive%]+1%[/color]\n\n• Also increases spawn rate of orc champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nEstos brutos saqueadores son una fuerza a tener en cuenta, aunque su estilo de lucha carece de finura y puede contrarrestarse con las técnicas adecuadas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra orcos.\n\n• Además, esta bonificación aumenta cuantos más orcos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Orco joven | [color=%positive%]+0.125%[/color]\n  - Berserker orco | [color=%positive%]+0.2%[/color]\n  - Guerrero orco | [color=%positive%]+0.2%[/color]\n  - Orco de élite | [color=%positive%]+0.25%[/color]\n  - Behemot orco | [color=%positive%]+0.5%[/color]\n  - Señor de la guerra orco | [color=%positive%]+1%[/color]\n\n• También aumenta la probabilidad de encontrar campeones orcos.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyGoblin
     {
         en = "\nGoblins are the most dangerous living thing under five foot tall, and while they prove hard to hit, they still bleed and die all the same.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill and maximum damage while fighting goblins.\n\n• Additionally, this bonus increases the more goblins you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Goblin Ambusher | [color=%positive%]+0.125%[/color]\n  - Goblin Fighter | [color=%positive%]+0.125%[/color]\n  - Goblin Wolfrider | [color=%positive%]+0.2%[/color]\n  - Goblin Shaman | [color=%positive%]+0.25%[/color]\n  - Goblin Overseer | [color=%positive%]+0.25%[/color]\n\n• Also increases spawn rate of goblin champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLos goblins son lo más peligroso que vive por debajo de los cinco pies de altura y, aunque cuesta acertarles, sangran y mueren igual que cualquiera.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra goblins.\n\n• Además, esta bonificación aumenta cuantos más goblins mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Emboscador goblin | [color=%positive%]+0.125%[/color]\n  - Luchador goblin | [color=%positive%]+0.125%[/color]\n  - Jinete lobo goblin | [color=%positive%]+0.2%[/color]\n  - Chamán goblin | [color=%positive%]+0.25%[/color]\n  - Capataz goblin | [color=%positive%]+0.25%[/color]\n\n• También aumenta la probabilidad de encontrar campeones goblins.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyVampire
     {
         en = "\nThe terrifying abilities of the Necrosavants, Apparitions and Embalmed have developed over time beyond memory. Their techniques are honed to perfection, but that also makes them predictable.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, maximum damage and Resolve while fighting necrosavants, höllenhounds, geists, winselmutters and embalmed.\n\n• Additionally, this bonus increases the more of these enemy types you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Necrosavant | [color=%positive%]+0.25%[/color]\n  - Necrosavant Lord | [color=%positive%]+0.5%[/color]\n  - Höllenhound | [color=%positive%]+0.125%[/color]\n  - Geist | [color=%positive%]+0.125%[/color]\n  - Winselmutter | [color=%positive%]+0.25%[/color]\n  - Embalmed Slave | [color=%positive%]+0.25%[/color]\n  - Embalmed Soldier | [color=%positive%]+0.5%[/color]\n  - Embalmed Noble | [color=%positive%]+1%[/color]\n  - Embalmed Priest | [color=%positive%]+1.25%[/color]\n  - Embalmed Queen | [color=%positive%]+2%[/color]\n\n• Also increases spawn rate of necrosavant champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLas aterradoras habilidades de los Necrosavantes, las Apariciones y los Embalsamados se han desarrollado desde tiempos inmemoriales. Sus técnicas están pulidas a la perfección, pero eso también los hace previsibles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, el daño máximo y la Resolución al luchar contra necrosavantes, höllenhounds, geists, winselmutters y embalsamados.\n\n• Además, esta bonificación aumenta cuantos más enemigos de estos tipos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Necrosavante | [color=%positive%]+0.25%[/color]\n  - Señor necrosavante | [color=%positive%]+0.5%[/color]\n  - Höllenhound | [color=%positive%]+0.125%[/color]\n  - Geist | [color=%positive%]+0.125%[/color]\n  - Winselmutter | [color=%positive%]+0.25%[/color]\n  - Esclavo embalsamado | [color=%positive%]+0.25%[/color]\n  - Soldado embalsamado | [color=%positive%]+0.5%[/color]\n  - Noble embalsamado | [color=%positive%]+1%[/color]\n  - Sacerdote embalsamado | [color=%positive%]+1.25%[/color]\n  - Reina embalsamada | [color=%positive%]+2%[/color]\n\n• También aumenta la probabilidad de encontrar campeones necrosavantes.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemySkeleton
     {
         en = "\nThe legions from the ancient empire still harass this world, yet their connection to the world of the living can be severed.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting ancient dead.\n\n• Additionally, this bonus increases the more of these enemy types you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Ancient Auxiliary | [color=%positive%]+0.01%[/color]\n  - Ancient Legionary | [color=%positive%]+0.2%[/color]\n  - Honor Guard | [color=%positive%]+0.5%[/color]\n  - Ancient Priest | [color=%positive%]+0.5%[/color]\n  - Phylactery | [color=%positive%]+1%[/color]\n  - Ancient Gladiator | [color=%positive%]+0.5%[/color]\n  - Flying Skull | [color=%positive%]+0.04%[/color]\n\n• Also increases spawn rate of ancient dead champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLas legiones del antiguo imperio aún acosan este mundo, pero su vínculo con el mundo de los vivos puede cortarse.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Muertos ancestrales.\n\n• Además, esta bonificación aumenta cuantos más enemigos de estos tipos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Soldado auxiliar ancestral | [color=%positive%]+0.01%[/color]\n  - Legionario ancestral | [color=%positive%]+0.2%[/color]\n  - Guardia de honor | [color=%positive%]+0.5%[/color]\n  - Sacerdote ancestral | [color=%positive%]+0.5%[/color]\n  - Filacteria | [color=%positive%]+1%[/color]\n  - Gladiador ancestral | [color=%positive%]+0.5%[/color]\n  - Calavera voladora | [color=%positive%]+0.04%[/color]\n\n• También aumenta la probabilidad de encontrar campeones de los Muertos ancestrales.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyZombie
     {
         en = "\nShambling corpses come wave on wave, rising sleepless from their graves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting wiedergangers.\n\n• Additionally, this bonus increases the more of these enemy types you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Wiederganger | [color=%positive%]+0.01%[/color]\n  - Wiederganger Yeoman | [color=%positive%]+0.1%[/color]\n  - Fallen Hero | [color=%positive%]+0.2%[/color]\n  - Necromancer | [color=%positive%]+0.25%[/color]\n\n• Also increases spawn rate of fallen and necromancer champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLos cadáveres tambaleantes llegan en oleadas, alzándose insomnes de sus tumbas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Wiedergangers.\n\n• Además, esta bonificación aumenta cuantos más enemigos de estos tipos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Wiederganger | [color=%positive%]+0.01%[/color]\n  - Wiederganger campesino | [color=%positive%]+0.1%[/color]\n  - Héroe caído | [color=%positive%]+0.2%[/color]\n  - Nigromante | [color=%positive%]+0.25%[/color]\n\n• También aumenta la probabilidad de encontrar campeones caídos y nigromantes.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyNoble
     {
         en = "\nSoldiers in glittering armor and colourful pennants, they are merely sanctioned brigands. No gods, no masters.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting noble soldiers.\n\n• Additionally, this bonus increases the more of these enemy types you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Footman | [color=%positive%]+0.125%[/color]\n  - Zweihander | [color=%positive%]+0.25%[/color]\n  - Billman | [color=%positive%]+0.125%[/color]\n  - Arbalester | [color=%positive%]+0.125%[/color]\n  - Standard Bearer | [color=%positive%]+0.5%[/color]\n  - Sergeant | [color=%positive%]+0.5%[/color]\n  - Fencer | [color=%positive%]+0.25%[/color]\n  - Halberdier | [color=%positive%]+0.25%[/color]\n  - Slinger | [color=%positive%]+0.125%[/color]\n  - Knight | [color=%positive%]+1%[/color]\n  - Elite Footman | [color=%positive%]+0.125%[/color]\n  - Pollaxe | [color=%positive%]+0.125%[/color]\n  - Sureshot | [color=%positive%]+0.125%[/color]\n\n• Also increases spawn rate of knight and fencer champions.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nSoldados de armaduras relucientes y estandartes coloridos, no son más que bandidos con permiso. Ni dioses ni amos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra soldados de los nobles.\n\n• Además, esta bonificación aumenta cuantos más enemigos de estos tipos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Soldado a pie | [color=%positive%]+0.125%[/color]\n  - Zweihander | [color=%positive%]+0.25%[/color]\n  - Soldado de guja | [color=%positive%]+0.125%[/color]\n  - Arbalestero | [color=%positive%]+0.125%[/color]\n  - Abanderado | [color=%positive%]+0.5%[/color]\n  - Sargento | [color=%positive%]+0.5%[/color]\n  - Esgrimista | [color=%positive%]+0.25%[/color]\n  - Alabardero | [color=%positive%]+0.25%[/color]\n  - Hondero | [color=%positive%]+0.125%[/color]\n  - Caballero | [color=%positive%]+1%[/color]\n  - Soldado a pie de élite | [color=%positive%]+0.125%[/color]\n  - Hacha de armas | [color=%positive%]+0.125%[/color]\n  - Tiroseguro | [color=%positive%]+0.125%[/color]\n\n• También aumenta la probabilidad de encontrar campeones caballeros y esgrimistas.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyBandit
     {
         en = "\nThey hide in the bridleways and forests of this world and take what they can. The brigands must be purged to restore order in this world.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting brigands.\n\n• Additionally, this bonus increases the more brigands you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Rabble | [color=%positive%]+0.025%[/color]\n  - Thug | [color=%positive%]+0.0625%[/color]\n  - Poacher | [color=%positive%]+0.0625%[/color]\n  - Marksman | [color=%positive%]+0.125%[/color]\n  - Raider | [color=%positive%]+0.125%[/color]\n  - Veteran | [color=%positive%]+0.2%[/color]\n  - Bandit Leader | [color=%positive%]+0.25%[/color]\n  - Warlord | [color=%positive%]+1%[/color]\n\n• Also increases spawn rate of brigand warlord and brigand leader champions.\n\n• At 15% or more (including the base 5% bonus), you will unlock a difficult legendary contract to stop a brigand army from taking over a settlement.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nSe esconden en los caminos de herradura y en los bosques de este mundo y se llevan lo que pueden. Hay que purgar a los bandidos para restaurar el orden en este mundo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra bandidos.\n\n• Además, esta bonificación aumenta cuantos más bandidos mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Chusma | [color=%positive%]+0.025%[/color]\n  - Matón | [color=%positive%]+0.0625%[/color]\n  - Cazador furtivo | [color=%positive%]+0.0625%[/color]\n  - Tirador | [color=%positive%]+0.125%[/color]\n  - Asaltante | [color=%positive%]+0.125%[/color]\n  - Veterano | [color=%positive%]+0.2%[/color]\n  - Líder bandido | [color=%positive%]+0.25%[/color]\n  - Señor de la guerra | [color=%positive%]+1%[/color]\n\n• También aumenta la probabilidad de encontrar campeones señores de la guerra bandidos y líderes bandidos.\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario difícil para impedir que un ejército de bandidos se apodere de un asentamiento.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyBarbarian
     {
         en = "\nCivilization must be brought to those godless brutes. They may be strong, but they lack skill.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting barbarians.\n\n• Additionally, this bonus increases the more barbarians you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Warhound | [color=%positive%]+0.0625%[/color]\n  - Thrall | [color=%positive%]+0.1%[/color]\n  - Reaver | [color=%positive%]+0.25%[/color]\n  - Chosen | [color=%positive%]+0.25%[/color]\n  - Drummer | [color=%positive%]+0.25%[/color]\n  - Beastmaster | [color=%positive%]+0.125%[/color]\n  - King | [color=%positive%]+1%[/color]\n\n• Also increases spawn rate of barbarian king and barbarian chosen champions.\n\n• At 15% or more (including the base 5% bonus), you will unlock a very difficult legendary contract to escort an important barbarian prisoner.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nHay que llevar la civilización a esos brutos sin dioses. Puede que sean fuertes, pero les falta destreza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra bárbaros.\n\n• Además, esta bonificación aumenta cuantos más bárbaros mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Mastín de guerra | [color=%positive%]+0.0625%[/color]\n  - Thrall | [color=%positive%]+0.1%[/color]\n  - Saqueador | [color=%positive%]+0.25%[/color]\n  - Elegido | [color=%positive%]+0.25%[/color]\n  - Tamborilero | [color=%positive%]+0.25%[/color]\n  - Maestro de bestias | [color=%positive%]+0.125%[/color]\n  - Rey | [color=%positive%]+1%[/color]\n\n• También aumenta la probabilidad de encontrar campeones reyes bárbaros y elegidos bárbaros.\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario muy difícil para escoltar a un importante prisionero bárbaro.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyArcher
     {
         en = "\nMany claim to be the greatest shot in the land, but none have outshot you yet.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting archer archetypes.\n\n• Additionally, this bonus increases the more archer archetypes you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Master Archer | [color=%positive%]+0.5%[/color]\n  - Bandit Marksman | [color=%positive%]+0.125%[/color]\n  - Rabble Poacher | [color=%positive%]+0.025%[/color]\n  - Bandit Poacher | [color=%positive%]+0.0625%[/color]\n  - Militia Marksman | [color=%positive%]+0.05%[/color]\n  - Arbalist | [color=%positive%]+0.25%[/color]\n  - Slinger | [color=%positive%]+0.0125%[/color]\n  - Goblin Ambusher | [color=%positive%]+0.0125%[/color]\n  - Nomad Slinger | [color=%positive%]+0.0125%[/color]\n  - Nomad Marksman | [color=%positive%]+0.25%[/color]\n  - Gunner | [color=%positive%]+0.25%[/color]\n  - Desert Stalker | [color=%positive%]+0.5%[/color]\n\n• Also increases spawn rate of archer archetype champions.\n\n• Reduces the penalty for attacking targets behind cover by [color=%negative%]33%[/color].\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nMuchos dicen ser el mejor tirador del lugar, pero ninguno te ha superado todavía.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra arqueros y tiradores.\n\n• Además, esta bonificación aumenta cuantos más arqueros y tiradores mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Maestro arquero | [color=%positive%]+0.5%[/color]\n  - Tirador bandido | [color=%positive%]+0.125%[/color]\n  - Cazador furtivo de la chusma | [color=%positive%]+0.025%[/color]\n  - Cazador furtivo bandido | [color=%positive%]+0.0625%[/color]\n  - Tirador miliciano | [color=%positive%]+0.05%[/color]\n  - Arbalestero | [color=%positive%]+0.25%[/color]\n  - Hondero | [color=%positive%]+0.0125%[/color]\n  - Emboscador goblin | [color=%positive%]+0.0125%[/color]\n  - Hondero nómada | [color=%positive%]+0.0125%[/color]\n  - Tirador nómada | [color=%positive%]+0.25%[/color]\n  - Cañonero | [color=%positive%]+0.25%[/color]\n  - Acosador del desierto | [color=%positive%]+0.5%[/color]\n\n• También aumenta la probabilidad de encontrar campeones arqueros y tiradores.\n\n• Reduce en un [color=%negative%]33%[/color] la penalización por atacar a objetivos tras una cobertura.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemySwordmaster
     {
         en = "\nThe path to martial prowess is beset by the fake and the weak. Only one can stand to be the greatest.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting elite melee combatants.\n\n• Additionally, this bonus increases the more swordmaster archetypes you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Hedge Knight | [color=%positive%]+0.25%[/color]\n  - Knight | [color=%positive%]+1%[/color]\n  - Zweihander | [color=%positive%]+0.25%[/color]\n  - Swordmaster | [color=%positive%]+0.5%[/color]\n  - Bandit Leader | [color=%positive%]+0.25%[/color]\n  - Bandit Warlord | [color=%positive%]+1%[/color]\n  - Fencer | [color=%positive%]+0.25%[/color]\n  - Barbarian King | [color=%positive%]+1%[/color]\n  - Sergeant | [color=%positive%]+0.0125%[/color]\n  - Officer | [color=%positive%]+0.5%[/color]\n  - Gladiator | [color=%positive%]+0.5%[/color]\n  - Assassin | [color=%positive%]+0.5%[/color]\n  - Nomad Leader | [color=%positive%]+0.25%[/color]\n  - Executioner | [color=%positive%]+0.5%[/color]\n  - Desert Devil | [color=%positive%]+0.5%[/color]\n\n• Also increases spawn rate of swordmaster archetype champions.\n\n• Unlocks a very difficult repeating event to fight a champion in single combat for a reward.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nEl camino hacia la maestría marcial está plagado de impostores y débiles. Solo uno puede alzarse como el más grande.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra combatientes cuerpo a cuerpo de élite.\n\n• Además, esta bonificación aumenta cuantos más maestros espadachines mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Caballero errante | [color=%positive%]+0.25%[/color]\n  - Caballero | [color=%positive%]+1%[/color]\n  - Zweihander | [color=%positive%]+0.25%[/color]\n  - Maestro espadachín | [color=%positive%]+0.5%[/color]\n  - Líder bandido | [color=%positive%]+0.25%[/color]\n  - Señor de la guerra bandido | [color=%positive%]+1%[/color]\n  - Esgrimista | [color=%positive%]+0.25%[/color]\n  - Rey Bárbaro | [color=%positive%]+1%[/color]\n  - Sargento | [color=%positive%]+0.0125%[/color]\n  - Oficial | [color=%positive%]+0.5%[/color]\n  - Gladiador | [color=%positive%]+0.5%[/color]\n  - Asesino | [color=%positive%]+0.5%[/color]\n  - Líder nómada | [color=%positive%]+0.25%[/color]\n  - Verdugo | [color=%positive%]+0.5%[/color]\n  - Diablo del desierto | [color=%positive%]+0.5%[/color]\n\n• También aumenta la probabilidad de encontrar campeones Maestros espadachines.\n\n• Desbloquea un evento recurrente muy difícil en el que te enfrentas a un campeón en combate singular a cambio de una recompensa.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyMercenary
     {
         en = "\nMoulded by greed, mercenaries have no cause, no principles and no honour. They seek only coin, so they shall find only death.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting mercenaries.\n\n• Additionally, this bonus increases the more mercenaries you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Wardog | [color=%positive%]+0.0625%[/color]\n  - Mercenary | [color=%positive%]+0.5%[/color]\n  - Bounty Hunter | [color=%positive%]+0.25%[/color]\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nForjados por la codicia, los mercenarios no tienen causa, ni principios, ni honor. Solo buscan monedas, así que solo encontrarán la muerte.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra mercenarios.\n\n• Además, esta bonificación aumenta cuantos más mercenarios mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Perro de guerra | [color=%positive%]+0.0625%[/color]\n  - Mercenario | [color=%positive%]+0.5%[/color]\n  - Cazarrecompensas | [color=%positive%]+0.25%[/color]\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyCaravan
     {
         en = "\nThe commonfolk of the land are weak and powerless. Their pitiful lives are pathetic, they should be grateful to behold true might in their dying moments.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting militia, peasants, and caravans.\n\n• Additionally, this bonus increases the more of any militia, peasants, and caravans you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Peasant | [color=%positive%]+0.04%[/color]\n  - Caravan Hand | [color=%positive%]+0.1%[/color]\n  - Caravan Guard | [color=%positive%]+0.125%[/color]\n  - Militia | [color=%positive%]+0.05%[/color]\n  - Militia Veteran | [color=%positive%]+0.2%[/color]\n  - Militia Captain | [color=%positive%]+0.25%[/color]\n\n• [color=%positive%]5%[/color] chance to get any items from slain enemies, that might not otherwise be available to loot. Stacks with itself and effects of a similar nature.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLa gente común de estas tierras es débil e impotente. Sus vidas miserables dan lástima; deberían agradecer contemplar el verdadero poder en sus últimos momentos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra milicias, campesinos y caravanas.\n\n• Además, esta bonificación aumenta cuantos más milicianos, campesinos y miembros de caravanas mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Campesino | [color=%positive%]+0.04%[/color]\n  - Ayudante de caravana | [color=%positive%]+0.1%[/color]\n  - Guardia de caravana | [color=%positive%]+0.125%[/color]\n  - Miliciano | [color=%positive%]+0.05%[/color]\n  - Miliciano veterano | [color=%positive%]+0.2%[/color]\n  - Capitán miliciano | [color=%positive%]+0.25%[/color]\n\n• [color=%positive%]5%[/color] de probabilidad de obtener de los enemigos abatidos cualquier objeto que de otro modo no se podría saquear. Se acumula consigo mismo y con efectos de naturaleza similar.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemySoutherner
     {
         en = "\nThe southern city states are horrific, their slavery and conscription are affronts to human dignity.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting southern city states.\n\n• Additionally, this bonus increases the more southerners you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Indebted | [color=%positive%]+0.04%[/color]\n  - Conscript | [color=%positive%]+0.125%[/color]\n  - Gunner | [color=%positive%]+0.25%[/color]\n  - Officer | [color=%positive%]+0.5%[/color]\n  - Engineer | [color=%positive%]+1%[/color]\n  - Assassin | [color=%positive%]+0.5%[/color]\n  - Manhunter | [color=%positive%]+0.25%[/color]\n  - Manhunter Veteran | [color=%positive%]+0.5%[/color]\n\n• Also increases spawn rate of champion officers, assassins, and manhunters.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLas ciudades estado del sur son horribles: su esclavitud y su reclutamiento forzoso son una afrenta a la dignidad humana.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra las ciudades estado del sur.\n\n• Además, esta bonificación aumenta cuantos más sureños mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Endeudado | [color=%positive%]+0.04%[/color]\n  - Recluta | [color=%positive%]+0.125%[/color]\n  - Cañonero | [color=%positive%]+0.25%[/color]\n  - Oficial | [color=%positive%]+0.5%[/color]\n  - Ingeniero | [color=%positive%]+1%[/color]\n  - Asesino | [color=%positive%]+0.5%[/color]\n  - Cazahombres | [color=%positive%]+0.25%[/color]\n  - Cazahombres veterano | [color=%positive%]+0.5%[/color]\n\n• También aumenta la probabilidad de encontrar campeones oficiales, asesinos y cazahombres.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyNomad
     {
         en = "\nThe nomads are uncivilised heathens, without even towns to their name, they must be brought to heel.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting nomads.\n\n• Additionally, this bonus increases the more nomads you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Indebted | [color=%positive%]+0.04%[/color]\n  - Cutthroat | [color=%positive%]+0.0625%[/color]\n  - Outlaw | [color=%positive%]+0.125%[/color]\n  - Nomad Slinger | [color=%positive%]+0.1%[/color]\n  - Nomad Archer | [color=%positive%]+0.0625%[/color]\n  - Nomad Leader | [color=%positive%]+0.25%[/color]\n\n• Also increases spawn rate of champion nomad leaders.\n\n• Total bonus capped at 25%.\n"
-        es = ""
+        es = "\nLos nómadas son paganos incivilizados que no tienen ni pueblos a su nombre; hay que someterlos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra nómadas.\n\n• Además, esta bonificación aumenta cuantos más nómadas mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Endeudado | [color=%positive%]+0.04%[/color]\n  - Degollador | [color=%positive%]+0.0625%[/color]\n  - Proscrito | [color=%positive%]+0.125%[/color]\n  - Hondero nómada | [color=%positive%]+0.1%[/color]\n  - Arquero nómada | [color=%positive%]+0.0625%[/color]\n  - Líder nómada | [color=%positive%]+0.25%[/color]\n\n• También aumenta la probabilidad de encontrar campeones líderes nómadas.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPerfectFit
     {
         en = "\nWell fitting armor lets you strike faster and fight longer.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills by [color=%negative%]15%[/color], and gain [color=%positive%]30%[/color] Initiative.\n\n• The bonus decreases if the combined Weight penalties of your body and head armor exceed half of your maximum Fatigue. Maximum fatigue is influenced by the weight of all your combined gear, not just armor.\n"
-        es = ""
+        es = "\nUna armadura bien ajustada te permite golpear más rápido y luchar más tiempo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]15%[/color] el coste de Fatiga de todas tus habilidades y obtienes un [color=%positive%]30%[/color] de Iniciativa.\n\n• La bonificación disminuye si la suma de las penalizaciones de peso de tu armadura de cuerpo y de cabeza supera la mitad de tu Fatiga máxima. La Fatiga máxima depende del peso de todo tu equipo, no solo de la armadura.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendThrustMaster
     {
         // ::Const.Strings.PerkDescription.LegendThrustMaster <- "\nPoking things where they don't belong is just a natural inclination for some.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Thrust[/color], [color=%skill%]Prong[/color], [color=%skill%]Skewer[/color], [color=%skill%]Impale[/color], [color=%skill%]Rupture[/color] and [color=%skill%]Glaive Strike[/color] do [color=%positive%]+15%[/color] damage.\n\n• Also removes the hitchance penalty per tile when throwing Spears and Javelins.\n";
         mode = "pattern"
         en = "\nPoking things where they don't belong is just a natural inclination for some.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Thrust[/color], [color=%skill%]Prong[/color], [color=%skill%]Skewer[/color], [color=%skill%]Impale[/color], [color=%skill%]Rupture[/color] and [color=%skill%]Glaive Strike[/color] do [color=%positive%]+15%[/color] damage.\n\n• Also removes the hitchance penalty per tile when throwing Spears and Javelins.\n"
-        es = ""
+        es = "\nPinchar cosas donde no se debe es una inclinación natural para algunos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Lanzazo[/color], [color=%skill%]Ensartar[/color], [color=%skill%]Espetón[/color], [color=%skill%]Empalar[/color], [color=%skill%]Ruptura[/color] y [color=%skill%]Golpe de guja[/color] infligen [color=%positive%]+15%[/color] de daño.\n\n• Además, elimina la penalización a la probabilidad de impactar por casilla al lanzar Lanzas y Jabalinas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAmbidextrous
     {
         // ::Const.Strings.PerkDescription.LegendAmbidextrous <- "\nUnlock the ability to punch with your off hand!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When your offhand is free allows you to use [color=%skill%]Hand to Hand[/color] and attack with the ability on each attack.\n\n• If you are using a Buckler, Mummy Shield or Parry Dagger you will attack with [color=%skill%]Buckler bash[/color] or [color=%skill%]Stab[/color] instead.\n\n• Additionally, gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.\n";
         mode = "pattern"
         en = "\nUnlock the ability to punch with your off hand!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When your offhand is free allows you to use [color=%skill%]Hand to Hand[/color] and attack with the ability on each attack.\n\n• If you are using a Buckler, Mummy Shield or Parry Dagger you will attack with [color=%skill%]Buckler bash[/color] or [color=%skill%]Stab[/color] instead.\n\n• Additionally, gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.\n"
-        es = ""
+        es = "\n¡Desbloquea la capacidad de golpear con tu mano secundaria!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando tu mano secundaria está libre, te permite usar [color=%skill%]Mano a mano[/color] y atacar con esa habilidad en cada ataque.\n\n• Si usas una Rodela, un Escudo de momia o una Daga de parada, atacarás en su lugar con [color=%skill%]Golpe de broquel[/color] o [color=%skill%]Puñalada[/color].\n\n• Además, obtienes [color=%positive%]+5[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+10[/color] a la Defensa cuerpo a cuerpo si tienes ambas manos libres.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSmashingShields
     {
         // ::Const.Strings.PerkDescription.LegendSmashingShields <- "\nSome folks take joy in the simple pleasures of destroying shields.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]+100%[/color] damage to shields when using [color=%skill%]Split Shield[/color] or a Throwing Spear.\n• If the shield is destroyed, gain [color=%positive%]4[/color] additional AP and any damage above the max durability of the target's shield will hit the target.\n";
         mode = "pattern"
         en = "\nSome folks take joy in the simple pleasures of destroying shields.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]+100%[/color] damage to shields when using [color=%skill%]Split Shield[/color] or a Throwing Spear.\n• If the shield is destroyed, gain [color=%positive%]4[/color] additional AP and any damage above the max durability of the target's shield will hit the target.\n"
-        es = ""
+        es = "\nHay quien disfruta del sencillo placer de destrozar escudos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]+100%[/color] adicional de daño a los escudos al usar [color=%skill%]Romper escudo[/color] o una Lanza arrojadiza.\n• Si el escudo queda destruido, obtienes [color=%positive%]4[/color] PA adicionales, y cualquier daño que supere la durabilidad máxima del escudo del objetivo alcanza al objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSmackdown
     {
         // ::Const.Strings.PerkDescription.LegendSmackdown <- "\nUse your size and strength to dominate the battlefield, combining the best of both worlds in offense and defense.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Effectiveness vs Armor is increased by [color=%positive%]30%[/color] for any weapon used.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wind Up[/color] skill which allows you to knock back and [color=%status%]Baffle[/color] an opponent on your next swing.\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Fatigue, and Initiative.\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n• When wielding a two-handed weapon, reduces AP cost to [color=%negative%]1[/color]. Works only with melee weapons, unarmed attacks and one handed slings. With one handed slings it will grant the [color=%skill%]Prepare Bullet[/color] effect.\n";
         mode = "pattern"
         en = "\nUse your size and strength to dominate the battlefield, combining the best of both worlds in offense and defense.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Effectiveness vs Armor is increased by [color=%positive%]30%[/color] for any weapon used.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wind Up[/color] skill which allows you to knock back and [color=%status%]Baffle[/color] an opponent on your next swing.\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Fatigue, and Initiative.\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n• When wielding a two-handed weapon, reduces AP cost to [color=%negative%]1[/color]. Works only with melee weapons, unarmed attacks and one handed slings. With one handed slings it will grant the [color=%skill%]Prepare Bullet[/color] effect.\n"
-        es = ""
+        es = "\nUsa tu tamaño y tu fuerza para dominar el campo de batalla, combinando lo mejor de ambos mundos en ataque y defensa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La eficacia contra armadura aumenta en un [color=%positive%]30%[/color] con cualquier arma.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tomar impulso[/color], que te permite hacer retroceder y [color=%status%]Desconcertar[/color] a un oponente con tu siguiente golpe.\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%negative%]-15%[/color] al daño, la Fatiga y la Iniciativa.\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n• Al empuñar un arma a dos manos, reduce el coste en PA a [color=%negative%]1[/color]. Solo funciona con armas cuerpo a cuerpo, ataques sin armas y hondas a una mano. Con hondas a una mano, otorga el efecto [color=%skill%]Preparar disparo[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBoneBreaker
     {
         en = "\nEven if your strikes don't penetrate the opponent's armor, you'll make sure they feel it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases hitpoint damage by [color=%positive%]10%[/color] of the armor damage done to the target. Attacks that don't deal armor damage or fully penetrate the target's armor will not receive any bonuses, and the bonus damage is subject to damage reductions from the target.\n"
-        es = ""
+        es = "\nAunque tus golpes no atraviesen la armadura del oponente, te asegurarás de que los sienta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el daño a los Puntos de vida en un [color=%positive%]10%[/color] del daño causado a la armadura del objetivo. Los ataques que no causen daño a la armadura o que atraviesen por completo la armadura del objetivo no reciben ninguna bonificación, y el daño adicional está sujeto a las reducciones de daño del objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFreedomOfMovement
     {
         // ::Const.Strings.PerkDescription.LegendFreedomOfMovement <- "\nA skilled mercenary has unimpeded movement regardless of armor.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Evasion[/color] and [color=%skill%]Tumble[/color] by [color=%negative%]50%[/color].\n\n• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].\n\n• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] and [color=%perk%]Quick Step[/color] to your perk tree.\n";
         mode = "pattern"
         en = "\nA skilled mercenary has unimpeded movement regardless of armor.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Evasion[/color] and [color=%skill%]Tumble[/color] by [color=%negative%]50%[/color].\n\n• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].\n\n• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] and [color=%perk%]Quick Step[/color] to your perk tree.\n"
-        es = ""
+        es = "\nUn mercenario hábil se mueve sin trabas, lleve la armadura que lleve.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]50%[/color] el coste de Fatiga de [color=%skill%]Trepar[/color], [color=%skill%]Estocada[/color], [color=%skill%]Juego de pies[/color], [color=%skill%]Rotación[/color], [color=%skill%]Salto[/color], [color=%skill%]Paso rápido[/color], [color=%skill%]Evasión[/color] y [color=%skill%]Voltereta[/color].\n\n• El coste en Puntos de acción de [color=%skill%]Trepar[/color], [color=%skill%]Juego de pies[/color] y [color=%skill%]Rotación[/color] se reduce en [color=%negative%]1[/color], el de [color=%skill%]Salto[/color] en [color=%negative%]3[/color] y el de [color=%skill%]Evasión[/color] en [color=%negative%]2[/color].\n\n• Elegir esta ventaja también añade [color=%perk%]Maniobras tácticas[/color] y [color=%perk%]Paso rápido[/color] a tu árbol de ventajas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendOnslaught
     {
         // ::Const.Strings.PerkDescription.LegendOnslaught <- "\nDon't slow down!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any weapon, when your Initiative is higher than that of your opponent.\n\n• [color=%status%]Baffled[/color] enemies have [color=%negative%]-15%[/color] damage, Fatigue, and Initiative.\n\n• [color=%positive%]30%[/color] of your gear weight will be added to melee damage done with a maximum bonus of 30%.\n";
         mode = "pattern"
         en = "\nDon't slow down!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any weapon, when your Initiative is higher than that of your opponent.\n\n• [color=%status%]Baffled[/color] enemies have [color=%negative%]-15%[/color] damage, Fatigue, and Initiative.\n\n• [color=%positive%]30%[/color] of your gear weight will be added to melee damage done with a maximum bonus of 30%.\n"
-        es = ""
+        es = "\n¡No aflojes!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]50%[/color] de probabilidad de aplicar [color=%status%]Desconcertado[/color] con cada impacto de cualquier arma cuando tu Iniciativa es mayor que la de tu oponente.\n\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%negative%]-15%[/color] al daño, la Fatiga y la Iniciativa.\n\n• El [color=%positive%]30%[/color] del peso de tu equipo se suma al daño cuerpo a cuerpo que infliges, con una bonificación máxima del 30%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPushTheAdvantage
     {
         // ::Const.Strings.PerkDescription.LegendPushTheAdvantage <- "\nCarpe juggular!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional [color=%positive%]20%[/color] damage on hits to the head and chance to hit the head against targets that are [color=%status%]Debilitated[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage on hits to the head and chance to hit the head against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n";
         mode = "pattern"
         en = "\nCarpe juggular!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional [color=%positive%]20%[/color] damage on hits to the head and chance to hit the head against targets that are [color=%status%]Debilitated[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage on hits to the head and chance to hit the head against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n"
-        es = ""
+        es = "\n¡Carpe yugular!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] adicional de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos en estado [color=%status%]Debilitado[/color] o que sufran cualquier efecto de herida, como un brazo roto.\n\n• También otorga [color=%positive%]+10%[/color] de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos que sufran cualquiera de los siguientes efectos: [color=%status%]Desconcertado[/color], [color=%status%]Atontado[/color], [color=%status%]Distraído[/color], [color=%status%]Agarrado[/color], [color=%status%]Atrapado en red[/color], [color=%status%]Inmovilizado[/color], [color=%status%]Conmocionado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color], [color=%status%]Aturdido[/color], [color=%status%]Vulnerable[/color], [color=%status%]Atrapado en telaraña[/color] o [color=%status%]Marchito[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrepareBleed
     {
         // ::Const.Strings.PerkDescription.LegendPrepareBleed <- "\nTime spent assessing an enemy, finding the arteries, will pay off in blood shed on the field.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nTime spent assessing an enemy, finding the arteries, will pay off in blood shed on the field.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nEl tiempo dedicado a estudiar al enemigo y a buscarle las arterias se cobrará en sangre derramada en el campo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Preparar sangrado[/color], que prepara tu siguiente golpe para infligir [color=%damage%]5[/color] de daño por [color=%status%]Sangrado[/color] durante los dos turnos siguientes.\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCarnage
     {
         // ::Const.Strings.PerkDescription.LegendCarnage <- "\nIf it bleeds, we can kill it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]20%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Graze[/color] skill which primes your next strike to inflict [color=%damage%]2[/color] [color=%status%]Bleed[/color] damage for the next five turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nIf it bleeds, we can kill it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]20%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Bleed[/color] skill which primes your next strike to inflict [color=%damage%]5[/color] [color=%status%]Bleed[/color] damage for the next two turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prepare to Graze[/color] skill which primes your next strike to inflict [color=%damage%]2[/color] [color=%status%]Bleed[/color] damage for the next five turns.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nSi sangra, podemos matarlo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] de daño al atacar a un enemigo que esté [color=%status%]Sangrando[/color].\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Preparar sangrado[/color], que prepara tu siguiente golpe para infligir [color=%damage%]5[/color] de daño por [color=%status%]Sangrado[/color] durante los dos turnos siguientes.\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Preparar rozaduras[/color], que prepara tu siguiente golpe para infligir [color=%damage%]2[/color] de daño por [color=%status%]Sangrado[/color] durante los cinco turnos siguientes.\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHippology
     {
         en = "\nKnowledge of an animal's physiology allows for better diet, exercise and care.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases Hitpoints by [color=%positive%]25%[/color] for each donkey in the company and their carrying capacity by [color=%positive%]+12[/color].\n\n• Does not stack with the same perk on multiple mercenaries.\n"
-        es = ""
+        es = "\nConocer la fisiología de un animal permite darle mejor dieta, ejercicio y cuidados.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en un [color=%positive%]25%[/color] los Puntos de vida de cada burro de la compañía y en [color=%positive%]+12[/color] su capacidad de carga.\n\n• No se acumula con la misma ventaja en varios mercenarios.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNetCasting
     {
         en = "\nPerfect the art of casting nets.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the throwing range of nets and reinforced nets by [color=%positive%]2[/color] and the throwing range of bombs by [color=%positive%]1[/color].\n\n• Chance based on your Ranged Skill and Ranged Defense to trap additional adjacent targets when throwing a net. The chance decreases with each target you ensnare. \n"
-        es = ""
+        es = "\nPerfecciona el arte de lanzar redes.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] el alcance de lanzamiento de las redes y las redes reforzadas, y en [color=%positive%]1[/color] el de las bombas.\n\n• Probabilidad, basada en tu Habilidad a distancia y tu Defensa a distancia, de atrapar a objetivos adyacentes adicionales al lanzar una red. La probabilidad disminuye con cada objetivo que atrapas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendChoke
     {
         // ::Const.Strings.PerkDescription.LegendChoke <- "\nOnce an opponent is Fatigued, it may be easier to choke them out than to fight through their armor.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Choke[/color] skill when both hands are free.\n\n• [color=%status%]Choked[/color] enemies have their Fatigue Recovery reduced by [color=%negative%]15[/color].\n\n• Damage inflicted is determined by the difference in Fatigue between you and your target.\n\n• Hit chance determined by your target's Fatigue, [color=%negative%]0%[/color] if they are fresh and [color=%positive%]100%[/color] if they are exhausted.\n\n• Hit chance is increased by [color=%positive%]+10%[/color] if your target is [color=%status%]Dazed[/color] or [color=%status%]Parried[/color], [color=%positive%]+25%[/color] if they are [color=%status%]Stunned[/color] or [color=%status%]Netted[/color], and  [color=%positive%]+50%[/color] If they are [color=%status%]Grappled[/color] or [color=%status%]Sleeping[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nOnce an opponent is Fatigued, it may be easier to choke them out than to fight through their armor.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Choke[/color] skill when both hands are free.\n\n• [color=%status%]Choked[/color] enemies have their Fatigue Recovery reduced by [color=%negative%]15[/color].\n\n• Damage inflicted is determined by the difference in Fatigue between you and your target.\n\n• Hit chance determined by your target's Fatigue, [color=%negative%]0%[/color] if they are fresh and [color=%positive%]100%[/color] if they are exhausted.\n\n• Hit chance is increased by [color=%positive%]+10%[/color] if your target is [color=%status%]Dazed[/color] or [color=%status%]Parried[/color], [color=%positive%]+25%[/color] if they are [color=%status%]Stunned[/color] or [color=%status%]Netted[/color], and  [color=%positive%]+50%[/color] If they are [color=%status%]Grappled[/color] or [color=%status%]Sleeping[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nCuando un oponente está fatigado, puede ser más fácil estrangularlo que abrirse paso a través de su armadura.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Estrangular[/color] cuando tienes ambas manos libres.\n\n• Los enemigos en estado [color=%status%]Estrangulado[/color] ven reducida su recuperación de Fatiga en [color=%negative%]15[/color].\n\n• El daño infligido depende de la diferencia de Fatiga entre tú y tu objetivo.\n\n• La probabilidad de impactar depende de la Fatiga del objetivo: [color=%negative%]0%[/color] si está fresco y [color=%positive%]100%[/color] si está exhausto.\n\n• La probabilidad de impactar aumenta en [color=%positive%]+10%[/color] si tu objetivo está [color=%status%]Atontado[/color] o [color=%status%]Contrarrestado[/color], en [color=%positive%]+25%[/color] si está [color=%status%]Aturdido[/color] o [color=%status%]Atrapado en red[/color], y en [color=%positive%]+50%[/color] si está [color=%status%]Agarrado[/color] o [color=%status%]Durmiendo[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfFaith
     {
         // ::Const.Strings.PerkDescription.LegendPrayerOfFaith <- "\nA prayer of devotion grants strength to your allies and baffles the undead.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Faith[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.\n\n• Adjacent cultists and undead are [color=%status%]Baffled[/color].\n\n• [color=%status%]Baffled[/color] enemies have their Melee Defense, Initiative, and Max Fatigue reduced by [color=%negative%]15%[/color].\n\n•  Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA prayer of devotion grants strength to your allies and baffles the undead.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Faith[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.\n\n• Adjacent cultists and undead are [color=%status%]Baffled[/color].\n\n• [color=%status%]Baffled[/color] enemies have their Melee Defense, Initiative, and Max Fatigue reduced by [color=%negative%]15%[/color].\n\n•  Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUna plegaria de devoción da fuerza a tus aliados y desconcierta a los no muertos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de fe[/color].\n\n• Al activarla, los aliados adyacentes obtienen el [color=%positive%]20%[/color] de tu Resolución actual como bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• Los cultistas y no muertos adyacentes reciben el estado [color=%status%]Desconcertado[/color].\n\n• Los enemigos con el estado [color=%status%]Desconcertado[/color] ven reducidas su Defensa cuerpo a cuerpo, su Iniciativa y su Fatiga máxima en un [color=%negative%]15%[/color].\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHolyFlame
     {
         // ::Const.Strings.PerkDescription.LegendHolyFlame <- "\nThe old gods have allowed you to wield their light.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]Poisoned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe old gods have allowed you to wield their light.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]Poisoned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nLos viejos dioses te han permitido empuñar su luz.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]pruebas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTumble
     {
         en = "\nMake use of your acrobatic skill to dodge attacks and move out of trouble.\n\n[color=%passive%][u]Passive:[/u][/color]\n• As long as there's a free tile adjacent any attack against you will be rerolled. If the attack is ranged you will use your Melee Defense and if the attack is Melee you will use your Ranged Defense for the reroll.\n"
-        es = ""
+        es = "\nAprovecha tu destreza acrobática para esquivar ataques y salir de apuros.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mientras tengas una casilla libre adyacente, cualquier ataque contra ti se vuelve a tirar. Si el ataque es a distancia, usarás tu Defensa cuerpo a cuerpo para la nueva tirada, y si es cuerpo a cuerpo, tu Defensa a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendScrollIngredients
     {
         en = "\nAll those years of studying ancient languages finally has a use.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allows the user to identify Ancient Scrolls, when given a Cloth and Dyes. These tomes grant a specific effect, whereas an Ancient Scroll gives any random effect.\n"
-        es = ""
+        es = "\nPor fin le das uso a todos esos años estudiando lenguas antiguas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Permite identificar Pergaminos antiguos si se dispone de Tela y Tintes. Estos tomos otorgan un efecto concreto, mientras que un Pergamino antiguo otorga un efecto aleatorio cualquiera.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendWoodworking
     {
         en = "\nThe ability to cut and shape wood is a craft few master.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allows the creation of fine wood from rough wood in the crafting tent.\n"
-        es = ""
+        es = "\nCortar y dar forma a la madera es un oficio que pocos dominan.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Permite obtener madera fina a partir de madera basta en la tienda de fabricación.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendKnifeplay
     {
         // ::Const.Strings.PerkDescription.LegendKnifeplay <- "\nLearn to accurately throw your knives.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks a bound throwing knife skill that does [color=%positive%]15-25[/color] damage with poor armor penetration.\n\n• Has a [color=%positive%]+15%[/color] chance to hit the head.\n\n• Has a range of three tiles.\n\n• Has a [color=%positive%]25%[/color] chance to [color=%status%]Daze[/color] a target on hit.\n\n• Benefits from perks that affect throwing weapons.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]5[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nLearn to accurately throw your knives.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks a bound throwing knife skill that does [color=%positive%]15-25[/color] damage with poor armor penetration.\n\n• Has a [color=%positive%]+15%[/color] chance to hit the head.\n\n• Has a range of three tiles.\n\n• Has a [color=%positive%]25%[/color] chance to [color=%status%]Daze[/color] a target on hit.\n\n• Benefits from perks that affect throwing weapons.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]5[/color] Fatigue.\n"
-        es = ""
+        es = "\nAprende a lanzar tus cuchillos con precisión.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea una habilidad vinculada de lanzar cuchillos que inflige [color=%positive%]15-25[/color] de daño con poca penetración de armadura.\n\n• Tiene un [color=%positive%]+15%[/color] de probabilidad de impactar en la cabeza.\n\n• Tiene un alcance de tres casillas.\n\n• Tiene un [color=%positive%]25%[/color] de probabilidad de [color=%status%]Atontar[/color] al objetivo al impactar.\n\n• Se beneficia de las ventajas que afectan a las armas arrojadizas.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]5[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNightRaider
     {
         en = "\nGain enhanced vision and tactical advantages at night.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+1[/color] vision and become unaffected by night time penalties.\n\n• When attacking at night, adjacent enemies will lose [color=%negative%]10[/color] Resolve when adjacent to you.\n\n• Gain [color=%positive%]+10%[/color] Melee and Ranged Skill while fighting at night.\n"
-        es = ""
+        es = "\nObtén una visión mejorada y ventajas tácticas de noche.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+1[/color] de visión y no te afectan las penalizaciones nocturnas.\n\n• Al atacar de noche, los enemigos adyacentes pierden [color=%negative%]10[/color] de Resolución mientras estén junto a ti.\n\n• Obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia al combatir de noche.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLionheart
     {
         en = "\nA lion's heart beats with unyielding strength, facing every challenge with with fearless resolve!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Being surrounded by enemies no longer affects your morale and increases your resolve by [color=%positive%]10%[/color].\n"
-        es = ""
+        es = "\n¡Un corazón de león late con una fuerza inquebrantable y afronta cada desafío con una determinación intrépida!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Estar rodeado de enemigos ya no afecta a tu moral y aumenta tu Resolución un [color=%positive%]10%[/color].\n"
     }
     // FILE: mod_legends\afterHooks\contracts\templates\negotiation_templates.nut
     // context: ::Const.Contracts.Overview[0].start.Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]{%SPEECH_START%I refuse to pay any more for this.  | %SPEECH_START%Be reasonable.  | %SPEECH_START%No, no and no.  | %SPEECH_START%Who do you think you are? I tell you how much you're getting paid!  | They look at you sternly and shake their head.%SPEECH_ON% | %SPEECH_START%No, you are already getting more than you're worth.  | %SPEECH_START%No. Don't not push me too far! | %SPEECH_START%This isn't worth that much to me. | %SPEECH_START%I don't think you quite understand how this works. We need to come to terms if you want to be paid for this. My offer still stands. }%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{%SPEECH_START%Me niego a pagar más por esto.  | %SPEECH_START%Sé razonable.  | %SPEECH_START%No, no y no.  | %SPEECH_START%¿Quién te crees que eres? ¡Aquí quien decide cuánto se te paga soy yo!  | Te mira con severidad y niega con la cabeza.%SPEECH_ON% | %SPEECH_START%No, ya estás obteniendo más de lo que vales.  | %SPEECH_START%No. ¡No me presiones demasiado! | %SPEECH_START%Esto no vale tanto para mí. | %SPEECH_START%No creo que entiendas muy bien cómo funciona esto. Necesitamos llegar a un acuerdo si quieres que te pague por esto. Mi oferta sigue en pie. }%SPEECH_OFF%"
     }
     // FILE: mod_legends\compat_defs.nut
     // context: ::Legends.Compat.IncompatButPatched.add()
     {
         en = "on Legends Discord (pinned message in #battle_brothers_chat), replace one from nexus. If you have it already, ignore this message."
-        es = ""
+        es = "en el Discord de Legends (mensaje fijado en #battle_brothers_chat); sustituye el de Nexus. Si ya lo tienes, ignora este mensaje."
     }
     // FILE: mod_legends\config\runes.nut
     // context: ::Legends.Rune.LegendRswPower.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Power:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] Damage inflicted.\n" + "[color=%positive%]+" + _item.getRuneBonus2() + "[/color] Max damage.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Power:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] Damage inflicted.\n[color=%positive%]+<_item.getRuneBonus2()>[/color] Max damage."
-        es = ""
+        en = "This item has the power of the rune sigil of Power:\n[color=%positive%]+<rune_power_dmg_pct:int>%[/color] Damage inflicted.\n[color=%positive%]+<rune_power_max_dmg:int>[/color] Max damage."
+        es = "Este objeto posee el poder del sello rúnico de Poder:\n[color=%positive%]+<rune_power_dmg_pct>%[/color] de daño infligido.\n[color=%positive%]+<rune_power_max_dmg>[/color] de daño máximo."
     }
     // context: ::Legends.Rune.LegendRswPower.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Power:\n[color=%positive%]+3% to +" + max1 + "%[/color] total damage inflicted and [color=%positive%]+3 to +" + max2 + "[/color] maximum damage.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Power:\n[color=%positive%]+3% to +<max1>%[/color] total damage inflicted and [color=%positive%]+3 to +<max2>[/color] maximum damage."
-        es = ""
+        en = "This item has the power of the rune sigil of Power:\n[color=%positive%]+3% to +<rune_power_range_pct:int>%[/color] total damage inflicted and [color=%positive%]+3 to +<rune_power_range_max:int>[/color] maximum damage."
+        es = "Este objeto posee el poder del sello rúnico de Poder:\n[color=%positive%]+3% a +<rune_power_range_pct>%[/color] de daño total infligido y [color=%positive%]+3 a +<rune_power_range_max>[/color] de daño máximo."
     }
     // context: ::Legends.Rune.LegendRswAccuracy.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] Melee skill.\n" + "[color=%positive%]+" + _item.getRuneBonus2() + "%[/color] Ranged skill.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] Melee skill.\n[color=%positive%]+<_item.getRuneBonus2()>%[/color] Ranged skill."
-        es = ""
+        en = "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+<rune_accuracy_melee_pct:int>%[/color] Melee skill.\n[color=%positive%]+<rune_accuracy_ranged_pct:int>%[/color] Ranged skill."
+        es = "Este objeto posee el poder del sello rúnico de Precisión:\n[color=%positive%]+<rune_accuracy_melee_pct>%[/color] de Habilidad cuerpo a cuerpo.\n[color=%positive%]+<rune_accuracy_ranged_pct>%[/color] de Habilidad a distancia."
     }
     // context: ::Legends.Rune.LegendRswAccuracy.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+3% to +" + max1 + "%[/color] Melee skill.\n" + "[color=%positive%]+3% to +" + max1 + "%[/color] Ranged skill.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+3% to +<max1>%[/color] Melee skill.\n[color=%positive%]+3% to +<max1>%[/color] Ranged skill."
-        es = ""
+        en = "This item has the power of the rune sigil of Accuracy:\n[color=%positive%]+3% to +<rune_accuracy_range_melee:int>%[/color] Melee skill.\n[color=%positive%]+3% to +<rune_accuracy_range_ranged:int>%[/color] Ranged skill."
+        es = "Este objeto posee el poder del sello rúnico de Precisión:\n[color=%positive%]+3% a +<rune_accuracy_range_melee>%[/color] de Habilidad cuerpo a cuerpo.\n[color=%positive%]+3% a +<rune_accuracy_range_ranged>%[/color] de Habilidad a distancia."
     }
     // context: ::Legends.Rune.LegendRswFeeding.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Feeding:\n[color=%positive%]" + _item.getRuneBonus1() + "%[/color] of inflicted health damage recovers fatigue.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Feeding:\n[color=%positive%]<_item.getRuneBonus1()>%[/color] of inflicted health damage recovers fatigue."
-        es = ""
+        en = "This item has the power of the rune sigil of Feeding:\n[color=%positive%]<rune_feeding_pct:int>%[/color] of inflicted health damage recovers fatigue."
+        es = "Este objeto posee el poder del sello rúnico de Alimentación:\nEl [color=%positive%]<rune_feeding_pct>%[/color] del daño infligido a los Puntos de vida recupera Fatiga."
     }
     // context: ::Legends.Rune.LegendRswFeeding.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Feeding:\n[color=%positive%]2% to " + max1 + "%[/color] of inflicted health damage recovers fatigue.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Feeding:\n[color=%positive%]2% to <max1>%[/color] of inflicted health damage recovers fatigue."
-        es = ""
+        en = "This item has the power of the rune sigil of Feeding:\n[color=%positive%]2% to <rune_feeding_range_pct:int>%[/color] of inflicted health damage recovers fatigue."
+        es = "Este objeto posee el poder del sello rúnico de Alimentación:\nDel [color=%positive%]2% al <rune_feeding_range_pct>%[/color] del daño infligido a los Puntos de vida recupera Fatiga."
     }
     // context: ::Legends.Rune.LegendRswPoison.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Poison:\n[color=%positive%]" + _item.getRuneBonus1() + "[/color] turn(s) of poison applied, with a strength of [color=%positive%]" + _item.getRuneBonus2() + "[/color]. Lowers action points and initiative.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Poison:\n[color=%positive%]<_item.getRuneBonus1()>[/color] turn(s) of poison applied, with a strength of [color=%positive%]<_item.getRuneBonus2()>[/color]. Lowers action points and initiative."
-        es = ""
+        en = "This item has the power of the rune sigil of Poison:\n[color=%positive%]<rune_poison_turns:int>[/color] turn(s) of poison applied, with a strength of [color=%positive%]<rune_poison_strength:int>[/color]. Lowers action points and initiative."
+        es = "Este objeto posee el poder del sello rúnico de Veneno:\nAplica [color=%positive%]<rune_poison_turns>[/color] turno(s) de veneno, con una potencia de [color=%positive%]<rune_poison_strength>[/color]. Reduce los Puntos de acción y la Iniciativa."
     }
     // context: ::Legends.Rune.LegendRswPoison.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Poison:\n[color=%positive%]1 to " + max1 + "[/color] turn(s) of poison applied, with a strength of [color=%positive%]3 to " + max2 + "[/color]. Lowers action points and initiative.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Poison:\n[color=%positive%]1 to <max1>[/color] turn(s) of poison applied, with a strength of [color=%positive%]3 to <max2>[/color]. Lowers action points and initiative."
-        es = ""
+        en = "This item has the power of the rune sigil of Poison:\n[color=%positive%]1 to <rune_poison_range_turns:int>[/color] turn(s) of poison applied, with a strength of [color=%positive%]3 to <rune_poison_range_strength:int>[/color]. Lowers action points and initiative."
+        es = "Este objeto posee el poder del sello rúnico de Veneno:\nAplica [color=%positive%]1 a <rune_poison_range_turns>[/color] turno(s) de veneno, con una potencia de [color=%positive%]3 a <rune_poison_range_strength>[/color]. Reduce los Puntos de acción y la Iniciativa."
     }
     // context: ::Legends.Rune.LegendRswBleeding.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]" + _item.getRuneBonus1() + "[/color] bleed damage every turn for [color=%positive%]" + _item.getRuneBonus2() + "[/color] turn(s).";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]<_item.getRuneBonus1()>[/color] bleed damage every turn for [color=%positive%]<_item.getRuneBonus2()>[/color] turn(s)."
-        es = ""
+        en = "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]<rune_bleeding_dmg:int>[/color] bleed damage every turn for [color=%positive%]<rune_bleeding_turns:int>[/color] turn(s)."
+        es = "Este objeto posee el poder del sello rúnico de Sangrado:\n[color=%positive%]<rune_bleeding_dmg>[/color] de daño por sangrado cada turno durante [color=%positive%]<rune_bleeding_turns>[/color] turno(s)."
     }
     // context: ::Legends.Rune.LegendRswBleeding.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]3 to " + max1 + "[/color] bleed damage every turn for [color=%positive%]1 to " + max2 + "[/color] turn(s).";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]3 to <max1>[/color] bleed damage every turn for [color=%positive%]1 to <max2>[/color] turn(s)."
-        es = ""
+        en = "This item has the power of the rune sigil of Bleeding:\n[color=%positive%]3 to <rune_bleeding_range_dmg:int>[/color] bleed damage every turn for [color=%positive%]1 to <rune_bleeding_range_turns:int>[/color] turn(s)."
+        es = "Este objeto posee el poder del sello rúnico de Sangrado:\n[color=%positive%]3 a <rune_bleeding_range_dmg>[/color] de daño por sangrado cada turno durante [color=%positive%]1 a <rune_bleeding_range_turns>[/color] turno(s)."
     }
     // context: ::Legends.Rune.LegendRswUnbreaking.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]" + _item.getRuneBonus1() + "[/color] to [color=%positive%]" + _item.getRuneBonus2() + "[/color] durability restored on every kill.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]<_item.getRuneBonus1()>[/color] to [color=%positive%]<_item.getRuneBonus2()>[/color] durability restored on every kill."
-        es = ""
+        en = "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]<rune_unbreaking_min:int>[/color] to [color=%positive%]<rune_unbreaking_max:int>[/color] durability restored on every kill."
+        es = "Este objeto posee el poder del sello rúnico de Irrompible:\nRestaura de [color=%positive%]<rune_unbreaking_min>[/color] a [color=%positive%]<rune_unbreaking_max>[/color] de durabilidad por cada enemigo abatido."
     }
     // context: ::Legends.Rune.LegendRswUnbreaking.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]" + max1 + "[/color] to [color=%positive%]" + max2 + "[/color] durability restored on every kill.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]<max1>[/color] to [color=%positive%]<max2>[/color] durability restored on every kill."
-        es = ""
+        en = "This item has the power of the rune sigil of Unbreaking:\n[color=%positive%]<rune_unbreaking_range_min:int>[/color] to [color=%positive%]<rune_unbreaking_range_max:int>[/color] durability restored on every kill."
+        es = "Este objeto posee el poder del sello rúnico de Irrompible:\nRestaura de [color=%positive%]<rune_unbreaking_range_min>[/color] a [color=%positive%]<rune_unbreaking_range_max>[/color] de durabilidad por cada enemigo abatido."
     }
     // context: ::Legends.Rune.LegendRshClarity.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Clarity:\n[color=%positive%]+" + _item.getRuneBonus1() + "[/color] Vision.\n[color=%positive%]+" + _item.getRuneBonus2() + "%[/color] Experience gain.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Clarity:\n[color=%positive%]+<_item.getRuneBonus1()>[/color] Vision.\n[color=%positive%]+<_item.getRuneBonus2()>%[/color] Experience gain."
-        es = ""
+        en = "This item has the power of the rune sigil of Clarity:\n[color=%positive%]+<rune_clarity_vision:int>[/color] Vision.\n[color=%positive%]+<rune_clarity_xp_pct:int>%[/color] Experience gain."
+        es = "Este objeto posee el poder del sello rúnico de Claridad:\n[color=%positive%]+<rune_clarity_vision>[/color] de Visión.\n[color=%positive%]+<rune_clarity_xp_pct>%[/color] de experiencia obtenida."
     }
     // context: ::Legends.Rune.LegendRshClarity.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Clarity:\n[color=%positive%]0 to +" + max1 + "[/color] Vision.\n[color=%positive%]+3% to +" + max2 + "%[/color] Experience gain.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Clarity:\n[color=%positive%]0 to +<max1>[/color] Vision.\n[color=%positive%]+3% to +<max2>%[/color] Experience gain."
-        es = ""
+        en = "This item has the power of the rune sigil of Clarity:\n[color=%positive%]0 to +<rune_clarity_range_vision:int>[/color] Vision.\n[color=%positive%]+3% to +<rune_clarity_range_xp:int>%[/color] Experience gain."
+        es = "Este objeto posee el poder del sello rúnico de Claridad:\n[color=%positive%]0 a +<rune_clarity_range_vision>[/color] de Visión.\n[color=%positive%]+3% a +<rune_clarity_range_xp>%[/color] de experiencia obtenida."
     }
     // context: ::Legends.Rune.LegendRshBravery.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] Resolve.\n[color=%positive%]+" + _item.getRuneBonus2() + "[/color] Resolve at all morale checks.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] Resolve.\n[color=%positive%]+<_item.getRuneBonus2()>[/color] Resolve at all morale checks."
-        es = ""
+        en = "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+<rune_bravery_resolve_pct:int>%[/color] Resolve.\n[color=%positive%]+<rune_bravery_morale:int>[/color] Resolve at all morale checks."
+        es = "Este objeto posee el poder del sello rúnico de Valentía:\n[color=%positive%]+<rune_bravery_resolve_pct>%[/color] de Resolución.\n[color=%positive%]+<rune_bravery_morale>[/color] de Resolución en todas las pruebas de moral."
     }
     // context: ::Legends.Rune.LegendRshBravery.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+3% to +" + max1 + "%[/color] Resolve.\n [color=%positive%]+1 to +" + max2 + "[/color] Resolve at all morale checks.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+3% to +<max1>%[/color] Resolve.\n [color=%positive%]+1 to +<max2>[/color] Resolve at all morale checks."
-        es = ""
+        en = "This item has the power of the rune sigil of Bravery:\n[color=%positive%]+3% to +<rune_bravery_range_pct:int>%[/color] Resolve.\n [color=%positive%]+1 to +<rune_bravery_range_morale:int>[/color] Resolve at all morale checks."
+        es = "Este objeto posee el poder del sello rúnico de Valentía:\n[color=%positive%]+3% a +<rune_bravery_range_pct>%[/color] de Resolución.\n [color=%positive%]+1 a +<rune_bravery_range_morale>[/color] de Resolución en todas las pruebas de moral."
     }
     // context: ::Legends.Rune.LegendRshLuck.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Luck:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] chance to have any attacker require two successful attack rolls in order to hit.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Luck:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] chance to have any attacker require two successful attack rolls in order to hit."
-        es = ""
+        en = "This item has the power of the rune sigil of Luck:\n[color=%positive%]+<rune_luck_pct:int>%[/color] chance to have any attacker require two successful attack rolls in order to hit."
+        es = "Este objeto posee el poder del sello rúnico de Suerte:\n[color=%positive%]+<rune_luck_pct>%[/color] de probabilidad de que cualquier atacante necesite dos tiradas de ataque con éxito para acertar."
     }
     // context: ::Legends.Rune.LegendRshLuck.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Luck:\n[color=%positive%]+3% to +" + max1 + "%[/color] chance to have any attacker require two successful attack rolls in order to hit.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Luck:\n[color=%positive%]+3% to +<max1>%[/color] chance to have any attacker require two successful attack rolls in order to hit."
-        es = ""
+        en = "This item has the power of the rune sigil of Luck:\n[color=%positive%]+3% to +<rune_luck_range_pct:int>%[/color] chance to have any attacker require two successful attack rolls in order to hit."
+        es = "Este objeto posee el poder del sello rúnico de Suerte:\n[color=%positive%]+3% a +<rune_luck_range_pct>%[/color] de probabilidad de que cualquier atacante necesite dos tiradas de ataque con éxito para acertar."
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+" + _item.getRuneBonus1() + "[/color] Fatigue recovery per turn.\n[color=%positive%]-" + _item.getRuneBonus2() + "%[/color] Fatigue cost and effects multiplier.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+<_item.getRuneBonus1()>[/color] Fatigue recovery per turn.\n[color=%positive%]-<_item.getRuneBonus2()>%[/color] Fatigue cost and effects multiplier."
-        es = ""
+        en = "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+<rune_endurance_recovery:int>[/color] Fatigue recovery per turn.\n[color=%positive%]-<rune_endurance_cost_pct:int>%[/color] Fatigue cost and effects multiplier."
+        es = "Este objeto posee el poder del sello rúnico de Resistencia:\n[color=%positive%]+<rune_endurance_recovery>[/color] de recuperación de Fatiga por turno.\n[color=%positive%]-<rune_endurance_cost_pct>%[/color] al multiplicador de coste y efectos de Fatiga."
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+0 to +" + max1 + "[/color] Fatigue recovery per turn.\n[color=%positive%]-3% to -" + max2 + "%[/color] Fatigue cost and effects multiplier.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+0 to +<max1>[/color] Fatigue recovery per turn.\n[color=%positive%]-3% to -<max2>%[/color] Fatigue cost and effects multiplier."
-        es = ""
+        en = "This item has the power of the rune sigil of Endurance:\n[color=%positive%]+0 to +<rune_endurance_range_recovery:int>[/color] Fatigue recovery per turn.\n[color=%positive%]-3% to -<rune_endurance_range_cost:int>%[/color] Fatigue cost and effects multiplier."
+        es = "Este objeto posee el poder del sello rúnico de Resistencia:\n[color=%positive%]+0 a +<rune_endurance_range_recovery>[/color] de recuperación de Fatiga por turno.\n[color=%positive%]-3% a -<rune_endurance_range_cost>%[/color] al multiplicador de coste y efectos de Fatiga."
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Safety:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] Hitpoints.\n[color=%positive%]-" + _item.getRuneBonus2() + "%[/color] Damage received.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Safety:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] Hitpoints.\n[color=%positive%]-<_item.getRuneBonus2()>%[/color] Damage received."
-        es = ""
+        en = "This item has the power of the rune sigil of Safety:\n[color=%positive%]+<rune_safety_hp_pct:int>%[/color] Hitpoints.\n[color=%positive%]-<rune_safety_dmg_pct:int>%[/color] Damage received."
+        es = "Este objeto posee el poder del sello rúnico de Seguridad:\n[color=%positive%]+<rune_safety_hp_pct>%[/color] de Puntos de vida.\n[color=%positive%]-<rune_safety_dmg_pct>%[/color] de daño recibido."
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Safety:\n[color=%positive%]+3% to +" + max1 + "%[/color] Hitpoints.\n[color=%positive%]-3% to -" + max1 + "%[/color] Damage received.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Safety:\n[color=%positive%]+3% to +<max1>%[/color] Hitpoints.\n[color=%positive%]-3% to -<max1>%[/color] Damage received."
-        es = ""
+        en = "This item has the power of the rune sigil of Safety:\n[color=%positive%]+3% to +<rune_safety_range_hp:int>%[/color] Hitpoints.\n[color=%positive%]-3% to -<rune_safety_range_dmg:int>%[/color] Damage received."
+        es = "Este objeto posee el poder del sello rúnico de Seguridad:\n[color=%positive%]+3% a +<rune_safety_range_hp>%[/color] de Puntos de vida.\n[color=%positive%]-3% a -<rune_safety_range_dmg>%[/color] de daño recibido."
     }
     // context: ::Legends.Rune.LegendRsaResilience.::Legends.Runes.add().getTooltip
     {
         en = "This item has the power of the rune sigil of Resilience:\n[color=%positive%]Immune[/color] to stuns, knockbacks and grabs."
-        es = ""
+        es = "Este objeto posee el poder del sello rúnico de Resiliencia:\n[color=%positive%]Inmune[/color] a aturdimientos, empujones y agarres."
     }
     // context: ::Legends.Rune.LegendRsaResilience.::Legends.Runes.add().getRuneTooltip
     {
         en = "This rune is not supposed to drop, if you see this, post bug report."
-        es = ""
+        es = "Esta runa no debería aparecer como botín; si la ves, envía un informe de error."
     }
     // context: ::Legends.Rune.LegendRssDefense.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Defense:\n[color=%positive%]+" + _item.getRuneBonus1() + "%[/color] Melee defense.\n" + "[color=%positive%]+" + _item.getRuneBonus2() + "%[/color] Ranged defense.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Defense:\n[color=%positive%]+<_item.getRuneBonus1()>%[/color] Melee defense.\n[color=%positive%]+<_item.getRuneBonus2()>%[/color] Ranged defense."
-        es = ""
+        en = "This item has the power of the rune sigil of Defense:\n[color=%positive%]+<rune_defense_melee_pct:int>%[/color] Melee defense.\n[color=%positive%]+<rune_defense_ranged_pct:int>%[/color] Ranged defense."
+        es = "Este objeto posee el poder del sello rúnico de Defensa:\n[color=%positive%]+<rune_defense_melee_pct>%[/color] de Defensa cuerpo a cuerpo.\n[color=%positive%]+<rune_defense_ranged_pct>%[/color] de Defensa a distancia."
     }
     // context: ::Legends.Rune.LegendRssDefense.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Defense:\n[color=%positive%]+3% to +" + max1 + "%[/color] Melee defense.\n" + "[color=%positive%]+3% to +" + max1 + "%[/color] Ranged defense.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Defense:\n[color=%positive%]+3% to +<max1>%[/color] Melee defense.\n[color=%positive%]+3% to +<max1>%[/color] Ranged defense."
-        es = ""
+        en = "This item has the power of the rune sigil of Defense:\n[color=%positive%]+3% to +<rune_defense_range_melee:int>%[/color] Melee defense.\n[color=%positive%]+3% to +<rune_defense_range_ranged:int>%[/color] Ranged defense."
+        es = "Este objeto posee el poder del sello rúnico de Defensa:\n[color=%positive%]+3% a +<rune_defense_range_melee>%[/color] de Defensa cuerpo a cuerpo.\n[color=%positive%]+3% a +<rune_defense_range_ranged>%[/color] de Defensa a distancia."
     }
     // context: ::Legends.Rune.LegendRssRadiance.::Legends.Runes.add().getTooltip
     {
         // return "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-" + _item.getRuneBonus1() + "%[/color] to all adjacent enemies\' Melee skill.\n" + "[color=%positive%]-" + _item.getRuneBonus2() + "%[/color] to all adjacent enemies\' Melee defense.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-<_item.getRuneBonus1()>%[/color] to all adjacent enemies' Melee skill.\n[color=%positive%]-<_item.getRuneBonus2()>%[/color] to all adjacent enemies' Melee defense."
-        es = ""
+        en = "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-<rune_radiance_skill_pct:int>%[/color] to all adjacent enemies' Melee skill.\n[color=%positive%]-<rune_radiance_defense_pct:int>%[/color] to all adjacent enemies' Melee defense."
+        es = "Este objeto posee el poder del sello rúnico de Resplandor:\n[color=%positive%]-<rune_radiance_skill_pct>%[/color] a la Habilidad cuerpo a cuerpo de todos los enemigos adyacentes.\n[color=%positive%]-<rune_radiance_defense_pct>%[/color] a la Defensa cuerpo a cuerpo de todos los enemigos adyacentes."
     }
     // context: ::Legends.Rune.LegendRssRadiance.::Legends.Runes.add().getRuneTooltip
     {
         // return "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-3% to -" + max1 + "%[/color] to all adjacent enemies\' Melee skill.\n" + "[color=%positive%]-3% to -" + max1 + "%[/color] to all adjacent enemies\' Melee defense.";
         mode = "pattern"
-        en = "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-3% to -<max1>%[/color] to all adjacent enemies' Melee skill.\n[color=%positive%]-3% to -<max1>%[/color] to all adjacent enemies' Melee defense."
-        es = ""
+        en = "This item has the power of the rune sigil of Radiance:\n[color=%positive%]-3% to -<rune_radiance_range_skill:int>%[/color] to all adjacent enemies' Melee skill.\n[color=%positive%]-3% to -<rune_radiance_range_defense:int>%[/color] to all adjacent enemies' Melee defense."
+        es = "Este objeto posee el poder del sello rúnico de Resplandor:\n[color=%positive%]-3% a -<rune_radiance_range_skill>%[/color] a la Habilidad cuerpo a cuerpo de todos los enemigos adyacentes.\n[color=%positive%]-3% a -<rune_radiance_range_defense>%[/color] a la Defensa cuerpo a cuerpo de todos los enemigos adyacentes."
     }
     // FILE: mod_legends\config\z_perks_tree_enemy.nut
     // context: ::Const.Perks.SkeletonTree.Name
     {
         en = "Ancient Empire"
-        es = ""
+        es = "Imperio antiguo"
     }
     // context: ::Const.Perks.SkeletonTree.Descriptions
     {
         en = "ancient empire"
-        es = ""
+        es = "imperio antiguo"
     }
     // FILE: mod_legends\config\z_perks_tree_weapons.nut
     // context: ::Const.Perks.TwoHandedTree.Name
     {
         en = "Two-Handed"
-        es = ""
+        es = "A dos manos"
     }
     // context: ::Const.Perks.TwoHandedTree.Descriptions
     {
         en = "two handed weapons"
-        es = ""
+        es = "armas a dos manos"
     }
     // context: ::Const.Perks.OneHandedTree.Name
     {
         en = "One-Handed"
-        es = ""
+        es = "A una mano"
     }
     // context: ::Const.Perks.OneHandedTree.Descriptions
     {
         en = "one handed weapons"
-        es = ""
+        es = "armas a una mano"
     }
     // FILE: mod_legends\hooks\config\character_names.nut
     // context: ::Const.Strings.BanditLeaderNames.extend()
     {
+        // DUDA: «Citrene» no es una palabra inglesa ni aparece en el corpus; puede ser errata de «Citrine» (citrino, la piedra, que daría «%randomname% el Citrino») o un apodo inventado que se deja tal cual («%randomname% el Citrene»).
         en = "%randomname% the Citrene"
         es = ""
     }
@@ -15955,349 +15956,349 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.DevastatingStrikes
     {
         en = "\nWhat could stand before you now?\n\n[color=%passive%][u]Passive:[/u][/color]\n• All damage inflicted is increased by [color=%positive%]+10%[/color] for any weapon used, including fists.\n"
-        es = ""
+        es = "\n¿Qué podría hacerte frente ahora?\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todo el daño infligido aumenta un [color=%positive%]+10%[/color] con cualquier arma, incluidos los puños.\n"
     }
     // context: ::Const.Strings.PerkDescription.Student
     {
         en = "\nEverything can be learned if you put your mind to it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]20%[/color] experience from battle.\n\n• At the twelfth character level, you gain an additional perk point.\n\n• The bonus experience stays until level 99.\n"
-        es = ""
+        es = "\nTodo se puede aprender si te lo propones.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]20%[/color] adicional de experiencia en combate.\n\n• Al alcanzar el nivel doce, obtienes un punto de ventaja adicional.\n\n• La experiencia adicional se mantiene hasta el nivel 99.\n"
     }
     // context: ::Const.Strings.PerkDescription.Pathfinder
     {
         // ::Const.Strings.PerkDescription.Pathfinder <- "\nLearn to move on difficult terrain.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Action Point costs for movement on all terrain is reduced by [color=%negative%]-1[/color] to a minimum of [color=%negative%]2[/color] Action Points per tile.\n\n• Fatigue cost from movement is reduced by [color=%negative%]50%[/color].\n\n• Changing height levels has no additional Action Point cost anymore.\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Climb[/color] skill which allows you to climb sheer cliffs up to five levels of height in one action.\n\n• Does not trigger attacks of opportunity.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]20[/color] Fatigue\n";
         mode = "pattern"
         en = "\nLearn to move on difficult terrain.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Action Point costs for movement on all terrain is reduced by [color=%negative%]-1[/color] to a minimum of [color=%negative%]2[/color] Action Points per tile.\n\n• Fatigue cost from movement is reduced by [color=%negative%]50%[/color].\n\n• Changing height levels has no additional Action Point cost anymore.\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Climb[/color] skill which allows you to climb sheer cliffs up to five levels of height in one action.\n\n• Does not trigger attacks of opportunity.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]20[/color] Fatigue\n"
-        es = ""
+        es = "\nAprende a moverte por terreno difícil.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste en Puntos de acción del movimiento en cualquier terreno se reduce en [color=%negative%]-1[/color], hasta un mínimo de [color=%negative%]2[/color] Puntos de acción por casilla.\n\n• El coste de Fatiga del movimiento se reduce un [color=%negative%]50%[/color].\n\n• Cambiar de nivel de altura ya no tiene coste adicional de Puntos de acción.\n[color=%passive%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Trepar[/color], que permite escalar acantilados escarpados de hasta cinco niveles de altura en una sola acción.\n\n• No provoca ataques de oportunidad.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]20[/color] de Fatiga\n"
     }
     // context: ::Const.Strings.PerkDescription.BattleFlow
     {
         en = "\nGlide through battle like a leaf in a stream.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Once per turn, upon killing an opponent, reduce current Fatigue by [color=%negative%]-10%[/color] of characters base maximum Fatigue (before penalties due to armor weight are applied).\n"
-        es = ""
+        es = "\nDeslízate por la batalla como una hoja en un arroyo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Una vez por turno, al matar a un oponente, la Fatiga actual se reduce en un [color=%negative%]-10%[/color] de la Fatiga máxima base del personaje (antes de aplicar las penalizaciones por el peso de la armadura).\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecDagger
     {
         // ::Const.Strings.PerkDescription.SpecDagger <- "\nMaster swift and deadly daggers.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Stab[/color], [color=%skill%]Puncture[/color], and [color=%skill%]Deathblow[/color] Action Point cost is reduced to [color=%negative%]3[/color], allowing for an additional attack each turn.\n";
         mode = "pattern"
         en = "\nMaster swift and deadly daggers.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Stab[/color], [color=%skill%]Puncture[/color], and [color=%skill%]Deathblow[/color] Action Point cost is reduced to [color=%negative%]3[/color], allowing for an additional attack each turn.\n"
-        es = ""
+        es = "\nDomina las dagas, rápidas y letales.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%negative%]25%[/color] menos de Fatiga.\n\n• El coste en Puntos de acción de [color=%skill%]Puñalada[/color], [color=%skill%]Punción[/color] y [color=%skill%]Golpe mortal[/color] se reduce a [color=%negative%]3[/color], lo que permite un ataque adicional cada turno.\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecSword
     {
         // ::Const.Strings.PerkDescription.SpecSword <- "\nMaster the art of swordfighting and using your opponent's mistakes to your advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue and [color=%positive%]+5%[/color] chance to hit.\n\n• [color=%status%]Riposting[/color] no longer has a penalty to hitchance.\n\n• [color=%skill%]Swing[/color] has a [color=%positive%]+10%[/color] chance to hit if using a Sword.\n\n• [color=%skill%]Gash[/color] has a [color=%negative%]50%[/color] lower threshold to inflict [color=%status%]Injuries[/color].\n";
         mode = "pattern"
         en = "\nMaster the art of swordfighting and using your opponent's mistakes to your advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue and [color=%positive%]+5%[/color] chance to hit.\n\n• [color=%status%]Riposting[/color] no longer has a penalty to hitchance.\n\n• [color=%skill%]Swing[/color] has a [color=%positive%]+10%[/color] chance to hit if using a Sword.\n\n• [color=%skill%]Gash[/color] has a [color=%negative%]50%[/color] lower threshold to inflict [color=%status%]Injuries[/color].\n"
-        es = ""
+        es = "\nDomina el arte de la esgrima y aprovecha los errores de tu oponente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%negative%]25%[/color] menos de Fatiga y obtienen un [color=%positive%]+5%[/color] de probabilidad de acierto.\n\n• [color=%status%]Contraatacando[/color] ya no tiene penalización a la probabilidad de acierto.\n\n• [color=%skill%]Corte amplio[/color] tiene un [color=%positive%]+10%[/color] de probabilidad de acierto si se usa una espada.\n\n• [color=%skill%]Tajo debilitante[/color] tiene un umbral un [color=%negative%]50%[/color] menor para infligir [color=%status%]Heridas[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecSpear
     {
         // ::Const.Strings.PerkDescription.SpecSpear <- "\nMaster fighting with spears and keeping the enemy at bay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Spearwall[/color] is no longer disabled once an opponent manages to overcome it. Instead, [color=%skill%]Spearwall[/color] can still be used and continues to give free attacks on any further opponent attempting to enter the Zone of Control.\n\n• Reduces the AP cost of [color=%skill%]Prong[/color] and by [color=%negative%]1[/color] and no longer has a penalty for attacking targets directly adjacent.\n\n• Increases armor penetration of [color=%skill%]Heartseeker[/color] by [color=%positive%]+5%[/color].\n";
         mode = "pattern"
         en = "\nMaster fighting with spears and keeping the enemy at bay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Spearwall[/color] is no longer disabled once an opponent manages to overcome it. Instead, [color=%skill%]Spearwall[/color] can still be used and continues to give free attacks on any further opponent attempting to enter the Zone of Control.\n\n• Reduces the AP cost of [color=%skill%]Prong[/color] and by [color=%negative%]1[/color] and no longer has a penalty for attacking targets directly adjacent.\n\n• Increases armor penetration of [color=%skill%]Heartseeker[/color] by [color=%positive%]+5%[/color].\n"
-        es = ""
+        es = "\nDomina el combate con lanzas y mantén al enemigo a raya.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%negative%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Muro de lanzas[/color] ya no se desactiva cuando un oponente logra superarlo. En su lugar, [color=%skill%]Muro de lanzas[/color] puede seguir usándose y sigue otorgando ataques gratuitos contra cualquier otro oponente que intente entrar en la Zona de control.\n\n• Reduce en [color=%negative%]1[/color] el coste en PA de [color=%skill%]Ensartar[/color], que ya no tiene penalización por atacar a objetivos directamente adyacentes.\n\n• Aumenta la penetración de armadura de [color=%skill%]Buscacorazones[/color] en un [color=%positive%]+5%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecPolearm
     {
         // ::Const.Strings.PerkDescription.SpecPolearm <- "\nMaster polearms and keeping the enemy at bay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• Polearm skills have their Action Point cost reduced by [color=%negative%]1[/color] and no longer have a penalty for attacking targets directly adjacent.\n\n• Increases [color=%status%]Daze[/color] chance when using [color=%skill%]Staff Daze[/color] to [color=%positive%]100%[/color] and increase the range of [color=%skill%]Leap[/color] by [color=%positive%]1[/color] when using a staff.\n";
         mode = "pattern"
         en = "\nMaster polearms and keeping the enemy at bay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• Polearm skills have their Action Point cost reduced by [color=%negative%]1[/color] and no longer have a penalty for attacking targets directly adjacent.\n\n• Increases [color=%status%]Daze[/color] chance when using [color=%skill%]Staff Daze[/color] to [color=%positive%]100%[/color] and increase the range of [color=%skill%]Leap[/color] by [color=%positive%]1[/color] when using a staff.\n"
-        es = ""
+        es = "\nDomina las armas de asta y mantén al enemigo a raya.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%negative%]25%[/color] menos de Fatiga.\n\n• Las habilidades de armas de asta reducen en [color=%negative%]1[/color] su coste en Puntos de acción y ya no tienen penalización por atacar a objetivos directamente adyacentes.\n\n• Aumenta al [color=%positive%]100%[/color] la probabilidad de [color=%status%]Atontar[/color] al usar [color=%skill%]Atontar con bastón[/color] y aumenta en [color=%positive%]1[/color] el alcance de [color=%skill%]Salto[/color] al usar un bastón.\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecHammer
     {
         // ::Const.Strings.PerkDescription.SpecHammer <- "\nMaster hammers and fighting against heavily armored opponents.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Destroy Armor[/color] and [color=%skill%]Demolish Armor[/color] inflict [color=%positive%]33%[/color] more damage against armor.\n\n• [color=%skill%]Shatter[/color] gains [color=%positive%]+5%[/color] chance to hit.\n\n• The Polehammer no longer has a penalty for attacking targets directly adjacent.\n";
         mode = "pattern"
         en = "\nMaster hammers and fighting against heavily armored opponents.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Destroy Armor[/color] and [color=%skill%]Demolish Armor[/color] inflict [color=%positive%]33%[/color] more damage against armor.\n\n• [color=%skill%]Shatter[/color] gains [color=%positive%]+5%[/color] chance to hit.\n\n• The Polehammer no longer has a penalty for attacking targets directly adjacent.\n"
-        es = ""
+        es = "\nDomina los martillos y el combate contra oponentes con armadura pesada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%negative%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Destruir armadura[/color] y [color=%skill%]Demoler armadura[/color] infligen un [color=%positive%]33%[/color] más de daño a la armadura.\n\n• [color=%skill%]Destrozar[/color] obtiene un [color=%positive%]+5%[/color] de probabilidad de acierto.\n\n• El Martillo enastado ya no tiene penalización por atacar a objetivos directamente adyacentes.\n"
     }
     // context: ::Const.Strings.PerkDescription.Taunt
     {
         // ::Const.Strings.PerkDescription.Taunt <- "\n'Being aware of your surroundings can make or break a fight.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Has a [color=%positive%]50%[/color] lower chance to inflict friendly fire. Stacks with the 'Team Player'.\n\n• [color=%skill%]Knock Back[/color] will now apply [color=%status%]Taunt effect[/color].\n\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Taunt[/color] skill which forces a targeted opponent take offensive actions instead of defensive ones.\n\n• Will also apply the [color=%status%]Taunt effect[/color] which will make all enemies more likely to target you until the start of your next turn. Enemies will be more likely to target you by [color=%positive%]15%[/color] for every 10 points of resolve with a maximum bonus of 150%.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\n'Being aware of your surroundings can make or break a fight.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Has a [color=%positive%]50%[/color] lower chance to inflict friendly fire. Stacks with the 'Team Player'.\n\n• [color=%skill%]Knock Back[/color] will now apply [color=%status%]Taunt effect[/color].\n\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Taunt[/color] skill which forces a targeted opponent take offensive actions instead of defensive ones.\n\n• Will also apply the [color=%status%]Taunt effect[/color] which will make all enemies more likely to target you until the start of your next turn. Enemies will be more likely to target you by [color=%positive%]15%[/color] for every 10 points of resolve with a maximum bonus of 150%.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\n'Ser consciente de lo que te rodea puede decidir una pelea.'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tiene una probabilidad un [color=%positive%]50%[/color] menor de causar fuego amigo. Se acumula con 'Jugador en equipo'.\n\n• [color=%skill%]Golpe de escudo[/color] ahora aplica el [color=%status%]Efecto de provocación[/color].\n\n[color=%passive%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Provocar[/color], que obliga al oponente objetivo a realizar acciones ofensivas en lugar de defensivas.\n\n• También aplica el [color=%status%]Efecto de provocación[/color], que hace que todos los enemigos tiendan a atacarte hasta el inicio de tu siguiente turno. La probabilidad de que los enemigos te elijan como objetivo aumenta un [color=%positive%]15%[/color] por cada 10 puntos de Resolución, con una bonificación máxima del 150%.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LoneWolf
     {
         en = "\nI work best alone.\n\n[color=%passive%][u]Passive:[/u][/color]\n• With no ally within two tiles, gain a [color=%positive%]15%[/color] bonus to Melee Skill, Ranged Skill, Melee Defense, Ranged Defense, and Resolve.\n"
-        es = ""
+        es = "\nTrabajo mejor solo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Sin aliados a dos casillas o menos, obtienes una bonificación del [color=%positive%]15%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, la Defensa cuerpo a cuerpo, la Defensa a distancia y la Resolución.\n"
     }
     // context: ::Const.Strings.PerkDescription.Duelist
     {
         // ::Const.Strings.PerkDescription.Duelist <- "\nBecome one with your weapon and go for the weak spots!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When holding a Buckler, Mummy Shield or Parrying Dagger in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.\n\n[color=%passive%][u]Active:[/u][/color] Unlocks the [color=%skill%]Flourish[/color] skill, which will increase fatigue cost by [color=%positive%]50%[/color] and as long as you are faster than your target grants a chance on each attack to ignore armor completely based on the initiative difference between you and your target. As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target.\n";
         mode = "pattern"
         en = "\nBecome one with your weapon and go for the weak spots!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When holding a Buckler, Mummy Shield or Parrying Dagger in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.\n\n[color=%passive%][u]Active:[/u][/color] Unlocks the [color=%skill%]Flourish[/color] skill, which will increase fatigue cost by [color=%positive%]50%[/color] and as long as you are faster than your target grants a chance on each attack to ignore armor completely based on the initiative difference between you and your target. As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target.\n"
-        es = ""
+        es = "\n¡Hazte uno con tu arma y busca los puntos débiles!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al llevar una rodela, un escudo de momia o una daga de parada en la mano secundaria, un [color=%positive%]+25%[/color] adicional del daño ignora la armadura en los ataques cuerpo a cuerpo.\n\n[color=%passive%][u]Activo:[/u][/color] Desbloquea la habilidad [color=%skill%]Floritura[/color], que aumenta el coste de Fatiga un [color=%negative%]50%[/color] y, siempre que tengas más Iniciativa que tu objetivo, otorga en cada ataque una probabilidad de ignorar por completo la armadura según la diferencia de Iniciativa entre ambos. Siempre que tengas más Iniciativa que el objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una prueba de moral en el oponente con una penalización igual al [color=%negative%]20%[/color] de la diferencia de Iniciativa entre ambos.\n"
     }
     // context: ::Const.Strings.PerkDescription.CoupDeGrace
     {
         // ::Const.Strings.PerkDescription.CoupDeGrace <- "\nLike a beast of prey, you hunt the weak.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Inflict an additional [color=%positive%]20%[/color] damage against targets that are [color=%status%]Debilitated[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n";
         mode = "pattern"
         en = "\nLike a beast of prey, you hunt the weak.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Inflict an additional [color=%positive%]20%[/color] damage against targets that are [color=%status%]Debilitated[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n"
-        es = ""
+        es = "\nComo un depredador, cazas al débil.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Inflige un [color=%positive%]20%[/color] de daño adicional a los objetivos en estado [color=%status%]Debilitado[/color] o que hayan sufrido cualquier herida, como un brazo roto.\n\n• También otorga un [color=%positive%]+10%[/color] de daño contra objetivos que sufran cualquiera de estos efectos: [color=%status%]Desconcertado[/color], [color=%status%]Atontado[/color], [color=%status%]Distraído[/color], [color=%status%]Agarrado[/color], [color=%status%]Atrapado en red[/color], [color=%status%]Inmovilizado[/color], [color=%status%]Conmocionado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color], [color=%status%]Aturdido[/color], [color=%status%]Vulnerable[/color], [color=%status%]Atrapado en telaraña[/color] o [color=%status%]Marchito[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.BattleForged
     {
         en = "\nSpecialize in heavy armor!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Armor damage taken is reduced by a percentage equal to 5% of the current total armor value of both body and head armor.\n\n• The heavier your armor and helmet the more you benefit.\n\n• Does not affect damage from mental attacks or status effects.\n"
-        es = ""
+        es = "\n¡Especialízate en armadura pesada!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El daño recibido a la armadura se reduce en un porcentaje igual al 5% del valor total actual de la armadura corporal y de cabeza.\n\n• Cuanto más pesados sean tu armadura y tu yelmo, más te beneficias.\n\n• No afecta al daño de ataques mentales ni de efectos de estado.\n"
     }
     // FILE: mod_legends\hooks\config\tip_of_the_day.nut
     // context: ::Const.TipOfTheDay
     {
         en = "Blackmarkets will only be open at night."
-        es = ""
+        es = "Los mercados negros solo abren de noche."
     }
     // FILE: mod_legends\hooks\contracts\contracts\drive_away_bandits_contract.nut
     // context: drive_away_bandits_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]{You return to %townname% and talk to %employer%. The details of your journey are simple: you killed the brigands. %They_employer% nods, smiling tersely before handing over your payment as agreed upon.%SPEECH_ON%Good work, men. Those brigands were giving us plenty of trouble.%SPEECH_OFF% | %employer% opens the door for you as you get to his home. %They_employer%'s got a satchel in hand and holds it up.%SPEECH_ON%I take it by your return that the brigands are dead?%SPEECH_OFF%You nod. The %person_employer% heaves the satchel your way. You tell %them_employer% you could be lying. %employer% shrugs.%SPEECH_ON%Could be, but word travels fast for those who bite the hands that feed. Good work, sellsword. Unless you're lying of course, then I'll come find you.%SPEECH_OFF% | %employer% grins as you enter %their_employer% room and lay a sacked head on %their_employer% desk.%SPEECH_ON%You need not stain my fineries to show you've completed the task, sellsword. I've already gotten news of your success - the birds in these lands do travel fast, don't they? Your payment is in the corner.%SPEECH_OFF% | As you finish your report, %employer% wipes %their_employer% forehead with a handkerchief.%SPEECH_ON%Really, they're all dead then? Boy... you have no idea how much you've lifted off my shoulders, sellsword. No idea at all! Your crowns, as promised.%SPEECH_OFF%%They_employer% sets a satchel on %their_employer% desk and you quickly take it. All is there, as promised. | %employer% sips %their_employer% goblet and nods.%SPEECH_ON%You know, I don't take kindly to your sort, but you did a good job, mercenary. %randomname% reported to me, before you even got here, that all the brigands had been slain. It was some mighty fine work by the way %they_employer% describes it. And, well...%SPEECH_OFF%%They_employer% heaves a satchel onto the desk.%SPEECH_ON%Here's some mighty fine pay, as promised.%SPEECH_OFF% | %employer% leans back in %their_employer% chair, folding %their_employer% hands over %their_employer% lap.%SPEECH_ON%Sellswords don't sit right with many folks, I suppose on the account of y'all killing and destroying whole villages on a shortchanged whim, but I'll admit you've done good.%SPEECH_OFF%%They_employer% nods to a corner of the room where a wooden chest lays unopened.%SPEECH_ON%It's all there, but I won't be offended if you need to count it.%SPEECH_OFF%You do count it, and it is indeed all there. | %employer%'s desk is blanketed in dirtied and unfurled scrolls. %They_employer%'s smiling warmly over them as if %they_employer%'s crooning over a pile of treasure.%SPEECH_ON%Trade deals! Trade deals everywhere! Happy farmers! Happy families! Everyone's happy! Ah, it's good to be me. And, of course, it's good to be you, sellsword, because your pockets just got a little bit heavier!%SPEECH_OFF%The %person_employer% tosses a small purse your way, then another and another.%SPEECH_ON%I would've paid with a larger satchel, but I just like doing that.%SPEECH_OFF%%They_employer% cheekily tosses another purse which you casually catch with the sort of unamused aplomb of a man who still has fresh blood on his sword.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Regresas a %townname% y hablas con %employer%. Los detalles de tu viaje son simples: mataste a los bandidos. Asiente con una sonrisa escueta antes de entregarte el pago acordado.%SPEECH_ON%Buen trabajo, muchachos. Esos bandidos nos estaban dando muchos problemas.%SPEECH_OFF% | %employer% te abre la puerta cuando llegas a su casa. Tiene una bolsa en la mano y la levanta.%SPEECH_ON%Por tu regreso, supongo que los bandidos están muertos, ¿no?%SPEECH_OFF%Asientes. %Art_employer% %hombre_employer% te lanza la bolsa. Le dices que podrías estar mintiendo. %employer% se encoge de hombros.%SPEECH_ON%Podría ser, pero las noticias corren rápido sobre quienes muerden la mano que les da de comer. Buen trabajo, mercenario. A menos que mientas, claro; entonces iré a buscarte.%SPEECH_OFF% | %employer% sonríe cuando entras en su habitación y dejas una cabeza metida en un saco sobre su escritorio.%SPEECH_ON%No hace falta que me manches los lujos para demostrar que has cumplido la tarea, mercenario. Ya me han llegado noticias de tu éxito; los pájaros de estas tierras vuelan rápido, ¿no crees? Tu pago está en el rincón.%SPEECH_OFF% | Cuando terminas tu informe, %employer% se seca la frente con un pañuelo.%SPEECH_ON%¿De verdad están todos muertos, entonces? Vaya... no tienes idea del peso que me has quitado de encima, mercenario. ¡Ni la menor idea! Tus coronas, como te prometí.%SPEECH_OFF%Deja una bolsa sobre su escritorio y la tomas rápidamente. Está todo, tal como se prometió. | %employer% da un sorbo de su copa y asiente.%SPEECH_ON%¿Sabes? No simpatizo con los de tu clase, pero hiciste un buen trabajo, mercenario. %randomname% me informó, antes incluso de que llegaras, de que todos los bandidos habían muerto. Por cómo lo describe, fue un trabajo magnífico. Y, bueno...%SPEECH_OFF%Deja caer una bolsa pesada sobre el escritorio.%SPEECH_ON%Aquí tienes una paga magnífica, como te prometí.%SPEECH_OFF% | %employer% se reclina en su silla, con las manos cruzadas sobre el regazo.%SPEECH_ON%Los mercenarios no le caen bien a mucha gente, supongo que porque ustedes matan y arrasan pueblos enteros por un capricho cuando les pagan de menos, pero admito que lo has hecho bien.%SPEECH_OFF%Señala con la cabeza un rincón de la habitación donde hay un cofre de madera sin abrir.%SPEECH_ON%Está todo ahí, pero no me ofenderé si necesitas contarlo.%SPEECH_OFF%Lo cuentas y, en efecto, está todo. | El escritorio de %employer% está cubierto de pergaminos sucios y desenrollados. Sonríe cálidamente sobre ellos como si arrullara un montón de tesoros.%SPEECH_ON%¡Acuerdos comerciales! ¡Acuerdos comerciales por todas partes! ¡Granjeros felices! ¡Familias felices! ¡Todo el mundo feliz! Ah, es bueno ser yo. Y, por supuesto, es bueno ser tú, mercenario, ¡porque tus bolsillos acaban de ponerse un poco más pesados!%SPEECH_OFF%%Art_employer% %hombre_employer% te lanza una bolsita, luego otra y otra más.%SPEECH_ON%Podría haberte pagado con una bolsa más grande, pero es que me gusta hacer esto.%SPEECH_OFF%Con descaro, te lanza otra bolsa que atrapas sin esfuerzo, con el aplomo impasible de un hombre que aún tiene sangre fresca en la espada.}"
     }
     // FILE: mod_legends\hooks\contracts\contracts\hunting_schrats_contract.nut
     // context: hunting_schrats_contract.o.createScreens.s.Text
     {
         en = "[img]gfx/ui/events/event_25.png[/img]{The company is increasingly on edge, insomuch as a company would be in a forest while hunting murderous trees. Every crack of a branch has the men drawing swords and one of them screamed when a fallen leaf fell into the nape of their shirt. Your enemy is already scoring wins without even having to do anything! | The forest is making the men uneasy. You tell them to shape up for the enemy is out there one way or another, and it is not worth being fearful of that which is certain. It is you who shall be feared, the %companyname%, and these damned murderous trees will be wishing you were simple lumberjacks by the time you're done with them! | %randombrother% heaves %their_randombrother% weapon over %their_randombrother% shoulders and totters on with %their_randombrother% arms swinging around dramatically. %They_randombrother%'s sizing up the forest foliage.%SPEECH_ON%Hey cap', what you say we smash up one of these trees here and call it a day! Pitch 'em a pile of chopped wood and mulch and ain't no one gonna know the difference when it's all said and told. If they ask questions just tell 'em the bark had some bite!%SPEECH_OFF%The men laugh and you tell the sellsword you'll take %their_randombrother% idea into consideration.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_25.png[/img]{La compañía está cada vez más nerviosa, todo lo nerviosa que puede estar una compañía que caza árboles asesinos en un bosque. Cada crujido de una rama hace que los hombres desenvainen las espadas, y uno de ellos gritó cuando una hoja caída se le coló por el cuello de la camisa. ¡Tu enemigo ya se está apuntando victorias sin tener que hacer nada! | El bosque está poniendo nerviosos a los hombres. Les dices que se repongan, porque el enemigo está ahí fuera de una forma u otra, y no vale la pena temer lo que es seguro. Son ustedes, %companyname%, quienes deben inspirar temor, ¡y estos malditos árboles asesinos desearán que no fueran más que simples leñadores cuando acaben con ellos! | %randombrother% se echa el arma a los hombros y avanza tambaleándose, balanceando los brazos de forma teatral. Está tanteando la vegetación del bosque.%SPEECH_ON%¡Oye, capi, qué tal si hacemos pedazos uno de estos árboles y damos el día por terminado! Les llevamos un montón de leña picada y mantillo, y nadie va a notar la diferencia cuando todo esté dicho y hecho. ¡Si hacen preguntas, les dices que la corteza mordía!%SPEECH_OFF%Los hombres se ríen y le dices %al_randombrother% mercenari%o_randombrother% que tendrás en cuenta su idea.}"
     }
     // FILE: mod_legends\hooks\contracts\contracts\investigate_cemetery_contract.nut
     // context: investigate_cemetery_contract.o.createScreens.option.Text
     {
         en = "Damn this! (Increase Moral Reputation)"
-        es = ""
+        es = "¡Maldita sea! (Aumenta la reputación moral)"
     }
     // context: investigate_cemetery_contract.o.createScreens.option.Text
     {
         en = "Hrm. (Increase Moral Reputation)"
-        es = ""
+        es = "Hum. (Aumenta la reputación moral)"
     }
     // FILE: mod_legends\hooks\contracts\contracts\restore_location_contract.nut
     // context: restore_location_contract.o.createScreens.option.Text
     {
         en = "We'll find work elsewhere... (Decrease Moral Reputation)"
-        es = ""
+        es = "Encontraremos trabajo en otro lugar... (Disminuye la reputación moral)"
     }
     // FILE: mod_legends\hooks\contracts\contracts\return_item_contract.nut
     // context: return_item_contract.o.createScreens.s.Text
     {
         en = "[img]gfx/ui/events/event_75.png[/img]{You lower yourself to the earth, letting some dirt filter through your fingers. But it is only dirt - there are no footprints that have crossed its path. In fact, you haven't seen any footprints in a good while. %randombrother% joins you, crouching low and shrugging.%SPEECH_ON%Sir, I think we lost 'em.%SPEECH_OFF%You nod. %employer% won't be happy about this, but it is what it is. | You've been following the trail of the stolen %itemLower% for a good while now, but the leads have dried up. The commoners you; pass know nothing, and the earth shows no footprints with which to track. For all intents and purposes, the %itemLower% is gone. %employer% will not be pleased. | A footprint left long enough is soon stepped on by another. And another. And another. You spent so long catching up to the thieves who stole the %itemLower% that the circuitry of the world, ever busy, has covered their tracks. You've no hope of finding them now and %employer% will be most displeased. | The tracks of the %itemLower%'s thieves have gone dry. The last set of footprints you followed took you to a homestead, and they didn't look like the thieving sort, nor did they know of any such fellows. %employer% won't be happy about the loss of his goods, but there's little you can do here now.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_75.png[/img]{Te agachas hasta el suelo, dejando que un poco de tierra se filtre entre tus dedos. Pero es solo tierra, no hay huellas que hayan cruzado su camino. De hecho, no has visto huellas en mucho tiempo. %randombrother% se une a ti, agachándose y encogiéndose de hombros.%SPEECH_ON%Señor, creo que los perdimos.%SPEECH_OFF%Asientes. %employer% no estará contento con esto, pero es lo que hay. | Has estado siguiendo el rastro de %itemLower% robado durante bastante tiempo, pero las pistas se han agotado. Los lugareños que encuentras no saben nada, y la tierra no muestra huellas con las que puedas rastrear. En todos los sentidos, %itemLower% se ha perdido. %employer% no estará satisfecho. | Una huella dejada durante mucho tiempo pronto es pisoteada por otra. Y otra. Y otra más. Pasaste tanto tiempo buscando a los ladrones que robaron %itemLower% que la frenética actividad del mundo ha borrado sus rastros. No tienes esperanzas de encontrarlos ahora y %employer% estará muy disgustado. | Las huellas de los ladrones de %itemLower% se han secado. El último rastro de huellas que seguiste te llevó a una granja, y no parecían ser ladrones, ni sabían nada sobre ellos. %employer% no estará contento por la pérdida de sus bienes, pero hay poco que puedas hacer aquí ahora.}"
     }
     // FILE: mod_legends\hooks\contracts\contracts\roaming_beasts_contract.nut
     // context: roaming_beasts_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
         en = "[img]gfx/ui/events/event_60.png[/img]{You stumble across a corpse in the grass. Ordinarily, the dead aren't that much of a surprise, there are people everywhere so it's only a matter of time until you see a body here and there. Except this one has huge gash marks down the back and its organs missing.\n\n%helpfulbrother% walks up.%SPEECH_ON%The organs are gone cause of wolves, or maybe even rabbits. What, you ain't ever heard of a really hungry rabbit?%SPEECH_OFF%%They_helpfulbrother% spits and chews on a fingernail.%SPEECH_ON%Anyhow, the markings, that ain't the work of no rabbit or hound or whatever. That's something... bigger... more dangerous.%SPEECH_OFF%You thank the %person_helpfulbrother% for his astute observations and tell him to rejoin the ranks. | A peasant comes up to you with his clothes in shredded rags about him. With fair modesty, he's got his hands covering his groin.%SPEECH_ON%Please, sirs, come take a look at this... horror.%SPEECH_OFF%When you question what he's talking about, he throws his hands up, thrusting his hips at you. He turns afoot like a puppet spun about and takes off running, hooting and hollering. A woman walks up to you in the wake of the man's madness. She's got her hands against her bosom.%SPEECH_ON%He's gone mad on account of his brother being torn apart by the beasts.%SPEECH_OFF%You turn to her, half-expecting the lady to rip off her clothes and wobble her shapes in whatever direction she pleases. Instead, she simply stares at you.%SPEECH_ON%I know %townname% has hired some men to take care of these beasts and you certainly look the part of a hired hand. Please, sir, protect us from these evils... and the evils that they spread...%SPEECH_OFF% | You come across an eviscerated cow with half of it cast atop a fenceline and the other half scattered a good distance across the grass, about as far apart as its entrails would allow. An attachment of gore if there ever was one.\n\nA farmer approaches, tipping his hat up out of his eyes.%SPEECH_ON%Beasts done that. I didn't see them, if you was wondering, but I did hear this goatfark of a fiasco before you. Hearing it was good enough for me to stay low and out of sight. Please, if you are here to find those creatures, do so quickly because I can't afford to lose anymore livestock like this.%SPEECH_OFF% | A peasant hacking firewood straightens up before you.%SPEECH_ON%By the gods it is nice to see ya, sirs. I thought I heard word of some sellswords stomping about looking for the beasts terrorizing these parts.%SPEECH_OFF%You ask if he's seen anything that might help. He pitches his hands over the pommel of his axe.%SPEECH_ON%Can't say I have, no. But I've heard some things. I know a man and woman not far from here got taken. Well, they disappeared together. Word has it they dead in the woods now. Barnacled up in the trees, hanging loosely by the gut, ya know? Or, wait, maybe they just gone off on their feetsies to shack up together! Hell... hell! That gal hated her father and the kid was just a nobody with a flair of good looks and a charming tongue. Yeah, that makes sense.%SPEECH_OFF%He pauses and then glances at you.%SPEECH_ON%Anyhow, I'm certain those monsters are afoot. Keep an eye out, sellsword.%SPEECH_OFF% | A woman runs out of her hut to stop you. Almost out of breath, she asks if you've seen a boy. You shake your head no. She puts her hand out.%SPEECH_ON%He's about yeigh big. Mop of brown hair. Not naturally, but the kid sure likes his mud. When he smiles his teeth are like the stars, bright and scattered.%SPEECH_OFF%You shake your head no a second time.%SPEECH_ON%He can throw a good rock. Throws it far. I told him to not show his strength when the lord's men were 'round, lest they take him into the army.%SPEECH_OFF%She huffs, blowing a loose strand of hair out of her eyes.%SPEECH_ON%Well shite, anyway, if you see him, let me know. I think he's mine. Also, beware the dark. Beasts be bushwhacking folks around here.%SPEECH_OFF%Before you can say anything, the woman picks up her long clothes and trundles back to her hut. | You come across a man kneeling over a thoroughly destroyed dog. You take a knee next to him.%SPEECH_ON%Did the beasts do this?%SPEECH_OFF%He shakes his head no.%SPEECH_ON%Hell, I did this. Finally. Damned thing ain't gonna keep me up anymore.%SPEECH_OFF%Just then, a hut across the way opens up and a man sprints out of it screaming.%SPEECH_ON%Is that my damned dog you sonuvabitch?%SPEECH_OFF%The dogkiller quickly stands up.%SPEECH_ON%The beasts! They visited again last night!%SPEECH_OFF%You quietly leave the dispute where the dog lies.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_60.png[/img]{Te encuentras con un cadáver en la hierba. Normalmente, los muertos no son una gran sorpresa: hay gente por todas partes, así que tarde o temprano verás algún cuerpo por aquí o por allá. Pero este tiene grandes tajos a lo largo de la espalda y le faltan los órganos.\n\n%helpfulbrother% se acerca.%SPEECH_ON%Los órganos se los llevaron los lobos, o tal vez incluso los conejos. ¿Qué? ¿Nunca has oído hablar de un conejo muy hambriento?%SPEECH_OFF%Escupe y se muerde una uña.%SPEECH_ON%De todos modos, esas marcas no son obra de ningún conejo ni perro ni lo que sea. Es algo... más grande... más peligroso.%SPEECH_OFF%Agradeces %al_helpfulbrother% %hombre_helpfulbrother% sus perspicaces observaciones y le dices que vuelva a las filas. | Un campesino se te acerca con la ropa hecha jirones. Con bastante pudor, se cubre la entrepierna con las manos.%SPEECH_ON%Por favor, señores, vengan a ver este... horror.%SPEECH_OFF%Cuando le preguntas de qué habla, levanta las manos de golpe y adelanta las caderas hacia ti. Gira sobre sí mismo como una marioneta y sale corriendo entre aullidos y gritos. Una mujer se te acerca tras el arrebato de locura del hombre. Tiene las manos apretadas contra el pecho.%SPEECH_ON%Se ha vuelto loco porque las bestias despedazaron a su hermano.%SPEECH_OFF%Te vuelves hacia ella, medio esperando que la dama se arranque la ropa y menee sus formas en la dirección que le plazca. En lugar de eso, se limita a mirarte fijamente.%SPEECH_ON%Sé que %townname% ha contratado a algunos hombres para ocuparse de estas bestias, y desde luego tienes pinta de mercenario. Por favor, señor, protégenos de estos males... y de los males que propagan...%SPEECH_OFF% | Te encuentras con una vaca destripada, con una mitad echada sobre una valla y la otra esparcida a buena distancia por la hierba, tan lejos como sus entrañas lo permitían. Un espectáculo horroroso como pocos.\n\nUn granjero se acerca y se echa el sombrero hacia atrás para despejarse los ojos.%SPEECH_ON%Eso lo hicieron las bestias. No las vi, por si te lo preguntas, pero sí oí este maldito desastre antes que tú. Con oírlo me bastó para agacharme y no dejarme ver. Por favor, si estás aquí para encontrar a esas criaturas, hazlo rápido, porque no puedo permitirme perder más ganado así.%SPEECH_OFF% | Un campesino que está partiendo leña se endereza ante ti.%SPEECH_ON%Por los dioses, qué alegría verlos, señores. Me pareció oír que unos mercenarios andaban por ahí buscando a las bestias que aterrorizan estas tierras.%SPEECH_OFF%Le preguntas si ha visto algo que pueda ayudar. Apoya las manos sobre el pomo del hacha.%SPEECH_ON%No puedo decir que sí, no. Pero he oído cosas. Sé que a un hombre y una mujer de no muy lejos de aquí se los llevaron. Bueno, desaparecieron juntos. Dicen que ahora están muertos en el bosque. Pegados a los árboles como lapas, colgando de las tripas, ¿sabes? O, espera, ¡a lo mejor solo se largaron por su propio pie a vivir juntos! ¡Demonios... demonios! Esa chica odiaba a su padre y el chico no era más que un don nadie con buena planta y mucha labia. Sí, eso tiene sentido.%SPEECH_OFF%Hace una pausa y luego te mira.%SPEECH_ON%En cualquier caso, estoy seguro de que esos monstruos andan sueltos. Mantén los ojos abiertos, mercenario.%SPEECH_OFF% | Una mujer sale corriendo de su cabaña para detenerte. Casi sin aliento, te pregunta si has visto a un niño. Niegas con la cabeza. Extiende la mano.%SPEECH_ON%Es más o menos así de alto. Una mata de pelo castaño. No de nacimiento, pero al chico sí que le gusta el barro. Cuando sonríe, sus dientes son como las estrellas, brillantes y dispersos.%SPEECH_OFF%Niegas con la cabeza por segunda vez.%SPEECH_ON%Lanza bien las piedras. Las tira lejos. Le dije que no mostrara su fuerza cuando anduvieran por aquí los hombres del señor, no vaya a ser que se lo lleven al ejército.%SPEECH_OFF%Resopla y se aparta de los ojos un mechón suelto.%SPEECH_ON%Bueno, mierda, en fin, si lo ves, avísame. Creo que es mío. Además, ten cuidado con la oscuridad. Las bestias andan emboscando a la gente por aquí.%SPEECH_OFF%Antes de que puedas decir nada, la mujer se recoge la larga falda y vuelve a trompicones a su cabaña. | Te encuentras con un hombre arrodillado junto a un perro completamente destrozado. Te arrodillas a su lado.%SPEECH_ON%¿Esto lo hicieron las bestias?%SPEECH_OFF%Niega con la cabeza.%SPEECH_ON%Diablos, lo hice yo. Por fin. El maldito bicho ya no me va a quitar el sueño.%SPEECH_OFF%En ese momento, se abre la puerta de una cabaña de enfrente y un hombre sale corriendo y gritando.%SPEECH_ON%¡¿Ese es mi maldito perro, hijo de puta?!%SPEECH_OFF%El matador de perros se pone en pie de un salto.%SPEECH_ON%¡Las bestias! ¡Volvieron anoche!%SPEECH_OFF%Te alejas en silencio y dejas la disputa donde yace el perro.}"
     }
     // FILE: mod_legends\hooks\entity\tactical\player.nut
     // context: player.o.getRemoveLayerTooltip.tt.push().text
     {
         en = "UnEquip layer"
-        es = ""
+        es = "Quitar capa"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\beekeeper_location.nut
     // context: beekeeper_location.o.create.m.Description
     {
         en = "Surrounded by humming bees, these small huts are home to beekeepers. The honey they produce is a precious ingredient to sweeten pastries and other foods. Contributes mead and farmhands to the local town"
-        es = ""
+        es = "Rodeadas de zumbidos de abejas, estas pequeñas cabañas son el hogar de los apicultores. La miel que producen es un ingrediente precioso para endulzar pasteles y otros alimentos. Aporta hidromiel y peones al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\brewery_location.nut
     // context: brewery_location.o.create.m.Description
     {
         en = "This brewery produces large quantities of beer for both local taverns and traders. Contributes beer, brawlers, monks and gamblers to the local town"
-        es = ""
+        es = "Esta cervecería produce grandes cantidades de cerveza tanto para las tabernas locales como para los comerciantes. Aporta cerveza, pendencieros, monjes y apostadores al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\dye_maker_location.nut
     // context: dye_maker_location.o.create.m.Description
     {
         en = "This dye maker creates precious dies from all kinds of ingredients. The recipes for these expensive goods are well-kept secrets. Contributes dyes, paints and colourful clothes to the local town"
-        es = ""
+        es = "Este tintorero crea preciosos tintes a partir de todo tipo de ingredientes. Las recetas de estos costosos productos son secretos bien guardados. Aporta tintes, pinturas y ropa de colores al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\fishing_huts_location.nut
     // context: fishing_huts_location.o.create.m.Description
     {
         en = "A small group of huts surrounded by nets, spears, hooks and other fishing equipment. The smell from baskets of fish guts travels quite a distance. Contributes fish, fishermen and nets to the local town"
-        es = ""
+        es = "Un pequeño grupo de cabañas rodeadas de redes, arpones, anzuelos y otros equipos de pesca. El olor de las cestas llenas de tripas de pescado llega muy lejos. Aporta pescado, pescadores y redes al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\fletchers_hut_location.nut
     // context: fletchers_hut_location.o.create.m.Description
     {
         en = "The arrow makers in these sheds produce all kinds of ranged ammunition which they then sell at the nearest settlement. Contributes bows, crossbows, arrows, bolts, bowyers and archers to the local town"
-        es = ""
+        es = "Los flecheros de estos cobertizos fabrican todo tipo de munición a distancia, que luego venden en el asentamiento más cercano. Aporta arcos, ballestas, flechas, virotes, constructores de arcos y arqueros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\fortified_outpost_location.nut
     // context: fortified_outpost_location.o.create.m.Description
     {
         en = "Large barracks housing a host of professional soldiers. Contributes military weapons, armor, soldiers and knights to the local town"
-        es = ""
+        es = "Grandes cuarteles que albergan a un buen número de soldados profesionales. Aporta armas militares, armaduras, soldados y caballeros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\gatherers_hut_location.nut
     // context: gatherers_hut_location.o.create.m.Description
     {
         en = "Even in sparse environments an experienced gatherer can find berries, roots and other edible things. Although not the most delicious, it can still keep a man fed. Contributes roots, berries, spices, sickles, puddings, herbalists and daytalers to the local town"
-        es = ""
+        es = "Incluso en entornos pobres, un recolector experimentado puede encontrar bayas, raíces y otras cosas comestibles. Aunque no es lo más delicioso, aún puede mantener alimentado a un hombre. Aporta raíces, bayas, especias, hoces, budines, herbolarios y jornaleros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\gold_mine_location.nut
     // context: gold_mine_location.o.create.m.Description
     {
         en = "A deep mine built atop a gold ore vein. This rare metal has a tendency to bring out the worst in people. Contributes gold and silver ingots, miners, caravan hands, sellswords and thieves to the local town"
-        es = ""
+        es = "Una mina profunda excavada sobre una veta de oro. Este raro metal tiende a sacar lo peor de la gente. Aporta lingotes de oro y plata, mineros, ayudantes de caravana, mercenarios y ladrones al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\harbor_location.nut
     // context: harbor_location.o.create.m.Description
     {
         en = "A harbor that serves both foreign trading ships and local fishermen. Contributes fish, nets, fishermen and fishmongers to the local town"
-        es = ""
+        es = "Un puerto que da servicio tanto a barcos mercantes extranjeros como a los pescadores locales. Aporta pescado, redes, pescadores y pescaderos al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\hunters_cabin_location.nut
     // context: hunters_cabin_location.o.create.m.Description
     {
         en = "Hunters take shelter in these small huts while on the hunt. Chopped up game, venison and hides hung up to dry in the sun surround the huts. Contributes meat, furs, bows, poachers and hunters to the local town"
-        es = ""
+        es = "Los cazadores se refugian en estas pequeñas cabañas mientras cazan. Las cabañas están rodeadas de caza troceada, venado y pieles colgadas para secarse al sol. Aporta carne, pieles, arcos, cazadores furtivos y cazadores al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\incense_dryer_location.nut
     // context: incense_dryer_location.o.create.m.Description
     {
         en = "Tree sap is gathered from the surrounding trees and dried in the sun to create valuable incense. Contributes incense, spices, medicine and daytalers to the local town"
-        es = ""
+        es = "La savia de los árboles de los alrededores se recoge y se seca al sol para obtener un valioso incienso. Aporta incienso, especias, medicina y jornaleros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\lumber_camp_location.nut
     // context: lumber_camp_location.o.create.m.Description
     {
         en = "This lumber camp is used as a base for lumberjacks on the search for the most precious and durable materials in the nearby woods. Contributes wood, wood products and lumberjacks to the local town"
-        es = ""
+        es = "Este campamento maderero sirve de base a leñadores que buscan los materiales más valiosos y duraderos en los bosques cercanos. Aporta madera, productos de madera y leñadores al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\peat_pit_location.nut
     // context: peat_pit_location.o.create.m.Description
     {
         en = "These peat pits produce a valuable fuel source once the peat has been dug up and dried. Contributes peat bricks, daytalers, peddlers and farming tools to the local town"
-        es = ""
+        es = "Estas turberas proporcionan un valioso combustible una vez que la turba se ha extraído y secado. Aporta ladrillos de turba, jornaleros, vendedores ambulantes y aperos de labranza al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\salt_mine_location.nut
     // context: salt_mine_location.o.create.m.Description
     {
         en = "A mine in which precious rock salt is extracted and shipped off to only the most trustworthy traders. Contributes salt, pickaxes and miners to the local town"
-        es = ""
+        es = "Una mina en la que se extrae la preciosa sal gema y se envía únicamente a los comerciantes más confiables. Aporta sal, picos y mineros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\entity\world\attached_location\workshop_location.nut
     // context: workshop_location.o.create.m.Description
     {
         en = "The workshop is proficient in making all kinds of tools and other supplies needed to keep carts and machines working. Contributes armor parts, ironmongers and blacksmiths to the local town"
-        es = ""
+        es = "El taller es experto en fabricar todo tipo de herramientas y otros suministros necesarios para mantener los carros y las máquinas en funcionamiento. Aporta piezas de armadura, ferreteros y herreros al asentamiento cercano"
     }
     // FILE: mod_legends\hooks\events\events\ball_on_roof_event.nut
     // context: ball_on_roof_event.o.create.::Legends.Screens.hook()._screen.Text
     {
         en = "[img]gfx/ui/events/event_97.png[/img]You send %otherbrother% to try and retrieve the ball. %They_other% climbs the tree and jumps across a branch to land atop the roof. Mission complete, %they_other% tosses the ball to the kid. Unfortunately, the boy lets go of the tree branch to try and catch it. He slips off the branch and falls a good fifteen feet to the earth. The wallop of his landing has the whole company cringing. When you check on him %they_other% isn't moving and his back has taken a new shape. %otherother% yells at the idiot still standing in shock on the roof.%SPEECH_ON%What the hell were you thinking? Holy shit, man!%SPEECH_OFF%The mercenary climbs down off the roof. He looks at the kid and then nervously looks around.%SPEECH_ON%Well he, uh, he's got the ball. Let's get the hell out of here. Our... our work here is done.%SPEECH_OFF%What a goatfuck of a situation. You and the company quickly leave the scene before the parents get back."
-        es = ""
+        es = "[img]gfx/ui/events/event_97.png[/img]Envías a %otherbrother% para intentar recuperar la pelota. Trepa al árbol y salta desde una rama para aterrizar sobre el techo. Misión cumplida: le lanza la pelota al niño. Por desgracia, el niño suelta la rama del árbol para intentar atraparla. Se resbala de la rama y cae unos buenos cinco metros hasta el suelo. El golpe de su aterrizaje hace que toda la compañía se estremezca de horror. Cuando lo revisas, no se mueve y su espalda ha tomado una nueva forma. %otherother% le grita al idiota que sigue en el techo, paralizado por la impresión.%SPEECH_ON%¿En qué diablos estabas pensando? ¡Mierda, hombre!%SPEECH_OFF%%Art_other% mercenari%o_other% baja del techo. Mira al niño y luego mira nerviosamente a su alrededor.%SPEECH_ON%B-bueno, él, eh, tiene la pelota. Larguémonos de aquí. Nuestro... nuestro trabajo aquí está hecho.%SPEECH_OFF%Qué situación más jodida. Abandonas rápidamente la escena con la compañía antes de que regresen los padres."
     }
     // FILE: mod_legends\hooks\events\events\childrens_crusade_event.nut
     // context: childrens_crusade_event.o.create.s.start.Options.push().Text
     {
         en = "Good luck, I guess. (Decrease Moral Reputation)"
-        es = ""
+        es = "Buena suerte, supongo. (Disminuye la reputación moral)"
     }
     // context: childrens_crusade_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_97.png[/img]You tell the kids to go home to their parents. The leader laughs and the others follow suit, like little 'uns easily impressed by their big brother. He shakes his head.%SPEECH_ON%Why do you think we've come this far? Our parents know right where we are, and they know where we are is truthfully right. The old gods need to be known throughout the land! Now, make way!%SPEECH_OFF%The kids press forth. A little banner flaps past you and there is much clinking and clanking of their little weapons, mostly bottles and sling shots and tableware.\n\n No doubt they are marching toward certain doom. Raiders and vagabonds are sure to prey upon them, like hawks upon lemmings, and slaves don't mind making ostensibly orphaned children 'disappear.' Were they to get further than those threats, the northern wastes will provide for them a frozen coffin to die in. \n\n [img]gfx/ui/icons/asset_moral_reputation.png[/img] The company's Moral reputation increases slightly"
-        es = ""
+        es = "[img]gfx/ui/events/event_97.png[/img]Les dices a los niños que se vayan a casa con sus padres. El líder se ríe y los demás hacen lo mismo, como críos que se impresionan fácilmente con su hermano mayor. Sacude la cabeza.%SPEECH_ON%¿Por qué crees que hemos llegado tan lejos? Nuestros padres saben exactamente dónde estamos, y saben que donde estamos es justo donde debemos estar. ¡Los dioses antiguos necesitan ser conocidos en todo el país! ¡Ahora, abran paso!%SPEECH_OFF%Los niños siguen adelante. Una pequeña bandera ondea junto a ti y hay mucho tintineo y golpeteo de sus pequeñas armas, en su mayoría botellas, tirachinas y utensilios de mesa.\n\n Sin duda, están marchando hacia una muerte segura. Los saqueadores y vagabundos seguramente se cebarán con ellos, como halcones con lemmings, y a los esclavistas no les importa hacer 'desaparecer' a niños aparentemente huérfanos. Si lograran superar esas amenazas, los yermos del norte les proporcionarán un ataúd helado en el que morir. \n\n [img]gfx/ui/icons/asset_moral_reputation.png[/img] La reputación moral de la compañía aumenta ligeramente"
     }
     // FILE: mod_legends\hooks\events\events\creepy_guy_event.nut
     // context: creepy_guy_event.o.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_65.png[/img]%militia% looks at the throng of peasants - all clamouring for their own macabre memento – and shakes %their_militia% head. You see them pull a number of mismatched rags from their jacket pocket and quickly tie one around their arm before passing the rest to a few of the sturdier looking men from the company. %SPEECH_ON%With me. Follow my lead, and this should be over quick.%SPEECH_OFF%The deputised mercenaries are confused but agree nonetheless, perhaps eager to dispense lawful violence against such a lawless mob, or perhaps obliged by the unquestionable gravitas in %militia%'s order. One ties a floral patch around their arm, earning smirks from the rest of the company as they set off into the rabble. What follows resembles the sound of battle – as though the mob had suddenly become feral and decided to gorge themselves on your ad-hoc militia's flesh. Orders, roars, jeers, thuds, boos, and a few embarrassing yelps later, the crowd begins to calm, albeit with a few loud grumbles about them “ruining the fun”. The shouts of your impromptu militia turn to firm but measured commands to disperse and leave the dead alone, no matter how guilty they are. With the peasants returning to the less exciting doldrum of their insignificant realities, %militia% approaches with a self-assured smile.%SPEECH_ON%Well, captain. It can be a real ball-ache at times, but it's just like wrangling chickens: you find the cockerel and shut it up, and the rest don't feel as cocky all of a sudden.%SPEECH_OFF%%They_militia% turns and gestures to a battered peasant – the instigator perhaps- dazed and slipping in the churned earth of the mob as they slip away. You can't say you've ever been involved in chicken wrangling, but you feel you have a better idea of it now. The creep smiles a near toothless smile and slips a purse into your hands, looking through you to the now abandoned corpse. They lick their cracked lips as %militia% undoes their armband and pockets it as they join the rest of the company.%SPEECH_ON%Wait, who was that?%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_65.png[/img]%militia% mira la muchedumbre de campesinos, todos clamando por su propio recuerdo macabro, y niega con la cabeza. Ves que saca del bolsillo de la chaqueta unos cuantos trapos desparejados y se ata rápidamente uno al brazo antes de pasarles el resto a algunos de los hombres de aspecto más robusto de la compañía. %SPEECH_ON%Conmigo. Sigan mi ejemplo y esto debería acabar rápido.%SPEECH_OFF%Los mercenarios, recién convertidos en ayudantes, están confundidos, pero aceptan de todos modos, quizá deseosos de repartir violencia legal contra una turba tan sin ley, o quizá obligados por la incuestionable gravedad de la orden de %militia%. Uno se ata al brazo un parche de flores, lo que le vale sonrisas burlonas del resto de la compañía mientras se adentran en el gentío. Lo que sigue suena a batalla, como si la turba se hubiera vuelto salvaje de repente y hubiera decidido darse un festín con la carne de tu milicia improvisada. Órdenes, rugidos, burlas, golpes sordos, abucheos y unos cuantos chillidos vergonzosos después, la multitud empieza a calmarse, aunque con algunas quejas en voz alta porque les han “arruinado la diversión”. Los gritos de tu milicia improvisada se convierten en órdenes firmes pero mesuradas de dispersarse y dejar en paz a los muertos, por muy culpables que sean. Con los campesinos de vuelta al aburrido letargo de sus insignificantes realidades, %militia% se acerca con una sonrisa segura de sí.%SPEECH_ON%Bueno, capitán. A veces es un auténtico dolor de huevos, pero es como domar gallinas: encuentras al gallo y lo haces callar, y de repente los demás ya no se hacen tanto los gallitos.%SPEECH_OFF%Se da la vuelta y señala a un campesino apaleado, quizá el instigador, que se escabulle aturdido, resbalando en la tierra removida por la turba. No puedes decir que hayas domado gallinas nunca, pero sientes que ahora te haces una mejor idea. El tipo espeluznante sonríe con una sonrisa casi desdentada y te desliza una bolsa en las manos, mirando a través de ti hacia el cadáver, ahora abandonado. Se relame los labios agrietados mientras %militia% se quita el brazalete y se lo guarda en el bolsillo al reunirse con el resto de la compañía.%SPEECH_ON%Espera, ¿quién era ese?%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\crisis\civilwar_outro_event.nut
     // context: civilwar_outro_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_96.png[/img]You're in your tent when %dude% makes an entrance. He speaks bluntly.%SPEECH_ON%Nobles be talking. Big fancy tent setup yonder and they're in there.%SPEECH_OFF%Putting your quill pen down, you respond.%SPEECH_ON%Just talking?%SPEECH_OFF%The mercenary shrugs.%SPEECH_ON%It's quiet. So they're either talking, or killing one another real quiet like.%SPEECH_OFF%You get up and step outside. A brisk air hits you, and on it is the scent of spices and flavors. Looking upwind, you spot the tent. Cooks and chefs are hurrying about with orders of food and other makings. Servants carry platters of meats, vegetables, and fruits. An opulent tent, black with gold embroidering, houses the nobles. Bannermen stand outside. They take no part in the festivities. They're mostly playing cards while occasionally glancing at one another. Some are bandaged with blood splotched linens. One man stands on crutches with a haggard, half-cocked knee. You ask %dude% what the news is. He nods toward the scene.%SPEECH_ON%Well, they rolled up about an hour ago while you were checking the maps. We didn't want to bother ya, but, well, they seemed intent on staying so, you know.%SPEECH_OFF%You get a good look at the noble tent. Through its opening, you can see the faint glisten of crowned heads passing back and forth. %dude% spits and asks.%SPEECH_ON%Well, who do you think won the war?%SPEECH_OFF%You hock a loogie, spit, and shake your head.%SPEECH_ON%Who gives a shite?%SPEECH_OFF%All that matters to you is that peace means fewer contracts. Perhaps now would be a good time to put up the sword and enjoy your crowns? Or maybe say to hell with all that sentimental crap and just keep pressing forward, leading the company to even greater things?\n\n%OOC%Something burns down inside of you. Something that struggles to be free. Perhaps it is the success you have have had along the way, or the failings that you couldn't stop in time. Maybe there is more out there to see?%OOC_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_96.png[/img]Estás en tu tienda cuando %dude% hace su entrada. Habla sin rodeos.%SPEECH_ON%Los nobles están hablando. Han montado una gran tienda allí y están adentro.%SPEECH_OFF%Dejando tu pluma de escribir a un lado, respondes.%SPEECH_ON%¿Solo hablando?%SPEECH_OFF%El mercenario se encoge de hombros.%SPEECH_ON%Está tranquilo. Así que o están hablando, o se están matando entre ellos muy calladamente.%SPEECH_OFF%Te levantas y sales de la tienda. Un aire fresco te golpea, llevando consigo el aroma de especias y sabores. Mirando hacia el viento, ves la tienda. Cocineros y chefs se apresuran con órdenes de comida y otros preparativos. Sirvientes llevan bandejas de carne, verduras y frutas. Una tienda opulenta, negra con bordados de oro, alberga a los nobles. Los portadores de estandartes están afuera. No participan en las festividades. Mayormente están jugando a las cartas mientras se miran de reojo ocasionalmente. Algunos están vendados con telas manchadas de sangre. Un hombre está de pie con muletas, con una rodilla maltrecha. Preguntas a %dude% qué noticias hay. Señala la escena con la cabeza.%SPEECH_ON%Bueno, llegaron hace una hora mientras tú revisabas los mapas. No queríamos molestarte, pero, bueno, parecían empeñados en quedarse, ya sabes.%SPEECH_OFF%Observas la tienda noble. A través de su abertura, puedes ver el leve destello de cabezas coronadas que van y vienen. %dude% escupe y pregunta.%SPEECH_ON%Bueno, ¿quién crees que ganó la guerra?%SPEECH_OFF%Carraspeas, escupes un gargajo y niegas con la cabeza.%SPEECH_ON%¿A quién le importa una mierda?%SPEECH_OFF%Lo único que te importa es que la paz significa menos contratos. Tal vez ahora sería un buen momento para guardar la espada y disfrutar de tus coronas. ¿O tal vez mandar todo ese sentimentalismo al diablo y seguir adelante, liderando la compañía hacia cosas aún mayores?\n\n%OOC%Algo arde en lo más hondo de ti. Algo que lucha por liberarse. Quizá sean los éxitos que has cosechado por el camino, o los fracasos que no pudiste evitar a tiempo. ¿Quizá quede más por ver ahí fuera?%OOC_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\dlc2\addict_steals_potion_event.nut
     // context: addict_steals_potion_event.o.create.s.Options.Text
     {
         en = "I just hope you'll heal in time. (Morals increased)"
-        es = ""
+        es = "Solo espero que te recuperes con el tiempo. (Aumenta la moralidad)"
     }
     // context: addict_steals_potion_event.o.create.s.Options.Text
     {
         en = "Enough. I'll have this bloody demon whipped out of you! (Morals decreased)"
-        es = ""
+        es = "Basta. ¡Haré que te saquen este maldito demonio a latigazos! (Disminuye la moralidad)"
     }
     // FILE: mod_legends\hooks\events\events\dlc2\ailing_recovers_event.nut
     // context: ailing_recovers_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]{%ailing% is walking around camp with hands out and fingers stretched as though balancing across a rope. Nodding and turns around, foot placed before foot, marching back across.%SPEECH_ON%For the first time in a long time I actually feel quite alright. Thanks, %healer%!%SPEECH_OFF%It seems %healer% knew of a couple means to rid what ailed %ailing%.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]{%ailing% está caminando por el campamento con las manos extendidas y los dedos estirados, como si estuviera balanceándose sobre una cuerda. Asintiendo, gira y, colocando un pie delante del otro, marcha de regreso.%SPEECH_ON%Por primera vez en mucho tiempo, realmente me siento bastante bien. ¡Gracias, %healer%!%SPEECH_OFF%Parece que %healer% conocía un par de métodos para eliminar lo que aquejaba a %ailing%.}"
     }
     // FILE: mod_legends\hooks\events\events\dlc2\kid_blacksmith_event.nut
     // context: kid_blacksmith_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_97.png[/img]{You ask %killer% the murderer to help the kid. The killer obliges with a smile to which the kid seems intuitively offended by. He takes a few steps back and waves the help away.%SPEECH_ON%No sir, I think I'm quite alright. Th-thank you. After all, a man's gotta do what a man's gotta do, right?%SPEECH_OFF%The killer smiles, crouches, and puts a thumb to the kid's cheek and leaves it laying there.%SPEECH_ON%That's right, boy. That's right. An man does what is needed.%SPEECH_OFF%Now you're offended and ask %killer% to go count inventory. The murderer rubs the lad's hair and then rises and departs. The kid runs off, but quickly returns with a dagger.%SPEECH_ON%H-here, take this. Keep that creep all the hells away from me, please sir. Got it? I want no business with that freak and would sooner seek a blacksmith's hiding than see that face ever again. You take the weapon, you keep that thing away. Deal? Deal, yeah? Take it!%SPEECH_OFF%You measure that the kid's never bargained in his life, that or this is the first time he's felt his life on the line. Either way, you accept the dagger. The kid sighs in relief before returning to the smithy, there working away, and there always keeping an eye over his shoulder.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_97.png[/img]{Pides a %killer% el asesino que ayude al niño. El asesino accede con una sonrisa, lo que parece ofender al niño de forma intuitiva. Retrocede unos pasos y rechaza la ayuda con gestos de la mano.%SPEECH_ON%No, señor, creo que estoy bien. G-gracias. Después de todo, un hombre tiene que hacer lo que tiene que hacer, ¿verdad?%SPEECH_OFF%El asesino sonríe, se agacha, le pone el pulgar en la mejilla al niño y lo deja ahí.%SPEECH_ON%Así es, chico. Eso es. Uno hace lo que hay que hacer.%SPEECH_OFF%Ahora el ofendido eres tú, y le pides a %killer% que vaya a contar el inventario. El asesino le revuelve el pelo al chico y luego se levanta y se marcha. El niño se va corriendo, pero regresa rápidamente con una daga.%SPEECH_ON%A-aquí, toma esto. Mantén a ese tipo espeluznante bien lejos de mí, por favor, señor. ¿Entendido? No quiero tratos con ese monstruo y antes me llevaría una zurra del herrero que volver a ver esa cara. ¡Toma el arma y mantén lejos a esa cosa! ¿Trato? ¿Trato, sí? ¡Tómalo!%SPEECH_OFF%Calculas que el niño nunca ha negociado en su vida, o que esta es la primera vez que siente su vida en peligro. De cualquier manera, aceptas la daga. El niño suspira aliviado antes de regresar a la herrería, trabajando allí y siempre vigilando por encima del hombro.}"
     }
     // FILE: mod_legends\hooks\events\events\dlc2\location\ancient_statue_event.nut
     // context: ancient_statue_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_116.png[/img]{The statue is so huge perhaps it scared off the lesser scapegraces by superstition alone. You've no reason to let a good thing go, like a nearly endless pile of gold shaped into something 'pretty.' To hell with history and the artistry. You tell the men to have it. They leap to the task with the tools available, but the second %randombrother% makes contact %they_randombrother% falls limp and slumps against the statue. Another mercenary goes to help him, brushes the enormous toe there, and collapses atop the sellsword. Just as the company begins to panic, the two mercenaries bolt back to their feet and start screaming about amazing sights, sights beyond this world, sights of the future itself!\n\n Invigorated by this, the company gladly runs themselves into the statue, the lot banging against its giant toes and falling backward like mimes unexpectedly finding a very real wall. It's the most ridiculous thing you've ever seen, but each sellsword springs back to their feet spilling out fantastic stories. You shrug and walk up to the statue yourself, standing before the big toe with its big toenail. The company urge you forward. Sighing, you put your hand out and touch the toenail. Nothing. Nothing happens. You fist the gap between the nail and golden flesh. You angrily put both hands to the toe like it owes you money. Nothing. Well then. Looks like you've riches to harvest. You draw your sword out...}"
-        es = ""
+        es = "[img]gfx/ui/events/event_116.png[/img]{La estatua es tan enorme que tal vez ahuyentó a los bribones de menor calaña por pura superstición. No tienes motivo para dejar pasar algo bueno, como una pila casi interminable de oro con forma de algo 'bonito'. Al diablo con la historia y el arte. Les dices a los hombres que se hagan con ello. Se lanzan a la tarea con las herramientas que tienen, pero en cuanto %randombrother% la toca, se queda inerte y se desploma contra la estatua. Otro mercenario va a ayudar%lo_randombrother%, roza el enorme dedo del pie y se derrumba encima de %el_randombrother%. Justo cuando la compañía empieza a entrar en pánico, los dos mercenarios se levantan de un salto y se ponen a gritar sobre visiones asombrosas, visiones más allá de este mundo, ¡visiones del futuro mismo!\n\n Animada por esto, la compañía se lanza encantada contra la estatua: todos se estrellan contra sus dedos gigantes y caen hacia atrás como mimos que encuentran inesperadamente una pared muy real. Es lo más ridículo que has visto nunca, pero cada mercenario se levanta de un salto soltando historias fantásticas. Te encoges de hombros y te acercas tú mismo a la estatua, hasta plantarte frente al dedo gordo y su enorme uña. La compañía te anima a seguir. Con un suspiro, extiendes la mano y tocas la uña. Nada. No pasa nada. Metes el puño en la rendija entre la uña y la carne dorada. Con rabia, agarras el dedo con ambas manos como si te debiera dinero. Nada. Pues bien. Parece que tienes riquezas que cosechar. Desenvainas la espada...}"
     }
     // FILE: mod_legends\hooks\events\events\dlc4\drunk_nobleman_event.nut
     // context: drunk_nobleman_event.o.create.s.Text
     {
         en = "%terrainImage%As you approach the drunkard, a sharp whistle cracks across the path. You and the drunkard both look to see %thief% the thief standing there with a weapon to the back of another man.%SPEECH_ON%That feller's no nobleman, and probably aint no drunk neither. They're working together to either ambush travelers or threaten them with blackmail. They're robbers, sir.%SPEECH_OFF%You look back to see the man smiling nervously. He explains with suddenly sharpened clarity.%SPEECH_ON%We'd no interest in robbing sellswords, sir, I-I-I swear I was about to explain myself soon as I sawr yer swords.%SPEECH_OFF%%thief% yells out, asking where the cache is. You look back at the man and tell him to hand over everything he's stolen. He nods and asks if you'll gut him if he refuses. You nod and tell him the gutting will come last, and by that point it'll be a relief. The man puts a little pep in his step.%SPEECH_ON%Yessir gotcha sir, right this way.%SPEECH_OFF%"
-        es = ""
+        es = "%terrainImage%Mientras te acercas al borracho, un silbido agudo restalla en el camino. Te giras junto con el borracho y ves a %thief%, que conoce bien el oficio del robo, apuntando con un arma a la espalda de otro hombre.%SPEECH_ON%Ese tipo no es ningún noble, y seguramente tampoco está borracho. Trabajan juntos para tender emboscadas a los viajeros o para chantajearlos. Son ladrones, señor.%SPEECH_OFF%Vuelves a mirar al hombre, que sonríe nervioso. Se explica con una claridad de pronto muy afilada.%SPEECH_ON%No teníamos ningún interés en robar a mercenarios, señor, l-l-lo juro, iba a explicarme en cuanto vi sus espadas.%SPEECH_OFF%%thief% grita y pregunta dónde está el escondite. Vuelves a mirar al hombre y le dices que entregue todo lo que ha robado. Asiente y pregunta si lo destriparás si se niega. Asientes y le dices que el destripamiento vendrá al final, y que para entonces será un alivio. El hombre acelera un poco el paso.%SPEECH_ON%Sí, señor, entendido, señor, por aquí.%SPEECH_OFF%"
     }
     // context: drunk_nobleman_event.o.create.m.Screens.push().Text
     {
         en = "%terrainImage%As you approach the drunkard, he immediately recognises %noble% and runs up sobbing. %SPEECH_ON%Cousin! Oh my gentile and cultured cousin, my favourite second cousin, you would not believe the outrageous injustice perpetrated against one's self!%SPEECH_OFF%You look on sceptically as the obviously drunken and slightly bedraggled nobleman continues %SPEECH_ON%I was due to be wed you see, to the love of my life. It was to the richest, wealthiest, prosperous, bountiful, most affluent, most.. well endowed..%SPEECH_OFF% The noble's mind wanders off, as if in fantasy. You prompt again and the speach continues somewhat more deflated %SPEECH_ON%Alas it was not to be, they discovered that {I am not a marquess from the border lands but only a viscount heir | My winnings at the table were not as grand as perhaps I had let on | My horrible father disowned me for having too much fun with wine and women}. They turned me out on the road, perhaps I could come on a travelling adventure with you? %SPEECH_OFF%"
-        es = ""
+        es = "%terrainImage%Mientras te acercas al borracho, reconoce de inmediato a %noble% y se acerca corriendo entre sollozos. %SPEECH_ON%¡Pariente! ¡Oh, mi gentil pariente de tanta cultura, la persona que más estimo de toda mi familia en segundo grado! ¡No te creerías la escandalosa injusticia que se ha cometido contra mi persona!%SPEECH_OFF%Observas con escepticismo mientras el noble, a todas luces borracho y algo desaliñado, continúa.%SPEECH_ON%Verás, iba a casarme con el amor de mi vida. Con la más rica, la más pudiente, próspera, generosa, la más opulenta, la más... bien dotada...%SPEECH_OFF% La mente del noble divaga, como perdida en una fantasía. Le insistes y el discurso continúa algo más desinflado.%SPEECH_ON%Por desgracia, no pudo ser: descubrieron que {no soy un marqués de las tierras fronterizas, sino solo el heredero de un vizconde | mis ganancias en la mesa de juego no eran tan grandes como quizá había dado a entender | mi horrible padre me desheredó por divertirme demasiado con el vino y las mujeres}. Me echaron al camino. ¿Quizá podría acompañarlos en sus viajes y aventuras? %SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\dlc4\kings_guard_1_event.nut
     // context: kings_guard_1_event.o.create.s.start._event.m.Dude.getBackground().m.RawDescription
     {
         en = "You found %name% frozen half to death in the north, claiming to have been a King's Guard once, but looking at the wretch now you see but a cripple."
-        es = ""
+        es = "Encontraste a %name% en el norte, a las puertas de la muerte por el frío, afirmando haber sido Guardia del rey, pero al mirar ahora a esa pobre criatura solo ves un cuerpo tullido."
     }
     // context: kings_guard_1_event.o.create.s.Text
     {
         en = "%terrainImage%{You pat the wretch on the head, but say it's already over. The downtrodden prisoner nods.%SPEECH_ON%Speak. For. Yourself. Mercenary.%SPEECH_OFF% The purple lips smile again, but this time it does release. It sticks. Literally. The crippled figure leans forward with eyes open that do not blink and in this state the mind is gone. You get the company back on the road, or what one can make of a road in these snowed stretches.}"
-        es = ""
+        es = "%terrainImage%{Le das unas palmaditas en la cabeza a la pobre criatura, pero le dices que ya ha terminado. La figura abatida asiente.%SPEECH_ON%Habla. Por. Ti. Mercenario.%SPEECH_OFF% Los labios amoratados vuelven a sonreír, pero esta vez la sonrisa no se va. Se queda. Literalmente. La figura tullida se inclina hacia delante con los ojos abiertos, sin parpadear, y en ese estado la mente se ha ido. Haces que la compañía vuelva al camino, o a lo que puede llamarse camino en estos tramos nevados.}"
     }
     // context: kings_guard_1_event.o.create.s.Text
     {
         en = "%terrainImage%{The nearly frozen figure joins the company. The prisoner's a ragged wreck, but if what was said is true maybe the frozen body will someday become the fighter it once was.}"
-        es = ""
+        es = "%terrainImage%{La figura casi congelada se une a la compañía. Es una ruina harapienta, pero si lo que se dijo es cierto, quizá algún día ese cuerpo helado vuelva a combatir como antaño.}"
     }
     // FILE: mod_legends\hooks\events\events\dlc4\kings_guard_2_event.nut
     // context: kings_guard_2_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_82.png[/img]{You find %guard% stretching about with surprising limberness, and looks nothing at all like the freezing, frigid figure you found abandoned in the ice by those barbarians. Spotting you, the mercenary nods and comes over with a quiet voice.%SPEECH_ON%I'm glad you trusted in me, captain. Perhaps you did it out of the kindness of your heart, but I need to show you something.%SPEECH_OFF%He flashes an emblem you have heard referenced many times, but have never seen: it carries the sigil of the King's Guard and its pristineness is such that there is no way it could have been a farce. The mercenary smiles at you.%SPEECH_ON%I think I am in good health and ready to serve you as I did my liege.%SPEECH_OFF%The kings of these lands have long since fallen, replaced by squabbling lords and nobles. If this mercenary can fight for you as well as for the kings, then the %companyname% has brighter days ahead surely.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_82.png[/img]{Encuentras a %guard% estirándose con sorprendente agilidad; no se parece en nada a la figura helada y aterida que encontraste abandonada en el hielo por esos bárbaros. Al verte, asiente y se acerca hablando en voz baja.%SPEECH_ON%Me alegra que hayas confiado en mí, capitán. Tal vez lo hiciste por la bondad de tu corazón, pero necesito mostrarte algo.%SPEECH_OFF%Muestra un emblema del que has oído hablar muchas veces, pero que nunca has visto: lleva el escudo de la Guardia del rey y está tan impecable que no puede ser una farsa. Te sonríe.%SPEECH_ON%Creo que estoy bien de salud y listo para servirte como serví a mi señor.%SPEECH_OFF%Los reyes de estas tierras cayeron hace mucho tiempo, sustituidos por señores y nobles enfrentados. Si este mercenario puede luchar por ti tan bien como por los reyes, entonces %companyname% tiene días más brillantes por delante, eso seguro.}"
     }
     // context: kings_guard_2_event.o.create.s.start._event.m.Dude.getBackground().m.RawDescription
     {
         en = "You found %name% frozen half to death in the north. With your help, the former King's Guard regained strength and now fights for you."
-        es = ""
+        es = "Encontraste a %name% en el norte, a las puertas de la muerte por el frío. Con tu ayuda, quien fue Guardia del rey ha recuperado sus fuerzas y ahora lucha a tu lado."
     }
     // FILE: mod_legends\hooks\events\events\dlc6\belly_dancer_event.nut
     // context: belly_dancer_event.o.create.s.start._event.m.Dude.getBackground().m.RawDescription
     {
         // _event.m.Dude.getBackground().m.RawDescription = "You found %name% in " + _event.m.Town.getName() + ", masked by green silk and drawing crowds with rhythmic movements and impressively precise fruit slicing. The latter skill is a boon to any mercenary company, and so you didn\'t hesitate to recruit them .";
         mode = "pattern"
-        en = "You found %name% in <_event.m.Town.getName()>, masked by green silk and drawing crowds with rhythmic movements and impressively precise fruit slicing. The latter skill is a boon to any mercenary company, and so you didn't hesitate to recruit them	."
-        es = ""
+        en = "You found %name% in <belly_dancer_town:str>, masked by green silk and drawing crowds with rhythmic movements and impressively precise fruit slicing. The latter skill is a boon to any mercenary company, and so you didn't hesitate to recruit them	."
+        es = "Encontraste a %name% en <belly_dancer_town>, con el rostro cubierto de seda verde y atrayendo multitudes con movimientos rítmicos y cortes de fruta impresionantemente precisos. Esta última habilidad es una ventaja para cualquier compañía de mercenarios, así que no dudaste en contratar sus servicios."
     }
     // FILE: mod_legends\hooks\events\events\dlc8\anatomist_dissects_beetles_event.nut
     // context: anatomist_dissects_beetles_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_184.png[/img]{You find %anatomist% crouching over a piece of log. %They_anatomist%'s got a trio of beetles laid out. One has a needle pinning it to the wood, its little legs pedaling haplessly in the air. Another is nothing but a bodied husk, its legs removed and set beside it. The last is in a small tin of water with a stone weighing it down. %anatomist% shakes %them_anatomist% head.%SPEECH_ON%The duress these creatures can undergo is quite impressive. Physical damage does not allude to destruction as it does with us. Take these three, for example: pierced, dismembered, and drowning. Yet they all live. The efficiency is something else, wouldn't you agree?%SPEECH_OFF%Sure. You ask him where %they_anatomist% even got all those beetles. %They_anatomist% shrugs.%SPEECH_ON%They crawl all over us when we're sleeping. I just happen to stay up to catch them in the act. This underwater one, for example, I caught pecking at your ear opening.%SPEECH_OFF%You tell him to continue %them_anatomist% research and to capture as many beetles as %they_anatomist% can.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_184.png[/img]{Encuentras a %anatomist% agachad%o_anatomist% sobre un trozo de madera. Tiene un trío de escarabajos dispuestos. Uno de ellos está atravesado por una aguja, sus pequeñas patas pedalean sin rumbo en el aire. Otro es poco más que un caparazón, sus patas separadas y colocadas junto a él. El último está en una pequeña lata de agua con una piedra que lo mantiene sumergido. %anatomist% sacude la cabeza.%SPEECH_ON%La tensión que pueden soportar estas criaturas es bastante impresionante. El daño físico no conduce a la destrucción como lo hace en nosotros. Toma a estos tres, por ejemplo: atravesado, desmembrado y ahogándose. Aun así, todos están vivos. La eficiencia es algo sorprendente, ¿no estás de acuerdo?%SPEECH_OFF%Claaaro. Le preguntas de dónde sacó todos esos escarabajos. Se encoge de hombros.%SPEECH_ON%Se arrastran por encima de nosotros cuando dormimos. Solo me quedo despiert%o_anatomist% para atraparlos in fraganti. Este de debajo del agua, por ejemplo, lo atrapé picoteando en la abertura de tu oído.%SPEECH_OFF%Le dices que continúe con su investigación y que capture tantos escarabajos como pueda.}"
     }
     // FILE: mod_legends\hooks\events\events\dlc8\captured_oathbringer_event.nut
     // context: captured_oathbringer_event.o.create.::Legends.Screens.hook()._screen.Text
     {
         en = "{[img]gfx/ui/events/event_05.png[/img]You nod.%SPEECH_ON%Torture him until his tongue points us to Young Anselm's jaw. I don't care how you do it, just do it.%SPEECH_OFF%Turning away, the prisoner screams out that Anselm would not approve. He then just starts screaming indiscriminately and eventually shouting out things that don't make a whole lot of sense. You retire to your tent, bouncing your foot to the screams that now take a rhythmic sort of wailing. Eventually, %randombrother% reappears. He has with him some weapons and armor you know weren't in inventory.%SPEECH_ON%He led us to a location that had these hidden away, but Anselm's jawbone is still missing. I'm afraid the Oathbringers must have it in their own camp, but he wouldn't say where that was. We, uh, we had some difficulties communicating after we cut his tongue out.%SPEECH_OFF%Sighing, you ask where the prisoner is now. The man clears his throat.%SPEECH_ON%Oh he went all white and fell over. He's dead, sir.%SPEECH_OFF%We did right by Young Anselm, at least.}"
-        es = ""
+        es = "{[img]gfx/ui/events/event_05.png[/img]Asientes.%SPEECH_ON%Tortúrenlo hasta que su lengua nos indique dónde está la mandíbula del joven Anselm. No me importa cómo lo hagan, solo háganlo.%SPEECH_OFF%Al darte la vuelta, el prisionero grita que Anselm no aprobaría eso. Luego empieza a chillar sin ton ni son y acaba gritando cosas que no tienen mucho sentido. Te retiras a tu tienda, moviendo el pie al ritmo de los gritos, que ahora se han vuelto una especie de lamento rítmico. Finalmente, %randombrother% reaparece. Trae consigo algunas armas y armaduras que sabes que no estaban en el inventario.%SPEECH_ON%Nos llevó a un lugar donde tenían esto escondido, pero la mandíbula de Anselm sigue desaparecida. Me temo que los Juramentadores deben tenerla en su propio campamento, pero él no quiso decir dónde. Tuvimos, eh, algunas dificultades para comunicarnos después de que le cortamos la lengua.%SPEECH_OFF%Suspirando, preguntas dónde está ahora el prisionero. El hombre se aclara la garganta.%SPEECH_ON%Oh, se puso pálido y se desplomó. Está muerto, señor.%SPEECH_OFF%Al menos hicimos lo correcto por el joven Anselm.}"
     }
     // FILE: mod_legends\hooks\events\events\education_event.nut
     // context: education_event.o.create.s.Text
@@ -16305,314 +16306,314 @@ local pairs = [
         // s.Text = "[img]gfx/ui/events/event_15.png[/img]During your travels, %scholar% has taken some interest in %dumbguy%\'s intellectual shortcomings. %scholar_short% says that, with some time, we could teach a thing or two. %dumbguy_short% can put one foot in front of the other - and sometimes quite confidently - but you think that\'s about where the aptitude for all things comes to an end. Not only that, but %scholar_short% has gotten easily frustrated in the past. Teaching the dumb sellsword might just be an exercise in self-inflating ego.";
         mode = "pattern"
         en = "[img]gfx/ui/events/event_15.png[/img]During your travels, %scholar% has taken some interest in %dumbguy%'s intellectual shortcomings. %scholar_short% says that, with some time, we could teach a thing or two. %dumbguy_short% can put one foot in front of the other - and sometimes quite confidently - but you think that's about where the aptitude for all things comes to an end. Not only that, but %scholar_short% has gotten easily frustrated in the past. Teaching the dumb sellsword might just be an exercise in self-inflating ego."
-        es = ""
+        es = "[img]gfx/ui/events/event_15.png[/img]Durante tus viajes, %scholar% ha mostrado cierto interés por las limitaciones intelectuales de %dumbguy%. %scholar_short% dice que, con algo de tiempo, podríamos enseñarle un par de cosas. %dumbguy_short% sabe poner un pie delante del otro, y a veces con bastante seguridad, pero crees que ahí se acaba más o menos su aptitud para todo. Además, %scholar_short% se ha frustrado con facilidad en el pasado. Enseñar a esa cabeza hueca podría no ser más que un ejercicio para inflarse el ego."
     }
     // context: education_event.o.create.s.Options[0].Text
     {
         en = "See what you can teach."
-        es = ""
+        es = "A ver qué puedes enseñar."
     }
     // context: education_event.o.create.s.Text
     {
         // s.Text = "[img]gfx/ui/events/event_15.png[/img]{You come across %scholar% and %dumbguy% staring at a patch of dirt. Along the brown canvas you see that %scholar_short% has drawn geometric shapes, letters, numbers, and what look like constellations. It appears that they\'ve been at this for hours now. \n\nA teaching stick in hand, %scholar% madly points at one of the star clusters and demands to know what it is. %dumbguy%, with a pained expression, guesses a sheep. %scholar% snaps the teaching stick in half and kicks dirt all over the drawings. It\'s a horse! A horse! %scholar% sighs heavily before marching off to the beat of endless profanity. Personally, you thought it was a crab. | You find %scholar% standing over %dumbguy%. Count the beetles, don\'t smash them, the learned one says with exasperation. %dumbguy% looks down at his beetle-juiced hands where {fragments of insect carapaces | carapaces of once-insects} dot the flesh. Nodding, understandingly, and turning to pulling the beetles\' legs off instead. %scholar% lets out a string of swears you\'ve never heard in your life. | You find %scholar% and %dumbguy% yelling at one another. It appears they\'re at a very red-faced crossroads. %dumbguy_short% says  %SPEECH_ON% I don\'t care if I\'m dumb%SPEECH_OFF%, and the %scholar_short% argues that everyone should be learned. Well it appears %dumbguy_short% would prefer to be left unlearned, showing %scholar_short% their back while walking away. Guess that\'s the end of the lesson for both. | You find %dumbguy% squatting beside a creek, staring at the shimmering reflection. The sellsword must have been at it for a while now, and is showing signs of sunburn. You ask if everything is alright, and while still staring at the water, you\'re told the student is just not \'getting it\' with %scholar%\'s teachings, and that %scholar% nearly went mad today before finally giving up on the venture. You explain that %dumbguy% doesn\'t have to be smart, just needs to know how to swing a sword and shoot a bow. That\'s what you hire for, after all. That dumb face tries to hide a smile, but the running water betrays it. You take the dullard back to camp where you then tell %scholar% to lay off for a while.}";
         mode = "pattern"
         en = "[img]gfx/ui/events/event_15.png[/img]{You come across %scholar% and %dumbguy% staring at a patch of dirt. Along the brown canvas you see that %scholar_short% has drawn geometric shapes, letters, numbers, and what look like constellations. It appears that they've been at this for hours now. \n\nA teaching stick in hand, %scholar% madly points at one of the star clusters and demands to know what it is. %dumbguy%, with a pained expression, guesses a sheep. %scholar% snaps the teaching stick in half and kicks dirt all over the drawings. It's a horse! A horse! %scholar% sighs heavily before marching off to the beat of endless profanity. Personally, you thought it was a crab. | You find %scholar% standing over %dumbguy%. Count the beetles, don't smash them, the learned one says with exasperation. %dumbguy% looks down at his beetle-juiced hands where {fragments of insect carapaces | carapaces of once-insects} dot the flesh. Nodding, understandingly, and turning to pulling the beetles' legs off instead. %scholar% lets out a string of swears you've never heard in your life. | You find %scholar% and %dumbguy% yelling at one another. It appears they're at a very red-faced crossroads. %dumbguy_short% says  %SPEECH_ON% I don't care if I'm dumb%SPEECH_OFF%, and the %scholar_short% argues that everyone should be learned. Well it appears %dumbguy_short% would prefer to be left unlearned, showing %scholar_short% their back while walking away. Guess that's the end of the lesson for both. | You find %dumbguy% squatting beside a creek, staring at the shimmering reflection. The sellsword must have been at it for a while now, and is showing signs of sunburn. You ask if everything is alright, and while still staring at the water, you're told the student is just not 'getting it' with %scholar%'s teachings, and that %scholar% nearly went mad today before finally giving up on the venture. You explain that %dumbguy% doesn't have to be smart, just needs to know how to swing a sword and shoot a bow. That's what you hire for, after all. That dumb face tries to hide a smile, but the running water betrays it. You take the dullard back to camp where you then tell %scholar% to lay off for a while.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_15.png[/img]{Te encuentras con %scholar% y %dumbguy% mirando un trozo de tierra. A lo largo del lienzo marrón, ves que %scholar_short% ha dibujado formas geométricas, letras, números y lo que parecen constelaciones. Parece que llevan horas con esto. \n\nCon una vara de enseñar en la mano, %scholar% señala como loco uno de los cúmulos de estrellas y exige saber qué es. %dumbguy%, con expresión dolorida, aventura que es una oveja. %scholar% parte la vara por la mitad y patea tierra sobre todos los dibujos. ¡Es un caballo! ¡Un caballo! %scholar% suspira profundamente antes de marcharse al ritmo de un sinfín de palabrotas. Tú, personalmente, pensabas que era un cangrejo. | Encuentras a %scholar% de pie junto a %dumbguy%. Cuenta los escarabajos, no los aplastes, dice con exasperación quien tiene estudios. %dumbguy% se mira las manos embadurnadas de jugo de escarabajo, donde {fragmentos de caparazones de insectos | caparazones de lo que fueron insectos} le salpican la piel. Asintiendo, con aire de haberlo entendido, se pone a arrancarles las patas a los escarabajos. %scholar% suelta una retahíla de palabrotas que no habías oído en tu vida. | Encuentras a %scholar% y %dumbguy% gritándose el uno al otro. Parece que han llegado a una encrucijada con las caras bien rojas. %dumbguy_short% dice  %SPEECH_ON% Me da igual no tener luces%SPEECH_OFF%, y %scholar_short% replica que todo el mundo debería tener estudios. Bueno, parece que %dumbguy_short% prefiere quedarse sin aprender, porque le da la espalda a %scholar_short% y se marcha. Supongo que ahí se acaba la lección para ambos. | Encuentras a %dumbguy% en cuclillas junto a un arroyo, mirando el reflejo brillante. Debe de llevar un buen rato ahí, porque ya muestra signos de quemaduras solares. Le preguntas si todo va bien y, sin dejar de mirar el agua, te dice que no le está pillando el truco a las enseñanzas de %scholar%, y que %scholar% casi enloqueció hoy antes de abandonar por fin la empresa. Le explicas que %dumbguy% no necesita ser una lumbrera, solo saber blandir una espada y disparar un arco. Para eso contratas a la gente, al fin y al cabo. Esa cara de bobo intenta ocultar una sonrisa, pero el agua corriente la delata. Te llevas de vuelta al campamento a esa cabeza hueca y le dices a %scholar% que lo deje estar por un tiempo.}"
     }
     // context: education_event.o.create.s.Text
     {
         // s.Text = "[img]gfx/ui/events/event_15.png[/img]{You come across %dumbguy% mulling over a set of coins on a table. You inquire what is happening, and the dumb sellsword is apparently trying to figure out how much to save for retirement. First off, you\'re surprised %dumbguy% even knows what the word retirement is. Second off, counting? Looks like you might owe %scholar% a pint. | You find %dumbguy% sitting on a stump as writing across a scroll. When you ask what is happening, it appears %dumbguy% is writing a letter. When you ask to whom it is addressed, the dullard looks up with a sheepish grin and asks, does it matter? Just then, you spot %scholar% in the distance, arms crossed, and a look of satisfaction.}";
         mode = "pattern"
         en = "[img]gfx/ui/events/event_15.png[/img]{You come across %dumbguy% mulling over a set of coins on a table. You inquire what is happening, and the dumb sellsword is apparently trying to figure out how much to save for retirement. First off, you're surprised %dumbguy% even knows what the word retirement is. Second off, counting? Looks like you might owe %scholar% a pint. | You find %dumbguy% sitting on a stump as writing across a scroll. When you ask what is happening, it appears %dumbguy% is writing a letter. When you ask to whom it is addressed, the dullard looks up with a sheepish grin and asks, does it matter? Just then, you spot %scholar% in the distance, arms crossed, and a look of satisfaction.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_15.png[/img]{Te encuentras a %dumbguy% cavilando ante un montón de monedas sobre una mesa. Preguntas qué ocurre y, por lo visto, intenta averiguar cuánto debe ahorrar para la jubilación. Para empezar, te sorprende que %dumbguy% sepa siquiera qué significa la palabra jubilación. Y en segundo lugar, ¿contando? Parece que podrías deberle una cerveza a %scholar%. | Encuentras a %dumbguy% en un tocón, escribiendo en un pergamino. Cuando preguntas qué ocurre, resulta que %dumbguy% está escribiendo una carta. Cuando preguntas a quién va dirigida, levanta la vista con una sonrisa avergonzada y pregunta: ¿importa? En ese momento, ves a %scholar% a lo lejos, con los brazos cruzados y cara de satisfacción.}"
     }
     // FILE: mod_legends\hooks\events\events\giant_tree_in_forest_event.nut
     // context: giant_tree_in_forest_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_25.png[/img]You pass through a wall of shrubs and find yourself stopped by quite a sight. To call it a tree would seem insulting. The trees about it are so low beneath their neighbor they appear to be bending at midtrunk, swearing fealty to that which is arboreally suzerain, a domain rippled with roots as thick as any man, and enough shade above to lose time between the days and night.\n\n You walk to the base of the enormity and run a hand along its bark, but then you stop, fearing that your flesh may have just trespassed upon holy ground like a child tumbling playfully into a church of one wholly quiet crowd. %monk% the monk comes to your side nodding and with hands firmly behind back.%SPEECH_ON%This is a godtree. The roots go through the earth and into the realm of the gods. It is said they once listened, but now... we are not so sure.%SPEECH_OFF%You stare at the holy one, and this particularly withheld posture, and ask if the religious fear the tree. He smiles at you with a shaking head.%SPEECH_ON%I respect it like one would the sea, for the waters of the oceans hold many things to fear and, yet, the sailor sails anyway. Were the ocean a docile beast, would we refer to it so lovingly?%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_25.png[/img]Atraviesas una pared de arbustos y te detiene una vista impresionante. Llamarlo árbol parecería un insulto. Los árboles a su alrededor quedan tan por debajo de su vecino que parecen doblarse por la mitad del tronco, jurando fidelidad a su soberano arbóreo, un dominio ondulado de raíces tan gruesas como cualquier hombre y con sombra de sobra arriba como para perder la cuenta de los días y las noches.\n\n Te acercas a la base de esta enormidad y pasas la mano por su corteza, pero luego te detienes, temiendo que tu carne acabe de profanar un terreno sagrado, como un niño que cae jugando en una iglesia llena de una congregación en completo silencio. %monk% el monje se pone a tu lado, asintiendo y con las manos firmemente a la espalda.%SPEECH_ON%Este es un árbol de los dioses. Las raíces atraviesan la tierra y llegan al reino de los dioses. Se dice que antes escuchaban, pero ahora... no estamos tan seguros.%SPEECH_OFF%Miras a esa figura sagrada, con su postura particularmente contenida, y le preguntas si los religiosos temen al árbol. Te sonríe y niega con la cabeza.%SPEECH_ON%Lo respeto como uno respetaría el mar, porque las aguas de los océanos albergan muchas cosas que temer y, sin embargo, el marinero navega de todos modos. Si el océano fuera una bestia dócil, ¿hablaríamos de él con tanto cariño?%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\houndmaster_tames_wolf_event.nut
     // context: houndmaster_tames_wolf_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_44.png[/img]While traversing the forests of the realm, %houndmaster% the houndmaster has come to befriend a creature that's been trailing beside the company's march: a wolf. The houndmaster frequently remained in the rearguard, crouched low, hands at his side, locking eyes with the lone wolf for minutes on end. But today, using a bit of leftover meat, he plied the beast right into the middle of the camp. Now he squats at its side, dwarfed by its prominent, muscled withers, its pointed and attentive ears, and a lapping maw lined with mankilling canines.\n\n The rest of the men stand behind their weapons. One yells at the houndmaster to stop what he is doing. Another says the wolf can smell fear. Yet another throws a rock at it. The wolf winces, but doesn't react. Laughing, the houndmaster makes a 'tssst!' noise and points. The wolf launches forward, picking up the stone and bringing it back to the man. He rubs the beast's mane.%SPEECH_ON%See, easily trained, just any dog. Only bigger, faster, and stronger. Smarter, too.%SPEECH_OFF%Its eyes meet yours. The wolf lays low, almost like a man bowing. %houndmaster% laughs again.%SPEECH_ON%See? It already knows who is alpha of this pack.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_44.png[/img]Mientras atraviesan los bosques del reino, %houndmaster%, el maestro de sabuesos, ha entablado amistad con una criatura que ha estado siguiendo la marcha de la compañía: un lobo. El maestro de sabuesos a menudo se quedaba en la retaguardia, agachado, manos a los lados, mirando fijamente al lobo solitario durante minutos. Pero hoy, usando un poco de carne sobrante, atrajo a la bestia hasta el centro del campamento. Ahora se agacha a su lado, empequeñecido por su cruz prominente y musculosa, sus orejas puntiagudas y atentas, y unas fauces babeantes llenas de colmillos asesinos.\n\n El resto de los hombres se quedan detrás de sus armas. Uno le grita al maestro de sabuesos que deje de hacer lo que está haciendo. Otro dice que el lobo puede oler el miedo. Y otro más le arroja una piedra. El lobo hace una mueca, pero no reacciona. Riendo, el maestro de sabuesos hace un ruido de '¡tssst!' y señala. El lobo sale disparado, recoge la piedra y se la lleva de vuelta al hombre. Él le frota la melena a la bestia.%SPEECH_ON%¿Ves? Se entrena fácil, como cualquier perro. Solo que más grande, más rápido y más fuerte. Y más listo, también.%SPEECH_OFF%Sus ojos se encuentran con los tuyos. El lobo se agacha, casi como un hombre haciendo una reverencia. %houndmaster% se ríe de nuevo.%SPEECH_ON%¿Ves? Ya sabe quién es el alfa de esta manada.%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\how_far_is_the_sun_event.nut
     // context: how_far_is_the_sun_event.o.create.s.start.Options.insert().Text
     {
         en = "Our southern ascetic has lived their life under their Gilder's embrace, surely they have an idea"
-        es = ""
+        es = "Tras toda una vida en el abrazo del Dorado, seguro que quien practica el ascetismo del sur entre nosotros tiene alguna idea"
     }
     // context: how_far_is_the_sun_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]%archer% takes the challenge, grabbing his bow and a couple of arrows. He licks his finger and holds it up.%SPEECH_ON%Wind's right for a good star shootin'.%SPEECH_OFF%The archer nocks an arrow, draws, and takes aim. The blistering light is instantly blinding.%SPEECH_ON%Fark, I can't see shit.%SPEECH_OFF%His aim wobbles as dark spots take over his vision. The arrow is loosed and sails wide of the sun. Real wide. They look at the company, eyes dimmed, hands out as he tries to steady himself while his sight returns.%SPEECH_ON%Did I hit it?%SPEECH_OFF%%otherbrother% hides his chuckling.%SPEECH_ON%Right on the button!%SPEECH_OFF%The men burst into laughter."
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]%archer% acepta el reto y agarra su arco y un par de flechas. Se chupa el dedo y lo levanta.%SPEECH_ON%El viento sopla justo como para dispararle a una estrella.%SPEECH_OFF%Encaja una flecha, tensa y apunta. La luz abrasadora ciega al instante.%SPEECH_ON%Maldita sea, no veo una mierda.%SPEECH_OFF%La puntería se le tambalea mientras unas manchas oscuras le invaden la vista. Suelta la flecha, que pasa muy lejos del sol. Pero muy lejos. Mira a la compañía con los ojos nublados y las manos extendidas, intentando mantener el equilibrio mientras recupera la vista.%SPEECH_ON%¿Le di?%SPEECH_OFF%%otherbrother% disimula la risa.%SPEECH_ON%¡De lleno!%SPEECH_OFF%Los hombres estallan en carcajadas."
     }
     // context: how_far_is_the_sun_event.o.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_161.png[/img]%Dervish% the dervish lets out a plain smile, as though they were waiting for such a question for some time. They place themself before the rest of the company and open their arms towards the sun, graciously absorbing its heat for %themselves_dervish%. Confidently, they proclaim.%SPEECH_ON%The answer you seek cannot come from others- only you can know how close you are to our guiding sun.%SPEECH_OFF%A few of the company look on visibly taken aback and confused. One brother manages to capture the mood perfectly with a loud 'huh?'. The ascetic, still basking in the sun, elaborates their point.%SPEECH_ON%The Gilder above grants us the sun, both as a reward and punishment- the same sun that warms your bones on a cold day can scorch your skin. How close the sun is depends on your relationship with the Gilder: if you serve them loyally and well, the sun reaches balance and offers sublime radiance. If you are wicked and resist the Gilder, the sun ebbs and flows between scorching heat and frigid cold.%SPEECH_OFF%A few brothers scoff at such a silly notion, a sun that is personal to everyone beneath it? Many quickly shrug it off and go back to their own theories, some pulling at their collars and wiping sweat from their brow. The dervish, pleased with their speech, returns to the company. You spot a faint smile, but notably not a single bead of sweat on them as they gleefully listen to the company bounce between their own theories, like a father listening to nonsense ramblings of his children."
-        es = ""
+        es = "[img]gfx/ui/events/event_161.png[/img]%Dervish%, %art_dervish% derviche, esboza una sonrisa sencilla, como si llevara tiempo esperando una pregunta así. Se planta ante el resto de la compañía y abre los brazos hacia el sol, absorbiendo con elegancia su calor. Con aplomo, proclama:%SPEECH_ON%La respuesta que buscan no puede venir de otros: solo ustedes pueden saber lo cerca que están de nuestro sol guía.%SPEECH_OFF%Algunos en la compañía miran con evidente desconcierto. Un hermano logra captar a la perfección el ambiente con un sonoro '¿eh?'. %Art_dervish% asceta, que sigue disfrutando del sol, desarrolla su idea.%SPEECH_ON%El Dorado nos concede desde lo alto el sol, como recompensa y como castigo: el mismo sol que te calienta los huesos en un día frío puede abrasarte la piel. Lo cerca que esté el sol depende de tu relación con el Dorado: si le sirves bien y con lealtad, el sol alcanza el equilibrio y ofrece un resplandor sublime. Si eres malvado y te resistes al Dorado, el sol oscila entre un calor abrasador y un frío glacial.%SPEECH_OFF%Algunos hermanos se burlan de una idea tan absurda: ¿un sol que es personal para todo el que está bajo él? Muchos se olvidan del asunto enseguida y vuelven a sus propias teorías; algunos se tiran del cuello de la camisa y se secan el sudor de la frente. %Art_dervish% derviche, satisfech%o_dervish% con su discurso, vuelve con la compañía. Distingues una leve sonrisa, pero, cosa notable, ni una sola gota de sudor en %el_dervish%, mientras escucha encantad%o_dervish% cómo la compañía salta de una teoría a otra, como quien escucha los disparates de sus hijos."
     }
     // FILE: mod_legends\hooks\events\events\imprisoned_wildman_event.nut
     // context: imprisoned_wildman_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_100.png[/img]%taskedbro% is the one tasked with cleaning out the wildling's corpse-featured terrarium. He rolls up his sleeves and approaches the cage with both hands out.%SPEECH_ON%Whoa there, easy now. Easy!%SPEECH_OFF%The wildling gets up off the dead body and goes to the other side of its habitat. The sellsword easily grabs the boot of the corpse and drags it toward the bars. It slips through with sickening ease, already clumped up in the fashion of discarded wet clothes. Guts and limbs dribble off the edge of the wagon's platform. The animal tamer cheers happily.%SPEECH_ON%Thank you so much! And you made it look so easy, too!%SPEECH_OFF%%taskedbro% stares at the dead body with the realization that could have easily been their end.%SPEECH_ON%Yeah. You're welcome.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_100.png[/img]A %taskedbro% le toca limpiar el terrario, cadáver incluido, de la criatura salvaje. Se arremanga y se acerca a la jaula con las dos manos por delante.%SPEECH_ON%Eh, calma. Calma, ¿eh? ¡Calma!%SPEECH_OFF%La criatura salvaje se levanta del cadáver y se va al otro lado de su hábitat, lo que permite agarrar sin dificultad la bota del cadáver y arrastrarlo hasta los barrotes. Se cuela entre ellos con una facilidad repugnante, ya hecho un amasijo, como ropa mojada tirada en un rincón. Tripas y miembros chorrean por el borde de la plataforma de la carreta. El domador aplaude encantado.%SPEECH_ON%¡Muchísimas gracias! ¡Y encima hiciste que pareciera muy fácil!%SPEECH_OFF%%taskedbro% contempla el cadáver al darse cuenta de que ese podría haber sido su final.%SPEECH_ON%Sí. De nada.%SPEECH_OFF%"
     }
     // context: imprisoned_wildman_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_100.png[/img]%taskedbro% is tasked with getting the corpse out of the habitat.  Approaching the cage like a harlot streetwalking a particularly pious town. When geting close the bars, %taskedbro%  smiles like an old friend.%SPEECH_ON%Hey there buddy. That's a nice corpse you got there. A great corpse, truly one of the best I've ever seen. How about I just... take it... out...%SPEECH_OFF%When the mercenary reaches in, the wildling swipes out. It's too fast to even see. %taskedbro% slowly turns around. There's a black hole where one of his eyes used to be. The wildling squishes the eye between its teeth, a white goop bursting forth like a popped pustule, and it turns into a filmy paste as it chews. The animal tamer throws you a sack of crowns and runs off.%SPEECH_ON%Not liable! I am not liable!%SPEECH_OFF%%taskedbro% passes out as a few vengeful brothers stab the imprisoned wildling to death. All the caged beasts roar up as though you'd just slain their leader. You quickly order the mercenaries away from the caravan before one of its beasts gets free and causes more damage."
-        es = ""
+        es = "[img]gfx/ui/events/event_100.png[/img]A %taskedbro% le encargan sacar el cadáver del hábitat. Se acerca a la jaula como una ramera que hace la calle en un pueblo especialmente piadoso. Al llegar junto a los barrotes, %taskedbro% sonríe como si viera a un viejo amigo.%SPEECH_ON%Hola, amigo. Qué buen cadáver tienes ahí. Un cadáver estupendo, de verdad, de los mejores que he visto. ¿Qué tal si yo solo lo... saco... de ahí...?%SPEECH_OFF%Cuando mete la mano, la criatura salvaje lanza un zarpazo. Es demasiado rápido para verlo siquiera. %taskedbro% se da la vuelta despacio. Hay un agujero negro donde antes tenía un ojo. La criatura salvaje aplasta el ojo entre los dientes; un pringue blanco revienta como una pústula y se convierte en una pasta viscosa mientras mastica. El domador te lanza un saco de coronas y sale corriendo.%SPEECH_ON%¡No soy responsable! ¡Yo no soy responsable!%SPEECH_OFF%%taskedbro% se desmaya mientras unos cuantos hermanos sedientos de venganza matan a puñaladas a la criatura salvaje enjaulada. Todas las bestias de las jaulas rugen a la vez, como si acabaras de matar a su líder. Ordenas rápidamente a los mercenarios que se alejen de la caravana antes de que alguna de sus bestias se suelte y cause más daños."
     }
     // context: imprisoned_wildman_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_100.png[/img]If anyone in the party could help talk the caged wildling down, it's probably %wildman%. Who goes to the cage and stares in. There's an exchange of hoots. Your wildling raps the bars with a knuckle, and the prisoner raps back and hoots somberly. Suddenly, %wildman% grabs the animal tamer by the head and drives him into the bars. You go to save the tamer, but the imprisoned wildling soars across the cage with atavistic terror in his eyes. Stepping back for your own safety, you can only watch as this bestial human sets upon the tamer. Both wildlings pull and drag on the man's face. The concussed man groggily yells.%SPEECH_ON%I thought we had an agreeeeeemeeeaahh!%SPEECH_OFF%%wildman% corks his thumbs into the man's eyes while the imprisoned wildling grips the tamer's mouth and pulls down. His head is literally ripped apart by the seams and sinews. A few men vomit as the tamer's brains falls out where his tongue should be, a truly awful way of speaking one's mind. The 'warden' taken care of, %wildman% looks at you and at the wildling with a sort of 'can we keep him?' gesture."
-        es = ""
+        es = "[img]gfx/ui/events/event_100.png[/img]Si alguien del grupo puede calmar a la criatura salvaje enjaulada, seguramente sea %wildman%, que se acerca a la jaula y mira dentro. Hay un intercambio de ululatos. Tu salvaje golpea los barrotes con un nudillo, y la criatura cautiva responde con otros golpes y ulula con tristeza. De pronto, %wildman% agarra al domador por la cabeza y lo estampa contra los barrotes. Vas a salvar al domador, pero la criatura enjaulada cruza la jaula de un salto con un terror atávico en los ojos. Retrocedes por tu propia seguridad y solo puedes mirar cómo ese ser bestial se ensaña con el domador. Ambas criaturas salvajes tiran de la cara del hombre y la desgarran. El hombre, conmocionado, grita aturdido.%SPEECH_ON%¡Creía que teníamos un acueeeerdoooaaah!%SPEECH_OFF%%wildman% le hunde los pulgares en los ojos mientras la criatura cautiva le agarra la boca y tira hacia abajo. La cabeza se le parte literalmente por las costuras y los tendones. Unos cuantos hombres vomitan cuando los sesos del domador se le caen por donde debería estar la lengua: una forma verdaderamente horrible de soltar lo que uno tiene en la cabeza. Despachado el 'carcelero', %wildman% te mira a ti y a la criatura salvaje con un gesto de '¿nos la quedamos?'."
     }
     // context: imprisoned_wildman_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_100.png[/img]%monk% the monk steps forth, hands clasped, head bowed forward. The embodiment of a sermon, the posture of good morals, or misguided ones. He pulls the tamer aside.%SPEECH_ON%The old gods would frown upon what you have done here.%SPEECH_OFF%The animal tamer laughs and leans against the cage, smugly crossing his arms. He states that in the south they consider slavery a part of the natural order. The monk continues.%SPEECH_ON%True, but neither you nor this wildman are kin to their way of life. You wish to enslave him by means of his being an outsider. He does not understand the relationship which makes it especially grievous and improper. My suggestion is to have him work for you and learn from you. Make him a friend and you will have a friend for life-%SPEECH_OFF%The imprisoned wildman's hands dart through the bars and digs his fingers into his eyeballs. His face is ripped apart like a loaf of old bread, a couple of coathangers for a jawbone, a tongue lolling like an uprooted snake. %monk% vomits as his face is doused in blood. %otherbrother% shakes his head.%SPEECH_ON%I'd say he'd fit right in with the %companyname%...%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_100.png[/img]%monk% el monje da un paso al frente, con las manos juntas y la cabeza inclinada. La encarnación de un sermón, la postura de la buena moral, o de una moral equivocada. Se lleva aparte al domador.%SPEECH_ON%Los viejos dioses desaprobarían lo que has hecho aquí.%SPEECH_OFF%El domador se ríe y se apoya en la jaula, cruzándose de brazos con suficiencia. Afirma que en el sur consideran la esclavitud parte del orden natural. El monje continúa.%SPEECH_ON%Cierto, pero ni tú ni este salvaje pertenecen a esa forma de vida. Quieres esclavizarlo por ser de fuera. No comprende la relación, y eso lo hace especialmente grave e indebido. Mi consejo es que le des trabajo y que aprenda de ti. Hazte su amigo y tendrás un amigo para toda la vida-%SPEECH_OFF%Las manos del salvaje cautivo salen disparadas entre los barrotes y le hunden los dedos en los globos oculares. La cara se le desgarra como una hogaza de pan duro: un par de perchas por mandíbula, una lengua colgando como una serpiente arrancada de raíz. %monk% vomita con la cara empapada de sangre. %otherbrother% niega con la cabeza.%SPEECH_ON%Yo diría que encajaría de maravilla en %companyname%...%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\noble_vs_lowborn_event.nut
     // context: noble_vs_lowborn_event.o.create.::Legends.Screens.hook()._screen.Text
     {
         en = "[img]gfx/ui/events/event_64.png[/img]%nobleman% looks aghast. %they_noble% slowly lifts %their_noble% fork from the spit and %lowborn% immediately shovels the last bit of meat into %their_lowborn% mouth. The %noble_noble% gets up and heads your way. %They_noble% straightens before you, bumping %their_noble% chest into yours as you lock eyes. A few of the people put their hands on their pommels.%SPEECH_ON%{Siding with the lowborn, huh? I fancied you would, being lowborn yourself. Don't ever expect to become one of us. You're a sellsword for life. Remember that. | You expect to get a piece of land when all this is said and done, yeah? I hope you do, because then I'll come and knock and show you how nobles really treat one another.}%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_64.png[/img]%nobleman% se queda horrorizad%o_noble%. Retira despacio el tenedor del espetón y %lowborn% se mete de inmediato el último trozo de carne en la boca. %Art_noble% noble se levanta y se dirige hacia ti. Se planta erguid%o_noble% ante ti y choca su pecho contra el tuyo mientras se miran fijamente a los ojos. Algunos de los presentes llevan la mano al pomo.%SPEECH_ON%{Te pones del lado %del_lowborn% de baja cuna, ¿eh? Ya me imaginaba que lo harías, siendo tú también de baja cuna. Ni se te ocurra esperar llegar a ser uno de nosotros. Serás un mercenario de por vida. Recuérdalo. | Esperas que te den un pedazo de tierra cuando todo esto acabe, ¿no? Ojalá te lo den, porque entonces iré a llamar a tu puerta y te enseñaré cómo se tratan de verdad los nobles entre sí.}%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\spartan_should_eat_more_event.nut
     // context: spartan_should_eat_more_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img] You decide that the %person_spartan% has probably been through this before and decide to leave %them_spartan% be. A few moments later, you catch him walking and talking just fine. In fact, %they_spartan% gets around pretty well for a %person_spartan% who eats so lightly!"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img] Llegas a la conclusión de que %ese_spartan% %hombre_spartan% probablemente ya ha pasado por esto antes y decides dejar%lo_spartan% en paz. Unos momentos después, %lo_spartan% ves caminando y hablando sin ningún problema. De hecho, ¡se las arregla bastante bien para ser %un_spartan% %hombre_spartan% que come tan poco!"
     }
     // FILE: mod_legends\hooks\events\events\special\desertion_event.nut
     // context: desertion_event.o.create.s.Options.Text
     {
         en = "{I can hardly force any of them to remain with the company... | Bad news, indeed. | A momentary setback. | I can not let something like this happen again. | This will impact the bottom line.}"
-        es = ""
+        es = "{No puedo obligar a nadie a quedarse en la compañía... | Malas noticias, sin duda. | Un contratiempo pasajero. | No puedo permitir que algo así vuelva a suceder. | Esto se notará en las cuentas.}"
     }
     // FILE: mod_legends\hooks\events\events\supposed_witch_event.nut
     // context: supposed_witch_event.o.create.s.start._event.m.Dude.getBackground().m.RawDescription
     {
         en = "While visiting the local village you found %name% tied to a stake and set her free, now she fights with you and for her freedom"
-        es = ""
+        es = "Mientras visitabas una aldea encontraste a %name% atada a una estaca y la liberaste; ahora lucha a tu lado y por su libertad"
     }
     // FILE: mod_legends\hooks\events\events\wildman_causes_havoc_event.nut
     // context: wildman_causes_havoc_event.o.create.::Legends.Screens.hook()._screen.Text
     {
         en = "%townImage%Civilization is no place for a %person_berserker% like %wildman% and %they_berserker% quickly proves it.\n\nApparently, the damned %person_berserker% went crazy while in a shop and trashed the whole place. As the story goes, %they_berserker% just walked in and started taking things, not quite understanding the social norms of paying for goods. The shop owner then came after %them_berserker% with a broom, trying to shoo the %person_berserker% out of his store. Believing the broom a monster, the %person_berserker% proceeded to go completely crazy. Judging by the reports, it was quite the commotion, up to and including shite throwing.\n\nNow the shop owner is in your face demanding compensation for the damage done. Apparently he's wanting %compensation% crowns. Behind him, a few town militia stand with very watchful eyes."
-        es = ""
+        es = "%townImage%La civilización no es lugar para %un_berserker% salvaje como %wildman%, y no tarda en demostrarlo.\n\nPor lo visto, %art_berserker% maldit%o_berserker% salvaje se volvió loc%o_berserker% en una tienda y destrozó el local entero. Según cuentan, entró sin más y empezó a llevarse cosas, sin entender del todo esa norma social de pagar por los productos. El dueño de la tienda fue entonces tras %el_berserker% con una escoba, intentando echar%lo_berserker% de su tienda. Creyendo que la escoba era un monstruo, %art_berserker% salvaje perdió la cabeza por completo. A juzgar por los informes, se armó una buena, que llegó a incluir el lanzamiento de mierda.\n\nAhora el dueño de la tienda te planta cara exigiendo una compensación por los daños causados. Por lo visto, quiere %compensation% coronas. Detrás de él, unos cuantos milicianos del pueblo observan con mucha atención."
     }
     // context: wildman_causes_havoc_event.o.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_20.png[/img]Surveying the damage, you agree to compensate the businessman. But this isn't your fault, it's the wildling's. You dock %their_vandal% pay: for some time to come, the mercenary's earnings will be halved. %vandal% doesn't take this information lightly, and as %their_vandal% face starts to contort in anger, you question whether it was good idea to discipline such a volatile brute. %vandal% quickly reaches the limit of %their_vandal% restraint and jumps at you, fists eager to smash your face! You almost faint before rest of %companyname% manages to restrain %vandal%. This time compensation for damage caused by wildlings of %companyname% was paid both with crowns and blood of your men."
-        es = ""
+        es = "[img]gfx/ui/events/event_20.png[/img]Tras examinar los daños, aceptas compensar al comerciante. Pero la culpa no es tuya, sino de esa bestia salvaje. Le recortas la paga: durante un tiempo, lo que gane %art_vandal% mercenari%o_vandal% se reducirá a la mitad. %vandal% no se toma nada bien la noticia, y mientras su cara empieza a contraerse de ira, te preguntas si ha sido buena idea disciplinar a una bestia tan imprevisible. %vandal% no tarda en llegar al límite de su contención y se abalanza sobre ti, ¡con los puños deseando partirte la cara! Estás a punto de perder el sentido antes de que el resto de %companyname% logre reducir a %vandal%. Esta vez, la compensación por los daños que causan los salvajes de %companyname% se pagó tanto con coronas como con la sangre de tus hombres."
     }
     // FILE: mod_legends\hooks\events\events\witchhunter_ghoul_teeth_event.nut
     // context: witchhunter_ghoul_teeth_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]%witchhunter% the witch hunter comes to you with a vial of unknown liquid.%SPEECH_ON%Anti-poison.%SPEECH_OFF%%They_witchunter% explains. %They_witchunter% pops the cork off and gives you a smell. There's a strong scent of piss. %They_witchunter% nods.%SPEECH_ON%Aye, it's wretched, but you need the wretched to fight the wretched, and a goblin's poison is a real wretched matter to contend with. But this will help.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]%witchhunter%, que caza brujas, se acerca a ti con un vial de un líquido desconocido.%SPEECH_ON%Antiveneno.%SPEECH_OFF%Te lo explica. Saca el corcho y te lo da a oler. Huele fuertemente a orina. Asiente.%SPEECH_ON%Sí, es repugnante, pero hace falta lo repugnante para combatir lo repugnante, y el veneno de un goblin es un asunto de lo más repugnante. Pero esto ayudará.%SPEECH_OFF%"
     }
     // FILE: mod_legends\hooks\events\events\wound_gets_infected_event.nut
     // context: wound_gets_infected_event.o.create.s.Text
     {
         en = "[img]gfx/ui/events/event_34.png[/img]{You discover %woundedbrother% passed out in the grass and there's no mead or ale beside %them_injured% as a sort of coma culprit. Crouching down, you see that %their_injured% eyes are dimmed and %they_injured% does not respond to questions. %Their_injured %chest rises and falls to uneven breathing. You peel back the dressings over %their_injured% %wound% to reveal green, sickly flesh. | %woundedbrother% is laughing with the rest of the men when %they_injured% suddenly falls over with %their_injured% eyes going to the back of %their_injured% head. The rest of the men rush to %their_injured% aid.%SPEECH_ON%Sir, %their_injured% wound's beyond sore.%SPEECH_OFF%The flesh around %their_injured% %wound% has gotten pulpy, slathered with dead skin and the pulsing viridian of infections ready to be sloughed off. | %woundedbrother%'s %wound% has gotten infected. The flesh around the injury is black and that which has color is green, both very bad signs. | Infection is settling into %woundedbrother%'s %wound%. There's no saying if he'll survive or not, but either way %they_injured%'s going to be in bad shape for a time. | You come to find %woundedbrother% leaning against a tree. He's shaking and saliva is dropping from %their_injured% lips.%SPEECH_ON%I'm alright, sir. My %wound%'s just... a little infected. Give me time, I'll get better.%SPEECH_OFF%You purse your lips. Perhaps %they_injured%'ll get better on %their_injured% own, but %they_injured%'ll be hardly in fighting shape if %they_injured% goes without care. | %woundedbrother% is no longer in sound fighting shape. %Their_injured% wounds have gotten infected. Without immediate care, it may take some time for %them_injured% to get back into fighting shape. | %woundedbrother% stumbles into your tent. %They_injured% coughs into the crook of %their_injured% elbow and a stringy bit of saliva trails between it and %their_injured% lips.%SPEECH_ON%Ah shit, sorry sir. I'm uh, I think I'm a little sick.%SPEECH_OFF%Taking a look at %them_injured%, you surmise that %their_injured% wounds have gotten infected. %They_injured% may still be able to fight, but you probably shouldn't risk that until %they_injured% gets better. | While the company eats around a campfire, %woundedbrother% suddenly vomits. You see that there's sweat all over %their_injured% brow and %their_injured% eyes are a bit dazed. %otherbrother% shakes %their_other% head.%SPEECH_ON%Sir, %their_injured% wounds have gotten infected.%SPEECH_OFF%The wounded brother sails back into the grass, arms pawing the air.%SPEECH_ON%I'm fine, ya gits. I'll fight the lot of you.%SPEECH_OFF%%their_injured% balled fists pedal back and forth before %they_injured% slides into a deep sleep. Yeah, %they_injured%'s probably not gonna be battle ready for awhile. | Battles take a toll on men, and sometimes they survive wounds that come back to get them. %woundedbrother% is such a %person_injured% - infection from injuries has spread about %their_injured% body. He's very sick and should not fight unless absolutely necessary. | With each battle, a mercenary risks death. With each injury, %they_injured% risks infection. %woundedbrother% has received the latter and it just may preempt the former. %their_injured% wounds have become black and where they aren't black they are green. He's able to walk, but should probably be kept out of the frontlines until %they_injured% gets better. | A man may survive a battle with terrible wounds, but it only starts another battle against infection. %woundedbrother%'s injuries have gotten worse and may need time to heal. Unless absolutely necessary, %they_injured% should be kept out of the frontlines. | %woundedbrother%'s injuries have gotten worse, possibly infected. Some suggest maggots to help clear out the infection, while others hint at amputations and more drastic measures. As far as you're concerned, you simply need to give it time. That said, the mercenary should probably be kept out of the fights until %they_injured% gets better.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_34.png[/img]{Descubres a %woundedbrother% desmayad%o_injured% sobre la hierba, y no hay a su lado hidromiel ni cerveza que expliquen semejante sopor. Al agacharte, ves que tiene la mirada apagada y no responde a las preguntas. Su pecho sube y baja con una respiración irregular. Retiras las vendas de su %wound% y descubres una carne verdosa y enfermiza. | %woundedbrother% se está riendo con el resto de los hombres cuando de repente se desploma con los ojos en blanco. Los demás corren a socorrer%lo_injured%.%SPEECH_ON%Señor, esa herida ya no es un simple dolor.%SPEECH_OFF%La carne alrededor de su %wound% se ha vuelto pulposa, cubierta de piel muerta y del verde palpitante de las infecciones a punto de desprenderse. | A %woundedbrother% se le ha infectado su %wound%. La carne alrededor de la lesión está negra, y la que conserva algo de color está verde; ambas, muy malas señales. | La infección está arraigando en su %wound%. No hay forma de saber si %woundedbrother% sobrevivirá o no, pero en cualquier caso va a estar en mal estado durante un tiempo. | Encuentras a %woundedbrother% apoyad%o_injured% contra un árbol. Está temblando y le cae saliva de los labios.%SPEECH_ON%Estoy bien, señor. Es solo que mi %wound% se ha... infectado un poco. Dame tiempo y me pondré mejor.%SPEECH_OFF%Aprietas los labios. Quizá se recupere por sí mism%o_injured%, pero difícilmente estará en condiciones de luchar si no recibe cuidados. | %woundedbrother% ya no está en condiciones de luchar. Sus heridas se han infectado. Sin cuidados inmediatos, puede que tarde un tiempo en volver a estar en forma para el combate. | %woundedbrother% entra tambaleándose en tu tienda. Tose en el pliegue del codo y un hilillo de saliva queda colgando entre este y sus labios.%SPEECH_ON%Ah, mierda, perdón, señor. Creo que estoy, eh... un poco enferm%o_injured%.%SPEECH_OFF%Al examinar%lo_injured%, deduces que sus heridas se han infectado. Puede que aún sea capaz de luchar, pero probablemente no deberías arriesgarte hasta que mejore. | Mientras la compañía come alrededor de una fogata, %woundedbrother% vomita de repente. Ves que tiene la frente empapada de sudor y los ojos algo aturdidos. %otherbrother% niega con la cabeza.%SPEECH_ON%Señor, sus heridas se han infectado.%SPEECH_OFF%%Art_injured% herid%o_injured% se deja caer de espaldas sobre la hierba, manoteando el aire.%SPEECH_ON%Estoy bien, imbéciles. Puedo con todos ustedes.%SPEECH_OFF%Sus puños cerrados pedalean adelante y atrás antes de que caiga en un sueño profundo. Sí, probablemente no estará list%o_injured% para la batalla en un buen tiempo. | Las batallas pasan factura a los hombres, y a veces sobreviven a heridas que luego regresan para atormentarlos. %woundedbrother% es %un_injured% %hombre_injured% así: la infección de sus heridas se ha extendido por todo su cuerpo. Está muy enferm%o_injured% y no debería luchar a menos que sea absolutamente necesario. | Con cada batalla, un mercenario arriesga la muerte. Con cada herida, arriesga una infección. %woundedbrother% ha sufrido lo segundo, y puede que eso se adelante a lo primero. Sus heridas se han vuelto negras, y donde no están negras están verdes. Puede caminar, pero probablemente convenga mantener%lo_injured% fuera de primera línea hasta que mejore. | Un hombre puede sobrevivir a una batalla con heridas terribles, pero eso solo da comienzo a otra batalla contra la infección. Las heridas de %woundedbrother% han empeorado y puede que necesiten tiempo para sanar. A menos que sea absolutamente necesario, habría que mantener%lo_injured% fuera de primera línea. | Las heridas de %woundedbrother% han empeorado; puede que se hayan infectado. Algunos sugieren gusanos para ayudar a limpiar la infección, mientras que otros insinúan amputaciones y medidas más drásticas. Por lo que a ti respecta, simplemente hay que darle tiempo. Dicho esto, probablemente convenga mantener %al_injured% mercenari%o_injured% fuera de los combates hasta que mejore.}"
     }
     // FILE: mod_legends\hooks\items\accessory\special\arena_collar_item.nut
     // context: arena_collar_item.o.getTooltip.result.push().text
     {
         en = "Disables specific skills than can be used to scale the arena walls when worn."
-        es = ""
+        es = "Mientras se lleva puesto, desactiva ciertas habilidades que podrían usarse para escalar los muros de la arena."
     }
     // FILE: mod_legends\hooks\items\weapons\greenskins\goblin_crossbow.nut
     // context: goblin_crossbow.o.create.m.Description
     {
         en = "A large and heavy crossbow with menacing spikes in front. More like a minitature ballista, it shoots stakes with enough force to knock back a target hit. Deals +100 damage to vampires."
-        es = ""
+        es = "Una ballesta grande y pesada con púas amenazadoras al frente. Más bien una balista en miniatura, dispara estacas con fuerza suficiente para hacer retroceder al objetivo alcanzado. Inflige +100 de daño a los vampiros."
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_cleaver.nut
     // context: named_cleaver.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] Fatality Chance"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.EffectChanceOrBonus>%[/color] Fatality Chance"
-        es = ""
+        en = "[color=%positive%]+<named_cleaver_fatality_pct:int>%[/color] Fatality Chance"
+        es = "[color=%positive%]+<named_cleaver_fatality_pct>%[/color] de probabilidad de golpe fatal"
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_greatsword.nut
     // context: named_greatsword.o.create.m.Description
     {
         en = "This zweihander is a true masterpiece, with a blade that is both flexible yet extremely durable."
-        es = ""
+        es = "Este zweihander es una auténtica obra maestra, con una hoja a la vez flexible y extremadamente duradera."
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_sword.nut
     // context: named_sword.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] Chance to Riposte on Turn Start"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.EffectChanceOrBonus>%[/color] Chance to Riposte on Turn Start"
-        es = ""
+        en = "[color=%positive%]+<named_sword_riposte_pct:int>%[/color] Chance to Riposte on Turn Start"
+        es = "[color=%positive%]+<named_sword_riposte_pct>%[/color] de probabilidad de activar Contraataque al inicio del turno"
     }
     // FILE: mod_legends\hooks\retinue\followers\drill_sergeant_follower.nut
     // context: drill_sergeant_follower.o.create.m.Effects
     {
         en = "Makes your mercenaries gain 20% more experience at level 1, with 2% less at each further level"
-        es = ""
+        es = "Hace que tus mercenarios ganen un 20% más de experiencia en el nivel 1, y un 2% menos en cada nivel posterior"
     }
     // FILE: mod_legends\hooks\scenarios\world\raiders_scenario.nut
     // context: raiders_scenario.o.onSpawnAssets.bros[1].getBackground().m.RawDescription
     {
         en = "%name% was a boy when taken from a southern village and raised amongst the barbarians of the wastes. While he learned the language and culture, he never fit in and was a constant victim of cruel jokes and games. You are not sure if he has followed you to return home or to get away from his northern 'family'."
-        es = ""
+        es = "%name% era un niño cuando fue llevado de un pueblo del sur y criado entre los bárbaros de las tierras baldías. Aunque aprendió el idioma y la cultura, nunca encajó y fue víctima constante de bromas y juegos crueles. No estás seguro de si te ha seguido para volver a casa o para escapar de su 'familia' del norte."
     }
     // context: raiders_scenario.o.onSpawnAssets.bros[3].getBackground().m.RawDescription
     {
         en = "The man who put you on the path, you believe %name% may serve some greater role to your attaining immense treasures. You have seen northern gimps and one-armed men who would best him in combat, but his knowledge and intelligence may be sharper blades in good time."
-        es = ""
+        es = "Crees que %name%, el hombre que te puso en este camino, puede desempeñar un papel importante en tu búsqueda de inmensos tesoros. Has visto norteños tullidos y mancos que lo vencerían en combate, pero su conocimiento y su inteligencia pueden acabar siendo armas más afiladas con el tiempo."
     }
     // FILE: mod_legends\hooks\skills\actives\knock_out.nut
     // context: knock_out.o.getTooltip.ret.push().text
     {
         // text = "Has a [color=%positive%]100%[/color] chance to" + effects + " on a hit"
         mode = "pattern"
-        en = "Has a [color=%positive%]100%[/color] chance to<effects> on a hit"
-        es = ""
+        en = "Has a [color=%positive%]100%[/color] chance to<knock_out_effects:str> on a hit"
+        es = "Tiene un [color=%positive%]100%[/color] de probabilidad de <knock_out_effects:t> al impactar"
     }
     // FILE: mod_legends\hooks\skills\actives\perfect_focus.nut
     // context: perfect_focus.o.getTooltip.ret.text
     {
         en = "All skills cost [color=%positive%]50%[/color] less Action Points, rounded down"
-        es = ""
+        es = "Todas las habilidades cuestan un [color=%positive%]50%[/color] menos de Puntos de acción, redondeado hacia abajo"
     }
     // context: perfect_focus.o.getTooltip.ret.text
     {
         en = "All skills cost [color=%positive%]75%[/color] more fatigue"
-        es = ""
+        es = "Todas las habilidades cuestan un [color=%positive%]75%[/color] más de Fatiga"
     }
     // FILE: mod_legends\hooks\skills\actives\rupture.nut
     // context: rupture.o.getTooltip.tooltip.extend().text
     {
         // text = "Inflicts additional [color=%damage%]" + (this.getContainer().getActor().getCurrentProperties().IsSpecializedInPolearms ? 10 : 5) + "[/color] bleeding damage over time if not stopped by armor"
         mode = "pattern"
-        en = "Inflicts additional [color=%damage%]<10>[/color] bleeding damage over time if not stopped by armor"
-        es = ""
+        en = "Inflicts additional [color=%damage%]<rupture_bleed_dmg:int>[/color] bleeding damage over time if not stopped by armor"
+        es = "Inflige [color=%damage%]<rupture_bleed_dmg>[/color] de daño adicional por sangrado con el tiempo si la armadura no lo detiene"
     }
     // FILE: mod_legends\hooks\skills\actives\sling_stone_skill.nut
     // context: sling_stone_skill.o.getTooltip.ret.extend().text
     {
         en = "Has a [color=%positive%]100%[/color] chance to baffle a target on a hit to the body"
-        es = ""
+        es = "Tiene un [color=%positive%]100%[/color] de probabilidad de desconcertar al objetivo con un golpe en el cuerpo"
     }
     // FILE: mod_legends\hooks\skills\actives\stab.nut
     // context: stab.o.setItem.m.Description
     {
         en = "A swift stab aiming for the weak points between the armor."
-        es = ""
+        es = "Una puñalada rápida dirigida a los puntos débiles entre las piezas de la armadura."
     }
     // FILE: mod_legends\hooks\skills\actives\throw_axe.nut
     // context: throw_axe.o.getTooltip.tooltip.push().text
     {
         // text = "Has [color=%positive%]" + ammo + "[/color] axes left"
         mode = "pattern"
-        en = "Has [color=%positive%]<ammo>[/color] axes left"
-        es = ""
+        en = "Has [color=%positive%]<throw_axe_ammo:int>[/color] axes left"
+        es = "Quedan [color=%positive%]<throw_axe_ammo>[/color] hachas"
     }
     // context: throw_axe.o.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]No axes left[/color]"
-        es = ""
+        es = "[color=%negative%]No quedan hachas[/color]"
     }
     // FILE: mod_legends\hooks\skills\actives\throw_javelin.nut
     // context: throw_javelin.o.getTooltip.tooltip.push().text
     {
         // text = "Has [color=%positive%]" + ammo + "[/color] javelins left"
         mode = "pattern"
-        en = "Has [color=%positive%]<ammo>[/color] javelins left"
-        es = ""
+        en = "Has [color=%positive%]<throw_javelin_ammo:int>[/color] javelins left"
+        es = "Quedan [color=%positive%]<throw_javelin_ammo>[/color] jabalinas"
     }
     // context: throw_javelin.o.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]No javelins left[/color]"
-        es = ""
+        es = "[color=%negative%]No quedan jabalinas[/color]"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\barbarian_background.nut
     // context: barbarian_background.o.setGender.m.GoodEnding
     {
         en = "%name% the barbarian took all the coin she earned with the company and ventured north. With her money, she gathered a band of warriors and conquered so many tribes that, last you heard, she had been ordained 'queen of the north'."
-        es = ""
+        es = "%name%, la bárbara, tomó todo el oro que ganó con la compañía y se aventuró hacia el norte. Con su dinero, reunió a un grupo de guerreros y conquistó tantas tribus que, según lo último que supiste, había sido coronada como 'la reina en el Norte'."
     }
     // context: barbarian_background.o.setGender.m.BadEnding
     {
         en = "With things the way they were, %name% departed. Last you heard she was traveling north. Penniless with little to her name but an axe, and not looking anything like the natives or speaking their tongue, you figure the barbarian did not get far. Based upon what you've seen happen to her ilk, she's either been killed already or captured as a slave."
-        es = ""
+        es = "Tal como estaban las cosas, %name% se marchó. Lo último que oíste fue que viajaba hacia el norte. Sin un centavo, con poco más que un hacha a su nombre, sin parecerse en nada a los nativos ni hablar su idioma, supones que la bárbara no llegó lejos. Por lo que has visto que les pasa a los de su calaña, o ya la han matado o la han capturado como esclava."
     }
     // context: barbarian_background.o.onBuildDescription
     {
         en = "{%name% survived the battle between yourself and her own tribe of warriors. She offered herself to your company or to your sword. Impressed by her bravery, you chose to take her in. A foreign brute, she hardly speaks your native tongue and she is not well liked by the rest of the company. But if anything can bond two people it is fighting beside one another, killing when it counts, and drinking the night away at the tavern.}"
-        es = ""
+        es = "{%name% sobrevivió a la batalla entre tú y su propia tribu de guerreros. Se ofreció a tu compañía o a tu espada. Te impresionó su valentía y decidiste acogerla. Es una bruta extranjera que apenas habla tu lengua y no le cae muy bien al resto de la compañía. Pero si hay algo que une a dos personas es luchar codo con codo, matar cuando importa y pasarse la noche bebiendo en la taberna.}"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\beggar_background.nut
     // context: beggar_background.o.onBuildDescription
     {
         en = "{After losing her husband to a fire | After her husband's gambling addiction got the better of him | Her husband was framed for a crime he didn't commit, and having to pay the constable everything to keep herself out of the dungeons | A refugee and widow after her village was burned to the ground | Banished from her home after a violent struggle with her husband | A woman with few talents and no husband | After being released alone from a lord's dungeon where she spent countless years chained to a wall | After giving all her worldly possessions to an obscure cult that took her husband and promised salvation of her eternal soul | Married to a very intelligent man until a brigand knocked him over the head}, {%name% found herself on the streets, | %name% was forced onto the streets,} {having to beg for bread | depending on the goodwill of others | being beaten and resigned to her fate | spending what little coin she had to drink the days away | digging into the trash of others and scurrying away from lawmen | avoiding ruffians and thugs while she begged for crowns}. {While she seems earnest in becoming a mercenary, there is little doubt that all his time on the street, and her former marriage, have robbed %name% of her best years. | Years have passed and took a toll on her health by now. | Once a woman like %name% has spent a few days on the streets, much less a few years, even the very dangerous job of being a sellsword seems like the greenest of pastures. | Only the gods know what %name% has done to survive, but she is a frail woman standing before you now. | At the sight of you she rises with open arms to embrace you, claiming to know you well from years past and many a shared adventure, although your name escapes her at the moment.}"
-        es = ""
+        es = "{Tras perder a su marido en un incendio | Después de que la adicción al juego de su marido pudiera con él | Después de que acusaran falsamente a su marido de un crimen que no cometió y de tener que pagarle todo al alguacil para no acabar en las mazmorras | Refugiada y viuda después de que redujeran su aldea a cenizas | Desterrada de su hogar tras una pelea violenta con su marido | Mujer de pocos talentos y sin marido | Tras salir sola de la mazmorra de un señor, donde pasó incontables años encadenada a una pared | Tras entregar todos sus bienes terrenales a un oscuro culto que se llevó a su marido y le prometió la salvación de su alma eterna | Casada con un hombre muy inteligente hasta que un bandido le dio un golpe en la cabeza}, {%name% se vio en la calle, | %name% se vio obligada a vivir en la calle,} {teniendo que mendigar pan | dependiendo de la buena voluntad de los demás | recibiendo palizas y resignada a su destino | gastando las pocas monedas que tenía en pasarse los días bebiendo | hurgando en la basura ajena y escabulléndose de los agentes de la ley | esquivando a rufianes y matones mientras mendigaba coronas}. {Aunque parece decidida a hacerse mercenaria, no cabe duda de que todo su tiempo en la calle, y su antiguo matrimonio, le han robado a %name% sus mejores años. | Los años han ido pasando y a estas alturas ya han hecho mella en su salud. | Cuando una mujer como %name% ha pasado unos días en la calle, ya no digamos unos años, hasta el peligrosísimo oficio de mercenario parece el más verde de los prados. | Solo los dioses saben lo que %name% ha hecho para sobrevivir, pero ahora tienes delante a una mujer frágil. | Al verte, se levanta con los brazos abiertos para abrazarte, asegurando que te conoce bien de años atrás y de muchas aventuras compartidas, aunque en este momento no recuerda tu nombre.}"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\gladiator_background.nut
     // context: gladiator_background.o.onBuildDescription
     {
         en = "{The South is littered with slaves of all sorts, called the indebted for their debt to the Gilder. While most find themselves in the fields, a select few are taken to the fighting pits to battle it out. | While northerners do partake in combat tournaments, nothing gets close to the violence and gore of a southern gladiatorial pit. | In the South, rich and poor alike enjoy cheering on the gladiators of the fighting pits. | Southern gladiatorial pits are filled with indebted and voluntary killers alike. | A bloody house of combat and betting, a gladiatorial pit is the one place in the South one may find rich and poor crowded together.} {It was from these ranks %name% came. %They% rapidly grew through the ranks and managed to buy %their% way out of the pits and into whatever 'freedom' one could find after such a life. | A crowd-favorite, %name%'s time as a gladiator ended after a 'pardon' by %their% wealthy sponsors. But in early retirement %they% found %their% life unfulfilled. | Successful killers such as %name% can buy their way to freedom, though the bloodlust has yet to leave the woman. | %name% was involved in a 'diving' incident and received a year long ban from the pits. | But gladiators like %name% are not just popular with the public, but particularly with lusty folk . A raunchy tryst with a noble led to the fighter being spirited away under the cover of night lest %they% be mutilated. | A pit's most popular fighter is usually a blend of murderous handsomeness, and a woman such as %name% was only the former. Dispirited by the lack of fame %they% thought %they% had earned, %they% purchased %their% freedom and departed the blood sport.} {Gladiators usually cross from fighting pit to fighting pit, so a sturdy, well skilled fighter such as %name% is rare to find in the wild. Yet here %they% stands, albeit with enough scars to make a flagellant blush. | You've met many a warrior, but rarely one with the particular skillsets of a pit fighter such as %name%. All the clashing in the arenas has made %their% a clever warrior indeed, and also one with many a scar and injury to match %their% time there. | There's many pairings in this world, and a gladiator with an untouched body is not one of them. %name% is a skilled fighter, but %they% earned those experiences with %their% own blood and body. | An impressive gladiatorial resume such as the one %name% brings hints at a woman well versed in killing. The many scars, however, flatly state that %their% time in the pits came with an irreversible price of their own. | Gladiators such as %name% could be the most skilled fighters in all the land, but the fighting pits are full of games and are designed to bring harm to all who partake. The woman is a talented warrior, but %they% wears the scars and wounds of a career in the arena.}"
-        es = ""
+        es = "{El Sur está plagado de esclavos de toda clase, llamados endeudados por su deuda con el Dorado. Mientras la mayoría acaba en los campos, unos pocos elegidos son llevados a los fosos de combate para pelear a muerte. | Aunque los norteños participan en torneos de combate, nada se acerca a la violencia y la sangre de un foso de gladiadores del sur. | En el Sur, ricos y pobres por igual disfrutan animando a los gladiadores de los fosos de combate. | Los fosos de gladiadores del sur están llenos tanto de endeudados como de asesinos que están allí por voluntad propia. | Casa sangrienta de combates y apuestas, el foso de gladiadores es el único lugar del Sur donde ricos y pobres se apiñan juntos.} {De esas filas salió %name%. Ascendió con rapidez y logró comprar su salida de los fosos hacia la 'libertad' que uno pueda encontrar después de una vida así. | %name% era favorit%o% del público, y su etapa en la arena terminó con un 'indulto' de sus ricos patrocinadores. Pero, en su temprano retiro, sintió que su vida no %lo% llenaba. | Los asesinos de éxito como %name% pueden comprar su libertad, aunque la sed de sangre aún no ha abandonado a esa mujer. | %name% se vio envuelt%o% en un asunto de combates 'amañados' y le prohibieron pisar los fosos durante un año. | Pero los gladiadores como %name% no solo son populares entre el público, sino sobre todo entre la gente lujuriosa. Un encuentro subido de tono con un noble hizo que %lo% sacaran a escondidas al amparo de la noche para que no %lo% mutilaran. | El luchador más popular de un foso suele ser una mezcla de instinto asesino y buena planta, y una mujer como %name% solo tenía lo primero. Desanimad%o% por la falta de la fama que creía haberse ganado, compró su libertad y abandonó el deporte sangriento.} {Los gladiadores suelen ir de foso en foso, así que es raro encontrar por ahí a alguien tan robust%o% y hábil en la lucha como %name%. Y sin embargo aquí está, aunque con suficientes cicatrices para hacer sonrojar a un flagelante. | Has conocido a muchos guerreros, pero rara vez a uno con las aptitudes particulares de quien ha luchado en los fosos, como %name%. Tantos choques en las arenas %lo% han convertido en %un% guerrer%o% astut%o%, y también en un%o% con tantas cicatrices y heridas como tiempo pasó allí. | En este mundo hay muchas cosas que van de la mano, y un gladiador con el cuerpo intacto no es una de ellas. %name% lucha con destreza, pero se ganó esa experiencia con su propia sangre y su propio cuerpo. | Una trayectoria de gladiador tan impresionante como la que trae %name% apunta a una mujer muy versada en matar. Sus muchas cicatrices, sin embargo, dejan claro que su paso por los fosos tuvo un precio irreversible. | Gladiadores como %name% podrían ser los luchadores más hábiles de todo el país, pero los fosos de combate están llenos de trampas y pensados para dañar a todo el que participa. Esa mujer es una guerrera talentosa, pero lleva las cicatrices y las heridas de toda una carrera en la arena.}"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\hedge_knight_background.nut
     // context: hedge_knight_background.o.create.m.GoodEnding
     {
         en = "A %person% like %name% would always find a way. The hedge knight eventually, if not inevitably, left the company and set out on %their% own. Unlike many other mercenaries, %they% did not spend %their% crowns on land or ladders with which to climb the noble life. Instead, %they% bought %themselves% the finest war horses and the talents of armorers. The behemoth of a %person% rode from one jousting tournament to the next, winning them all with ease. %They%'s still at it to this day, and you think %they% won't stop until %they%'s dead. The hedge knight simply knows no other life."
-        es = ""
+        es = "%Un% %hombre% como %name% siempre encontraría la manera. Al final, como era inevitable, dejó la compañía y siguió su propio camino. A diferencia de muchos otros mercenarios, no gastó sus coronas en tierras ni en escaleras con las que trepar hasta la vida noble. En su lugar, se compró los mejores caballos de guerra y los servicios de los mejores armeros. Aquella mole de %hombre% cabalgó de un torneo de justas al siguiente y los ganó todos con facilidad. Todavía hoy sigue en ello, y crees que no parará hasta el día de su muerte. Sencillamente, no conoce otra vida."
     }
     // context: hedge_knight_background.o.create.m.BadEnding
     {
         en = "%name% the hedge knight eventually left the company. %They% traveled the lands, returning to %their% favorite past time of jousting, which was really a cover for %their% real favorite past time of lancing men off horses in a shower of splinters and glory. At some point, %they% was ordered to 'throw' a match against a pitiful and gangly prince to earn the nobleman some prestige. Instead, the hedge knight drove %their% lance through the %person%'s skull. Furious, the lord of the land ordered the hedge knight killed. They say over a hundred soldiers took to %their% home and only half returned alive."
-        es = ""
+        es = "%name% acabó dejando la compañía. Recorrió estas tierras y volvió a su pasatiempo favorito, las justas, que en realidad eran una tapadera para su verdadero pasatiempo favorito: derribar hombres de sus caballos a lanzazos entre una lluvia de astillas y gloria. En cierto momento, le ordenaron 'dejarse ganar' en un combate contra un príncipe lamentable y desgarbado para que el noble se ganara algo de prestigio. En cambio, le atravesó el cráneo con la lanza. Furioso, el señor de aquellas tierras ordenó su muerte. Dicen que más de cien soldados fueron a buscar%lo% a su casa y que solo la mitad regresó con vida."
     }
     // context: hedge_knight_background.o.onBuildDescription
     {
         en = "{Some people are born to be feared. Well over six feet tall, %name%'s stature alone is a threatening one. | %name%'s shadow casts over smaller men - and they seem to only further shrink when %they% walks by. | Standing amongst men like a bear in a suit of armor, %name% earns plenty of double-takes. | Years of brutal combat with %their% equally huge brothers left %name% a scarred and scary figure.} {The hedge knight has spent many seasons taking %their% prized horse to jousting tournaments. Unfortunately, a polearm crowned %their% mount, leaving %them% without a ride. | A mercenary in the company of %themselves%, the hedge knight wandered for years, doing battle for those who offered the most crowns. | When %they% cleaved five men with one swing, three of which were on %their% side, the hedge knight was banned from service in every army in the land. | Ordered to kill a lord's enemies, the hedge knight kicked in the door of a family and slaughtered them all with %their% bare hands. When the lord refused to pay, %name% killed %them%, too. | The hedge knight has spent many nights sleeping peacefully beneath a pale moon - and just as many days killing ruthlessly beneath a shining sun.} {Always on the hunt for more crowns, the company of sellswords seemed like a good fit. | Too terrifying to be employed for long, %name% seeks the company of men who will not piss themselves when %they% grabs a weapon. | Tired of killing jousters and lords, as well as women and children, %name% sees mercenary work as something of a vacation. | War has apparently gotten in the way of %name%'s jousting career. He seeks to amend that problem.}"
-        es = ""
+        es = "{Hay gente que nace para inspirar miedo. Con bastante más de seis pies de altura, la estatura de %name% ya resulta amenazante por sí sola. | La sombra de %name% se cierne sobre los hombres más bajos, y estos parecen encogerse aún más cuando pasa a su lado. | Como un oso con armadura entre los hombres, %name% hace que más de uno se gire a mirar dos veces. | Años de combates brutales junto a sus hermanos, igual de enormes, han dejado a %name% convertid%o% en una figura temible y llena de cicatrices.} {Pasó muchas temporadas llevando su preciado caballo a torneos de justas. Por desgracia, un arma de asta le partió la cabeza a su montura y %lo% dejó a pie. | Mercenari%o% sin más compañía que la suya propia, vagó durante años luchando para quien ofreciera más coronas. | Cuando partió a cinco hombres de un solo tajo, tres de ellos de su propio bando, le prohibieron servir en todos los ejércitos del país. | Cuando le ordenaron matar a los enemigos de un señor, derribó a patadas la puerta de una familia y los masacró a todos con sus propias manos. Cuando el señor se negó a pagar, %name% también lo mató. | Ha pasado muchas noches durmiendo en paz bajo una luna pálida, y otros tantos días matando sin piedad bajo un sol radiante.} {Siempre en busca de más coronas, una compañía de mercenarios parecía encajar bien. | Como da demasiado miedo para que nadie %lo% contrate mucho tiempo, %name% busca la compañía de hombres que no se meen encima cuando empuña un arma. | Cansad%o% de matar a justadores y señores, y también a mujeres y niños, %name% ve el trabajo de mercenario como una especie de vacaciones. | Al parecer, la guerra se ha interpuesto en la carrera de justas de %name%. Pretende ponerle remedio.}"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\houndmaster_background.nut
     // context: houndmaster_background.o.getTooltip.ret.push().text
     {
         en = "Wardogs unleashed by this character will start at confident morale."
-        es = ""
+        es = "Los perros de guerra que suelte este personaje empezarán con la moral en 'Confiado'."
     }
     // FILE: mod_legends\hooks\skills\backgrounds\hunter_background.nut
     // context: hunter_background.o.create.m.GoodEnding
     {
         en = "While the %companyname% continued on with great success, %name% the hunter eventually saw fit to leave it all behind. They returned to the forests and fields, hunting deer and small game. They rarely showed the grim reality of hunting humans, but you have to imagine they'd just rather stop doing it. As far as you know, they are doing well for themselves these days. They purchased a bit of land and helps guide nobles on pricy hunting trips."
-        es = ""
+        es = "Mientras %companyname% seguía cosechando grandes éxitos, %name% acabó por dejarlo todo atrás. Volvió a los bosques y los campos para cazar ciervos y piezas menores. Rara vez dejaba ver lo sombrío que era cazar humanos, pero te imaginas que, sencillamente, prefería dejar de hacerlo. Por lo que sabes, hoy en día le va bien. Compró un pedazo de tierra y hace de guía para nobles en costosas partidas de caza."
     }
     // context: hunter_background.o.create.m.BadEnding
     {
         en = "With the decline of the %companyname% readily obvious, %name% the hunter departed from the company and returned to game hunting. Unfortunately, a hunting trip with a nobleman went awry when the lord was gored through both cheeks by a boar. The hunter, feeling he'd be blamed, shot by the nobleman and his guard and fled through the forests on their own. They have not been seen since."
-        es = ""
+        es = "Con el declive de %companyname% ya bien evidente, %name% dejó la compañía y volvió a la caza de animales. Por desgracia, una partida de caza con un noble se torció cuando un jabalí le atravesó al señor ambas mejillas con los colmillos. Temiendo que le echaran la culpa, pasó como una exhalación junto al noble y su guardia y huyó a solas por los bosques. No se le ha vuelto a ver desde entonces."
     }
     // context: hunter_background.o.setGender.m.GoodEnding
     {
         en = "While the %companyname% continued on with great success, %name% the hunter eventually saw fit to leave it all behind. She returned to the forests and fields, hunting deer and small game. She rarely showed the grim reality of hunting humans, but you have to imagine she'd just rather stop doing it. As far as you know, she's doing well for herself these days. She purchased a bit of land and helps guide nobles on pricy hunting trips."
-        es = ""
+        es = "Mientras %companyname% seguía cosechando grandes éxitos, %name%, la cazadora, acabó por dejarlo todo atrás. Volvió a los bosques y los campos para cazar ciervos y piezas menores. Rara vez dejaba ver lo sombrío que era cazar humanos, pero te imaginas que, sencillamente, prefería dejar de hacerlo. Por lo que sabes, hoy en día le va bien. Compró un pedazo de tierra y hace de guía para nobles en costosas partidas de caza."
     }
     // context: hunter_background.o.setGender.m.BadEnding
     {
         en = "With the decline of the %companyname% readily obvious, %name% the hunter departed from the company and returned to game hunting. Unfortunately, a hunting trip with a nobleman went awry when the lord was gored through both cheeks by a boar. The hunter, feeling she'd be blamed, shot by the nobleman and his guard and fled through the forests on her own. She has not been seen since."
-        es = ""
+        es = "Con el declive de %companyname% ya bien evidente, %name%, la cazadora, dejó la compañía y volvió a la caza de animales. Por desgracia, una partida de caza con un noble se torció cuando un jabalí le atravesó al señor ambas mejillas con los colmillos. Temiendo que la culparan, pasó como una exhalación junto al noble y su guardia y huyó sola por los bosques. No se la ha vuelto a ver desde entonces."
     }
     // context: hunter_background.o.onBuildDescription
     {
         en = "{Without his father around, %name%'s mother taught %them% how to shoot a bow, and how to feed the rest of his family. | Born in the hinterlands of %randomtown%, %name% has spent much of %their% life stalking the beasts amongst the trees. | %name% once took a bet to shoot an apple off a pig's head. %They% missed. With a belly full of bacon, %they% became determined to never miss again - unless it meant more bacon, of course. | Early in %their% life, %name% liked to traipse about the forests. When a rabid fox attacked them, %they% learned to take a bow. When a devilish eagle clawed %their% face, %they% learned to shoot it.} {Once employed by local royalty, a disastrous boar hunt ended with a gored baron and all the blame - and blood - on %name%'s hands. | The hunter hid the thought well, but for the longest time %they% wondered what it would be like to hunt the ultimate game: man. | Sadly, a bad game of peasant-roulette forced the deer hunter into seeking other means of income. | Unfortunately, they are not nearly as good at cooking deer as  is at shooting them. A dinner consisting of undercooked meats poisoned his entire family. %their% desperation for a new life is understandable. | After an arduous trip to town to sell meats and leathers, %they% followed the call of mercenary work. | War drove the game out of the forests, and the hunt out of %name%. Now %they% seek another line of work. | When %their% wife fell ill, %they% could not heal her with hunted meat. Needing to earn crowns to pay for treatment, %they% took up the vocation of sellswords - or sellbows, as it were.} {Any outfit could use a deadeye such as this one. | Not entirely without faults, %name% is a professional bowman nonetheless. | A quick demonstration is offered: %name% shoots one arrow high into the sky, and with another %they% knock it out. Impressive. | %name% looks like %they% have something to prove - just make sure %they% do it at range. When first given a sword, %they% grabbed it at the wrong end. Yes, that end. | The hunter wields %their% bow like another limb, and shoots %their% arrows like a preacher does words.}"
-        es = ""
+        es = "{Sin un padre cerca, la madre de %name% le enseñó a tirar con arco y a alimentar al resto de la familia. | Nacid%o% en los confines de %randomtown%, %name% ha pasado buena parte de su vida acechando a las bestias entre los árboles. | %name% aceptó una vez la apuesta de acertarle a una manzana sobre la cabeza de un cerdo. Falló. Con la panza llena de tocino, se propuso no volver a fallar nunca, salvo que eso significara más tocino, claro. | De joven, a %name% le gustaba vagar por los bosques. Cuando un zorro rabioso %lo% atacó, aprendió a empuñar un arco. Cuando un águila endiablada le arañó la cara, aprendió a dispararlo.} {Al servicio de la realeza local, una desastrosa cacería de jabalíes terminó con un barón destripado y toda la culpa, y la sangre, en las manos de %name%. | Lo disimulaba bien, pero durante muchísimo tiempo se preguntó cómo sería cazar la presa definitiva: el hombre. | Por desgracia, una mala partida de 'ruleta campesina' %lo% obligó a buscar otras fuentes de ingresos. | Por desgracia, no se le da ni de lejos tan bien cocinar ciervos como abatirlos. Una cena de carne mal cocinada envenenó a toda su familia. Es comprensible su desesperación por empezar una vida nueva. | Tras un arduo viaje al pueblo para vender carnes y pieles, siguió la llamada del oficio de mercenario. | La guerra ahuyentó las presas de los bosques y le quitó a %name% las ganas de cazar. Ahora busca otro oficio. | Cuando su esposa enfermó, no pudo curarla con carne de caza. Como necesitaba ganar coronas para pagar el tratamiento, abrazó el oficio de las espadas a sueldo, o más bien de los arcos a sueldo.} {A cualquier grupo le vendría bien alguien con tan buena puntería. | No del todo libre de defectos, %name% es aun así %un% arquer%o% profesional. | %name% ofrece una rápida demostración: dispara una flecha bien alto hacia el cielo y la derriba con otra. Impresionante. | %name% parece tener algo que demostrar; solo asegúrate de que lo haga a distancia. La primera vez que le dieron una espada, la agarró por el lado equivocado. Sí, por ese lado. | Maneja el arco como si fuera una extremidad más, y dispara sus flechas como un predicador suelta palabras.}"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\nomad_background.nut
     // context: nomad_background.o.onBuildDescription
@@ -18531,7 +18532,7 @@ local pairs = [
     // context: legend_peaceful_trait.getTooltip.text
     {
         en = "[color=%positive%]-5[/color] Melee and Ranged Skill"
-        es = "[color=%positive%]-5[/color] de Habilidad cuerpo a cuerpo y a distancia"
+        es = "[color=%negative%]-5[/color] de Habilidad cuerpo a cuerpo y a distancia"
     }
     // context: legend_peaceful_trait.getTooltip.text
     {
