@@ -13,10 +13,10 @@ local pairs = [
     // context: ::Reforged.TacticalTooltip.getReachElement.format()
     {
         // return format("<span class='rf_tacticalTooltipReach'>%s Unaffected</span>", reachImg);
-        // DUDA: «Unaffected» se ve en el tooltip («No afectado»), pero el en lleva etiquetas <span> que un patrón no admite (toda pieza <...> tendría que ser captura); haría falta un gancho o un par literal por imagen
+        // El marcado HTML de alrededor (el <div> de getReach, los <span> y el elemento de visión) va en las dos capturas.
         mode = "pattern"
-        en = "<span class='rf_tacticalTooltipReach'><reachImg> Unaffected</span>"
-        es = ""
+        en = "<a:str>[img]gfx/ui/icons/rf_reach.png[/img] Unaffected<b:str>"
+        es = "<a>[img]gfx/ui/icons/rf_reach.png[/img] No afectado<b>"
     }
     // context: ::Reforged.TacticalTooltip.getReachElement.format()
     // en = "<span class='rf_tacticalTooltipReach'><reachImg> <reach> (<reachAtkImg> <reachAtk>, <reachDefImg> <reachDef>)</span>"  // solo marcado HTML, iconos y valores: no hay texto que traducir
@@ -7989,11 +7989,11 @@ local pairs = [
     }
     // context: contract.q.RF_getTooltip.RF_getTooltip.ret.text
     {
-        // DUDA: el plazo (getDaysRemainingText: «a long while», «another week or so»...) llega en inglés; con `:t` depende de que esos pares estén traducidos y la preposición cambia según el valor.
         // text = daysRemaining < 0 ? "Is likely no longer available" : "Will be available for " + ::Reforged.Text.getDaysRemainingText(daysRemaining)
+        // Los seis plazos de getDaysRemainingText tienen par («bastante tiempo», «un par de días más»...) y van sin preposición.
         mode = "pattern"
-        en = "Will be available for <::Reforged.Text.getDaysRemainingText(daysRemaining)>"
-        es = ""
+        en = "Will be available for <when:str>"
+        es = "Seguirá disponible <when:t>"
     }
     // context: contract.q.RF_getTooltip.RF_getTooltip.ret.image.::String.replace()
     // en = "<::String.replace(this.getUIDifficultySmall(), difficulty, rf_difficulty)>_tooltip.png"  // ruta de imagen, no se muestra
@@ -8020,19 +8020,19 @@ local pairs = [
     }
     // context: contract.q.RF_getTooltip.RF_getTooltip.str.format()
     {
-        // DUDA: el resto (strs[0], «500 crowns on completion»...) llega en inglés y solo lo cubre un patrón, no un par literal, así que `:t` no sirve; no sé cómo encadenarlo.
         // local str = format("%s %s", this.isNegotiated() ? "You negotiated this contract for" : "Offering", strs[0]);
+        // El pago («500 crowns in advance and 20 per head»...) lo traduce `:t` con los patrones de arriba y los de
+        // las combinaciones, a mano al final del corpus: translate() también prueba las reglas.
         mode = "pattern"
-        en = "You negotiated this contract for <strs[0]>"
-        es = ""
+        en = "You negotiated this contract for <pay:str>"
+        es = "Negociaste este contrato por <pay:t>"
     }
     // context: contract.q.RF_getTooltip.RF_getTooltip.str.format()
     {
-        // DUDA: el resto (strs[0], «500 crowns on completion»...) llega en inglés y solo lo cubre un patrón, no un par literal, así que `:t` no sirve; no sé cómo encadenarlo.
         // local str = format("%s %s", this.isNegotiated() ? "You negotiated this contract for" : "Offering", strs[0]);
         mode = "pattern"
-        en = "Offering <strs[0]>"
-        es = ""
+        en = "Offering <pay:str>"
+        es = "Se ofrecen <pay:t>"
     }
     // context: contract.q.RF_getTooltip.RF_getTooltip.::String.replace()
     // en = "crowns "  // cadena que busca String.replace dentro de otro texto, no se muestra sola
@@ -8053,20 +8053,20 @@ local pairs = [
     // FILE: mod_reforged\hooks\contracts\contracts\decisive_battle_contract.nut
     // context: decisive_battle_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Against %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(this.getHome()), this.m.WarcampTile) * ::World.getTime().SecondsPerDay),
         //  ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.WarcampTile)],
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
+        // Los días ya llegan en castellano (reforged.nut sustituye getDaysAndHalf) y la dirección es una palabra
+        // con par en el base («north-east» = «nordeste»); los enlaces van enteros como :tag.
         mode = "pattern"
-        en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(this.getHome()), this.m.WarcampTile)*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.WarcampTile)]> of here"
-        es = ""
+        en = "Against <faction:tag> about <days:str> <dir:word> of here"
+        es = "Contra <faction>, a unos <days> al <dir:t> de aquí"
     }
     // context: decisive_battle_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Against %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(this.getHome()), this.m.WarcampTile) * ::World.getTime().SecondsPerDay),
@@ -8074,47 +8074,17 @@ local pairs = [
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
         mode = "pattern"
-        en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(this.getHome()), this.m.WarcampTile)*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.WarcampTile)]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
-        es = ""
+        en = "Against <faction:tag> about <days:str> <dir:word> of <home:tag>"
+        es = "Contra <faction>, a unos <days> al <dir:t> de <home>"
     }
     // FILE: mod_reforged\hooks\contracts\contracts\deliver_item_contract.nut
     // context: deliver_item_contract.q.RF_getOriginText.RF_getOriginText
-    {
-        // DUDA: el resto es la frase de origen genérica (__original), que llega en inglés y solo la cubrirían patrones; `:t` no sirve.
-        // return "To " + __original();
-        mode = "pattern"
-        en = "To <__original()>"
-        es = ""
-    }
+    // en = "To <__original()>"  // lo rehace reforged.nut («Hasta » + la frase de origen genérica, ya en castellano); un patrón «To <x:str>» se comería cualquier frase que empiece por «To »
     // FILE: mod_reforged\hooks\contracts\contracts\discover_location_contract.nut
     // context: discover_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // DUDA: la distancia y la dirección llegan en inglés y el nombre de la región puede ir con enlace; no veo un patrón seguro.
-        // format("%s %s %s of %s around the region of %s",
-        //  this.m.Location.getName(),
-        //  ::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len() - 1, distance / 30.0 * (::Const.Strings.Distance.len() - 1))], // same equation as in the vanilla contract
-        //  ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())],
-        //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome()),
-        //  this.m.Flags.get("Region")
-        // )
-        mode = "pattern"
-        en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of here around the region of <this.m.Flags.get(Region)>"
-        es = ""
-    }
+    // en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of here around the region of <this.m.Flags.get(Region)>"  // lo cubren los pares a mano, uno por distancia (el nombre del lugar puede llevar espacios y la distancia también)
     // context: discover_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // DUDA: la distancia y la dirección llegan en inglés y el nombre de la región puede ir con enlace; no veo un patrón seguro.
-        // format("%s %s %s of %s around the region of %s",
-        //  this.m.Location.getName(),
-        //  ::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len() - 1, distance / 30.0 * (::Const.Strings.Distance.len() - 1))], // same equation as in the vanilla contract
-        //  ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())],
-        //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome()),
-        //  this.m.Flags.get("Region")
-        // )
-        mode = "pattern"
-        en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())> around the region of <this.m.Flags.get(Region)>"
-        es = ""
-    }
+    // en = "<this.m.Location.getName()> <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, distance/30.0*::Const.Strings.Distance.len()-1)]> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Location.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())> around the region of <this.m.Flags.get(Region)>"  // lo cubren los pares a mano, uno por distancia
     // FILE: mod_reforged\hooks\contracts\contracts\privateering_contract.nut
     // context: privateering_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
@@ -8126,7 +8096,6 @@ local pairs = [
     // FILE: mod_reforged\hooks\contracts\contracts\raid_caravan_contract.nut
     // context: raid_caravan_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y las direcciones llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Of %s that is going from %s about %s %s of %s to %s about %s %s from there",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart),
@@ -8137,13 +8106,13 @@ local pairs = [
         //  ::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(interceptStart.getTile(), interceptDest.getTile()) * ::World.getTime().SecondsPerDay),
         //  ::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]
         // )
+        // Días ya en castellano y direcciones con par en el base, como en la batalla decisiva.
         mode = "pattern"
-        en = "Of <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> that is going from <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), interceptStart.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(interceptStart.getTile())]> of here to <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptDest)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(interceptStart.getTile(), interceptDest.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]> from there"
-        es = ""
+        en = "Of <faction:tag> that is going from <from:tag> about <days1:str> <dir1:word> of here to <to:tag> about <days2:str> <dir2:word> from there"
+        es = "De <faction>, que va desde <from> (a unos <days1> al <dir1:t> de aquí) hasta <to> (a unos <days2> al <dir2:t> de allí)"
     }
     // context: raid_caravan_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y las direcciones llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Of %s that is going from %s about %s %s of %s to %s about %s %s from there",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("EnemyNobleHouse"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart),
@@ -8155,13 +8124,12 @@ local pairs = [
         //  ::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]
         // )
         mode = "pattern"
-        en = "Of <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(EnemyNobleHouse)))> that is going from <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptStart)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), interceptStart.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(interceptStart.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())> to <::Reforged.NestedTooltips.getNestedWorldEntityName(interceptDest)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(interceptStart.getTile(), interceptDest.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[interceptStart.getTile().getDirection8To(interceptDest.getTile())]> from there"
-        es = ""
+        en = "Of <faction:tag> that is going from <from:tag> about <days1:str> <dir1:word> of <home:tag> to <to:tag> about <days2:str> <dir2:word> from there"
+        es = "De <faction>, que va desde <from> (a unos <days1> al <dir1:t> de <home>) hasta <to> (a unos <days2> al <dir2:t> de allí)"
     }
     // FILE: mod_reforged\hooks\contracts\contracts\raze_attached_location_contract.nut
     // context: raze_attached_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("%s near %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement),
@@ -8169,13 +8137,13 @@ local pairs = [
         //  ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Destination.getTile())],
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
+        // Días ya en castellano y dirección con par en el base, como en la batalla decisiva.
         mode = "pattern"
-        en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination)> near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.m.Settlement.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Destination.getTile())]> of here"
-        es = ""
+        en = "<target:tag> near <town:tag> about <days:str> <dir:word> of here"
+        es = "<target> cerca de <town>, a unos <days> al <dir:t> de aquí"
     }
     // context: raze_attached_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("%s near %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement),
@@ -8184,8 +8152,8 @@ local pairs = [
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
         mode = "pattern"
-        en = "<::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Destination)> near <::Reforged.NestedTooltips.getNestedWorldEntityName(this.m.Settlement)> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.m.Settlement.getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.m.Destination.getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
-        es = ""
+        en = "<target:tag> near <town:tag> about <days:str> <dir:word> of <home:tag>"
+        es = "<target> cerca de <town>, a unos <days> al <dir:t> de <home>"
     }
     // FILE: mod_reforged\hooks\contracts\contracts\restore_location_contract.nut
     // context: restore_location_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
@@ -8227,7 +8195,6 @@ local pairs = [
     // FILE: mod_reforged\hooks\contracts\contracts\siege_fortification_contract.nut
     // context: siege_fortification_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Against %s at %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("RivalHouseID"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin()),
@@ -8235,13 +8202,13 @@ local pairs = [
         //  ::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.getOrigin().getTile())],
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
+        // Días ya en castellano y dirección con par en el base, como en la batalla decisiva.
         mode = "pattern"
-        en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(RivalHouseID)))> at <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin())> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.getOrigin().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.getOrigin().getTile())]> of here"
-        es = ""
+        en = "Against <faction:tag> at <place:tag> about <days:str> <dir:word> of here"
+        es = "Contra <faction> en <place>, a unos <days> al <dir:t> de aquí"
     }
     // context: siege_fortification_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: los días (getDaysAndHalf) y la dirección llegarían en inglés y no tienen par literal seguro para `:t`.
         // format("Against %s at %s about %s %s of %s",
         //  ::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get("RivalHouseID"))),
         //  ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin()),
@@ -8250,8 +8217,8 @@ local pairs = [
         //  ::MSU.isEqual(::World.State.getCurrentTown(), this.getHome()) ? "here" : ::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())
         // )
         mode = "pattern"
-        en = "Against <::Reforged.NestedTooltips.getNestedFactionName(::World.FactionManager.getFaction(this.m.Flags.get(RivalHouseID)))> at <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getOrigin())> about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.getHome().getTile(), this.getOrigin().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.getOrigin().getTile())]> of <::Reforged.NestedTooltips.getNestedWorldEntityName(this.getHome())>"
-        es = ""
+        en = "Against <faction:tag> at <place:tag> about <days:str> <dir:word> of <home:tag>"
+        es = "Contra <faction> en <place>, a unos <days> al <dir:t> de <home>"
     }
     // FILE: mod_reforged\hooks\crafting\blueprints\acid_flask_blueprint.nut
     // en = "<name:str> (x<n:int>)"
@@ -8487,11 +8454,11 @@ local pairs = [
     // en = "- [<skill.getName()>|<identifier>+<::IO.scriptFilenameByHash(skill.ClassNameHash)>,itemId:<itemID>,entityId:default]<suffix>\n"  // línea de enlace con el nombre de la habilidad; sin texto traducible
     // context: item.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
     {
-        // DUDA: «AP» y «Fatigue» van como valores con color (`str_tag`) cuyo texto habría que traducir, y la lista de habilidades que sigue lleva enlaces que `str` no atraviesa; no veo un patrón válido.
         // text = ::Reforged.Mod.Tooltips.parseString(format("Skills: (%s, %s)\n%s", ::MSU.Text.colorPositive("AP"), ::MSU.Text.colorNegative("Fatigue"), skillsString))
+        // Una :str al final se lleva el resto entero, enlaces incluidos (matchParts corta, no usa la expresión de :str).
         mode = "pattern"
-        en = "Skills: (<::MSU.Text.colorPositive(AP)>, <::MSU.Text.colorNegative(Fatigue)>)\n<skillsString>"
-        es = ""
+        en = "Skills: (<o1:tag>AP<c1:tag>, <o2:tag>Fatigue<c2:tag>)\n<skills:str>"
+        es = "Habilidades: (<o1>PA<c1>, <o2>Fatiga<c2>)\n<skills>"
     }
     // FILE: mod_reforged\hooks\items\misc\anatomist\hyena_potion_item.nut
     // context: hyena_potion_item.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
@@ -9523,11 +9490,12 @@ local pairs = [
     }
     // context: throw_golem_skill.q.getTooltip.getTooltip.ret.extend().text.format()
     {
-        // DUDA: el artículo y el nombre son dos capturas pegadas (no válido en el runtime); y el artículo inglés («a»/«an») sobra en castellano. No veo cómo convertirlo sin cambiar el `en`.
         // text = format("Will spawn %s%s adjacent to the target", ::Const.Strings.getArticle(::Const.Strings.EntityName[entityType]), ::Const.Strings.EntityName[entityType])
+        // El lanzador es un gólem de arena («Ifrit», así que «an»); la variante con «a» va a mano al final del corpus.
+        // El nombre va sin `:t`: «Ifrit» se traduce igual y `:t` toma eso por un fallo.
         mode = "pattern"
-        en = "Will spawn <::Const.Strings.getArticle(::Const.Strings.EntityName[entityType])><::Const.Strings.EntityName[entityType]> adjacent to the target"
-        es = ""
+        en = "Will spawn an <entity:str> adjacent to the target"
+        es = "Hace aparecer un <entity> adyacente al objetivo"
     }
     // context: throw_golem_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -9730,11 +9698,11 @@ local pairs = [
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><min + max/2></span> <span class='attributePredictionRange'>[<min> - <max>]</span></span>"  // HTML con cifras e icono; sin texto traducible
     // context: character_background.q.getProjectedAttributesHTML.getProjectedAttributesHTML.ret.::Reforged.Mod.Tooltips.parseString()
     {
-        // DUDA: el texto lleva etiquetas HTML `<div ...>` que el runtime tomaría por capturas mal formadas si el par pasa a patrón, y hay que capturar el nivel; no veo un patrón válido.
         // local ret = ::Reforged.Mod.Tooltips.parseString("<div class='attributePredictionHeader'>Projection of this character\'s [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] " + ::Const.XP.MaxLevelWithPerkpoints + " including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>");
+        // El <div> de apertura y el de cierre van en capturas: un patrón no admite etiquetas HTML literales.
         mode = "pattern"
-        en = "<div class='attributePredictionHeader'>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <::Const.XP.MaxLevelWithPerkpoints> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>"
-        es = ""
+        en = "<open:str>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] <n:int> including the effects of traits and [permanent injuries|Concept.InjuryPermanent].<close:str>"
+        es = "<open>Proyección de los [atributos|Concept.CharacterAttribute] [base|Concept.BaseAttribute] de este personaje al [nivel|Concept.Level] <n>, incluidos los efectos de los rasgos y las [lesiones permanentes|Concept.InjuryPermanent].<close>"
     }
     // context: character_background.q.getBaseAttributesTooltip.getBaseAttributesTooltip.formatString.format()
     // en = "<span class='attributePredictionItem'><img src='coui://<_img>'/> <span class='attributePredictionSingle'><baseValue></span> <span class='attributePredictionRange'>[<minValue> - <maxValue>]</span></span>"  // HTML con cifras e icono; sin texto traducible
@@ -10364,11 +10332,12 @@ local pairs = [
     }
     // context: flesh_golem_racial.q.getTooltip.getTooltip.ret.extend().text
     {
-        // DUDA: el extractor dejó la suma sin resolver; el texto real es «Moving costs <valor> [Action Points|Concept.ActionPoints] per tile» (el enlace ya procesado por parseString) y convertirlo exige cambiar el texto literal del `en`.
         // text = "Moving costs " + ::MSU.Text.colorizeValue(this.m.MovementAPCostModifier, {AddSign = true, InvertColor = true}) + ::Reforged.Mod.Tooltips.parseString(" [Action Points|Concept.ActionPoints] per tile")
+        // La coletilla llega ya en castellano y codificada por parseString (par a mano « [Action Points|...] per tile»):
+        // el enlace es una etiqueta de apertura y otra de cierre alrededor del texto visible.
         mode = "pattern"
-        en = "Moving costs <::MSU.Text.colorizeValue(this.m.MovementAPCostModifier, {AddSign=true, InvertColor=true}) + ::Reforged.Mod.Tooltips.parseString( [Action Points|Concept.ActionPoints] per tile)>"
-        es = ""
+        en = "Moving costs <v:val_tag> <o:tag>Puntos de acción<c:tag> por casilla"
+        es = "Moverse cuesta <v> <o>Puntos de acción<c> por casilla"
     }
     // FILE: mod_reforged\hooks\skills\racial\ghost_racial.nut
     // context: ghost_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
@@ -10525,13 +10494,7 @@ local pairs = [
         es = "Inmune a [$ $|Skill+rotation]"
     }
     // context: unhold_racial.q.onAdded.onAdded.m.Name
-    {
-        // DUDA: «Armored <x:str>» es un patrón goloso que casaría con cualquier nombre que empiece por «Armored », y el género del adjetivo («acorazado/a») depende del nombre que llegue.
-        // this.m.Name = "Armored " + this.m.Name;
-        mode = "pattern"
-        en = "Armored <this.m.Name>"
-        es = ""
-    }
+    // en = "Armored <this.m.Name>"  // m.Name es «Unhold» (create() del mismo enganche): solo da «Armored Unhold», que ya traduce base_es («Trol acorazado»)
     // context: unhold_racial.q.onTurnStart.onTurnStart.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + " had some of his bleeding wounds close");
@@ -13553,10 +13516,9 @@ local pairs = [
     // context: rf_old_swordmaster_scenario.::inherit().create.m.Description
     {
         // this.m.Description = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! " + ::MSU.Text.colorNegative("Read the text in the intro event for details on how this origin works!") +"\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to " + this.m.BrothersMax + " total characters and maximum " + this.m.BrothersMaxInCombat + " in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]";
-        // DUDA: la frase en rojo («Read the text in the intro event...») es una pista de una sola captura con el texto dentro, así que no se puede traducir con la regla de una captura por pista. Haría falta en = «...others! <open:tag>Read the text in the intro event for details on how this origin works!<close:tag>\n\n...» con <max:int> y <maxc:int>. Propuesta: «[p]¡Eres un maestro espadachín legendario, deseoso de transmitir tu destreza a otros! <open>¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!<close>\n\n[color=#bcad8c]Maestro:[/color] Al subir de nivel, cada recluta tiene una probabilidad de obtener gratis una ventaja de Espada.\n[color=#bcad8c]Solo espadas:[/color] Tu compañía solo puede usar espadas, pero obtiene bonificaciones especiales al usarlas. Se permiten armas a distancia y el estandarte.\n[color=#bcad8c]Selectos:[/color] Limitado a <max> personajes en total y un máximo de <maxc> en batalla.\n[color=#bcad8c]Sangre joven:[/color] No se pueden contratar trasfondos muy diestros en el cuerpo a cuerpo.\n[color=#bcad8c]Camino duro:[/color] La dificultad se dispara pronto y los trabajos que se ofrecen son más duros de lo habitual.\n[color=#bcad8c]Avatar:[/color] Si tu maestro espadachín muere, se acaba la campaña.[/p]».
         mode = "pattern"
-        en = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! <::MSU.Text.colorNegative(Read the text in the intro event for details on how this origin works!)>\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to <this.m.BrothersMax> total characters and maximum <this.m.BrothersMaxInCombat> in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]"
-        es = ""
+        en = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! <open:tag>Read the text in the intro event for details on how this origin works!<close:tag>\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to <max:int> total characters and maximum <maxc:int> in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]¡Eres un maestro espadachín legendario, deseoso de transmitir tu destreza a otros! <open>¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!<close>\n\n[color=#bcad8c]Maestro:[/color] Al subir de nivel, cada recluta tiene una probabilidad de obtener gratis una ventaja de Espada.\n[color=#bcad8c]Solo espadas:[/color] Tu compañía solo puede usar espadas, pero obtiene bonificaciones especiales al usarlas. Se permiten armas a distancia y el estandarte.\n[color=#bcad8c]Selectos:[/color] Limitado a <max> personajes en total y un máximo de <maxc> en batalla.\n[color=#bcad8c]Sangre joven:[/color] No se pueden contratar trasfondos muy diestros en el cuerpo a cuerpo.\n[color=#bcad8c]Camino duro:[/color] La dificultad se dispara pronto y los trabajos que se ofrecen son más duros de lo habitual.\n[color=#bcad8c]Avatar:[/color] Si tu maestro espadachín muere, se acaba la campaña.[/p]"
     }
     // context: rf_old_swordmaster_scenario.::inherit().MV_onWorldEntitySpawned.::isKindOf()
     // en = "<::isKindOf(_entity, , , location)&&!_entity.isLocationType(::Const.World.LocationType.Unique)>"  // condición de código mal extraída, no es texto
@@ -14365,36 +14327,19 @@ local pairs = [
     // context: rf_passing_step_skill.::inherit().getTooltip.damageTypeString
     // en = " an attack"  // trozo que solo se ve dentro de otra frase
     // context: rf_passing_step_skill.::inherit().getTooltip.damageTypeString
-    {
-        // local damageTypeString = this.m.RequiredDamageType == null ? " an attack" : " a " + ::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower() + " attack";
-        // DUDA: fragmento de format("Requires%s%s"), como el anterior
-        mode = "pattern"
-        en = " a <::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower()> attack"
-        es = ""
-    }
+    // en = " a <::Const.Damage.getDamageTypeName(this.m.RequiredDamageType).tolower()> attack"  // trozo de format("Requires%s%s"); lo cubren el par de abajo y los pares a mano
     // context: rf_passing_step_skill.::inherit().getTooltip.weaponTypeString.format()
-    {
-        // local weaponTypeString = this.m.RequiredWeaponType == null ? "" : format(" from a %s%s", this.m.RequireOffhandFree ? "double-gripped or two-handed" : "", " " + ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower());
-        // DUDA: fragmento de format("Requires%s%s"), como el anterior
-        mode = "pattern"
-        en = " from a double-gripped or two-handed <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"
-        es = ""
-    }
+    // en = " from a double-gripped or two-handed <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"  // trozo de format("Requires%s%s"); lo cubren el par de abajo y los pares a mano
     // context: rf_passing_step_skill.::inherit().getTooltip.weaponTypeString.format()
-    {
-        // local weaponTypeString = this.m.RequiredWeaponType == null ? "" : format(" from a %s%s", this.m.RequireOffhandFree ? "double-gripped or two-handed" : "", " " + ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower());
-        // DUDA: fragmento de format("Requires%s%s"), como el anterior
-        mode = "pattern"
-        en = " from a  <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"
-        es = ""
-    }
+    // en = " from a  <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType).tolower()>"  // trozo de format("Requires%s%s"); lo cubren los pares a mano
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative().format()
     {
         // text = ::MSU.Text.colorNegative(format("Requires%s%s", damageTypeString, weaponTypeString))
-        // DUDA: frase entera dentro del color y armada con format; el validador no admite <o:tag>Requires<x:str><c:tag>, y los tipos de daño y de arma llegan en inglés y en minúscula
+        // La frase entera con los valores de create() (Cutting, Sword, RequireOffhandFree). Las otras combinaciones
+        // (sin daño o sin arma, que ponen a null algunos enemigos y ventajas, o sin exigir la mano libre) van a mano.
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(RequiresdamageTypeStringweaponTypeString)>"
-        es = ""
+        en = "<o:tag>Requires a cutting attack from a double-gripped or two-handed sword<c:tag>"
+        es = "<o>Requiere un ataque cortante con una espada a dos manos o con agarre a dos manos<c>"
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
@@ -14777,10 +14722,9 @@ local pairs = [
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         // text = ::MSU.Text.colorNegative("Removes") + " all skills from the currently equipped sword and adds the " + ::Reforged.Mod.Tooltips.parseString(skillsString) + " skills"
-        // DUDA: «Removes» es palabra literal dentro del color; el validador no admite <o:tag>Removes<c:tag>. Propuesta: «<o>Retira<c> todas las habilidades de la espada equipada y añade las habilidades <skills>»
         mode = "pattern"
-        en = "<::MSU.Text.colorNegative(Removes)> all skills from the currently equipped sword and adds the <::Reforged.Mod.Tooltips.parseString(skillsString)> skills"
-        es = ""
+        en = "<o:tag>Removes<c:tag> all skills from the currently equipped sword and adds the <skills:str> skills"
+        es = "<o>Retira<c> todas las habilidades de la espada equipada y añade las habilidades <skills>"
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16349,10 +16293,10 @@ local pairs = [
     // context: perk_rf_deep_cuts.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("The next " + ::MSU.Text.colorDamage("cutting") + " attack(s) this turn against " + ::MSU.Text.colorNegative(e.getName()) + " have a " + ::MSU.Text.colorizeMultWithText(this.m.ThresholdToInflictInjuryMult, {Text = ["higher", "lower"]}) + " [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]")
-        // DUDA: «cutting» es palabra literal dentro del color y la tercera pista es colorizeMultWithText con «higher»/«lower» en inglés; el validador no deja convertirlas. Propuesta: «Los siguientes ataques <o>cortantes<c> de este turno contra <name> tienen un [umbral|Concept.InjuryThreshold] un <v> más alto/bajo para causar [lesiones|Concept.InjuryTemporary]»
+        // colorizeMultWithText pone «higher» o «lower» fuera del color; la variante con «lower» va a mano al final del corpus.
         mode = "pattern"
-        en = "The next <::MSU.Text.colorDamage(cutting)> attack(s) this turn against <::MSU.Text.colorNegative(e.getName())> have a <::MSU.Text.colorizeMultWithText(this.m.ThresholdToInflictInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]"
-        es = ""
+        en = "The next <o:tag>cutting<c:tag> attack(s) this turn against <name:str_tag> have a <v:val_tag> higher [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]"
+        es = "Los siguientes ataques <o>cortantes<c> de este turno contra <name> tienen un [umbral|Concept.InjuryThreshold] un <v> más alto para causar [lesiones|Concept.InjuryTemporary]"
     }
     // context: perk_rf_deep_cuts.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16657,21 +16601,9 @@ local pairs = [
         es = "¡Este personaje no desaprovecha ninguna ocasión de arrancar un arma del cadáver de un enemigo para lanzarla contra otro!"
     }
     // context: perk_rf_opportunist.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(format("The next %i %s attack(s) during this battle have their [Action Point|Concept.ActionPoints] costs %s. This effect expires in %s [turn(s)|Concept.Turn]", this.m.AttacksRemaining, weaponTypeName, ::MSU.Text.colorPositive("halved"), ::MSU.Text.colorNegative(this.m.TurnsRemaining)))
-        // DUDA: «halved» es palabra literal dentro del color (el validador no admite <o:tag>halved<c:tag>) y weaponTypeName llega en inglés. Propuesta: «Los siguientes <n> ataque(s) de <type:t> en este combate tienen su coste en [Puntos de acción|Concept.ActionPoints] <o>reducido a la mitad<c>. Este efecto expira en <t> [turno(s)|Concept.Turn]»
-        mode = "pattern"
-        en = "The next <this.m.AttacksRemaining> <weaponTypeName> attack(s) during this battle have their [Action Point|Concept.ActionPoints] costs <::MSU.Text.colorPositive(halved)>. This effect expires in <::MSU.Text.colorNegative(this.m.TurnsRemaining)> [turn(s)|Concept.Turn]"
-        es = ""
-    }
+    // en = "The next <this.m.AttacksRemaining> <weaponTypeName> attack(s) during this battle have their [Action Point|Concept.ActionPoints] costs <::MSU.Text.colorPositive(halved)>. This effect expires in <::MSU.Text.colorNegative(this.m.TurnsRemaining)> [turn(s)|Concept.Turn]"  // weaponTypeName es siempre «Throwing Weapon»; lo cubre el par a mano con ese texto
     // context: perk_rf_opportunist.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(format("The next %s attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs %s [Action Points|Concept.ActionPoints] and builds %s [Fatigue|Concept.Fatigue]", weaponTypeName, ::MSU.Text.colorPositive("no"), ::MSU.Text.colorizeMultWithText(this.m.FatigueCostMult, {InvertColor = true})))
-        // DUDA: «no» es palabra literal dentro del color y la última pista es colorizeMultWithText («more»/«less» en inglés); no se puede convertir. Propuesta: «El siguiente ataque de <type:t> antes de [esperar|Concept.Wait] o terminar el [turno|Concept.Turn] no cuesta [Puntos de acción|Concept.ActionPoints] y acumula un <v> más/menos de [Fatiga|Concept.Fatigue]»
-        mode = "pattern"
-        en = "The next <weaponTypeName> attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs <::MSU.Text.colorPositive(no)> [Action Points|Concept.ActionPoints] and builds <::MSU.Text.colorizeMultWithText(this.m.FatigueCostMult, {InvertColor=true})> [Fatigue|Concept.Fatigue]"
-        es = ""
-    }
+    // en = "The next <weaponTypeName> attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs <::MSU.Text.colorPositive(no)> [Action Points|Concept.ActionPoints] and builds <::MSU.Text.colorizeMultWithText(this.m.FatigueCostMult, {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // weaponTypeName es siempre «Throwing Weapon»; lo cubren los pares a mano (more y less)
     // context: perk_rf_opportunist.::inherit().onQueryTileTooltip._tooltip.push().text
     {
         // text = "Can be used for " + ::MSU.Text.colorPositive(this.getName())
@@ -16710,13 +16642,7 @@ local pairs = [
         es = "al atacar"
     }
     // context: perk_rf_phalanx.::inherit().getTooltip.damageTypeString
-    {
-        // local damageTypeString = requiredDamageType == null ? "attacking" : "attacking with a " + ::Const.Damage.getDamageTypeName(requiredDamageType).tolower() + " attack";
-        // DUDA: fragmento que entra por <dts:t> en el par siguiente; el tipo de daño llega en inglés y en minúscula («cutting») y no hay pares para esas formas. Propuesta: «al atacar con un ataque <type:t>» si se añaden pares en minúscula
-        mode = "pattern"
-        en = "attacking with a <::Const.Damage.getDamageTypeName(requiredDamageType).tolower()> attack"
-        es = ""
-    }
+    // en = "attacking with a <::Const.Damage.getDamageTypeName(requiredDamageType).tolower()> attack"  // trozo que entra por <dts:t> en el par siguiente; lo cubren los pares a mano, uno por tipo de daño
     // context: perk_rf_phalanx.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorizeValue(reachModifier, {AddSign = true}) + " [Reach|Concept.Reach] when defending or " + damageTypeString)
@@ -16752,13 +16678,7 @@ local pairs = [
         es = "Potencial realizado"
     }
     // context: perk_rf_promised_potential.::inherit().onUpdateLevel
-    {
-        // actor.getBackground().m.Description += " Once a dreg of society, with your help, " + actor.getNameOnly() + " has grown into a full-fledged mercenary.";
-        // DUDA: fragmento que se añade al final de la descripción del trasfondo; Rosetta ve la descripción entera, que no tiene par propio. Propuesta: « Antes era la escoria de la sociedad; con tu ayuda, <name> se ha convertido en un mercenario hecho y derecho.»
-        mode = "pattern"
-        en = " Once a dreg of society, with your help, <actor.getNameOnly()> has grown into a full-fledged mercenary."
-        es = ""
-    }
+    // en = " Once a dreg of society, with your help, <actor.getNameOnly()> has grown into a full-fledged mercenary."  // se suma a la descripción del trasfondo; lo cubre el par a mano con la descripción delante
     // FILE: scripts\skills\perks\perk_rf_rebuke.nut
     // context: perk_rf_rebuke.::inherit().create.m.Description
     {
@@ -16809,21 +16729,9 @@ local pairs = [
         es = "¡Las muertes más brutales te revitalizan!"
     }
     // context: perk_rf_sanguinary.::inherit().getTooltip.weaponString
-    {
-        // local weaponString = this.m.RequiredWeaponType == null ? "" : " from a " + ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType);
-        // DUDA: fragmento de la frase siguiente; el tipo de arma llega en inglés y su género no se conoce de antemano. Propuesta: « con un arma de tipo <type:t>»
-        mode = "pattern"
-        en = " from a <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType)>"
-        es = ""
-    }
+    // en = " from a <::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType)>"  // trozo de la frase siguiente; lo cubren los pares a mano
     // context: perk_rf_sanguinary.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(format("The next %i%s attack(s) during your [turn|Concept.Turn]%s will recover %s [Action Points|Concept.ActionPoints] if they cause a fatality", this.m.UsesRemaining, attackString, weaponString, ::MSU.Text.colorPositive(this.m.RestoredActionPoints)))
-        // DUDA: attackString (« Cutting», con espacio delante) y weaponString llegan en inglés y no tienen pares que admitan <x:t>. Propuesta: «Los siguientes <n> ataque(s)<as:t> durante tu [turno|Concept.Turn]<ws:t> recuperan <ap> [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal»
-        mode = "pattern"
-        en = "The next <this.m.UsesRemaining><attackString> attack(s) during your [turn|Concept.Turn]<weaponString> will recover <::MSU.Text.colorPositive(this.m.RestoredActionPoints)> [Action Points|Concept.ActionPoints] if they cause a fatality"
-        es = ""
-    }
+    // en = "The next <this.m.UsesRemaining><attackString> attack(s) during your [turn|Concept.Turn]<weaponString> will recover <::MSU.Text.colorPositive(this.m.RestoredActionPoints)> [Action Points|Concept.ActionPoints] if they cause a fatality"  // lo cubren los pares a mano, uno por combinación de los valores de create() (Cutting, Cleaver) y null
     // FILE: scripts\skills\perks\perk_rf_second_wind.nut
     // context: perk_rf_second_wind.::inherit().create.m.Description
     {
@@ -16946,13 +16854,8 @@ local pairs = [
         es = "Este personaje ha encontrado un hueco en la armadura del objetivo y puede asestar rápidamente varias puñaladas mortales."
     }
     // context: perk_rf_swift_stabs.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString(format("[Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i", damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor = true, AddSign = true}), this.m.ActionPointCostMin))
-        // DUDA: el extractor dejó la llamada format() entera como una sola pista, así que no queda texto que conservar; además la cadena original tiene 5 %s y solo 4 argumentos. Hace falta escribir el patrón a mano desde la fuente
-        mode = "pattern"
-        en = "<format([Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i, damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor=true, AddSign=true}), this.m.ActionPointCostMin)>"
-        es = ""
-    }
+    // text = ::Reforged.Mod.Tooltips.parseString(format("[Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i", damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor = true, AddSign = true}), this.m.ActionPointCostMin))
+    // en = "<format([Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i, damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor=true, AddSign=true}), this.m.ActionPointCostMin)>"  // nunca llega a pantalla: format() con cinco huecos y cuatro argumentos lanza «not enough paramters» en Reforged 0.9.3; si lo arreglan, el extractor dará la frase nueva
     // context: perk_rf_swift_stabs.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon killing the target, switching targets, missing an attack, using any non-attack skill, swapping your weapon, or [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
@@ -17637,6 +17540,184 @@ local pairs = [
         mode = "pattern"
         en = "<v:val_tag> less [Resolve|Concept.Bravery] during battle"
         es = "<v> menos de [Resolución|Concept.Bravery] durante el combate"
+    }
+    // FILE: (a mano) frases que Reforged monta a trozos; Rosetta ve la frase entera
+    // hooks/contracts/contract.nut, RF_getTooltip: el pago que entra por <pay:t> en «Offering» y «You negotiated
+    // this contract for»; strs[1..] pierden «crowns ». Las de un solo concepto son pares extraídos.
+    {
+        mode = "pattern"
+        en = "<a:int> crowns in advance and <c:int> on completion"
+        es = "<a> coronas por adelantado y <c> al completarlo"
+    }
+    {
+        mode = "pattern"
+        en = "<a:int> crowns in advance and <p:int> per head"
+        es = "<a> coronas por adelantado y <p> por cabeza"
+    }
+    {
+        mode = "pattern"
+        en = "<c:int> crowns on completion and <p:int> per head"
+        es = "<c> coronas al completarlo y <p> por cabeza"
+    }
+    {
+        mode = "pattern"
+        en = "<a:int> crowns in advance, <c:int> on completion and <p:int> per head"
+        es = "<a> coronas por adelantado, <c> al completarlo y <p> por cabeza"
+    }
+    // hooks/contracts/contracts/discover_location_contract.nut, RF_getOriginText: una por cada valor de
+    // Const.Strings.Distance. El nombre del lugar y la distancia pueden llevar espacios, así que la distancia va
+    // literal; la región va tal cual llega (Flags "Region").
+    {
+        mode = "pattern"
+        en = "<loc:str> close by <dir:word> of here around the region of <region:str>"
+        es = "<loc>, muy cerca al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> close by <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, muy cerca al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> not far <dir:word> of here around the region of <region:str>"
+        es = "<loc>, no muy lejos al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> not far <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, no muy lejos al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> some way <dir:word> of here around the region of <region:str>"
+        es = "<loc>, a cierta distancia al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> some way <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, a cierta distancia al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> a long way <dir:word> of here around the region of <region:str>"
+        es = "<loc>, a una buena distancia al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> a long way <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, a una buena distancia al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> far <dir:word> of here around the region of <region:str>"
+        es = "<loc>, lejos al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> far <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, lejos al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> far away <dir:word> of here around the region of <region:str>"
+        es = "<loc>, muy lejos al <dir:t> de aquí, alrededor de la región de <region>"
+    }
+    {
+        mode = "pattern"
+        en = "<loc:str> far away <dir:word> of <home:tag> around the region of <region:str>"
+        es = "<loc>, muy lejos al <dir:t> de <home>, alrededor de la región de <region>"
+    }
+    // hooks/skills/actives/throw_golem_skill.nut: getArticle() da «a» o «an»; el par extraído lleva «an»
+    {
+        mode = "pattern"
+        en = "Will spawn a <entity:str> adjacent to the target"
+        es = "Hace aparecer un <entity> adyacente al objetivo"
+    }
+    // scripts/skills/actives/rf_passing_step_skill.nut: format("Requires%s%s") con las otras combinaciones de
+    // RequiredDamageType, RequiredWeaponType y RequireOffhandFree (sin ella, format deja dos espacios)
+    {
+        mode = "pattern"
+        en = "<o:tag>Requires a cutting attack from a  sword<c:tag>"
+        es = "<o>Requiere un ataque cortante con una espada<c>"
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Requires a cutting attack<c:tag>"
+        es = "<o>Requiere un ataque cortante<c>"
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Requires an attack from a double-gripped or two-handed sword<c:tag>"
+        es = "<o>Requiere un ataque con una espada a dos manos o con agarre a dos manos<c>"
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Requires an attack from a  sword<c:tag>"
+        es = "<o>Requiere un ataque con una espada<c>"
+    }
+    // scripts/skills/perks/perk_rf_deep_cuts.nut: la variante con «lower» de colorizeMultWithText
+    {
+        mode = "pattern"
+        en = "The next <o:tag>cutting<c:tag> attack(s) this turn against <name:str_tag> have a <v:val_tag> lower [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]"
+        es = "Los siguientes ataques <o>cortantes<c> de este turno contra <name> tienen un [umbral|Concept.InjuryThreshold] un <v> más bajo para causar [lesiones|Concept.InjuryTemporary]"
+    }
+    // scripts/skills/perks/perk_rf_opportunist.nut: weaponTypeName es getWeaponTypeName(Throwing), «Throwing Weapon»
+    {
+        mode = "pattern"
+        en = "The next <n:int> Throwing Weapon attack(s) during this battle have their [Action Point|Concept.ActionPoints] costs <o:tag>halved<c:tag>. This effect expires in <t:int_tag> [turn(s)|Concept.Turn]"
+        es = "Los siguientes <n> ataque(s) de arma arrojadiza en este combate tienen su coste en [Puntos de acción|Concept.ActionPoints] <o>reducido a la mitad<c>. Este efecto expira en <t> [turno(s)|Concept.Turn]"
+    }
+    {
+        mode = "pattern"
+        en = "The next Throwing Weapon attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs <o:tag>no<c:tag> [Action Points|Concept.ActionPoints] and builds <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "El siguiente ataque de arma arrojadiza antes de [esperar|Concept.Wait] o terminar el [turno|Concept.Turn] <o>no<c> cuesta [Puntos de acción|Concept.ActionPoints] y acumula un <v> más de [Fatiga|Concept.Fatigue]"
+    }
+    {
+        mode = "pattern"
+        en = "The next Throwing Weapon attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs <o:tag>no<c:tag> [Action Points|Concept.ActionPoints] and builds <v:val_tag> less [Fatigue|Concept.Fatigue]"
+        es = "El siguiente ataque de arma arrojadiza antes de [esperar|Concept.Wait] o terminar el [turno|Concept.Turn] <o>no<c> cuesta [Puntos de acción|Concept.ActionPoints] y acumula un <v> menos de [Fatiga|Concept.Fatigue]"
+    }
+    // scripts/skills/perks/perk_rf_phalanx.nut: damageTypeString, que entra por <dts:t>, uno por tipo de daño
+    {
+        en = "attacking with a piercing attack"
+        es = "al atacar con un ataque perforante"
+    }
+    {
+        en = "attacking with a cutting attack"
+        es = "al atacar con un ataque cortante"
+    }
+    {
+        en = "attacking with a blunt attack"
+        es = "al atacar con un ataque contundente"
+    }
+    // scripts/skills/perks/perk_rf_sanguinary.nut: attackString (« Cutting») y weaponString (« from a Cleaver»),
+    // con los valores de create() o a null
+    {
+        mode = "pattern"
+        en = "The next <n:int> Cutting attack(s) during your [turn|Concept.Turn] from a Cleaver will recover <ap:val_tag> [Action Points|Concept.ActionPoints] if they cause a fatality"
+        es = "Los siguientes <n> ataque(s) cortante(s) durante tu [turno|Concept.Turn] con una cuchilla recuperan <ap> [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal"
+    }
+    {
+        mode = "pattern"
+        en = "The next <n:int> Cutting attack(s) during your [turn|Concept.Turn] will recover <ap:val_tag> [Action Points|Concept.ActionPoints] if they cause a fatality"
+        es = "Los siguientes <n> ataque(s) cortante(s) durante tu [turno|Concept.Turn] recuperan <ap> [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal"
+    }
+    {
+        mode = "pattern"
+        en = "The next <n:int> attack(s) during your [turn|Concept.Turn] from a Cleaver will recover <ap:val_tag> [Action Points|Concept.ActionPoints] if they cause a fatality"
+        es = "Los siguientes <n> ataque(s) durante tu [turno|Concept.Turn] con una cuchilla recuperan <ap> [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal"
+    }
+    {
+        mode = "pattern"
+        en = "The next <n:int> attack(s) during your [turn|Concept.Turn] will recover <ap:val_tag> [Action Points|Concept.ActionPoints] if they cause a fatality"
+        es = "Los siguientes <n> ataque(s) durante tu [turno|Concept.Turn] recuperan <ap> [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal"
+    }
+    // scripts/skills/perks/perk_rf_promised_potential.nut: onUpdateLevel suma la frase a m.Description del trasfondo,
+    // que ya está en castellano (la plantilla se traduce al construirla); por eso la descripción va sin `:t`
+    {
+        mode = "pattern"
+        en = "<desc:str> Once a dreg of society, with your help, <name:str> has grown into a full-fledged mercenary."
+        es = "<desc> Antes era la escoria de la sociedad; con tu ayuda, <name> se ha convertido en un mercenario hecho y derecho."
     }
 ]
 ::Rosetta.add(rosetta, pairs);

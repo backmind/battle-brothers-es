@@ -10,7 +10,9 @@
 //   ventajas vanilla, pasa cada trozo por el envoltorio de Rosetta;
 // - con Reforged, "Reach Advantage" es el concepto y no la ventaja del base;
 // - las descripciones de origen con la línea de Reforged y las coletillas de
-//   tooltips (pelaje de lobo huargo, handgonne) salen enteras.
+//   tooltips (pelaje de lobo huargo, handgonne) salen enteras;
+// - las frases que Reforged monta a trozos (orígenes y pagos de contrato,
+//   requisitos con tipo de arma o de daño, HTML alrededor) casan con sus patrones.
 //
 // Lo que no prueba: el orden de las colas en el juego, los hookTree de
 // dynamic_perks.nut (necesitan Modern Hooks) ni reforged_es.js.
@@ -170,6 +172,76 @@ foreach (en, es in amap.strs) {
     comprueba("origen con la línea de Reforged: " + en.slice(0, 40), ::Rosetta.translate(en), es);
 }
 comprueba("descripciones de origen con la línea de Reforged", n, 4);
+// Frases que Reforged monta a trozos y que el corpus traduce con patrones
+// escritos desde la fuente (las dudas técnicas del 29/10).
+local t = @(_s) ::Rosetta.translate(_s);
+local rojo = @(_s) "[color=#8f1e1e]" + _s + "[/color]", verde = @(_s) "[color=#1e861e]" + _s + "[/color]";
+comprueba("hasta: «To » + frase genérica", R.hasta("To [Berg|WorldEntity+5] a unos dos días al norte de aquí"),
+          "Hasta [Berg|WorldEntity+5] a unos dos días al norte de aquí");
+comprueba("hasta: sin «To », igual", R.hasta("Alrededor de aquí"), "Alrededor de aquí");
+comprueba("enganches de entrega y escolta registrados",
+          ::probe.ganchos.find("scripts/contracts/contracts/deliver_item_contract") != null
+          && ::probe.ganchos.find("scripts/contracts/contracts/escort_caravan_contract") != null, true);
+local alcance = "<div class='rf_tacticalTooltipReachContainer'><span class='rf_tacticalTooltipReach'>[img]gfx/ui/icons/rf_reach.png[/img] %s</span><span class='rf_tacticalTooltipAttributeEntry rf_tacticalTooltipVision'><img src='coui://gfx/ui/icons/vision.png'/> <span class='rf_tacticalTooltipAttributeValue'>7</span><span class='rf_tacticalTooltipAttributeDelta'></span></span></div>";
+comprueba("envergadura: no afectado, entre HTML", t(format(alcance, "Unaffected")), format(alcance, "No afectado"));
+comprueba("contrato: plazo", t("Will be available for a couple more days"), "Seguirá disponible un par de días más");
+comprueba("contrato: pago de un concepto", t("Offering 500 crowns in advance"), "Se ofrecen 500 coronas por adelantado");
+comprueba("contrato: pago de dos conceptos", t("Offering 200 crowns on completion and 20 per head"),
+          "Se ofrecen 200 coronas al completarlo y 20 por cabeza");
+comprueba("contrato: pago negociado de tres conceptos",
+          t("You negotiated this contract for 300 crowns in advance, 200 on completion and 20 per head"),
+          "Negociaste este contrato por 300 coronas por adelantado, 200 al completarlo y 20 por cabeza");
+comprueba("batalla decisiva, aquí", t("Against [House Ulm|Faction+3] about dos días y medio north-east of here"),
+          "Contra [House Ulm|Faction+3], a unos dos días y medio al nordeste de aquí");
+comprueba("batalla decisiva, otro pueblo", t("Against [House Ulm|Faction+3] about un día west of [Berg|WorldEntity+5]"),
+          "Contra [House Ulm|Faction+3], a unos un día al oeste de [Berg|WorldEntity+5]");
+comprueba("asalto a caravana", t("Of [House Ulm|Faction+3] that is going from [Berg|WorldEntity+5] about 3 días south of here to [Tal|WorldEntity+6] about un día y medio east from there"),
+          "De [House Ulm|Faction+3], que va desde [Berg|WorldEntity+5] (a unos 3 días al sur de aquí) hasta [Tal|WorldEntity+6] (a unos un día y medio al este de allí)");
+comprueba("arrasar", t("[Farm|WorldEntity+7] near [Berg|WorldEntity+5] about dos días south-west of [Tal|WorldEntity+6]"),
+          "[Farm|WorldEntity+7] cerca de [Berg|WorldEntity+5], a unos dos días al suroeste de [Tal|WorldEntity+6]");
+comprueba("asedio", t("Against [House Ulm|Faction+3] at [Burg|WorldEntity+8] about dos días north of here"),
+          "Contra [House Ulm|Faction+3] en [Burg|WorldEntity+8], a unos dos días al norte de aquí");
+comprueba("descubrir lugar, nombre y distancia con espacios", t("The Black Monolith far away north-west of here around the region of Hollow Hills"),
+          "The Black Monolith, muy lejos al noroeste de aquí, alrededor de la región de Hollow Hills");
+comprueba("descubrir lugar, «far» no se come «far away»", t("Old Ruins far south of [Berg|WorldEntity+5] around the region of Moor"),
+          "Old Ruins, lejos al sur de [Berg|WorldEntity+5], alrededor de la región de Moor");
+comprueba("objeto: habilidades", t("Skills: (" + verde("AP") + ", " + rojo("Fatigue") + ")\n- [Slash|Skill+slash,itemId:1,entityId:default] (4, 10)\n"),
+          "Habilidades: (" + verde("PA") + ", " + rojo("Fatiga") + ")\n- [Slash|Skill+slash,itemId:1,entityId:default] (4, 10)\n");
+comprueba("gólem: «an»", t("Will spawn an Ifrit adjacent to the target"), "Hace aparecer un Ifrit adyacente al objetivo");
+comprueba("proyección de atributos", t("<div class='attributePredictionHeader'>Projection of this character's [base|Concept.BaseAttribute] [attributes|Concept.CharacterAttribute] at [level|Concept.Level] 11 including the effects of traits and [permanent injuries|Concept.InjuryPermanent].</div>"),
+          "<div class='attributePredictionHeader'>Proyección de los [atributos|Concept.CharacterAttribute] [base|Concept.BaseAttribute] de este personaje al [nivel|Concept.Level] 11, incluidos los efectos de los rasgos y las [lesiones permanentes|Concept.InjuryPermanent].</div>");
+local porCasilla = addon.parseString(" [Action Points|Concept.ActionPoints] per tile");
+comprueba("gólem de carne: coletilla ya codificada", t("Moving costs " + rojo("+1") + porCasilla), "Moverse cuesta " + rojo("+1") + porCasilla);
+comprueba("trol acorazado, del base", t("Armored Unhold"), "Trol acorazado");
+local maestro = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! " + rojo("Read the text in the intro event for details on how this origin works!") + "\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to 12 total characters and maximum 9 in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]";
+local tm = t(maestro);
+comprueba("viejo maestro espadachín: frase en rojo y cifras", tm.find(rojo("¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!")) != null
+          && tm.find("Limitado a 12 personajes en total y un máximo de 9 en batalla") != null, true);
+comprueba("paso de paso: valores de create()", t(rojo("Requires a cutting attack from a double-gripped or two-handed sword")),
+          rojo("Requiere un ataque cortante con una espada a dos manos o con agarre a dos manos"));
+comprueba("paso de paso: sin exigir la mano libre", t(rojo("Requires a cutting attack from a  sword")), rojo("Requiere un ataque cortante con una espada"));
+comprueba("paso de paso: sin arma", t(rojo("Requires a cutting attack")), rojo("Requiere un ataque cortante"));
+comprueba("paso de paso: sin daño", t(rojo("Requires an attack from a double-gripped or two-handed sword")),
+          rojo("Requiere un ataque con una espada a dos manos o con agarre a dos manos"));
+comprueba("agarre invertido", t(rojo("Removes") + " all skills from the currently equipped sword and adds the [Bash|Skill+bash] skills"),
+          rojo("Retira") + " todas las habilidades de la espada equipada y añade las habilidades [Bash|Skill+bash]");
+comprueba("cortes profundos, más alto", t("The next " + rojo("cutting") + " attack(s) this turn against " + rojo("Hans") + " have a " + verde("20%") + " higher [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]"),
+          "Los siguientes ataques " + rojo("cortantes") + " de este turno contra " + rojo("Hans") + " tienen un [umbral|Concept.InjuryThreshold] un " + verde("20%") + " más alto para causar [lesiones|Concept.InjuryTemporary]");
+comprueba("cortes profundos, más bajo", t("The next " + rojo("cutting") + " attack(s) this turn against " + rojo("Hans") + " have a " + verde("20%") + " lower [threshold|Concept.InjuryThreshold] to inflict [injuries|Concept.InjuryTemporary]"),
+          "Los siguientes ataques " + rojo("cortantes") + " de este turno contra " + rojo("Hans") + " tienen un [umbral|Concept.InjuryThreshold] un " + verde("20%") + " más bajo para causar [lesiones|Concept.InjuryTemporary]");
+comprueba("oportunista: a la mitad", t("The next 2 Throwing Weapon attack(s) during this battle have their [Action Point|Concept.ActionPoints] costs " + verde("halved") + ". This effect expires in " + rojo("3") + " [turn(s)|Concept.Turn]"),
+          "Los siguientes 2 ataque(s) de arma arrojadiza en este combate tienen su coste en [Puntos de acción|Concept.ActionPoints] " + verde("reducido a la mitad") + ". Este efecto expira en " + rojo("3") + " [turno(s)|Concept.Turn]");
+comprueba("oportunista: sin coste y menos fatiga", t("The next Throwing Weapon attack before [waiting|Concept.Wait] or ending the [turn|Concept.Turn] costs " + verde("no") + " [Action Points|Concept.ActionPoints] and builds " + verde("50%") + " less [Fatigue|Concept.Fatigue]"),
+          "El siguiente ataque de arma arrojadiza antes de [esperar|Concept.Wait] o terminar el [turno|Concept.Turn] " + verde("no") + " cuesta [Puntos de acción|Concept.ActionPoints] y acumula un " + verde("50%") + " menos de [Fatiga|Concept.Fatigue]");
+comprueba("falange: tipo de daño por <dts:t>", t(verde("+1") + " [Reach|Concept.Reach] when defending or attacking with a piercing attack"),
+          verde("+1") + " [Envergadura|Concept.Reach] al defender o al atacar con un ataque perforante");
+comprueba("sanguinario: valores de create()", t("The next 2 Cutting attack(s) during your [turn|Concept.Turn] from a Cleaver will recover " + verde("3") + " [Action Points|Concept.ActionPoints] if they cause a fatality"),
+          "Los siguientes 2 ataque(s) cortante(s) durante tu [turno|Concept.Turn] con una cuchilla recuperan " + verde("3") + " [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal");
+comprueba("sanguinario: sin requisitos", t("The next 1 attack(s) during your [turn|Concept.Turn] will recover " + verde("3") + " [Action Points|Concept.ActionPoints] if they cause a fatality"),
+          "Los siguientes 1 ataque(s) durante tu [turno|Concept.Turn] recuperan " + verde("3") + " [Puntos de acción|Concept.ActionPoints] si causan un golpe fatal");
+comprueba("potencial prometido: coletilla de la descripción", t("Gerold mendigaba en Berg. Once a dreg of society, with your help, Gerold has grown into a full-fledged mercenary."),
+          "Gerold mendigaba en Berg. Antes era la escoria de la sociedad; con tu ayuda, Gerold se ha convertido en un mercenario hecho y derecho.");
+
 comprueba("handgonne: coletilla sobre la línea vanilla",
           ::Rosetta.translate("Has a [color=#ff0000]50%[/color] chance to hit bystanders at the same or lower height level as well. This chance is unaffected by objects or characters in the line of fire"),
           "Tiene una probabilidad del [color=#ff0000]50%[/color] de golpear a adyacentes en el mismo nivel de altura o en uno inferior. Esta probabilidad no se ve afectada por objetos ni personajes en la línea de fuego");

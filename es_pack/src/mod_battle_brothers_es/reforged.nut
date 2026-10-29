@@ -86,6 +86,12 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     function aDistancia( _dias, _direccion ) {
         return " a unos " + _dias + " al " + _(_direccion) + " de ";
     }
+
+    // «To » + la frase de origen genérica (entrega y escolta de caravana): la
+    // frase ya sale en castellano y solo queda el «To » de delante.
+    function hasta( _texto ) {
+        return _texto.len() >= 3 && _texto.slice(0, 3) == "To " ? "Hasta " + _texto.slice(3) : _texto;
+    }
 };
 local R = ::BattleBrothersEs.Reforged;
 
@@ -103,9 +109,10 @@ local R = ::BattleBrothersEs.Reforged;
 // Las dos frases que Reforged añade al tooltip de cada contrato, montadas a
 // trozos: Rosetta ve la frase entera, que no tiene par. Se rehacen con la misma
 // lógica que las de Reforged 0.9.3 (hooks/contracts/contract.nut) y las piezas
-// en castellano. Los contratos que redefinen RF_getOriginText (batalla
-// decisiva, asalto a caravana, arrasar, asedio, descubrir lugar, entrega y
-// restaurar) siguen con la suya, en inglés.
+// en castellano. Los contratos que redefinen RF_getOriginText con su propio
+// format() (batalla decisiva, asalto a caravana, arrasar, asedio, descubrir
+// lugar, restaurar, corso) los traducen patrones del corpus; entrega y
+// escolta, que anteponen «To » a esta, van en el enganche de más abajo.
 mod.hook("scripts/contracts/contract", function (q) {
     if (q.contains("RF_getOfferedByText"))
     q.RF_getOfferedByText = @(__original) function () {
@@ -156,5 +163,16 @@ mod.hook("scripts/contracts/contract", function (q) {
             }
         }
         return ::Reforged.Mod.Tooltips.parseString(ret);
+    };
+});
+
+// Entrega y escolta de caravana devuelven "To " + la frase genérica de arriba,
+// ya en castellano. Un patrón «To <x:str>» no vale: «to» es palabra vacía
+// para Rosetta y la regla se probaría contra cualquier frase que empiece así.
+foreach (ruta in ["scripts/contracts/contracts/deliver_item_contract", "scripts/contracts/contracts/escort_caravan_contract"])
+mod.hook(ruta, function (q) {
+    if (q.contains("RF_getOriginText"))
+    q.RF_getOriginText = @(__original) function () {
+        return R.hasta(__original());
     };
 });
