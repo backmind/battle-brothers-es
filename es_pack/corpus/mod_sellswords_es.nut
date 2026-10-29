@@ -15948,9 +15948,9 @@ local pairs = [
     // FILE: mod_legends\hooks\config\character_names.nut
     // context: ::Const.Strings.BanditLeaderNames.extend()
     {
-        // DUDA: «Citrene» no es una palabra inglesa ni aparece en el corpus; puede ser errata de «Citrine» (citrino, la piedra, que daría «%randomname% el Citrino») o un apodo inventado que se deja tal cual («%randomname% el Citrene»).
+        // Errata de «Citrine» en el original (propietario, 29/10).
         en = "%randomname% the Citrene"
-        es = ""
+        es = "%randomname% el Citrino"
     }
     // FILE: mod_legends\hooks\config\perk_strings.nut
     // context: ::Const.Strings.PerkDescription.DevastatingStrikes
