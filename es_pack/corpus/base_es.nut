@@ -252,7 +252,7 @@ local pairs = [
     }
     {
         en = "Have 3 pieces of armor and helmets with 230+ durability"
-        es = "Tener [color=#bcad8c]3[/color] piezas de armadura y yelmos con [color=#bcad8c]230+[/color] de durabilidad"
+        es = "Tener 3 piezas de armadura y yelmos con 230+ de durabilidad"
     }
     {
         en = "Have 3 pieces of body armor, and 3 helmets, each with 230 durability or more. Whether you buy them or loot them off of the battlefield, they will protect your men equally well."
@@ -277,7 +277,7 @@ local pairs = [
     }
     {
         en = "Have at least 2,000 crowns"
-        es = "Tener al menos [color=#bcad8c]2.000[/color] coronas"
+        es = "Tener al menos 2.000 coronas"
     }
     {
         en = "Gather the amount of 2,000 crowns or more, so that you can afford to have a battle standard made for the company. You can make money by completing contracts, looting camps and ruins, or trading. You'll also need space enough in your inventory for a new item."
@@ -569,7 +569,7 @@ local pairs = [
     }
     {
         en = "Destroy locations controlled by orcs"
-        es = "Destruye lugares controlados por orcos"
+        es = "Destruir lugares controlados por orcos"
     }
     {
         en = "Destroy four locations controlled by orcs to prove the company's prowess, whether as part of a contract or by heading out on your own. You'll also need space enough in your inventory for a new item."
@@ -903,7 +903,7 @@ local pairs = [
     }
     {
         en = "Have at least 6 armors with attachments"
-        es = "Tener al menos [color=#bcad8c]6[/color] armaduras con accesorios"
+        es = "Tener al menos 6 armaduras con accesorios"
     }
     {
         en = "Have at least 6 armors with attachments in your possession. Buy them, loot them, or have a taxidermist craft them for you, then combine them with the armor of your men."
@@ -986,7 +986,7 @@ local pairs = [
     }
     {
         en = "Have at least 50,000 crowns."
-        es = "Tener al menos [color=#bcad8c]50.000[/color] coronas."
+        es = "Tener al menos 50.000 coronas."
     }
     {
         en = "Have at least 50,000 crowns to be counted among the wealthy. You can make money by completing contracts, looting camps and ruins, or trading."
@@ -1082,7 +1082,7 @@ local pairs = [
     }
     {
         en = "Have at least 1 famed piece of equipment"
-        es = "Tener al menos [color=#bcad8c]1[/color] pieza de equipo afamado"
+        es = "Tener al menos 1 pieza de equipo afamado"
     }
     {
         en = "Have at least 1 famed piece of equipment in your possession - weapon, shield, armor or helmet. Follow rumors in taverns to learn where famed items can be found, purchase them at specialized shops in large cities and castles, or go out on your own to explore and raid ruins and camps. The further away from civilization, the higher the chance of finding rare items."
@@ -1177,7 +1177,7 @@ local pairs = [
     }
     {
         en = "Have a roster of at least 12 men"
-        es = "Tener una plantilla de al menos [color=#bcad8c]12[/color] hombres"
+        es = "Tener una plantilla de al menos 12 hombres"
     }
     {
         en = "Hire enough men to have a full roster of at least 12 men. Visit settlements across the lands to find recruits that suit your needs. Having a full roster will allow you to take on more dangerous and better paying contracts."
@@ -1207,7 +1207,7 @@ local pairs = [
     }
     {
         en = "Have a roster of 20 men"
-        es = "Tener una plantilla de [color=#bcad8c]20[/color] hombres"
+        es = "Tener una plantilla de 20 hombres"
     }
     {
         en = "Hire enough men to have a full roster of 20 men. Visit settlements across the lands to find recruits that suit your needs."
@@ -1408,7 +1408,7 @@ local pairs = [
     }
     {
         en = "Win a battle against 12 or more enemies"
-        es = "Gana una batalla contra [color=#bcad8c]12[/color] o más enemigos"
+        es = "Ganar una batalla contra 12 o más enemigos"
     }
     {
         en = "Win a battle against 12 or more enemies, whether by killing them or having them scatter and flee. You can do so as part of a contract or by fighting on your own terms."
@@ -13950,7 +13950,7 @@ local pairs = [
         // Fearsome = "Make them scatter and flee! Any attack that inflicts at least 1 point of damage to hitpoints triggers a morale check for the opponent with a penalty equal to [color=" + this.Const.UI.Color.NegativeValue + "]15%[/color] of your Resolve, as opposed to with no penalty and only if at or above 15 points of damage.",
         mode = "pattern"
         en = "Make them scatter and flee! Any attack that inflicts at least 1 point of damage to hitpoints triggers a morale check for the opponent with a penalty equal to <v:val_tag> of your Resolve, as opposed to with no penalty and only if at or above 15 points of damage."
-        es = "¡Haz que se dispersen y huyan! Cualquier ataque que inflija al menos 1 punto de daño a los puntos de vida desencadena un chequeo de moral para el oponente con una penalización igual al <v> de tu Resolución, en vez de lo normal (sin penalización y solo si es igual o superior a 15 puntos de daño)."
+        es = "¡Haz que se dispersen y huyan! Cualquier ataque que inflija al menos 1 punto de daño a los puntos de vida desencadena una prueba de moral para el oponente con una penalización igual al <v> de tu Resolución, en vez de lo normal (sin penalización y solo si es igual o superior a 15 puntos de daño)."
     }
     {
         en = "Go for the head! Hitting the head of a target will give you a guaranteed hit to the head also with your next attack. Connecting with your hit will reset the effect."
@@ -53780,7 +53780,7 @@ local pairs = [
     }
     {
         en = "No morale check triggered upon losing hitpoints"
-        es = "Sin chequeos de moral al perder Puntos de vida"
+        es = "Sin pruebas de moral al perder Puntos de vida"
     }
     {
         en = "Right-click or drag onto the currently selected character in order to eat. This item will be consumed in the process."
@@ -55896,7 +55896,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.PositiveValue + "]+20[/color] Resolve at morale checks against fear, panic or mind control effects"
         mode = "pattern"
         en = "<v:int_tag> Resolve at morale checks against fear, panic or mind control effects"
-        es = "<v> Resolución en chequeos de moral contra miedo, pánico o efectos de control mental"
+        es = "<v> Resolución en pruebas de moral contra miedo, pánico o efectos de control mental"
     }
     // FILE: scripts\items\armor_upgrades\rusted_mail_patch_upgrade.nut
     {
@@ -63444,13 +63444,13 @@ local pairs = [
         // text = "Triggers a morale check to rally fleeing allies within 4 tiles distance, with a bonus to Resolve of [color=" + this.Const.UI.Color.PositiveValue + "]+" + bravery + "[/color] based on this character\'s Resolve"
         mode = "pattern"
         en = "Triggers a morale check to rally fleeing allies within 4 tiles distance, with a bonus to Resolve of <bravery:val_tag> based on this character's Resolve"
-        es = "Activa un chequeo de moral para reunir a los aliados que están Huyendo dentro de una distancia de [color=#135213]4[/color] casillas, con un bono a la Resolución de <bravery> basado en la Resolución de este personaje"
+        es = "Activa una prueba de moral para reunir a los aliados que están Huyendo dentro de una distancia de [color=#135213]4[/color] casillas, con un bono a la Resolución de <bravery> basado en la Resolución de este personaje"
     }
     {
         // text = "Triggers a morale check to raise the morale of anyone wavering or worse within 4 tiles distance, with a bonus to Resolve of [color=" + this.Const.UI.Color.PositiveValue + "]+" + bravery + "[/color] based on this character\'s Resolve, but lowered by [color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] per tile distance"
         mode = "pattern"
         en = "Triggers a morale check to raise the morale of anyone wavering or worse within 4 tiles distance, with a bonus to Resolve of <bravery:val_tag> based on this character's Resolve, but lowered by <v:int_tag> per tile distance"
-        es = "Activa un chequeo de moral para elevar la moral de cualquiera que esté Vacilante o peor. dentro de una distancia de [color=#135213]4[/color] casillas, con un bono a la Resolución de <bravery> basado en la Resolución de este personaje, pero disminuyendo <v> por casilla de distancia"
+        es = "Activa una prueba de moral para elevar la moral de cualquiera que esté Vacilante o peor. dentro de una distancia de [color=#135213]4[/color] casillas, con un bono a la Resolución de <bravery> basado en la Resolución de este personaje, pero disminuyendo <v> por casilla de distancia"
     }
     {
         en = "Removes the Sleeping status effect of allies within 4 tiles distance"
@@ -66291,7 +66291,7 @@ local pairs = [
     }
     {
         en = "No morale check triggered for non-indebted allies upon dying"
-        es = "No se activa ningún chequeo de moral para los aliados no endeudados por la muerte de endeudados"
+        es = "No se activa ninguna prueba de moral para los aliados no endeudados por la muerte de endeudados"
     }
     {
         en = "\x7bYou can tell %name% is a northerner simply by appearance. And his servitude in the south has come by way of being indebted to the Gilder whom he has transgressed with his faith in the heretical old gods. | %name% bears the features of a northerner, easily capturing the eye of passing men or women. It also happened to catch the attention of a priest who claimed the northerner was indebted to the Gilder and promptly sold the interloper into servitude. | A northerner, %name% was once a soldier sent south on patrol. Lost in the desert, his troop slowly dwindled until he was the last survivor. Manhunters caught him and brought him back from the brink, and of course sold him into servitude once his healed body was worth something. | Despite being a northerner and thus easily spotted, %name% unwisely sought the criminal life and was caught thieving pomegranates from a Vizier's garden. He's lucky to have his head, but now serves as a commodity of labor on the Manhunting markets.\x7d"
@@ -69142,7 +69142,7 @@ local pairs = [
     // FILE: scripts\skills\special\morale_check.nut
     {
         en = "Morale Check"
-        es = "Estado Moral"
+        es = "Prueba de moral"
     }
     {
         en = "We'll be victorious! This character is confident that victory will be his."
@@ -69542,7 +69542,7 @@ local pairs = [
     }
     {
         en = "No morale check triggered upon allies dying"
-        es = "No recibirá chequeos de moral cuando mueran aliados"
+        es = "No recibirá pruebas de moral cuando mueran aliados"
     }
     // FILE: scripts\skills\traits\cultist_chosen_trait.nut
     {
@@ -69861,7 +69861,7 @@ local pairs = [
     }
     {
         en = "Re-roll every failed morale check for a second chance"
-        es = "Vuelve a lanzar cada chequeo de moral fallido para tener una segunda oportunidad"
+        es = "Vuelve a lanzar cada prueba de moral fallida para tener una segunda oportunidad"
     }
     // FILE: scripts\skills\traits\gluttonous_trait.nut
     {
@@ -70015,7 +70015,7 @@ local pairs = [
         // text = "Has [color=" + this.Const.UI.Color.PositiveValue + "]+10[/color] or [color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] Resolve randomly at every morale check"
         mode = "pattern"
         en = "Has <v:int_tag> or <v2:int_tag> Resolve randomly at every morale check"
-        es = "<v> o <v2> Resolución aleatoriamente en cada chequeo de moral"
+        es = "<v> o <v2> Resolución aleatoriamente en cada prueba de moral"
     }
     // FILE: scripts\skills\traits\loyal_trait.nut
     {
@@ -70410,7 +70410,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.PositiveValue + "]+5[/color] Resolve at positive morale checks"
         mode = "pattern"
         en = "<v:int_tag> Resolve at positive morale checks"
-        es = "<v> Resolución en chequeos de moral positivos"
+        es = "<v> Resolución en pruebas de moral positivas"
     }
     {
         en = "Bad mood fades away faster"
@@ -70464,7 +70464,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-5[/color] Resolve at negative morale checks"
         mode = "pattern"
         en = "<v:int_tag> Resolve at negative morale checks"
-        es = "<v> Resolución en chequeos de moral negativos"
+        es = "<v> Resolución en pruebas de moral negativas"
     }
     {
         en = "Good mood fades away faster"
@@ -70530,7 +70530,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-10[/color] Resolve at morale checks against fear, panic or mind control effects"
         mode = "pattern"
         en = "<v:int_tag> Resolve at morale checks against fear, panic or mind control effects"
-        es = "<v> Resolución en chequeos de moral contra miedo, pánico o efectos de control mental"
+        es = "<v> Resolución en pruebas de moral contra miedo, pánico o efectos de control mental"
     }
     // FILE: scripts\skills\traits\sure_footing_trait.nut
     {
@@ -71855,7 +71855,7 @@ local pairs = [
     }
     {
         en = "Morale is one of five states and represents the mental condition of combatants and their effectiveness in battle. At the lowest state, fleeing, a character will be outside your control - although they may eventually rally again. Morale changes as the battle unfolds, with characters that have high resolve less likely to fall to low morale states. Many of your opponents are affected by morale as well.\n\nMorale checks trigger on these occasions:\n- Killing an enemy\n- Seeing an enemy be killed\n- Seeing an ally be killed\n- Seeing an ally flee\n- Being hit for 15 or more damage to hitpoints\n- Being engaged by more than one opponent\n- Using certain skills, like 'Rally'"
-        es = "La moral es uno de cinco estados y representa la condición mental de los combatientes y su eficacia en la batalla. En el estado más bajo, Huyendo, un personaje estará fuera de tu control, aunque puede recuperarse con el tiempo. La moral cambia a medida que se desarrolla la batalla, y los personajes que tienen una gran resolución tienen menos probabilidades de caer en estados de moral bajos. Muchos de tus oponentes también se ven afectados por la moral.\n\nLas comprobaciones de moral se activan en estas ocasiones:\n- Matar a un enemigo\n- Ver cómo matan a un enemigo\n- Ver cómo matan a un aliado\n- Ver a un aliado huir \n- Ser golpeado por 15 o más daños a los puntos de vida\n- Ser atacado/rodeado por más de un oponente\n- Usar ciertas habilidades, como 'Reunir a las tropas'"
+        es = "La moral es uno de cinco estados y representa la condición mental de los combatientes y su eficacia en la batalla. En el estado más bajo, Huyendo, un personaje estará fuera de tu control, aunque puede recuperarse con el tiempo. La moral cambia a medida que se desarrolla la batalla, y los personajes que tienen una gran resolución tienen menos probabilidades de caer en estados de moral bajos. Muchos de tus oponentes también se ven afectados por la moral.\n\nLas pruebas de moral se activan en estas ocasiones:\n- Matar a un enemigo\n- Ver cómo matan a un enemigo\n- Ver cómo matan a un aliado\n- Ver a un aliado huir \n- Ser golpeado por 15 o más daños a los puntos de vida\n- Ser atacado/rodeado por más de un oponente\n- Usar ciertas habilidades, como 'Reunir a las tropas'"
     }
     {
         en = "Fatigue"
@@ -73916,7 +73916,7 @@ local pairs = [
     }
     {
         en = "Win a battle against 24 or more enemies"
-        es = "Gana una batalla contra 24 o más enemigos"
+        es = "Ganar una batalla contra 24 o más enemigos"
     }
     {
         en = "Win a battle against 24 or more enemies, whether by killing them or having them scatter and flee. You can do so as part of a contract or by fighting on your own terms."

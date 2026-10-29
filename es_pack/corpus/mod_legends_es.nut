@@ -10300,7 +10300,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendSlaughterer
     {
         en = "\n'I powdered my pigeon for the ribcage slaughter!!!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Melee kills are always fatalities (if the weapon allows).\n\n• Fatalities have a [color=%negative%]-5[/color] penalty to enemy Resolve checks.\n\n• Having the 'Bloodthirsty' trait allows you to trigger an additional positive morale check when killing an enemy.\n"
-        es = "\n'¡¡¡Empolvé a mi pichón para la matanza de costillares!!!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las muertes cuerpo a cuerpo son siempre muertes brutales (si el arma lo permite).\n\n• Las muertes brutales imponen una penalización de [color=%positive%]-5[/color] a las tiradas de Resolución del enemigo.\n\n• Tener el rasgo 'Sediento de sangre' te permite provocar una tirada de moral positiva adicional al matar a un enemigo.\n"
+        es = "\n'¡¡¡Empolvé a mi pichón para la matanza de costillares!!!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las muertes cuerpo a cuerpo son siempre muertes brutales (si el arma lo permite).\n\n• Las muertes brutales imponen una penalización de [color=%positive%]-5[/color] a las tiradas de Resolución del enemigo.\n\n• Tener el rasgo 'Sediento de sangre' te permite provocar una prueba de moral positiva adicional al matar a un enemigo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBetweenTheEyes
     {
@@ -10812,7 +10812,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendTasteThePain
     {
         en = "\nYou are invigorated by pain.\n\n[color=%passive%][u]Passive:[/u][/color]Whenever getting hurt would normally trigger a morale check, instead gain [color=%positive%]10[/color] morale.\n"
-        es = "\nEl dolor te revitaliza.\n\n[color=%passive%][u]Pasivo:[/u][/color]Siempre que recibir daño fuera a provocar una tirada de moral, en su lugar obtienes [color=%positive%]10[/color] de moral.\n"
+        es = "\nEl dolor te revitaliza.\n\n[color=%passive%][u]Pasivo:[/u][/color]Siempre que recibir daño fuera a provocar una prueba de moral, en su lugar obtienes [color=%positive%]10[/color] de moral.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBecomeBerserker
     {
@@ -11651,7 +11651,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendHolyFlame <- "\nThe old gods have allowed you to wield their light.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]Poisoned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Consecrated Wichts will lose [color=%status%]Battle Forged[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe old gods have allowed you to wield their light.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]Poisoned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Consecrated Wichts will lose [color=%status%]Battle Forged[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = "\nLos viejos dioses te han permitido empuñar su luz.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]tiradas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Los Wichts consagrados pierden [color=%status%]Forjado en batalla[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
+        es = "\nLos viejos dioses te han permitido empuñar su luz.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]pruebas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Los Wichts consagrados pierden [color=%status%]Forjado en batalla[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendShieldsUp
     {
@@ -21292,7 +21292,7 @@ local pairs = [
     {
         // corrige base: "ventaja" por "perk" → "talento", según el vocabulario fijado.
         en = "Have 3 men with the bow, sling, or crossbow mastery perk"
-        es = "Tener [color=#bcad8c]3[/color] hombres con la ventaja de maestría en arco, honda o ballesta"
+        es = "Tener 3 hombres con la ventaja de maestría en arco, honda o ballesta"
     }
     // FILE: mod_legends\hooks\ambitions\ambitions\roster_of_12_ambition.nut
     // context: roster_of_12_ambition.o.create.m.SuccessText
@@ -34641,7 +34641,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.Duelist <- "\nBecome one with your weapon and go for the weak spots!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When holding a Buckler or Mummy Shield in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.\n\n[color=%passive%][u]Active:[/u][/color] Unlocks the [color=%skill%]Flourish[/color] skill, which will increase fatigue cost by [color=%positive%]75%[/color], Action Point Cost [color=%positive%]1[/color] and as long as you are faster than your target grants a chance on each attack to ignore armor completely based on the initiative difference between you and your target. As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target.\n";
         mode = "pattern"
         en = "\nBecome one with your weapon and go for the weak spots!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When holding a Buckler or Mummy Shield in your offhand an extra [color=%positive%]+25%[/color] of damage ignores armor on Melee Attacks.\n\n[color=%passive%][u]Active:[/u][/color] Unlocks the [color=%skill%]Flourish[/color] skill, which will increase fatigue cost by [color=%positive%]75%[/color], Action Point Cost [color=%positive%]1[/color] and as long as you are faster than your target grants a chance on each attack to ignore armor completely based on the initiative difference between you and your target. As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target.\n"
-        es = "\n¡Hazte uno con tu arma y busca los puntos débiles!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al llevar una rodela o un escudo de momia en la mano secundaria, un [color=%positive%]+25%[/color] adicional del daño ignora la armadura en los ataques cuerpo a cuerpo.\n\n[color=%passive%][u]Activo:[/u][/color] Desbloquea la habilidad [color=%skill%]Floritura[/color], que aumenta el coste de Fatiga un [color=%positive%]75%[/color] y el coste en Puntos de acción en [color=%positive%]1[/color] y, siempre que tengas más Iniciativa que tu objetivo, otorga en cada ataque una probabilidad de ignorar por completo la armadura según la diferencia de Iniciativa entre ambos. Siempre que tengas más Iniciativa que el objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una tirada de moral en el oponente con una penalización igual al [color=%negative%]20%[/color] de la diferencia de Iniciativa entre ambos.\n"
+        es = "\n¡Hazte uno con tu arma y busca los puntos débiles!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al llevar una rodela o un escudo de momia en la mano secundaria, un [color=%positive%]+25%[/color] adicional del daño ignora la armadura en los ataques cuerpo a cuerpo.\n\n[color=%passive%][u]Activo:[/u][/color] Desbloquea la habilidad [color=%skill%]Floritura[/color], que aumenta el coste de Fatiga un [color=%positive%]75%[/color] y el coste en Puntos de acción en [color=%positive%]1[/color] y, siempre que tengas más Iniciativa que tu objetivo, otorga en cada ataque una probabilidad de ignorar por completo la armadura según la diferencia de Iniciativa entre ambos. Siempre que tengas más Iniciativa que el objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una prueba de moral en el oponente con una penalización igual al [color=%negative%]20%[/color] de la diferencia de Iniciativa entre ambos.\n"
     }
     // context: ::Const.Strings.PerkDescription.CripplingStrikes
     {
@@ -34719,7 +34719,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.RallyTheTroops <- "\n'Get back in there or I'll kill you myself!'\n\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Rally[/color] skill which triggers a morale check that attempts to raise morale to [color=%status%]Steady[/color] for all allies within four tiles.\n\n• The higher the Resolve of the character using the skill, the higher the chance to succeed with a bonus modifier of [color=%positive%]40%[/color] of your current Resolve.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]25[/color] Fatigue.\n";
         mode = "pattern"
         en = "\n'Get back in there or I'll kill you myself!'\n\n[color=%passive%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Rally[/color] skill which triggers a morale check that attempts to raise morale to [color=%status%]Steady[/color] for all allies within four tiles.\n\n• The higher the Resolve of the character using the skill, the higher the chance to succeed with a bonus modifier of [color=%positive%]40%[/color] of your current Resolve.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]25[/color] Fatigue.\n"
-        es = "\n'¡Vuelvan ahí o los mato con mis propias manos!'\n\n[color=%passive%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Reagrupar[/color], que provoca una tirada de moral que intenta elevar la moral a [color=%status%]Firme[/color] en todos los aliados a cuatro casillas o menos.\n\n• Cuanto mayor sea la Resolución del personaje que usa la habilidad, mayor será la probabilidad de éxito, con un modificador adicional del [color=%positive%]40%[/color] de tu Resolución actual.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]25[/color] de Fatiga.\n"
+        es = "\n'¡Vuelvan ahí o los mato con mis propias manos!'\n\n[color=%passive%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Reagrupar[/color], que provoca una prueba de moral que intenta elevar la moral a [color=%status%]Firme[/color] en todos los aliados a cuatro casillas o menos.\n\n• Cuanto mayor sea la Resolución del personaje que usa la habilidad, mayor será la probabilidad de éxito, con un modificador adicional del [color=%positive%]40%[/color] de tu Resolución actual.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]25[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.Adrenaline
     {
@@ -34731,7 +34731,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.Fearsome
     {
         en = "\nMake them scatter and flee!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of your current Resolve.\n\n[color=%negative%]Does not trigger multiple times from the same attacker on the same target in one attack.[/color]\n"
-        es = "\n¡Haz que se dispersen y huyan!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una tirada de moral en el oponente con una penalización igual al [color=%positive%]20%[/color] de tu Resolución actual.\n\n[color=%negative%]No se activa varias veces por el mismo atacante sobre el mismo objetivo en un solo ataque.[/color]\n"
+        es = "\n¡Haz que se dispersen y huyan!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una prueba de moral en el oponente con una penalización igual al [color=%positive%]20%[/color] de tu Resolución actual.\n\n[color=%negative%]No se activa varias veces por el mismo atacante sobre el mismo objetivo en un solo ataque.[/color]\n"
     }
     // context: ::Const.Strings.PerkDescription.HeadHunter
     {
@@ -54180,14 +54180,14 @@ local pairs = [
         // text = "Triggers a morale check to rally fleeing allies within 4 tiles distance, with a bonus to Resolve of [color=%positive%]+" + bravery + "[/color] based on this character\'s Resolve"
         mode = "pattern"
         en = "Triggers a morale check to rally fleeing allies within 4 tiles distance, with a bonus to Resolve of [color=%positive%]+<bravery:int>[/color] based on this character's Resolve"
-        es = "Activa un chequeo de moral para reunir a los aliados que están Huyendo dentro de una distancia de [color=%positive%]4[/color] casillas, con un bono a la Resolución de [color=%positive%]+<bravery>[/color] basado en la Resolución de este personaje"
+        es = "Activa una prueba de moral para reunir a los aliados que están Huyendo dentro de una distancia de [color=%positive%]4[/color] casillas, con un bono a la Resolución de [color=%positive%]+<bravery>[/color] basado en la Resolución de este personaje"
     }
     // context: rally_the_troops.o.getTooltip.tooltip.text
     {
         // text = "Triggers a morale check to raise the morale of anyone wavering or worse within 4 tiles distance, with a bonus to Resolve of [color=%positive%]+" + bravery + "[/color] based on this character\'s Resolve, but lowered by [color=%negative%]-10[/color] per tile distance"
         mode = "pattern"
         en = "Triggers a morale check to raise the morale of anyone wavering or worse within 4 tiles distance, with a bonus to Resolve of [color=%positive%]+<bravery:int>[/color] based on this character's Resolve, but lowered by [color=%negative%]-10[/color] per tile distance"
-        es = "Activa un chequeo de moral para elevar la moral de cualquiera que esté vacilante o peor dentro de una distancia de [color=%positive%]4[/color] casillas, con un bono a la Resolución de [color=%positive%]+<bravery>[/color] basado en la Resolución de este personaje, pero reducido en [color=%negative%]-10[/color] por cada casilla de distancia"
+        es = "Activa una prueba de moral para elevar la moral de cualquiera que esté vacilante o peor dentro de una distancia de [color=%positive%]4[/color] casillas, con un bono a la Resolución de [color=%positive%]+<bravery>[/color] basado en la Resolución de este personaje, pero reducido en [color=%negative%]-10[/color] por cada casilla de distancia"
     }
     // context: rally_the_troops.o.getTooltip.tooltip.text
     {
@@ -57338,7 +57338,7 @@ local pairs = [
     // context: witchhunter_background.o.getTooltip.ret.push().text
     {
         en = "[color=%positive%]+20[/color] Resolve at morale checks against fear, panic or mind control effects. Also knows how to craft wooden stakes for use against vampires."
-        es = "[color=%positive%]+20[/color] de Resolución en las tiradas de moral contra efectos de miedo, pánico o control mental. Además, sabe fabricar estacas de madera para usarlas contra los vampiros."
+        es = "[color=%positive%]+20[/color] de Resolución en las pruebas de moral contra efectos de miedo, pánico o control mental. Además, sabe fabricar estacas de madera para usarlas contra los vampiros."
     }
     // context: witchhunter_background.o.onBuildDescription
     {
@@ -61831,7 +61831,7 @@ local pairs = [
     // context: legend_roster_of_6_ambition.create.m.UIText
     {
         en = "Have a roster of at least 6 men"
-        es = "Tener una plantilla de al menos [color=#bcad8c]6[/color] hombres"
+        es = "Tener una plantilla de al menos 6 hombres"
     }
     // context: legend_roster_of_6_ambition.create.m.TooltipText
     {
@@ -81778,7 +81778,7 @@ local pairs = [
     // context: legend_flourish_skill.getTooltip.text
     {
         en = "As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target"
-        es = "Mientras tu Iniciativa sea mayor que la del objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una comprobación de moral al oponente con una penalización igual al [color=%positive%]20%[/color] de la diferencia de Iniciativa entre tú y el objetivo"
+        es = "Mientras tu Iniciativa sea mayor que la del objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una prueba de moral al oponente con una penalización igual al [color=%positive%]20%[/color] de la diferencia de Iniciativa entre tú y el objetivo"
     }
     // FILE: scripts\skills\actives\legend_fortify_skill.nut
     // context: legend_fortify_skill.create.m.Description
@@ -82025,7 +82025,7 @@ local pairs = [
     // context: legend_holyflame_skill.getTooltip.ret.extend().text
     {
         en = "Allies gain the Sanctified effect, becoming immune to injuries, bleeding, poison, and morale checks when taking damage"
-        es = "Los aliados obtienen el efecto Santificado y se vuelven inmunes a las heridas, el sangrado, el veneno y las comprobaciones de moral al recibir daño"
+        es = "Los aliados obtienen el efecto Santificado y se vuelven inmunes a las heridas, el sangrado, el veneno y las pruebas de moral al recibir daño"
     }
     // context: legend_holyflame_skill.getTooltip.ret.extend().text
     {
@@ -82040,7 +82040,7 @@ local pairs = [
     // context: legend_holyflame_skill.onUse.p.Tooltip
     {
         en = "This is hallowed ground.\n\nAllies gain the Sanctified effect, becoming immune to injuries, bleeding, poison, and morale checks when taking damage.\n\nUndead and Cultists gain the Consecrated effect, dealing damage to them each turn and removing any immunity to injuries, bleeding, and being poisoned.\n\nAdditionally, Undead are unable to resurrect in the area while the flame is active."
-        es = "Esto es suelo sagrado.\n\nLos aliados obtienen el efecto Santificado y se vuelven inmunes a las heridas, el sangrado, el veneno y las comprobaciones de moral al recibir daño.\n\nLos no muertos y los Cultistas obtienen el efecto Consagrado, que les inflige daño cada turno y elimina cualquier inmunidad a las heridas, al sangrado y al envenenamiento.\n\nAdemás, los no muertos no pueden resucitar en el área mientras la llama esté activa."
+        es = "Esto es suelo sagrado.\n\nLos aliados obtienen el efecto Santificado y se vuelven inmunes a las heridas, el sangrado, el veneno y las pruebas de moral al recibir daño.\n\nLos no muertos y los Cultistas obtienen el efecto Consagrado, que les inflige daño cada turno y elimina cualquier inmunidad a las heridas, al sangrado y al envenenamiento.\n\nAdemás, los no muertos no pueden resucitar en el área mientras la llama esté activa."
     }
     // FILE: scripts\skills\actives\legend_horrific_scream.nut
     // context: legend_horrific_scream.create.m.Description
@@ -85433,7 +85433,7 @@ local pairs = [
     // context: legend_pilgrim_background.getTooltip.ret.push().text
     {
         en = "No morale check triggered for non-pilgrim allies upon dying"
-        es = "Su muerte no provoca chequeos de moral en los aliados que no sean peregrinos"
+        es = "Su muerte no provoca pruebas de moral en los aliados que no sean peregrinos"
     }
     // context: legend_pilgrim_background.onBuildDescription
     {
@@ -87245,7 +87245,7 @@ local pairs = [
         // text = "[color=%positive%] +10 [/color] to morale checks for " + turns + " more turns"
         mode = "pattern"
         en = "[color=%positive%] +10 [/color] to morale checks for <turns:int> more turns"
-        es = "[color=%positive%] +10 [/color] a las tiradas de moral durante <turns> turnos más"
+        es = "[color=%positive%] +10 [/color] a las pruebas de moral durante <turns> turnos más"
     }
     // context: legend_pie_effect.onAdded.getContainer().getActor().improveMood()
     {
@@ -87350,7 +87350,7 @@ local pairs = [
         // text = "[color=%positive%]+20[/color] to morale checks for " + turns + " turns"
         mode = "pattern"
         en = "[color=%positive%]+20[/color] to morale checks for <turns:int> turns"
-        es = "[color=%positive%]+20[/color] a las tiradas de moral durante <turns> turnos"
+        es = "[color=%positive%]+20[/color] a las pruebas de moral durante <turns> turnos"
     }
     // context: legend_pudding_effect.onAdded.actor.improveMood()
     {
@@ -89242,12 +89242,12 @@ local pairs = [
     // context: legend_arena_invictus_trait.getTooltip.ret.push().text
     {
         en = "Increases the penalty to the morale check from fearsome by [color=%positive%]10%[/color] of your arena wins"
-        es = "Aumenta la penalización de Temible a la tirada de moral en un [color=%positive%]10%[/color] de tus victorias en la arena"
+        es = "Aumenta la penalización de Temible a la prueba de moral en un [color=%positive%]10%[/color] de tus victorias en la arena"
     }
     // context: legend_arena_invictus_trait.getTooltip.ret.push().text
     {
         en = "Any attack that inflicts at least 1 point of damage to hitpoints triggers a morale check for the opponent with a penalty equal to [color=%positive%]10%[/color] of your arena wins"
-        es = "Cualquier ataque que inflija al menos 1 punto de daño a los Puntos de vida provoca una tirada de moral al rival con una penalización igual al [color=%positive%]10%[/color] de tus victorias en la arena"
+        es = "Cualquier ataque que inflija al menos 1 punto de daño a los Puntos de vida provoca una prueba de moral al rival con una penalización igual al [color=%positive%]10%[/color] de tus victorias en la arena"
     }
     // FILE: scripts\skills\traits\legend_beastslayers_trait.nut
     // context: legend_beastslayers_trait.create.m.Name
@@ -89347,7 +89347,7 @@ local pairs = [
     // context: legend_double_tongued_trait.getTooltip.text
     {
         en = "Considers death unavoidable, experiences no morale check when allies die"
-        es = "Considera que la muerte es inevitable; no hace tiradas de moral cuando mueren aliados"
+        es = "Considera que la muerte es inevitable; no hace pruebas de moral cuando mueren aliados"
     }
     // FILE: scripts\skills\traits\legend_fear_dark_trait.nut
     // context: legend_fear_dark_trait.create.m.Name
