@@ -64,7 +64,7 @@ Damn this!	¡Maldita sea!	contrato	scripts\contracts\contracts\decisive_battle_c
 Darn it!	¡Maldita sea!	contrato	scripts\contracts\contracts\escort_caravan_contract.nut	
 Defend Holy Site	Defiende el Lugar Sagrado	contrato	scripts\contracts\contracts\defend_holy_site_contract.nut	
 Defend Settlement	Defiende el asentamiento	contrato	scripts\contracts\contracts\defend_settlement_bandits_contract.nut	
-Defend against the undead	Defiende el asentamiento contra los no-muertos	contrato	scripts\contracts\contracts\last_stand_contract.nut	
+Defend against the undead	Defiende el asentamiento contra los no muertos	contrato	scripts\contracts\contracts\last_stand_contract.nut	
 Defend the caravan!	¡Defiendan la caravana!	contrato	scripts\contracts\contracts\escort_caravan_contract.nut	
 Defend the town!	¡Defiendan el pueblo!	contrato	scripts\contracts\contracts\last_stand_contract.nut	
 Defended a holy site	Defendió un lugar sagrado	contrato	scripts\contracts\contracts\defend_holy_site_contract.nut	
@@ -72,7 +72,7 @@ Delivered some cargo	Carga entregada	contrato	scripts\contracts\contracts\delive
 Demonic Statuette	Estatuilla Demoníaca	contrato	scripts\contracts\contracts\return_item_contract.nut	
 Destroy Goblin Camp	Destruye el campamento goblin	contrato	scripts\contracts\contracts\destroy_goblin_camp_contract.nut	
 Destroy Orc Camp	Destruye el Campamento Orco	contrato	scripts\contracts\contracts\destroy_orc_camp_contract.nut	
-Destroy them!	¡Destruidlos!	contrato	scripts\contracts\contracts\slave_uprising_contract.nut	
+Destroy them!	¡Destrúyanlos!	contrato	scripts\contracts\contracts\slave_uprising_contract.nut	
 Destroyed a brigand encampment	Destruyó un campamento de bandidos	contrato	scripts\contracts\contracts\drive_away_bandits_contract.nut	
 Destroyed a caravan	Destruyó una caravana	contrato	scripts\contracts\contracts\raid_caravan_contract.nut	
 Destroyed a goblin encampment	Destruyó un campamento goblin	contrato	scripts\contracts\contracts\destroy_goblin_camp_contract.nut	
@@ -195,7 +195,7 @@ Prepare to engage them.	Prepárense para entrar en combate.	contrato	scripts\con
 Prepare to march.	Prepárense para marchar.	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
 Procured compromising papers	Consiguió documentos comprometedores	contrato	scripts\contracts\contracts\raid_caravan_contract.nut	
 Prophet's Pamphlets	Manuscritos del Profeta	contrato	scripts\contracts\contracts\obtain_item_contract.nut	
-Protect them!	¡Protegedlos!	contrato	scripts\contracts\contracts\hunting_serpents_contract.nut	
+Protect them!	¡Protéjanlos!	contrato	scripts\contracts\contracts\hunting_serpents_contract.nut	
 Raid Caravan	Asaltar caravana	contrato	scripts\contracts\contracts\raid_caravan_contract.nut	
 Raided the enemy lands	Saqueó las tierras enemigas	contrato	scripts\contracts\contracts\privateering_contract.nut	
 Rally! Rally! Get ready!	¡Reúnanse! ¡Formen! ¡Prepárense!	contrato	scripts\contracts\contracts\defend_holy_site_contract.nut	
@@ -205,11 +205,11 @@ Raze Location	Arrasar ubicación	contrato	scripts\contracts\contracts\raze_attac
 Rebuilding Effort	Labor de reconstrucción	contrato	scripts\contracts\contracts\restore_location_contract.nut	
 Rest in peace.	Descansa en paz.	contrato	scripts\contracts\contracts\patrol_contract.nut	
 Return Item	Recuperar el objeto	contrato	scripts\contracts\contracts\return_item_contract.nut	
-Return after 5 days	Regresa después de 5 día	contrato	scripts\contracts\contracts\privateering_contract.nut	
+Return after 5 days	Regresa después de 5 días	contrato	scripts\contracts\contracts\privateering_contract.nut	
 Righteous. Right.	Noble. Maravilloso.	contrato	scripts\contracts\contracts\hunting_lindwurms_contract.nut	
 Robber Baron	Barón Ladrón	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
 Rook	Torre	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
-Root Out The Undead	Exterminar a los no-muertos	contrato	scripts\contracts\contracts\root_out_undead_contract.nut	
+Root Out The Undead	Exterminar a los no muertos	contrato	scripts\contracts\contracts\root_out_undead_contract.nut	
 Safely escorted an envoy	Escoltó a un enviado sano y salvo	contrato	scripts\contracts\contracts\escort_envoy_contract.nut	
 Seal of the Sun	Sello del Sol	contrato	scripts\contracts\contracts\obtain_item_contract.nut	
 Search everywhere!	¡Buscad por todas partes!	contrato	scripts\contracts\contracts\free_greenskin_prisoners_contract.nut	
@@ -220,7 +220,7 @@ Shite, shite, shite!	¡Mierda, mierda, mierda!	contrato	scripts\contracts\contra
 Shroud of the Founder	Sudario del Fundador	contrato	scripts\contracts\contracts\obtain_item_contract.nut	
 Siege Fortification	Asediar Fortificación	contrato	scripts\contracts\contracts\siege_fortification_contract.nut	
 Slave Uprising	Levantamiento de esclavos	contrato	scripts\contracts\contracts\slave_uprising_contract.nut	
-Slit their throats.	Cortadles la garganta	contrato	scripts\contracts\contracts\drive_away_bandits_contract.nut	
+Slit their throats.	Córtenles la garganta	contrato	scripts\contracts\contracts\drive_away_bandits_contract.nut	
 So be it.	Que así sea.	contrato	scripts\contracts\contracts\tutorial_contract.nut	
 So much for that.	Así que eso fue todo.	contrato	scripts\contracts\contracts\hunting_unholds_contract.nut	
 Something seems wrong.	Algo no anda bien...	contrato	scripts\contracts\contract.nut	
@@ -288,7 +288,7 @@ We'll take the wardogs.	Tomaremos a los perros de guerra.	contrato	scripts\contr
 We're done here.	Hemos terminado aquí.	contrato	scripts\contracts\contracts\raze_attached_location_contract.nut	
 We're moving out!	¡Nos largamos!	contrato	scripts\contracts\contracts\raid_caravan_contract.nut	
 We're on his trail.	Estamos tras su rastro.	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
-Welcome to the company!	¡Bienvenido a la compañia!	contrato	scripts\contracts\contracts\destroy_orc_camp_contract.nut	
+Welcome to the company!	¡Bienvenido a la compañía!	contrato	scripts\contracts\contracts\destroy_orc_camp_contract.nut	
 Well deserved.	Supongo que ahora deberían llamarme 'el Matarreyes'.	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
 Well, we got paid.	Bueno, al menos han pagado.	contrato	scripts\contracts\contracts\drive_away_nomads_contract.nut	
 Won an important battle	Ganó una batalla importante	contrato	scripts\contracts\contracts\decisive_battle_contract.nut	
@@ -406,7 +406,7 @@ The Oracle	El Oráculo	entidad	scripts\entity\world\locations\legendary\oracle_l
 This location has fortifications	Esta ubicación tiene fortificaciones	entidad	scripts\entity\world\location.nut	
 Tree Stump	Tocón de árbol	entidad	scripts\entity\tactical\objects\tree_stump1.nut	
 Turn done	Turno terminado	entidad	scripts\entity\tactical\actor.nut	
-Unhold Graveyard	Cementerio de Trolls	entidad	scripts\entity\world\locations\legendary\unhold_graveyard_location.nut	
+Unhold Graveyard	Cementerio de Troles	entidad	scripts\entity\world\locations\legendary\unhold_graveyard_location.nut	
 Unknown garrison	Guarnición desconocida	entidad	scripts\entity\world\location.nut	
 Unknown troops	Tropas desconocidas	entidad	scripts\entity\world\party.nut	
 Weapon Display	Estante de armas	entidad	scripts\entity\tactical\objects\goblin_camp_weapon_display.nut	
@@ -491,7 +491,7 @@ Ancient Priests	Sacerdotes ancestrales	general	scripts\config\strings.nut
 Arbalester	Arbalestero	general	scripts\config\strings.nut	
 Arbalesters	Arbalesteros	general	scripts\config\strings.nut	
 Armored Unhold	Trol acorazado	general	scripts\config\strings.nut	
-Armored Unholds	Trols acorazados	general	scripts\config\strings.nut	
+Armored Unholds	Troles acorazados	general	scripts\config\strings.nut	
 Armored Wardog	Perro de guerra con armadura	general	scripts\config\strings.nut	
 Armored Wardogs	Perros de guerra con armadura	general	scripts\config\strings.nut	
 Armored Wiederganger	Wiederganger con armadura	general	scripts\config\strings.nut	
@@ -510,7 +510,7 @@ Barbarian Reavers	Asaltantes bárbaros	general	scripts\config\strings.nut
 Barbarian Thralls	Thralls bárbaros	general	scripts\config\strings.nut	
 Barrens	Tierras Baldías	general	scripts\config\strings.nut	
 Betrayer	Traidor	general	scripts\config\item_names.nut	
-Billmen	Piqueros	general	scripts\config\strings.nut	
+Billmen	Soldados de guja	general	scripts\config\strings.nut	
 Blade Dancer	Danzarín de cuchillas	general	scripts\config\strings.nut	
 Blade Dancers	Danzarines de cuchillas	general	scripts\config\strings.nut	
 Bounty Hunter	Cazarrecompensas	general	scripts\config\strings.nut	
@@ -565,7 +565,7 @@ Goblin Skirmishers	Escaramuzadores goblins	general	scripts\config\strings.nut
 Goblin Wolfriders	Jinetes lobo goblins	general	scripts\config\strings.nut	
 Greater Flesh Golems	Grandes gólems de carne	general	scripts\config\strings.nut	
 Greenskin Catapults	Catapultas pielverde	general	scripts\config\strings.nut	
-Greenskin Invasion	Invasión de Pieles Verdes	general	scripts\ui\screens\tooltip\tooltip_events.nut	
+Greenskin Invasion	Invasión de pieles verdes	general	scripts\ui\screens\tooltip\tooltip_events.nut	
 Gunners	Cañoneros	general	scripts\config\strings.nut	
 Hammer	Martillo	general	scripts\config\item_names.nut	
 Hedge Knights	Caballeros errantes	general	scripts\config\strings.nut	
@@ -651,11 +651,10 @@ Skewer	Espetón	general	scripts\config\item_names.nut
 Slayers	Asesinos	general	scripts\config\item_names.nut	
 Splitter	Partidor	general	scripts\config\item_names.nut	
 Standard Bearers	Abanderados	general	scripts\config\strings.nut	
-Stash	Alijo	general	ui/screens/character	«stash» es siempre «alijo», como en la interfaz («Alijo/Suelo»); «inventory» es «inventario»
 Swordmasters	Maestros espadachines	general	scripts\config\strings.nut	
-Undead Scourge	Plaga de No-muertos	general	scripts\ui\screens\tooltip\tooltip_events.nut	
+Undead Scourge	Plaga de no muertos	general	scripts\ui\screens\tooltip\tooltip_events.nut	
 Unhold	Trol	general	scripts\config\strings.nut	
-Unholds	Trols	general	scripts\config\strings.nut	
+Unholds	Troles	general	scripts\config\strings.nut	
 Vengeance	Venganza	general	scripts\config\item_names.nut	
 Veteran	Veterano	general	scripts\config\strings.nut	
 Ward	Amparo	general	scripts\config\item_names.nut	
@@ -781,21 +780,21 @@ Mutated Cornea	Córnea mutada	habilidad	scripts\skills\effects\goblin_overseer_p
 Mutated Glands	Glándulas mutadas	habilidad	scripts\skills\effects\greater_flesh_golem_potion_effect.nut	
 Night Vision	Visión Nocturna	habilidad	scripts\skills\effects\night_vision_effect.nut	
 Nighttime	De noche	habilidad	scripts\skills\skill.nut	
-No Ammunition!	¡Sin munición	habilidad	scripts\skills\special\no_ammo_warning.nut	
+No Ammunition!	¡Sin munición!	habilidad	scripts\skills\special\no_ammo_warning.nut	
 On bad terrain	En mal terreno	habilidad	scripts\skills\skill.nut	
 Only affects undead targets	Solo afecta a objetivos no muertos	habilidad	scripts\skills\actives\throw_holy_water.nut	
 Overhead Strike	Golpe descendente	habilidad	scripts\skills\actives\ghost_overhead_strike.nut	
 Parasitic Blood	Sangre parásita	habilidad	scripts\skills\effects\necrosavant_potion_effect.nut	
 Perfect Focus	Enfoque perfecto	habilidad	scripts\skills\actives\perfect_focus.nut	
 Poisoned	Envenenado	habilidad	scripts\skills\effects\goblin_poison_effect.nut	
-Possess Undead	Poseer no-muerto	habilidad	scripts\skills\actives\possess_undead_skill.nut	
-Possessing Undead	Poseer no-muerto	habilidad	scripts\skills\effects\possessing_undead_effect.nut	
+Possess Undead	Poseer no muerto	habilidad	scripts\skills\actives\possess_undead_skill.nut	
+Possessing Undead	Poseer no muerto	habilidad	scripts\skills\effects\possessing_undead_effect.nut	
 Pounded to death	Machacado hasta la muerte	habilidad	scripts\skills\actives\censer_strike.nut	
 Protected by a Hex	Protegido por un hechizo	habilidad	scripts\skills\effects\hex_master_effect.nut	
 Pummeled to death	Molido a golpes	habilidad	scripts\skills\actives\hand_to_hand.nut	
 Quick Shot	Disparo rápido	habilidad	scripts\skills\actives\quick_shot.nut	
 Raise Screaming Skulls	Invocar calaveras gritantes	habilidad	scripts\skills\actives\summon_flying_skulls_skill.nut	
-Raise Undead	Levantar no-muerto	habilidad	scripts\skills\actives\raise_undead.nut	
+Raise Undead	Levantar no muerto	habilidad	scripts\skills\actives\raise_undead.nut	
 Reactive Leg Muscles	Músculos de pierna reactivos	habilidad	scripts\skills\effects\goblin_grunt_potion_effect.nut	
 Reactive Muscle Tissue	Tejido muscular reactivo	habilidad	scripts\skills\effects\fallen_hero_potion_effect.nut	
 Release Falcon	Soltar halcón	habilidad	scripts\skills\actives\release_falcon_skill.nut	
@@ -853,7 +852,7 @@ Trapped in Net	Atrapado en una red	habilidad	scripts\skills\effects\net_effect.n
 Trapped in Vines	Atrapado en enredaderas	habilidad	scripts\skills\effects\rooted_effect.nut	
 Trapped in Web	Atrapado en telaraña	habilidad	scripts\skills\effects\web_effect.nut	
 Turned into a pincushion	Convertido en un alfiletero	habilidad	scripts\skills\actives\perforate_skill.nut	
-Unhold Passive	Pasiva de Unhold	habilidad	scripts\skills\racial\unhold_racial.nut	
+Unhold Passive	Pasiva de trol	habilidad	scripts\skills\racial\unhold_racial.nut	
 Unleash Wardog	Liberar perro de guerra	habilidad	scripts\skills\actives\unleash_wardog.nut	
 Unstoppable Charge	Carga imparable	habilidad	scripts\skills\actives\unstoppable_charge_skill.nut	
 Use Bandages	Usar vendas	habilidad	scripts\skills\actives\bandage_ally_skill.nut	
@@ -938,7 +937,7 @@ Adorned Heavy Mail Hauberk	Cota de malla pesada adornada	objeto	scripts\items\ar
 Adorned Mail Shirt	Camisa de malla adornada	objeto	scripts\items\armor\adorned_mail_shirt.nut	
 Adorned Warrior's Armor	Armadura de guerrero adornada	objeto	scripts\items\armor\adorned_warriors_armor.nut	
 Adrenaline Gland	Glándula de adrenalina	objeto	scripts\items\misc\adrenaline_gland_item.nut	
-Aketon Cap	Sombero de cuero	objeto	scripts\items\helmets\aketon_cap.nut	
+Aketon Cap	Gorro de aketon	objeto	scripts\items\helmets\aketon_cap.nut	
 Alloy Headpiece	Yelmo de aleación	objeto	scripts\items\helmets\named\named_metal_bull_helmet.nut	
 Alloy Plate Armor	Armadura de placas de aleación	objeto	scripts\items\armor\named\named_bronze_armor.nut	
 Alp Trophy Necklace	Trofeo de Alp	objeto	scripts\items\accessory\alp_trophy_item.nut	
@@ -954,14 +953,14 @@ Ancient Gold Coins	Monedas de oro antiguas	objeto	scripts\items\loot\ancient_gol
 Ancient Headpiece	Yelmo antiguo	objeto	scripts\items\helmets\ancient\ancient_lich_headpiece.nut	
 Ancient Honor Guard Helmet	Yelmo de guardia de honor ancestral	objeto	scripts\items\helmets\ancient\ancient_honorguard_helmet.nut	
 Ancient Household Helmet	Yelmo doméstico antiguo	objeto	scripts\items\helmets\ancient\ancient_household_helmet.nut	
-Ancient Laurels	Lauréles Antiguos	objeto	scripts\items\helmets\ancient\ancient_laurels.nut	
+Ancient Laurels	Laureles antiguos	objeto	scripts\items\helmets\ancient\ancient_laurels.nut	
 Ancient Legionary Helmet	Yelmo de legionario ancestral	objeto	scripts\items\helmets\ancient\ancient_legionary_helmet.nut	
 Ancient Mail	Cota de malla antigua	objeto	scripts\items\armor\ancient\ancient_mail.nut	
 Ancient Plate Harness	Arnés de placas antiguo	objeto	scripts\items\armor\ancient\ancient_plate_harness.nut	
-Ancient Plated Mail Hauberk	Hauberk de malla chapada antigua	objeto	scripts\items\armor\ancient\ancient_plated_mail_hauberk.nut	
-Ancient Plated Scale Hauberk	Hauberk de escamas chapada antigua	objeto	scripts\items\armor\ancient\ancient_plated_scale_hauberk.nut	
+Ancient Plated Mail Hauberk	Loriga de malla chapada antigua	objeto	scripts\items\armor\ancient\ancient_plated_mail_hauberk.nut	
+Ancient Plated Scale Hauberk	Loriga de escamas chapada antigua	objeto	scripts\items\armor\ancient\ancient_plated_scale_hauberk.nut	
 Ancient Priest Attire	Atuendo de sacerdote ancestral	objeto	scripts\items\armor\ancient\ancient_priest_attire.nut	
-Ancient Sallet	Sallet antiguo	objeto	scripts\items\helmets\named\named_metal_bull_helmet.nut	
+Ancient Sallet	Celada antigua	objeto	scripts\items\helmets\named\named_metal_bull_helmet.nut	
 Ancient Scale Coat	Cota de escamas antigua	objeto	scripts\items\armor\ancient\ancient_scale_coat.nut	
 Ancient Scale Harness	Arnés de escamas antiguo	objeto	scripts\items\armor\ancient\ancient_scale_harness.nut	
 Ancient Skeleton	Esqueleto antiguo	objeto	scripts\items\misc\anatomist\research_notes_undead_item.nut	
@@ -1063,9 +1062,9 @@ Copper Ingots	Lingotes de cobre	objeto	scripts\items\trade\copper_ingots_item.nu
 Cowl of Divination	Capucha de adivinación	objeto	scripts\items\helmets\golems\grand_diviner_headdress.nut	
 Crossbow, Two-Handed	Ballesta, Dos manos	objeto	scripts\items\weapons\crossbow.nut	
 Crown of the South	Corona del Sur	objeto	scripts\items\helmets\named\gold_and_black_turban.nut	
-Crude Axe	Hacha cruda	objeto	scripts\items\weapons\barbarians\crude_axe.nut	
+Crude Axe	Hacha tosca	objeto	scripts\items\weapons\barbarians\crude_axe.nut	
 Crude Faceguard Helmet	Yelmo con protector facial tosco	objeto	scripts\items\helmets\barbarians\crude_faceguard_helmet.nut	
-Crude Metal Helmet	Casco de metal crudo	objeto	scripts\items\helmets\barbarians\crude_metal_helmet.nut	
+Crude Metal Helmet	Casco de metal tosco	objeto	scripts\items\helmets\barbarians\crude_metal_helmet.nut	
 Cruel Falchion	Bracamarte cruel	objeto	scripts\items\weapons\greenskins\goblin_falchion.nut	
 Crypt Cleaver	Cuchilla de cripta	objeto	scripts\items\weapons\ancient\crypt_cleaver.nut	
 Cultist Hood	Capucha cultista	objeto	scripts\items\helmets\cultist_hood.nut	
@@ -1086,11 +1085,11 @@ Decayed Coat of Scales	Cota de escamas deteriorada	objeto	scripts\items\armor\de
 Decayed Full Helm	Yelmo completo deteriorado	objeto	scripts\items\helmets\decayed_full_helm.nut	
 Decayed Great Helm	Gran yelmo deteriorado	objeto	scripts\items\helmets\decayed_great_helm.nut	
 Decayed Heater Shield	Escudo triangular deteriorado	objeto	scripts\items\shields\worn_heater_shield.nut	
-Decayed Reinforced Mail Hauberk	Hauberk de malla reforzado deteriorado	objeto	scripts\items\armor\decayed_reinforced_mail_hauberk.nut	
+Decayed Reinforced Mail Hauberk	Loriga de malla reforzada deteriorada	objeto	scripts\items\armor\decayed_reinforced_mail_hauberk.nut	
 Decorated Full Helm	Yelmo completo ornamentado	objeto	scripts\items\helmets\faction_helm.nut	
 Decorated Nasal Helmet	Yelmo nasal decorado	objeto	scripts\items\helmets\named\named_steppe_helmet_with_mail.nut	
 Decorated Nordic Helmet	Yelmo nórdico ornamentado	objeto	scripts\items\helmets\named\named_nordic_helmet_with_closed_mail.nut	
-Decorated Sallet	Sallet decorado	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
+Decorated Sallet	Celada decorada	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
 Defense	Defensa	objeto	scripts\items\armor\named\brown_coat_of_plates_armor.nut	
 Deformed Valuables	Objetos de valor deformados	objeto	scripts\items\loot\deformed_valuables_item.nut	
 Desert Crest	Cresta del desierto	objeto	scripts\items\helmets\named\gold_and_black_turban.nut	
@@ -1172,8 +1171,8 @@ Golden Goose	Ganso Dorado	objeto	scripts\items\special\golden_goose_item.nut
 Golden Lamellar	Laminar dorado	objeto	scripts\items\armor\named\named_golden_lamellar_armor.nut	
 Golden Rank Insignia	Insignia de rango dorada	objeto	scripts\items\loot\goblin_rank_insignia_item.nut	
 Golden Reminder	Recordatorio dorado	objeto	scripts\items\armor\named\golden_scale_armor.nut	
-Golden Skullcap	Cráneo dorado	objeto	scripts\items\helmets\named\golden_feathers_helmet.nut	
-Grants a perk point	Otorga un punto de beneficio	objeto	scripts\items\special\trade_jug_01_item.nut	
+Golden Skullcap	Casquete dorado	objeto	scripts\items\helmets\named\golden_feathers_helmet.nut	
+Grants a perk point	Otorga un punto de ventaja	objeto	scripts\items\special\trade_jug_01_item.nut	
 Greasejar Potion	Poción de tarro de grasa	objeto	scripts\items\misc\anatomist\goblin_shaman_potion_item.nut	
 Green Vial	Vial Verde	objeto	scripts\items\special\bodily_reward_item.nut	
 Greenskin Research Notes	Notas de investigación de pieles verdes	objeto	scripts\items\misc\anatomist\research_notes_greenskins_item.nut	
@@ -1299,7 +1298,7 @@ Mace and Hammer	Maza y martillo	objeto	scripts\items\weapons\golems\golem_mace_h
 Mace, One-Handed	Maza, Una mano	objeto	scripts\items\weapons\barbarians\claw_club.nut	
 Mace, Two-Handed	Maza, Dos manos	objeto	scripts\items\weapons\barbarians\two_handed_spiked_mace.nut	
 Mail Coif	Cofia de malla	objeto	scripts\items\helmets\mail_coif.nut	
-Mail Hauberk	Hauberk de malla	objeto	scripts\items\armor\mail_hauberk.nut	
+Mail Hauberk	Loriga de malla	objeto	scripts\items\armor\mail_hauberk.nut	
 Mail Patch	Parche de malla	objeto	scripts\items\armor_upgrades\mail_patch_upgrade.nut	
 Mail Shirt	Camisa de malla	objeto	scripts\items\armor\mail_shirt.nut	
 Mail with Lamellar Plating	Malla revestida con láminas	objeto	scripts\items\armor\oriental\mail_and_lamellar_plating.nut	
@@ -1362,7 +1361,7 @@ Occult Eye Mask	Máscara de ojo ocultista	objeto	scripts\items\helmets\golems\fa
 Occult Robes	Túnicas ocultistas	objeto	scripts\items\armor\golems\fault_finder_robes.nut	
 Old Wooden Shield	Viejo escudo de madera	objeto	scripts\items\shields\wooden_shield_old.nut	
 Open Leather Cap	Gorro de cuero abierto	objeto	scripts\items\helmets\open_leather_cap.nut	
-Open Sallet	Sallet abierto	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
+Open Sallet	Celada abierta	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
 Orange and Red Paint	Pintura roja y naranja	objeto	scripts\items\misc\paint_orange_red_item.nut	
 Orc Trophy	Trofeo de Orco	objeto	scripts\items\accessory\orc_trophy_item.nut	
 Ornate Tome	Tomo ornamentado	objeto	scripts\items\loot\ornate_tome_item.nut	
@@ -1435,11 +1434,11 @@ Reinforced Helm	Yelmo reforzado	objeto	scripts\items\helmets\named\nasal_feather
 Reinforced Leather Armor	Armadura de cuero reforzada	objeto	scripts\items\armor\reinforced_leather_tunic.nut	
 Reinforced Mail	Malla reforzada	objeto	scripts\items\armor\named\blue_studded_mail_armor.nut	
 Reinforced Mail Coif	Cota de malla reforzada	objeto	scripts\items\helmets\reinforced_mail_coif.nut	
-Reinforced Mail Hauberk	Hauberk de malla reforzada	objeto	scripts\items\armor\reinforced_mail_hauberk.nut	
+Reinforced Mail Hauberk	Loriga de malla reforzada	objeto	scripts\items\armor\reinforced_mail_hauberk.nut	
 Reinforced Skirmisher Shield	Escudo de hostigador reforzado	objeto	scripts\items\shields\greenskins\goblin_heavy_shield.nut	
 Reinforced Throwing Net	Red arrojadiza reforzada	objeto	scripts\items\tools\reinforced_throwing_net.nut	
 Reinforced Wooden Flail	Mayal de madera reforzado	objeto	scripts\items\weapons\reinforced_wooden_flail.nut	
-Ribboned Sallet	Sallet ornamentado	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
+Ribboned Sallet	Celada ornamentada	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
 Ripped Cloth	Tela rasgada	objeto	scripts\items\armor\ancient\ancient_ripped_cloth.nut	
 Ritual Armor	Armadura ritual	objeto	scripts\items\armor\barbarians\barbarian_ritual_armor.nut	
 Ritual Headpiece	Tocado ritual	objeto	scripts\items\helmets\greenskins\goblin_shaman_helmet.nut	
@@ -1457,7 +1456,7 @@ Rusty Mail Coif	Cofia de malla oxidada	objeto	scripts\items\helmets\rusty_mail_c
 Rusty Warblade	Hoja de guerra oxidada	objeto	scripts\items\weapons\barbarians\rusty_warblade.nut	
 Saif	Saif	objeto	scripts\items\weapons\oriental\saif.nut	
 Sallet Helmet	Yelmo celada	objeto	scripts\items\helmets\sallet_helmet.nut	
-Sallet with Mail	Sallet con malla	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
+Sallet with Mail	Celada con malla	objeto	scripts\items\helmets\named\sallet_green_helmet.nut	
 Scale Armor	Armadura de escamas	objeto	scripts\items\armor\named\golden_scale_armor.nut	
 Scale Clad	Revestido de escamas	objeto	scripts\items\shields\named\named_lindwurm_shield.nut	
 Scale Shirt	Camisola de escamas	objeto	scripts\items\armor\named\golden_scale_armor.nut	
@@ -1467,7 +1466,7 @@ Schrat's Shield	Corteza de Schrat	objeto	scripts\items\shields\beasts\schrat_shi
 Scorpion's Helm	Yelmo del Escorpión	objeto	scripts\items\helmets\named\gold_and_black_turban.nut	
 Scrap Metal Armor	Armadura de chatarra	objeto	scripts\items\armor\barbarians\scrap_metal_armor.nut	
 Sea Raider Helmet	Yelmo de Huscarl	objeto	scripts\items\helmets\named\named_nordic_helmet_with_closed_mail.nut	
-Second Wind Potion	Poción de Segundo Aire	objeto	scripts\items\accessory\recovery_potion_item.nut	
+Second Wind Potion	Poción de segundo aliento	objeto	scripts\items\accessory\recovery_potion_item.nut	
 Segmented Helmet	Yelmo segmentado	objeto	scripts\items\helmets\named\red_and_gold_band_helmet.nut	
 Sellsword's Armor	Armadura de mercenario	objeto	scripts\items\armor\sellsword_armor.nut	
 Sellsword's Hide	Pellejo de mercenario	objeto	scripts\items\armor\named\named_sellswords_armor.nut	
@@ -1477,7 +1476,7 @@ Serpent Skin Mantle	Manto de piel de serpiente	objeto	scripts\items\armor_upgrad
 Severed Tentacle	Tentáculo cortado	objeto	scripts\items\misc\kraken_tentacle_item.nut	
 Shimmering Ashes	Cenizas relucientes	objeto	scripts\items\misc\vampire_dust_item.nut	
 Shimmering Helmet	Yelmo reluciente	objeto	scripts\items\helmets\named\golden_feathers_helmet.nut	
-Shining Hauberk	Hauberk resplandeciente	objeto	scripts\items\armor\named\black_and_gold_armor.nut	
+Shining Hauberk	Loriga resplandeciente	objeto	scripts\items\armor\named\black_and_gold_armor.nut	
 Short Bow	Arco corto	objeto	scripts\items\weapons\short_bow.nut	
 Signet Ring	Anillo con sello	objeto	scripts\items\loot\signet_ring_item.nut	
 Silk Toga	Toga de seda	objeto	scripts\items\armor\golems\greater_flesh_golem_armor_01.nut	
@@ -1558,7 +1557,7 @@ Two-Handed Spiked Mace	Maza con púas a dos manos	objeto	scripts\items\weapons\b
 Two-handed Flail	Mayal a dos manos	objeto	scripts\items\weapons\two_handed_flail.nut	
 Two-handed Wooden Flail	Mayal de madera a dos manos	objeto	scripts\items\weapons\two_handed_wooden_flail.nut	
 Uncut Gems	Gemas sin cortar	objeto	scripts\items\trade\uncut_gems_item.nut	
-Undead Trophy	Trofeo de No-Muerto	objeto	scripts\items\accessory\undead_trophy_item.nut	
+Undead Trophy	Trofeo de No Muerto	objeto	scripts\items\accessory\undead_trophy_item.nut	
 Undertaker's Apron	Delantal del sepulturero	objeto	scripts\items\armor\undertaker_apron.nut	
 Undertaker's Hat	Sombrero del sepulturero	objeto	scripts\items\helmets\undertaker_hat.nut	
 Unhold Fur Cloak	Manto de pellejo de Trol	objeto	scripts\items\armor_upgrades\unhold_fur_upgrade.nut	
@@ -1578,7 +1577,7 @@ Wardog Collar	Collar de perro de guerra	objeto	scripts\items\accessory\wardog_it
 Warhound Collar	Collar de mastín de guerra	objeto	scripts\items\accessory\warhound_item.nut	
 Warlord's Helm	Yelmo del Señor de la guerra	objeto	scripts\items\helmets\named\named_conic_helmet_with_faceguard.nut	
 Water Skin	Odre de agua	objeto	scripts\items\special\fountain_of_youth_item.nut	
-Webbed Valuables	Valuables cubiertos de telaraña	objeto	scripts\items\loot\webbed_valuables_item.nut	
+Webbed Valuables	Objetos de valor cubiertos de telaraña	objeto	scripts\items\loot\webbed_valuables_item.nut	
 White Pearls	Perlas blancas	objeto	scripts\items\loot\white_pearls_item.nut	
 White and Blue Paint	Pintura azul y blanca	objeto	scripts\items\misc\paint_white_blue_item.nut	
 Winged Mace	Maza alada	objeto	scripts\items\weapons\winged_mace.nut	
@@ -1627,7 +1626,7 @@ Clubfooted	Pie zambo	rasgo	scripts\skills\traits\clubfooted_trait.nut
 Craven	Cobarde	rasgo	scripts\skills\traits\craven_trait.nut	
 Deathwish	Temerario	rasgo	scripts\skills\traits\deathwish_trait.nut	
 Disciple of Davkul	Discípulo de Davkul	rasgo	scripts\skills\traits\cultist_disciple_trait.nut	
-Eagle Eyes	Ojos de halcón	rasgo	scripts\skills\traits\eagle_eyes_trait.nut	
+Eagle Eyes	Ojos de águila	rasgo	scripts\skills\traits\eagle_eyes_trait.nut	
 Fanatic of Davkul	Fanático de Davkul	rasgo	scripts\skills\traits\cultist_fanatic_trait.nut	
 Fear of Beasts	Miedo a las Bestias	rasgo	scripts\skills\traits\fear_beasts_trait.nut	
 Fear of Greenskins	Miedo a los Pieles Verdes	rasgo	scripts\skills\traits\fear_greenskins_trait.nut	
@@ -1690,6 +1689,6 @@ Oathtaker	Juramentado	trasfondo	scripts\skills\backgrounds\paladin_background.nu
 One Shot	Un disparo	trasfondo	scripts\skills\backgrounds\hunter_background.nut	
 Orc Slayer	Destructor de orcos	trasfondo	scripts\skills\backgrounds\orc_slayer_background.nut	
 Pacified Flagellant	Flagelante pacificado	trasfondo	scripts\skills\backgrounds\pacified_flagellant_background.nut	
-Regent in Absentia	Regente en Absenta	trasfondo	scripts\skills\backgrounds\regent_in_absentia_background.nut	
+Regent in Absentia	Regente en ausencia	trasfondo	scripts\skills\backgrounds\regent_in_absentia_background.nut	
 Retired Soldier	Soldado retirado	trasfondo	scripts\skills\backgrounds\retired_soldier_background.nut	
 Son of the Desert	Hijo del Desierto	trasfondo	scripts\skills\backgrounds\nomad_background.nut	
