@@ -2,7 +2,7 @@
 
 Hacia dónde va el pack. El detalle de cada tarea está en las [issues](https://github.com/backmind/battle-brothers-es/issues), agrupadas por [milestone](https://github.com/backmind/battle-brothers-es/milestones); este documento solo marca la dirección.
 
-## Hecho: el juego base y Legends
+## Hecho: el juego base, Legends y Stronghold
 
 La traducción del juego base y sus expansiones está completa desde la 1.0.0. La numeración salta de la 1.0.1 a la 4.0.0 para continuar la de la traducción anterior en Nexus, que llegó a la 3.0.5.
 
@@ -10,9 +10,9 @@ La traducción del juego base y sus expansiones está completa desde la 1.0.0. L
 
 [Stronghold](https://www.nexusmods.com/battlebrothers/mods/324), el mod para fundar y gestionar una base propia, está traducido desde la 6.0.0, con su pantalla de gestión, y se carga del mismo modo.
 
-## Ahora: mantener los dos
+## Ahora: mantenerlos
 
-Las versiones 5.x mantienen el base y Legends: erratas, textos que se cuelan en inglés o no caben en pantalla, y lo que traiga cada parche del juego o cada versión de Legends. Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).
+Las versiones 6.x mantienen el base y los mods traducidos: erratas, textos que se cuelan en inglés o no caben en pantalla, y lo que traiga cada parche del juego o cada versión de los mods. Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).
 
 Las versiones de prueba, cuando las haya, se publican como *pre-release* en la página de [releases](https://github.com/backmind/battle-brothers-es/releases), así que el aviso de actualizaciones de MSU no se las ofrece a quien tiene la versión estable; para probar una, hay que bajarla de esa página a mano.
 
