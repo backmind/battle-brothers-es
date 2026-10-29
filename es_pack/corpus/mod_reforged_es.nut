@@ -1673,7 +1673,7 @@ local pairs = [
     // context: ::Const.Strings.RF_VampireLordTitles
     {
         en = "the Deathless"
-        es = "el Inmortal"
+        es = "el Sin Muerte"
     }
     // context: ::Const.Strings.RF_VampireLordTitles
     {
@@ -2071,7 +2071,7 @@ local pairs = [
     // context: ::Const.Strings.RF_DraugrTitles
     {
         en = "the Cairn King"
-        es = "el Rey del Cairn"
+        es = "el Rey del Majano"
     }
     // context: ::Const.Strings.RF_DraugrTitles
     {
@@ -3486,7 +3486,7 @@ local pairs = [
     // context: ::Const.Strings.WhipNames.extend()
     {
         en = "Thornwhip"
-        es = "Látigo de espinas"
+        es = "Látigo de Espinas"
     }
     // context: ::Const.Strings.WhipNames.extend()
     {
@@ -4469,7 +4469,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Keep it together!"
-        es = "¡Resistiré!"
+        es = "¡Mantén la compostura!"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -4509,7 +4509,7 @@ local pairs = [
         // "When no members of your faction are adjacent to you nor are there more than 1 within 2 tiles of distance from you, gain a " + ::MSU.Text.colorPositive("15%") + " bonus to [Melee Skill|Concept.MeleeSkill], [Ranged Skill|Concept.RangeSkill], [Melee Defense|Concept.MeleeDefense], [Ranged Defense|Concept.RangeDefense], and [Resolve|Concept.Bravery]."
         mode = "pattern"
         en = "When no members of your faction are adjacent to you nor are there more than 1 within 2 tiles of distance from you, gain a <pct:val_tag> bonus to [Melee Skill|Concept.MeleeSkill], [Ranged Skill|Concept.RangeSkill], [Melee Defense|Concept.MeleeDefense], [Ranged Defense|Concept.RangeDefense], and [Resolve|Concept.Bravery]."
-        es = "Cuando ningún miembro de tu facción está adyacente a ti ni hay más de 1 a 2 casillas o menos de ti, ganas una bonificación del <pct> a la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill], la [Habilidad a distancia|Concept.RangeSkill], la [Defensa cuerpo a cuerpo|Concept.MeleeDefense], la [Defensa a distancia|Concept.RangeDefense] y la [Resolución|Concept.Bravery]."
+        es = "Cuando ningún miembro de tu facción está adyacente a ti ni hay más de 1 en un radio de 2 casillas, ganas una bonificación del <pct> a la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill], la [Habilidad a distancia|Concept.RangeSkill], la [Defensa cuerpo a cuerpo|Concept.MeleeDefense], la [Defensa a distancia|Concept.RangeDefense] y la [Resolución|Concept.Bravery]."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
@@ -5485,7 +5485,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_DeepCuts.::UPD.getDescription().Fluff
     {
         en = "You know the best whetstone techniques to get your cutting edge wickedly sharp!"
-        es = "¡Conoces los mejores trucos de la piedra de afilar para dejar tu filo cruelmente cortante!"
+        es = "¡Conoces los mejores trucos de la piedra de afilar para dejar tu filo endiabladamente afilado!"
     }
     // context: ::MSU.Table.merge().RF_DeepCuts.::UPD.getDescription().Requirement
     {
@@ -7135,7 +7135,7 @@ local pairs = [
     // context: ::Const.TipOfTheDay[index]
     {
         en = "Reforged: Similar to Flails, Bolas ignore the defense bonus of shields but not of 'Shieldwall'."
-        es = "Reforged: Igual que los mayales, las boleadoras ignoran la bonificación de defensa de los escudos, pero no la de 'Muro de escudos'."
+        es = "Reforged: Igual que los mayales, las bolas ignoran la bonificación de defensa de los escudos, pero no la de 'Muro de escudos'."
     }
     // context: ::Const.TipOfTheDay.extend()
     {
@@ -7937,7 +7937,10 @@ local pairs = [
         es = "Los huesos visten oro y pieles, igual que en vida. Y lo guardan con las mismas manos."
     }
     // FILE: mod_reforged\hooks\contracts\contract.nut
-    // en = "Negotiation"
+    {
+        en = "Negotiation"
+        es = "Negociación"
+    }
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
     // en = "someone"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
@@ -8687,7 +8690,7 @@ local pairs = [
     // context: charge.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee"
-        es = "No se puede usar porque este personaje está [involucrado|Concept.ZoneOfControl] en combate cuerpo a cuerpo"
+        es = "No se puede usar porque este personaje está [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo"
     }
     // FILE: mod_reforged\hooks\skills\actives\charm_skill.nut
     // context: charm_skill.q.create.create.m.Description.::Reforged.Mod.Tooltips.parseString()
@@ -9641,7 +9644,7 @@ local pairs = [
     // context: uproot_zoc_skill.q.onQueryTooltip.onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will [$ $|Skill+rooted_effect] the target upon a successful [attack of opportunity|Concept.ZoneOfControl]"
-        es = "Deja [$ $|Skill+rooted_effect] al objetivo si su [ataque de oportunidad|Concept.ZoneOfControl] tiene éxito"
+        es = "Deja [$ $|Skill+rooted_effect] al objetivo si el [ataque de oportunidad|Concept.ZoneOfControl] tiene éxito"
     }
     // FILE: mod_reforged\hooks\skills\actives\warcry.nut
     // context: warcry.q.create.create.m.Description.::Reforged.Mod.Tooltips.parseString()
@@ -10117,7 +10120,7 @@ local pairs = [
     // context: perk_inspiring_presence.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Allies who start their [turn|Concept.Turn] adjacent to this character when they are [engaged|Concept.ZoneOfControl] in melee or are adjacent to an ally [engaged|Concept.ZoneOfControl] in melee will gain the [$ $|Skill+rf_inspiring_presence_buff_effect] effect"
-        es = "Los aliados que empiecen su [turno|Concept.Turn] adyacentes a este personaje estando [involucrados|Concept.ZoneOfControl] en combate cuerpo a cuerpo, o adyacentes a un aliado [involucrado|Concept.ZoneOfControl] en combate cuerpo a cuerpo, reciben el efecto [$ $|Skill+rf_inspiring_presence_buff_effect]"
+        es = "Los aliados que empiecen su [turno|Concept.Turn] adyacentes a este personaje estando [trabados|Concept.ZoneOfControl] en combate cuerpo a cuerpo, o adyacentes a un aliado [involucrado|Concept.ZoneOfControl] en combate cuerpo a cuerpo, reciben el efecto [$ $|Skill+rf_inspiring_presence_buff_effect]"
     }
     // context: perk_inspiring_presence.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -11109,7 +11112,7 @@ local pairs = [
     // context: generalPage.addBooleanSetting()
     {
         en = "If enabled, skills that are normally used immediately (e.g. Shieldwall, Rally) will instead require you to target your character. This allows you to preview Action Point and Fatigue costs and the predicted affordability of other skills. Hold the 'Confirm Skill Use' key (default Ctrl) to bypass this and use the skill immediately.\n\nIf disabled, these skills are used immediately as in vanilla, but the keybind can be used to preview them and require confirmation."
-        es = "Si está activado, las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Arengar) te pedirán que selecciones a tu personaje como objetivo. Así puedes previsualizar los costes de Puntos de acción y de Fatiga y si te alcanzará para usar otras habilidades. Mantén la tecla de 'Confirmar uso de habilidades' (Ctrl por defecto) para saltarte esto y usar la habilidad al instante.\n\nSi está desactivado, estas habilidades se usan al instante, como en el juego base, pero el atajo de teclado sirve para previsualizarlas y pedir confirmación."
+        es = "Si está activado, las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas) te pedirán que selecciones a tu personaje como objetivo. Así puedes previsualizar los costes de Puntos de acción y de Fatiga y si te alcanzará para usar otras habilidades. Mantén la tecla de 'Confirmar uso de habilidades' (Ctrl por defecto) para saltarte esto y usar la habilidad al instante.\n\nSi está desactivado, estas habilidades se usan al instante, como en el juego base, pero el atajo de teclado sirve para previsualizarlas y pedir confirmación."
     }
     // context: generalPage.addTitle()
     {
@@ -11131,7 +11134,7 @@ local pairs = [
     // context: generalPage.addEnumSetting()
     {
         en = "Allows you to save some time by skipping to a certain screen when opening a contract in settlements.\n\nDisabled: Same behavior as vanilla, you have to click through all of the contract's screens.\n\nNegotiation: Skip the introduction screens and go straight to the negotiation.\n\nOverview: Skip to the final screen in the contract where you can accept or reject it. With this option, you will no longer be able to manually negotiate contracts."
-        es = "Te ahorra algo de tiempo saltando a una pantalla concreta al abrir un contrato en un asentamiento.\n\nDesactivado: igual que en el juego base, tienes que pasar por todas las pantallas del contrato.\n\nNegotiation: se salta las pantallas de presentación y va directo a la negociación.\n\nDescripción general: salta a la última pantalla del contrato, donde puedes aceptarlo o rechazarlo. Con esta opción ya no podrás negociar los contratos a mano."
+        es = "Te ahorra algo de tiempo saltando a una pantalla concreta al abrir un contrato en un asentamiento.\n\nDesactivado: igual que en el juego base, tienes que pasar por todas las pantallas del contrato.\n\nNegociación: se salta las pantallas de presentación y va directo a la negociación.\n\nDescripción general: salta a la última pantalla del contrato, donde puedes aceptarlo o rechazarlo. Con esta opción ya no podrás negociar los contratos a mano."
     }
     // context: generalPage.addRangeSetting()
     {
@@ -11407,7 +11410,7 @@ local pairs = [
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     {
         en = "Used to toggle the confirmation requirement for skills that are normally used immediately (e.g. Shieldwall, Rally). It allows you to either preview the Action Point and Fatigue costs or bypass confirmation, depending on your 'Confirm Skill Use' setting."
-        es = "Activa o desactiva la confirmación de las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Arengar). Te permite previsualizar los costes de Puntos de acción y de Fatiga o saltarte la confirmación, según tu ajuste de 'Confirmar uso de habilidades'."
+        es = "Activa o desactiva la confirmación de las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas). Te permite previsualizar los costes de Puntos de acción y de Fatiga o saltarte la confirmación, según tu ajuste de 'Confirmar uso de habilidades'."
     }
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     // en = "ctrl+tab"  // combinación de teclas por defecto, no es texto
@@ -12318,7 +12321,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().create.m.Screens.push().start.bro.improveMood()
     {
         en = "The company's champion won an impressive duel"
-        es = "La gran figura de la compañía ganó un duelo impresionante"
+        es = "El campeón de la compañía ganó un duelo impresionante"
     }
     // en = "Defeat"
     // en base_es
@@ -14167,7 +14170,7 @@ local pairs = [
     // context: rf_halberd_sunder_skill.::inherit().create.m.Name
     {
         en = "Sunder"
-        es = "Hendir"
+        es = "Quebrantar"
     }
     // FILE: scripts\skills\actives\rf_heavy_cleave_skill.nut
     // context: rf_heavy_cleave_skill.::inherit().create.m.Name

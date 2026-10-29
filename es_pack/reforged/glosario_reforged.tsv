@@ -197,7 +197,7 @@ Smash Shield	Destrozar escudo	habilidad	mod_reforged\hooks\skills\actives\split_
 Stance: Half Swording	Postura: Media espada	habilidad	scripts\skills\actives\rf_swordmaster_stance_half_swording_skill.nut	
 Stance: Meisterhau	Postura: Meisterhau	habilidad	scripts\skills\actives\rf_swordmaster_stance_meisterhau_skill.nut	
 Stance: Reverse Grip	Postura: Agarre invertido	habilidad	scripts\skills\actives\rf_swordmaster_stance_reverse_grip_skill.nut	
-Sunder	Hendir	habilidad	scripts\skills\actives\rf_halberd_sunder_skill.nut	
+Sunder	Quebrantar	habilidad	scripts\skills\actives\rf_halberd_sunder_skill.nut	revisión, 29/10: «Hendir» es Hew en el base
 Sword Thrust	Punzada de espada	habilidad	scripts\skills\actives\rf_sword_thrust_skill.nut	base: Thrust = Lanzazo, Lunge = Estocada
 Swordmaster's Finesse	Finura del maestro espadachín	habilidad	scripts\skills\effects\rf_old_swordmaster_scenario_avatar_effect.nut	
 Swordmaster's Training	Entrenamiento del maestro espadachín	habilidad	scripts\skills\effects\rf_old_swordmaster_scenario_recruit_effect.nut	
