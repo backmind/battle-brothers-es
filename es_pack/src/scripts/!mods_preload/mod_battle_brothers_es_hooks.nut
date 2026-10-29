@@ -645,8 +645,11 @@ mod.queue(">mod_rosetta", function () {
     // Hay valores que llegan coloreados enteros ("[color=#6f91c9]Direwolves[/color]",
     // con Const.UI.getColorized en los contratos de Legends) y así no casan con
     // el par del nombre: si el valor entero no traduce, se traduce lo de dentro.
+    // Y los que son nombre + título compuestos ("%barbarianname%", el caso 44).
     local function traduceValor(_v) {
         local t = _(_v);
+        if (t == _v && "BattleBrothersEs" in getroottable() && "traduceTitulo" in ::BattleBrothersEs)
+            t = ::BattleBrothersEs.traduceTitulo(_v);
         if (t != _v || _v.find("[color=") != 0 || _v.len() < 16 || _v.slice(-8) != "[/color]") return t;
         local i = _v.find("]"), dentro = _v.slice(i + 1, -8);
         local td = _(dentro);
@@ -689,6 +692,65 @@ mod.queue(">mod_rosetta", function () {
     mod.hook("scripts/ui/screens/menu/tactical_menu_screen", function (q) {
         q.show = @(__original) function (_isRetreatAllowed, _isQuitAllowed, _quitText) {
             return __original(_isRetreatAllowed, _isQuitAllowed, typeof _quitText == "string" ? _(_quitText) : _quitText);
+        }
+    })
+
+    // Caso 44: los nombres de campeón con el título pegado. Casi todos los
+    // títulos del juego van aparte, en m.Title, y se traducen al leerlos. Pero
+    // hay nombres que el juego compone en inglés y guarda en m.Name, que nadie
+    // traduce: salía "Mukhtar the Desert Raider" en combate (QA 29/10). Son:
+    //   - los campeones de las tablas de aparición: world_entity_common
+    //     (addTroop y addUnitsToCombat, y sus copias en Legends) los nombra
+    //     generateName(NameList) + " " + TitleList[...], y setupEntity se lo
+    //     pasa al personaje con setName (tactical_entity_manager.nut:2146);
+    //   - el jefe nómada (nombre + NomadChampionTitles) y el noble
+    //     (NobleTitles + nombre), que se lo ponen ellos mismos en create;
+    //   - los valores de plantilla %randomvizier% (character_background) y
+    //     %barbarianname% (drive_away_barbarians_contract), que van por el
+    //     caso 28.
+    // Todos los títulos tienen par; no lo tiene la suma. Se traduce en
+    // setupEntity, por donde pasa todo personaje que entra en combate, en vez
+    // de en cada generateName: Legends sustituye entero el del noble y se
+    // llevaría el enganche. Las listas se leen de Const.Strings al primer uso
+    // (todas las "*Titles", con las de Legends), no de una tabla fija.
+    local titulos = null;
+    local function traduceTitulo(_s) {
+        if (typeof _s != "string" || _s == "") return _s;
+        if (titulos == null) {
+            titulos = [];
+            foreach (k, v in ::Const.Strings)
+                if (typeof v == "array" && k.len() > 6 && k.slice(-6) == "Titles")
+                    foreach (x in v)
+                        if (typeof x == "string" && x != "") titulos.push(x);
+        }
+        foreach (x in titulos) {
+            local n = x.len();
+            if (_s.len() <= n + 1) continue;
+            if (_s.slice(-n - 1) == " " + x) {
+                local tx = _(x);
+                if (tx != x) return _(_s.slice(0, -n - 1)) + " " + tx;
+            }
+            else if (_s.slice(0, n + 1) == x + " ") {
+                local tx = _(x);
+                if (tx != x) return tx + " " + _(_s.slice(n + 1));
+            }
+        }
+        return _s;
+    }
+    if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
+    ::BattleBrothersEs.traduceTitulo <- traduceTitulo;
+    mod.hook("scripts/entity/tactical/tactical_entity_manager", function (q) {
+        q.setupEntity = @(__original) function (_e, _t) {
+            __original(_e, _t);
+            try {
+                // El nombre de tropa (un campeón) puede ser también un nombre
+                // suelto de la lista con par propio ("The Sandstorm"); el del
+                // personaje común no se toca: es su tipo ("Brigand Raider"),
+                // que se traduce al leerlo y que hay código que compara.
+                local n = _e.getNameOnly(), t = traduceTitulo(n);
+                if (t == n && ("Name" in _t) && _t.Name != "") t = _(n);
+                if (t != n) _e.setName(t);
+            } catch (e) {}
         }
     })
 
