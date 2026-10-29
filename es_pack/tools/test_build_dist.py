@@ -1273,8 +1273,12 @@ def test_cada_mod_tiene_su_corpus_y_el_preload_lo_carga_solo_si_esta():
     for c in corpus[1:]:
         assert c["ruta"].is_file(), c["ruta"]
         assert _re.fullmatch(r"\d+(\.\d+)*", c["version"]), c["version"]
-        bloque = _re.search(r'mod\.queue\(">%s".*?\n\}\);' % c["id"], t, _re.S)
-        assert bloque, "el preload no encola nada tras %s" % c["id"]
+        # Tras el mod, o antes si el mod compone sus textos mientras carga
+        # (Reforged): la cola que lo nombra con > o < y que incluye su corpus.
+        bloque = _re.search(r'mod\.queue\([^\n]*"[<>]%s"[^\n]*\n(?:(?!\n\}\);).)*?'
+                            r'::include\("mod_battle_brothers_es/%s"\).*?\n\}\);'
+                            % (c["id"], c["ruta"].stem), t, _re.S)
+        assert bloque, "el preload no encola nada junto a %s" % c["id"]
         assert '::Hooks.hasMod("%s")' % c["id"] in bloque.group(0)
         assert '::include("mod_battle_brothers_es/%s")' % c["ruta"].stem in bloque.group(0)
     # El corpus base se sigue cargando siempre, fuera de cualquier cola.
@@ -1638,6 +1642,49 @@ def test_sonda_de_los_textos_que_monta_legends(tmp_path):
     for que in ("ventajas", "runas"):
         bien, total = map(int, re.search(que + r" en castellano: (\d+) / (\d+)", salida).groups())
         assert bien == total > 30, salida[-6000:]
+
+
+def test_sonda_de_los_enganches_de_reforged(tmp_path):
+    """Corre sq_probe_reforged.nut con el runtime real de Rosetta, los pares que
+    irían al zip y el código real de Nested Tooltips y UPD: parseString traduce
+    antes de codificar, los nombres dinámicos salen traducidos, UPD compone con
+    cabeceras en castellano y pasa sus ventajas vanilla por Rosetta, "Reach
+    Advantage" cambia con Reforged y las coletillas casan. Necesita las fuentes
+    (lotes.py --mod nested_tooltips|upd extraer), un intérprete Squirrel y
+    stdlib; sin ellos, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    nt = REPO / "es_pack" / "nested_tooltips" / "fuente"
+    upd = REPO / "es_pack" / "upd" / "fuente"
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    if not (nt / "msu").is_dir() or not (upd / "upd" / "config.nut").is_file():
+        pytest.skip("sin las fuentes de Nested Tooltips y UPD (lotes.py extraer)")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    claves = REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut"
+    packs = []
+    for c in corpus_del_pack():
+        if c["id"] == "mod_legends":
+            continue  # no convive con Reforged
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs += [p] if c["id"] == "vanilla" else [claves, p]
+    packs.insert(1, IDS)
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), NT_DIR=str(nt), UPD_DIR=str(upd),
+               SONDA_PACKS=";".join(str(p) for p in packs))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_reforged.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
 
 
 def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
