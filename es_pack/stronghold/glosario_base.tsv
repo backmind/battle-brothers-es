@@ -303,8 +303,8 @@ A Hexe	Una hexe	entidad	scripts\entity\tactical\enemies\hexe.nut
 A Hyena	Una hiena	entidad	scripts\entity\tactical\enemies\hyena.nut	
 A Lindwurm	Un lindwurm	entidad	scripts\entity\tactical\enemies\lindwurm.nut	
 A Schrat	Un schrat	entidad	scripts\entity\tactical\enemies\schrat.nut	
-A Serpent	Una serpiente gigante	entidad	scripts\entity\tactical\enemies\serpent.nut	
-A Webknecht	Una webknecht	entidad	scripts\entity\tactical\enemies\spider.nut	
+A Serpent	Una serpiente	entidad	scripts\entity\tactical\enemies\serpent.nut	
+A Webknecht	Un webknecht	entidad	scripts\entity\tactical\enemies\spider.nut	
 A Wolf	Un lobo	entidad	scripts\entity\tactical\enemies\goblin_wolfrider.nut	
 A Young Orc	Un orco joven	entidad	scripts\entity\tactical\enemies\orc_young.nut	
 A barbarian idol.	Un ídolo bárbaro.	entidad	scripts\entity\tactical\objects\barbarian_camp_small_idol.nut	

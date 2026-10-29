@@ -198,7 +198,7 @@ local pairs = [
         // dejaba "Crowns" dentro del hueco sin traducir (QA 29/08).
         mode = "pattern"
         en = "You gain <v:val_tag> Crowns"
-        es = "Ganas <v> coronas"
+        es = "Obtienes <v> Coronas"
     }
     {
         // text = "You gain " + getArticle(item.getName()) + item.getName(): el articulo
@@ -460,15 +460,15 @@ local pairs = [
     // FILE: scripts\ambitions\ambitions\defeat_greenskins_ambition.nut
     {
         en = "The Greenskin Invasion is threatening to sweep away our world.\nWe shall stand strong and fend it off, for this is how legends are born!"
-        es = "La Invasión Pielverde amenaza con arrasar nuestro mundo.\n¡Resistiremos y la rechazaremos, pues así nacen las leyendas!"
+        es = "La Invasión de pieles verdes amenaza con arrasar nuestro mundo.\n¡Resistiremos y la rechazaremos, pues así nacen las leyendas!"
     }
     {
         en = "Defeat the Greenskin Invasion"
-        es = "Derrotar la Invasión Pielverde"
+        es = "Derrotar la Invasión de pieles verdes"
     }
     {
         en = "Defeat the Greenskin Invasion! Every contract against them, and every army or location destroyed, will bring you closer to saving the world of man."
-        es = "¡Derrota la Invasión Pielverde! Cada contrato contra ellos, y cada ejército o localización destruida, te acercará más a salvar el mundo del hombre."
+        es = "¡Derrota la Invasión de pieles verdes! Cada contrato contra ellos, y cada ejército o localización destruida, te acercará más a salvar el mundo del hombre."
     }
     {
         en = "[img]gfx/ui/events/event_81.png[/img]This was a task like none undertaken by the men of the company before, to fend off an entire invasion by some of the fiercest foes man has ever faced. A foe that could not be reasoned with, whose alien mind knows not mercy or compassion, but only war. Orcs and goblins had united in a savage green tide that threatened to wash away the race of man.\n\nUnder a pitiless sun at day and by the light of burning towns at night, the company campaigned against the green menace across the borderlands, rooting it out wherever it raised its ugly, scarred head. The men faced many a hard battle, and made many a sacrifice, but it was all worth it.\n\nThe %companyname% prevailed. After many a savage struggle, after uncounted days where each man's life seemed to hang on the roll of a die, the green tide finally seemed to ebb. As orcs and goblins scatter back into the wild, you know that the world of man is saved. For now."
@@ -590,11 +590,11 @@ local pairs = [
     }
     {
         en = "Defeat the Undead Scourge"
-        es = "Derrotar la Plaga No Muerta"
+        es = "Derrotar la Plaga de no muertos"
     }
     {
         en = "Defeat the Undead Scourge! Every contract against them, and every army or location destroyed, will bring you closer to saving the world of man."
-        es = "¡Derrota la Plaga No Muerta! Cada contrato contra ellos, y cada ejército o localización destruida, te acercará más a salvar el mundo del hombre."
+        es = "¡Derrota la Plaga de no muertos! Cada contrato contra ellos, y cada ejército o localización destruida, te acercará más a salvar el mundo del hombre."
     }
     {
         en = "[img]gfx/ui/events/event_73.png[/img]Walking corpses shambling about in rags. The graveyards of every hamlet soon began to vomit them up, yet it was only the beginning. Ancient legions from an age long past awoke. Never tiring, never fearful, they marched on like a cold machine, ever forward. They conquered the known world once, and they may well have done so again, were it not for a tightly-knit band of mercenaries.%SPEECH_ON%Dead men marching, walking bones in foreign armor, things not from this world... I never thought I'd see such horrors. But we prevailed!%SPEECH_OFF%%bravest_brother% exclaims, holding high his weapon as if to signal a charge.%SPEECH_ON%The %companyname% prevailed even against this enemy! Who would stand against us now?%SPEECH_OFF%Who, indeed?"
@@ -830,7 +830,7 @@ local pairs = [
         // ret = ret + "\n- Ground Grains";
         mode = "pattern"
         en = "<ret:str>\n- Ground Grains"
-        es = "<ret:t>\n- Granos Molidos"
+        es = "<ret:t>\n- Cereales molidos"
     }
     {
         // ret = ret + "\n- Goat Cheese";
@@ -9098,7 +9098,7 @@ local pairs = [
     }
     {
         en = "1st %townname% Company. Best lot of halfwits and scallywags I've ever served with. Wouldn't trade 'em for the world."
-        es = "La 1.ª compañía de %townname%. El mejor grupo de necios y bribones con los que he servido. No los cambiaría por nada en el mundo."
+        es = "La Primera Compañía de %townname%. El mejor grupo de necios y bribones con los que he servido. No los cambiaría por nada en el mundo."
     }
     {
         en = "I miss my wife and my two daughters. Been stationed at %townname% for too long already, but a man's got to put food on the table somehow."
@@ -9664,19 +9664,19 @@ local pairs = [
     }
     {
         en = "1st"
-        es = "1er"
+        es = "1.er"
     }
     {
         en = "2nd"
-        es = "2do"
+        es = "2.º"
     }
     {
         en = "3rd"
-        es = "3er"
+        es = "3.er"
     }
     {
         en = "4th"
-        es = "4to"
+        es = "4.º"
     }
     {
         en = "no"
@@ -10838,7 +10838,7 @@ local pairs = [
     }
     {
         en = "A Kraken"
-        es = "Un Kraken"
+        es = "Un kraken"
     }
     {
         en = "Summer Daze"
@@ -14070,7 +14070,7 @@ local pairs = [
         // ShieldBash = "The Knock Back skill now also inflicts [color=" + this.Const.UI.Color.DamageValue + "]10 - 25[/color] Damage (50% effective against armor) and [color=" + this.Const.UI.Color.DamageValue + "]10[/color] Fatigue in addition to its normal effect, and costs 10 Fatigue less to use.",
         mode = "pattern"
         en = "The Knock Back skill now also inflicts <v:str_tag> Damage (50% effective against armor) and <v2:int_tag> Fatigue in addition to its normal effect, and costs 10 Fatigue less to use."
-        es = "La habilidad 'Empujón' ahora también inflige un <v> de Daño (50% efectivo contra la armadura) y <v2> de Fatiga además de su efecto normal, y cuesta 10 de Fatiga menos usarla."
+        es = "La habilidad 'Golpe de escudo' ahora también inflige un <v> de Daño (50% efectivo contra la armadura) y <v2> de Fatiga además de su efecto normal, y cuesta 10 de Fatiga menos usarla."
     }
     {
         // Brawny = "The fatigue and initiative penalty from wearing armor and helmet is reduced by [color=" + this.Const.UI.Color.NegativeValue + "]30%[/color].",
@@ -14080,7 +14080,7 @@ local pairs = [
     }
     {
         en = "Immunity against being knocked back or pulled up close. Applies to skills such as Knock Back, Hook and others that change a character's position."
-        es = "Inmunidad contra el derribo o ser atraído hacia el enemigo. Se aplica a habilidades como 'Empujón' y 'Agarre' y otras que cambian la posición de un personaje."
+        es = "Inmunidad contra el derribo o ser atraído hacia el enemigo. Se aplica a habilidades como 'Golpe de escudo' y 'Agarre' y otras que cambian la posición de un personaje."
     }
     {
         en = "Getting hit by regular attacks does not cause a loss of fatigue anymore. Attacks that specifically target fatigue are unaffected."
@@ -14181,7 +14181,7 @@ local pairs = [
         // ReachAdvantage = "Learn to use the superior reach of large weapons to keep the enemy from getting close enough to land a good hit.\n\nEach hit with a two-handed melee weapon adds a stack of Reach Advantage that increases your Melee Defense by [color=" + this.Const.UI.Color.PositiveValue + "]+5[/color], up to a maximum of 5 stacks, until this character\'s next turn. A single attack hitting multiple targets can add several stacks at once.\n\nIf you put away your weapon, you lose all stacks.",
         mode = "pattern"
         en = "Learn to use the superior reach of large weapons to keep the enemy from getting close enough to land a good hit.\n\nEach hit with a two-handed melee weapon adds a stack of Reach Advantage that increases your Melee Defense by <v:int_tag>, up to a maximum of 5 stacks, until this character's next turn. A single attack hitting multiple targets can add several stacks at once.\n\nIf you put away your weapon, you lose all stacks."
-        es = "Aprende a usar el alcance superior de las armas grandes para evitar que el enemigo se acerque lo suficiente para dar un buen golpe.\n\nCada golpe con un arma de combate cuerpo a cuerpo de dos manos agrega una acumulación de Ventaja de Alcance que aumenta tu Defensa cuerpo a cuerpo en <v>, hasta un máximo de 5 acumulaciones, hasta el próximo turno de este personaje. Un solo ataque que golpee a múltiples objetivos puede agregar varias acumulaciones a la vez.\n\nSi guardas tu arma, perderás todas las acumulaciones."
+        es = "Aprende a usar el alcance superior de las armas grandes para evitar que el enemigo se acerque lo suficiente para dar un buen golpe.\n\nCada golpe con un arma de combate cuerpo a cuerpo de dos manos agrega una acumulación de Ventaja del alcance que aumenta tu Defensa cuerpo a cuerpo en <v>, hasta un máximo de 5 acumulaciones, hasta el próximo turno de este personaje. Un solo ataque que golpee a múltiples objetivos puede agregar varias acumulaciones a la vez.\n\nSi guardas tu arma, perderás todas las acumulaciones."
     }
     {
         // Overwhelm = "Learn to take advantage of your high Initiative and prevent the enemy from attacking effectively by overwhelming them with your attacks!\n\nWith every attack, hit or miss, against an opponent that acts after you in the current round, inflict the \'Overwhelmed\' status effect which lowers both Melee Skill and Ranged Skill by [color=" + this.Const.UI.Color.NegativeValue + "]10%[/color] for one turn.\n\nThe effect stacks with each attack, and can be applied to multiple targets at once with a single attack.",
@@ -18232,13 +18232,13 @@ local pairs = [
     }
     {
         en = "A grizzled man, the master of the arena, holds up a scroll and taps it with a hook for a hand."
-        es = "Un hombre curtido, el Maestro de la Arena, sostiene un pergamino y lo golpea con el garfio que le hace de mano."
+        es = "Un hombre curtido, el maestro de la arena, sostiene un pergamino y lo golpea con el garfio que le hace de mano."
     }
     {
         // this.Text += este trozo, detrás de lo anterior (<a>, que se traduce aparte)
         mode = "pattern"
         en = "<a:str>A grizzled man, the master of the arena, holds up a scroll and taps it with a hook for a hand."
-        es = "<a:t>Un hombre curtido, el Maestro de la Arena, sostiene un pergamino y lo golpea con el garfio que le hace de mano."
+        es = "<a:t>Un hombre curtido, el maestro de la arena, sostiene un pergamino y lo golpea con el garfio que le hace de mano."
     }
     {
         en = "Enter the arena again to start the fight against one Swordmaster"
@@ -18286,13 +18286,13 @@ local pairs = [
     }
     {
         en = "The arena master holds up a scroll and taps it with a hook for a hand.%SPEECH_ON%A blade dancer of the nomad tribes is on the docket. Now, he might look a bit foppish, but to get the title of 'blade dancer' you must be as articulate with the blade as a bird is with the wind. Dancing expertise is optional, but they're all pretty good at that, too.%SPEECH_OFF%"
-        es = "El Maestro de la Arena sostiene un pergamino y lo golpea con el garfio que le hace de mano.%SPEECH_ON%En la lista está un danzarín de cuchillas de las tribus nómadas. Puede que parezca un poco extravagante, pero para obtener el título de 'danzarín de cuchillas' debes ser tan hábil con la espada como un ave lo es con el viento. La destreza en la danza es opcional, pero todos son bastante buenos en eso también.%SPEECH_OFF%"
+        es = "El maestro de la arena sostiene un pergamino y lo golpea con el garfio que le hace de mano.%SPEECH_ON%En la lista está un danzarín de cuchillas de las tribus nómadas. Puede que parezca un poco extravagante, pero para obtener el título de 'danzarín de cuchillas' debes ser tan hábil con la espada como un ave lo es con el viento. La destreza en la danza es opcional, pero todos son bastante buenos en eso también.%SPEECH_OFF%"
     }
     {
         // this.Text += este trozo, detrás de lo anterior (<a>, que se traduce aparte)
         mode = "pattern"
         en = "<a:str>The arena master holds up a scroll and taps it with a hook for a hand.%SPEECH_ON%A blade dancer of the nomad tribes is on the docket. Now, he might look a bit foppish, but to get the title of 'blade dancer' you must be as articulate with the blade as a bird is with the wind. Dancing expertise is optional, but they're all pretty good at that, too.%SPEECH_OFF%"
-        es = "<a:t>El Maestro de la Arena sostiene un pergamino y lo golpea con el garfio que le hace de mano.%SPEECH_ON%En la lista está un danzarín de cuchillas de las tribus nómadas. Puede que parezca un poco extravagante, pero para obtener el título de 'danzarín de cuchillas' debes ser tan hábil con la espada como un ave lo es con el viento. La destreza en la danza es opcional, pero todos son bastante buenos en eso también.%SPEECH_OFF%"
+        es = "<a:t>El maestro de la arena sostiene un pergamino y lo golpea con el garfio que le hace de mano.%SPEECH_ON%En la lista está un danzarín de cuchillas de las tribus nómadas. Puede que parezca un poco extravagante, pero para obtener el título de 'danzarín de cuchillas' debes ser tan hábil con la espada como un ave lo es con el viento. La destreza en la danza es opcional, pero todos son bastante buenos en eso también.%SPEECH_OFF%"
     }
     {
         en = "Enter the arena again to start the fight against %amount% ifrits"
@@ -18516,7 +18516,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_147.png[/img]\x7bThe arena master talks as if he doesn't even remember your face, then again he probably doesn't.%SPEECH_ON%Here's your pay, please come again.%SPEECH_OFF%The arena will be closed for the day, but you could return as early as tomorrow. | Without even raising his head from a rag of papyrus, the arena master throws you a purse of coin.%SPEECH_ON%I heard the crowds, and so here are your crowns. May you come visit the pits again.%SPEECH_OFF%The arena will be closed for the day, but you could return as early as tomorrow. | The arena master is waiting for you.%SPEECH_ON%That was a mighty fine show, Crownling. Would not mind it in the slightest if you come back again.%SPEECH_OFF%The arena will be closed for the day, but you could return as early as tomorrow.\x7d"
-        es = "[img]gfx/ui/events/event_147.png[/img]\x7bEl Maestro de la Arena habla como si ni siquiera recordara tu rostro, y probablemente no lo haga.%SPEECH_ON%Aquí está tu paga, por favor vuelve otra vez.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo. | Sin siquiera levantar la cabeza de un trozo de papiro, el Maestro de la Arena te arroja una bolsa de monedas.%SPEECH_ON%Escuché a la multitud, así que aquí tienes tus coronas. Ojalá vuelvas a visitar los fosos.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo. | El Maestro de la Arena está esperándote.%SPEECH_ON%Eso fue un gran espectáculo, Cuentacoronas. No me importaría en lo más mínimo que volvieras de nuevo.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo.\x7d"
+        es = "[img]gfx/ui/events/event_147.png[/img]\x7bEl maestro de la arena habla como si ni siquiera recordara tu rostro, y probablemente no lo haga.%SPEECH_ON%Aquí está tu paga, por favor vuelve otra vez.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo. | Sin siquiera levantar la cabeza de un trozo de papiro, el maestro de la arena te arroja una bolsa de monedas.%SPEECH_ON%Escuché a la multitud, así que aquí tienes tus coronas. Ojalá vuelvas a visitar los fosos.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo. | El maestro de la arena está esperándote.%SPEECH_ON%Eso fue un gran espectáculo, Cuentacoronas. No me importaría en lo más mínimo que volvieras de nuevo.%SPEECH_OFF%La arena estará cerrada el resto del día, pero podrías regresar mañana mismo.\x7d"
     }
     {
         en = "\x7bVictory! | Are you not entertained?! | Killed it. | A bloody spectacle.\x7d"
@@ -19043,23 +19043,23 @@ local pairs = [
     }
     {
         en = "The arena master, typically the most disinterested man you've ever met to have an interesting job, is actually rather lively today. He presents you with a scroll in one hand and three fingers held up in the other.%SPEECH_ON%Three rounds! Three rounds, one after the other and each harder than the last. Win all three with the same five men to earn the grand prize of a famed %prizetype% called %prizename%! It'sahtournamentah! You want in or not-ah?%SPEECH_OFF%"
-        es = "El Maestro de la Arena, normalmente el hombre más indiferente que has conocido incluso teniendo un trabajo tan interesante, está bastante animado hoy. Te presenta un pergamino en una mano y tres dedos levantados en la otra.%SPEECH_ON%¡Tres rondas! ¡Tres rondas, una tras otra, cada una más difícil que la anterior! ¡Gana las tres rondas con los mismos cinco hombres para ganar el gran premio de un famoso %prizetype% llamado %prizename%! ¡Es un torneo, ¿quieres participar o no?!%SPEECH_OFF%"
+        es = "El maestro de la arena, normalmente el hombre más indiferente que has conocido incluso teniendo un trabajo tan interesante, está bastante animado hoy. Te presenta un pergamino en una mano y tres dedos levantados en la otra.%SPEECH_ON%¡Tres rondas! ¡Tres rondas, una tras otra, cada una más difícil que la anterior! ¡Gana las tres rondas con los mismos cinco hombres para ganar el gran premio de un famoso %prizetype% llamado %prizename%! ¡Es un torneo, ¿quieres participar o no?!%SPEECH_OFF%"
     }
     {
         // this.Text += este trozo, detrás de lo anterior (<a>, que se traduce aparte)
         mode = "pattern"
         en = "<a:str>The arena master, typically the most disinterested man you've ever met to have an interesting job, is actually rather lively today. He presents you with a scroll in one hand and three fingers held up in the other.%SPEECH_ON%Three rounds! Three rounds, one after the other and each harder than the last. Win all three with the same five men to earn the grand prize of a famed %prizetype% called %prizename%! It'sahtournamentah! You want in or not-ah?%SPEECH_OFF%"
-        es = "<a:t>El Maestro de la Arena, normalmente el hombre más indiferente que has conocido incluso teniendo un trabajo tan interesante, está bastante animado hoy. Te presenta un pergamino en una mano y tres dedos levantados en la otra.%SPEECH_ON%¡Tres rondas! ¡Tres rondas, una tras otra, cada una más difícil que la anterior! ¡Gana las tres rondas con los mismos cinco hombres para ganar el gran premio de un famoso %prizetype% llamado %prizename%! ¡Es un torneo, ¿quieres participar o no?!%SPEECH_OFF%"
+        es = "<a:t>El maestro de la arena, normalmente el hombre más indiferente que has conocido incluso teniendo un trabajo tan interesante, está bastante animado hoy. Te presenta un pergamino en una mano y tres dedos levantados en la otra.%SPEECH_ON%¡Tres rondas! ¡Tres rondas, una tras otra, cada una más difícil que la anterior! ¡Gana las tres rondas con los mismos cinco hombres para ganar el gran premio de un famoso %prizetype% llamado %prizename%! ¡Es un torneo, ¿quieres participar o no?!%SPEECH_OFF%"
     }
     {
         en = "The arena master continues.%SPEECH_ON%When you're ready, have the men who'll be doing the fighting put on the arena collars we'll give you.%SPEECH_OFF%"
-        es = "El Maestro de la Arena continúa.%SPEECH_ON%Cuando estés listo, haz que los hombres que vayan a luchar se pongan los collares de la arena que te daremos.%SPEECH_OFF%"
+        es = "El maestro de la arena continúa.%SPEECH_ON%Cuando estés listo, haz que los hombres que vayan a luchar se pongan los collares de la arena que te daremos.%SPEECH_OFF%"
     }
     {
         // this.Text += este trozo, detrás de lo anterior (<a>, que se traduce aparte)
         mode = "pattern"
         en = "<a:str>The arena master continues.%SPEECH_ON%When you're ready, have the men who'll be doing the fighting put on the arena collars we'll give you.%SPEECH_OFF%"
-        es = "<a:t>El Maestro de la Arena continúa.%SPEECH_ON%Cuando estés listo, haz que los hombres que vayan a luchar se pongan los collares de la arena que te daremos.%SPEECH_OFF%"
+        es = "<a:t>El maestro de la arena continúa.%SPEECH_ON%Cuando estés listo, haz que los hombres que vayan a luchar se pongan los collares de la arena que te daremos.%SPEECH_OFF%"
     }
     {
         en = "This arena tournament works as follows. Do you agree to the terms?"
@@ -20559,7 +20559,7 @@ local pairs = [
     }
     {
         en = "\x7bThis isn't worth it. | We're needed elsewhere. | I won't risk the company against northern armies.\x7d"
-        es = "\x7bEsto no vale la pena. | Tenemos asuntos más importantes que resolver. | No arriesgaré a la compañía contra las máquinas de guerra norteñas.\x7d"
+        es = "\x7bEsto no vale la pena. | Tenemos asuntos más importantes que resolver. | No arriesgaré a la compañía contra los ejércitos norteños.\x7d"
     }
     {
         en = "[img]gfx/ui/events/%illustration%.png[/img]\x7bWhat few faithful still linger around %holysite% must be the most fervid and zealous. Being that you are here representing the south, you have the men pick out a few followers of the Gilder and ask that they fight for their God. It is a convenient recruiting tool if there ever was one, and they are quick to arm themselves and undergo the shortest of training. You can only hope they are of any use in the actual battle to come.\x7d"
@@ -23955,7 +23955,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_67.png[/img]Sleeping at night would get a little harder if you left this poor sod behind. You lead the company down the hillside in part to save him and save your own sanity. The crucified fella begins to smile as you near.%SPEECH_ON%Thank you, stranger! Thank you thank you thank--%SPEECH_OFF%He's cut off by a sickening 'thunk' of a javelin spearing his chest and into the wooden boards upon which he is crucified. You spin around in time to see greenskins rushing out of some nearby bushes. Goddammit, it was a trap all along! To arms!"
-        es = "[img]gfx/ui/events/event_67.png[/img]Dormir por las noches se volvería mucho más difícil si dejabas a este pobre diablo atrás. Lideras a la compañía hacia abajo por la ladera, en parte para salvarlo y en parte para preservar tu cordura. El hombre crucificado comienza a sonreír cuando te acercas.%SPEECH_ON%¡Gracias, desconocido! Gracias, gracias gra--%SPEECH_OFF%Su expresión se corta por el siniestro 'thunk' de una jabalina que atraviesa su pecho y se clava en las tablas de madera de su cruz. Giras en el momento justo para ver pieles verdes saliendo apresuradamente de unos arbustos cercanos. ¡Maldita sea, era una trampa desde el principio! ¡Hombres!"
+        es = "[img]gfx/ui/events/event_67.png[/img]Dormir por las noches se volvería mucho más difícil si dejabas a este pobre diablo atrás. Lideras a la compañía hacia abajo por la ladera, en parte para salvarlo y en parte para preservar tu cordura. El hombre crucificado comienza a sonreír cuando te acercas.%SPEECH_ON%¡Gracias, desconocido! Gracias, gracias gra--%SPEECH_OFF%Su expresión se corta por el siniestro 'thunk' de una jabalina que atraviesa su pecho y se clava en las tablas de madera de su cruz. Giras en el momento justo para ver pieles verdes saliendo apresuradamente de unos arbustos cercanos. ¡Maldita sea, era una trampa desde el principio! ¡A las armas!"
     }
     // en = "Event"
     {
@@ -25729,7 +25729,7 @@ local pairs = [
     }
     {
         en = "\x7bYou'll get | You are to receive | You'll be paid | It's\x7d %reward_count% crowns per head you arrive with, \x7bfor up to %maxcount% heads | and I'll pay for up to %maxcount% heads | %maxcount% heads at most\x7d.%SPEECH_OFF%"
-        es = "\x7bObtendrás | Vas a recibir | Se te pagará | Son\x7d %reward_count% coronas por cabeza que traigas de vuelta, \x7bhasta %maxcount% cabezas | y pagaré hasta %maxcount% cabezas | %maxcount% cabezas como máximo\x7d.%SPEECH_OFF%"
+        es = "\x7bObtendrás | Vas a recibir | Se te pagará | Son\x7d %reward_count% coronas por cabeza con la que llegues, \x7bhasta %maxcount% cabezas | y pagaré hasta %maxcount% cabezas | %maxcount% cabezas como máximo\x7d.%SPEECH_OFF%"
     }
     {
         en = "\x7bYou'll get | You are to receive | You'll be paid | It's\x7d %reward_advance% crowns in advance, and another %reward_count% crowns per head you arrive with, \x7bfor up to %maxcount% heads | and I'll pay for up to %maxcount% heads | %maxcount% heads at most\x7d.%SPEECH_OFF%"
@@ -29348,7 +29348,7 @@ local pairs = [
     // FILE: scripts\entity\tactical\enemies\serpent.nut
     {
         en = "A Serpent"
-        es = "Una serpiente gigante"
+        es = "Una serpiente"
     }
     // FILE: scripts\entity\tactical\enemies\skeleton_lich.nut
     {
@@ -29362,7 +29362,7 @@ local pairs = [
     // FILE: scripts\entity\tactical\enemies\spider.nut
     {
         en = "A Webknecht"
-        es = "Una webknecht"
+        es = "Un webknecht"
     }
     // FILE: scripts\entity\tactical\enemies\trickster_god.nut
     // en = "PuttingDownAGod"
@@ -40628,7 +40628,7 @@ local pairs = [
     }
     {
         en = "Let's get godly with the goriest!"
-        es = "¡Que la cosa se ponga divinamente violenta!"
+        es = "¡Que los dioses decidan con los puños!"
     }
     {
         en = "Stop this nonsense."
@@ -42656,7 +42656,7 @@ local pairs = [
         // text = "You gain an " + item.getName()
         mode = "pattern"
         en = "You gain an <item:str>"
-        es = "Obtienes <item>"
+        es = "Ganas <item>"
     }
     {
         en = "[img]gfx/ui/events/event_25.png[/img]You order the company to chop the tree down. They get to the task, though there's little experience in doing it and the end result is a frantic run for safety as the trunk comes barreling down in an unexpected direction. A very frightened black bear bolts off the treetop. It has a honeycomb for a snout and huffs its way into the dark of the forest.\n\n No one is crushed, but the chaos and debris leaves a few of the men worse for the wear."
@@ -43516,7 +43516,7 @@ local pairs = [
     // FILE: scripts\events\events\dlc4\kings_guard_2_event.nut
     {
         en = "[img]gfx/ui/events/event_82.png[/img]\x7bYou find %guard% stretching about with surprising limberness. He looks nothing at all like the freezing, frigid man you found abandoned in the ice by those barbarians. Spotting you, he nods and comes over with a quiet voice.%SPEECH_ON%I'm glad you trusted in me, captain. Perhaps you did it out of the kindness of your heart, but I need to show you something.%SPEECH_OFF%He flashes an emblem you have heard referenced many times, but have never seen: it carries the sigil of the King's Guard and its pristineness is such that there is no way it could have been a farce. The man smiles at you.%SPEECH_ON%I think I am in good health and ready to serve you as I did my liege.%SPEECH_OFF%The kings of these lands have long since fallen, replaced by squabbling lords and nobles. If this man can fight for you as he did for the kings, then the %companyname% has brighter days ahead surely.\x7d"
-        es = "[img]gfx/ui/events/event_82.png[/img]\x7bEncuentras a %guard% estirándose con sorprendente agilidad. No se parece en nada al hombre congelado y frío que encontraste abandonado en el hielo por esos bárbaros. Al verte, asiente y se acerca con voz tranquila.%SPEECH_ON%Me alegra que hayas confiado en mí, capitán. Tal vez lo hiciste por la bondad de tu corazón, pero necesito mostrarte algo.%SPEECH_OFF%Muestra un emblema que has escuchado mencionar muchas veces, pero que nunca has visto: lleva el escudo de la Guardia real y su exquisitez es tal que no puede ser una farsa. El hombre te sonríe.%SPEECH_ON%Creo que estoy en buena salud y listo para servirte como lo hice con mi señor.%SPEECH_OFF%Los reyes de estas tierras han caído desde hace mucho tiempo, reemplazados por señores y nobles en conflicto. Si este hombre puede luchar por ti como lo hizo por los reyes, entonces %companyname% tiene días más brillantes por delante, eso seguro.\x7d"
+        es = "[img]gfx/ui/events/event_82.png[/img]\x7bEncuentras a %guard% estirándose con sorprendente agilidad. No se parece en nada al hombre congelado y frío que encontraste abandonado en el hielo por esos bárbaros. Al verte, asiente y se acerca con voz tranquila.%SPEECH_ON%Me alegra que hayas confiado en mí, capitán. Tal vez lo hiciste por la bondad de tu corazón, pero necesito mostrarte algo.%SPEECH_OFF%Muestra un emblema que has escuchado mencionar muchas veces, pero que nunca has visto: lleva el escudo de la Guardia del rey y su exquisitez es tal que no puede ser una farsa. El hombre te sonríe.%SPEECH_ON%Creo que estoy en buena salud y listo para servirte como lo hice con mi señor.%SPEECH_OFF%Los reyes de estas tierras han caído desde hace mucho tiempo, reemplazados por señores y nobles en conflicto. Si este hombre puede luchar por ti como lo hizo por los reyes, entonces %companyname% tiene días más brillantes por delante, eso seguro.\x7d"
     }
     {
         en = "I'm glad we found you on that fateful day."
@@ -45140,7 +45140,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_12.png[/img]\x7b%nonhistorian% enters your tent.%SPEECH_ON%Captain, come quick, something happened with %historian%!%SPEECH_OFF%You hurry to the scene. %historian% is bowled over the Lorekeeper's book like an ancient man shielding the first flame. He's clenching the fleshen covers, hands shaking, and he looks up at you with bloodshot eyes.%SPEECH_ON%I know what it says, captain, I know what it says!%SPEECH_OFF%You crouch down and the man backs off, shaking his head.%SPEECH_ON%No. No! It's about the end! The end of all things! We're... we're merely tools to get there, don't you understand? Everything we do, everything anybody does, is a means to the ultimate end: the death of all beings. Our very existence gives it power, without us, it can rest again. But so long as there is existence, it cannot sleep!%SPEECH_OFF%You shake your head and ask what he means. The man turns the book around and there's a page that is entirely black, yet he points his finger to a spot on it as though you were meant to read a sentence there.%SPEECH_ON%This is no book, captain, it is instruction, on how to raise the spirits of the dead.%SPEECH_OFF%You ask who could have such knowledge, and %historian% grins madly.%SPEECH_ON%There is no 'who', there is no 'what'! It is a tool of undoing, put into this world by Davkul!%SPEECH_OFF%One of the men brings you %historian%'s translations of the book, but they're just scribbles, no less unintelligible than their source.%SPEECH_ON%EJust between us, but that page he showed you? It had text on it earlier. And I mean in the very moment you were walking up. I could see the words, I could see the symbols. But at some point, the ink, the ash, whatever it was, it spread over the page entirely. It's as if we're not meant to have this knowledge.%SPEECH_OFF%It's quite possible, but there's a darker realization spreading over your mind: %historian% is meant to have this knowledge, but his limited understanding is not for your benefit, but merely a tool in the machinations of something else entirely. You are only being shown as much as you need and no more...\x7d"
-        es = "[img]gfx/ui/events/event_12.png[/img]\x7b%nonhistorian% entra en tu tienda.%SPEECH_ON%Capitán, ¡rápido, hay algo mal con %historian%!%SPEECH_OFF%Te apresuras hacia la escena. %historian% está inclinado sobre el libro del Cronista como un hombre antiguo protegiendo la primera llama. Está aferrado a sus cubiertas carnosas, con las manos temblando, y te mira con los ojos enrojecidos.%SPEECH_ON%Sé lo que dice, capitán, ¡sé lo que dice!%SPEECH_OFF%Te agachas y el hombre retrocede, sacudiendo la cabeza.%SPEECH_ON%¡No! ¡No! ¡Se trata del fin! El fin de todas las cosas. Solo somos herramientas para llegar allí, ¿no lo entiendes? Todo lo que hacemos, todo lo que cualquier persona hace, es un medio para el fin último: la muerte de todos los seres. Nuestra mera existencia le da poder, sin nosotros, puede descansar nuevamente. ¡Pero mientras haya existencia, no puede dormir!%SPEECH_OFF%Sacudes la cabeza y le preguntas qué quiere decir. El hombre da vuelta al libro y hay una página completamente negra, pero señala con el dedo un punto como si quisiera que leyeras una oración allí.%SPEECH_ON%Esto no es un libro, capitán, es una instrucción, sobre cómo llamar a los espíritus de los muertos.%SPEECH_OFF%Preguntas quién podría tener tal conocimiento, y %historian% sonríe locamente.%SPEECH_ON%¡No hay 'quién', no hay 'qué'! ¡Es una herramienta de deshacer, puesta en este mundo por aquel que se hace llamar Davkul!%SPEECH_OFF%Indicas a los hombres que lo resguarden, ya que claramente ha perdido la razón. Uno de los mercenarios te trae las traducciones de %historian%, pero son solo garabatos, igual de incomprensibles que la fuente original.%SPEECH_ON%Aunque pudiéramos entender una palabra de esto, incluso si pudiéramos usarlo, no creo que debamos hacerlo. Mira, y solo entre nosotros, ¿pero esa página que te mostró? Tenía texto antes. Y quiero decir que justo en el momento en que te acercabas. Podía ver las palabras, podía ver los símbolos. Pero en algún momento, la tinta, la ceniza, lo que fuera, se extendió por toda la página. Es como si no estuviéramos destinados a tener este conocimiento.%SPEECH_OFF%Es bastante posible, pero hay una comprensión más sombría que se extiende por tu mente: %historian% está destinado a tener este conocimiento, pero su comprensión limitada no es para tu beneficio, sino simplemente una herramienta en las maquinaciones de algo completamente distinto. Solo se te muestra lo que necesitas y nada más...\x7d"
+        es = "[img]gfx/ui/events/event_12.png[/img]\x7b%nonhistorian% entra en tu tienda.%SPEECH_ON%Capitán, ¡rápido, le ha pasado algo a %historian%!%SPEECH_OFF%Te apresuras hacia la escena. %historian% está inclinado sobre el libro del Cronista como un hombre antiguo protegiendo la primera llama. Está aferrado a sus cubiertas carnosas, con las manos temblando, y te mira con los ojos enrojecidos.%SPEECH_ON%Sé lo que dice, capitán, ¡sé lo que dice!%SPEECH_OFF%Te agachas y el hombre retrocede, sacudiendo la cabeza.%SPEECH_ON%¡No! ¡No! ¡Se trata del fin! El fin de todas las cosas. Solo somos herramientas para llegar allí, ¿no lo entiendes? Todo lo que hacemos, todo lo que cualquier persona hace, es un medio para el fin último: la muerte de todos los seres. Nuestra mera existencia le da poder, sin nosotros, puede descansar nuevamente. ¡Pero mientras haya existencia, no puede dormir!%SPEECH_OFF%Sacudes la cabeza y le preguntas qué quiere decir. El hombre da vuelta al libro y hay una página completamente negra, pero señala con el dedo un punto como si quisiera que leyeras una oración allí.%SPEECH_ON%Esto no es un libro, capitán, es una instrucción, sobre cómo llamar a los espíritus de los muertos.%SPEECH_OFF%Preguntas quién podría tener tal conocimiento, y %historian% sonríe locamente.%SPEECH_ON%¡No hay 'quién', no hay 'qué'! ¡Es una herramienta de deshacer, puesta en este mundo por Davkul!%SPEECH_OFF%Uno de los hombres te trae las traducciones de %historian%, pero son solo garabatos, igual de incomprensibles que la fuente original.%SPEECH_ON%Que quede entre nosotros, pero ¿esa página que te mostró? Tenía texto antes. Y quiero decir que justo en el momento en que te acercabas. Podía ver las palabras, podía ver los símbolos. Pero en algún momento, la tinta, la ceniza, lo que fuera, se extendió por toda la página. Es como si no estuviéramos destinados a tener este conocimiento.%SPEECH_OFF%Es bastante posible, pero hay una comprensión más sombría que se extiende por tu mente: %historian% está destinado a tener este conocimiento, pero su comprensión limitada no es para tu beneficio, sino simplemente una herramienta en las maquinaciones de algo completamente distinto. Solo se te muestra lo que necesitas y nada más...\x7d"
     }
     // en = "nonhistorian"
     // FILE: scripts\events\events\dlc6\retired_gladiator_event.nut
@@ -46971,7 +46971,7 @@ local pairs = [
         // text = _event.m.Disowned.getName() + " is now a Regent in Absentia"
         mode = "pattern"
         en = "<disowned:str> is now a Regent in Absentia"
-        es = "<disowned> ahora es un Regente en Absentia"
+        es = "<disowned> ahora es un Regente en ausencia"
     }
     {
         // text = _event.m.Disowned.getName() + " gains [color=" + this.Const.UI.Color.PositiveEventValue + "]+" + resolve_boost + "[/color] Resolve"
@@ -51751,7 +51751,7 @@ local pairs = [
     }
     {
         en = "The Trading Caravan"
-        es = "La caravana mercante"
+        es = "La caravana comercial"
     }
     // en = "ch1"
     // FILE: scripts\events\events\scientist_in_the_mountains_event.nut
@@ -57239,7 +57239,7 @@ local pairs = [
     // FILE: scripts\items\helmets\oriental\spiked_skull_cap_with_mail.nut
     {
         en = "Spiked Skull Cap with Mail"
-        es = "Gorro puntiagudo con malla"
+        es = "Casquete puntiagudo con malla"
     }
     {
         en = "A metal skull cap with a fashionable spike worn atop a mail coif."
@@ -62129,7 +62129,7 @@ local pairs = [
     }
     {
         en = "Removes fresh Cut Artery, Cut Neck Vein and Grazed Neck injuries"
-        es = "Elimina las lesiones temporales de Arteria cortada, Vena del cuello cortada y Rozadura en el cuello"
+        es = "Elimina las lesiones temporales de Arteria cortada, Vena de la garganta cortada y Rozadura en el cuello"
     }
     // FILE: scripts\skills\actives\barbarian_fury_skill.nut
     {
@@ -62392,7 +62392,7 @@ local pairs = [
         // text = "Inflicts additional stacking [color=" + this.Const.UI.Color.DamageValue + "]" + dmg + "[/color] bleeding damage per turn, for 2 turns"
         mode = "pattern"
         en = "Inflicts additional stacking <bleeddamage:val_tag> bleeding damage per turn, for 2 turns"
-        es = "Inflige <bleeddamage> daño de sangrado acumulable adicional por turno, durante [color=#135213]2[/color] turnos"
+        es = "Inflige <bleeddamage> de daño de sangrado acumulable adicional por turno, durante [color=#135213]2[/color] turnos"
     }
     // FILE: scripts\skills\actives\coat_with_poison_skill.nut
     {
@@ -62675,7 +62675,7 @@ local pairs = [
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " drinks Night Owl Elixir");
         mode = "pattern"
         en = "<actor:str_tag> drinks Night Owl Elixir"
-        es = "<actor> bebe el elixir Búho Nocturno"
+        es = "<actor> bebe el Elixir de Búho Nocturno"
     }
     // FILE: scripts\skills\actives\fire_handgonne_skill.nut
     {
@@ -62684,7 +62684,7 @@ local pairs = [
     }
     {
         en = "Ignite the fuse of your Handgonne. Can hit many targets at once, but targets farther away are less likely to be hit. Can not be used while engaged in melee."
-        es = "Enciende la mecha de tu cañón manual. Puede alcanzar muchos objetivos a la vez, pero es menos probable que alcance a los objetivos más lejanos. No se puede utilizar mientras se está en combate cuerpo a cuerpo."
+        es = "Enciende la mecha de tu cañón de mano. Puede alcanzar muchos objetivos a la vez, pero es menos probable que alcance a los objetivos más lejanos. No se puede utilizar mientras se está en combate cuerpo a cuerpo."
     }
     {
         // text = "Has a range of [color=" + this.Const.UI.Color.PositiveValue + "]" + this.getMaxRange() + "[/color] tiles on flat ground and [color=" + this.Const.UI.Color.PositiveValue + "]" + (this.getMaxRange() + this.m.MaxRangeBonus) + "[/color] tiles if shooting downhill"
@@ -65486,11 +65486,11 @@ local pairs = [
     }
     {
         en = "You thought %name% a simple peasant when you found him freezing in the wastes of the north. As it turned out, he was very much a King's Guard, not only in title but in action. He fought like a man protecting his liege from the world at large. Thankfully, for a time, that 'liege' happened to be you. Last you heard he traveled to the southern realms and is protecting an upstart nomad king trying to overthrow the local Viziers."
-        es = "Pensaste que %name% era un simple campesino cuando lo encontraste congelándose en los páramos del norte. Resultó ser un verdadero Guardia real, no solo en título, sino en acción. Luchó como un hombre protegiendo a su señor del mundo en general. Afortunadamente, por un tiempo, ese 'señor' resultó ser tú. La última noticia que tuviste de él es que viajó a los reinos del sur y está protegiendo a un rey nómada que intenta derrocar a los Visires locales."
+        es = "Pensaste que %name% era un simple campesino cuando lo encontraste congelándose en los páramos del norte. Resultó ser un verdadero Guardia del rey, no solo en título, sino en acción. Luchó como un hombre protegiendo a su señor del mundo en general. Afortunadamente, por un tiempo, ese 'señor' resultó ser tú. La última noticia que tuviste de él es que viajó a los reinos del sur y está protegiendo a un rey nómada que intenta derrocar a los Visires locales."
     }
     {
         en = "You never truly found out which king %name% supposedly 'guarded' in his days before joining the %companyname%, but it matters not now. After your abrupt retirement, the King's Guard took himself to the southern deserts. He served a Vizier for a time but failed to protect the royal from a concubine's poison. For punishment, %name%'s equipment was melted into a pot and poured down his throat."
-        es = "Nunca descubriste realmente a qué rey %name% supuestamente 'protegía' en sus días antes de unirse a %companyname%, pero eso ya no importa. Después de tu jubilación abrupta, el Guardia real se dirigió a los desiertos del sur. Sirvió a un Visir por un tiempo, pero no pudo proteger al rey de un veneno suministrado por una concubina. Como castigo, el equipo de %name% se derritió en una olla y se le vertió por la garganta."
+        es = "Nunca descubriste realmente a qué rey %name% supuestamente 'protegía' en sus días antes de unirse a %companyname%, pero eso ya no importa. Después de tu jubilación abrupta, el Guardia del rey se dirigió a los desiertos del sur. Sirvió a un Visir por un tiempo, pero no pudo proteger al rey de un veneno suministrado por una concubina. Como castigo, el equipo de %name% se derritió en una olla y se le vertió por la garganta."
     }
     {
         en = "the Kingsguard"
@@ -71492,7 +71492,7 @@ local pairs = [
     }
     {
         en = "Your Lookout reports"
-        es = "Reportes de tu explorador"
+        es = "Reportes de tu Exploradora"
     }
     {
         // text = this.Const.Strings.FootprintsType[i] + " recently passed through here"
@@ -71669,7 +71669,7 @@ local pairs = [
     }
     {
         en = "The daily wage will be paid every single day as payment for serving under your command. The wage is increased automatically by a cumulative 10% per level until the 11th, and then 3% afterwards."
-        es = "El salario será pagado todos los días como pago por estar bajo tu comando. Este incrementa automáticamente en un 10% por nivel hasta el onceavo nivel, y un 3% en adelante por nivel."
+        es = "El salario será pagado todos los días como pago por estar bajo tu mando. Se incrementa automáticamente un 10% acumulativo por nivel hasta el nivel 11, y un 3% por nivel a partir de ahí."
     }
     {
         en = "Provisions"
@@ -71705,7 +71705,7 @@ local pairs = [
         // text = "Assorted arrows, bolts and throwing weapons used to automatically refill quivers after battle. Replacing one arrow or bolt will take up one point of ammunition, replacing one shot of a Handgonne will take up two points, and replacing one throwing weapon or charge of a Fire Lance will take up three. Running out of ammunition will leave your quivers empty and your people with nothing to shoot with. You can carry no more than " + (this.Const.Difficulty.MaxResources[this.World.Assets.getEconomicDifficulty()].Ammo + this.World.Assets.m.AmmoMaxAdditional) + " units at a time."
         mode = "pattern"
         en = "Assorted arrows, bolts and throwing weapons used to automatically refill quivers after battle. Replacing one arrow or bolt will take up one point of ammunition, replacing one shot of a Handgonne will take up two points, and replacing one throwing weapon or charge of a Fire Lance will take up three. Running out of ammunition will leave your quivers empty and your people with nothing to shoot with. You can carry no more than <maxammo:int> units at a time."
-        es = "Flechas, virotes, armas arrojadizas y balas de todo tipo utilizadas para rellenar los carcajes de forma automática después de un combate. Reemplazar una flecha o virote costará un punto de munición, reemplazar una bala de Handgonne costará dos puntos, y reemplazar un arma arrojadiza o una carga de la Lanza de Fuego costará tres. Quedarse sin munición dejará tus carcajes vacíos y a tus hombres sin objetos con los que disparar. No puedes llevar más de <maxammo> unidades a la vez."
+        es = "Flechas, virotes, armas arrojadizas y balas de todo tipo utilizadas para rellenar los carcajes de forma automática después de un combate. Reemplazar una flecha o virote costará un punto de munición, reemplazar una bala de cañón de mano costará dos puntos, y reemplazar un arma arrojadiza o una carga de la Lanza de Fuego costará tres. Quedarse sin munición dejará tus carcajes vacíos y a tus hombres sin objetos con los que disparar. No puedes llevar más de <maxammo> unidades a la vez."
     }
     {
         en = "Assorted tools and supplies to keep your weapons, armor, helmets and shields in good condition. One point is required to repair 15 points of item condition. Running out of supplies may result in weapons breaking in combat and will leave your armor damaged and useless."
@@ -73194,7 +73194,7 @@ local pairs = [
     {
         // Rótulo de grupo con artículo en mayúscula (getArticleCapitalized), visto en partida el 24/08
         en = "A Caravan Cart"
-        es = "Un Carro de caravana"
+        es = "Un carro de caravana"
     }
     {
         // Pista de origen de la pantalla de carga, vista en inglés en la QA del 24/08
@@ -73890,7 +73890,7 @@ local pairs = [
     }
     {
         en = "Was denied the chance to break a follower of the old gods"
-        es = "Se le negó la oportunidad de quebrar a un seguidor de los viejos dioses"
+        es = "Se le negó la oportunidad de quebrantar a un seguidor de los viejos dioses"
     }
     // Frases que la medición de cobertura del 17/10/2026 encontró sin par:
     // variantes numéricas o de imagen de pares que ya existían.

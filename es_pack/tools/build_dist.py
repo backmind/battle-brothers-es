@@ -80,12 +80,14 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # baja, se baja aqui en el mismo commit.
 # DUP_VECINO 19 desde la 4.0.1: la reconstruccion con y sin lugar dicen lo mismo a proposito.
 # 22 desde el 24/10: "You gain a/an" y "You lose a/an" repiten el es de su vecina a proposito (quitan el articulo ingles).
+# 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
-LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+LINEA_BASE = {"DUP_VECINO": 20, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
+# RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
+    "mod_legends": {"DUP_VECINO": 20, "RECORTE": 632, "TILDES": 13, "TOKENS": 477},
 }
 
 

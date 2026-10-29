@@ -279,7 +279,7 @@ Repair Tent	Tienda de reparaciones	entidad	scripts\entity\world\camp\buildings\r
 Rest	Descanso	entidad	scripts\entity\world\camp\buildings\rest_building.nut	
 Robber Barons	Barones ladrones	entidad	mod_legends\!!config\_global.nut	
 Rock Unhold	Trol de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unhold
-Rock Unholds	Trols de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unholds
+Rock Unholds	Troles de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unholds
 Royal Guard	Guardia real	entidad	mod_legends\!!config\_global.nut	
 Royal Guards	Guardias reales	entidad	mod_legends\!!config\_global.nut	
 Salvage Tent	Tienda de recuperación	entidad	scripts\entity\world\camp\buildings\workshop_building.nut	
@@ -489,7 +489,7 @@ Run Through	Atravesar	habilidad	mod_legends\!!config\actives_defs.nut
 Rust	Oxidar	habilidad	mod_legends\!!config\actives_defs.nut	
 Scry	Escrutar	habilidad	mod_legends\!!config\actives_defs.nut	
 Scry Area (Trance)	Escrutar zona (Trance)	habilidad	mod_legends\!!config\actives_defs.nut	
-Second Wind	Segundo aire	habilidad	mod_legends\!!config\actives_defs.nut	
+Second Wind	Segundo aliento	habilidad	mod_legends\!!config\actives_defs.nut	
 Shadow Mist	Niebla de sombras	habilidad	mod_legends\!!config\actives_defs.nut	
 Shatter Shield	Destrozar escudo	habilidad	mod_legends\hooks\skills\actives\split_shield.nut	
 Shoot Dart	Disparar dardo	habilidad	mod_legends\!!config\actives_defs.nut	
@@ -761,9 +761,9 @@ Iron Ingots	Lingotes de hierro	objeto	scripts\items\trade\legend_iron_ingots_ite
 Iron Pauldrons	Espaldares de hierro	objeto	scripts\items\legend_armor\armor_upgrades\legend_pauldron_upgrade.nut	
 Jolly Folly	Alegre locura	objeto	mod_legends\!!config\item_names.nut	
 Katar	Katar	objeto	scripts\items\weapons\legend_katar.nut	
-Kettle Sallet	Sallet capelina	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_03.nut	
-Kettle Sallet With Bevor	Sallet capelina con babera	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_01.nut	
-Kettle Sallet With Coif	Sallet capelina con cofia	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_02.nut	
+Kettle Sallet	Celada capelina	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_03.nut	
+Kettle Sallet With Bevor	Celada capelina con babera	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_01.nut	
+Kettle Sallet With Coif	Celada capelina con cofia	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_02.nut	
 King's Bane	Ruina del rey	objeto	mod_legends\!!config\item_names.nut	contiene: Bane
 Kingslayer	Matarreyes	objeto	mod_legends\!!config\item_names.nut	
 Kitchen Tent	Tienda de cocina	objeto	scripts\items\tents\legend_tent_hunter.nut	
@@ -895,7 +895,7 @@ Skills for Dummies	Habilidades para torpes	objeto	scripts\items\misc\legend_prof
 Skin Flayer	Desollador	objeto	scripts\items\weapons\greenskins\legend_skin_flayer.nut	
 Skin Ghoul Helmet	Yelmo de necrófago desollado	objeto	scripts\items\legend_helmets\vanity\legend_helmet_nach_helm.nut	contiene: Helmet
 Skull Breaker	Quiebracráneos	objeto	scripts\items\weapons\greenskins\legend_skullbreaker.nut	
-Skull Cap	Cervellera	objeto	scripts\items\helmets\legend_enclave_vanilla_skullcap_01.nut	
+Skull Cap	Casquete	objeto	scripts\items\helmets\legend_enclave_vanilla_skullcap_01.nut	
 Skull Chain	Cadena de calavera	objeto	scripts\items\legend_armor\armor_upgrades\legend_armor_skull_chain_upgrade.nut	
 Skull Smasher	Machacacráneos	objeto	scripts\items\weapons\greenskins\legend_skullsmasher.nut	
 Slaying	Matanza	objeto	mod_legends\!!config\item_names.nut	
@@ -1251,7 +1251,7 @@ Spare Parts	Piezas de repuesto	perk	mod_legends\!!config\perk_strings.nut
 Sparring	Práctica de combate	perk	mod_legends\config\z_perks_tree_enemy_traits.nut	
 Spearfisher	Arponero	perk	mod_legends\config\z_perks_tree_class.nut	
 Spearwaller	Experto en muro de lanzas	perk	mod_legends\!!config\perk_strings.nut	
-Special Perks	Talentos especiales	perk	mod_legends\config\z_perks_tree_special.nut	
+Special Perks	Ventajas especiales	perk	mod_legends\config\z_perks_tree_special.nut	
 Sprint	Carrera	perk	mod_legends\!!config\perk_strings.nut	
 Staff Block	Bloqueo con bastón	perk	mod_legends\!!config\perk_strings.nut	
 Staff Defense	Defensa con bastón	perk	mod_legends\config\z_perks_tree_class.nut	contiene: Defense
@@ -1436,6 +1436,6 @@ Washerwoman	Lavandera	trasfondo	mod_legends\hooks\skills\backgrounds\daytaler_ba
 Weidermancer	Weidermante	trasfondo	scripts\skills\backgrounds\legend_death_summoner_background.nut	
 Widow	Viuda	trasfondo	mod_legends\hooks\skills\backgrounds\beggar_background.nut	
 Wildwoman	Salvaje	trasfondo	mod_legends\hooks\skills\backgrounds\wildman_background.nut	
-Wizard	Hechicero	trasfondo	scripts\skills\backgrounds\mage_background.nut	
+Wizard	Mago	trasfondo	scripts\skills\backgrounds\mage_background.nut	
 Woman-At-Arms	Mujer de armas	trasfondo	scripts\skills\backgrounds\legend_man_at_arms_background.nut	
 Youngblood	Novato	trasfondo	scripts\skills\backgrounds\legend_youngblood_background.nut	
