@@ -3199,37 +3199,37 @@ local pairs = [
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Thrall"
-        es = "Thrall de túmulo"
+        es = "Thrall Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Thralls"
-        es = "Thralls de túmulo"
+        es = "Thralls Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Drengr"
-        es = "Drengr de túmulo"
+        es = "Drengr Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Huskarl"
-        es = "Huskarl de túmulo"
+        es = "Huskarl Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Huskarls"
-        es = "Huskarls de túmulo"
+        es = "Huskarls Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Hero"
-        es = "Héroe de túmulo"
+        es = "Héroe Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
         en = "Barrowkin Heroes"
-        es = "Héroes de túmulo"
+        es = "Héroes Barrowkin"
     }
     // context: ::Reforged.Entities.addEntity()
     {
@@ -7629,12 +7629,12 @@ local pairs = [
     // context: ::Const.World.LocationNames.RF_DraugrCrypt
     {
         en = "Thane's Rest"
-        es = "Descanso del Jarl"
+        es = "Descanso del thane"
     }
     // context: ::Const.World.LocationNames.RF_DraugrCrypt
     {
         en = "Thane's Watch"
-        es = "Atalaya del Jarl"
+        es = "Atalaya del thane"
     }
     // context: ::Const.World.LocationNames.RF_DraugrFane
     {
@@ -8675,7 +8675,7 @@ local pairs = [
     // context: militia_scenario.q.create.create.additionalDesc
     {
         en = "\n[color=#bcad8c]Militia:[/color] All recruits have access to the Militia perk group."
-        es = "\n[color=#bcad8c]Milicia:[/color] Todos los reclutas tienen acceso al grupo de ventajas Miliciano."
+        es = "\n[color=#bcad8c]Miliciano:[/color] Todos los reclutas tienen acceso al grupo de ventajas Miliciano."
     }
     // FILE: mod_reforged\hooks\scenarios\world\raiders_scenario.nut
     // context: raiders_scenario.q.create.create.additionalDesc
@@ -17462,7 +17462,7 @@ local pairs = [
     // mod_reforged/hooks/scenarios/world/militia_scenario.nut: create() suma una línea a la descripción
     {
         en = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]It started as a ragtag militia made up of anyone brave or desperate enough to volunteer for defending their homes, but has grown into a small army. An army that needs to be fed each day. Perhaps the militia's services could be rented out?\n\n[color=#bcad8c]Peasant Army:[/color] Start with a roster of 12 poorly equipped peasants.\n[color=#bcad8c]Human Wave[/color]: Take up to 16 men into battle at once, and have up to 25 in your roster.\n[color=#bcad8c]Dirty Peasants[/color]: Can never hire anyone that isn't a lowborn peasant.\n[color=#bcad8c]Militia:[/color] All recruits have access to the Militia perk group.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]Empezó como una milicia improvisada de cualquiera lo bastante valiente o desesperado para defender su hogar, pero ha crecido hasta ser un pequeño ejército. Un ejército que hay que alimentar cada día. ¿Y si se alquilaran los servicios de la milicia?\n\n[color=#dda21f]Ejército de campesinos:[/color] Comienza con una lista de 12 campesinos mal equipados.\n[color=#dda21f]Marea humana[/color]: Lleva hasta [color=#1e861e]16[/color] hombres a la batalla a la vez y ten hasta [color=#1e861e]25[/color] en tu lista.\n[color=#dda21f]Sucios plebeyos[/color]: Nunca podrás contratar a nadie que no sea un campesino o plebeyo.\n[color=#dda21f]Milicia:[/color] Todos los reclutas tienen acceso al grupo de ventajas Milicia.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]Empezó como una milicia improvisada de cualquiera lo bastante valiente o desesperado para defender su hogar, pero ha crecido hasta ser un pequeño ejército. Un ejército que hay que alimentar cada día. ¿Y si se alquilaran los servicios de la milicia?\n\n[color=#dda21f]Ejército de campesinos:[/color] Comienza con una lista de 12 campesinos mal equipados.\n[color=#dda21f]Marea humana[/color]: Lleva hasta [color=#1e861e]16[/color] hombres a la batalla a la vez y ten hasta [color=#1e861e]25[/color] en tu lista.\n[color=#dda21f]Sucios plebeyos[/color]: Nunca podrás contratar a nadie que no sea un campesino o plebeyo.\n[color=#dda21f]Miliciano:[/color] Todos los reclutas tienen acceso al grupo de ventajas Miliciano.[/p]"
     }
     // mod_reforged/hooks/scenarios/world/raiders_scenario.nut: create() suma una línea a la descripción
     {

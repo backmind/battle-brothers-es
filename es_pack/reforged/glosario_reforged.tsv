@@ -7,7 +7,6 @@ Current Attribute	Atributo actual	concepto	mod_reforged\msu_systems\nested_toolt
 Defensive Reach Ignore	Ignorar envergadura en defensa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
 Disabled	Incapacitado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Fatality	Golpe fatal	concepto	mod_reforged\msu_systems\nested_tooltips.nut	decapitación o destripamiento al matar
-Fatigue Recovery	Recuperación de Fatiga	conceptomod_reforged\msu_systems\nested_tooltips.nut	
 Hybrid Weapon	Arma híbrida	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Injury	Lesión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Injury Threshold	Umbral de lesiones	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends: umbral de lesiones
@@ -37,8 +36,11 @@ Trait	Rasgo	concepto	mod_reforged\msu_systems\nested_tooltips.nut
 Turn	Turno	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
 Wait	Esperar	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base: Wait Turn = Esperar turno
 Zone of Control	Zona de Control	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Fatigue Recovery	Recuperación de Fatiga	conceptomod_reforged\msu_systems\nested_tooltips.nut		
 Return Stolen Item	Recuperar el objeto robado	contrato	mod_reforged\hooks\contracts\contracts\return_item_contract.nut	
+Barrowkin	Barrowkin	entidad	mod_reforged	propietario, 29/10: el pueblo y sus criaturas se quedan Barrowkin
 Guard's Repel	Repeler del guardia	entidad	scripts\entity\tactical\humans\rf_heralds_bodyguard.nut	
+Thane	thane	entidad	mod_reforged	propietario, 29/10: no «jarl»
 Angler	Pescador	general	mod_reforged\hooks\config\strings.nut	
 Battle Fervor	Fervor de batalla	general	mod_reforged\hooks\config\strings.nut	
 Bear Down	Presión implacable	general	mod_reforged\hooks\config\strings.nut	
@@ -80,7 +82,6 @@ From all Sides	Desde todos los flancos	general	mod_reforged\hooks\config\strings
 Fruits of Labor	Frutos del trabajo	general	mod_reforged\hooks\config\strings.nut	
 Ghostlike	Fantasmal	general	mod_reforged\hooks\config\strings.nut	
 Hale and Hearty	Sano y fuerte	general	mod_reforged\hooks\config\strings.nut	
-Hip Shooter	Tirador desde la caderageneral	mod_reforged\hooks\config\strings.nut	
 Hold Steady	Mantenerse firme	general	mod_reforged\hooks\config\strings.nut	
 Hybridization	Hibridación	general	mod_reforged\hooks\config\strings.nut	
 Iron Sights	Miras de hierro	general	mod_reforged\hooks\config\strings.nut	
@@ -213,40 +214,41 @@ Worn Down	Desgastado	habilidad	scripts\skills\effects\rf_worn_down_effect.nut
 Black Eye	Ojo morado	lesion	scripts\skills\injury\rf_black_eye_injury.nut	
 Dislocated Jaw	Mandíbula dislocada	lesion	scripts\skills\injury\rf_dislocated_jaw_injury.nut	
 Heat Stroke	Golpe de calor	lesion	scripts\skills\injury\rf_heat_stroke_injury.nut	
+Hip Shooter	Tirador desde la caderageneral	mod_reforged\hooks\config\strings.nut		
 Adarga	Adarga	objeto	mod_reforged\hooks\items\shields\oriental\southern_light_shield.nut	
 Ancestral Sword	Espada ancestral	objeto	scripts\items\weapons\rf_draugr\rf_draugr_sword.nut	
 Barrow Seer's Staff	Bastón del vidente del túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_shaman_staff.nut	
-Barrowkin Antler Headband	Diadema de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_headband.nut	DUDA 3
-Barrowkin Antler Helmet	Yelmo de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_helmet.nut	contiene: Helmet; DUDA 3
-Barrowkin Axe	Hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_axe.nut	DUDA 3
-Barrowkin Battle Axe	Hacha de batalla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_battle_axe.nut	DUDA 3
-Barrowkin Claw Headband	Diadema de garras de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_claw_headband.nut	contiene: Claw; DUDA 3
-Barrowkin Cleaver	Cuchilla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_cleaver.nut	contiene: Cleaver; DUDA 3
-Barrowkin Crude Metal Armor	Armadura de metal tosca de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_crude_metal_armor.nut	DUDA 3
-Barrowkin Decorated Metal Armor	Armadura de metal decorada de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_decorated_metal_armor.nut	DUDA 3
-Barrowkin Decorated Nasal Helmet	Yelmo nasal decorado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_decorated_nasal_helmet.nut	contiene: Decorated Nasal Helmet; DUDA 3
-Barrowkin Dentated Headband	Diadema dentada de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_dentated_headband.nut	DUDA 3
-Barrowkin Fur Mantle	Manto de piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_fur_mantle.nut	DUDA 3
-Barrowkin Greataxe	Gran hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_greataxe.nut	DUDA 3
-Barrowkin Headband	Diadema de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headband.nut	DUDA 3
-Barrowkin Headwrap	Turbante de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headwrap.nut	DUDA 3
-Barrowkin Heavy Horned Helmet	Yelmo con cuernos pesado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_heavy_horned_helmet.nut	contiene: Horned Helmet; DUDA 3; base: Horned Helmet = Yelmo con cuernos
-Barrowkin Horned Helmet	Yelmo con cuernos de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_horned_helmet.nut	contiene: Horned Helmet; DUDA 3
-Barrowkin Leather Wraps	Retazos de cuero de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_leather_wraps.nut	contiene: Leather Wraps; DUDA 3; base: Leather Wraps = Retazos de cuero
-Barrowkin Light Horned Helmet	Yelmo con cuernos ligero de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_light_horned_helmet.nut	contiene: Horned Helmet; DUDA 3
-Barrowkin Long Blade	Hoja larga de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_voulge.nut	DUDA 3
-Barrowkin Metal Armor	Armadura de metal de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_metal_armor.nut	DUDA 3
-Barrowkin Pauldron	Espaldar de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_armor.nut	DUDA 3; Pauldrons = Espaldares
-Barrowkin Pauldron with Fur	Espaldar con piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_fur_armor.nut	DUDA 3
-Barrowkin Ritual Headpiece	Tocado ritual de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_ritual_headpiece.nut	contiene: Ritual Headpiece; DUDA 3; base: Ritual Headpiece = Tocado ritual
-Barrowkin Round Shield	Escudo redondo de túmulo	objeto	scripts\items\shields\rf_draugr\rf_draugr_round_shield.nut	DUDA 3
-Barrowkin Runic Metal Armor	Armadura de metal rúnica de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_runic_metal_armor.nut	DUDA 3
-Barrowkin Skull Headdress	Tocado de calavera de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_skull_headdress.nut	DUDA 3
-Barrowkin Skull Mantle	Manto de calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_mantle.nut	DUDA 3
-Barrowkin Skull Wraps	Retazos con calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_wraps.nut	DUDA 3
-Barrowkin White Bear Headpiece	Cabeza de oso blanco de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_white_bear_headpiece.nut	contiene: Bear Headpiece; DUDA 3; base: Bear Headpiece = Cabeza de oso
-Barrowkin Wolf Fur Mantle	Manto de piel de lobo de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_wolf_fur_mantle.nut	DUDA 3
-Barrowkin Wolf Headpiece	Cabeza de lobo de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_wolf_headpiece.nut	contiene: Headpiece; DUDA 3
+Barrowkin Antler Headband	Diadema de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Antler Helmet	Yelmo de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Axe	Hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_axe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Battle Axe	Hacha de batalla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_battle_axe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Claw Headband	Diadema de garras de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_claw_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Cleaver	Cuchilla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_cleaver.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Crude Metal Armor	Armadura de metal tosca de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_crude_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Decorated Metal Armor	Armadura de metal decorada de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_decorated_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Decorated Nasal Helmet	Yelmo nasal decorado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_decorated_nasal_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Dentated Headband	Diadema dentada de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_dentated_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Fur Mantle	Manto de piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_fur_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Greataxe	Gran hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_greataxe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Headband	Diadema de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Headwrap	Turbante de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headwrap.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Heavy Horned Helmet	Yelmo con cuernos pesado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_heavy_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Horned Helmet	Yelmo con cuernos de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Leather Wraps	Retazos de cuero de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_leather_wraps.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Light Horned Helmet	Yelmo con cuernos ligero de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_light_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Long Blade	Hoja larga de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_voulge.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Metal Armor	Armadura de metal de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Pauldron	Espaldar de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Pauldron with Fur	Espaldar con piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_fur_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Ritual Headpiece	Tocado ritual de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_ritual_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Round Shield	Escudo redondo de túmulo	objeto	scripts\items\shields\rf_draugr\rf_draugr_round_shield.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Runic Metal Armor	Armadura de metal rúnica de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_runic_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Headdress	Tocado de calavera de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_skull_headdress.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Mantle	Manto de calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Wraps	Retazos con calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_wraps.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin White Bear Headpiece	Cabeza de oso blanco de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_white_bear_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Wolf Fur Mantle	Manto de piel de lobo de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_wolf_fur_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Wolf Headpiece	Cabeza de lobo de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_wolf_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
 Battle Axe	Hacha de batalla	objeto	scripts\items\weapons\rf_battle_axe.nut	
 Breastplate	Coraza	objeto	scripts\items\armor\rf_breastplate.nut	base: Ancient Breastplate = Coraza antigua
 Breastplate Harness	Arnés de coraza	objeto	scripts\items\armor\rf_breastplate_harness.nut	contiene: Harness
