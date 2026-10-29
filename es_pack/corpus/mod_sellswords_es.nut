@@ -16696,13 +16696,13 @@ local pairs = [
     // context: double_strike_effect.o.getDescription
     {
         en = "Having just landed a hit, this character is ready to perform a powerful follow-up strike! The next attack will inflict [color=%positive%]20%[/color] damage to a single target and refund [color=%negative%]20%[/color] of the fatigue cost. If the attack misses, the effect is wasted, but the fatigue cost will be refunded."
-        es = "¡Después de haber dado un golpe, este personaje está listo para realizar un poderoso ataque de seguimiento! El siguiente ataque infligirá un [color=%positive%]20%[/color] más de daño a un solo objetivo y devolverá el [color=%negative%]20%[/color] de su coste de Fatiga. Si el ataque falla, el efecto se desperdicia, pero se devolverá el coste de Fatiga."
+        es = "¡Después de haber dado un golpe, este personaje está listo para realizar un poderoso ataque de seguimiento! El siguiente ataque infligirá un [color=%positive%]20%[/color] más de daño a un solo objetivo y devolverá el [color=%positive%]20%[/color] de su coste de Fatiga. Si el ataque falla, el efecto se desperdicia, pero se devolverá el coste de Fatiga."
     }
     // FILE: mod_legends\hooks\skills\effects\smoke_effect.nut
     // context: smoke_effect.o.getTooltip.text
     {
         en = "[color=%negative%]50%[/color] Ranged Damage received decrease"
-        es = "[color=%negative%]50%[/color] menos de daño a distancia recibido"
+        es = "[color=%positive%]50%[/color] menos de daño a distancia recibido"
     }
     // FILE: mod_legends\hooks\skills\effects\stunned_effect.nut
     // context: stunned_effect.o.onAdded.Tactical.EventLog.logEx()
@@ -17217,7 +17217,7 @@ local pairs = [
     // context: legend_redback_cloak_upgrade.getTooltip.result.push().text
     {
         en = "Reduces any ranged damage to the body by [color=%negative%]-50%[/color]"
-        es = "Reduce todo el daño a distancia recibido en el cuerpo en un [color=%negative%]-50%[/color]"
+        es = "Reduce todo el daño a distancia recibido en el cuerpo en un [color=%positive%]-50%[/color]"
     }
     // FILE: scripts\items\armor_upgrades\legend_white_wolf_pelt_upgrade.nut
     // context: legend_white_wolf_pelt_upgrade.create.m.Description
@@ -17238,7 +17238,7 @@ local pairs = [
     // context: legend_white_wolf_pelt_upgrade.getTooltip.result.push().text
     {
         en = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-15[/color]"
-        es = "Reduce la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo en [color=%negative%]-15[/color]"
+        es = "Reduce la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo en [color=%positive%]-15[/color]"
     }
     // FILE: scripts\items\helmets\named\legend_named_warlock_hood.nut
     // context: legend_named_warlock_hood.create.m.Description
@@ -17290,13 +17290,13 @@ local pairs = [
     // context: legend_armor_hexe_leader_cloak_upgrade.getTooltip.result.push().text
     {
         en = "Reduces any ranged damage to the body by [color=%negative%]-10%[/color] and increases resolve by [color=%positive%]+15%[/color]"
-        es = "Reduce en un [color=%negative%]-10%[/color] todo el daño a distancia recibido en el cuerpo y aumenta la Resolución en un [color=%positive%]+15%[/color]"
+        es = "Reduce en un [color=%positive%]-10%[/color] todo el daño a distancia recibido en el cuerpo y aumenta la Resolución en un [color=%positive%]+15%[/color]"
     }
     // FILE: scripts\items\legend_armor\armor\legend_armor_redback_cloak_upgrade.nut
     // context: legend_armor_redback_cloak_upgrade.getTooltip.result.push().text
     {
         en = "Reduces any ranged damage to the body by [color=%negative%]-25%[/color]"
-        es = "Reduce todo el daño a distancia recibido en el cuerpo en un [color=%negative%]-25%[/color]"
+        es = "Reduce todo el daño a distancia recibido en el cuerpo en un [color=%positive%]-25%[/color]"
     }
     // FILE: scripts\items\legend_armor\armor_upgrades\legend_additional_padding_upgrade.nut
     // context: legend_additional_padding_upgrade.create.m.Description
@@ -17435,7 +17435,7 @@ local pairs = [
     // context: legend_serpent_skin_upgrade.getTooltip.result.push().text
     {
         en = "Reduces damage from fire and firearms by [color=%negative%]33%[/color]"
-        es = "Reduce el daño del fuego y de las armas de fuego en un [color=%negative%]33%[/color]"
+        es = "Reduce el daño del fuego y de las armas de fuego en un [color=%positive%]33%[/color]"
     }
     // FILE: scripts\items\legend_armor\armor_upgrades\legend_unhold_fur_upgrade.nut
     // context: legend_unhold_fur_upgrade.create.m.Description
