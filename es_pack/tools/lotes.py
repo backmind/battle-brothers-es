@@ -497,7 +497,9 @@ def problemas_formales(en, es, texto):
     # Enlaces de Nested Tooltips: la clave se copia tal cual, y el texto también
     # si lleva `$` (lo rellena el juego con el nombre de lo enlazado). Su barra
     # no es de variante.
-    enlaces = lambda s: sorted((t if "$" in t else "", k) for t, k in ENLACE_RE.findall(s))
+    # Una captura dentro de la clave va con tipo en el en y sin él en el es.
+    sin_tipo = lambda k: re.sub(r"<(\w+):\w+>", r"<\1>", k)
+    enlaces = lambda s: sorted((t if "$" in t else "", sin_tipo(k)) for t, k in ENLACE_RE.findall(s))
     if enlaces(en) != enlaces(es):
         res.append("enlaces [texto|clave] distintos")
     en, es = ENLACE_RE.sub("", en), ENLACE_RE.sub("", es)
@@ -540,6 +542,21 @@ def esqueleto(en, marca):
     return re.sub(marca, "\0", en)
 
 
+HUECO_RE = re.compile(r"<[^>]*>|%s(?!\w)")
+CAPTURA_RE = re.compile(r"<\w+:\w+>")
+
+
+def es_conversion(orig, nuevo):
+    """¿`nuevo` es `orig` con cada hueco (pista <expr> o %s de format()) pasado
+    a un tramo con al menos una captura? El texto entre huecos no cambia; dentro
+    del tramo cabe texto literal, como el de un color: <o:tag>texto<c:tag>."""
+    partes = HUECO_RE.split(orig)
+    if len(partes) == 1:
+        return False
+    m = re.fullmatch("(.+?)".join(map(re.escape, partes)), nuevo, re.S)
+    return bool(m) and all(CAPTURA_RE.search(g) for g in m.groups())
+
+
 def validar(orig, nuevo, base, glosario):
     """(errores, avisos) del lote editado frente a su original."""
     errores, avisos = [], []
@@ -558,9 +575,12 @@ def validar(orig, nuevo, base, glosario):
         en, es = campos["en"], campos["es"]
         # Una pista se convierte en patrón sin tocar el texto que la rodea.
         # Las pistas del extractor (<expr>) y el %s de format() son huecos que el patrón captura.
-        conversion = (re.search(r"<|%s(?!\w)", o.en) and "mode" in campos
-                      and esqueleto(o.en, r"<[^>]*>|%s(?!\w)") == esqueleto(en, r"<\w+:\w+>"))
-        if en != o.en and not conversion:
+        # format() deja en partida un solo `%` donde el código escribe `%%`: el
+        # `en` puede llevar ya el `%` que se ve, para que el patrón case.
+        en_visto = o.en.replace("%%", "%")
+        # Dentro del tramo de una pista cabe texto literal (es_conversion).
+        conversion = "mode" in campos and (es_conversion(o.en, en) or es_conversion(en_visto, en))
+        if en not in (o.en, en_visto) and not conversion:
             errores.append("%s: el `en` ha cambiado" % donde)
             continue
         if en in base:
