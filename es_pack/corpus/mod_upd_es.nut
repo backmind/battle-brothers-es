@@ -248,7 +248,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Specialize in light armor! By nimbly dodging or deflecting blows, convert any hits to glancing hits."
-        es = "¡Especialízate en armadura ligera! Esquivando o desviando los golpes con agilidad, conviertes cualquier impacto en un roce."
+        es = "¡Especialízate en armaduras ligeras! Esquivando o desviando los golpes con agilidad, convierte cualquier impacto en un golpe de refilón."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -403,7 +403,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Learn to better deflect hits to the side instead of blocking them head on."
-        es = "Aprende a desviar mejor los golpes hacia un lado en lugar de pararlos de frente."
+        es = "Aprende a desviar mejor los golpes hacia un lado en lugar de bloquearlos de frente."
     }
     // en = "Shield"
     // en base_es
@@ -482,14 +482,14 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Instantly gain a levelup to increase this character's attributes with maximum rolls, but without talents."
-        es = "Ganas al instante una subida de nivel que aumenta los atributos de este personaje con las tiradas máximas, pero sin talentos."
+        es = "Ganas al instante una subida de nivel que aumenta los atributos de este personaje con tiradas máximas, pero sin talentos."
     }
     // en = "Pathfinder"
     // en base_es
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Learn to move on difficult terrain."
-        es = "Aprende a moverte por terreno difícil."
+        es = "Aprende a moverte por terrenos difíciles."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -618,7 +618,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Master the art of archery and pelting your opponents with arrows from afar."
-        es = "Domina el arte del tiro con arco y acribilla a tus oponentes con flechas desde lejos."
+        es = "Domina el arte del tiro con arco y acribilla a flechazos a tus oponentes desde lejos."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Requirement
     {
@@ -673,7 +673,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Master throwing weapons to wound or kill the enemy before they even get close."
-        es = "Domina las armas arrojadizas para herir o matar al enemigo antes de que llegue a acercarse."
+        es = "Domina las armas arrojadizas para herir o matar al enemigo antes incluso de que se acerque."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Requirement
     {
@@ -742,7 +742,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Master swift and deadly daggers."
-        es = "Domina las dagas, rápidas y mortales."
+        es = "Domina las dagas, rápidas y letales."
     }
     // en = "Dagger"
     // en base_es
@@ -816,7 +816,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Polearms no longer have a penalty for attacking targets directly adjacent."
-        es = "Las armas de asta ya no tienen penalización al atacar a objetivos directamente adyacentes."
+        es = "Las armas de asta ya no sufren penalización al atacar a objetivos directamente adyacentes."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
@@ -861,7 +861,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "The Polemace no longer has a penalty for attacking targets directly adjacent."
-        es = "La Maza enastada ya no tiene penalización al atacar a objetivos directamente adyacentes."
+        es = "La maza enastada ya no sufre penalización al atacar a objetivos directamente adyacentes."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {

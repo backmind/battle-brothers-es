@@ -3486,7 +3486,7 @@ local pairs = [
     // context: ::Const.Strings.WhipNames.extend()
     {
         en = "Thornwhip"
-        es = "Látigo de Espinas"
+        es = "Látigo de espinas"
     }
     // context: ::Const.Strings.WhipNames.extend()
     {
@@ -3799,7 +3799,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_DoubleStrike
     {
         en = "Double Strike"
-        es = "Golpe doble"
+        es = "Doble golpe"
     }
     // context: ::MSU.Table.merge().RF_DynamicDuo
     {
@@ -4863,12 +4863,12 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "At the eleventh character level, you gain an additional perk point and this perk becomes inert."
-        es = "Al alcanzar el nivel de personaje once, ganas un punto de ventaja adicional y esta ventaja queda inactiva."
+        es = "Al llegar al undécimo nivel del personaje, ganas un punto de ventaja adicional y esta ventaja queda inactiva."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Playing the 'Manhunters' origin, your indebted get the perk point refunded at the seventh character level."
-        es = "Jugando con el origen 'Cazahombres', tus endeudados recuperan el punto de ventaja en el nivel de personaje siete."
+        es = "Con el origen 'Cazahombres', tus endeudados recuperan el punto de ventaja al séptimo nivel del personaje."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -4888,7 +4888,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "Mercenary life comes easy when you're naturally gifted."
-        es = "La vida de mercenario es más fácil cuando tienes talento natural."
+        es = "La vida de mercenario es fácil cuando tienes un don natural."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -11137,7 +11137,7 @@ local pairs = [
     // context: tooltipsPage.addBooleanSetting()
     {
         en = "If enabled, the maximum and minimum Base Attribute Ranges for every background is displayed during Hiring, when hovering over the background icon."
-        es = "Si está activado, durante la contratación se muestran los rangos máximo y mínimo de Atributos base de cada trasfondo al pasar el cursor sobre su icono."
+        es = "Si está activado, durante la contratación se muestran los rangos máximo y mínimo de atributos base de cada trasfondo al pasar el cursor sobre su icono."
     }
     // context: tooltipsPage.addEnumSetting()
     {
@@ -11157,7 +11157,7 @@ local pairs = [
     // context: tooltipsPage.addEnumSetting()
     {
         en = "When this condition is met, the minimum and maximum Base Attribute Ranges for backgrounds are displayed, when looking at their tooltips. 'Only New Recruits' stops displaying the info, once you have spent one level-up."
-        es = "Cuando se cumple esta condición, al mirar la descripción de un trasfondo se muestran sus rangos mínimo y máximo de Atributos base. 'Solo reclutas nuevos' deja de mostrar la información en cuanto has gastado una subida de nivel."
+        es = "Cuando se cumple esta condición, al mirar la descripción de un trasfondo se muestran sus rangos mínimo y máximo de atributos base. 'Solo reclutas nuevos' deja de mostrar la información en cuanto has gastado una subida de nivel."
     }
     // context: tooltipsPage.addTitle()
     {

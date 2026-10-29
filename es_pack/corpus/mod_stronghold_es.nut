@@ -853,7 +853,7 @@ local pairs = [
     // context: settingOrder
     {
         en = "Misc"
-        es = "Varios"
+        es = "Miscelánea"
     }
     // FILE: mod_stronghold\tooltips.nut
     // context: ::Stronghold.Mod.Tooltips.setTooltips().Screen.Module.Main.ShowEffectRadius.::MSU.Class.BasicTooltip()

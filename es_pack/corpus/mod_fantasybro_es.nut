@@ -5526,7 +5526,7 @@ local pairs = [
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " is stunned");
         mode = "pattern"
         en = "<target:str> is stunned"
-        es = "<target> está aturdido"
+        es = "<target> sufre aturdimiento"
     }
     // FILE: scripts\skills\actives\ai_psv_spiderdemon.nut
     // context: ai_psv_spiderdemon.create.m.Name
