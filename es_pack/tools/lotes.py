@@ -1,9 +1,13 @@
-"""Prepara la traducción por lotes de un mod grande (hoy, Legends).
+"""Prepara la traducción por lotes de un mod grande (Legends, Stronghold).
 
 Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py <orden>
+    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod legends|stronghold] <orden>
 
-  extraer [--forzar]  clona la fuente fijada en es_pack/legends/fuente.toml,
+Sin --mod trabaja con Legends. Cada mod tiene su carpeta es_pack/<mod>/ y su
+corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
+
+  extraer [--forzar]  clona la fuente fijada en es_pack/legends/fuente.toml
+            (o abre el zip que fija, en DATA_DIR y con su sha256),
             saca el corpus con el extractor de Rosetta y criba lo que ya
             traduce base_es.nut: Rosetta tiene una sola tabla por idioma con el
             `en` como clave, así que un `en` repetido entre corpus sobra en el
@@ -24,6 +28,7 @@ El corpus es la fuente de verdad; todo se escribe por bytes y en LF.
 import ast
 import difflib
 import functools
+import hashlib
 import os
 import re
 import subprocess
@@ -31,6 +36,7 @@ import sys
 import tempfile
 import tomllib
 import unicodedata
+import zipfile
 from collections import Counter
 from dataclasses import dataclass
 from itertools import groupby
@@ -45,6 +51,9 @@ FUENTE_TOML = LEGENDS / "fuente.toml"
 FUENTE = LEGENDS / "fuente"
 LOTES = LEGENDS / "lotes"
 CORPUS_LEGENDS = REPO / "es_pack" / "corpus" / "mod_legends_es.nut"
+# El de Legends aunque se trabaje con otro mod: sus `en` compartidos se
+# prerrellenan con el mismo `es` (la tabla de Rosetta es una por idioma).
+CORPUS_LEGENDS_FIJO = CORPUS_LEGENDS
 ROSETTA_PY = REPO / "vendor" / "rosetta" / "rosetta.py"
 SIN_COMMIT = "<sin fijar>"
 
@@ -140,6 +149,20 @@ RUTAS_SIN_TERMINOS = ("character_names.nut", "world_location_names.nut",
                       "\\settlements\\", "\\enemies\\alp.nut")
 GLOSARIO_BASE = LEGENDS / "glosario_base.tsv"
 GLOSARIO_LEGENDS = LEGENDS / "glosario_legends.tsv"
+NOMBRE_MOD = "Legends"
+
+
+def usar_mod(mod):
+    """Apunta las rutas de trabajo a es_pack/<mod>/ y a su corpus."""
+    global LEGENDS, FUENTE_TOML, FUENTE, LOTES, CORPUS_LEGENDS, GLOSARIO_BASE, GLOSARIO_LEGENDS, NOMBRE_MOD
+    LEGENDS = REPO / "es_pack" / mod
+    FUENTE_TOML = LEGENDS / "fuente.toml"
+    FUENTE = LEGENDS / "fuente"
+    LOTES = LEGENDS / "lotes"
+    CORPUS_LEGENDS = REPO / "es_pack" / "corpus" / ("mod_%s_es.nut" % mod)
+    GLOSARIO_BASE = LEGENDS / "glosario_base.tsv"
+    GLOSARIO_LEGENDS = LEGENDS / ("glosario_%s.tsv" % mod)
+    NOMBRE_MOD = mod.capitalize()
 COLUMNAS = ("en", "es", "categoria", "file", "nota")
 
 
@@ -342,8 +365,8 @@ def render_lote(n, etiqueta, lote, glosario, indice):
     que aparecen en él y los pares tal cual están en el corpus, cada uno con
     su `// FILE:`, su `// context:` y, si retoca un texto del base, su pista."""
     texto_en = "\n".join(b.en for b in lote)
-    lineas = ["// LOTE %04d" % n, "// Legends %s" % etiqueta,
-              "// Instrucciones: es_pack/legends/BRIEF.md", "// GLOSARIO:"]
+    lineas = ["// LOTE %04d" % n, "// %s %s" % (NOMBRE_MOD, etiqueta),
+              "// Instrucciones: es_pack/%s/BRIEF.md" % LEGENDS.name, "// GLOSARIO:"]
     for t in terminos_en(texto_en, glosario):
         lineas.append("// %s = %s" % (t.en, t.es or "(pendiente)"))
     file = None
@@ -582,7 +605,13 @@ def aplicar_glosario():
     """Rellena con el glosario de Legends ya traducido los pares pendientes
     que son exactamente un término."""
     fijados = {t.en: t.es for t in leer_glosario(GLOSARIO_LEGENDS) if t.es}
-    texto = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+    texto, n = rellenar(CORPUS_LEGENDS.read_bytes().decode("utf-8"), fijados)
+    escribir(CORPUS_LEGENDS, texto)
+    return n
+
+
+def rellenar(texto, fijados):
+    """Pone el `es` de `fijados` en los pares pendientes con ese `en`."""
     lineas = texto.split("\n")
     n = 0
     for b in bloques(texto):
@@ -590,8 +619,7 @@ def aplicar_glosario():
             i = next(i for i in range(b.inicio, b.fin + 1) if lineas[i] == '        es = ""')
             lineas[i] = "        es = %s" % literal(fijados[b.en])
             n += 1
-    escribir(CORPUS_LEGENDS, "\n".join(lineas))
-    return n
+    return "\n".join(lineas), n
 
 
 def desverbatim(codigo):
@@ -646,7 +674,15 @@ def copia_extraible(origen, destino, rutas):
         for f in (origen / ruta).rglob("*.nut"):
             dest = destino / f.relative_to(origen)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(desverbatim(f.read_bytes().decode("utf-8")).encode("utf-8"))
+            crudo = f.read_bytes()
+            try:
+                codigo = crudo.decode("utf-8")
+            except UnicodeDecodeError:
+                # Stronghold 2.18.1 tiene una raya en cp1252 (0x97) en un
+                # contrato; en partida ese texto lleva el byte crudo.
+                print("aviso: %s no es UTF-8; se lee como cp1252" % f.relative_to(origen), file=sys.stderr)
+                codigo = crudo.decode("cp1252")
+            dest.write_bytes(desverbatim(codigo).encode("utf-8"))
 
 
 def escribir(path, texto):
@@ -665,15 +701,23 @@ def extraer(forzar):
                      % (CORPUS_LEGENDS.name, len(hechos)))
 
     fuente = tomllib.loads(FUENTE_TOML.read_text(encoding="utf-8"))
-    if not FUENTE.exists():
-        git("clone", "--depth", "1", "--branch", fuente["etiqueta"], "--filter=blob:none",
-            "--sparse", fuente["repo"], str(FUENTE))
-        git("-C", str(FUENTE), "sparse-checkout", "set", *fuente["rutas"])
-    head = subprocess.run(["git", "-C", str(FUENTE), "rev-parse", "HEAD"],
-                          check=True, capture_output=True, text=True).stdout.strip()
-    if head != fuente["commit"]:
-        sys.exit("la fuente está en %s y fuente.toml fija %s; fija el commit o borra %s"
-                 % (head, fuente["commit"], FUENTE))
+    if "zip" in fuente:
+        zip_ = Path(os.environ.get("DATA_DIR", "")) / fuente["zip"]
+        if hashlib.sha256(zip_.read_bytes()).hexdigest() != fuente["sha256"]:
+            sys.exit("%s no tiene el sha256 que fija fuente.toml" % zip_)
+        if not FUENTE.exists():
+            with zipfile.ZipFile(zip_) as z:
+                z.extractall(FUENTE)
+    else:
+        if not FUENTE.exists():
+            git("clone", "--depth", "1", "--branch", fuente["etiqueta"], "--filter=blob:none",
+                "--sparse", fuente["repo"], str(FUENTE))
+            git("-C", str(FUENTE), "sparse-checkout", "set", *fuente["rutas"])
+        head = subprocess.run(["git", "-C", str(FUENTE), "rev-parse", "HEAD"],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        if head != fuente["commit"]:
+            sys.exit("la fuente está en %s y fuente.toml fija %s; fija el commit o borra %s"
+                     % (head, fuente["commit"], FUENTE))
 
     # Se extrae desde dentro de la copia con "." para que los // FILE: queden
     # relativos (scripts\...), como en base_es.nut, y no con la ruta local.
@@ -699,6 +743,10 @@ def extraer(forzar):
     if dups:
         print("\n".join(dups[:20]))
         sys.exit("%d `en` repetidos tras la criba; la fusión los necesita únicos" % len(dups))
+    if CORPUS_LEGENDS != CORPUS_LEGENDS_FIJO and CORPUS_LEGENDS_FIJO.exists():
+        de_legends = {b.en: b.es for b in bloques(CORPUS_LEGENDS_FIJO.read_text(encoding="utf-8")) if b.es}
+        texto, n = rellenar(texto, de_legends)
+        print("prerrellenados con el corpus de Legends: %d" % n)
     resto = bloques(texto)
     escribir(CORPUS_LEGENDS, texto)
     print("pares totales: %d" % total)
@@ -709,6 +757,9 @@ def extraer(forzar):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["--mod"] and len(argv) > 1:
+        usar_mod(argv[1])
+        argv = argv[2:]
     if argv[:1] == ["extraer"]:
         extraer(forzar="--forzar" in argv)
     elif argv[:1] == ["partir"]:
