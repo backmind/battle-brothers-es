@@ -8,6 +8,8 @@ La traducción del juego base y sus expansiones está completa desde la 1.0.0. L
 
 [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), el mod más grande de Battle Brothers, está traducido desde la 5.0.0: unas 15.800 frases, dentro del mismo pack, que se cargan solo si Legends está instalado. Se probó en varias partidas y con una auditoría de su código fuente, en busca de las pantallas que el juego enseña poco.
 
+[Stronghold](https://www.nexusmods.com/battlebrothers/mods/324), el mod para fundar y gestionar una base propia, está traducido desde la 6.0.0, con su pantalla de gestión, y se carga del mismo modo.
+
 ## Ahora: mantener los dos
 
 Las versiones 5.x mantienen el base y Legends: erratas, textos que se cuelan en inglés o no caben en pantalla, y lo que traiga cada parche del juego o cada versión de Legends. Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).

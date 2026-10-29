@@ -42,7 +42,8 @@ CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 # extrajo (su etiqueta es la version que se declara a Rosetta). Van en el mismo
 # zip, y el preload solo carga cada una si su mod esta instalado; un test
 # comprueba que el preload las conoce todas.
-MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml"}
+MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
+        "mod_stronghold": REPO / "es_pack" / "stronghold" / "fuente.toml"}
 # Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
 # fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
 # bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
@@ -67,6 +68,9 @@ COBERTURA_JUEGO = "100 %"
 # measure_coverage.py --mod mod_legends y se actualiza a mano al remedirla.
 LEGENDS_VERSION = tomllib.loads(MODS["mod_legends"].read_text(encoding="utf-8"))["etiqueta"]
 COBERTURA_LEGENDS = "99 %"
+# Lo mismo para Stronghold (measure_coverage.py --mod mod_stronghold).
+STRONGHOLD_VERSION = tomllib.loads(MODS["mod_stronghold"].read_text(encoding="utf-8"))["etiqueta"]
+COBERTURA_STRONGHOLD = "97 %"
 
 # Mismos fuentes, mismo zip byte a byte en cualquier sistema: fecha fija,
 # permisos fijos y sistema de origen fijo (zipfile pone 0 en Windows y 3 en

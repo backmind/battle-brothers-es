@@ -10,6 +10,10 @@
 [![Verificada en Legends 19.4.22](https://img.shields.io/badge/verificada%20en-Legends%2019.4.22-2e7d32)](#qué-se-traduce)
 [![Última versión de Legends](https://img.shields.io/github/v/release/Battle-Brothers-Legends/Legends-public?label=%C3%BAltima%20de%20Legends&color=1565c0)](https://github.com/Battle-Brothers-Legends/Legends-public/releases/latest)
 [![Legends: 99 %](https://img.shields.io/badge/Legends-99%20%25-2e7d32)](#qué-se-traduce)
+
+[![Verificada en Stronghold 2.18.1](https://img.shields.io/badge/verificada%20en-Stronghold%202.18.1-2e7d32)](#qué-se-traduce)
+[![Stronghold en Nexus](https://img.shields.io/badge/%C3%BAltima%20de%20Stronghold-Nexus-1565c0)](https://www.nexusmods.com/battlebrothers/mods/324)
+[![Stronghold: 97 %](https://img.shields.io/badge/Stronghold-97%20%25-2e7d32)](#qué-se-traduce)
 <!-- INSIGNIAS:FIN -->
 
 [![CI](https://github.com/backmind/battle-brothers-es/actions/workflows/ci.yml/badge.svg)](https://github.com/backmind/battle-brothers-es/actions/workflows/ci.yml)
@@ -38,9 +42,10 @@ Este pack toma aquel texto, lo revisa entero, establece una línea editorial hom
 |---|---|---|---|
 | Battle Brothers y sus expansiones | Disponible | Battle Brothers 1.5.2.3 | 100 % |
 | Legends | Disponible | Legends 19.4.22 | 99 % |
+| Stronghold | Disponible | Stronghold 2.18.1 | 97 % |
 <!-- OBJETIVOS:FIN -->
 
-Las traducciones de mods se van sumando a esta tabla, cada una con su cobertura. La primera es la de [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), desde la 5.0.0: va dentro del mismo pack y solo se carga si Legends está instalado. El pack traduce además la pantalla de ajustes de [MSU](https://github.com/MSUTeam/MSU) y los ajustes de Jimmy's Tooltips (que viene con Legends) y de [Swifter](https://www.nexusmods.com/battlebrothers/mods/542). Lo que viene después está en la [hoja de ruta](ROADMAP.md). La cobertura se mide contra el juego instalado con `measure_coverage.py`: cuenta las frases que el jugador puede leer y descarta las claves internas y las trazas de depuración. Los restos que el extractor toma por texto sin serlo (condiciones de código, trozos de frases que en partida llegan enteras, etcétera) están revisados uno a uno y listados en la propia herramienta.
+Las traducciones de mods se van sumando a esta tabla, cada una con su cobertura. La primera es la de [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), desde la 5.0.0: va dentro del mismo pack y solo se carga si Legends está instalado. Desde la 6.0.0 se suma [Stronghold](https://www.nexusmods.com/battlebrothers/mods/324), de la misma forma. El pack traduce además la pantalla de ajustes de [MSU](https://github.com/MSUTeam/MSU) y los ajustes de Jimmy's Tooltips (que viene con Legends) y de [Swifter](https://www.nexusmods.com/battlebrothers/mods/542). Lo que viene después está en la [hoja de ruta](ROADMAP.md). La cobertura se mide contra el juego instalado con `measure_coverage.py`: cuenta las frases que el jugador puede leer y descarta las claves internas y las trazas de depuración. Los restos que el extractor toma por texto sin serlo (condiciones de código, trozos de frases que en partida llegan enteras, etcétera) están revisados uno a uno y listados en la propia herramienta.
 
 Ninguna medida estática ve una pantalla cuyo texto no pase por Rosetta. Eso solo lo destapa jugar, y para eso están las [incidencias](https://github.com/backmind/battle-brothers-es/issues/new/choose).
 
@@ -57,8 +62,9 @@ Copia estos seis archivos `.zip` en la carpeta `data` del juego, tal cual, sin d
 | 5 | Rosetta, 0.5.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/802) |
 | 6 | `mod_battle_brothers_es_<versión>.zip`, la traducción, con los menús y pantallas que el juego dibuja en JavaScript | [Nexus](https://www.nexusmods.com/battlebrothers/mods/640?tab=files) o [Releases](https://github.com/backmind/battle-brothers-es/releases/latest) |
 | 7 | Opcional: Legends, 19.4.22, con sus dos zips (el mod y sus recursos) | [GitHub](https://github.com/Battle-Brothers-Legends/Legends-public/releases) |
+| 8 | Opcional: Stronghold, 2.18.1 | [Nexus](https://www.nexusmods.com/battlebrothers/mods/324) |
 
-Para jugar con Legends, instálalo según sus instrucciones. Su traducción ya va en el zip del pack y se activa sola cuando Legends está en `data`; sin él, el pack traduce el juego base como siempre.
+Para jugar con Legends o con Stronghold, instálalos según sus instrucciones. Su traducción ya va en el zip del pack y se activa sola cuando el mod está en `data`; sin ellos, el pack traduce el juego base como siempre.
 
 Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, entra en **Ajustes de mods** desde el menú principal: en la lista sale «Battle Brothers en Español», con su versión y la del juego contra la que se verificó.
 

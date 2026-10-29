@@ -4,6 +4,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
+**Stronghold, en castellano.** El mod de TaroEld para fundar y gestionar una base propia viene traducido en el mismo pack y se carga solo si Stronghold está instalado, igual que Legends. Funciona con Legends o sin él.
+
+### Stronghold
+
+- **La pantalla de la base, entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.
+- **Los contratos y eventos propios del mod**: la defensa de la base, la receta del agua de la vida, el rescate de los mercenarios y el instructor legendario de los Campos de Guerra, además del evento que explica qué hace falta para fundar la base.
+- **La base crece por niveles**: Puesto avanzado, Fuerte, Castillo y Bastión. Su nombre sigue el orden castellano, «Fuerte de los Halcones Negros», y lo mismo los grupos que salen de ella: guardias, patrullas, caravanas y portadores de regalos.
+- **Sus ajustes en la pantalla de mods**, con los nombres acortados para que quepan en su columna. La pestaña conserva el nombre del mod, Stronghold.
+
+### Juego base y Legends
+
 - **«Prueba de moral»** en todas partes. La misma mecánica salía como «chequeo», «tirada» o «comprobación de moral», y su nombre como habilidad decía «Estado Moral».
 - **«Alijo» en todas partes.** El inventario de la compañía se llamaba «alijo» en su botón, pero «inventario» o «almacén» en una cincuentena de textos: la ventana de despedir a un hermano, los avisos al mover objetos, las provisiones de Legends, los espacios que dan los accesorios y los burros… Ahora es siempre «alijo».
 - **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.

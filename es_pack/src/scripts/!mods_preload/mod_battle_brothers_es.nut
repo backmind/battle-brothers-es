@@ -18,6 +18,9 @@ local def = {
     // Lo mismo para la traducción de Legends, que viaja en el pack.
     LegendsVersion = "19.4.22"
     CoberturaLegends = "99 %"
+    // Y la de Stronghold.
+    StrongholdVersion = "2.18.1"
+    CoberturaStronghold = "97 %"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
@@ -53,6 +56,7 @@ mod.queue(">mod_msu", function () {
     pagina.addTitle("Incluye", seccion("Qué incluye",
         fila("Battle Brothers " + dorado(def.GameVersion) + " y sus expansiones: " + def.Cobertura + " de las frases.")
         + fila("Legends " + dorado(def.LegendsVersion) + ": " + def.CoberturaLegends + " de las frases, si está instalado.")
+        + fila("Stronghold " + dorado(def.StrongholdVersion) + ": " + def.CoberturaStronghold + " de las frases, si está instalado.")
         + fila("Mods: MSU, Jimmy's Tooltips y Swifter.")));
     pagina.addTitle("Autores", seccion("Autores",
         fila(dorado("AMarauder") + ", " + dorado("MagnusLioncaster") + " y " + dorado("Hjensikk") + ": la traducción original.")
@@ -170,3 +174,18 @@ mod.queue(">mod_legends", ">mod_rosetta", ">mod_Jimmys_Tooltips_legends", functi
     ::include("mod_battle_brothers_es/titulos_es");
     ::include("mod_battle_brothers_es/legends");
 });
+
+mod.queue(">mod_stronghold", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_stronghold")) return;
+    // Los textos de la pantalla de la base escritos en su JS. Va tarde para
+    // retocar la pantalla, que Stronghold crea al cargar el suyo.
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/stronghold_es.js");
+    ::include("mod_battle_brothers_es/mod_stronghold_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+// El enganche va en la cola tardía, tras la de Rosetta, porque envuelve por
+// fuera lo que ella envuelve ahí (los ajustes de MSU y los tooltips).
+mod.queue(">mod_stronghold", ">mod_rosetta", ">mod_msu", function () {
+    if (!::Hooks.hasMod("mod_stronghold") || !("Stronghold" in getroottable())) return;
+    ::include("mod_battle_brothers_es/stronghold");
+}, ::Hooks.QueueBucket.Late);

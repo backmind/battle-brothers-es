@@ -766,13 +766,16 @@ def test_los_dos_zips_y_los_dos_preloads_declaran_la_misma_version():
 def test_la_ficha_de_msu_declara_la_build_y_la_cobertura_de_build_dist():
     import re as _re
 
-    from build_dist import COBERTURA_JUEGO, COBERTURA_LEGENDS, GAME_VERSION, LEGENDS_VERSION, SRC
+    from build_dist import (COBERTURA_JUEGO, COBERTURA_LEGENDS, COBERTURA_STRONGHOLD, GAME_VERSION,
+                            LEGENDS_VERSION, SRC, STRONGHOLD_VERSION)
 
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     assert _re.search(r'GameVersion = "([^"]+)"', t).group(1) == GAME_VERSION
     assert _re.search(r'Cobertura = "([^"]+)"', t).group(1) == COBERTURA_JUEGO
     assert _re.search(r'LegendsVersion = "([^"]+)"', t).group(1) == LEGENDS_VERSION
     assert _re.search(r'CoberturaLegends = "([^"]+)"', t).group(1) == COBERTURA_LEGENDS
+    assert _re.search(r'StrongholdVersion = "([^"]+)"', t).group(1) == STRONGHOLD_VERSION
+    assert _re.search(r'CoberturaStronghold = "([^"]+)"', t).group(1) == COBERTURA_STRONGHOLD
 
 
 RUNTIME_FALSO = r'''::Rosetta <- {
@@ -1386,6 +1389,46 @@ def _stdlib_descomprimido(destino):
     return destino
 
 
+def test_sonda_de_las_frases_que_compone_stronghold(tmp_path):
+    """Corre sq_probe_stronghold.nut con el runtime real de Rosetta y los pares
+    que irían al zip: el texto entero del evento de entrada, el nombre de la base
+    y los patrones con nivel o dirección salen en castellano. Necesita un
+    intérprete Squirrel y stdlib; sin ellos, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, SRC, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        if c["id"] not in ("vanilla", "mod_stronghold"):
+            continue
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.insert(1, IDS)
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+    assert bloque, "el preload perdió ordenaReglas"
+    orden = tmp_path / "orden.nut"
+    orden.write_bytes(bloque.group(0).encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(orden))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_stronghold.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_sonda_de_los_nombres_con_titulo(tmp_path):
     """Corre sq_probe_titulos.nut con el runtime real de Rosetta y los pares que
     irían al zip: los nombres que el juego compone con el título pegado (caso
@@ -1419,6 +1462,40 @@ def test_sonda_de_los_nombres_con_titulo(tmp_path):
                        capture_output=True, env=env)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
+    """Corre js_probe_stronghold.js con node: ninguna hoja de Stronghold.Text
+    (ui/mods/const/stronghold_text.js del mod) sigue en inglés tras cargar
+    stronghold_es.js, cada traducción conserva sus marcas y la tabla castellana
+    no tiene claves que el mod ya no tenga. La tabla sale del zip fijado en
+    es_pack/stronghold/fuente.toml. Sin node o sin el zip en DATA_DIR, se salta."""
+    import shutil
+    import subprocess
+    import tomllib
+    import zipfile
+
+    import pytest
+
+    from build_dist import REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    fuente = tomllib.loads((REPO / "es_pack" / "stronghold" / "fuente.toml").read_text(encoding="utf-8"))
+    data = _valor_env("DATA_DIR")
+    z = Path(data) / fuente["zip"] if data else None
+    if z is None or not z.is_file():
+        pytest.skip("sin el zip de Stronghold en DATA_DIR")
+    texto = tmp_path / "stronghold_text.js"
+    with zipfile.ZipFile(z) as f:
+        texto.write_bytes(f.read("ui/mods/const/stronghold_text.js"))
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_stronghold.js"), str(texto),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "stronghold_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida
 
 
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):

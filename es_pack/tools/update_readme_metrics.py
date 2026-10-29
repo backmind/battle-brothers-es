@@ -78,6 +78,18 @@ OBJETIVOS = [
                    % (LEGENDS_GH, quote("última de Legends", safe="")),
                    "https://github.com/%s/releases/latest" % LEGENDS_GH),
     },
+    {
+        "nombre": "Stronghold",
+        "badge": "Stronghold",
+        "estado": "Disponible",
+        "verificada": "Stronghold " + build_dist.STRONGHOLD_VERSION,
+        "cobertura": build_dist.COBERTURA_STRONGHOLD,
+        # Stronghold se publica solo en Nexus, que no da insignia de versión:
+        # esta es fija y lleva a su página.
+        "ultima": ("Stronghold en Nexus",
+                   "https://img.shields.io/badge/%s-Nexus-1565c0" % quote("última de Stronghold", safe=""),
+                   "https://www.nexusmods.com/battlebrothers/mods/324"),
+    },
 ]
 
 
