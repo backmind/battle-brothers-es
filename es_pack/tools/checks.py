@@ -153,6 +153,7 @@ IMG_RE = re.compile(r"\[img\]([^\[]+)\[/img\]")
 # literalmente con los del ingles. Si el espaniol pierde uno, esa parte del
 # texto se queda sin rellenar; si lo deforma, el jugador ve el marcador crudo.
 TOKEN_RE = re.compile(r"%[A-Za-z_][A-Za-z0-9_]*%")
+COLOR_VALOR_RE = re.compile(r"^%(?:positive|negative)%$")
 # Un token deformado ya no encaja con el patron de arriba, asi que sin esto solo
 # se veria como "falta el bueno" y no se sabria que hay uno roto al lado. Exige
 # empezar por letra ASCII para no confundirse con un porcentaje del texto.
@@ -653,7 +654,11 @@ def revisar(datos, corpus=CORPUS):
         if deformados:
             avisos["TOKENS"].append("deformado %s en: %s"
                                     % (sorted(set(deformados)), es[:60]))
-        te, ts = Counter(TOKEN_RE.findall(en)), Counter(TOKEN_RE.findall(es))
+        # El color de valor sigue al efecto y no al ingles (regla del propietario
+        # del 29/10: verde lo que beneficia a quien lo lleva), asi que
+        # %positive% y %negative% cuentan como el mismo token.
+        te = Counter(COLOR_VALOR_RE.sub("%valor%", t) for t in TOKEN_RE.findall(en))
+        ts = Counter(COLOR_VALOR_RE.sub("%valor%", t) for t in TOKEN_RE.findall(es))
         faltan, sobran = te - ts, ts - te
         # Si ademas faltan ramas, los tokens que faltan se fueron con la rama:
         # es el mismo defecto que ya cuenta VARIANTES, no uno nuevo. Y si hay

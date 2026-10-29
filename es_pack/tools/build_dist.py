@@ -93,29 +93,31 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # baja, se baja aqui en el mismo commit.
 # DUP_VECINO 19 desde la 4.0.1: la reconstruccion con y sin lugar dicen lo mismo a proposito.
 # 22 desde el 24/10: "You gain a/an" y "You lose a/an" repiten el es de su vecina a proposito (quitan el articulo ingles).
+# 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
-LINEA_BASE = {"DUP_VECINO": 22, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+LINEA_BASE = {"DUP_VECINO": 20, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
+# RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_VECINO": 22, "RECORTE": 701, "TILDES": 13, "TOKENS": 516},
-    # Stronghold desde el 29/10. DUP_VECINO 22 es el del base: checks.revisar lo
+    "mod_legends": {"DUP_VECINO": 20, "RECORTE": 632, "TILDES": 13, "TOKENS": 477},
+    # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
     # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
-    "mod_stronghold": {"DUP_VECINO": 22},
+    "mod_stronghold": {"DUP_VECINO": 20},
     # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
     # con su nombre en inglés y en coreano, y las dos dan el mismo es.
-    "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 22},
+    "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 20},
     # Sellswords: revisados al fusionar los 25 lotes: tokens de género castellanos y
-    # pronombres ingleses omitidos, cifras coloreadas por su efecto para el
-    # jugador (decisión del 24/10), los colores fijos que trae el corpus de
-    # Legends y «Llevo un tiempo» (presente, no «llevó»).
-    "mod_sellswords": {"DUP_VECINO": 22, "RECORTE": 60, "TILDES": 1, "TOKENS": 43},
+    # pronombres ingleses omitidos, cifras coloreadas por su efecto (regla del
+    # 29/10), los colores fijos que trae el corpus de Legends y «Llevo un
+    # tiempo» (presente, no «llevó»).
+    "mod_sellswords": {"DUP_VECINO": 20, "RECORTE": 45, "TILDES": 1, "TOKENS": 34},
 }
-# Reforged y sus dependencias, sin traducir todavía: los 22 DUP_VECINO son los
-# del base, que el chequeo cuenta junto a cada corpus. Se revisa al traducirlos.
+# Reforged y sus dependencias: los DUP_VECINO son los del base, que el chequeo
+# cuenta junto a cada corpus.
 for _id in ("mod_modular_vanilla", "mod_stack_based_skills", "mod_nested_tooltips",
             "mod_dynamic_perks", "mod_upd", "mod_reforged"):
-    LINEA_BASE_MODS[_id] = {"DUP_VECINO": 22}
+    LINEA_BASE_MODS[_id] = {"DUP_VECINO": 20}
 
 
 def entrada_zip(arco):
