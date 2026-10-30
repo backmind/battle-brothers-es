@@ -28,10 +28,6 @@ Rosetta busca la cadena exacta. Si el juego le añade algo antes de mostrarla (u
 
 Para cazar uno nuevo: en el log, un `NOT FOUND` en inglés puro cuya cadena **sí** está en `base_es.nut`. El arreglo general sería que Rosetta probara la cadena recortada cuando falla la exacta, y está pedido en [Suor/battle-brothers-rosetta#15](https://github.com/Suor/battle-brothers-rosetta/issues/15).
 
-## Fantasy Brothers: "More Damage Taken" en inglés
-
-En el tooltip del efecto de debilitamiento de algunos enemigos de Fantasy Brothers (`ai_ddebuff_effect`), la línea "X% More Damage Taken" sale en inglés. El mod la arma con el color y el porcentaje pegados (`[color=...]` + número + `%[/color]`), y un patrón de Rosetta no admite dos capturas separadas solo por el cierre de una etiqueta. Arreglarlo pide un enganche que traduzca la línea antes de montarla.
-
 ## Ruido en el log
 
 - La mayoría de los `NOT FOUND` son textos ya en castellano que Rosetta vuelve a recibir al redibujar un tooltip. Son inofensivos.
