@@ -23,6 +23,7 @@ local Str = ::std.Str;
 ::probe <- {fallos = 0};
 
 local function esc( _s ) {
+    if (typeof _s != "string") return "" + _s;  // las comprobaciones de sí o no
     return Str.replace(Str.replace(_s, "\n", "\\n"), "\t", "\\t");
 }
 local function comprueba( _titulo, _obtenido, _esperado, _callado = false ) {
@@ -47,6 +48,19 @@ local function esDe( _en ) {
 
 // Lo poco del juego y de los mods que tocan los ficheros que se cargan.
 foreach (k, v in {PositiveEventValue = "#00ff01", NegativeEventValue = "#ff0001"}) ::Const.UI.Color[k] <- v;
+// Legends 20 lee estos colores de sus ajustes de MSU (register/modsettings.nut).
+::Const.UI.Color.getHighlightLightBackgroundValue <- @() "#1e468f";
+::Const.UI.Color.getHighlightDarkBackgroundValue <- @() "#6f91c9";
+::Const.UI.Color.getFadeDarkBackgroundValue <- @() "#808080";
+// Las runas de Legends 20 calculan sus márgenes con ::Math y la ventaja de oficio
+// Conocimiento antiguo (config/runes.nut).
+if (!("Math" in getroottable())) ::Math <- {};
+foreach (k, f in {floor = @(_x) _x.tointeger(), round = @(_x) (_x + 0.5).tointeger(), rand = @(_a, _b) _a})
+    if (!(k in ::Math)) ::Math[k] <- f;
+if (!("World" in getroottable())) ::World <- {Assets = {m = {ProfessionEffect = {LegendAncientKnowledge = 0}}}};
+local function existe( _ruta ) {
+    try { file(_ruta, "r").close(); return true; } catch (e) { return false; }
+}
 ::Const.Items.ItemType <- {Shield = 1, Helmet = 2, Armor = 3, Weapon = 4, MeleeWeapon = 4, RangedWeapon = 4};
 ::Const.Strings.PerkName <- {}.setdelegate({_get = @(_k) _k});
 ::Const.Strings.PerkDescription <- {};
@@ -107,30 +121,52 @@ print("  ventajas en castellano: " + bien + " / " + n + "\n");
 print("  sin par en el corpus: " + sinPar.len() + (sinPar.len() ? " (" + sinPar.reduce(@(a, b) a + ", " + b) + ")" : "") + "\n");
 
 print("=== runas (runes_*.nut) ===\n");
-local runas = [];
-::Legends.Rune <- {};
-::Legends.Runes <- {Target = {Weapon = 0, Helmet = 1, Shield = 2, Armor = 3},
-                    add = function ( _r ) { runas.push(_r); return runas.len() - 1; }};
-foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
 local objeto = {getRuneBonus1 = @() 5, getRuneBonus2 = @() 7, isUpgraded = @() false};
-n = 0; bien = 0;
-foreach (r in runas) {
-    foreach (campo, metodo in {Tooltip = "getTooltip", RuneTooltip = "getRuneTooltip"}) {
-        if (!(metodo in r)) continue;
-        // Las variables que monta la propia runa, capturadas con un tooltip de paso.
-        local capturado = null, enganchado = ::Legends.tooltip;
-        ::Legends.tooltip = function ( _t, _v = [] ) { capturado = clone _v; return ""; };
-        r[metodo](objeto);
-        ::Legends.tooltip = enganchado;
-        n++;
-        local es = esDe(r[campo]);
-        if (es == null) { comprueba("runa " + r.Name + "." + campo + " tiene par", "no", "sí"); continue; }
-        local v = [["perk", PERK]];
-        v.extend(capturado);
-        if (comprueba("runa " + r.Name + "." + campo, r[metodo](objeto), original(es, v), true)) bien++;
+local cuentaRunas = {n = 0, bien = 0};
+// Las variables que monta la propia runa se capturan con un tooltip de paso;
+// el oráculo es el par del texto crudo con esas variables.
+local function compruebaRuna( _nombre, _crudo, _llamada ) {
+    local capturado = [], enganchado = ::Legends.tooltip;
+    ::Legends.tooltip = function ( _t, _v = [] ) { capturado = clone _v; return ""; };
+    _llamada();
+    ::Legends.tooltip = enganchado;
+    cuentaRunas.n++;
+    local es = esDe(_crudo);
+    if (es == null) { comprueba("runa " + _nombre + " tiene par", "no", "sí"); return; }
+    local v = [["perk", PERK]];
+    v.extend(capturado);
+    if (comprueba("runa " + _nombre, _llamada(), original(es, v), true)) cuentaRunas.bien++;
+}
+dofile(fuente + "config/runes.nut", true);
+if ("getRuneTooltip" in ::Legends.Runes) {
+    // Legends 20: las runas son definiciones y sus tooltips los monta ::Legends.Runes.
+    foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
+    foreach (def in ::Legends.Runes.Defs) {
+        // Resiliencia no tiene EffectValues: Legends la retiró («not supposed to drop»).
+        if (!("EffectValues" in def)) continue;
+        local d = def;
+        compruebaRuna(d.Name + ".Tooltip", d.Tooltip, @() ::Legends.Runes.getTooltip(objeto, d));
+        if ("ShortTooltip" in d)
+            compruebaRuna(d.Name + ".ShortTooltip", d.ShortTooltip, @() ::Legends.Runes.getTooltip(objeto, d, true));
+        compruebaRuna(d.Name + ".RuneTooltip", d.RuneTooltip, @() ::Legends.Runes.getRuneTooltip(d, false));
+    }
+} else {
+    // Legends 19: cada runa trae sus getTooltip y getRuneTooltip.
+    local runas = [];
+    ::Legends.Rune <- {};
+    ::Legends.Runes <- {Target = {Weapon = 0, Helmet = 1, Shield = 2, Armor = 3},
+                        add = function ( _r ) { runas.push(_r); return runas.len() - 1; }};
+    foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
+    foreach (r in runas) {
+        local runa = r;
+        foreach (campo, metodo in {Tooltip = "getTooltip", RuneTooltip = "getRuneTooltip"}) {
+            if (!(metodo in runa)) continue;
+            local m = metodo;
+            compruebaRuna(runa.Name + "." + campo, runa[campo], @() runa[m](objeto));
+        }
     }
 }
-print("  runas en castellano: " + bien + " / " + n + "\n");
+print("  runas en castellano: " + cuentaRunas.bien + " / " + cuentaRunas.n + "\n");
 
 print("=== línea de grupos de ventajas (afterHooks/perk_tooltips.nut) ===\n");
 local perks = ["LegendAnchor", "LegendFirstBlood", "LegendBallistics", "LegendBackswing", "LegendDebilitate"];
@@ -164,6 +200,11 @@ local function esperado( _tooltip, _desc ) {
     return _desc + _tooltip.slice(k, i) + "[color=#0b0084]" + cab + "[/color]";
 }
 local crudos = clone ::Const.Strings.PerkDescription;
+// Legends 20: al cargar recorre los trasfondos para ver si alguno revienta
+// (::Legends.Backgrounds.getStats); sin trasfondos no hace nada. Y cambia
+// this.MSU.String.replace por ::String.replace.
+::Legends.Background <- {};
+if (!("String" in getroottable())) ::String <- {replace = ::MSU.String.replace};
 foreach (vuelta in ["primera carga", "vuelta al menú principal"]) {
     dofile(fuente + "afterHooks/perk_tooltips.nut", true);
     foreach (i, c in perks) {
@@ -171,7 +212,9 @@ foreach (vuelta in ["primera carga", "vuelta al menú principal"]) {
         if (tt == "") continue;  // ventaja sin grupo en este árbol de prueba
         comprueba(vuelta + ", " + c + ": una sola línea de grupos", Str.split(GRUPO, tt).len() - 1, 1);
         // translatePerk y el tooltip de la ventaja traducen el Tooltip entero.
-        comprueba(vuelta + ", " + c, ::Rosetta.translate(tt), esperado(tt, original(esDe(crudos[c]), [])));
+        local es = esDe(crudos[c]);
+        if (es == null) { comprueba(vuelta + ", " + c + " tiene par", "no", "sí"); continue; }
+        comprueba(vuelta + ", " + c, ::Rosetta.translate(tt), esperado(tt, original(es, [])));
     }
 }
 
@@ -281,15 +324,15 @@ comprueba("ventaja del libro", ::Rosetta.translate("[leg_img](gfx/ui/perks/clari
 
 print("=== textos montados con colores o format() ===\n");
 ::Const.UI.getColorized = @(_t, _c) "[color=" + _c + "]" + _t + "[/color]";
-{
+::Const.UI.Color.PositiveValue <- "#135213";
+if (!existe(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut"))
+    print("  sin hunter_building.nut: Legends 20 quitó el campamento de caza\n");
+else {
     // La descripción de la Cocina del campamento sale del getDescription real de Legends.
     local f = file(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut", "r");
     local src = "", b = f.readblob(f.len());
     foreach (c in b) src += c.tochar();
     local ini = src.find("local desc"), fin = src.find("return desc;", ini);
-    ::Const.UI.Color.getHighlightLightBackgroundValue <- @() "#1e468f";
-    ::Const.UI.Color.getHighlightDarkBackgroundValue <- @() "#6f91c9";
-    ::Const.UI.Color.PositiveValue <- "#135213";
     ::Const.HuntingLoot <- {ExpertHunterBackgrounds = [0, 1], RequiredBackgrounds = ["Hunter", "Poacher"]};
     local r = ::Rosetta.translate(compilestring(src.slice(ini, fin + "return desc;".len()))());
     comprueba("Cocina del campamento en castellano", r.find("Las partidas de caza") == 0

@@ -1491,8 +1491,11 @@ def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
     sumas = {}
     for t in ["commander", "crafting", "enchanter", "fletcher", "gatherer", "healer", "rest", "scout", "training", "workshop"]:
         texto = (fuente / "entity/world/camp/buildings" / (t + "_building.nut")).read_text(encoding="utf-8")
-        cuerpo = re.search(r"function getDescription\(\)\s*\{(.*?)return desc;", texto, re.S).group(1)
-        sumas[t] = "".join(cadena(m.group(1)) for m in re.finditer(r"desc\s*(?:\+=|=\s*desc\s*\+)\s*" + lit, cuerpo))
+        cuerpo = re.search(r"function getDescription\(\)\s*\{(.*?)return desc;", texto, re.S)
+        if cuerpo is None:
+            continue  # Legends 20 devuelve un solo literal, que el extractor ya ve
+        sumas[t] = "".join(cadena(m.group(1)) for m in re.finditer(r"desc\s*(?:\+=|=\s*desc\s*\+)\s*" + lit,
+                                                                   cuerpo.group(1)))
     for rel, img, nombre, n in [("legend_escaped_slaves_intro_event.nut", "event_161", "introText", 5),
                                 ("escaped_slaves/legend_slave_recovers_event.nut", "event_05", "EventText", 6)]:
         texto = (fuente / "events/events/legends/scenario" / rel).read_text(encoding="utf-8")
