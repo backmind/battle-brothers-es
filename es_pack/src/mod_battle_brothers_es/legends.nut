@@ -12,6 +12,20 @@ local envuelveSq = function (_o, _nombre, _fabrica) {
     if (_nombre in _o && typeof _o[_nombre] == "function") _o[_nombre] = _fabrica(_o[_nombre]);
 }
 
+// Un ::mods_hookBaseClass recibe la tabla de cada clase hija; se sube por la
+// herencia hasta el nivel cuya m tiene ID, que es donde viven los métodos que
+// se envuelven. Hay clases que no declaran m: Legends 20 tiene hijas de skill
+// que solo definen create (legend_demon_hound_aura_source_effect,
+// legend_rss_radiance_effect). Leer o.m en ellas lanzaba un error y el juego no
+// cargaba ese script de Legends. Devuelve null si no encuentra el nivel.
+local nivelConId = function (_o) {
+    while (!("m" in _o) || !("ID" in _o.m)) {
+        if (!("SuperName" in _o) || !(_o.SuperName in _o)) return null;
+        _o = _o[_o.SuperName];
+    }
+    return _o;
+}
+
 // Tokens castellanos de género (es_pack/legends/BRIEF.md). Por cada clave de
 // Pronouns, extendVarsWithPronouns rellena %clave% y %clave_<personaje>% con
 // la columna de PronounTable que toca al género (neutro, hombre, mujer; aquí el
@@ -209,7 +223,8 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
 // "Payment" en inglés. Este enganche va por fuera de los dos: funde ese bloque
 // en el de "Pago" y hace lo que Legends no pudo.
 ::mods_hookBaseClass("contracts/contract", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
+    o = nivelConId(o);
+    if (o == null) return;
     envuelveSq(o, "getUIBulletpoints", @(getUIBulletpoints) function (_objectives = true, _payment = true) {
         local ret = getUIBulletpoints.call(this, _objectives, _payment);
         if (!_payment) return ret;
@@ -749,8 +764,8 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
 // compuestos (UpdateText en evaluate) y los cubren los pares y patrones del
 // corpus; el método devuelve clones, así que se puede escribir en ellos.
 ::mods_hookBaseClass("retinue/follower", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
-    if (!("getRequirementsForUI" in o)) return;
+    o = nivelConId(o);
+    if (o == null || !("getRequirementsForUI" in o)) return;
     envuelveSq(o, "getRequirementsForUI", @(getReq) function () {
         local ret = getReq.call(this);
         foreach (r in ret) if ("Text" in r) r.Text = ::Rosetta._(r.Text);
@@ -776,8 +791,8 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
 // probabilidad de golpe como "<color>N%</color> <descripción>" y usa la
 // descripción inglesa de clave: se traduce la descripción después.
 ::mods_hookBaseClass("skills/skill", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
-    if (!("modGetHitFactors" in o)) return;
+    o = nivelConId(o);
+    if (o == null || !("modGetHitFactors" in o)) return;
     envuelveSq(o, "modGetHitFactors", @(f) function (_ret, _targetTile) {
         local ret = f.call(this, _ret, _targetTile);
         foreach (fila in ret) {

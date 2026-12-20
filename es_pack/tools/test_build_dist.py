@@ -1367,6 +1367,30 @@ def test_sonda_del_enganche_con_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida
 
 
+def test_los_enganches_de_clase_base_aceptan_clases_sin_m():
+    """Corre sq_probe_legends_herencia.nut. Legends 20 tiene hijas de skill que
+    no declaran m, y los ::mods_hookBaseClass de legends.nut leían o.m al subir
+    por la herencia: el error impedía cargar esos scripts de Legends
+    (legend_demon_hound_aura_source_effect, legend_rss_radiance_effect). No
+    necesita la fuente de Legends; sin intérprete Squirrel, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    env = dict(os.environ, ROSETTA_DIR=str(REPO))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_legends_herencia.nut")],
+                       capture_output=True, env=env, timeout=300)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida
+
+
 def _stdlib_descomprimido(destino):
     """stdlib para la sonda con el runtime real: STDLIB_DIR, o el stdlib.zip de la
     carpeta data del juego (DATA_DIR) descomprimido en un temporal."""
