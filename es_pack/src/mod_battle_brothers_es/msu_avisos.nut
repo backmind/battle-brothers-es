@@ -13,9 +13,15 @@
 // Mientras la pantalla del popup no existe, MSU guarda cada aviso en un búfer y
 // al conectarse, en el menú principal, vuelve a llamar a addMessage con él.
 // Por eso basta con envolver addMessage aunque compat.nut corra antes que esta
-// cola: para entonces ya están cargados todos los corpus. Squirrel deja
-// sustituir con <- un método de una clase ya instanciada, como hace
-// nested_tooltips.nut.
+// cola: para entonces ya están cargados todos los corpus, y el búfer llama a
+// this.addMessage, que ya es el envoltorio.
+//
+// ::MSU.Popup sale de ::new("scripts/mods/msu/popup"), y popup.nut define una
+// tabla (`this.popup <- {...}`): en el juego es una tabla sin getclass. Se
+// mira typeof y se sustituye addMessage en la tabla o, si algún día es una
+// instancia, en su clase (Squirrel deja sustituir con <- un método de una
+// clase ya instanciada, como hace nested_tooltips.nut). Si no hay addMessage,
+// se avisa en el log y la carga sigue.
 
 ::BattleBrothersEs.traduceAviso <- function (_texto) {
     if (typeof _texto != "string") return _texto;
@@ -32,10 +38,11 @@
 }
 
 if ("MSU" in getroottable() && "Popup" in ::MSU && ::MSU.Popup != null) {
-    local clase = ::MSU.Popup.getclass(), traduce = ::BattleBrothersEs.traduceAviso;
-    if (clase != null && "addMessage" in clase) {
-        local addMessage = clase.addMessage;
-        clase.addMessage <- function (_info) {
+    local popup = ::MSU.Popup, traduce = ::BattleBrothersEs.traduceAviso;
+    local dueno = typeof popup == "table" ? popup : typeof popup == "instance" ? popup.getclass() : null;
+    if (dueno != null && "addMessage" in dueno && typeof dueno.addMessage == "function") {
+        local addMessage = dueno.addMessage;
+        dueno.addMessage <- function (_info) {
             if (typeof _info == "table" && "text" in _info) {
                 _info = clone _info;
                 _info.text = traduce(_info.text);
@@ -44,4 +51,5 @@ if ("MSU" in getroottable() && "Popup" in ::MSU && ::MSU.Popup != null) {
             return addMessage.call(this, _info);
         };
     }
+    else ::logWarning("mod_battle_brothers_es: ::MSU.Popup (" + typeof popup + ") no tiene addMessage; los avisos de MSU no se traducen");
 }

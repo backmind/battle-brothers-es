@@ -1506,14 +1506,18 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
     que irían al zip y el compat.nut real de Legends 20: los avisos de mods
     incompatibles de la ventana de MSU salen en castellano, también con la
     frase de recambio detrás, aunque se manden antes de instalar el enganche.
-    Necesita la fuente de Legends 20, un intérprete Squirrel y stdlib."""
+    El popup es el popup.nut real de MSU, una tabla y no una instancia.
+    Necesita la fuente de Legends 20, mod_msu.zip en DATA_DIR, un intérprete
+    Squirrel y stdlib."""
     import os
     import subprocess
+    import zipfile
 
     import pytest
 
     from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
     from check_syntax import localiza_interprete
+    from measure_coverage import _valor_env
 
     sq = localiza_interprete()
     legends = REPO / "es_pack" / "legends" / "fuente"
@@ -1521,6 +1525,12 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
         pytest.skip("sin interprete Squirrel disponible")
     if not (legends / "mod_legends" / "compat.nut").is_file():
         pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    msu = Path(_valor_env("DATA_DIR") or ".") / "mod_msu.zip"
+    if not msu.is_file():
+        pytest.skip("sin mod_msu.zip en DATA_DIR")
+    popup = tmp_path / "popup.nut"
+    with zipfile.ZipFile(msu) as z:
+        popup.write_bytes(z.read("scripts/mods/msu/popup.nut"))
     stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
     if stdlib is None:
         pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
@@ -1532,7 +1542,7 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
     packs.insert(1, IDS)
     packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), LEGENDS_DIR=str(legends),
-               SONDA_PACKS=";".join(str(p) for p in packs))
+               MSU_POPUP=str(popup), SONDA_PACKS=";".join(str(p) for p in packs))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_msu_avisos.nut")],
                        capture_output=True, env=env)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")

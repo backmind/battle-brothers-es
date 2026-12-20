@@ -4,13 +4,18 @@
 // Legends pega detrás la frase de recambio ("<br>Use Legends speed options
 // instead"). El enganche está en src/mod_battle_brothers_es/msu_avisos.nut.
 //
-// El popup de MSU es un simulacro con su misma lógica (scripts/mods/msu/popup.nut):
-// mientras la pantalla no existe guarda cada aviso en un búfer y al conectarse
-// los vuelve a mandar a addMessage. compat.nut corre en la cola de Legends,
-// así que el enganche tiene que valer aunque se instale después del aviso.
+// El popup es el scripts/mods/msu/popup.nut real de MSU, creado como lo crea
+// el juego: ::new ejecuta el script y devuelve la tabla que define
+// (`this.popup <- {...}`), que no es una instancia y no tiene getclass. La
+// 5.2.0 de prueba lo suponía instancia y fallaba al cargar («the index
+// 'getclass' does not exist»). Mientras la pantalla no existe, el popup
+// guarda cada aviso en un búfer y al conectarse los vuelve a mandar a
+// this.addMessage. compat.nut corre en la cola de Legends, así que el
+// enganche tiene que valer aunque se instale después del aviso.
 //
 // Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
 //   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido> LEGENDS_DIR=<fuente>
+//   MSU_POPUP=<popup.nut de mod_msu.zip>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut> sq.exe <esta sonda>
 // Al final imprime "FALLOS: <n>".
 
@@ -26,35 +31,24 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
           + _obtenido + "\"\n           esperado: \"" + _esperado + "\"") + "\n");
 }
 
-// El popup de MSU, con su búfer.
-class PopupFalso {
-    State = {None = 0, Small = 1, Full = 2};
-    m = null;
-    Mostrados = null;
-    constructor() {
-        this.m = {JSHandle = null, FunctionBuffer = []};
-        this.Mostrados = [];
-    }
-    function addMessage( _info ) {
-        if (this.m.JSHandle == null) {
-            this.m.FunctionBuffer.push(function () { this.addMessage(_info); });
-            return;
-        }
-        this.Mostrados.push(_info);
-    }
-    function setState( _state ) {}
-    function setInfoText( _text ) {}
-    function connect() {
-        this.m.JSHandle = {};
-        foreach (f in this.m.FunctionBuffer) f.call(this);
-        delete this.m.FunctionBuffer;
-    }
-}
+// El popup real de MSU. ::new hace lo que el juego con un script que define una
+// tabla: lo ejecuta y devuelve esa tabla. La pantalla, ::UI.connect, guarda lo
+// que le llega por asyncCall("addMessage").
+local mostrados = [], avisos_log = [];
+::logWarning <- function ( _s ) { avisos_log.push(_s); };
+::new <- function ( _script ) {
+    local nombre = split(_script, "/").top(), entorno = {};
+    loadfile(getenv("MSU_POPUP"), true).call(entorno);
+    return entorno[nombre];
+};
+::UI <- {connect = @(_pantalla, _dueno) {
+    asyncCall = function ( _funcion, _dato ) { if (_funcion == "addMessage") mostrados.push(_dato); }
+}};
 local function semver( _v ) {
     return split(_v, ".").map(@(_p) _p.tointeger());
 }
 ::MSU <- {
-    Popup = PopupFalso(),
+    Popup = ::new("scripts/mods/msu/popup"),
     SemVer = {
         getTable = semver,
         compare = function ( _a, _b ) {
@@ -96,7 +90,8 @@ dofile(raiz + "/es_pack/src/mod_battle_brothers_es/msu_avisos.nut", true);
 ::MSU.Popup.connect();
 
 print("=== avisos de compatibilidad de Legends ===\n");
-local textos = ::MSU.Popup.Mostrados.map(@(_i) typeof _i == "table" ? _i.text : _i);
+comprueba("avisos en el log", "" + avisos_log.len(), "0");
+local textos = mostrados.map(@(_i) typeof _i == "table" ? _i.text : _i);
 local esperados = [
     "Some other mod says hi",
     // En el orden de compat_defs.nut.
@@ -110,5 +105,10 @@ local esperados = [
 comprueba("avisos mostrados", "" + textos.len(), "" + esperados.len());
 foreach (i, e in esperados)
     if (i < textos.len()) comprueba("aviso " + i, textos[i], e);
+
+// Un popup sin addMessage no rompe la carga: deja un aviso en el log y nada más.
+::MSU.Popup = {m = {}};
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/msu_avisos.nut", true);
+comprueba("popup sin addMessage: avisos en el log", "" + avisos_log.len(), "1");
 
 print("FALLOS: " + fallos + "\n");
