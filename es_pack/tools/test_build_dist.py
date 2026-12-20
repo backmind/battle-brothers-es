@@ -1549,6 +1549,62 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
+    """Corre js_probe_msu_ajustes.js con node: con el msu_new_campaign_dialog.js
+    real de Legends (de su zip en DATA_DIR), la pantalla de ajustes dice
+    «Ajustes de mods» y «Aceptar», y la página de campaña nueva «Nueva campaña»
+    y «Empezar campaña» con la lista de mods oculta, en los dos órdenes de carga
+    de los JS. Necesita node y el zip de Legends; sin ellos, se salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    if not zip_legends.is_file():
+        pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+    dialogo = tmp_path / "msu_new_campaign_dialog.js"
+    with zipfile.ZipFile(zip_legends) as z:
+        dialogo.write_bytes(z.read("ui/mods/msu_new_campaign_dialog.js"))
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_msu_ajustes.js"),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "msu_es.js"), str(dialogo)],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_los_valores_de_las_listas_de_ajustes_de_legends_tienen_traduccion():
+    """Los botones de los ajustes de lista enseñan el valor en inglés, y
+    legends_es.js solo lo traduce si todos los valores del ajuste están en su
+    mapa `ajustes`. Cada EnumSetting de modsettings.nut tiene que estar entero."""
+    import ast
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    fuente = REPO / "es_pack" / "legends" / "fuente" / "mod_legends" / "register" / "modsettings.nut"
+    if not fuente.is_file():
+        pytest.skip("sin la fuente de Legends (lotes.py extraer)")
+    js = (SRC / "ui" / "mods" / "mod_battle_brothers_es" / "legends_es.js").read_text(encoding="utf-8")
+    bloque = re.search(r"var ajustes = \{(.*?)\};", js, re.S).group(1)
+    traducidos = {ast.literal_eval(m) for m in re.findall(r"^\s*('(?:[^'\\]|\\.)*'):", bloque, re.M)}
+    faltan = []
+    for linea in fuente.read_text(encoding="utf-8").split("\n"):
+        if linea.lstrip().startswith("//"):
+            continue
+        for valores in re.findall(r"EnumSetting\(\"\w+\", \"[^\"]*\", \[([^\]]*)\]", linea):
+            faltan += [v for v in re.findall(r"\"([^\"]*)\"", valores) if v not in traducidos]
+    assert not faltan, faltan
+
+
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
     """Corre sq_probe_legends_textos.nut con el runtime real de Rosetta, los pares
     que irían al zip y el código real de Legends: las descripciones de ventajas y

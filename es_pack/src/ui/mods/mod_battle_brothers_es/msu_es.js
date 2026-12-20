@@ -28,6 +28,71 @@
 	{
 		var pantalla = ModSettingsScreen.prototype;
 
+		// Legends 20 (ui/mods/msu_new_campaign_dialog.js) envuelve switchToPage y
+		// en cada cambio de página reescribe el título y el botón de guardar:
+		// «New Campaign» y «Start Campaign» en su página de campaña nueva, y «Mod
+		// Settings» y «Save» en las demás. Decide por _page.name, que Rosetta
+		// traduce en getUIData («Campaign Options» llega como «Campaña»), así que
+		// con el pack nunca reconoce su página: la campaña nueva salía con la
+		// lista de mods a la vista y el botón «Save». Aquí se decide por
+		// _page.id, que no se traduce, y se hace lo mismo que Legends en
+		// castellano. En las demás páginas se traduce lo que haya escrito.
+		var paginasCampania = ['Campaign Options', 'Map Options'];
+		var rotulos = {
+			'Mod Settings': 'Ajustes de mods',
+			'New Campaign': 'Nueva campaña',
+			'Save': 'Aceptar',
+			'Start Campaign': 'Empezar campaña'
+		};
+		var traduceTexto = function (_e)
+		{
+			if (Object.prototype.hasOwnProperty.call(rotulos, _e.text())) _e.text(rotulos[_e.text()]);
+		};
+		var ajustaPagina = function (_panel, _page)
+		{
+			var titulo = this.mDialogContainer.findDialogTitle();
+			var boton = this.mDialogContainer.find('.main-save-button .label');
+			if (_panel && _panel.id === 'mod_legends' && _page && paginasCampania.indexOf(_page.id) >= 0)
+			{
+				titulo.text('Nueva campaña');
+				boton.text('Empezar campaña');
+				var contenido = this.mContainer.findDialogContentContainer();
+				contenido.find('.l-list-container').hide();
+				contenido.find('.l-page-container').css('left', '13rem');
+				return;
+			}
+			traduceTexto(titulo);
+			traduceTexto(boton);
+		};
+
+		// El envoltorio tiene que quedar por fuera del de Legends, y el orden en
+		// que el juego carga los JS de los mods no está garantizado. Se instala
+		// aquí y otra vez antes de cada show, cuando ya están todos cargados; si
+		// el de fuera ya es el nuestro, no se vuelve a envolver.
+		var instalaAjustaPagina = function ()
+		{
+			var actual = pantalla.switchToPage;
+			if (typeof actual !== 'function' || actual.es_ajustaPagina) return;
+			var nuevo = function ()
+			{
+				var ret = actual.apply(this, arguments);
+				try { ajustaPagina.apply(this, arguments); } catch (e) {}
+				return ret;
+			};
+			nuevo.es_ajustaPagina = true;
+			pantalla.switchToPage = nuevo;
+		};
+		instalaAjustaPagina();
+		if (typeof pantalla.show === 'function')
+		{
+			var show = pantalla.show;
+			pantalla.show = function ()
+			{
+				try { instalaAjustaPagina(); } catch (e) {}
+				return show.apply(this, arguments);
+			};
+		}
+
 		envuelve(pantalla, 'createDIV', function ()
 		{
 			this.mDialogContainer.findDialogTitle().html('Ajustes de mods');
