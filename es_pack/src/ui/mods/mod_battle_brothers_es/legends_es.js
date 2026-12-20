@@ -615,11 +615,11 @@
 			_ret.Text = tr(venta, _ret.Text);
 		});
 
-	// Resultado del combate: cabecera del botín y aviso de inventario reducido.
+	// Resultado del combate: cabeceras del botín y del alijo, y aviso de inventario reducido.
 	if (typeof TacticalCombatResultScreenLootPanel !== 'undefined')
 		envuelve(TacticalCombatResultScreenLootPanel.prototype, 'createDIV', function ()
 		{
-			retoca(this.mContainer, '.is-header', { 'Found Loot': 'Botín encontrado' });
+			retoca(this.mContainer, '.is-header', { 'Found Loot': 'Botín encontrado', 'Stash': 'Alijo' });
 		});
 	if (typeof TacticalCombatResultScreen !== 'undefined')
 		envuelveRet(TacticalCombatResultScreen.prototype, 'createStashResizeHeader', function (_ret)
