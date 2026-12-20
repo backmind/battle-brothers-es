@@ -33,12 +33,27 @@ corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
 Orden de trabajo: terminos, traducir y revisar el TSV, aplicar-glosario,
 partir, traducir lotes (es_pack/legends/BRIEF.md), fusionar.
 
+Lotes para voluntarios, en traducir/<mod>/ (versionados, sin .orig; los edita
+cualquiera desde la web de GitHub):
+  partir --publicar [--tamano N]  publica los pendientes que basta con
+            rellenar (sin pistas que convertir), que no estén ya publicados
+            ni en un lote interno; N pares por lote (60). Cada par lleva hasta
+            tres `// parecida:` con los pares ya traducidos más parecidos.
+  comprobar [--sin-fusionar] [rutas]  revisa los lotes (todos sin rutas; el
+            mod sale de la carpeta) sin escribir nada: cada es relleno pasa las
+            reglas de fusionar y su en sigue en el corpus, pendiente o con el
+            mismo es. Con --sin-fusionar falla también si queda un aporte que
+            el corpus aún no tiene (la release lo pasa).
+  fusionar --publicados  lleva al corpus los pares rellenos, los quita del
+            lote y borra el lote que se queda vacío.
+
 El corpus es la fuente de verdad; todo se escribe por bytes y en LF.
 """
 import ast
 import difflib
 import functools
 import hashlib
+import math
 import os
 import re
 import subprocess
@@ -1196,12 +1211,326 @@ def extraer(forzar, diferencia=False):
     print("ya con es: %d" % sum(1 for b in resto if b.es))
 
 
+# --- Lotes para voluntarios: traducir/<mod>/NNNN.nut ---
+#
+# Un voluntario los edita desde la web de GitHub: sin .orig, se validan contra
+# el corpus de su mod, y la CI (comprobar) le dice en castellano qué falla.
+
+TRADUCIR = REPO / "traducir"
+GUIA = "https://github.com/backmind/battle-brothers-es/blob/main/CONTRIBUTING.md#traducir-un-lote"
+PARECIDA = "    // parecida: "
+RECORTE = 120  # caracteres de cada lado de una parecida
+LARGO = 300  # desde aquí, la semejanza se mide por palabras
+PALABRA_RE = re.compile(r"[a-z][a-z']{2,}")
+
+
+def corpus_de(mod):
+    return REPO / "es_pack" / "corpus" / ("mod_%s_es.nut" % mod)
+
+
+def glosario_de(mod):
+    rutas = (REPO / "es_pack" / mod / ("glosario_%s.tsv" % mod), REPO / "es_pack" / mod / "glosario_base.tsv")
+    return [t for r in rutas if r.is_file() for t in leer_glosario(r)]
+
+
+def recorta(s):
+    """La parecida que cabe en una línea; la imagen de un evento no dice nada."""
+    s = re.sub(r"^\[img\][^\[]*\[/img\]", "", s)
+    return s if len(s) <= RECORTE else s[:RECORTE - 1].rstrip() + "…"
+
+
+class Memoria:
+    """Memoria de traducción: los pares ya traducidos más parecidos a un `en`.
+
+    La medida es la de la pista `// antes:` de sobre_corpus (SequenceMatcher,
+    umbral 0,6). Para no compararlo todo con todo, primero se preseleccionan
+    los pares que comparten más palabras raras con el texto.
+    """
+
+    def __init__(self, pares, umbral=0.6, maximo=3, comunes=1500):
+        self.pares = [p for p in dict.fromkeys(pares) if p[0] and p[1]]
+        self.umbral, self.maximo = umbral, maximo
+        indice = {}
+        for i, (en, _) in enumerate(self.pares):
+            for w in set(PALABRA_RE.findall(en.lower())):
+                indice.setdefault(w, []).append(i)
+        n = len(self.pares) or 1
+        # Las palabras de casi todos los pares (the, your) no distinguen nada.
+        self.indice = {w: ids for w, ids in indice.items() if len(ids) <= comunes}
+        self.peso = {w: math.log(n / len(ids)) + 1 for w, ids in self.indice.items()}
+
+    def parecidas(self, en, candidatos=40):
+        puntos = Counter()
+        for w in set(PALABRA_RE.findall(en.lower())):
+            for i in self.indice.get(w, ()):
+                puntos[i] += self.peso[w]
+        res = []
+        for i, _ in puntos.most_common(candidatos):
+            otro, es = self.pares[i]
+            if otro == en:
+                continue
+            # Letra a letra, un evento largo contra otro tarda segundos; por
+            # palabras, milésimas, y el parecido que mide es el mismo.
+            a, b = (en.split(), otro.split()) if max(len(en), len(otro)) > LARGO else (en, otro)
+            sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+            if sm.real_quick_ratio() < self.umbral or sm.quick_ratio() < self.umbral:
+                continue
+            r = sm.ratio()
+            if r >= self.umbral:
+                res.append((r, otro, es))
+        sal, vistos = [], set()
+        for _, otro, es in sorted(res, key=lambda x: -x[0]):
+            if es not in vistos:
+                vistos.add(es)
+                sal.append((otro, es))
+        return sal[:self.maximo]
+
+
+def se_puede_rellenar(b):
+    """¿Basta con rellenar el `es`? Las pistas del extractor (<expr>) y los %s de
+    format() piden convertir el par en patrón, y eso no es tarea de un voluntario."""
+    es = re.sub(r"<(\w+):\w+>", r"<\1>", b.en)
+    return not problemas_formales(b.en, es, b.texto.replace('        es = ""', "        es = " + literal(es), 1))
+
+
+def render_publicado(n, etiqueta, lote, glosario, indice, memoria):
+    """El lote para un voluntario: el de render_lote con otra cabecera y, delante
+    de cada par, sus parecidas ya traducidas."""
+    texto = render_lote(n, etiqueta, lote, glosario, indice)
+    lineas = texto.split("\n")
+    i = lineas.index("// GLOSARIO:")
+    cabecera = ["// LOTE %04d" % n, "// %s %s" % (NOMBRE_MOD, etiqueta),
+                '// Rellena cada es = "" con la traducción del en que tiene encima; puedes dejar pares vacíos.',
+                "// No cambies el en ni los tokens: %name%, [color=...][/color], <...> y {a | b} van como en el inglés.",
+                "// Guía: " + GUIA]
+    lineas = cabecera + lineas[i:]
+    por_inicio = {b.inicio: b for b in bloques("\n".join(lineas))}
+    salida = []
+    for k, linea in enumerate(lineas):
+        if k in por_inicio:
+            delante = []
+            if salida and salida[-1].startswith(ANTES):
+                delante.append(salida.pop())
+            for en, es in memoria.parecidas(por_inicio[k].en):
+                salida.append("%s%s = %s" % (PARECIDA, literal(recorta(en)), literal(recorta(es))))
+            salida += delante
+        salida.append(linea)
+    return "\n".join(salida)
+
+
+def ens_de(rutas):
+    return {b.en for r in rutas for b in bloques(r.read_bytes().decode("utf-8").replace("\r\n", "\n"))}
+
+
+def partir_publicar(tamano=60):
+    """Reparte en traducir/<mod>/ los pendientes que un voluntario puede
+    rellenar y que no están ya publicados ni en un lote interno en curso."""
+    carpeta = TRADUCIR / LEGENDS.name
+    etiqueta = tomllib.loads(FUENTE_TOML.read_text(encoding="utf-8"))["etiqueta"]
+    glosario = leer_glosario(GLOSARIO_LEGENDS) if GLOSARIO_LEGENDS.is_file() else []
+    glosario += leer_glosario(GLOSARIO_BASE) if GLOSARIO_BASE.is_file() else []
+    base = [(get_field(b, "en"), get_field(b, "es")) for b in load_blocks(CORPUS)]
+    indice = indice_base((en, es) for en, es in base if en and es)
+    texto = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+    publicados = sorted(carpeta.glob("[0-9][0-9][0-9][0-9].nut")) if carpeta.exists() else []
+    internos = sorted(LOTES.glob("*.orig.nut")) if LOTES.exists() else []
+    ocupados = ens_de(publicados + internos)
+    pendientes, sin_patron = [], 0
+    for b in bloques(texto):
+        if b.es or b.en in ocupados:
+            continue
+        if se_puede_rellenar(b):
+            pendientes.append(b)
+        else:
+            sin_patron += 1
+    print("pendientes que necesitan patrón (para los lotes internos): %d" % sin_patron)
+    if not pendientes:
+        print("nada nuevo que publicar en %s" % carpeta)
+        return
+    memoria = Memoria(base + [(b.en, b.es) for b in bloques(texto)])
+    lotes_ = partir_en_lotes(pendientes, max_entradas=tamano, max_palabras=tamano * 40)
+    primero = max((int(p.stem) for p in publicados), default=0) + 1
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for n, lote in enumerate(lotes_, start=primero):
+        escribir(carpeta / ("%04d.nut" % n), render_publicado(n, etiqueta, lote, glosario, indice, memoria))
+    print("lotes publicados: %d (%04d a %04d), %d pares" % (len(lotes_), primero, primero + len(lotes_) - 1,
+                                                            len(pendientes)))
+
+
+# Los motivos de problemas_formales y campos_estrictos, para alguien no técnico.
+def explica(motivo):
+    m = re.match(r"(faltan|sobran) tokens (\[.*\])$", motivo)
+    if m:
+        tokens = ast.literal_eval(m.group(2))
+        if m.group(1) == "faltan":
+            return ["falta %s: cópialo igual que en el inglés" % t for t in tokens]
+        return ["sobra %s: no está en el inglés; quítalo o escríbelo igual que en el inglés" % t for t in tokens]
+    fijos = [
+        ("[img]", "las imágenes [img]...[/img] tienen que quedar exactamente como en el inglés"),
+        ("[color]", "los colores [color=...] y [/color] tienen que ser los mismos y estar en el mismo número que en el inglés"),
+        ("enlaces", "en los enlaces [texto|Clave], la parte de la derecha de la barra se copia igual que en el inglés"),
+        ("variantes", "las variantes {a | b} tienen que tener las mismas llaves y barras que en el inglés"),
+        ("barra de variante", "pon un espacio a cada lado de cada barra | de las variantes"),
+        ("captura o pista", "revisa los huecos <...>: en el es van como <nombre>, sin el «:str» o «:int» del inglés"),
+        ("línea no permitida", 'esta línea no vale dentro del par: deja solo en = "..." y es = "...", y escribe las comillas del texto como \\"'),
+        ("repetido", "hay una línea en o es repetida: deja solo una de cada"),
+        ("falta `en` o `es`", "falta la línea en o la línea es: no las borres"),
+        ("el único `mode`", 'la línea mode solo puede ser mode = "pattern", y no se añade ni se quita'),
+    ]
+    return [next((texto for clave, texto in fijos if motivo.startswith(clave)), motivo)]
+
+
+def muestra(ruta):
+    try:
+        return ruta.resolve().relative_to(TRADUCIR.resolve().parent).as_posix()
+    except ValueError:
+        return ruta.as_posix()
+
+
+def comprobar_lote(ruta, mod, sin_fusionar=False):
+    """(errores, avisos) de un lote publicado, como «fichero:línea: mensaje»."""
+    errores, avisos = [], []
+    corpus = corpus_de(mod)
+    if not corpus.is_file():
+        return ["%s:1: la carpeta %s no es la de ningún mod con corpus" % (muestra(ruta), mod)], []
+    texto = ruta.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    lineas = texto.split("\n")
+    del_corpus = {b.en: b for b in bloques(corpus.read_bytes().decode("utf-8"))}
+    base, glosario = ens_base(), glosario_de(mod)
+    donde = lambda i: "%s:%d: " % (muestra(ruta), i + 1)
+    for i, linea in enumerate(lineas):
+        if IGNORADO_RE.match(linea):
+            errores.append(donde(i) + "este par se ha vuelto comentario: deja el bloque { en ... es ... } como estaba")
+    for b in bloques(texto):
+        sub = b.texto.split("\n")
+        i = b.inicio + next((k for k, x in enumerate(sub) if x.startswith("        es")), 0)
+        campos, motivo = campos_estrictos(b.texto)
+        if motivo:
+            errores += [donde(i) + x for x in explica(motivo)]
+            continue
+        en, es = campos["en"], campos["es"]
+        c = del_corpus.get(en)
+        if c is None:
+            errores.append(donde(i) + "no cambies la línea en: cópiala tal cual estaba en el lote")
+            continue
+        if ("mode" in campos) != ("mode" in (campos_estrictos(c.texto)[0] or {})):
+            errores.append(donde(i) + 'no añadas ni quites la línea mode = "pattern": déjala como estaba')
+            continue
+        if not es or c.es == es:
+            continue
+        if c.es:
+            errores.append(donde(i) + "este texto ya está traducido en el corpus como %s: deja el es vacío" % literal(c.es))
+            continue
+        if sin_fusionar:
+            errores.append(donde(i) + "esta traducción aún no está en el corpus: falta `lotes.py fusionar --publicados`")
+        if en in base:
+            errores.append(donde(i) + "este texto ya lo traduce el juego base: deja el es vacío")
+        limpio = "    {\n%s        en = %s\n        es = %s\n    }" % (
+            '        mode = "pattern"\n' if "mode" in campos else "", literal(en), literal(es))
+        errores += [donde(i) + x for p in problemas_formales(en, es, limpio) for x in explica(p)]
+        for t in terminos_en(en, glosario):
+            if t.es and not forma_flexible(t.es).search(plegar(es)):
+                avisos.append(donde(i) + "aviso: el glosario traduce «%s» como «%s»; úsalo si encaja aquí" % (t.en, t.es))
+    return errores, avisos
+
+
+def lotes_publicados(rutas=None):
+    """(ruta, mod) de cada lote; el mod es el nombre de su carpeta."""
+    rutas = [Path(r) for r in rutas] if rutas else sorted(TRADUCIR.glob("*/[0-9][0-9][0-9][0-9].nut"))
+    return [(r, r.resolve().parent.name) for r in rutas]
+
+
+def comprobar(rutas=None, sin_fusionar=False):
+    """Revisa los lotes publicados sin escribir nada; 0 si todos valen."""
+    n_err = n_av = 0
+    todos = lotes_publicados(rutas)
+    for ruta, mod in todos:
+        errores, avisos = comprobar_lote(ruta, mod, sin_fusionar)
+        for x in errores + avisos:
+            print(x)
+        n_err, n_av = n_err + len(errores), n_av + len(avisos)
+    print("lotes comprobados: %d; errores: %d; avisos: %d" % (len(todos), n_err, n_av))
+    return 1 if n_err else 0
+
+
+def trozos_lote(texto):
+    """Cabecera del lote y, por par, su `// FILE:`, sus líneas de delante
+    (context, base, parecida, antes) y el bloque."""
+    lineas = texto.split("\n")
+    primero = next((i for i, x in enumerate(lineas) if FILE_RE.match(x)), len(lineas))
+    trozos, desde = [], primero
+    for b in bloques(texto):
+        trozos.append((b.file, [x for x in lineas[desde:b.inicio] if not FILE_RE.match(x)], b))
+        desde = b.fin + 1
+    return lineas[:primero], trozos
+
+
+def rehacer_lote(cabecera, trozos):
+    salida, file = list(cabecera), None
+    for f, delante, b in trozos:
+        if f != file:
+            salida.append("    // FILE: " + f)
+            file = f
+        salida += delante + b.texto.split("\n")
+    return "\n".join(salida) + "\n"
+
+
+def fusionar_publicados():
+    """Lleva al corpus los pares rellenos de traducir/ y los quita del lote;
+    también salen los vacíos que el corpus ya no tiene pendientes. Un lote que
+    no pasa comprobar no se toca. Borra el lote que se queda sin pares."""
+    fallidos = 0
+    for ruta, mod in lotes_publicados():
+        errores, _ = comprobar_lote(ruta, mod)
+        if errores:
+            print("\n".join(errores))
+            print("%s: no se fusiona hasta corregirlo" % muestra(ruta))
+            fallidos += 1
+            continue
+        corpus = corpus_de(mod)
+        ctexto = corpus.read_bytes().decode("utf-8")
+        clineas = ctexto.split("\n")
+        pendientes = {b.en: b for b in bloques(ctexto) if not b.es}
+        cabecera, trozos = trozos_lote(ruta.read_bytes().decode("utf-8").replace("\r\n", "\n"))
+        quedan, cambios = [], []
+        for t in trozos:
+            b = t[2]
+            destino = pendientes.get(b.en)
+            if destino is None:
+                continue  # ya traducido en el corpus, con este es o por otra vía
+            if not b.es:
+                quedan.append(t)
+                continue
+            i = destino.inicio + next(k for k, x in enumerate(destino.texto.split("\n")) if x == '        es = ""')
+            cambios.append((i, "        es = " + literal(b.es), destino.inicio - 1 if clineas[destino.inicio - 1].startswith(ANTES) else None))
+        for i, linea, antes in sorted(cambios, reverse=True):
+            clineas[i] = linea
+            if antes is not None:
+                del clineas[antes]
+        if cambios:
+            escribir(corpus, "\n".join(clineas))
+        if quedan:
+            escribir(ruta, rehacer_lote(cabecera, quedan))
+        else:
+            ruta.unlink()
+        print("%s: %d al corpus, %d pendientes en el lote%s" % (muestra(ruta), len(cambios), len(quedan),
+                                                               "" if quedan else " (borrado)"))
+    return 1 if fallidos else 0
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["--mod"] and len(argv) > 1:
         usar_mod(argv[1])
         argv = argv[2:]
-    if argv[:1] == ["extraer"]:
+    if argv[:1] == ["partir"] and "--publicar" in argv:
+        tamano = int(argv[argv.index("--tamano") + 1]) if "--tamano" in argv else 60
+        partir_publicar(tamano)
+    elif argv[:1] == ["comprobar"]:
+        sys.exit(comprobar([a for a in argv[1:] if a != "--sin-fusionar"], "--sin-fusionar" in argv))
+    elif argv[:2] == ["fusionar", "--publicados"]:
+        sys.exit(fusionar_publicados())
+    elif argv[:1] == ["extraer"]:
         extraer(forzar="--forzar" in argv, diferencia="--diferencia" in argv)
     elif argv[:1] == ["nombres"]:
         cuenta = nombres()

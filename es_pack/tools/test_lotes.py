@@ -983,3 +983,256 @@ def test_porcentaje_s_no_confunde_tokens_que_empiezan_por_s():
     orig = lotes.bloques(_mini('        en = "Attack: [color=%skill%]<mhSkill.getName()>[/color]"\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Attack: [color=%skill%]<skill:str>[/color]"\n        es = "Ataque: [color=%skill%]<skill>[/color]"'))
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
+
+
+# --- Lotes publicados para voluntarios: traducir/<mod>/NNNN.nut ---
+
+BASE_P = '''local pairs = [
+    {
+        en = "The axe swings at the foe."
+        es = "El hacha golpea al enemigo."
+    }
+    {
+        en = "Already in base"
+        es = "Ya en el base"
+    }
+]
+'''
+
+CORPUS_P = '''if (!("Rosetta" in getroottable())) return;
+
+local rosetta = {
+    mod = {id = "mod_legends", version = "20.0.9"}
+    author = "..."
+    lang = "es"
+}
+local pairs = [
+    // FILE: scripts\\items\\a.nut
+    // context: a.create.m.Description
+    {
+        en = "%name% swings the axe at the foe."
+        es = ""
+    }
+    {
+        en = "A crude axe"
+        es = ""
+    }
+    {
+        // text = this.m.Name + " attacks";
+        en = "<this.m.Name> attacks"
+        es = ""
+    }
+    // FILE: scripts\\items\\b.nut
+    {
+        en = "A crude axe, well worn"
+        es = "Un hacha tosca, muy gastada"
+    }
+    {
+        mode = "pattern"
+        en = "Range of <range:int> tiles"
+        es = ""
+    }
+]
+::Rosetta.add(rosetta, pairs);
+'''
+
+
+@pytest.fixture
+def publicados(tmp_path, monkeypatch):
+    """Un repo de juguete: corpus de legends y de stronghold, base y traducir/."""
+    legends = tmp_path / "es_pack" / "legends"
+    legends.mkdir(parents=True)
+    (legends / "fuente.toml").write_bytes(b'etiqueta = "20.0.9"\n')
+    base = tmp_path / "base_es.nut"
+    base.write_bytes(BASE_P.encode("utf-8"))
+    corpus = {m: tmp_path / ("mod_%s_es.nut" % m) for m in ("legends", "stronghold")}
+    for c in corpus.values():
+        c.write_bytes(CORPUS_P.encode("utf-8"))
+    monkeypatch.setattr(lotes, "CORPUS", base)
+    monkeypatch.setattr(lotes, "LEGENDS", legends)
+    monkeypatch.setattr(lotes, "FUENTE_TOML", legends / "fuente.toml")
+    monkeypatch.setattr(lotes, "LOTES", legends / "lotes")
+    monkeypatch.setattr(lotes, "CORPUS_LEGENDS", corpus["legends"])
+    monkeypatch.setattr(lotes, "GLOSARIO_BASE", legends / "no.tsv")
+    monkeypatch.setattr(lotes, "GLOSARIO_LEGENDS", legends / "no.tsv")
+    monkeypatch.setattr(lotes, "TRADUCIR", tmp_path / "traducir")
+    monkeypatch.setattr(lotes, "corpus_de", lambda mod: corpus[mod])
+    monkeypatch.setattr(lotes, "glosario_de", lambda mod: [])
+    monkeypatch.setattr(lotes, "ens_base", lambda: {"Already in base"})
+    return tmp_path, corpus
+
+
+def _publica(tmp_path, tamano=60):
+    lotes.partir_publicar(tamano)
+    return sorted((tmp_path / "traducir" / "legends").glob("*.nut"))
+
+
+def _rellena(ruta, en, es, crlf=False):
+    t = ruta.read_bytes().decode("utf-8")
+    viejo = "en = %s\n        es = \"\"" % lotes.literal(en)
+    assert t.count(viejo) == 1, en
+    t = t.replace(viejo, "en = %s\n        es = %s" % (lotes.literal(en), lotes.literal(es)))
+    ruta.write_bytes((t.replace("\n", "\r\n") if crlf else t).encode("utf-8"))
+
+
+def test_publicar_escribe_lotes_sin_orig_con_cabecera_para_voluntarios(publicados):
+    tmp_path, _ = publicados
+    rutas = _publica(tmp_path)
+    assert [r.name for r in rutas] == ["0001.nut"]
+    t = rutas[0].read_text(encoding="utf-8")
+    assert lotes.GUIA in t and "// GLOSARIO:" in t
+    assert not list((tmp_path / "traducir").rglob("*.orig.nut"))
+    ens = [b.en for b in lotes.bloques(t)]
+    # La pista del extractor pide convertir el par en patrón: no es para un voluntario.
+    assert ens == ["%name% swings the axe at the foe.", "A crude axe", "Range of <range:int> tiles"]
+
+
+def test_publicar_corta_por_tamano_y_no_repite_lo_ya_publicado(publicados):
+    tmp_path, _ = publicados
+    assert len(_publica(tmp_path, tamano=2)) == 2
+    assert len(_publica(tmp_path, tamano=2)) == 2  # nada nuevo que publicar
+
+
+def test_publicar_salta_lo_que_traducen_los_lotes_internos(publicados):
+    tmp_path, _ = publicados
+    lotes.LOTES.mkdir()
+    interno = lotes.render_lote(1, "20.0.9", [b for b in bloques(CORPUS_P) if b.en == "A crude axe"], [], {})
+    (lotes.LOTES / "0001.orig.nut").write_bytes(interno.encode("utf-8"))
+    t = _publica(tmp_path)[0].read_text(encoding="utf-8")
+    assert "A crude axe" not in [b.en for b in lotes.bloques(t)]
+
+
+def test_publicar_pone_las_parecidas_de_la_memoria(publicados):
+    tmp_path, _ = publicados
+    t = _publica(tmp_path)[0].read_text(encoding="utf-8")
+    assert '    // parecida: "The axe swings at the foe." = "El hacha golpea al enemigo."' in t
+    assert '    // parecida: "A crude axe, well worn" = "Un hacha tosca, muy gastada"' in t
+    # Las parecidas van fuera del bloque: no cambian su en ni su es.
+    assert [b.es for b in lotes.bloques(t)] == ["", "", ""]
+
+
+def test_memoria_umbral_maximo_y_recorte():
+    largo = "word " * 60
+    pares = [("Gain %d bonus to Melee Skill" % i, "Ganas %d de Habilidad cuerpo a cuerpo" % i) for i in range(6)]
+    pares += [("Something else entirely", "Otra cosa"), (largo + "end", "fin")]
+    m = lotes.Memoria(pares)
+    res = m.parecidas("Gain 9 bonus to Melee Skill")
+    assert len(res) == 3 and all(en.startswith("Gain") for en, _ in res)
+    assert m.parecidas("Nothing like the others at all") == []
+    assert len(lotes.recorta(largo)) <= lotes.RECORTE and lotes.recorta(largo).endswith("…")
+    assert lotes.recorta("[img]gfx/ui/events/event_52.png[/img]{While pulling") == "{While pulling"
+
+
+def test_comprobar_acepta_vacios_y_rellenos_validos(publicados, capsys):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    assert lotes.comprobar() == 0
+    _rellena(ruta, "A crude axe", "Un hacha tosca")
+    _rellena(ruta, "Range of <range:int> tiles", "Alcance de <range> casillas")
+    assert lotes.comprobar([ruta]) == 0
+
+
+def test_comprobar_explica_el_token_perdido_con_fichero_y_linea(publicados, capsys):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    _rellena(ruta, "%name% swings the axe at the foe.", "Golpea al enemigo con el hacha.")
+    assert lotes.comprobar([ruta]) == 1
+    salida = capsys.readouterr().out
+    linea = 1 + ruta.read_text(encoding="utf-8").split("\n").index('        es = "Golpea al enemigo con el hacha."')
+    assert "legends/0001.nut:%d: falta %%name%%: cópialo igual que en el inglés" % linea in salida
+
+
+def test_comprobar_rechaza_el_en_cambiado(publicados, capsys):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    t = ruta.read_text(encoding="utf-8").replace('en = "A crude axe"\n        es = ""', 'en = "A crude ax"\n        es = "Un hacha"')
+    ruta.write_bytes(t.encode("utf-8"))
+    assert lotes.comprobar([ruta]) == 1
+    assert "no cambies la línea en" in capsys.readouterr().out
+
+
+def test_comprobar_rechaza_lo_traducido_con_otro_es(publicados, capsys):
+    tmp_path, corpus = publicados
+    ruta = _publica(tmp_path)[0]
+    c = corpus["legends"]
+    c.write_bytes(c.read_bytes().replace(b'en = "A crude axe"\n        es = ""', b'en = "A crude axe"\n        es = "Hacha basta"'))
+    assert lotes.comprobar([ruta]) == 0  # vacío en el lote: vale
+    _rellena(ruta, "A crude axe", "Un hacha tosca")
+    assert lotes.comprobar([ruta]) == 1
+    assert "ya está traducido" in capsys.readouterr().out
+    t = ruta.read_text(encoding="utf-8").replace('es = "Un hacha tosca"', 'es = "Hacha basta"')
+    ruta.write_bytes(t.encode("utf-8"))
+    assert lotes.comprobar([ruta]) == 0  # el mismo es que el corpus: ya fusionado
+
+
+def test_comprobar_acepta_crlf_del_editor_web(publicados):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    _rellena(ruta, "A crude axe", "Un hacha tosca", crlf=True)
+    assert b"\r\n" in ruta.read_bytes()
+    assert lotes.comprobar([ruta]) == 0
+
+
+def test_comprobar_rechaza_un_par_vuelto_comentario_y_un_mode_nuevo(publicados, capsys):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    t = ruta.read_text(encoding="utf-8")
+    ruta.write_bytes(t.replace('    {\n        en = "A crude axe"\n        es = ""\n    }', '    // en = "A crude axe"').encode("utf-8"))
+    assert lotes.comprobar([ruta]) == 1
+    ruta.write_bytes(t.replace('        en = "A crude axe"\n        es = ""',
+                               '        mode = "pattern"\n        en = "A crude axe"\n        es = "Un hacha"').encode("utf-8"))
+    assert lotes.comprobar([ruta]) == 1
+    salida = capsys.readouterr().out
+    assert "comentario" in salida and "mode" in salida
+
+
+def test_comprobar_toma_el_mod_de_la_carpeta(publicados, capsys):
+    tmp_path, corpus = publicados
+    ruta = _publica(tmp_path)[0]
+    otra = tmp_path / "traducir" / "stronghold" / "0001.nut"
+    otra.parent.mkdir()
+    otra.write_bytes(ruta.read_bytes())
+    c = corpus["stronghold"]
+    c.write_bytes(c.read_bytes().replace(b'en = "A crude axe"\n        es = ""', b'en = "A crude axe"\n        es = "Hacha basta"'))
+    _rellena(otra, "A crude axe", "Un hacha tosca")
+    _rellena(ruta, "A crude axe", "Un hacha tosca")
+    assert lotes.comprobar([ruta]) == 0
+    assert lotes.comprobar() == 1
+    assert "stronghold/0001.nut" in capsys.readouterr().out
+
+
+def test_comprobar_sin_fusionar_falla_con_aportes_fuera_del_corpus(publicados):
+    tmp_path, _ = publicados
+    ruta = _publica(tmp_path)[0]
+    assert lotes.comprobar(sin_fusionar=True) == 0
+    _rellena(ruta, "A crude axe", "Un hacha tosca")
+    assert lotes.comprobar(sin_fusionar=True) == 1
+    assert lotes.fusionar_publicados() == 0
+    assert lotes.comprobar(sin_fusionar=True) == 0
+
+
+def test_fusionar_publicados_lleva_al_corpus_y_vacia_el_lote(publicados):
+    tmp_path, corpus = publicados
+    ruta = _publica(tmp_path)[0]
+    _rellena(ruta, "A crude axe", "Un hacha tosca", crlf=True)
+    assert lotes.fusionar_publicados() == 0
+    c = corpus["legends"].read_bytes()
+    assert b'en = "A crude axe"\n        es = "Un hacha tosca"' in c and b"\r" not in c
+    t = ruta.read_text(encoding="utf-8")
+    assert [b.en for b in lotes.bloques(t)] == ["%name% swings the axe at the foe.", "Range of <range:int> tiles"]
+    assert "// parecida:" in t and lotes.GUIA in t
+    _rellena(ruta, "%name% swings the axe at the foe.", "%name% golpea al enemigo con el hacha.")
+    _rellena(ruta, "Range of <range:int> tiles", "Alcance de <range> casillas")
+    assert lotes.fusionar_publicados() == 0
+    assert not ruta.exists()
+    assert len(lotes.bloques(corpus["legends"].read_text(encoding="utf-8"))) == 5
+
+
+def test_fusionar_publicados_no_toca_nada_si_el_lote_falla(publicados):
+    tmp_path, corpus = publicados
+    ruta = _publica(tmp_path)[0]
+    _rellena(ruta, "A crude axe", "Un hacha tosca")
+    _rellena(ruta, "%name% swings the axe at the foe.", "Golpea con el hacha.")
+    antes_lote, antes_corpus = ruta.read_bytes(), corpus["legends"].read_bytes()
+    assert lotes.fusionar_publicados() == 1
+    assert ruta.read_bytes() == antes_lote and corpus["legends"].read_bytes() == antes_corpus
