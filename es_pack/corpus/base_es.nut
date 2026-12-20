@@ -15364,7 +15364,7 @@ local pairs = [
     }
     {
         en = "Heimwart Tower"
-        es = "Torre Heimwart"
+        es = "Torre de Guardahogar"
     }
     {
         en = "Ancient Outlook"
@@ -15380,11 +15380,11 @@ local pairs = [
     }
     {
         en = "Kronland Castle"
-        es = "Castillo Kronland"
+        es = "Castillo de Realengo"
     }
     {
         en = "Sturmwind Castle"
-        es = "Castillo Sturmwind"
+        es = "Castillo de Ventormenta"
     }
     {
         en = "Berland Castle"
@@ -15392,7 +15392,7 @@ local pairs = [
     }
     {
         en = "Heimland Castle"
-        es = "Castillo Heimland"
+        es = "Castillo de Tierra Natal"
     }
     {
         en = "Mortham Castle"
@@ -15404,7 +15404,7 @@ local pairs = [
     }
     {
         en = "Hornburg Castle"
-        es = "Castillo Hornburg"
+        es = "Castillo de Cuernavilla"
     }
     {
         en = "Reikmark Castle"
@@ -15412,19 +15412,19 @@ local pairs = [
     }
     {
         en = "Starkland Castle"
-        es = "Castillo Starkland"
+        es = "Castillo de Tierrafuerte"
     }
     {
         en = "Wallstein Citadel"
-        es = "Ciudadela de Wallstein"
+        es = "Ciudadela de Peña Amurallada"
     }
     {
         en = "Dorngard Castle"
-        es = "Castillo Dorngard"
+        es = "Castillo del Cercado de Espinos"
     }
     {
         en = "Kragburg Castle"
-        es = "Castillo Kragburg"
+        es = "Castillo del Risco"
     }
     {
         en = "Black Fort"
@@ -16196,7 +16196,7 @@ local pairs = [
     }
     {
         en = "Grave of Heimlands Battle"
-        es = "Tumba de la Batalla de Heimlands"
+        es = "Tumba de la Batalla de Tierra Natal"
     }
     {
         en = "Rest of Thousands"
@@ -16540,7 +16540,7 @@ local pairs = [
     }
     {
         en = "Ruins of Kragenheim"
-        es = "Ruinas de Kragenheim"
+        es = "Ruinas de Villarrisco"
     }
     {
         en = "Ruins of Borgen"
@@ -16588,7 +16588,7 @@ local pairs = [
     }
     {
         en = "Heimwart Castle Ruins"
-        es = "Ruinas del Castillo Heimwart"
+        es = "Ruinas del Castillo de Guardahogar"
     }
     {
         en = "Ruins of Orcbane Keep"

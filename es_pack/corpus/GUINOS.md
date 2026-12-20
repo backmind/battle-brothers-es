@@ -6,7 +6,7 @@ Los guiños de lugar están cada uno en la zona del mapa que casa con su cultura
 
 Coherencia en las referencias: si un nombre sustituido se menciona dentro de otro par, el `es` de ese par lleva el guiño. Lo comprueba `es_pack/tools/coherencia_guinos.py`, que además verifica que cada guiño esté en su par.
 
-Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son del original de Legends, no guiños de la traducción, y se quedan como vienen.
+Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son del original de Legends, no guiños de la traducción, y se quedan como vienen. Los guiños del juego base que tienen forma conocida en castellano la toman: Sturmwind Castle, el Stormwind del WoW alemán, es el Castillo de Ventormenta, y Hornburg Castle, el de Tolkien, el Castillo de Cuernavilla.
 
 ## Juego de Tronos
 

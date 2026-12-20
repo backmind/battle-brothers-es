@@ -46021,7 +46021,7 @@ local pairs = [
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Steinadler"
-        es = "Águila de Piedra"
+        es = "Peñáguila"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
@@ -46402,9 +46402,9 @@ local pairs = [
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
-        // DUDA: «Rot» es «rojo» en alemán (va junto a Blut Keep y otros nombres alemanes), pero el lector inglés lee «rot», podredumbre. «Torreón Rojo» o «Torreón de la Podredumbre».
+        // «Rot» es «rojo» en alemán, como Blut Keep a su lado.
         en = "Rot Keep"
-        es = ""
+        es = "Torreón Rojo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
@@ -46544,17 +46544,17 @@ local pairs = [
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Finster"
-        es = "Castillo de Finster"
+        es = "Castillo Tenebroso"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Verdammniss Bastion"
-        es = "Bastión de Verdammniss"
+        es = "Bastión de la Condenación"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Drachenflügel Keep"
-        es = "Torreón de Drachenflügel"
+        es = "Torreón Ala de Dragón"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
@@ -46664,7 +46664,7 @@ local pairs = [
     // context: ::Const.World.LocationNames.VampireCoven.extend()
     {
         en = "Castle Sangfroid"
-        es = "Castillo de Sangfroid"
+        es = "Castillo Sangrefría"
     }
     // FILE: mod_legends\hooks\contracts\contract.nut
     // context: contract.o.getPaymentItems.list.push().text.::format()
