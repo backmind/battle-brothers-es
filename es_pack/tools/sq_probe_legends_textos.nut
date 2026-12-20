@@ -339,7 +339,9 @@ else {
               && r.find("[color=#1e468f]Destiladores[/color]") != null && r.find(::Rosetta._("Hunter") + " y " + ::Rosetta._("Poacher") + "\n\nTrasfondos de cocina") != null, true);
 }
 foreach (caso in [
-    ["Hackett has received a Voice of Davkul", "Hackett ha recibido " + ::Rosetta.translate("Voice of Davkul")],
+    // skill.getName() ya llega traducido (Rosetta engancha getName de las habilidades):
+    // un <skill:t> sobre el nombre en castellano tumbaría la regla.
+    ["Hackett has received a " + ::Rosetta.translate("Voice of Davkul"), "Hackett ha recibido " + ::Rosetta.translate("Voice of Davkul")],
     ["Hackett and Bors leave your party", "Hackett and Bors abandonan tu grupo"],
     ["You spend [color=#ff0001]12[/color] Tools and Supplies", "Gastas [color=#ff0001]12[/color] Herramientas y suministros"],
     ["[color=#135213]15%[/color] Favoured Enemy (also grants [color=#135213]+15%[/color] max damage)",
