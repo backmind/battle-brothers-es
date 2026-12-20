@@ -1549,6 +1549,50 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_la_cadena_de_enganches_con_legends():
+    """Corre sq_probe_cadena_legends.nut: con el fichero de hooks real del pack
+    y los .nut reales de Legends 20 que tocan sus clases, en el orden de
+    registro de Modern Hooks, ninguna función del pack queda debajo de una
+    sustitución de Legends ni envuelta por Legends sin un motivo anotado en la
+    sonda. Necesita la fuente de Legends 20 y un intérprete Squirrel."""
+    import os
+    import re
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    legends = REPO / "es_pack" / "legends" / "fuente" / "mod_legends"
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    if not (legends / "load.nut").is_file():
+        pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    hooks = REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battle_brothers_es_hooks.nut"
+    clases = set(re.findall(r'"scripts/([\w/]+)"', hooks.read_text(encoding="utf-8")))
+    # Los directorios en el orden de mod_legends/load.nut; load.nut al final,
+    # que registra su enganche de main_menu_screen después de incluirlos.
+    ficheros, vistos = [], set()
+    for d in ["!!config", "!config/outfit", "!config", "config", "helper", "system", "register", "hooks"]:
+        for f in sorted((legends / d).rglob("*.nut"), key=lambda p: p.as_posix().lower()):
+            if f in vistos:
+                continue
+            vistos.add(f)
+            texto = f.read_text(encoding="utf-8", errors="replace")
+            if any(f'"{c}"' in texto for c in clases):
+                ficheros.append(f)
+    ficheros.append(legends / "load.nut")
+    assert len(ficheros) > 30, ficheros
+    env = dict(os.environ, HOOKS_NUT=str(hooks), LEGENDS_HOOKS=";".join(str(f) for f in ficheros))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_cadena_legends.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+    assert "AVISO" not in salida, salida[-6000:]
+
+
 def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
     """Corre js_probe_msu_ajustes.js con node: con el msu_new_campaign_dialog.js
     real de Legends (de su zip en DATA_DIR), la pantalla de ajustes dice

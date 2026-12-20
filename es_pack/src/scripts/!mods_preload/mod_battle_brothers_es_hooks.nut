@@ -41,6 +41,17 @@ local def = {
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
 
+// Modern Hooks aplica los enganches de cada clase en orden de registro, y
+// Legends registra los suyos en su cola, que va después de esta. Donde Legends
+// sustituye la función sin llamar al original, o la llama y luego reescribe en
+// inglés lo traducido, el enganche tiene que registrarse después que el suyo:
+// porFueraDeLegends lo guarda y la cola del final del fichero, que pide
+// >mod_legends, lo registra. Sin Legends, las dos colas quedan a la misma
+// altura en el grafo de MH y corren en el orden en que se encolan, así que el
+// juego base no cambia. La sonda sq_probe_cadena_legends.nut vigila la lista.
+local tardios = [];
+local porFueraDeLegends = function (_src, _f) { tardios.push([_src, _f]); };
+
 mod.queue(">mod_rosetta", function () {
     local _ = ::Rosetta._;
     local simpleGetter = @(__original) function () {
@@ -154,8 +165,9 @@ mod.queue(">mod_rosetta", function () {
         }
     })
     // El título y el subtítulo del panel principal del séquito van
-    // incrustados en el propio módulo de la pantalla.
-    mod.hook("scripts/ui/screens/world/modules/world_campfire_screen/campfire_main_dialog_module", function (q) {
+    // incrustados en el propio módulo de la pantalla. Legends 20 los reescribe
+    // en inglés después del original («Camping Tools»), así que va por fuera.
+    porFueraDeLegends("scripts/ui/screens/world/modules/world_campfire_screen/campfire_main_dialog_module", function (q) {
         q.queryData = @(__original) function () {
             local ret = __original();
             if (ret != null) {
@@ -419,7 +431,8 @@ mod.queue(">mod_rosetta", function () {
         local tr = _(intro);
         return tr == intro ? _t : tr + _t.slice(i);
     }
-    mod.hook("scripts/entity/world/settlements/buildings/tavern_building", function (q) {
+    // Legends 20 sustituye getRumor sin llamar al original: va por fuera.
+    porFueraDeLegends("scripts/entity/world/settlements/buildings/tavern_building", function (q) {
         q.getRumor = @(__original) function (_isPaidFor = false) {
             traducirRumores();
             local ret = __original(_isPaidFor);
@@ -524,7 +537,9 @@ mod.queue(">mod_rosetta", function () {
     // descripción NO se toca a propósito: llega ya en castellano por el
     // wrapper de generación de mundo (o fundida en inglés dentro del save) y
     // re-pasarla por las reglas es el modo de fallo del re-render.
-    mod.hook("scripts/ui/screens/world/world_relations_screen", function (q) {
+    // Legends 20 sustituye la función sin llamar al original (va por fuera) y
+    // añade los rasgos de cada casa noble (Traits[].Name, «Ambitious»...).
+    porFueraDeLegends("scripts/ui/screens/world/world_relations_screen", function (q) {
         q.convertFactionsToUIData = @(__original) function () {
             local ret = __original();
             if (ret == null) return ret;
@@ -548,6 +563,9 @@ mod.queue(">mod_rosetta", function () {
                     // relleno. La regla golosa que motivaba aquel miedo (la
                     // del " by " del obituario) ya no existe.
                     if ("Description" in f) f.Description = _(f.Description);
+                    if ("Traits" in f && typeof f.Traits == "array")
+                        foreach (t in f.Traits)
+                            if (typeof t == "table" && "Name" in t) t.Name = _(t.Name);
                 }
             }
             return ret;
@@ -854,7 +872,8 @@ mod.queue(">mod_rosetta", function () {
     // punto donde la tabla está en Squirrel y ya completa. Un solo hook cubre
     // los tres efectos y los que añada cualquier mod, porque todos entran por
     // aquí. Los tres pares llevaban en el corpus desde el principio.
-    mod.hook("scripts/states/tactical_state", function (q) {
+    // Legends 20 sustituye spawnEffectOnTile sin llamar al original: va por fuera.
+    porFueraDeLegends("scripts/states/tactical_state", function (q) {
         q.spawnEffectOnTile = @(__original) function (_tile, _effectType, _effect, _particles) {
             if (typeof _effect == "table" && "Tooltip" in _effect
                     && typeof _effect.Tooltip == "string")
@@ -1313,4 +1332,10 @@ mod.queue(">mod_rosetta", function () {
             }
         })
     }
+})
+
+// Los enganches que tienen que ir por fuera de los de Legends (ver
+// porFueraDeLegends, arriba).
+mod.queue(">mod_rosetta", ">mod_legends", function () {
+    foreach (h in tardios) mod.hook(h[0], h[1]);
 })
