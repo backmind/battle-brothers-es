@@ -506,7 +506,9 @@ def forma_flexible(es):
     for palabra in plegar(es).split():
         raiz = re.sub(r"[aeos]{1,2}$", "", palabra) if len(palabra) > 3 else palabra
         partes.append(re.escape(raiz) + r"\w{0,3}")
-    return re.compile(r"\b" + r"\W+".join(partes) + r"\b")
+    # (?<!\w) y (?!\w), no \b: un término que acaba en puntuación («Sigamos.»)
+    # no tiene límite de palabra detrás.
+    return re.compile(r"(?<!\w)" + r"\W+".join(partes) + r"(?!\w)")
 
 
 def plegar(texto):

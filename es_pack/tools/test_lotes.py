@@ -823,6 +823,16 @@ def test_aviso_glosario_no_rechaza(entorno, capsys):
     assert "GLOSARIO" in capsys.readouterr().out
 
 
+def test_forma_flexible_con_termino_que_acaba_en_puntuacion():
+    # «Sigamos.» o «Relájate...»: tras la puntuación no hay límite de palabra.
+    for es, texto in (("Sigamos.", "El perro es nuestro. Sigamos."), ("Trabajo mejor solo.", "Trabajo mejor solo.\\n"),
+                      ("Después de la batalla...", "Después de la batalla...")):
+        assert lotes.forma_flexible(es).search(lotes.plegar(texto)), es
+    # Sigue exigiendo el borde: «hach» + hasta 3 letras, no más.
+    assert not lotes.forma_flexible("hacha").search(lotes.plegar("hachazos"))
+    assert not lotes.forma_flexible("hacha").search(lotes.plegar("rehacha"))
+
+
 def test_dudas_lista(entorno, capsys):
     corpus, editar = entorno
     editar(('    {\n        en = "Nest1"', '    {\n        // DUDA: ¿se muestra?\n        en = "Nest1"'))
