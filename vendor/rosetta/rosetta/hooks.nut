@@ -7,12 +7,20 @@ local Table = ::std.Table, Str = ::std.Str;
 local simpleGetter = @(__original) function () {
     return _(__original());
 }
+// A copy: a slider without labels has its values as them, and those must stay untranslated.
+def._translateSettingLabels <- function (_ret) {
+    foreach (setting in _ret.settings)
+        if ("labels" in setting) setting.labels = setting.labels.map(_);
+}
+
 local function makeGetter(_field) {
     return @(__original) function () {
         local script = IO.scriptFilenameByHash(this.ClassNameHash);
         return _(__original(), script + "." + _field);
     }
 }
+
+mod.queue(@() def.addPending(), ::Hooks.QueueBucket.First);
 
 mod.queue("<mod_msu", function () {
     mod.hook("scripts/items/item", function (q) {
@@ -22,6 +30,7 @@ mod.queue("<mod_msu", function () {
     mod.hook("scripts/skills/skill", function (q) {
         // q.getName = simpleGetter;
         q.getDescription = makeGetter("Description");
+        q.getKilledString = simpleGetter;
     })
 
     // Need to hook earlier because if Nested Tooltips messing these
@@ -134,7 +143,6 @@ mod.queue(">mod_msu", function () {
     mod.hook("scripts/ui/screens/tooltip/tooltip_events", function (q) {
         q.onQueryTileTooltipData = tooltipHook;
         q.onQueryEntityTooltipData = tooltipHook;
-        q.onQueryEntityTooltipData = tooltipHook;
         q.onQueryRosterEntityTooltipData = tooltipHook;
         q.onQuerySkillTooltipData = tooltipHook;
         q.onQueryStatusEffectTooltipData = tooltipHook;
@@ -236,11 +244,8 @@ mod.queue(">mod_msu", function () {
     // them. AbstractSetting (and its subclasses) overrides getUIData and calls
     // base.getUIData(), which resolves dynamically — those work via the hook above.
     hookGetUIData(::MSU.Class.SettingsTitle);
-    hookGetUIData(::MSU.Class.SettingsPage, function (ret) {
-        // TODO: hook slider directly once it lands into MSU
-        foreach (setting in ret.settings)
-            if ("labels" in setting) setting.labels.apply(_);
-    });
+    // TODO: hook slider directly once it lands into MSU
+    hookGetUIData(::MSU.Class.SettingsPage, def._translateSettingLabels);
     hookGetUIData(::MSU.Class.SettingsPanel);
 
 }, ::Hooks.QueueBucket.Late)

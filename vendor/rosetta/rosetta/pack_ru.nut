@@ -39,6 +39,15 @@ local pairs = [
     }
     {
         mode = "pattern"
+        en = "<bonus:val_tag> Fatigue"
+        ru = "<bonus> к выносливости"
+    }
+    {
+        en = "Further mutations will cause a longer period of sickness"
+        ru = "Последующие изменения вызовут более длительное недомогание"
+    }
+    {
+        mode = "pattern"
         en = "<bonus:val_tag> Resolve"
         ru = "<bonus> к решимости"
     }
@@ -66,6 +75,16 @@ local pairs = [
         mode = "pattern"
         en = "<bonus:val_tag> Ranged Defense"
         ru = "<bonus> к защите в дальнем бою"
+    }
+    {
+        mode = "pattern"
+        en = "<bonus:val_tag> Melee and Ranged Skill"
+        ru = "<bonus> к навыку ближнего и дальнего боя"
+    }
+    {
+        mode = "pattern"
+        en = "<bonus:val_tag> Melee and Ranged Defense"
+        ru = "<bonus> к защите в ближнем и дальнем бою"
     }
     {
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-1[/color] Vision"

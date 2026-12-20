@@ -1,6 +1,31 @@
 # Cómo contribuir a la traducción
 
-Cada traducción vive en un archivo de texto de `es_pack/corpus/`: la del juego base y sus expansiones, en `base_es.nut`, y la de cada mod, en el suyo (ver [Traducir un mod](#traducir-un-mod)). Corregir algo es editar una línea y abrir un pull request, la propuesta de cambio que GitHub te ofrece al guardar una edición desde la web. No hace falta saber programar.
+## Traduce una frase en cinco minutos
+
+¿Te ha salido algo en inglés y sabes cómo decirlo en castellano? Abre una incidencia [«Traduce una frase»](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml), pega el texto en inglés y tu traducción, y ya está. Solo necesitas una cuenta de GitHub, que es gratis. Alguien la pasa a la traducción y sale en la próxima versión del pack.
+
+No hace falta esperar a que el pack se ponga al día con cada versión de Legends o del juego. Con una versión nueva el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado, así que cada frase que traduces deja de salir en inglés para todo el mundo. La excepción son los cambios de fondo en el código de un mod, que a veces piden una versión nueva del pack; si después de actualizar algo falla, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new?template=fallo.yml).
+
+## Traducir un lote
+
+Cuando sale una versión nueva de un mod traducido, sus frases nuevas se reparten en lotes de unas 60 en la carpeta [`traducir/`](traducir/). Un lote se traduce entero desde la web de GitHub, sin instalar nada:
+
+1. **Elige un lote libre.** Cada tanda de lotes tiene una incidencia con la etiqueta `lote` que dice cuáles quedan; comenta en ella cuál te quedas, para que nadie traduzca lo mismo que tú.
+2. **Ábrelo en GitHub y pulsa el lápiz** («Edit this file»). GitHub te prepara una copia en tu cuenta; no tienes que hacer nada más para eso.
+3. **Rellena las líneas `es = ""`.** Encima de cada frase tienes pistas:
+   - `// FILE:` y `// context:` dicen de qué parte del juego sale;
+   - `// parecida:` son frases ya traducidas que se le parecen: síguelas, y así una misma cosa se dice igual en todo el juego;
+   - `// antes:` y `// base:` son la versión anterior de esa frase o la del juego base, cuando existen.
+
+   Arriba del todo, el glosario del lote: los términos del juego que salen en él, con la traducción que ya usa el pack.
+4. **Lo que no sepas, déjalo vacío.** Un lote a medias también sirve, y otra persona termina el resto.
+5. **Guarda y propón el cambio**: «Commit changes» y después «Create pull request». Unas comprobaciones automáticas revisan el lote en un par de minutos. Si algo no cuadra, te dicen la línea y cómo arreglarlo, y lo corriges en el mismo pull request.
+
+Lo que hay que respetar está en [Reglas que no se pueden romper](#reglas-que-no-se-pueden-romper): el `en` no se toca, los tokens como `%name%` se copian tal cual y las variantes `{a | b}` se quedan con sus barras. Las comprobaciones vigilan todo eso, así que un despiste no llega al juego.
+
+## Corregir una traducción que ya existe
+
+Para una errata o una frase que se puede decir mejor, lo más rápido es la plantilla de [errata](https://github.com/backmind/battle-brothers-es/issues/new?template=errata.yml). Cada traducción vive en un archivo de texto de `es_pack/corpus/`: la del juego base y sus expansiones, en `base_es.nut`, y la de cada mod, en el suyo (ver [Traducir un mod](#traducir-un-mod)). Esos archivos pesan varios megas, demasiado para editarlos en la web de GitHub, así que para corregirlos tú mismo hay que clonar el repositorio con git.
 
 ## Qué aporta más valor
 
@@ -9,7 +34,7 @@ La lista va de más a menos útil, y lo primero no requiere saber nada del proye
 1. **Jugar y reportar con captura lo que se vea mal.** Es lo más útil que puede hacer alguien aquí, porque el defecto más frecuente solo se ve jugando (el porqué está en [Reportar algo que se ve mal en el juego](#reportar-algo-que-se-ve-mal-en-el-juego)).
 2. **Convertir patrones tras un parche.** Los textos con partes variables (el log de combate, la mecánica numérica de las habilidades) necesitan la sintaxis `<nombre:tipo>` de los [patrones](#los-textos-con-variables), y hasta que la tienen salen en inglés enteros. La [cuarentena](#los-textos-con-variables) quedó vacía al publicar la 1.0.0, pero un parche puede volver a llenarla. Convertirlos rinde mucho, porque un solo patrón cubre decenas de frases del juego. El procedimiento está en [es_pack/corpus/PATTERNS_TODO.md](es_pack/corpus/PATTERNS_TODO.md).
 3. **Revisar sospechosos que las auditorías ya han listado.** `align_score.py` deja en `es_pack/build/align_report.tsv` los pares ordenados de peor a mejor, y `nouns_cross.py` saca tablas de nombres cruzadas. El trabajo es confirmar o descartar, mirando el inglés y el español, sin traducir nada.
-4. **Traducir lo que traigan los parches del juego.** La cola de sin traducir quedó a cero al publicar la 1.0.0, y funciona como detector: cuando el juego se actualice, las cadenas nuevas caerán ahí. El recuento vivo está en el cuadro de cifras del [README](README.md).
+4. **Traducir lo nuevo de cada versión.** Las frases que traen las versiones nuevas de los mods se reparten en [lotes](#traducir-un-lote), y las sueltas que veas jugando caben en [una incidencia](#traduce-una-frase-en-cinco-minutos). La cola de sin traducir del juego base quedó a cero al publicar la 1.0.0, y funciona como detector: cuando el juego se actualice, las cadenas nuevas caerán ahí. El recuento vivo está en el cuadro de cifras del [README](README.md).
 5. **Traducir un mod.** Es el trabajo más grande, y empieza por pedir permiso a sus autores; está explicado en [Traducir un mod](#traducir-un-mod).
 
 Y en esto el esfuerzo **no** rinde:
@@ -35,7 +60,7 @@ Antes de empezar:
 2. **Una incidencia o una discusión** que diga qué mod y qué versión, para no duplicar trabajo.
 3. **El corpus se saca con el extractor de Rosetta** sobre las fuentes del mod: `PYTHONUTF8=1 uv run python vendor/rosetta/rosetta.py <carpeta del mod> -les > es_pack/corpus/<id_del_mod>_es.nut`. Lo que el mod reutiliza del juego base ya está traducido en `base_es.nut`, y el glosario y el estilo son los mismos.
 
-Legends, el primer mod en marcha, tiene su propia herramienta: `es_pack/tools/lotes.py`. La fuente está fijada en `es_pack/legends/fuente.toml`, y `lotes.py extraer` saca el corpus con el contexto de código de cada par y quita lo que ya traduce `base_es.nut`. Las cadenas verbatim de Squirrel (`@"..."`) las convierte antes, porque el extractor no las lee. El trabajo se reparte en lotes (`lotes.py partir`) que se devuelven al corpus con `lotes.py fusionar`; la fusión rechaza el lote entero si algún par rompería el juego. Las instrucciones para traducir un lote están en [es_pack/legends/BRIEF.md](es_pack/legends/BRIEF.md).
+Legends, el primer mod en marcha, tiene su propia herramienta: `es_pack/tools/lotes.py`. La fuente está fijada en `es_pack/legends/fuente.toml`, y `lotes.py extraer` saca el corpus con el contexto de código de cada par y quita lo que ya traduce `base_es.nut`. Las cadenas verbatim de Squirrel (`@"..."`) las convierte antes, porque el extractor no las lee. El trabajo se reparte en lotes (`lotes.py partir`) que se devuelven al corpus con `lotes.py fusionar`; la fusión rechaza el lote entero si algún par rompería el juego. Las instrucciones para traducir un lote están en [es_pack/legends/BRIEF.md](es_pack/legends/BRIEF.md). Los lotes para voluntarios salen con `lotes.py partir --publicar`, que los deja en `traducir/<mod>/` con las frases parecidas ya traducidas debajo de cada par; la CI los valida con `lotes.py comprobar`, y `lotes.py fusionar --publicados` lleva al corpus lo que se haya aportado.
 
 Para que un mod nuevo entre en el zip, se añade a `MODS` en `build_dist.py` y a la cola del preload (`mod_battle_brothers_es.nut`), con su `::Hooks.hasMod`; un test comprueba que los dos coinciden. Si el mod necesita algo más que sus pares, como Legends con sus tokens de género y sus títulos en femenino, el enganche va en `es_pack/src/mod_battle_brothers_es/`. La fila de la tabla «Qué se traduce» se añade a `OBJETIVOS` en `update_readme_metrics.py` cuando la traducción se publique.
 
@@ -104,7 +129,7 @@ PYTHONUTF8=1 uv run python es_pack/tools/build_dist.py
 
 Eso reconstruye el pack y dice cuántos pares entran, cuántos van a cuarentena y cuántos quedan sin traducir. Cada cifra de esa línea está definida en [es_pack/tools/README.md](es_pack/tools/README.md). Al final lanza unos chequeos de calidad que avisan de imágenes de evento que no cuadran entre idiomas, traducciones repetidas en entradas vecinas, signos de interrogación o exclamación sin su pareja de apertura, tildes que faltan y registro fuera de política. En local son avisos informativos. La CI (la integración continua de GitHub, que comprueba cada pull request) pasa el mismo build con `--estricto`, que falla si alguno sube sobre su línea base, si queda algún patrón en cuarentena o si la sintaxis Squirrel (el lenguaje de scripts del juego) no pasa; si tu cambio no sube ninguno, va bien.
 
-Si tu cambio toca el corpus, regenera también el cuadro de métricas del README, que la CI comprueba:
+El cuadro de métricas del README no hace falta que lo toques: lo regenera quien mantiene el proyecto al fusionar. Si quieres dejarlo hecho, es esta orden:
 
 ```bash
 PYTHONUTF8=1 uv run python es_pack/tools/update_readme_metrics.py
@@ -118,7 +143,7 @@ PYTHONUTF8=1 uv run pytest -q
 
 ## Reportar algo que se ve mal en el juego
 
-Abrir una incidencia (un issue de GitHub) con la captura ya es una ayuda enorme. Hay [tres plantillas](https://github.com/backmind/battle-brothers-es/issues/new/choose): texto en inglés en pantalla, errata o traducción mejorable, y fallo del juego. Para dudas que no son un fallo están las [Discussions](https://github.com/backmind/battle-brothers-es/discussions).
+Abrir una incidencia (un issue de GitHub) con la captura ya es una ayuda enorme. Hay [cuatro plantillas](https://github.com/backmind/battle-brothers-es/issues/new/choose): texto en inglés en pantalla, traduce una frase, errata o traducción mejorable, y fallo del juego. Para dudas que no son un fallo están las [Discussions](https://github.com/backmind/battle-brothers-es/discussions).
 
 Las capturas se piden porque el defecto más frecuente es una traducción correcta puesta en el sitio de otra: cuando el juego añade o quita una entrada de una lista, todo lo que va detrás se corre una posición y cada texto acaba mostrando el del vecino. Leyendo el archivo pasa inadvertido, porque cada línea por separado parece bien, y en partida se ve en cuanto aparece el texto.
 
