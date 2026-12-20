@@ -81,13 +81,25 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # DUP_VECINO 19 desde la 4.0.1: la reconstruccion con y sin lugar dicen lo mismo a proposito.
 # 22 desde el 24/10: "You gain a/an" y "You lose a/an" repiten el es de su vecina a proposito (quitan el articulo ingles).
 # 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
+# 21 desde el 20/12: Warden pasa a «Guardián» por decisión de Yass y coincide con su
+# vecino Guardian en la lista de nombres de objeto (item_names.nut).
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
-LINEA_BASE = {"DUP_VECINO": 20, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+LINEA_BASE = {"DUP_VECINO": 21, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 # RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
+# Suben el 20/12 con Legends 20, clasificados uno a uno frente al corpus de Legends 19
+# (bb03839). DUP_VECINO se mide sobre base_es.nut y sigue al del base.
+# - TOKENS 735: los 235 nuevos son todos tokens castellanos de género (%o_x%, %art_x%,
+#   %hombre_x%...) que el inglés no lleva; entre ellos, los de la visir.
+# - RECORTE 1010: de los 362 nuevos, 353 son pronombres ingleses de Legends (%they%,
+#   %their%, %person%, %partner%...) que el castellano no necesita, y 9 son sustantivos
+#   con género (%noble%, %offspring%, %swordsman%, %viscount%) que van con los tokens
+#   castellanos. Ninguno es un texto recortado.
+# - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
+#   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_VECINO": 20, "RECORTE": 632, "TILDES": 13, "TOKENS": 477},
+    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 21, "RECORTE": 1010, "TILDES": 13, "TOKENS": 735},
 }
 
 

@@ -7,7 +7,7 @@
 [![Battle Brothers y sus expansiones: 100 %](https://img.shields.io/badge/juego%20base%20%2B%20DLC-100%20%25-2e7d32)](#qué-se-traduce)
 [![Descargas](https://img.shields.io/github/downloads/backmind/battle-brothers-es/total?label=descargas&color=555)](https://github.com/backmind/battle-brothers-es/releases)
 
-[![Verificada en Legends 19.4.22](https://img.shields.io/badge/verificada%20en-Legends%2019.4.22-2e7d32)](#qué-se-traduce)
+[![Verificada en Legends 20.0.9](https://img.shields.io/badge/verificada%20en-Legends%2020.0.9-2e7d32)](#qué-se-traduce)
 [![Última versión de Legends](https://img.shields.io/github/v/release/Battle-Brothers-Legends/Legends-public?label=%C3%BAltima%20de%20Legends&color=1565c0)](https://github.com/Battle-Brothers-Legends/Legends-public/releases/latest)
 [![Legends: 99 %](https://img.shields.io/badge/Legends-99%20%25-2e7d32)](#qué-se-traduce)
 <!-- INSIGNIAS:FIN -->
@@ -37,7 +37,7 @@ Este pack toma aquel texto, lo revisa entero, establece una línea editorial hom
 | Qué | Estado | Verificada en | Frases cubiertas |
 |---|---|---|---|
 | Battle Brothers y sus expansiones | Disponible | Battle Brothers 1.5.2.3 | 100 % |
-| Legends | Disponible | Legends 19.4.22 | 99 % |
+| Legends | Disponible | Legends 20.0.9 | 99 % |
 <!-- OBJETIVOS:FIN -->
 
 Las traducciones de mods se van sumando a esta tabla, cada una con su cobertura. La primera es la de [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), desde la 5.0.0: va dentro del mismo pack y solo se carga si Legends está instalado. El pack traduce además la pantalla de ajustes de [MSU](https://github.com/MSUTeam/MSU) y los ajustes de Jimmy's Tooltips (que viene con Legends) y de [Swifter](https://www.nexusmods.com/battlebrothers/mods/542). Lo que viene después está en la [hoja de ruta](ROADMAP.md). La cobertura se mide contra el juego instalado con `measure_coverage.py`: cuenta las frases que el jugador puede leer y descarta las claves internas y las trazas de depuración. Los restos que el extractor toma por texto sin serlo (condiciones de código, trozos de frases que en partida llegan enteras, etcétera) están revisados uno a uno y listados en la propia herramienta.
