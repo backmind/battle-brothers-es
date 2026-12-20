@@ -106,12 +106,12 @@ local pairs = [
     // context: ::Const.EntityType.LegendOrcElite.::Const.EntityType.addNew()
     {
         en = "Orc Dreadnought"
-        es = ""
+        es = "Orco acorazado"
     }
     // context: ::Const.EntityType.LegendOrcElite.::Const.EntityType.addNew()
     {
         en = "Orc Dreadnoughts"
-        es = ""
+        es = "Orcos acorazados"
     }
     // context: ::Const.EntityType.LegendOrcTyrant.::Const.EntityType.addNew()
     {
@@ -121,7 +121,7 @@ local pairs = [
     // context: ::Const.EntityType.LegendOrcTyrant.::Const.EntityType.addNew()
     {
         en = "Orc Tyrants"
-        es = ""
+        es = "Tiranos orcos"
     }
     // context: ::Const.EntityType.LegendOrcBehemoth.::Const.EntityType.addNew()
     {
@@ -767,12 +767,12 @@ local pairs = [
     // context: ::Const.EntityType.LegendGoblinFiend.::Const.EntityType.addNew()
     {
         en = "Goblin Fiend"
-        es = ""
+        es = "Engendro goblin"
     }
     // context: ::Const.EntityType.LegendGoblinFiend.::Const.EntityType.addNew()
     {
         en = "Goblin Fiends"
-        es = ""
+        es = "Engendros goblins"
     }
     // en = "Goblin Ambusher"
     // en base_es
@@ -856,29 +856,29 @@ local pairs = [
     // context: ::Const.EntityType.LegendBanditExecutioner.::Const.EntityType.addNew()
     {
         en = "Bandit Executioner"
-        es = ""
+        es = "Verdugo bandido"
     }
     // context: ::Const.EntityType.LegendBanditExecutioner.::Const.EntityType.addNew()
     {
         en = "Bandit Executioners"
-        es = ""
+        es = "Verdugos bandidos"
     }
     // en = "Executioner"
     // en base_es
     // context: ::Const.EntityType.LegendExecutionerHigh.::Const.EntityType.addNew()
     {
         en = "Executioners"
-        es = ""
+        es = "Verdugos"
     }
     // context: ::Const.EntityType.LegendEscapedGladiator.::Const.EntityType.addNew()
     {
         en = "Escaped Gladiator"
-        es = ""
+        es = "Gladiador fugado"
     }
     // context: ::Const.EntityType.LegendEscapedGladiator.::Const.EntityType.addNew()
     {
         en = "Escaped Gladiators"
-        es = ""
+        es = "Gladiadores fugados"
     }
     // context: ::Const.EntityType.LegendOrcElite.::Const.EntityType.addNew()
     {
@@ -1044,7 +1044,7 @@ local pairs = [
     // context: ::Legends.Active.LegendBackstab.Name
     {
         en = "Backstab"
-        es = ""
+        es = "Puñalada trapera"
     }
     // context: ::Legends.Active.LegendBansheeScream.Name
     {
@@ -1069,7 +1069,7 @@ local pairs = [
     // context: ::Legends.Active.LegendCoatWithRedbackPoison.Name
     {
         en = "Use Redback Poison"
-        es = ""
+        es = "Usar veneno de lomo rojo"
     }
     // context: ::Legends.Active.LegendDemonHoundBite.Name
     {
@@ -2041,7 +2041,7 @@ local pairs = [
     // context: ::Legends.Background.SlaveBarbarian.Name
     {
         en = "Slave"
-        es = ""
+        es = "Esclavo"
     }
     // en = "Tailor"
     // en base_es
@@ -2052,7 +2052,7 @@ local pairs = [
     // context: ::Legends.Background.LegendCommanderAssassin.Name
     {
         en = "Master Assassin"
-        es = ""
+        es = "Maestro asesino"
     }
     // context: ::Legends.Background.LegendCommanderBeggar.Name
     {
@@ -2062,7 +2062,7 @@ local pairs = [
     // context: ::Legends.Background.LegendCommanderBerserker.Name
     {
         en = "Chosen Berserker"
-        es = ""
+        es = "Berserker elegido"
     }
     // context: ::Legends.Background.LegendCommanderCrusader.Name
     {
@@ -7473,7 +7473,7 @@ local pairs = [
     // context: ::Legends.Effect.GoblinPoison.Name
     {
         en = "Poisoned (goblin)"
-        es = ""
+        es = "Envenenado (goblin)"
     }
     // en = "Hyperactive Sweat Glands"
     // en base_es
@@ -7533,7 +7533,7 @@ local pairs = [
     // context: ::Legends.Effect.PoisonCoat.Name
     {
         en = "Weapon Coated with Poison"
-        es = ""
+        es = "Arma recubierta con veneno"
     }
     // en = "Possessed"
     // en base_es
@@ -7561,7 +7561,7 @@ local pairs = [
     // context: ::Legends.Effect.SpiderPoison.Name
     {
         en = "Poisoned (spider)"
-        es = ""
+        es = "Envenenado (araña)"
     }
     // en = "Taunting"
     // en base_es
@@ -7586,17 +7586,17 @@ local pairs = [
     // context: ::Legends.Effect.LegendBasiliskDronePotion.Name
     {
         en = "Headhunter's Focus"
-        es = ""
+        es = "Concentración del cazador de cabezas"
     }
     // context: ::Legends.Effect.LegendBasiliskPoison.Name
     {
         en = "Poisoned (basilisk)"
-        es = ""
+        es = "Envenenado (basilisco)"
     }
     // context: ::Legends.Effect.LegendBasiliskSentryPotion.Name
     {
         en = "Grand Resilience"
-        es = ""
+        es = "Gran resiliencia"
     }
     // context: ::Legends.Effect.LegendBeerBuzz.Name
     {
@@ -7606,12 +7606,12 @@ local pairs = [
     // context: ::Legends.Effect.LegendConquerorPotion.Name
     {
         en = "Thick Skin"
-        es = ""
+        es = "Piel gruesa"
     }
     // context: ::Legends.Effect.LegendDemonAlpPotion.Name
     {
         en = "The Third Eye"
-        es = ""
+        es = "El tercer ojo"
     }
     // context: ::Legends.Effect.LegendDemonHoundAura.Name
     {
@@ -7626,7 +7626,7 @@ local pairs = [
     // context: ::Legends.Effect.LegendDemonHoundPotion.Name
     {
         en = "Death Inducement"
-        es = ""
+        es = "Inducción de la muerte"
     }
     // context: ::Legends.Effect.LegendEnragedHyenaBite.Name
     {
@@ -7648,7 +7648,7 @@ local pairs = [
     // context: ::Legends.Effect.LegendFallenBetrayerPotion.Name
     {
         en = "Serum of Resentment"
-        es = ""
+        es = "Suero de resentimiento"
     }
     // context: ::Legends.Effect.LegendGrazed.Name
     {
@@ -7658,12 +7658,12 @@ local pairs = [
     // context: ::Legends.Effect.LegendGreenwoodSchratPotion.Name
     {
         en = "Mutated Muscles"
-        es = ""
+        es = "Músculos mutados"
     }
     // context: ::Legends.Effect.LegendHexeLeaderPotion.Name
     {
         en = "Uplifting Touch"
-        es = ""
+        es = "Toque alentador"
     }
     // en = "Hidden"
     // en base_es
@@ -7671,7 +7671,7 @@ local pairs = [
     // antes: en="Prepared to Inflict Knockback." es="Listo para hacer retroceder."
     {
         en = "Prepared to Inflict Knockback"
-        es = ""
+        es = "Listo para hacer retroceder"
     }
     // context: effectsDefs.push().Name
     {
@@ -7681,17 +7681,17 @@ local pairs = [
     // context: ::Legends.Effect.LegendNecrosavantLordPotion.Name
     {
         en = "Dustmourn Coating"
-        es = ""
+        es = "Recubrimiento de polvo fúnebre"
     }
     // context: ::Legends.Effect.LegendOrcBehemothPotion.Name
     {
         en = "Unchained Fury"
-        es = ""
+        es = "Furia desatada"
     }
     // context: ::Legends.Effect.LegendOrcElitePotion.Name
     {
         en = "Brutal Savage"
-        es = ""
+        es = "Salvaje brutal"
     }
     // context: ::Legends.Effect.LegendPeacefulReassured.Name
     {
@@ -7701,39 +7701,39 @@ local pairs = [
     // context: ::Legends.Effect.LegendRagingHyenaPotion.Name
     {
         en = "Predator's Agility"
-        es = ""
+        es = "Agilidad del depredador"
     }
     // en = "Weapon coated with poison"
     // en base_es
     // context: ::Legends.Effect.LegendRedbackPotion.Name
     {
         en = "Hyper-Mutated Circulatory System"
-        es = ""
+        es = "Sistema circulatorio hipermutado"
     }
     // context: ::Legends.Effect.LegendRedbackSpiderPoison.Name
     {
         en = "Poisoned (redback)"
-        es = ""
+        es = "Envenenado (lomo rojo)"
     }
     // context: ::Legends.Effect.LegendReturnFavor.Name
     {
         en = "Retaliation"
-        es = ""
+        es = "Represalia"
     }
     // context: ::Legends.Effect.LegendRockUnholdPotion.Name
     {
         en = "Titan's Power"
-        es = ""
+        es = "Poder del titán"
     }
     // context: ::Legends.Effect.LegendSkinGhoulPotion.Name
     {
         en = "Malice Unguis"
-        es = ""
+        es = "Garra de malicia"
     }
     // context: ::Legends.Effect.LegendStollwurmPotion.Name
     {
         en = "Thorny Dragonhide"
-        es = ""
+        es = "Piel de dragón espinosa"
     }
     // context: ::Legends.Effect.LegendSummonedBear.Name
     {
@@ -7788,7 +7788,7 @@ local pairs = [
     // context: ::Legends.Effect.LegendWhiteDirewolfPotion.Name
     {
         en = "Unflagging Energy"
-        es = ""
+        es = "Energía incansable"
     }
     // context: ::Legends.Effect.LegendZombiePoison.Name
     {
@@ -7829,7 +7829,7 @@ local pairs = [
     // context: ::Legends.Effect.LegendRswPoisonPoison.Name
     {
         en = "Poisoned (rune)"
-        es = ""
+        es = "Envenenado (runa)"
     }
     // context: effectsDefs.push().Name
     {
@@ -13450,7 +13450,7 @@ local pairs = [
     // context: ::Legends.Perk.LegendMasteryShields.Name
     {
         en = "Shield Mastery"
-        es = ""
+        es = "Dominio del Escudo"
     }
     // context: ::Legends.Perk.LegendMasterySlings.Name
     {
@@ -14156,7 +14156,7 @@ local pairs = [
     // context: ::Legends.Profession.LegendEnchantersAssistant.Name
     {
         en = "Enchanter's Assistant"
-        es = ""
+        es = "Ayudante del encantador"
     }
     // context: ::Legends.Profession.LegendFavouredEnemyBeast.Name
     {
@@ -14196,7 +14196,7 @@ local pairs = [
     // context: ::Legends.Profession.LegendScrapEfficiency.Name
     {
         en = "One Man's Trash"
-        es = ""
+        es = "La basura de otros"
     }
     // FILE: mod_legends\!!config\trait_defs.nut
     // context: ::Legends.Traits.defaultDef.type
@@ -14291,7 +14291,7 @@ local pairs = [
     // context: ::Legends.Trait.RacialLegendBogUnhold.Name
     {
         en = "Bog Unhold Passive"
-        es = ""
+        es = "Pasiva de trol de pantano"
     }
     // context: ::Legends.Trait.RacialLegendClusterSpider.Name
     {
@@ -14316,7 +14316,7 @@ local pairs = [
     // context: ::Legends.Trait.RacialLegendWerewolf.Name
     {
         en = "Cornered"
-        es = ""
+        es = "Acorralado"
     }
     // context: ::Legends.Trait.RacialLegendKobold.Name
     {
@@ -19504,7 +19504,7 @@ local pairs = [
     // context: trees.push().Name
     {
         en = "Core"
-        es = ""
+        es = "Básico"
     }
     // en = "Default"
     // en base_es
@@ -21754,22 +21754,22 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].WildHerbs.Name
     {
         en = "Wild Herbs"
-        es = ""
+        es = "Hierbas silvestres"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].Grain.Name
     {
         en = "Grain"
-        es = ""
+        es = "Grano"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].TundraMoss.Name
     {
         en = "Tundra Moss"
-        es = ""
+        es = "Musgo de tundra"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].DryHerbs.Name
     {
         en = "Dry Herbs"
-        es = ""
+        es = "Hierbas secas"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].Clams.Name
     {
@@ -21779,12 +21779,12 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].Seaweed.Name
     {
         en = "Seaweed"
-        es = ""
+        es = "Algas"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendForaging].CactusStems.Name
     {
         en = "Cactus Stems"
-        es = ""
+        es = "Tallos de cactus"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendHunting].Boar.Name
     {
@@ -21858,27 +21858,27 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendHunting].Rat.Name
     {
         en = "Rat"
-        es = ""
+        es = "Rata"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].ScrapWood.Name
     {
         en = "Scrap Wood"
-        es = ""
+        es = "Restos de madera"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].Firewood.Name
     {
         en = "Firewood"
-        es = ""
+        es = "Leña"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].Driftwood.Name
     {
         en = "Driftwood"
-        es = ""
+        es = "Madera de deriva"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].RottenWood.Name
     {
         en = "Rotten Wood"
-        es = ""
+        es = "Madera podrida"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].RawWood.Name
     {
@@ -21888,22 +21888,22 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].Hardwood.Name
     {
         en = "Hardwood"
-        es = ""
+        es = "Madera dura"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].Heartwood.Name
     {
         en = "Schrat Wood"
-        es = ""
+        es = "Madera de schrat"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendWoodcutting].PetrifiedWood.Name
     {
         en = "Petrified Wood"
-        es = ""
+        es = "Madera petrificada"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Sandstone.Name
     {
         en = "Sandstone"
-        es = ""
+        es = "Arenisca"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Slate.Name
     {
@@ -21915,44 +21915,44 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Granite.Name
     {
         en = "Granite"
-        es = ""
+        es = "Granito"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Peat.Name
     {
         en = "Peat"
-        es = ""
+        es = "Turba"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Coal.Name
     {
         en = "Coal"
-        es = ""
+        es = "Carbón"
     }
     // en = "Salt"
     // en base_es
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].CopperOre.Name
     {
         en = "Copper Ore"
-        es = ""
+        es = "Mineral de cobre"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].BogIron.Name
     {
         en = "Bog Iron"
-        es = ""
+        es = "Hierro de pantano"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].IronOre.Name
     {
         en = "Iron Ore"
-        es = ""
+        es = "Mineral de hierro"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].SilverOre.Name
     {
         en = "Silver Ore"
-        es = ""
+        es = "Mineral de plata"
     }
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].GoldOre.Name
     {
         en = "Gold Ore"
-        es = ""
+        es = "Mineral de oro"
     }
     // en = "Gemstones"
     // en base_es
@@ -22197,7 +22197,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Name
     {
         en = "Arrogant"
-        es = ""
+        es = "Arrogante"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Description
     {
@@ -22284,7 +22284,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Name
     {
         en = "Bureaucratic"
-        es = ""
+        es = "Burocrático"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Description
     {
@@ -22354,7 +22354,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Name
     {
         en = "Collector"
-        es = ""
+        es = "Coleccionista"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Description
     {
@@ -22431,7 +22431,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Name
     {
         en = "Cosmopolitan"
-        es = ""
+        es = "Cosmopolita"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Description
     {
@@ -22472,7 +22472,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Name
     {
         en = "Courageous"
-        es = ""
+        es = "Valeroso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Description
     {
@@ -22583,7 +22583,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Name
     {
         en = "Cultured"
-        es = ""
+        es = "Culto"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Description
     {
@@ -22617,7 +22617,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Name
     {
         en = "Cursed"
-        es = ""
+        es = "Maldito"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Description
     {
@@ -22654,7 +22654,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Name
     {
         en = "Decadent"
-        es = ""
+        es = "Decadente"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Description
     {
@@ -22691,7 +22691,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Name
     {
         en = "Destitute"
-        es = ""
+        es = "Arruinado"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Description
     {
@@ -22725,7 +22725,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Name
     {
         en = "Diplomatic"
-        es = ""
+        es = "Diplomático"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Description
     {
@@ -22759,7 +22759,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Name
     {
         en = "Distrustful"
-        es = ""
+        es = "Desconfiado"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Description
     {
@@ -22804,7 +22804,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Name
     {
         en = "Generous"
-        es = ""
+        es = "Generoso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Description
     {
@@ -22887,7 +22887,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Name
     {
         en = "Inbred"
-        es = ""
+        es = "Endogámico"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Description
     {
@@ -22922,7 +22922,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Name
     {
         en = "Industrious"
-        es = ""
+        es = "Laborioso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Description
     {
@@ -22989,7 +22989,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Name
     {
         en = "Man of the People"
-        es = ""
+        es = "Hombre del pueblo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Description
     {
@@ -23034,7 +23034,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Name
     {
         en = "Marauder"
-        es = ""
+        es = "Merodeador"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Description
     {
@@ -23125,7 +23125,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Name
     {
         en = "Mercantile"
-        es = ""
+        es = "Mercantil"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Description
     {
@@ -23162,7 +23162,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Name
     {
         en = "Merciful"
-        es = ""
+        es = "Misericordioso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Description
     {
@@ -23197,7 +23197,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Name
     {
         en = "Mystical"
-        es = ""
+        es = "Místico"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Description
     {
@@ -23275,7 +23275,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Name
     {
         en = "Parsimonious"
-        es = ""
+        es = "Parsimonioso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Description
     {
@@ -23309,7 +23309,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Name
     {
         en = "Peaceful"
-        es = ""
+        es = "Pacífico"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Description
     {
@@ -23343,7 +23343,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Name
     {
         en = "Pious"
-        es = ""
+        es = "Piadoso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Description
     {
@@ -23413,7 +23413,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Name
     {
         en = "Prosperous"
-        es = ""
+        es = "Próspero"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Description
     {
@@ -23450,7 +23450,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Name
     {
         en = "Ruthless"
-        es = ""
+        es = "Desalmado"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Description
     {
@@ -23495,7 +23495,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Name
     {
         en = "Schemer"
-        es = ""
+        es = "Intrigante"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Description
     {
@@ -23549,7 +23549,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Name
     {
         en = "Scholarly"
-        es = ""
+        es = "Estudioso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Description
     {
@@ -23586,7 +23586,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Name
     {
         en = "Sheriff"
-        es = ""
+        es = "Alguacil"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Description
     {
@@ -23633,7 +23633,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Name
     {
         en = "Spiteful"
-        es = ""
+        es = "Rencoroso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Description
     {
@@ -23703,7 +23703,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Name
     {
         en = "Stewardly"
-        es = ""
+        es = "Administrador"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Description
     {
@@ -23743,7 +23743,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Name
     {
         en = "Traditionalist"
-        es = ""
+        es = "Tradicionalista"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Description
     {
@@ -23775,7 +23775,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Name
     {
         en = "Tyrant"
-        es = ""
+        es = "Tirano"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Description
     {
@@ -23827,7 +23827,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Name
     {
         en = "Unstable"
-        es = ""
+        es = "Inestable"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Description
     {
@@ -23861,7 +23861,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Name
     {
         en = "Vigilant"
-        es = ""
+        es = "Vigilante"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Description
     {
@@ -23897,7 +23897,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Name
     {
         en = "Visionary"
-        es = ""
+        es = "Visionario"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Description
     {
@@ -23952,7 +23952,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Warmonger].Name
     {
         en = "Warmonger"
-        es = ""
+        es = "Belicista"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Warmonger].Description
     {
@@ -23978,7 +23978,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Wise].Name
     {
         en = "Wise"
-        es = ""
+        es = "Sabio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Wise].Description
     {
@@ -24381,7 +24381,7 @@ local pairs = [
     // context: ::Const.Perks.ArcherCommandTree.Name
     {
         en = "Archer Command"
-        es = ""
+        es = "Mando de arqueros"
     }
     // context: ::Const.Perks.ArcherCommandTree.Descriptions
     {
@@ -40037,7 +40037,7 @@ local pairs = [
     // context: ::Const.World.Spawn.Witchhunters.Name
     {
         en = "Witchhunters"
-        es = ""
+        es = "Cazadores de brujas"
     }
     // FILE: mod_legends\hooks\config\spawnlist_master.nut
     // en = "Caravan"
@@ -58402,7 +58402,7 @@ local pairs = [
     // context: send_beast_roamers_action.o.create.beasts.Name
     {
         en = "Frost Unholds"
-        es = ""
+        es = "Troles de escarcha"
     }
     // context: send_beast_roamers_action.o.create.beasts.Description
     {
@@ -58412,7 +58412,7 @@ local pairs = [
     // context: send_beast_roamers_action.o.create.beasts.Name
     {
         en = "Bog Unholds"
-        es = ""
+        es = "Troles de pantano"
     }
     // context: send_beast_roamers_action.o.create.beasts.Description
     {
@@ -58619,12 +58619,12 @@ local pairs = [
     // context: bandage_item.o.setAmmo.m.Name
     {
         en = "Bandage"
-        es = ""
+        es = "Venda"
     }
     // context: bandage_item.o.setAmmo.m.Name
     {
         en = "Bandage (Used)"
-        es = ""
+        es = "Venda (usada)"
     }
     // context: bandage_item.o.setAmmo.m.Description
     {
@@ -58679,7 +58679,7 @@ local pairs = [
     // context: poison_item.o.setAmmo.m.Name
     {
         en = "Goblin Poison (Used)"
-        es = ""
+        es = "Veneno Goblin (usado)"
     }
     // context: poison_item.o.setAmmo.m.Description
     {
@@ -58707,7 +58707,7 @@ local pairs = [
     // context: spider_poison_item.o.setAmmo.m.Name
     {
         en = "Poisoned Oil (Used)"
-        es = ""
+        es = "Aceite envenenado (usado)"
     }
     // context: spider_poison_item.o.setAmmo.m.Description
     {
@@ -71932,7 +71932,7 @@ local pairs = [
     // context: ::Const.World.Spawn.Crownlings.Name
     {
         en = "Crownlings"
-        es = ""
+        es = "Cuentacoronas"
     }
     // FILE: mod_legends\patch\offplus\events\events\offp_anatomist_vs_oathtaker_event.nut
     // context: offp_anatomist_vs_oathtaker_event.screen.start.Text
@@ -74788,7 +74788,7 @@ local pairs = [
     // context: legend_camp_legion_hunt_barbarians_contract.create.m.Name
     {
         en = "Hunt: Northmen"
-        es = ""
+        es = "Caza: norteños"
     }
     // context: legend_camp_legion_hunt_barbarians_contract.create.m.DescriptionTemplates
     {
@@ -75000,7 +75000,7 @@ local pairs = [
     // context: legend_camp_legion_siege_contract.::inherit().create.m.Name
     {
         en = "Siege"
-        es = ""
+        es = "Asedio"
     }
     // context: legend_camp_legion_siege_contract.::inherit().create.m.DescriptionTemplates
     {
@@ -75256,7 +75256,7 @@ local pairs = [
     // context: legend_camp_nomads_raid_caravan_contract.::inherit().create.m.Name
     {
         en = "Intercept City State Supplies"
-        es = ""
+        es = "Intercepta suministros de la ciudad estado"
     }
     // context: legend_camp_nomads_raid_caravan_contract.::inherit().create.m.DescriptionTemplates
     {
@@ -77537,7 +77537,7 @@ local pairs = [
     // context: legend_horn_plate_blueprint.create.m.PreviewCraftable.m.Name
     {
         en = "Kraken Horn Plate"
-        es = ""
+        es = "Placa de cuerno de Kraken"
     }
     // FILE: scripts\crafting\blueprints\legend_kite_shield_blueprint.nut
     // context: legend_kite_shield_blueprint.create.m.PreviewCraftable.m.Name
@@ -77591,7 +77591,7 @@ local pairs = [
     // context: legend_armored_hound_blueprint.create.m.PreviewComponents[0].Instance.m.Name
     {
         en = "Armored Warhound"
-        es = ""
+        es = "Mastín de guerra con armadura"
     }
     // FILE: scripts\crafting\legend_rune.nut
     // context: legend_rune.getRuneSigilTooltip
@@ -79738,7 +79738,7 @@ local pairs = [
     // context: kitchen_building.create.m.Name
     {
         en = "Kitchen"
-        es = ""
+        es = "Cocina"
     }
     // context: kitchen_building.getDescription
     {
@@ -81197,7 +81197,7 @@ local pairs = [
     // context: legend_beast_den_location.onSpawned.m.Name
     {
         en = "Beast Den"
-        es = ""
+        es = "Guarida de bestias"
     }
     // context: legend_beast_den_location.onSpawned.m.Description
     {
@@ -89799,7 +89799,7 @@ local pairs = [
     // context: legend_cat_item.onEquip.::Legends.Actives.grant()._skill.m.Name
     {
         en = "Unleash Cat"
-        es = ""
+        es = "Liberar gato"
     }
     // FILE: scripts\items\accessory\legend_catapult_item.nut
     // en = "Wardog Collar"
@@ -89946,7 +89946,7 @@ local pairs = [
     // context: legend_redback_poison_item.setAmmo.m.Name
     {
         en = "Redback Poison (Used)"
-        es = ""
+        es = "Veneno de lomo rojo (usado)"
     }
     // FILE: scripts\items\accessory\legend_sighthound_item.nut
     // context: legend_sighthound_item.create.m.Name
@@ -90998,7 +90998,7 @@ local pairs = [
     // context: legend_armor_pauldrons_kraken.create.m.Name
     {
         en = "Kraken Pauldrons"
-        es = ""
+        es = "Espaldares de Kraken"
     }
     // en = "These segments of horn plate are made from one of the hardest yet flexible materials nature has to offer. Worn over common armor, they can help to deflect incoming blows."
     // en base_es
@@ -92478,7 +92478,7 @@ local pairs = [
     // context: legend_helmet_demon_alp_crest.create.m.Name
     {
         en = "Demon Alp Crest"
-        es = ""
+        es = "Cresta de Alp demoníaco"
     }
     // context: legend_helmet_demon_alp_crest.create.m.Description
     {
@@ -92565,7 +92565,7 @@ local pairs = [
     // context: legend_helmet_mountain_horns.create.m.Name
     {
         en = "Mountain Horns"
-        es = ""
+        es = "Cuernos de montaña"
     }
     // context: legend_helmet_mountain_horns.create.m.Description
     {
@@ -92739,7 +92739,7 @@ local pairs = [
     // context: legend_basilisk_drone_potion_item.create.m.Name
     {
         en = "Elixir of Obsession"
-        es = ""
+        es = "Elixir de obsesión"
     }
     // context: legend_basilisk_drone_potion_item.create.m.Description
     {
@@ -92777,7 +92777,7 @@ local pairs = [
     // context: legend_conqueror_potion_item.create.m.Name
     {
         en = "Elixir of Greed"
-        es = ""
+        es = "Elixir de codicia"
     }
     // context: legend_conqueror_potion_item.create.m.Description
     {
@@ -92793,7 +92793,7 @@ local pairs = [
     // context: legend_demon_alp_potion_item.create.m.Name
     {
         en = "Draft of Paranoia"
-        es = ""
+        es = "Brebaje de paranoia"
     }
     // context: legend_demon_alp_potion_item.create.m.Description
     {
@@ -92809,7 +92809,7 @@ local pairs = [
     // context: legend_demon_hound_potion_item.create.m.Name
     {
         en = "Elixir of Vitality"
-        es = ""
+        es = "Elixir de vitalidad"
     }
     // context: legend_demon_hound_potion_item.create.m.Description
     {
@@ -92825,7 +92825,7 @@ local pairs = [
     // context: legend_fallen_betrayer_potion_item.create.m.Name
     {
         en = "Elixir of Guilt"
-        es = ""
+        es = "Elixir de culpa"
     }
     // context: legend_fallen_betrayer_potion_item.create.m.Description
     {
@@ -92841,7 +92841,7 @@ local pairs = [
     // context: legend_greenwood_schrat_potion_item.create.m.Name
     {
         en = "Draught of Tenacity"
-        es = ""
+        es = "Brebaje de tenacidad"
     }
     // context: legend_greenwood_schrat_potion_item.create.m.Description
     {
@@ -92857,7 +92857,7 @@ local pairs = [
     // context: legend_hexe_leader_potion_item.create.m.Name
     {
         en = "Ichor of Patience"
-        es = ""
+        es = "Icor de paciencia"
     }
     // context: legend_hexe_leader_potion_item.create.m.Description
     {
@@ -92870,7 +92870,7 @@ local pairs = [
     // context: legend_necrosavant_lord_potion_item.create.m.Name
     {
         en = "Potion of Elusiveness"
-        es = ""
+        es = "Poción de evasividad"
     }
     // context: legend_necrosavant_lord_potion_item.create.m.Description
     {
@@ -92886,7 +92886,7 @@ local pairs = [
     // context: legend_orc_behemoth_potion_item.create.m.Name
     {
         en = "Potion of Bloodflow"
-        es = ""
+        es = "Poción de flujo sanguíneo"
     }
     // context: legend_orc_behemoth_potion_item.create.m.Description
     {
@@ -92902,7 +92902,7 @@ local pairs = [
     // context: legend_orc_elite_potion_item.create.m.Name
     {
         en = "Juggernaut's Elixir"
-        es = ""
+        es = "Elixir del coloso"
     }
     // context: legend_orc_elite_potion_item.create.m.Description
     {
@@ -92918,7 +92918,7 @@ local pairs = [
     // context: legend_raging_hyena_potion_item.create.m.Name
     {
         en = "Elixir of Agility"
-        es = ""
+        es = "Elixir de agilidad"
     }
     // context: legend_raging_hyena_potion_item.create.m.Description
     {
@@ -92934,7 +92934,7 @@ local pairs = [
     // context: legend_redback_potion_item.create.m.Name
     {
         en = "Widow's Venom"
-        es = ""
+        es = "Veneno de la viuda"
     }
     // context: legend_redback_potion_item.create.m.Description
     {
@@ -92950,7 +92950,7 @@ local pairs = [
     // context: legend_rock_unhold_potion_item.create.m.Name
     {
         en = "Potion of Imperviousness"
-        es = ""
+        es = "Poción de impenetrabilidad"
     }
     // context: legend_rock_unhold_potion_item.create.m.Description
     {
@@ -92971,7 +92971,7 @@ local pairs = [
     // context: legend_skin_ghoul_potion_item.create.m.Name
     {
         en = "Elixir of Steel Dome"
-        es = ""
+        es = "Elixir de cráneo de acero"
     }
     // context: legend_skin_ghoul_potion_item.create.m.Description
     {
@@ -92998,7 +92998,7 @@ local pairs = [
     // context: legend_white_direwolf_potion_item.create.m.Name
     {
         en = "Draught of Grace"
-        es = ""
+        es = "Brebaje de gracia"
     }
     // context: legend_white_direwolf_potion_item.create.m.Description
     {
@@ -93126,7 +93126,7 @@ local pairs = [
     // context: legend_balanced_rucksack_item.create.m.Name
     {
         en = "Balanced Rucksack"
-        es = ""
+        es = "Mochila equilibrada"
     }
     // context: legend_balanced_rucksack_item.create.m.Description
     {
@@ -94507,7 +94507,7 @@ local pairs = [
     // context: legend_edible_moss_item.create.m.Name
     {
         en = "Edible Moss"
-        es = ""
+        es = "Musgo comestible"
     }
     // context: legend_edible_moss_item.create.m.Description
     {
@@ -94820,7 +94820,7 @@ local pairs = [
     // context: legend_yummy_sausages.create.m.Name
     {
         en = "Sausages"
-        es = ""
+        es = "Salchichas"
     }
     // context: legend_yummy_sausages.create.m.Description
     {
@@ -94881,7 +94881,7 @@ local pairs = [
     // context: legend_bronze_ingots_item.create.m.Name
     {
         en = "Bronze Ingots"
-        es = ""
+        es = "Lingotes de bronce"
     }
     // context: legend_bronze_ingots_item.create.m.Description
     {
@@ -95007,7 +95007,7 @@ local pairs = [
     // context: legend_resin_item.create.m.Name
     {
         en = "Resin"
-        es = ""
+        es = "Resina"
     }
     // context: legend_resin_item.create.m.Description
     {
@@ -95413,7 +95413,7 @@ local pairs = [
     // context: legend_barbdiche.create.m.Name
     {
         en = "Heavy Rusty Battleaxe"
-        es = ""
+        es = "Hacha de batalla oxidada pesada"
     }
     // context: legend_barbdiche.create.m.Description
     {
@@ -95469,7 +95469,7 @@ local pairs = [
     // context: legend_dilapidated_sling.create.m.Name
     {
         en = "Dilapidated Sling"
-        es = ""
+        es = "Honda desvencijada"
     }
     // context: legend_dilapidated_sling.create.m.Description
     {
@@ -96250,7 +96250,7 @@ local pairs = [
     // context: crafting_upgrade.create.m.Name
     {
         en = "Organized Inventory"
-        es = ""
+        es = "Inventario organizado"
     }
     // context: crafting_upgrade.create.m.Description
     {
@@ -96266,7 +96266,7 @@ local pairs = [
     // context: enchanter_upgrade.create.m.Name
     {
         en = "Enchanter's Abode"
-        es = ""
+        es = "Morada del encantador"
     }
     // context: enchanter_upgrade.create.m.Description
     {
@@ -96287,7 +96287,7 @@ local pairs = [
     // context: fletcher_upgrade.create.m.Name
     {
         en = "Ammunition Stores"
-        es = ""
+        es = "Reservas de munición"
     }
     // context: fletcher_upgrade.create.m.Description
     {
@@ -96303,7 +96303,7 @@ local pairs = [
     // context: gatherer_upgrade.create.m.Name
     {
         en = "Gatherer's Tools"
-        es = ""
+        es = "Herramientas del recolector"
     }
     // context: gatherer_upgrade.create.m.Description
     {
@@ -96329,7 +96329,7 @@ local pairs = [
     // context: healer_upgrade.create.m.Name
     {
         en = "Surgeon's Table"
-        es = ""
+        es = "Mesa del cirujano"
     }
     // context: healer_upgrade.create.m.Description
     {
@@ -96355,7 +96355,7 @@ local pairs = [
     // context: kitchen_upgrade.create.m.Name
     {
         en = "Cook's Cauldron"
-        es = ""
+        es = "Caldero del cocinero"
     }
     // context: kitchen_upgrade.create.m.Description
     {
@@ -96392,7 +96392,7 @@ local pairs = [
     // context: scout_upgrade.create.m.Name
     {
         en = "Mapping Stand"
-        es = ""
+        es = "Atril cartográfico"
     }
     // context: scout_upgrade.create.m.Description
     {
@@ -96434,7 +96434,7 @@ local pairs = [
     // context: workshop_upgrade.create.m.Name
     {
         en = "Salvage Racks"
-        es = ""
+        es = "Estantes de recuperación"
     }
     // context: workshop_upgrade.create.m.Description
     {
@@ -118385,17 +118385,17 @@ local pairs = [
     // context: actives_defs.LegendCull.Name
     {
         en = "Cull"
-        es = ""
+        es = "Sacrificar"
     }
     // context: actives_defs.LegendVolley.Name
     {
         en = "Volley"
-        es = ""
+        es = "Descarga"
     }
     // context: actives_defs.LegendRedbackSpiderBite.Name
     {
         en = "Redback Spider Bite"
-        es = ""
+        es = "Mordida de araña de lomo rojo"
     }
     // context: actives_defs.LegendCheerOn.Name
     {
@@ -118405,37 +118405,37 @@ local pairs = [
     // context: actives_defs.LegendSlumber.Name
     {
         en = "Slumber"
-        es = ""
+        es = "Sopor"
     }
     // context: actives_defs.LegendExsanguinate.Name
     {
         en = "Exsanguinate"
-        es = ""
+        es = "Desangrar"
     }
     // context: actives_defs.LegendFlowingSlash.Name
     {
         en = "Flowing Slash"
-        es = ""
+        es = "Corte fluido"
     }
     // context: actives_defs.LegendCacophony.Name
     {
         en = "Cacophony"
-        es = ""
+        es = "Cacofonía"
     }
     // context: actives_defs.LegendGut.Name
     {
         en = "Gut"
-        es = ""
+        es = "Destripar"
     }
     // context: actives_defs.LegendParalyze.Name
     {
         en = "Paralyze"
-        es = ""
+        es = "Paralizar"
     }
     // context: actives_defs.LegendPiercingJavelin.Name
     {
         en = "Piercing Javelin"
-        es = ""
+        es = "Jabalina perforante"
     }
     // context: actives_defs.LegendIntoTheFray.Name
     {
@@ -118445,61 +118445,61 @@ local pairs = [
     // context: actives_defs.LegendWhiteWolfBite.Name
     {
         en = "White Wolf Bite"
-        es = ""
+        es = "Mordida de lobo blanco"
     }
     // context: actives_defs.LegendFullDraw.Name
     {
         en = "Full Draw"
-        es = ""
+        es = "Tensión máxima"
     }
     // context: actives_defs.LegendWarforkDisarm.Name
     {
         en = "Warfork Disarm"
-        es = ""
+        es = "Desarmar con horca de guerra"
     }
     // context: actives_defs.LegendDrainingTouch.Name
     {
         en = "Draining Touch"
-        es = ""
+        es = "Toque drenante"
     }
     // FILE: mod_legends\!!config\effects_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
     // context: effects_defs.LegendLightningReflexes.Name
     {
         en = "Lightning Reflexes"
-        es = ""
+        es = "Reflejos relámpago"
     }
     // context: effects_defs.LegendHorserider.Name
     {
         en = "Horserider"
-        es = ""
+        es = "Jinete"
     }
     // en = "Demon Hound Aura Source"  // oculto (m.IsHidden)
     // context: effects_defs.LegendForcefulSwings.Name
     {
         en = "Forceful Swings"
-        es = ""
+        es = "Golpes contundentes"
     }
     // context: effects_defs.LegendImmobilized.Name
     {
         en = "Immobilized"
-        es = ""
+        es = "Inmovilizado"
     }
     // en = "Bag Fatigue"  // el nombre lo pone el script del juego base
     // context: effects_defs.LegendCoordinatingVolleys.Name
     {
         en = "Coordinating Volleys"
-        es = ""
+        es = "Coordinando descargas"
     }
     // context: effects_defs.LegendWineTipsy.Name
     {
         en = "Wine Tipsy"
-        es = ""
+        es = "Alegre por el vino"
     }
     // context: effects_defs.LegendBracingForImpact.Name
     {
         en = "Bracing for Impact"
-        es = ""
+        es = "Preparándose para el impacto"
     }
     // en = "Named Block"  // oculto (m.IsHidden)
     // context: effects_defs.LegendCheeredOn.Name
@@ -118511,17 +118511,17 @@ local pairs = [
     // context: effects_defs.LegendHexeIchor.Name
     {
         en = "Hexe Ichor"
-        es = ""
+        es = "Icor de Hexe"
     }
     // context: effects_defs.LegendMeadWarmth.Name
     {
         en = "Mead Warmth"
-        es = ""
+        es = "Calidez del hidromiel"
     }
     // context: effects_defs.LegendValaTranceMalevolent.Name
     {
         en = "Vala Trance Malevolent"
-        es = ""
+        es = "Trance malévolo de la vala"
     }
     // en = "Named Warsong"  // oculto (m.IsHidden)
     // en = "Named Lifesong"  // oculto (m.IsHidden)
@@ -118540,17 +118540,17 @@ local pairs = [
     // context: perks_defs.LegendWideSwings.Name
     {
         en = "Wide Swings"
-        es = ""
+        es = "Golpes amplios"
     }
     // context: perks_defs.LegendHammerTheGap.Name
     {
         en = "Hammer the Gap"
-        es = ""
+        es = "Martillear la brecha"
     }
     // context: perks_defs.LegendNearDeathExperience.Name
     {
         en = "Near Death Experience"
-        es = ""
+        es = "Experiencia cercana a la muerte"
     }
     // context: perks_defs.LegendPummelIntoSubmission.Name
     {
@@ -118560,12 +118560,12 @@ local pairs = [
     // context: perks_defs.LegendPoisoner.Name
     {
         en = "Poisoner"
-        es = ""
+        es = "Envenenador"
     }
     // context: perks_defs.LegendUnburdened.Name
     {
         en = "Unburdened"
-        es = ""
+        es = "Libre de cargas"
     }
     // context: perks_defs.LegendMindOverBody.Name
     {
@@ -118575,12 +118575,12 @@ local pairs = [
     // context: perks_defs.LegendManipulative.Name
     {
         en = "Manipulative"
-        es = ""
+        es = "Manipulador"
     }
     // context: perks_defs.LegendDeflection.Name
     {
         en = "Deflection"
-        es = ""
+        es = "Desvío"
     }
     // FILE: mod_legends\!!config\backgrounds_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
@@ -118588,32 +118588,32 @@ local pairs = [
     // context: backgrounds_defs.LegendNightwatch.Name
     {
         en = "Nightwatch"
-        es = ""
+        es = "Guardia nocturno"
     }
     // context: backgrounds_defs.LegendHorseCourser.Name
     {
         en = "Horse Courser"
-        es = ""
+        es = "Corcel"
     }
     // context: backgrounds_defs.LegendReanimator.Name
     {
         en = "Reanimator"
-        es = ""
+        es = "Reanimador"
     }
     // context: backgrounds_defs.Crucified.Name
     {
         en = "Crucified"
-        es = ""
+        es = "Crucificado"
     }
     // context: backgrounds_defs.LegendHorseRouncey.Name
     {
         en = "Horse Rouncey"
-        es = ""
+        es = "Rocín"
     }
     // context: backgrounds_defs.LegendHorseDestrier.Name
     {
         en = "Horse Destrier"
-        es = ""
+        es = "Destrero"
     }
     // context: backgrounds_defs.MonkTurnedFlagellant.Name
     {
@@ -118623,239 +118623,239 @@ local pairs = [
     // context: backgrounds_defs.LegendHouseGuard.Name
     {
         en = "House Guard"
-        es = ""
+        es = "Guardia de la casa"
     }
     // FILE: mod_legends\!!config\professions_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
     // context: professions_defs.LegendProsthetics.Name
     {
         en = "Prosthetics"
-        es = ""
+        es = "Prótesis"
     }
     // context: professions_defs.LegendShadyDeals.Name
     {
         en = "Shady Deals"
-        es = ""
+        es = "Tratos turbios"
     }
     // context: professions_defs.LegendFieldSurgery.Name
     {
         en = "Field Surgery"
-        es = ""
+        es = "Cirugía de campaña"
     }
     // context: professions_defs.LegendFerretItOut.Name
     {
         en = "Ferret It Out"
-        es = ""
+        es = "Huronear"
     }
     // context: professions_defs.LegendPersonalSeal.Name
     {
         en = "Personal Seal"
-        es = ""
+        es = "Sello personal"
     }
     // context: professions_defs.LegendVulture.Name
     {
         en = "Vulture"
-        es = ""
+        es = "Buitre"
     }
     // context: professions_defs.LegendFoodPreservation.Name
     {
         en = "Food Preservation"
-        es = ""
+        es = "Conservación de alimentos"
     }
     // context: professions_defs.LegendEyeForTalent.Name
     {
         en = "Eye for Talent"
-        es = ""
+        es = "Ojo para el talento"
     }
     // context: professions_defs.LegendLayOfTheLand.Name
     {
         en = "Lay of the Land"
-        es = ""
+        es = "Reconocer el terreno"
     }
     // context: professions_defs.LegendHammerThemOut.Name
     {
         en = "Hammer Them Out"
-        es = ""
+        es = "A golpe de martillo"
     }
     // context: professions_defs.LegendAmmoScrounger.Name
     {
         en = "Ammo Scrounger"
-        es = ""
+        es = "Rapiñador de munición"
     }
     // context: professions_defs.LegendSizeThemUp.Name
     {
         en = "Size Them Up"
-        es = ""
+        es = "Tomarles la medida"
     }
     // context: professions_defs.LegendThrifty.Name
     {
         en = "Thrifty"
-        es = ""
+        es = "Ahorrador"
     }
     // context: professions_defs.LegendBraggart.Name
     {
         en = "Braggart"
-        es = ""
+        es = "Fanfarrón"
     }
     // context: professions_defs.LegendAncientKnowledge.Name
     {
         en = "Ancient Knowledge"
-        es = ""
+        es = "Saber antiguo"
     }
     // context: professions_defs.LegendTrophyCarving.Name
     {
         en = "Trophy Carving"
-        es = ""
+        es = "Tallado de trofeos"
     }
     // context: professions_defs.LegendAmusingOurselvesToDeath.Name
     {
         en = "Amusing Ourselves to Death"
-        es = ""
+        es = "Divertirse hasta morir"
     }
     // context: professions_defs.LegendRationing.Name
     {
         en = "Rationing"
-        es = ""
+        es = "Racionamiento"
     }
     // context: professions_defs.LegendBlackBook.Name
     {
         en = "Black Book"
-        es = ""
+        es = "Libro negro"
     }
     // context: professions_defs.LegendWhipThemIntoShape.Name
     {
         en = "Whip Them Into Shape"
-        es = ""
+        es = "Ponerlos en forma"
     }
     // context: professions_defs.LegendAlcoholPreparation.Name
     {
         en = "Alcohol Preparation"
-        es = ""
+        es = "Preparación de alcohol"
     }
     // context: professions_defs.LegendLeatherworking.Name
     {
         en = "Leatherworking"
-        es = ""
+        es = "Peletería"
     }
     // context: professions_defs.LegendSilverTongued.Name
     {
         en = "Silver Tongued"
-        es = ""
+        es = "Lengua de plata"
     }
     // context: professions_defs.LegendReserveBundles.Name
     {
         en = "Reserve Bundles"
-        es = ""
+        es = "Fardos de reserva"
     }
     // context: professions_defs.LegendTrailblazer.Name
     {
         en = "Trailblazer"
-        es = ""
+        es = "Abrecaminos"
     }
     // context: professions_defs.LegendSkinning.Name
     {
         en = "Skinning"
-        es = ""
+        es = "Desuello"
     }
     // context: professions_defs.LegendOnTheGrapevine.Name
     {
         en = "On the Grapevine"
-        es = ""
+        es = "De oídas"
     }
     // context: professions_defs.LegendButcherBarber.Name
     {
         en = "Butcher Barber"
-        es = ""
+        es = "Barbero carnicero"
     }
     // context: professions_defs.LegendSpotTheTells.Name
     {
         en = "Spot the Tells"
-        es = ""
+        es = "Detectar las señales"
     }
     // context: professions_defs.LegendDrillSergeant.Name
     {
         en = "Drill Sergeant"
-        es = ""
+        es = "Instructor"
     }
     // context: professions_defs.LegendHighwayman.Name
     {
         en = "Highwayman"
-        es = ""
+        es = "Salteador"
     }
     // context: professions_defs.LegendBalladeInTheMaking.Name
     {
         en = "Ballade in the Making"
-        es = ""
+        es = "Balada en ciernes"
     }
     // context: professions_defs.LegendGreasedPalms.Name
     {
         en = "Greased Palms"
-        es = ""
+        es = "Manos untadas"
     }
     // context: professions_defs.LegendCutToTheChase.Name
     {
         en = "Cut to the Chase"
-        es = ""
+        es = "Ir al grano"
     }
     // context: professions_defs.LegendMaterialist.Name
     {
         en = "Materialist"
-        es = ""
+        es = "Materialista"
     }
     // context: professions_defs.LegendPetardry.Name
     {
         en = "Petardry"
-        es = ""
+        es = "Artificiería"
     }
     // context: professions_defs.LegendMetalworking.Name
     {
         en = "Metalworking"
-        es = ""
+        es = "Metalistería"
     }
     // context: professions_defs.LegendNegotiator.Name
     {
         en = "Negotiator"
-        es = ""
+        es = "Negociante"
     }
     // context: professions_defs.LegendDiplomacy.Name
     {
         en = "Diplomacy"
-        es = ""
+        es = "Diplomacia"
     }
     // context: professions_defs.LegendCarouser.Name
     {
         en = "Carouser"
-        es = ""
+        es = "Juerguista"
     }
     // context: professions_defs.LegendCharlatan.Name
     {
         en = "Charlatan"
-        es = ""
+        es = "Charlatán"
     }
     // context: professions_defs.LegendCartographer.Name
     {
         en = "Cartographer"
-        es = ""
+        es = "Cartógrafo"
     }
     // context: professions_defs.LegendTradesman.Name
     {
         en = "Tradesman"
-        es = ""
+        es = "Comerciante"
     }
     // context: professions_defs.LegendFriendsInRightPlaces.Name
     {
         en = "Friends in Right Places"
-        es = ""
+        es = "Amigos bien situados"
     }
     // context: professions_defs.LegendTailoring.Name
     {
         en = "Tailoring"
-        es = ""
+        es = "Sastrería"
     }
     // context: professions_defs.LegendBandageBales.Name
     {
         en = "Bandage Bales"
-        es = ""
+        es = "Fardos de vendas"
     }
     // FILE: mod_legends\!!config\trait_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
