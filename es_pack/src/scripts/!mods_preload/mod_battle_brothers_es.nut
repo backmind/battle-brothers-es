@@ -28,6 +28,8 @@ mod.require("mod_rosetta >= 0.5.0");
 // MSU exige semver puro en la etiqueta: 1.2.3, nunca v1.2.3.
 mod.queue(">mod_msu", function () {
     if (!::Hooks.hasMod("mod_msu")) return;
+    // Los avisos de la ventana de MSU (los de mods incompatibles de Legends 20).
+    ::include("mod_battle_brothers_es/msu_avisos");
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/msu_es.js");
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/portada_es.js");
     local msu = ::MSU.Class.Mod(def.ID, def.Version, def.Name);

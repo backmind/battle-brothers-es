@@ -1445,6 +1445,44 @@ def test_sonda_de_los_nombres_con_titulo(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
+    """Corre sq_probe_msu_avisos.nut con el runtime real de Rosetta, los pares
+    que irían al zip y el compat.nut real de Legends 20: los avisos de mods
+    incompatibles de la ventana de MSU salen en castellano, también con la
+    frase de recambio detrás, aunque se manden antes de instalar el enganche.
+    Necesita la fuente de Legends 20, un intérprete Squirrel y stdlib."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    legends = REPO / "es_pack" / "legends" / "fuente"
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    if not (legends / "mod_legends" / "compat.nut").is_file():
+        pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.insert(1, IDS)
+    packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), LEGENDS_DIR=str(legends),
+               SONDA_PACKS=";".join(str(p) for p in packs))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_msu_avisos.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
     """Corre sq_probe_legends_textos.nut con el runtime real de Rosetta, los pares
     que irían al zip y el código real de Legends: las descripciones de ventajas y

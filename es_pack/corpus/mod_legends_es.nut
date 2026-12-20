@@ -19588,6 +19588,30 @@ local pairs = [
         en = "<mod:str> is integrated into Legends, please remove it."
         es = "<mod> está integrado en Legends; quítalo, por favor."
     }
+    // Los trozos del aviso entre "<br>", para cuando Legends pega detrás la frase
+    // de recambio y el aviso entero ya no casa: msu_avisos.nut los traduce uno a uno.
+    {
+        en = "is NOT compatible and will crash your game."
+        es = "NO es compatible y hará que el juego falle."
+    }
+    {
+        en = "is compatible but might cause weird issues, use at your own risk."
+        es = "es compatible, pero puede causar problemas extraños; úsalo bajo tu propio riesgo."
+    }
+    {
+        en = "However, your version is newer than one we confirmed not working, it might work, but there's no guarantee."
+        es = "Sin embargo, tu versión es más reciente que la que confirmamos que no funciona; puede que funcione, pero no hay garantía."
+    }
+    {
+        mode = "pattern"
+        en = "is NOT compatible, but has patch <patch:str>"
+        es = "NO es compatible, pero tiene el parche <patch>"
+    }
+    {
+        mode = "pattern"
+        en = "is NOT compatible, but has different version(s) that might work, check <versions:str>"
+        es = "NO es compatible, pero tiene otras versiones que podrían funcionar; consulta <versions>"
+    }
     // FILE: mod_legends\compat_defs.nut
     // context: ::Legends.Compat.HardIncompat.add()
     {
@@ -19632,7 +19656,7 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends speed options instead"
-        es = ""
+        es = "Usa en su lugar las opciones de velocidad de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
