@@ -55,3 +55,17 @@ if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
 dofile(::SQ_STDLIB + "scripts/config/!stdlib.nut", true);
 dofile(::SQ_VENDOR + "mocks.nut", true);
 dofile(::SQ_VENDOR + "scripts/!mods_preload/!rosetta.nut", true);
+
+// Desde la 0.6.0, Rosetta deja pendientes los pares de un mod que Modern Hooks
+// aún no ha registrado y los carga desde su cola (addPending), que los mocks no
+// ejecutan. Las sondas cargan los packs como si eso ya hubiera pasado: la cola
+// cerrada y todo mod cuyos pares llegan, registrado (con versión 0.0.0, para
+// que Rosetta no avise de que el instalado es más nuevo que los pares). Lo que
+// el juego hace de verdad en ese orden lo comprueba sq_probe_preload.nut.
+if ("pending" in ::Rosetta) {
+    ::Rosetta.pending = null;
+    ::Hooks.hasMod = function ( _id ) {
+        if (!(_id in ::Hooks.Mods)) ::Hooks.register(_id, "0.0.0", _id);
+        return true;
+    };
+}

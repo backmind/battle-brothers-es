@@ -48,9 +48,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "es_pack" / "tools"))
 
-# La ruta dentro del repo de Suor, que es la que vale para --ref; en este
+# Las rutas dentro del repo de Suor, que son las que valen para --ref; en este
 # repo la copia de trabajo vive en vendor/rosetta con la misma estructura.
+# Desde la 0.6.0 el núcleo (subRes y las funciones fijadas) vive en
+# rosetta/core.nut y !rosetta.nut solo declara la versión e incluye el resto;
+# hasta la 0.5.x todo estaba en !rosetta.nut. Se leen los dos y se juntan.
 RUNTIME_REL = "scripts/!mods_preload/!rosetta.nut"
+CORE_REL = "rosetta/core.nut"
 VENDOR = REPO / "vendor" / "rosetta"
 
 # Cuerpos de función fijados, con el ref del que se tomaron y qué nos importa de
@@ -67,7 +71,7 @@ PINES = {
         "define qué es una captura en el lado en. classify() da por supuesto "
         "que la forma es <nombre:tipo> y nada más."),
     "parseReplacement": (
-        "ce06a7fec757bbc2",
+        "a037a4f73e9a560f",
         "define qué es una captura en el lado traducido, donde el tipo es "
         "opcional (<nombre> o <nombre:flag>)."),
     "translate": (
@@ -77,34 +81,47 @@ PINES = {
         "depende del texto durante una llamada. Si upstream añade memoria "
         "propia o cambia la firma, el envoltorio sobra o pierde argumentos."),
 }
-PIN_REF = "dde98e9"
+PIN_REF = "46c38ea"
 """Ref de upstream del que salieron los hashes de PINES. En la adopción de la
 0.5.0 (dde98e9) ninguno de los tres contratos se movió: el cambio del runtime
 fue la regex de :val (separador de miles), que no toca ni los nombres de sub
-ni validateRule, así que los hashes se conservan y solo sube la referencia."""
+ni validateRule, así que los hashes se conservan y solo sube la referencia.
+En la de la 0.6.0 (46c38ea) solo se movió parseReplacement (da708b9): la regex
+de la parte traducida ya no captura el flag aparte, se trocea por ":" para que
+no vuelva "" en vez de null cuando falta. La forma sigue siendo <nombre> o
+<nombre:flag>, así que classify() no cambia."""
 
-VERSION_ESPERADA = "0.5.0"
-"""La que el pack exige en su cabecera. Un runtime más nuevo no rompe nada; que
-el runtime declare MENOS que esto sí, porque el pack no cargaría."""
+VERSION_ESPERADA = "0.6.0"
+"""La versión adoptada: la vendorizada, contra la que se han leído los pines. El
+pack sigue exigiendo 0.5.0 en su cabecera y funciona con las dos (desde la 0.6.0
+los pares de base_es se cargan en la cola de Rosetta, y el preload espera a
+ella). Un runtime más nuevo que esto pide revisar qué trae."""
 
 
 def lee_runtime(origen=None, ref=None):
-    """El texto del runtime, del árbol de trabajo o de una rama."""
+    """El texto del runtime, del árbol de trabajo o de una rama: !rosetta.nut
+    más rosetta/core.nut si existe (0.6.0 en adelante)."""
     if ref:
-        try:
-            return subprocess.run(
-                ["git", "-C", str(REPO), "show", f"{ref}:{RUNTIME_REL}"],
-                capture_output=True, text=True, check=True,
-                encoding="utf-8").stdout, f"{ref}:{RUNTIME_REL}"
-        except subprocess.CalledProcessError as e:
-            raise SystemExit("no puedo leer %s en %s: %s"
-                             % (RUNTIME_REL, ref, e.stderr.strip()))
+        def git_show(rel):
+            r = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{rel}"],
+                               capture_output=True, text=True, encoding="utf-8")
+            return r.stdout if r.returncode == 0 else None
+        principal = git_show(RUNTIME_REL)
+        if principal is None:
+            raise SystemExit("no puedo leer %s en %s" % (RUNTIME_REL, ref))
+        nucleo = git_show(CORE_REL)
+        return principal + ("\n" + nucleo if nucleo else ""), f"{ref}:{RUNTIME_REL}"
     ruta = Path(origen) if origen else VENDOR / RUNTIME_REL
     if not ruta.is_file():
         raise SystemExit(
             "no encuentro el runtime en %s. Pásame la ruta al !rosetta.nut, o "
             "--ref <rama> si está en una rama de este repositorio." % ruta)
-    return ruta.read_text(encoding="utf-8", errors="replace"), str(ruta)
+    texto = ruta.read_text(encoding="utf-8", errors="replace")
+    # El núcleo va junto al !rosetta.nut, dos carpetas por encima.
+    nucleo = ruta.parent.parent.parent / CORE_REL
+    if nucleo.is_file():
+        texto += "\n" + nucleo.read_text(encoding="utf-8", errors="replace")
+    return texto, str(ruta)
 
 
 def subs_del_runtime(texto):
@@ -187,9 +204,10 @@ def revisa(texto):
         avisos.append(("VERSION", "Version", "no la encuentro en el runtime"))
     elif v != VERSION_ESPERADA:
         avisos.append(("VERSION", "Version",
-                       "el runtime declara %s y el pack exige %s en su "
-                       "cabecera. Si es mayor, no rompe nada y toca revisar "
-                       "qué trae la versión; si es menor, el pack no cargaría."
+                       "el runtime declara %s y la versión adoptada es %s. "
+                       "Si es mayor, toca revisar qué trae y adoptarla; si es "
+                       "menor que la 0.5.0 que exige la cabecera, el pack no "
+                       "cargaría."
                        % (v, VERSION_ESPERADA)))
     return avisos
 

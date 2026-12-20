@@ -21,8 +21,11 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version)
     < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
+// El id es el del juego base registrado en Modern Hooks: desde el commit
+// b281095 de Rosetta (posterior a la 0.5.1) los pares de un mod.id no instalado
+// no se cargan, y un id inventado se descartaría entero.
 local rosetta = {
-    mod = {id = "vanilla-ids", version = "1.5.2.3"}
+    mod = {id = "vanilla", version = "1.5.2.3"}
     author = "comunidad hispana de Battle Brothers"
     lang = "es"
 }
