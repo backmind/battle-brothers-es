@@ -140,14 +140,16 @@ const dialogo = () =>
 // --- Contexto con los JS de Legends y después legends_es.js ---------------
 const contexto = {
 	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
-	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } }
+	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
+	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } }
 };
 contexto.window = contexto;
 vm.createContext(contexto);
 const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { filename: _f });
 [
 	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
-	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js'
+	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
+	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
@@ -172,6 +174,33 @@ console.log('=== barra del mapa: el día ===');
 	const m = nuevo('WorldScreenTopbarDayTimeModule', { mDayTimeText: $('<div/>'), mDayTimeImage: $('<div/>') });
 	m.onTimeInformation(null, { day: 12, time: 'Mediodía', degree: 90 });
 	comprueba('día y hora', m.mDayTimeText.html(), 'Día 12<br/>Mediodía');
+}
+
+console.log('=== ficha: pestañas del panel derecho ===');
+{
+	const puntos = { ventajas: 0, profesiones: 0 };
+	const pestana = (_t) => $('<div class="l-button"/>').createTabTextButton(_t);
+	const m = nuevo('CharacterScreenRightPanelHeaderModule', {
+		mSwitchToInventoryButton: pestana('Stash'),
+		mSwitchToPerksButton: pestana('Perks'),
+		mSwitchToProfessionsButton: pestana('Professions'),
+		mDataSource: { getBrotherPerkPoints: () => puntos.ventajas, getBrotherProfessionPoints: () => puntos.profesiones }
+	});
+	const texto = (_b) => m[_b].findButtonText().html();
+	comprueba('al crearla: alijo', texto('mSwitchToInventoryButton'), 'Alijo');
+	comprueba('al crearla: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones');
+	m.updateButtonsByBrother({});
+	comprueba('sin puntos: ventajas', texto('mSwitchToPerksButton'), 'Ventajas');
+	comprueba('sin puntos: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones');
+	puntos.ventajas = 2; puntos.profesiones = 1;
+	m.updateButtonsByBrother({});
+	comprueba('con puntos: ventajas', texto('mSwitchToPerksButton'), 'Ventajas (<span class="font-bold font-color-positive-value">2</span>)');
+	comprueba('con puntos: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones (<span class="font-bold font-color-positive-value">1</span>)');
+	const modo = contexto.CharacterScreenDatasourceIdentifier.InventoryMode;
+	m.updateButtonsByInventoryMode(modo.Stash);
+	comprueba('modo alijo', texto('mSwitchToInventoryButton'), 'Alijo');
+	m.updateButtonsByInventoryMode(modo.Ground);
+	comprueba('modo suelo (combate)', texto('mSwitchToInventoryButton'), 'Suelo');
 }
 
 console.log('FALLOS: ' + fallos);

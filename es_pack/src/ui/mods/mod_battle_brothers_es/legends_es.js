@@ -534,7 +534,9 @@
 		'Perks': 'Ventajas',
 		'Notice': 'Aviso',
 		'Stash Size Changed': 'Cambio de tamaño del inventario',
-		'Change Formation Name': 'Cambiar nombre de la formación'
+		'Change Formation Name': 'Cambiar nombre de la formación',
+		'Stash': 'Alijo',
+		'Professions': 'Profesiones'
 	};
 	['createTextButton', 'createTabTextButton', 'changeButtonText', 'createPopupDialog'].forEach(function (_nombre)
 	{
@@ -547,6 +549,34 @@
 			return original.apply(this, args);
 		};
 	});
+
+	// Pestañas del panel derecho de la ficha (Legends 20 trae su copia del
+	// módulo). updateButtonsByBrother y updateButtonsByInventoryMode reescriben
+	// su texto con .html() en cada selección de hermano y en cada cambio de modo
+	// de inventario: «Perks (<span>2</span>)», «Ground»... Se traducen después,
+	// conservando el <span> con los puntos.
+	var pestanas = { 'Stash': 'Alijo', 'Ground': 'Suelo', 'Perks': 'Ventajas', 'Professions': 'Profesiones' };
+	var traducePestana = function (_boton)
+	{
+		if (!_boton) return;
+		var texto = _boton.findButtonText();
+		var html = texto.html();
+		var conPuntos = /^(Perks|Professions)( \(.*\))$/.exec(html);
+		if (conPuntos) texto.html(pestanas[conPuntos[1]] + conPuntos[2]);
+		else if (propio(pestanas, html)) texto.html(pestanas[html]);
+	};
+	if (typeof CharacterScreenRightPanelHeaderModule !== 'undefined')
+	{
+		envuelve(CharacterScreenRightPanelHeaderModule.prototype, 'updateButtonsByBrother', function ()
+		{
+			traducePestana(this.mSwitchToPerksButton);
+			traducePestana(this.mSwitchToProfessionsButton);
+		});
+		envuelve(CharacterScreenRightPanelHeaderModule.prototype, 'updateButtonsByInventoryMode', function ()
+		{
+			traducePestana(this.mSwitchToInventoryButton);
+		});
+	}
 
 	// Barbero: los rótulos de cada control llegan como primer argumento.
 	if (typeof WorldTownScreenBarberDialogModule !== 'undefined')
