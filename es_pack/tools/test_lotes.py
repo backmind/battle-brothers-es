@@ -201,10 +201,14 @@ def test_sobre_corpus_conserva_lo_traducido_y_marca_lo_cambiado():
     assert "Lasts <::Math.max(1, this.m.Turns)> turns" not in b
     # Marcado interno: sigue marcado, no vuelve como pendiente.
     assert '    // en = "Nest1"  // identificador de pantalla\n' in texto and "Nest1" not in b
-    # Texto cambiado: pendiente, con la versión vieja delante del par.
-    assert b[LARGO_NUEVO].es == "" and LARGO_VIEJO not in b
+    # Texto cambiado: pendiente, con la versión vieja delante del par; el par
+    # viejo sigue justo detrás, por si su texto aún sale en partida.
+    assert b[LARGO_NUEVO].es == ""
     assert b[LARGO_NUEVO].antes == "    // antes: en=%s es=%s" % (
         lotes.literal(LARGO_VIEJO), lotes.literal("El viejo caballero alza su espada y jura defender la aldea hasta el alba."))
+    orden = [x.en for x in bloques(texto)]
+    assert orden[orden.index(LARGO_NUEVO) + 1] == LARGO_VIEJO
+    assert b[LARGO_VIEJO].es.startswith("El viejo caballero")
     assert b["Brand new line"].es == "" and b["Brand new line"].antes is None
     # Desaparecido de la fuente: se conserva en su fichero (Legends 20 genera
     # nombres en ejecución que ya no están como literal).
@@ -238,6 +242,36 @@ def test_sobre_corpus_marca_la_pista_que_ya_cubre_un_patron():
             in texto)
     assert cuenta["cubiertos"] == 1 and b["Lasts <n:int> turns"].es == "Dura <n> turnos"
     assert duplicados(texto) == []
+
+
+def test_sobre_corpus_la_pista_antes_no_se_lleva_el_par_viejo():
+    # El corpus viejo amplió a mano el fragmento crudo " feels ready for a
+    # fight" a un patrón con el nombre, y la versión nueva vuelve a dar el
+    # fragmento. Es la pista `antes` del fragmento, pero el patrón sigue
+    # haciendo falta en partida (Legends 20, tienda de entrenamiento).
+    viejo = VIEJO.replace('''    {
+        en = "Horse Kick"''', '''    // context: a.m.Descriptors.A
+    {
+        mode = "pattern"
+        en = "<name:str> feels ready for a fight"
+        es = "<name> se siente a punto para pelear"
+    }
+    {
+        en = "Horse Kick"''')
+    nuevo = NUEVO.replace('''    // en = "Ahora en el base"''', '''    // context: a.m.Descriptors.A
+    {
+        en = " feels ready for a fight"
+        es = ""
+    }
+    // en = "Ahora en el base"''')
+    texto, cuenta = lotes.sobre_corpus(nuevo, viejo, {"Ahora en el base"})
+    b = {x.en: x for x in bloques(texto)}
+    assert b[" feels ready for a fight"].es == ""
+    assert b[" feels ready for a fight"].antes.startswith('    // antes: en="<name:str> feels ready for a fight"')
+    assert b["<name:str> feels ready for a fight"].es == "<name> se siente a punto para pelear"
+    assert "    // context: a.m.Descriptors.A\n    {\n        mode = \"pattern\"\n        en = \"<name:str>" in texto
+    assert duplicados(texto) == []
+    assert cuenta["cambiados"] == 2 and cuenta["conservados"] == 2
 
 
 def test_fusionar_quita_la_pista_antes(tmp_path, monkeypatch):

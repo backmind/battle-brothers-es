@@ -870,8 +870,9 @@ def sobre_corpus(nuevo, viejo, base):
     que trae el mismo código del extractor (una pista ya convertida en patrón)
     o el patrón cuyo texto solo difiere en los huecos (cambió el código de la
     pista, no el texto). Lo que queda pendiente y se parece a un par viejo de
-    su fichero o contexto lleva delante `// antes:` con ese par, que sale del
-    corpus. Los pares viejos sin pareja se conservan al final de su fichero:
+    su fichero o contexto lleva delante `// antes:` con ese par, que sigue
+    justo detrás: a veces es el mismo texto ampliado a mano a un patrón que aún
+    hace falta. Los pares viejos sin pareja se conservan al final de su fichero:
     Legends 20 genera en ejecución nombres que ya no están como literal.
     Fuera quedan los que ahora traduce el base, los pendientes y los marcados
     que la fuente ya no tiene. Devuelve el texto y un Counter con las cuentas.
@@ -954,8 +955,11 @@ def sobre_corpus(nuevo, viejo, base):
             cuenta["nuevos"] += 1
         else:
             usadas.add(mejor)
-            antes[b.inicio] = "%sen=%s es=%s" % (ANTES, literal(viejas[mejor].en), literal(viejas[mejor].es))
+            antes[b.inicio] = mejor
             cuenta["cambiados"] += 1
+
+    def entera(p):
+        return p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas
 
     def conservadas(file):
         res = []
@@ -971,7 +975,7 @@ def sobre_corpus(nuevo, viejo, base):
                 cuenta["pendientes_fuera"] += 1
             else:
                 cuenta["conservados"] += 1
-                res += p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas
+                res += entera(p)
         return res
 
     lineas = nuevo.split("\n")
@@ -993,8 +997,11 @@ def sobre_corpus(nuevo, viejo, base):
                 salida += p.previas + p.lineas
             elif i in cubiertas:
                 salida.append(cubiertas[i])
+            elif i in antes:
+                p = viejas[antes[i]]
+                salida += ["%sen=%s es=%s" % (ANTES, literal(p.en), literal(p.es))] + b.texto.split("\n") + entera(p)
             else:
-                salida += ([antes[i]] if i in antes else []) + b.texto.split("\n")
+                salida += b.texto.split("\n")
             i = b.fin
         else:
             salida.append(linea)
