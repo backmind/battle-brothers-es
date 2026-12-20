@@ -469,9 +469,12 @@ local trHTML = function (_s) {
     }
     return ret;
 }
-mod.hook("scripts/entity/world/camp/buildings/hunter_building", function (q) {
-    q.getInfo = @(__original) function () { return __original().map(trHTML); }
-})
+// Legends 20 quitó el campamento de caza y pasó sus líneas (bioma, nivel de
+// caza, presas) al edificio de recolección.
+foreach (edificio in ["hunter_building", "gatherer_building"])
+    mod.hook("scripts/entity/world/camp/buildings/" + edificio, function (q) {
+        q.getInfo = @(__original) function () { return __original().map(trHTML); }
+    })
 // Legends reescribe entera queryRosterInformation de la sala de entrenamiento
 // (mods_hookExactClass, con Title y SubTitle en inglés), y el barbero y el
 // taxidermista ponen su SubTitle en inglés tras el original. Un

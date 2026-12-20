@@ -578,6 +578,24 @@ foreach (caso in [
         "<u>Recolectable</u>",
     ]) comprueba("campamento de caza, línea " + i, info[i], esperado);
 
+    // Legends 20: las mismas líneas salen del edificio de recolección.
+    local g = {};
+    g.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/entity/world/camp/buildings/gatherer_building"](g);
+    local rojo20 = "<span style=\"color:%negative%; display: inline-block; padding-left: 2rem;\">";
+    local info20 = g.getInfo(@() [
+        "Hunting Tier: 2",
+        "Current biome: <span style=\"color:#1e468f;\">on the plains</span>",
+        rojo20 + "Requires Hunting Tier 3</span>",
+        "No resources available in this location.",
+    ])();
+    foreach (i, esperado in [
+        "Nivel de caza: 2",
+        "Bioma actual: <span style=\"color:#1e468f;\">en las llanuras</span>",
+        rojo20 + "Requiere nivel de caza 3</span>",
+        "No hay recursos disponibles en este lugar.",
+    ]) comprueba("recolección (Legends 20), línea " + i, info20[i], esperado);
+
     local bloque = @(_a, _b) "<div style='display: block;'><span style='font-size: 18px;'>" + _a + "</span><br><span style='color:#135213;'>" + _b + "</span></div>";
     local o = {queryRosterInformation = @() {Title = "Training Hall", SubTitle = "Have your men train for combat and learn from veterans",
         Roster = [{Training = [{name = bloque("Merciless Regimen", "Current: Iron Lungs")}, {name = "Thorough Training"}]}]},

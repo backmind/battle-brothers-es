@@ -77935,13 +77935,7 @@ local pairs = [
     // context: gatherer_building.getInfo.ret.push()
     // en = "Hunting Tier: <0>"  // cubierto por el patrón "Hunting Tier: <tier:int>" de la entrada anterior; convertirlo lo duplicaría
     // context: gatherer_building.getInfo.ret.push()
-    {
-        // ret.push("Current biome: <span style=\"color:" + ::Const.UI.Color.getHighlightLightBackgroundValue() + ";\">" + ::Const.World.TerrainLocation[biome] + "</span>");
-        // Un patrón no admite la etiqueta <span> literal: <color> se lleva la apertura y <biome> el nombre con el </span>, así que el bioma queda en inglés.
-        mode = "pattern"
-        en = "Current biome: <color:str>;\"><biome:str>"
-        es = "Bioma actual: <color>;\"><biome>"
-    }
+    // en = "Current biome: <color:str>;\"><biome:str>"  // lo traduce por trozos el enganche de getInfo de legends.nut ("Current biome:" y el bioma); como patrón dejaba el bioma en inglés
     // context: gatherer_building.getInfo.ret.push()
     {
         en = "No resources available in this location."
@@ -103381,35 +103375,30 @@ local pairs = [
     // context: perk_legend_unburdened.getDescription
     {
         en = "True berserkers prefer to shed their armor, trusting fully in their sharp instincts while reveling in the unadulterated primal slaughter."
-        es = ""
+        es = "Los auténticos berserkers prefieren despojarse de la armadura y confiar por completo en su agudo instinto mientras se deleitan en la matanza primitiva y sin adulterar."
     }
     // context: perk_legend_unburdened.getTooltip.tooltip.push().text
     // en = "Only receive [color=%positive%]<::Math.round(this.m.DamageMult*100)>%[/color] of any damage to hitpoints from attacks"  // cubierto por el patrón "Only receive [color=%positive%]<fm:int>%[/color] of any damage to hitpoints from attacks"
     // context: perk_legend_unburdened.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]Effect disabled as the character is currently using armor.[/color]"
-        es = ""
+        es = "[color=%negative%]Efecto desactivado porque el personaje lleva armadura.[/color]"
     }
     // FILE: scripts\skills\perks\perk_legend_underdog.nut
     // context: perk_legend_underdog.create.m.Description
     {
         en = "This character is used to getting underestimated so it's just a matter of time before they strike back"
-        es = ""
+        es = "Este personaje está acostumbrado a que lo subestimen, así que solo es cuestión de tiempo que devuelva el golpe"
     }
     // context: perk_legend_underdog.getTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]+" + this.m.Stacks * 10 + "%[/color] chance to hit on the next attack"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks*10>%[/color] chance to hit on the next attack"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] chance to hit on the next attack"
+        es = "[color=%positive%]+<pct>%[/color] de probabilidad de impactar en el siguiente ataque"
     }
     // context: perk_legend_underdog.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+" + this.m.Stacks * 10 + "%[/color] chance to hit";
-        mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks*10>%[/color] chance to hit"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.m.Stacks*10>%[/color] chance to hit"  // cubierto por el patrón del corpus "[color=%positive%]<chance:int>%[/color] chance to hit" (int admite el signo)
     // FILE: scripts\skills\perks\perk_legend_vala_premonition.nut
     // context: perk_legend_vala_premonition.getTooltip.ret.push().text
     {
@@ -103429,8 +103418,8 @@ local pairs = [
     {
         // return "[color=%positive%]+" + this.getBonus() + "%[/color] less threat and chance for attacker to require two attack rolls to hit";
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>%[/color] less threat and chance for attacker to require two attack rolls to hit"
-        es = ""
+        en = "[color=%positive%]+<bonus:int>%[/color] less threat and chance for attacker to require two attack rolls to hit"
+        es = "[color=%positive%]+<bonus>%[/color] de menor amenaza y de probabilidad de que el atacante necesite dos tiradas de ataque para impactar"
     }
     // FILE: scripts\skills\perks\perk_legend_vala_trance_malevolent.nut
     // context: perk_legend_vala_trance_malevolent.getCostString
@@ -103478,14 +103467,14 @@ local pairs = [
     // context: perk_legend_vala_warden.create.m.Description
     {
         en = "Each individual has a Warden spirit that follows their soul from birth to death."
-        es = ""
+        es = "Cada individuo tiene un espíritu Guardián que acompaña a su alma desde el nacimiento hasta la muerte."
     }
     // context: perk_legend_vala_warden.getTooltip.tooltip.push().text
     {
         // text = "Absorbs [color=%positive%]" + ::Math.min(50, ::Math.round(10.0 + (this.getContainer().getActor().getBravery() / 4.0))) + "%[/color] of the Vala\'s incoming health damage."
         mode = "pattern"
-        en = "Absorbs [color=%positive%]<::Math.min(50, ::Math.round(10.0 + this.getContainer().getActor().getBravery()/4.0))>%[/color] of the Vala's incoming health damage."
-        es = ""
+        en = "Absorbs [color=%positive%]<pct:int>%[/color] of the Vala's incoming health damage."
+        es = "Absorbe el [color=%positive%]<pct>%[/color] del daño a los Puntos de vida que recibe la Vala."
     }
     // context: perk_legend_vala_warden.summonWarden.entity.setName()
     {
@@ -103513,313 +103502,245 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + (this.m.RangedStacks * 10) + "%[/color] Ranged Damage"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.RangedStacks*10>%[/color] Ranged Damage"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] Ranged Damage"
+        es = "[color=%positive%]+<pct>%[/color] de daño a distancia"
     }
     // context: perk_legend_versatile.getTooltip.ret.push().text
     {
         // text = "[color=%positive%]+" + (this.m.MeleeStacks * 10) + "%[/color] Melee Damage"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.MeleeStacks*10>%[/color] Melee Damage"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] Melee Damage"
+        es = "[color=%positive%]+<pct>%[/color] de daño cuerpo a cuerpo"
     }
     // context: perk_legend_versatile.getDescription
     {
         en = "Oftentimes better than a master of one."
-        es = ""
+        es = "A menudo, mejor que el maestro de una sola cosa."
     }
     // context: perk_legend_versatile.getActorHoverTooltip
     {
         // tooltip += "[color=%positive%]+" + this.m.MeleeStacks * 10 + "%[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.MeleeStacks*10>%[/color] Melee <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] Melee <icon:str>"
+        es = "[color=%positive%]+<pct>%[/color] cuerpo a cuerpo <icon>"
     }
     // context: perk_legend_versatile.getActorHoverTooltip
     {
         // tooltip += "[color=%positive%]+" + this.m.RangedStacks * 10 + "%[/color] Ranged " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.RangedStacks*10>%[/color] Ranged <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] Ranged <icon:str>"
+        es = "[color=%positive%]+<pct>%[/color] a distancia <icon>"
     }
     // FILE: scripts\skills\perks\perk_legend_wide_swings.nut
     // context: perk_legend_wide_swings.onTargetKilled.executeFollowup.::logDebug()
-    {
-        // ::logDebug("perk_legend_wide_swings: " + entity.getName() + " was still being moved after 20 retries (involuntary: " + (entity.m.CurrentMovementType == ::Const.Tactical.MovementType.Involuntary) + ", travelling: " + ::Tactical.getNavigator().isTravelling(entity) + ")");
-        mode = "pattern"
-        en = "perk_legend_wide_swings: <entity.getName()> was still being moved after 20 retries (involuntary: <entity.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(entity)>)"
-        es = ""
-    }
+    // en = "perk_legend_wide_swings: <entity.getName()> was still being moved after 20 retries (involuntary: <entity.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(entity)>)"  // mensaje de ::logDebug, solo va al log
     // FILE: scripts\skills\professions\profession_legend_alchemy.nut
     // context: profession_legend_alchemy.getDynamicTooltip.ret.text
     {
         en = "Crafting speed"
-        es = ""
+        es = "Velocidad de fabricación"
     }
     // context: profession_legend_alchemy.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0 ? 1 : ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<1*100>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<1*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_alchemy.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0 ? 1 : ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_alchemy.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_ammo_scrounger.nut
     // context: profession_legend_ammo_scrounger.getDynamicTooltip.ret.text
     {
         en = "Ammo recovered after combat"
-        es = ""
+        es = "Munición recuperada tras el combate"
     }
     // FILE: scripts\skills\professions\profession_legend_amusing_ourselves_to_death.nut
     // context: profession_legend_amusing_ourselves_to_death.getDynamicTooltip.ret.text
     {
         en = "Mood gain"
-        es = ""
+        es = "Ganancia de ánimo"
     }
     // context: profession_legend_amusing_ourselves_to_death.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_amusing_ourselves_to_death.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 1)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_ancient_knowledge.nut
     // context: profession_legend_ancient_knowledge.getDynamicTooltip.ret.text
     {
         en = "Minimum quality of crafted runes"
-        es = ""
+        es = "Calidad mínima de las runas fabricadas"
     }
     // FILE: scripts\skills\professions\profession_legend_ballade_in_the_making.nut
     // context: profession_legend_ballade_in_the_making.getDynamicTooltip.ret.text
     {
         en = "Renown gain"
-        es = ""
+        es = "Ganancia de renombre"
     }
     // FILE: scripts\skills\professions\profession_legend_bandage_bales.nut
     // context: profession_legend_bandage_bales.getDynamicTooltip.ret.text
     {
         en = "Extra medicine slots"
-        es = ""
+        es = "Ranuras de medicina adicionales"
     }
     // context: profession_legend_bandage_bales.getDynamicTooltip.ret.text
     {
         // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0)) + "[/color]"
+        // Patrón común de las profesiones: <v> se lleva también el % y los rangos «3 - 6».
         mode = "pattern"
-        en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)>[/color]"
-        es = ""
+        en = "Current: [color=%positive%]<v:str>[/color]"
+        es = "Actual: [color=%positive%]<v>[/color]"
     }
     // context: profession_legend_bandage_bales.getDynamicTooltip.ret.push().text
     {
         // text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) + "[/color]"
+        // Patrón común de las profesiones: <v> se lleva también el % y los rangos «3 - 6».
         mode = "pattern"
-        en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)>[/color]"
-        es = ""
+        en = "Next: [color=%positive%]<v:str>[/color]"
+        es = "Siguiente: [color=%positive%]<v>[/color]"
     }
     // FILE: scripts\skills\professions\profession_legend_big_game_hunter.nut
     // context: profession_legend_big_game_hunter.getDynamicTooltip.ret.text
     {
         en = "Legendary contract availability"
-        es = ""
+        es = "Disponibilidad de contratos legendarios"
     }
     // FILE: scripts\skills\professions\profession_legend_black_book.nut
     // context: profession_legend_black_book.getDynamicTooltip.ret.text
     {
         en = "Extra gold for champion kills"
-        es = ""
+        es = "Oro extra por matar campeones"
     }
     // context: profession_legend_black_book.getDynamicTooltip.ret.text
     {
         // text = "Current: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color] of champion XP value as gold"
         mode = "pattern"
-        en = "Current: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color] of champion XP value as gold"
-        es = ""
+        en = "Current: [color=%positive%]<v:str>%[/color] of champion XP value as gold"
+        es = "Actual: [color=%positive%]<v>%[/color] del valor de experiencia del campeón en oro"
     }
     // context: profession_legend_black_book.getDynamicTooltip.ret.push().text
     {
         // text = "Next: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 1)) * 100 + "%[/color] of champion XP value as gold"
         mode = "pattern"
-        en = "Next: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color] of champion XP value as gold"
-        es = ""
+        en = "Next: [color=%positive%]<v:str>%[/color] of champion XP value as gold"
+        es = "Siguiente: [color=%positive%]<v>%[/color] del valor de experiencia del campeón en oro"
     }
     // FILE: scripts\skills\professions\profession_legend_bounty_hunter.nut
     // context: profession_legend_bounty_hunter.getDynamicTooltip.ret.text
     {
         en = "Chance to encounter champions"
-        es = ""
+        es = "Probabilidad de encontrar campeones"
     }
     // context: profession_legend_bounty_hunter.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 0) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_bounty_hunter.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_braggart.nut
     // context: profession_legend_braggart.getDynamicTooltip.ret.text
     {
         en = "Extra recruits"
-        es = ""
+        es = "Reclutas adicionales"
     }
     // context: profession_legend_braggart.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 0) + " - " + ::Legends.Professions.getProfessionEffect(_def, 0) * 2 + "[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)> - <::Legends.Professions.getProfessionEffect(_def, 0)*2>[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)> - <::Legends.Professions.getProfessionEffect(_def, 0)*2>[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el rango «3 - 6»)
     // context: profession_legend_braggart.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) + " - " + ::Legends.Professions.getProfessionEffect(_def, 1) * 2 + "[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)> - <::Legends.Professions.getProfessionEffect(_def, 1)*2>[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)> - <::Legends.Professions.getProfessionEffect(_def, 1)*2>[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el rango «3 - 6»)
     // FILE: scripts\skills\professions\profession_legend_bread_and_games.nut
     // context: profession_legend_bread_and_games.getDynamicTooltip.ret.text
     {
         en = "Extra arena fights per day"
-        es = ""
+        es = "Combates de arena adicionales al día"
     }
     // FILE: scripts\skills\professions\profession_legend_butcher_barber.nut
     // context: profession_legend_butcher_barber.getDynamicTooltip.ret.text
     {
         en = "Chance to limit the injury"
-        es = ""
+        es = "Probabilidad de limitar la lesión"
     }
     // context: profession_legend_butcher_barber.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + 100 * ::Legends.Professions.getProfessionEffect(_def, 0) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<100*::Legends.Professions.getProfessionEffect(_def, 0)>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<100*::Legends.Professions.getProfessionEffect(_def, 0)>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_butcher_barber.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + 100 * ::Legends.Professions.getProfessionEffect(_def, 1) + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<100*::Legends.Professions.getProfessionEffect(_def, 1)>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<100*::Legends.Professions.getProfessionEffect(_def, 1)>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_carouser.nut
     // context: profession_legend_carouser.getDynamicTooltip.ret.text
     {
         en = "Extra rumours at the tavern"
-        es = ""
+        es = "Rumores adicionales en la taberna"
     }
     // FILE: scripts\skills\professions\profession_legend_cartographer.nut
     // context: profession_legend_cartographer.getDynamicTooltip.ret.text
     {
         en = "Extra gold for locations discovered"
-        es = ""
+        es = "Oro extra por lugares descubiertos"
     }
     // context: profession_legend_cartographer.getDynamicTooltip.ret.text
     {
         // text = "Current: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color] baseline"
         mode = "pattern"
-        en = "Current: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color] baseline"
-        es = ""
+        en = "Current: [color=%positive%]<v:str>%[/color] baseline"
+        es = "Actual: [color=%positive%]<v>%[/color] del valor base"
     }
     // context: profession_legend_cartographer.getDynamicTooltip.ret.push().text
     {
         // text = "Next: [color=%positive%]" + (1 + ::Legends.Professions.getProfessionEffect(_def, 1)) * 100 + "%[/color] baseline"
         mode = "pattern"
-        en = "Next: [color=%positive%]<1 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color] baseline"
-        es = ""
+        en = "Next: [color=%positive%]<v:str>%[/color] baseline"
+        es = "Siguiente: [color=%positive%]<v>%[/color] del valor base"
     }
     // FILE: scripts\skills\professions\profession_legend_convincing_proposals.nut
     // context: profession_legend_convincing_proposals.getDynamicTooltip.ret.text
     {
         en = "Extra haggling"
-        es = ""
+        es = "Regateo adicional"
     }
     // FILE: scripts\skills\professions\profession_legend_cooking.nut
     // context: profession_legend_cooking.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Cooking skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Cocina."
     }
     // FILE: scripts\skills\professions\profession_legend_crafting.nut
     // context: profession_legend_crafting.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Crafting skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Fabricación."
     }
     // FILE: scripts\skills\professions\profession_legend_cut_to_the_chase.nut
     // context: profession_legend_cut_to_the_chase.getDynamicTooltip.ret.text
     {
         en = "Items shown in rumoured locations"
-        es = ""
+        es = "Objetos visibles en los lugares de los rumores"
     }
     // FILE: scripts\skills\professions\profession_legend_diplomacy.nut
     // context: profession_legend_diplomacy.getDynamicTooltip.ret.text
     {
         en = "Relation gain"
-        es = ""
+        es = "Ganancia de relación"
     }
     // FILE: scripts\skills\professions\profession_legend_dog_breeder.nut
     // context: profession_legend_dog_breeder.getDynamicTooltip.ret.extend().text
     {
         en = "Chance for a downed animal to survive"
-        es = ""
+        es = "Probabilidad de que un animal abatido sobreviva"
     }
     // context: profession_legend_dog_breeder.getDynamicTooltip.ret.extend().text
-    {
-        // text = "Current: [color=%positive%]" + 100 * ::Legends.Professions.getAnimalSurvivalChance(0) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<100*::Legends.Professions.getAnimalSurvivalChance(0)>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<100*::Legends.Professions.getAnimalSurvivalChance(0)>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_dog_breeder.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + 100 * ::Legends.Professions.getAnimalSurvivalChance(1) + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<100*::Legends.Professions.getAnimalSurvivalChance(1)>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<100*::Legends.Professions.getAnimalSurvivalChance(1)>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_drill_sergeant.nut
     // context: profession_legend_drill_sergeant.getDynamicTooltip.ret.text
     {
         en = "Extra experience for non-veterans"
-        es = ""
+        es = "Experiencia adicional para los no veteranos"
     }
     // FILE: scripts\skills\professions\profession_legend_efficient_packing.nut
     // context: profession_legend_efficient_packing.getDynamicTooltip.ret.text
     {
         en = "Extra inventory slots"
-        es = ""
+        es = "Ranuras de inventario adicionales"
     }
     // FILE: scripts\skills\professions\profession_legend_eye_for_talent.nut
     // context: profession_legend_eye_for_talent.getDynamicTooltip.ret.text
     {
         en = "Stars visible while recruiting"
-        es = ""
+        es = "Estrellas visibles al reclutar"
     }
     // FILE: scripts\skills\professions\profession_legend_favoured_enemy.nut
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.text
@@ -103837,417 +103758,366 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + stats.HitChance + "%[/color] Maximum Damage"
         mode = "pattern"
-        en = "[color=%positive%]+<stats.HitChance>%[/color] Maximum Damage"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] Maximum Damage"
+        es = "[color=%positive%]+<pct>%[/color] de daño máximo"
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.text.format().format()
     {
         // text = format((stats.Kills > 0 ? format("This character has already made %s favored enemy kills for a total of %s XP", ::Legends.Text.highlightForLightBackground(stats.Kills), ::Legends.Text.highlightForLightBackground(stats.XP)) : "This character has not made any favored enemy kills yet"))
+        // highlightForLightBackground envuelve la cifra en [color=#...]...[/color]: de ahí val_tag.
         mode = "pattern"
-        en = "<format(This character has already made ::Legends.Text.highlightForLightBackground(stats.Kills) favored enemy kills for a total of ::Legends.Text.highlightForLightBackground(stats.XP) XP)>"
-        es = ""
+        en = "This character has already made <kills:val_tag> favored enemy kills for a total of <xp:val_tag> XP"
+        es = "Enemigos predilectos abatidos por este personaje: <kills>, por un total de <xp> de experiencia"
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.text.format().format()
     {
         // text = format((stats.Kills > 0 ? format("This character has already made %s favored enemy kills for a total of %s XP", ::Legends.Text.highlightForLightBackground(stats.Kills), ::Legends.Text.highlightForLightBackground(stats.XP)) : "This character has not made any favored enemy kills yet"))
+        // El texto real no tiene huecos; <end> casa la cadena vacía del final y solo sirve para que la pista pase a patrón.
         mode = "pattern"
-        en = "<format(This character has not made any favored enemy kills yet)>"
-        es = ""
+        en = "This character has not made any favored enemy kills yet<end:str>"
+        es = "Este personaje aún no ha matado a ningún enemigo predilecto"
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.push().text
     {
         // text = "[color=%positive%]+" + ::Math.floor((this.m.BraveryMult - 1.0) * 100.0) + "%[/color] Resolve"
         mode = "pattern"
-        en = "[color=%positive%]+<::Math.floor(this.m.BraveryMult-1.0*100.0)>%[/color] Resolve"
-        es = ""
+        en = "[color=%positive%]+<bravery:int>%[/color] Resolve"
+        es = "[color=%positive%]+<bravery>%[/color] de Resolución"
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.push().text
-    {
-        en = " XP"
-        es = ""
-    }
+    // en = " XP"  // trozo final de la barra de progreso ("" + n + " / " + m + " XP"); el texto completo nunca es solo esto
     // FILE: scripts\skills\professions\profession_legend_ferret_it_out.nut
     // context: profession_legend_ferret_it_out.getDynamicTooltip.ret.text
     {
         en = "Extra loot chance"
-        es = ""
+        es = "Probabilidad de botín adicional"
     }
     // FILE: scripts\skills\professions\profession_legend_field_surgery.nut
     // context: profession_legend_field_surgery.getDynamicTooltip.ret.text
     {
         en = "Survival chance when struck down"
-        es = ""
+        es = "Probabilidad de sobrevivir al caer abatido"
     }
     // FILE: scripts\skills\professions\profession_legend_fletching.nut
     // context: profession_legend_fletching.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Fletching skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Fabricación de flechas."
     }
     // FILE: scripts\skills\professions\profession_legend_food_preservation.nut
     // context: profession_legend_food_preservation.getDynamicTooltip.ret.text
     {
         en = "Extra days before food spoils"
-        es = ""
+        es = "Días adicionales antes de que se estropee la comida"
     }
     // FILE: scripts\skills\professions\profession_legend_foraging.nut
     // context: profession_legend_foraging.getDynamicTooltip.text
     {
         en = "Foraging yields better rewards."
-        es = ""
+        es = "El forrajeo da mejores recompensas."
     }
     // FILE: scripts\skills\professions\profession_legend_friends_in_right_places.nut
     // context: profession_legend_friends_in_right_places.getDynamicTooltip.ret.text
     {
         en = "Extra trade goods in cities"
-        es = ""
+        es = "Mercancías adicionales en las ciudades"
     }
     // FILE: scripts\skills\professions\profession_legend_gathering.nut
     // context: profession_legend_gathering.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Gathering skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Recolección."
     }
     // FILE: scripts\skills\professions\profession_legend_greased_palms.nut
     // context: profession_legend_greased_palms.getDynamicTooltip.ret.text
     {
         en = "Items shown in caravans"
-        es = ""
+        es = "Objetos visibles en las caravanas"
     }
     // FILE: scripts\skills\professions\profession_legend_hammer_them_out.nut
     // context: profession_legend_hammer_them_out.getDynamicTooltip.ret.text
     {
         en = "Repair speed"
-        es = ""
+        es = "Velocidad de reparación"
     }
     // FILE: scripts\skills\professions\profession_legend_healing.nut
     // context: profession_legend_healing.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Healing skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Curación."
     }
     // FILE: scripts\skills\professions\profession_legend_highwayman.nut
     // context: profession_legend_highwayman.getDynamicTooltip.ret.text
     {
         en = "Caravan reveal distance"
-        es = ""
+        es = "Distancia para revelar caravanas"
     }
     // FILE: scripts\skills\professions\profession_legend_hippology.nut
     // context: profession_legend_hippology.getDynamicTooltip.ret.text
     {
         en = "Extra animal hp"
-        es = ""
+        es = "Puntos de vida extra de los animales"
     }
     // FILE: scripts\skills\professions\profession_legend_hunting.nut
     // context: profession_legend_hunting.getDynamicTooltip.text
     {
         en = "Hunting yields better rewards."
-        es = ""
+        es = "La caza da mejores recompensas."
     }
     // FILE: scripts\skills\professions\profession_legend_lay_of_the_land.nut
     // context: profession_legend_lay_of_the_land.getDynamicTooltip.ret.text
     {
         en = "Extra chance to find maps"
-        es = ""
+        es = "Probabilidad extra de encontrar mapas"
     }
     // FILE: scripts\skills\professions\profession_legend_lookout.nut
     // context: profession_legend_lookout.getDynamicTooltip.ret.text
     {
         en = "Vision radius"
-        es = ""
+        es = "Radio de visión"
     }
     // FILE: scripts\skills\professions\profession_legend_materialist.nut
     // context: profession_legend_materialist.getDynamicTooltip.ret.text
     {
         en = "Looted item repair state"
-        es = ""
+        es = "Estado de los objetos saqueados"
     }
     // context: profession_legend_materialist.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (0.35 + ::Legends.Professions.getProfessionEffect(_def, 0)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<0.35 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<0.35 + ::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_materialist.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + (0.35 + ::Legends.Professions.getProfessionEffect(_def, 1)) * 100 + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<0.35 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<0.35 + ::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_mining.nut
     // context: profession_legend_mining.getDynamicTooltip.text
     {
         en = "Mining yields better rewards."
-        es = ""
+        es = "La minería da mejores recompensas."
     }
     // FILE: scripts\skills\professions\profession_legend_negotiator.nut
     // context: profession_legend_negotiator.getDynamicTooltip.ret.text
     {
         en = "Improved negotiation payout"
-        es = ""
+        es = "Mejor paga al negociar"
     }
     // FILE: scripts\skills\professions\profession_legend_net_repair.nut
     // context: profession_legend_net_repair.getDynamicTooltip.ret.text
     {
         en = "Net repair cost"
-        es = ""
+        es = "Coste de reparar redes"
     }
     // context: profession_legend_net_repair.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def) != 0 ? ::Math.round(15 / ::Legends.Professions.getProfessionEffect(_def)) : 15) + "[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Math.round(15/::Legends.Professions.getProfessionEffect(_def))>[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Math.round(15/::Legends.Professions.getProfessionEffect(_def))>[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote
     // context: profession_legend_net_repair.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def) != 0 ? ::Math.round(15 / ::Legends.Professions.getProfessionEffect(_def)) : 15) + "[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<15>[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<15>[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote
     // context: profession_legend_net_repair.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Math.round(15 / ::Legends.Professions.getProfessionEffect(_def, 1)) + "[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Math.round(15/::Legends.Professions.getProfessionEffect(_def, 1))>[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Math.round(15/::Legends.Professions.getProfessionEffect(_def, 1))>[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote
     // FILE: scripts\skills\professions\profession_legend_off_book_deal.nut
     // context: profession_legend_off_book_deal.getDynamicTooltip.ret.text
     {
         en = "Off Book Deal prices"
-        es = ""
+        es = "Precios del trato bajo cuerda"
     }
     // context: profession_legend_off_book_deal.getDynamicTooltip.ret.push().text
     {
         // text = "Current: [color=%negative%]" + Math.ceil((2 / ::Legends.Professions.getProfessionEffect(_def, 0)) * 100) + "%[/color]"
         mode = "pattern"
-        en = "Current: [color=%negative%]<Math.ceil(2/::Legends.Professions.getProfessionEffect(_def, 0)*100)>%[/color]"
-        es = ""
+        en = "Current: [color=%negative%]<v:str>%[/color]"
+        es = "Actual: [color=%negative%]<v>%[/color]"
     }
     // context: profession_legend_off_book_deal.getDynamicTooltip.ret.push().text
     {
         // text = "Next: [color=%negative%]" + Math.ceil((2 / ::Legends.Professions.getProfessionEffect(_def, 1)) * 100) + "%[/color]"
         mode = "pattern"
-        en = "Next: [color=%negative%]<Math.ceil(2/::Legends.Professions.getProfessionEffect(_def, 1)*100)>%[/color]"
-        es = ""
+        en = "Next: [color=%negative%]<v:str>%[/color]"
+        es = "Siguiente: [color=%negative%]<v>%[/color]"
     }
     // FILE: scripts\skills\professions\profession_legend_on_the_grapevine.nut
     // context: profession_legend_on_the_grapevine.getDynamicTooltip.ret.text
     {
         en = "Closest settlements revealed"
-        es = ""
+        es = "Asentamientos cercanos revelados"
     }
     // FILE: scripts\skills\professions\profession_legend_paymaster.nut
     // context: profession_legend_paymaster.getDynamicTooltip.ret.text
     {
         en = "Wages multiplier"
-        es = ""
+        es = "Multiplicador de salarios"
     }
     // context: profession_legend_paymaster.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0 ? 100 : ::Math.round(100 / ::Legends.Professions.getProfessionEffect(_def, 0))) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<100>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_paymaster.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + (::Legends.Professions.getProfessionEffect(_def, 0) == 0 ? 100 : ::Math.round(100 / ::Legends.Professions.getProfessionEffect(_def, 0))) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Math.round(100/::Legends.Professions.getProfessionEffect(_def, 0))>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Math.round(100/::Legends.Professions.getProfessionEffect(_def, 0))>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_paymaster.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Math.round(100 / ::Legends.Professions.getProfessionEffect(_def, 1)) + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Math.round(100/::Legends.Professions.getProfessionEffect(_def, 1))>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Math.round(100/::Legends.Professions.getProfessionEffect(_def, 1))>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_personal_seal.nut
     // context: profession_legend_personal_seal.getDynamicTooltip.ret.text
     {
         en = "Renown for crafting equipment"
-        es = ""
+        es = "Renombre por fabricar equipo"
     }
     // context: profession_legend_personal_seal.getDynamicTooltip.ret.text
     {
         // text = "Current: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 0) + "%[/color] gold value"
         mode = "pattern"
-        en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)>%[/color] gold value"
-        es = ""
+        en = "Current: [color=%positive%]<v:str>%[/color] gold value"
+        es = "Actual: [color=%positive%]<v>%[/color] del valor en oro"
     }
     // context: profession_legend_personal_seal.getDynamicTooltip.ret.push().text
     {
         // text = "Next: [color=%positive%]" + ::Legends.Professions.getProfessionEffect(_def, 1) + "%[/color] gold value"
         mode = "pattern"
-        en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)>%[/color] gold value"
-        es = ""
+        en = "Next: [color=%positive%]<v:str>%[/color] gold value"
+        es = "Siguiente: [color=%positive%]<v>%[/color] del valor en oro"
     }
     // FILE: scripts\skills\professions\profession_legend_rationing.nut
     // context: profession_legend_rationing.getDynamicTooltip.ret.text
     {
         en = "Food consumed multiplier"
-        es = ""
+        es = "Multiplicador de comida consumida"
     }
     // FILE: scripts\skills\professions\profession_legend_repairing.nut
     // context: profession_legend_repairing.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Repair skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Reparación."
     }
     // FILE: scripts\skills\professions\profession_legend_reserve_bundles.nut
     // context: profession_legend_reserve_bundles.getDynamicTooltip.ret.text
     {
         en = "Extra ammunition slots"
-        es = ""
+        es = "Ranuras de munición adicionales"
     }
     // FILE: scripts\skills\professions\profession_legend_scholar.nut
     // context: profession_legend_scholar.getDynamicTooltip.text
     {
         en = "[color=%positive%]20%[/color] more profession experience gained."
-        es = ""
+        es = "Gana un [color=%positive%]20%[/color] más de experiencia de profesión."
     }
     // context: profession_legend_scholar.getDynamicTooltip.text
     {
         // text = "Gains an extra profession point upon reaching profession level [color=%positive%]" + ::Legends.Professions.Exp.ScholarPointLevel + "[/color]."
         mode = "pattern"
-        en = "Gains an extra profession point upon reaching profession level [color=%positive%]<::Legends.Professions.Exp.ScholarPointLevel>[/color]."
-        es = ""
+        en = "Gains an extra profession point upon reaching profession level [color=%positive%]<level:int>[/color]."
+        es = "Gana un punto de profesión extra al alcanzar el nivel de profesión [color=%positive%]<level>[/color]."
     }
     // FILE: scripts\skills\professions\profession_legend_scouting.nut
     // context: profession_legend_scouting.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Scouting skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Exploración."
     }
     // FILE: scripts\skills\professions\profession_legend_scrap_efficiency.nut
     // context: profession_legend_scrap_efficiency.getDynamicTooltip.ret.text
     {
         en = "Less durability salvaged for each tool"
-        es = ""
+        es = "Menos durabilidad desguazada por cada herramienta"
     }
     // context: profession_legend_scrap_efficiency.getDynamicTooltip.ret.text
-    {
-        // text = "Current: [color=%positive%]" + ::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 0)) * 100) + "%[/color]"
-        mode = "pattern"
-        en = "Current: [color=%positive%]<::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 0))*100)>%[/color]"
-        es = ""
-    }
+    // en = "Current: [color=%positive%]<::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 0))*100)>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_scrap_efficiency.getDynamicTooltip.ret.push().text
-    {
-        // text = "Next: [color=%positive%]" + ::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 1)) * 100) + "%[/color]"
-        mode = "pattern"
-        en = "Next: [color=%positive%]<::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 1))*100)>%[/color]"
-        es = ""
-    }
+    // en = "Next: [color=%positive%]<::Math.round(::Math.minf(0.4, ::Legends.Professions.getProfessionEffect(_def, 1))*100)>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // FILE: scripts\skills\professions\profession_legend_scrapping.nut
     // context: profession_legend_scrapping.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Scrapping skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Desguace."
     }
     // FILE: scripts\skills\professions\profession_legend_shady_deals.nut
     // context: profession_legend_shady_deals.getDynamicTooltip.ret.text
     {
         en = "Black market price multiplier"
-        es = ""
+        es = "Multiplicador de precios del mercado negro"
     }
     // FILE: scripts\skills\professions\profession_legend_silver_tongued.nut
     // context: profession_legend_silver_tongued.getDynamicTooltip.ret.text
     {
         en = "Recruitment and tryout cost multiplier"
-        es = ""
+        es = "Multiplicador del coste de reclutamiento y de prueba"
     }
     // FILE: scripts\skills\professions\profession_legend_size_them_up.nut
     // context: profession_legend_size_them_up.getDynamicTooltip.ret.text
     {
         en = "Recruitment attribute range precision"
-        es = ""
+        es = "Precisión de los rangos de atributos al reclutar"
     }
     // FILE: scripts\skills\professions\profession_legend_skinning.nut
     // context: profession_legend_skinning.getDynamicTooltip.ret.text
     {
         en = "Extra beast trophy chance:"
-        es = ""
+        es = "Probabilidad extra de trofeos de bestia:"
     }
     // FILE: scripts\skills\professions\profession_legend_spare_parts.nut
     // context: profession_legend_spare_parts.getDynamicTooltip.ret.text
     {
         en = "Extra tool efficiency"
-        es = ""
+        es = "Eficiencia adicional de las herramientas"
     }
     // FILE: scripts\skills\professions\profession_legend_spot_the_tells.nut
     // context: profession_legend_spot_the_tells.getDynamicTooltip.ret.text
     {
         en = "Chance to recognize traits on recruitment"
-        es = ""
+        es = "Probabilidad de reconocer rasgos al reclutar"
     }
     // FILE: scripts\skills\professions\profession_legend_thrifty.nut
     // context: profession_legend_thrifty.getDynamicTooltip.ret.text
     {
         en = "Chance to save materials while crafting"
-        es = ""
+        es = "Probabilidad de ahorrar materiales al fabricar"
     }
     // FILE: scripts\skills\professions\profession_legend_tools_drawers.nut
     // context: profession_legend_tools_drawers.getDynamicTooltip.ret.text
     {
         en = "Extra tool slots"
-        es = ""
+        es = "Ranuras de herramientas adicionales"
     }
     // FILE: scripts\skills\professions\profession_legend_tradesman.nut
     // context: profession_legend_tradesman.getDynamicTooltip.ret.text
     {
         en = "Renown for selling goods"
-        es = ""
+        es = "Renombre por vender mercancías"
     }
     // FILE: scripts\skills\professions\profession_legend_trailblazer.nut
     // context: profession_legend_trailblazer.getDynamicTooltip.ret.text
     {
         en = "Extra speed on difficult terrain"
-        es = ""
+        es = "Velocidad extra en terreno difícil"
     }
     // FILE: scripts\skills\professions\profession_legend_training.nut
     // context: profession_legend_training.getDynamicTooltip.text
     {
         en = "[color=%positive%]10%[/color] increased personal Training skill."
-        es = ""
+        es = "Aumenta un [color=%positive%]10%[/color] la habilidad personal de Entrenamiento."
     }
     // FILE: scripts\skills\professions\profession_legend_vulture.nut
     // context: profession_legend_vulture.getDynamicTooltip.ret.text
     {
         en = "Tools recovered after combat"
-        es = ""
+        es = "Herramientas recuperadas tras el combate"
     }
     // FILE: scripts\skills\professions\profession_legend_wheel_maintenance.nut
     // context: profession_legend_wheel_maintenance.getDynamicTooltip.ret.text
     {
         en = "Extra speed on world map"
-        es = ""
+        es = "Velocidad extra en el mapa del mundo"
     }
     // FILE: scripts\skills\professions\profession_legend_whip_them_into_shape.nut
     // context: profession_legend_whip_them_into_shape.getDynamicTooltip.ret.text
     {
         en = "XP granted to non-veterans on veteran kill"
-        es = ""
+        es = "Experiencia para los no veteranos cuando un veterano mata"
     }
     // FILE: scripts\skills\professions\profession_legend_woodcutting.nut
     // context: profession_legend_woodcutting.getDynamicTooltip.text
     {
         en = "Woodcutting yields better rewards."
-        es = ""
+        es = "La tala da mejores recompensas."
     }
     // FILE: scripts\skills\racial\legend_cluster_spider_racial.nut
     // context: legend_cluster_spider_racial.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return "[color=%positive%]+" + this.m.Defense + "[/color], " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + " [color=%negative%]-" + ::Math.round((1.0 - this.m.Damage) * 100) + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", " + ::Legends.Text.inlineIcons("immunity") + " to Injuries" ;
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Defense>[/color], <::Legends.Text.inlineIcons([melee_defense, ranged_defense])> [color=%negative%]-<::Math.round(1.0-this.m.Damage*100)>%[/color] <::Legends.Text.inlineIcons(damage_dealt)>, <::Legends.Text.inlineIcons(immunity)> to Injuries"
-        es = ""
+        en = "[color=%positive%]+<def:int>[/color], <i1:str> [color=%negative%]-<dmg:int>%[/color] <i2:str>, <i3:str> to Injuries"
+        es = "[color=%positive%]+<def>[/color], <i1> [color=%negative%]-<dmg>%[/color] <i2>, <i3> a las lesiones"
     }
     // FILE: scripts\skills\racial\legend_horse_racial.nut
     // context: legend_horse_racial.create.m.Description
@@ -104280,14 +104150,14 @@ local pairs = [
     // context: legend_werewolf_racial.create.m.Description
     {
         en = "Having been cornered, the animal is at it's most dangerous."
-        es = ""
+        es = "Acorralado, el animal es más peligroso que nunca."
     }
     // context: legend_werewolf_racial.getActorHoverTooltip
     {
         // return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + " (based on lost " + ::Legends.Text.inlineIcons("health") + ")";
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] <::Legends.Text.inlineIcons(damage_dealt)> (based on lost <::Legends.Text.inlineIcons(health)>)"
-        es = ""
+        en = "[color=%positive%]+<bonus:int>[/color] <i1:str> (based on lost <i2:str>)"
+        es = "[color=%positive%]+<bonus>[/color] <i1> (según los <i2> perdidos)"
     }
     // FILE: scripts\skills\rune_sigils\legend_rsa_endurance_effect.nut
     // context: legend_rsa_endurance_effect.create.m.Description
@@ -104378,7 +104248,7 @@ local pairs = [
     // context: legend_rsw_bleeding_bleed_effect.getDescription
     {
         en = "This character is bleeding profusely from a recently received wound."
-        es = ""
+        es = "Este personaje está sangrando profusamente por una herida reciente."
     }
     // FILE: scripts\skills\rune_sigils\legend_rsw_bleeding_effect.nut
     // context: legend_rsw_bleeding_effect.create.m.Description
@@ -104434,12 +104304,7 @@ local pairs = [
     // context: legend_rsw_poison_poison_effect.getTooltip.text
     // en = "[color=%negative%]-<this.getBonus()*this.m.TurnsLeft>[/color] Initiative"  // cubierto por el patrón "[color=%negative%]-<malus:int>[/color] Initiative"
     // context: legend_rsw_poison_poison_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + (this.m.TurnsLeft) + "[/color] " + ::Legends.Text.inlineIcons(["action_points", "vision"]) + ", [color=%negative%]-" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%negative%]-<this.m.TurnsLeft>[/color] <::Legends.Text.inlineIcons([action_points, vision])>, [color=%negative%]-<this.getBonus()>[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<this.m.TurnsLeft>[/color] <::Legends.Text.inlineIcons([action_points, vision])>, [color=%negative%]-<this.getBonus()>[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\rune_sigils\legend_rsw_power_effect.nut
     // context: legend_rsw_power_effect.create.m.Description
     {
@@ -104464,12 +104329,7 @@ local pairs = [
         es = "[color=%positive%]+10%[/color] Defensa a distancia"
     }
     // context: legend_rain_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons("ranged_skill") + ", [color=%positive%]+10%[/color] " + ::Legends.Text.inlineIcons("ranged_defense") + ", [color=%negative%]-1[/color] " + ::Legends.Text.inlineIcons("vision");
-        mode = "pattern"
-        en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(ranged_skill)>, [color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(ranged_defense)>, [color=%negative%]-1[/color] <::Legends.Text.inlineIcons(vision)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(ranged_skill)>, [color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(ranged_defense)>, [color=%negative%]-1[/color] <::Legends.Text.inlineIcons(vision)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\special\legend_relationship_check_effect.nut
     // context: legend_relationship_check_effect.relationStringHelper
     {
@@ -104652,13 +104512,13 @@ local pairs = [
     // context: legend_cannibalistic_trait.getTooltip.text
     {
         en = "Provides additional recipes at camp crafting"
-        es = ""
+        es = "Proporciona recetas adicionales en la fabricación del campamento"
     }
     // FILE: scripts\skills\traits\legend_charming_trait.nut
     // context: legend_charming_trait.create.m.Description
     {
         en = "Some say you can get almost anywhere with a trustworthy demeanor and a warm smile."
-        es = ""
+        es = "Hay quien dice que con un aire de confianza y una sonrisa cálida se puede llegar casi a cualquier parte."
     }
     // context: legend_charming_trait.getTooltip.text
     {
@@ -104824,10 +104684,9 @@ local pairs = [
     }
     // FILE: scripts\skills\traits\legend_intensive_training_trait.nut
     // context: legend_intensive_training_trait.create.m.Description
-    // antes: en="This character has some military training but will take time to find their feet.\n Place them in the training camp to hone their skills. Training progress points will be earned over time.\n At 15 points, this character will gain a perk point and one positive trait relevant to their combat style.\n\n [color=%negative%]You can only gain training progress points with the upgraded training tent in your stash![/color]" es="Este personaje tiene algo de instrucción militar, pero necesitará tiempo para adaptarse.\n Asígnale la tienda de entrenamiento del campamento para que pula sus habilidades. Con el tiempo irá ganando puntos de progreso del entrenamiento.\n Al llegar a 15 puntos, este personaje obtendrá un punto de ventaja y un rasgo positivo acorde con su estilo de combate.\n\n [color=%negative%]¡Solo puedes ganar puntos de progreso del entrenamiento si tienes la tienda de entrenamiento mejorada en tu alijo![/color]"
     {
         en = "This character has some military training but will take time to find their feet.\n Place them in the training camp to hone their skills. Training progress points will be earned over time.\n At 15 points, this character will gain a perk point and one positive trait relevant to their combat style.\n\n [color=%negative%]You can only gain training progress points with the upgraded training retinue![/color]"
-        es = ""
+        es = "Este personaje tiene algo de instrucción militar, pero necesitará tiempo para adaptarse.\n Asígnale la tienda de entrenamiento del campamento para que pula sus habilidades. Con el tiempo irá ganando puntos de progreso del entrenamiento.\n Al llegar a 15 puntos, este personaje obtendrá un punto de ventaja y un rasgo positivo acorde con su estilo de combate.\n\n [color=%negative%]¡Solo puedes ganar puntos de progreso del entrenamiento con el séquito de entrenamiento mejorado![/color]"
     }
     // context: legend_intensive_training_trait.create.m.Description
     {
@@ -105084,12 +104943,7 @@ local pairs = [
         es = "[color=%positive%]+10%[/color] Daño a distancia en combate contra bestias"
     }
     // context: legend_natural_order_trait.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+10%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("bravery");
-        mode = "pattern"
-        en = "[color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\traits\legend_noble_killer_trait.nut
     // context: legend_noble_killer_trait.create.m.Description
     {
@@ -105107,12 +104961,7 @@ local pairs = [
         es = "[color=%positive%]+10[/color] Habilidad a distancia en combate contra una casa noble"
     }
     // context: legend_noble_killer_trait.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons(["melee_skill", "ranged_skill"]);
-        mode = "pattern"
-        en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill])>"
-        es = ""
-    }
+    // en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill])>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_noble_killer_trait.create.m.Name
     {
         en = "Noble Killer"
@@ -105190,7 +105039,7 @@ local pairs = [
     // context: legend_prosthetic_ear_trait.getTooltip.ret.push().text
     {
         en = "[color=%negative%]-5%[/color] Block"
-        es = ""
+        es = "[color=%negative%]-5%[/color] de Bloqueo"
     }
     // context: legend_prosthetic_ear_trait.getTooltip.ret.push().text
     {
@@ -105238,17 +105087,17 @@ local pairs = [
     // context: legend_prosthetic_foot_trait.getTooltip.text
     {
         en = "Builds up [color=%negative%]%_fat%[/color] more fatigue for each tile travelled"
-        es = ""
+        es = "Acumula [color=%negative%]%_fat%[/color] de fatiga adicional por cada casilla recorrida"
     }
     // context: legend_prosthetic_foot_trait.getTooltip.text
     {
         en = "[color=%negative%]-%_ini%%[/color] Initiative"
-        es = ""
+        es = "[color=%negative%]-%_ini%%[/color] de Iniciativa"
     }
     // context: legend_prosthetic_foot_trait.getTooltip.text
     {
         en = "[color=%negative%]-%_ini%%[/color] Block"
-        es = ""
+        es = "[color=%negative%]-%_ini%%[/color] de Bloqueo"
     }
     // FILE: scripts\skills\traits\legend_prosthetic_forearm_trait.nut
     // context: legend_prosthetic_forearm_trait.create.m.Description
@@ -105361,27 +105210,27 @@ local pairs = [
     // context: legend_rotting_flesh_trait.getTooltip.text
     {
         en = "Recovers hitpoints at only 10% of the normal rate and requires 2 medicine per day to maintain instead of food. Is immune to most types of injuries including bleeding and poison."
-        es = ""
+        es = "Recupera Puntos de vida a solo el 10% del ritmo normal y, en lugar de comida, necesita 2 de medicina al día para mantenerse. Es inmune a la mayoría de las lesiones, incluidos el sangrado y el veneno."
     }
     // context: legend_rotting_flesh_trait.getTooltip.text
     {
         en = "Movement costs +1 Action Point per tile"
-        es = ""
+        es = "Moverse cuesta +1 Punto de acción por casilla"
     }
     // context: legend_rotting_flesh_trait.getTooltip.text
     {
         en = "Not affected by fatigue buildup"
-        es = ""
+        es = "No le afecta la acumulación de fatiga"
     }
     // context: legend_rotting_flesh_trait.getTooltip.text
     {
         en = "Not affected by morale or mood and requires no pay"
-        es = ""
+        es = "No le afectan la moral ni el estado de ánimo, y no necesita paga"
     }
     // context: legend_rotting_flesh_trait.getTooltip.text
     {
         en = "Experience is gained at 75% normal rate"
-        es = ""
+        es = "Gana experiencia al 75% del ritmo normal"
     }
     // context: legend_rotting_flesh_trait.onAdded.actor.m.Flags.add()
     {
@@ -105395,10 +105244,9 @@ local pairs = [
         es = "Aunque muchas cosas se consiguen a punta de espada, hay otras que siempre serán más poderosas que el frío acero: un batir de pestañas, una mirada sostenida..."
     }
     // context: legend_seductive_trait.getTooltip.text
-    // antes: en="[color=%positive%]+0.3%[/color] barter skill" es="[color=%positive%]+0.3%[/color] de habilidad de regateo"
     {
         en = "[color=%positive%]+0.3%[/color] haggling skill"
-        es = ""
+        es = "[color=%positive%]+0.3%[/color] de habilidad de regateo"
     }
     // context: legend_seductive_trait.getTooltip.text
     {
@@ -105580,25 +105428,21 @@ local pairs = [
     }
     // FILE: scripts\states\world\camp_manager.nut
     // context: camp_manager.updateAssignments.text
+    // en = " from <this.getBuildingByID(previous).getName()> to <this.getBuildingByID(bro.getCampAssignment()).getName()>"  // trozo que se pega detrás de «X moves» / «N brothers move»; lo cubren los dos patrones completos de abajo
+    // context: camp_manager.updateAssignments.addUpdateText()
     {
-        // local text = " from " + this.getBuildingByID(previous).getName() + " to " + this.getBuildingByID(bro.getCampAssignment()).getName();
+        // this.addUpdateText((names.len() == 1 ? names[0] + " moves" : names.len() + " brothers move") + text);
+        // text = " from " + edificio anterior + " to " + edificio nuevo (getName() de los edificios del campamento).
         mode = "pattern"
-        en = " from <this.getBuildingByID(previous).getName()> to <this.getBuildingByID(bro.getCampAssignment()).getName()>"
-        es = ""
+        en = "<name:str> moves from <from:str> to <to:str>"
+        es = "<name> pasa de <from:t> a <to:t>"
     }
     // context: camp_manager.updateAssignments.addUpdateText()
     {
         // this.addUpdateText((names.len() == 1 ? names[0] + " moves" : names.len() + " brothers move") + text);
         mode = "pattern"
-        en = "<names[0]> moves<text>"
-        es = ""
-    }
-    // context: camp_manager.updateAssignments.addUpdateText()
-    {
-        // this.addUpdateText((names.len() == 1 ? names[0] + " moves" : names.len() + " brothers move") + text);
-        mode = "pattern"
-        en = "<names.len()> brothers move<text>"
-        es = ""
+        en = "<n:int> brothers move from <from:str> to <to:str>"
+        es = "<n> hermanos pasan de <from:t> a <to:t>"
     }
     // context: camp_manager.getResults.biomeText
     {
@@ -105607,12 +105451,11 @@ local pairs = [
         es = "durante una escolta"
     }
     // context: camp_manager.getResults.L.text
-    // antes: en="You were encamped for <hours:int> hours <biome:str>" es="Acampaste durante <hours> horas <biome:t>"
     {
         // text = "You were encamped for " + ::Math.floor(this.getElapsedHours()) + " hours " + biomeText + ".",
         mode = "pattern"
-        en = "You were encamped for <::Math.floor(this.getElapsedHours())> hours <biomeText>."
-        es = ""
+        en = "You were encamped for <hours:int> hours <biome:str>."
+        es = "Acampaste durante <hours> horas <biome:t>."
     }
     // context: camp_manager.getResults.L.text
     {
@@ -105647,7 +105490,7 @@ local pairs = [
     // context: camp_manager.getUIInformation.result.SubTitle
     {
         en = "Give various camp tasks to your mercenaries while taking a break from marching."
-        es = ""
+        es = "Asigna diversas tareas del campamento a tus mercenarios mientras descansan de la marcha."
     }
     // FILE: scripts\ui\screens\world\camp_screen.nut
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Commander].name
