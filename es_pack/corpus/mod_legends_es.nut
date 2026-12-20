@@ -20130,7 +20130,7 @@ local pairs = [
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.Professions"]
     {
         en = "Professions"
-        es = ""
+        es = "Profesiones"
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.Professions"]
     {
@@ -73858,7 +73858,7 @@ local pairs = [
     // context: ::Legends.BuildName
     {
         en = "Professions & Protectors"
-        es = ""
+        es = "Profesiones y Protectores"
     }
     // context: ::mods_registerMod()
     // en = "<::Legends.Name> - Load order fix"  // nombre de registro de un submod técnico en mods_registerMod; solo aparece en el log
