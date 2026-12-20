@@ -72769,7 +72769,7 @@ local pairs = [
     // context: legend_skin_ghouls_low_arena_composition.create.m.DisplayText
     {
         en = "\"You know the gnashslashers, the ghoulish things that eat the dead? Half of these are just that. The other half, the alchemists say, went hungry for so long that it changed them. Paler. Meaner. And they do not wait for you to be dead first. They all grow as they feed, so I would advise you to keep all of your men in one piece.\""
-        es = "«¿Conoces a los “gnashslashers”, esas cosas necrófagas que se comen a los muertos? La mitad de estos son justo eso. La otra mitad, dicen los alquimistas, pasó hambre tanto tiempo que acabó cambiando. Más pálidos. Más crueles. Y no esperan a que estés muerto. Todos crecen a medida que se alimentan, así que te aconsejo que conserves enteros a todos tus hombres.»"
+        es = "«¿Conoces a los “rechinadientes”, esas cosas necrófagas que se comen a los muertos? La mitad de estos son justo eso. La otra mitad, dicen los alquimistas, pasó hambre tanto tiempo que acabó cambiando. Más pálidos. Más crueles. Y no esperan a que estés muerto. Todos crecen a medida que se alimentan, así que te aconsejo que conserves enteros a todos tus hombres.»"
     }
     // context: legend_skin_ghouls_low_arena_composition.generateDisplayName.m.DisplayName
     {

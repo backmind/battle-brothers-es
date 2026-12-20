@@ -7291,7 +7291,7 @@ local pairs = [
     }
     {
         en = "Oathbreaker"
-        es = "Quebranta Juramentos"
+        es = "Rompejuramentos"
     }
     {
         en = "Venom"
@@ -18314,13 +18314,13 @@ local pairs = [
     }
     {
         en = "%SPEECH_ON%The alchemists call them, well, I can't even pronounce it. My tongue simply cannot shape itself to the word for it requires specialized northern lexicography and I've no time to narrow northern verbiage in a fruitless matter of mundane minutiae. Do I look like a phonetician to you? Let's just call them 'gnashslashers.' They're ghoulish cretins, it's %number% of them, and I've seen them eat men alive, so you'd best hope the Gilder is watching - I don't think He'll have any light for you in the belly of one of those beasts!%SPEECH_OFF%"
-        es = "%SPEECH_ON%Los alquimistas los llaman... bueno, ni siquiera puedo pronunciarlo. Mi lengua simplemente no puede dar forma a esa palabra, requiere un conocimiento del léxico norteño y no tengo tiempo para farfullar un vocabulario bárbaro en una cuestión de minucias mundanas. ¿Acaso parezco un foneticista? Digamos que los llamaremos «gnashslashers». Son criaturas espeluznantes, hay %number% de ellos, y los he visto devorar hombres vivos, así que es mejor que esperes que el Dorado te esté observando. No creo que Él tenga luz para ti en el vientre de una de esas bestias.%SPEECH_OFF%"
+        es = "%SPEECH_ON%Los alquimistas los llaman... bueno, ni siquiera puedo pronunciarlo. Mi lengua simplemente no puede dar forma a esa palabra, requiere un conocimiento del léxico norteño y no tengo tiempo para farfullar un vocabulario bárbaro en una cuestión de minucias mundanas. ¿Acaso parezco un foneticista? Digamos que los llamaremos «rechinadientes». Son criaturas espeluznantes, hay %number% de ellos, y los he visto devorar hombres vivos, así que es mejor que esperes que el Dorado te esté observando. No creo que Él tenga luz para ti en el vientre de una de esas bestias.%SPEECH_OFF%"
     }
     {
         // this.Text += este trozo, detrás de lo anterior (<a>, que se traduce aparte)
         mode = "pattern"
         en = "<a:str>%SPEECH_ON%The alchemists call them, well, I can't even pronounce it. My tongue simply cannot shape itself to the word for it requires specialized northern lexicography and I've no time to narrow northern verbiage in a fruitless matter of mundane minutiae. Do I look like a phonetician to you? Let's just call them 'gnashslashers.' They're ghoulish cretins, it's %number% of them, and I've seen them eat men alive, so you'd best hope the Gilder is watching - I don't think He'll have any light for you in the belly of one of those beasts!%SPEECH_OFF%"
-        es = "<a:t>%SPEECH_ON%Los alquimistas los llaman... bueno, ni siquiera puedo pronunciarlo. Mi lengua simplemente no puede dar forma a esa palabra, requiere un conocimiento del léxico norteño y no tengo tiempo para farfullar un vocabulario bárbaro en una cuestión de minucias mundanas. ¿Acaso parezco un foneticista? Digamos que los llamaremos «gnashslashers». Son criaturas espeluznantes, hay %number% de ellos, y los he visto devorar hombres vivos, así que es mejor que esperes que el Dorado te esté observando. No creo que Él tenga luz para ti en el vientre de una de esas bestias.%SPEECH_OFF%"
+        es = "<a:t>%SPEECH_ON%Los alquimistas los llaman... bueno, ni siquiera puedo pronunciarlo. Mi lengua simplemente no puede dar forma a esa palabra, requiere un conocimiento del léxico norteño y no tengo tiempo para farfullar un vocabulario bárbaro en una cuestión de minucias mundanas. ¿Acaso parezco un foneticista? Digamos que los llamaremos «rechinadientes». Son criaturas espeluznantes, hay %number% de ellos, y los he visto devorar hombres vivos, así que es mejor que esperes que el Dorado te esté observando. No creo que Él tenga luz para ti en el vientre de una de esas bestias.%SPEECH_OFF%"
     }
     {
         en = "Enter the arena again to start the fight against one unhold"
@@ -19316,7 +19316,7 @@ local pairs = [
     }
     {
         en = "The Untoward"
-        es = "La Gran Calamidad"
+        es = "Los Desventurados"
     }
     // FILE: scripts\contracts\contracts\big_game_hunt_contract.nut
     {
