@@ -75474,10 +75474,9 @@ local pairs = [
         es = "Pasar a la acción"
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
-    // antes: en="Fell beasts have been spotted roaming the hills. The frightened locals are demanding action before attacks occur." es="Se han avistado bestias terribles merodeando por las colinas. Los lugareños, asustados, exigen que se actúe antes de que ataquen."
     {
         en = "Fell beasts have made a den nearby. The frightened locals are demanding action before attacks occur."
-        es = ""
+        es = "Unas bestias terribles han hecho su guarida cerca de aquí. Los lugareños, asustados, exigen que se actúe antes de que ataquen."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
     {
@@ -75485,10 +75484,9 @@ local pairs = [
         es = "Se han avistado bestias terribles merodeando por las colinas. Los lugareños, asustados, exigen que se actúe antes de que ataquen."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
-    // antes: en="Amidst the rolling hills, fell beasts lurk in the darkness, their eyes glowing like embers in the night." es="Entre las colinas ondulantes, bestias terribles acechan en la oscuridad, con los ojos brillando como brasas en la noche."
     {
         en = "Not far from town, fell beasts lurk in the darkness, their eyes glowing like embers in the night."
-        es = ""
+        es = "No lejos del pueblo, unas bestias terribles acechan en la oscuridad, con los ojos brillando como brasas en la noche."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
     {
@@ -75496,10 +75494,9 @@ local pairs = [
         es = "Entre las colinas ondulantes, bestias terribles acechan en la oscuridad, con los ojos brillando como brasas en la noche."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
-    // antes: en="The hills are alive with the haunting cries of fell beasts, their sinister forms weaving through the moonlight." es="Las colinas resuenan con los gritos inquietantes de bestias terribles, cuyas siluetas siniestras serpentean bajo la luz de la luna."
     {
         en = "The night is alive with the haunting cries of fell beasts, their sinister forms weaving through the moonlight."
-        es = ""
+        es = "La noche resuena con los gritos inquietantes de bestias terribles, cuyas siluetas siniestras serpentean bajo la luz de la luna."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
     {
@@ -75507,10 +75504,9 @@ local pairs = [
         es = "Las colinas resuenan con los gritos inquietantes de bestias terribles, cuyas siluetas siniestras serpentean bajo la luz de la luna."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
-    // antes: en="Fear grips the hearts of villagers as fell beasts are sighted circling ominously on the mist-covered hills." es="El miedo atenaza el corazón de los aldeanos desde que se avistaron bestias terribles rondando de forma ominosa por las colinas cubiertas de niebla."
     {
         en = "Fear grips the hearts of villagers as fell beasts are sighted circling ominously near their den."
-        es = ""
+        es = "El miedo atenaza el corazón de los aldeanos desde que se avistaron bestias terribles rondando de forma ominosa cerca de su guarida."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
     {
@@ -75518,10 +75514,9 @@ local pairs = [
         es = "El miedo atenaza el corazón de los aldeanos desde que se avistaron bestias terribles rondando de forma ominosa por las colinas cubiertas de niebla."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
-    // antes: en="Track and exterminate the deadly beasts allegedly prowling the local hills and valleys." es="Rastrea y extermina a las bestias mortíferas que, según dicen, merodean por las colinas y los valles de la zona."
     {
         en = "Track and exterminate the deadly beasts allegedly denning near town."
-        es = ""
+        es = "Rastrea y extermina a las bestias mortíferas que, según dicen, tienen su guarida cerca del pueblo."
     }
     // context: legend_preemptive_beasts_contract.create.m.DescriptionTemplates
     {
@@ -75537,18 +75532,17 @@ local pairs = [
     {
         // "Raid the beast den near " + this.Contract.m.Home.getName()
         mode = "pattern"
-        en = "Raid the beast den near <this.Contract.m.Home.getName()>"
-        es = ""
+        en = "Raid the beast den near <town:str>"
+        es = "Asalta la guarida de bestias cerca de <town>"
     }
     // context: legend_preemptive_beasts_contract.createStates.m.States.push().update.Contract.setScreen()
     // en = "Poachers1"
     // identificador de pantalla
     // en = "Humans"
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_43.png[/img]{%employer% greets you with a worried expression on %their_employer% face.%SPEECH_ON%I'm glad you're here, sellsword. We've been receiving reports of dangerous beasts appearing around the outskirts of our town.%SPEECH_OFF%You look around you, noticing the townsfolk going about their business completely oblivious to the precarious situation their lives are in.%SPEECH_ON%Thankfully, nothing terrible has happened... yet. With your help, we can make sure that it stays that way.%SPEECH_OFF% | %SPEECH_ON%Oi, sellsword! Come, quickly!%SPEECH_OFF%%employer% beckons to you, %their_employer% voice in hushed and hurried tones. You note the urgency in %their_employer% tone as you follow %them_employer% around an isolated corner. %They_employer% looks around agitatedly, as if to ensure you are alone. Preparing for the worst, you reach for your weapon - a move which immediately alarms %them_employer%.%SPEECH_ON%Stop! What are you doing?%SPEECH_OFF%You reply that you'd ask the same of them.%SPEECH_ON%I needed to speak with you in private. Now put that thing away before one of us gets hurt!%SPEECH_OFF%You raise an eyebrow as you rest your hand on the hilt of your weapon, wondering almost out loud just who exactly would be hurt. %employer% barely notices.%SPEECH_ON%Dangerous beasts have been spotted outside of town. Most folks in this town are blissfully unaware of it so far, and I would like to keep it that way. I want you to hunt these beasts down before they cause any trouble.%SPEECH_OFF% | You are greeted by %employer%, who cuts to the chase.%SPEECH_ON%A few days ago, some children claimed they heard strange sounds while they were playing near the edge of town. I had my guards investigate, and they came back saying they found monstrous tracks in the vicinity.%SPEECH_OFF%You turn to look at the guards. One of them is lazily leaning into a makeshift polearm in a manner that makes you fear for the safety of their right eye. Another is staring in awe at %randombrother%, dreamily confessing their desire to become a hero like %them_randombrother% someday. You refocus your attention on %employer%.%SPEECH_ON%Frankly, I wouldn't trust even my dog's life to any of my guards. I want you to head out and kill these beasts before they cause any trouble for us, you hear?%SPEECH_OFF%Before %they_employer% could finish %their_employer% sentence, the guard who was resting against their polearm fell asleep standing, tipping over and stabbing the other guard who was fawning over %randombrother% in their left buttock. The %companyname% will never be left wanting for work in this town, it seems.}" es="[img]gfx/ui/events/event_43.png[/img]{%employer% te recibe con el rostro preocupado.%SPEECH_ON%Me alegra que estés aquí, mercenario. Nos llegan noticias de bestias peligrosas que aparecen en las afueras del pueblo.%SPEECH_OFF%Miras a tu alrededor y ves a los vecinos ocupados en sus asuntos, completamente ajenos a lo precaria que es su situación.%SPEECH_ON%Por suerte, no ha pasado nada terrible... aún. Con tu ayuda, podemos asegurarnos de que siga así.%SPEECH_OFF% | %SPEECH_ON%¡Eh, mercenario! ¡Ven, rápido!%SPEECH_OFF%%employer% te hace señas y te habla en voz baja y apresurada. Notas la urgencia en su tono mientras %lo_employer% sigues hasta una esquina apartada. Mira a su alrededor con nerviosismo, como para asegurarse de que están solos. Preparándote para lo peor, llevas la mano al arma, un gesto que %lo_employer% alarma al instante.%SPEECH_ON%¡Alto! ¿Qué haces?%SPEECH_OFF%Le respondes que eso mismo podrías preguntarle tú.%SPEECH_ON%Necesitaba hablar contigo en privado. ¡Ahora guarda eso antes de que alguien salga herido!%SPEECH_OFF%Arqueas una ceja y apoyas la mano en la empuñadura del arma, preguntándote casi en voz alta quién saldría herido exactamente. %employer% apenas se da cuenta.%SPEECH_ON%Se han avistado bestias peligrosas fuera del pueblo. Por suerte, casi nadie aquí lo sabe todavía, y me gustaría que siguiera así. Quiero que des caza a esas bestias antes de que causen problemas.%SPEECH_OFF% | Te recibe %employer%, que va directo al grano.%SPEECH_ON%Hace unos días, unos niños dijeron haber oído ruidos extraños mientras jugaban cerca de las afueras del pueblo. Mandé a mis guardias a investigar y volvieron diciendo que habían encontrado huellas monstruosas por los alrededores.%SPEECH_OFF%Te vuelves para mirar a los guardias. Uno se apoya con desgana en un arma de asta improvisada, de una forma que te hace temer por su ojo derecho. Otro mira con embeleso a %randombrother% y confiesa, con aire soñador, que algún día quiere llegar a ser una leyenda como %el_randombrother%. Vuelves a centrar tu atención en %employer%.%SPEECH_ON%Francamente, no le confiaría a ninguno de mis guardias ni la vida de mi perro. Quiero que salgas y mates a esas bestias antes de que nos den problemas, ¿me oyes?%SPEECH_OFF%Antes de que termine la frase, el guardia que se apoyaba en el arma de asta se queda dormido de pie, se cae y le clava el arma en la nalga izquierda al que miraba con embeleso a %randombrother%. Por lo visto, a la %companyname% nunca le faltará trabajo en este pueblo.}"
     {
         en = "[img]gfx/ui/events/event_43.png[/img]{%employer% greets you with a worried expression on %their_employer% face.%SPEECH_ON%I'm glad you're here, sellsword. We've been receiving reports of dangerous beasts appearing around the outskirts of our town. A hunter followed their tracks back to their den.%SPEECH_OFF%You look around you, noticing the townsfolk going about their business completely oblivious to the precarious situation their lives are in.%SPEECH_ON%Thankfully, nothing terrible has happened... yet. With your help, we can make sure that it stays that way.%SPEECH_OFF% | %SPEECH_ON%Oi, sellsword! Come, quickly!%SPEECH_OFF%%employer% beckons to you, %their_employer% voice in hushed and hurried tones. You note the urgency in %their_employer% tone as you follow %them_employer% around an isolated corner. %They_employer% looks around agitatedly, as if to ensure you are alone. Preparing for the worst, you reach for your weapon - a move which immediately alarms %them_employer%.%SPEECH_ON%Stop! What are you doing?%SPEECH_OFF%You reply that you'd ask the same of them.%SPEECH_ON%I needed to speak with you in private. Now put that thing away before one of us gets hurt!%SPEECH_OFF%You raise an eyebrow as you rest your hand on the hilt of your weapon, wondering almost out loud just who exactly would be hurt. %employer% barely notices.%SPEECH_ON%Dangerous beasts have been spotted outside of town, and they have made a den nearby. Most folks in this town are blissfully unaware of it so far, and I would like to keep it that way. I want you to raid that den before they cause any trouble.%SPEECH_OFF% | You are greeted by %employer%, who cuts to the chase.%SPEECH_ON%A few days ago, some children claimed they heard strange sounds while they were playing near the edge of town. I had my guards investigate, and they came back saying they found monstrous tracks leading to a den outside town.%SPEECH_OFF%You turn to look at the guards. One of them is lazily leaning into a makeshift polearm in a manner that makes you fear for the safety of their right eye. Another is staring in awe at %randombrother%, dreamily confessing their desire to become a hero like %them_randombrother% someday. You refocus your attention on %employer%.%SPEECH_ON%Frankly, I wouldn't trust even my dog's life to any of my guards. I want you to head out to that den and kill these beasts before they cause any trouble for us, you hear?%SPEECH_OFF%Before %they_employer% could finish %their_employer% sentence, the guard who was resting against their polearm fell asleep standing, tipping over and stabbing the other guard who was fawning over %randombrother% in their left buttock. The %companyname% will never be left wanting for work in this town, it seems.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_43.png[/img]{%employer% te recibe con el rostro preocupado.%SPEECH_ON%Me alegra que estés aquí, mercenario. Nos llegan noticias de bestias peligrosas que aparecen en las afueras del pueblo. Un cazador siguió sus huellas hasta su guarida.%SPEECH_OFF%Miras a tu alrededor y ves a los vecinos ocupados en sus asuntos, completamente ajenos a lo precaria que es su situación.%SPEECH_ON%Por suerte, no ha pasado nada terrible... aún. Con tu ayuda, podemos asegurarnos de que siga así.%SPEECH_OFF% | %SPEECH_ON%¡Eh, mercenario! ¡Ven, rápido!%SPEECH_OFF%%employer% te hace señas y te habla en voz baja y apresurada. Notas la urgencia en su tono mientras %lo_employer% sigues hasta una esquina apartada. Mira a su alrededor con nerviosismo, como para asegurarse de que están solos. Preparándote para lo peor, llevas la mano al arma, un gesto que %lo_employer% alarma al instante.%SPEECH_ON%¡Alto! ¿Qué haces?%SPEECH_OFF%Le respondes que eso mismo podrías preguntarle tú.%SPEECH_ON%Necesitaba hablar contigo en privado. ¡Ahora guarda eso antes de que alguien salga herido!%SPEECH_OFF%Arqueas una ceja y apoyas la mano en la empuñadura del arma, preguntándote casi en voz alta quién saldría herido exactamente. %employer% apenas se da cuenta.%SPEECH_ON%Se han avistado bestias peligrosas fuera del pueblo, y han hecho una guarida cerca. Por suerte, casi nadie aquí lo sabe todavía, y me gustaría que siguiera así. Quiero que asaltes esa guarida antes de que causen problemas.%SPEECH_OFF% | Te recibe %employer%, que va directo al grano.%SPEECH_ON%Hace unos días, unos niños dijeron haber oído ruidos extraños mientras jugaban cerca de las afueras del pueblo. Mandé a mis guardias a investigar y volvieron diciendo que habían encontrado huellas monstruosas que llevaban a una guarida fuera del pueblo.%SPEECH_OFF%Te vuelves para mirar a los guardias. Uno se apoya con desgana en un arma de asta improvisada, de una forma que te hace temer por su ojo derecho. Otro mira con embeleso a %randombrother% y confiesa, con aire soñador, que algún día quiere llegar a ser una leyenda como %el_randombrother%. Vuelves a centrar tu atención en %employer%.%SPEECH_ON%Francamente, no le confiaría a ninguno de mis guardias ni la vida de mi perro. Quiero que vayas a esa guarida y mates a esas bestias antes de que nos den problemas, ¿me oyes?%SPEECH_OFF%Antes de que termine la frase, el guardia que se apoyaba en el arma de asta se queda dormido de pie, se cae y le clava el arma en la nalga izquierda al que miraba con embeleso a %randombrother%. Por lo visto, a la %companyname% nunca le faltará trabajo en este pueblo.}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
@@ -75586,10 +75580,9 @@ local pairs = [
         es = "(Cazador experto) <name> tiene algo que decir."
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_126.png[/img]{%poacher% steps forward and takes a quick glance at the tracks.%SPEECH_ON%Aye, these must surely be the %beasts% that I saw the other day. Looking at these tracks, they must have headed to the %direction% of here.%SPEECH_OFF% | You turn to find %poacher%, who coincidentally just returned from a brief scouting trip. %They_poacher% hunches over the tracks, a wave of recognition immediately washing over %their_poacher% face.%SPEECH_ON%%beasts%! These are definitely the ones I just spotted as well. I saw them to the %direction% of here. If we hurry, perhaps we can catch them before they cause any harm.%SPEECH_OFF% | %SPEECH_ON%It's %beasts%, I'm sure of it.%SPEECH_OFF%Before you are able to take a closer look to confirm what %they_poacher% said, %poacher% is already walking off towards the %direction%. You quickly order the %companyname% to move out.}" es="[img]gfx/ui/events/event_126.png[/img]{%poacher% da un paso al frente y echa un vistazo rápido a las huellas.%SPEECH_ON%Sí, seguro que son %beasts%, las mismas bestias que vi el otro día. Por estas huellas, han tenido que irse hacia el %direction%.%SPEECH_OFF% | Te das la vuelta y ves a %poacher%, que casualmente acaba de volver de una breve exploración. Se agacha sobre las huellas y en su cara se dibuja enseguida una expresión de reconocimiento.%SPEECH_ON%¡%beasts%! Sin duda son las mismas bestias que acabo de ver. Las vi al %direction% de aquí. Si nos damos prisa, quizá les demos alcance antes de que hagan daño.%SPEECH_OFF% | %SPEECH_ON%Son %beasts%, no me cabe duda.%SPEECH_OFF%Antes de que puedas acercarte a confirmar lo que ha dicho, %poacher% ya se aleja hacia el %direction%. Ordenas rápidamente a la %companyname% que se ponga en marcha.}"
     {
         en = "[img]gfx/ui/events/event_126.png[/img]{%poacher% steps forward and takes a quick glance at the tracks.%SPEECH_ON%Aye, these must surely be the %beasts% that I saw the other day. Looking at these tracks, they must have headed to the %direction% of here.%SPEECH_OFF% | You turn to find %poacher%, who coincidentally just returned from a brief scouting trip. %They_poacher% hunches over the tracks, a wave of recognition immediately washing over %their_poacher% face.%SPEECH_ON%%beasts%! These are definitely the ones I just spotted as well. Their den lies to the %direction% of here. If we hurry, perhaps we can catch them in it before they cause any harm.%SPEECH_OFF% | %SPEECH_ON%It's %beasts%, I'm sure of it.%SPEECH_OFF%Before you are able to take a closer look to confirm what %they_poacher% said, %poacher% is already walking off towards the %direction%. You quickly order the %companyname% to move out.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_126.png[/img]{%poacher% da un paso al frente y echa un vistazo rápido a las huellas.%SPEECH_ON%Sí, seguro que son %beasts%, las mismas bestias que vi el otro día. Por estas huellas, han tenido que irse hacia el %direction%.%SPEECH_OFF% | Te das la vuelta y ves a %poacher%, que casualmente acaba de volver de una breve exploración. Se agacha sobre las huellas y en su cara se dibuja enseguida una expresión de reconocimiento.%SPEECH_ON%¡%beasts%! Sin duda son las mismas bestias que acabo de ver. Su guarida está al %direction% de aquí. Si nos damos prisa, quizá las pillemos allí antes de que hagan daño.%SPEECH_OFF% | %SPEECH_ON%Son %beasts%, no me cabe duda.%SPEECH_OFF%Antes de que puedas acercarte a confirmar lo que ha dicho, %poacher% ya se aleja hacia el %direction%. Ordenas rápidamente a la %companyname% que se ponga en marcha.}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
@@ -75602,10 +75595,9 @@ local pairs = [
         es = "{Pongámonos en marcha, entonces. | Cuidado: con %beasts% no se juega. | No nos pagan por horas. ¡En marcha! | A %beasts% les espera una sorpresa muy desagradable.}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_126.png[/img]{%experthunter% springs forward, and before you can stop %them_experthunter%, %they_experthunter% is already on all fours examining the tracks.%SPEECH_ON%Hmmm...%SPEECH_OFF%Wait a minute, is %they_experthunter% licking a piece of dirt from the tracks?%SPEECH_ON%Ah, yes. These must be %beasts% indeed.%SPEECH_OFF%Before you are able to ask %them_experthunter% how %they_experthunter% knows, %they_experthunter% gets up and points to the %direction%.%SPEECH_ON%They went that way. If we hurry, we can catch them before they hurt anyone.%SPEECH_OFF% | %experthunter% taps you on the shoulder from behind.%SPEECH_ON%It's %beasts%, boss. I saw them while I was scouting ahead.%SPEECH_OFF%You are about to ask when did %they_experthunter% even leave in the first place, but %they_experthunter% interrupts you.%SPEECH_ON%There's no time to waste. We should head towards the %direction% immediately if we want to make sure they don't cause any trouble.%SPEECH_OFF% | %SPEECH_ON%Those are definitely the tracks of %beasts% if I have ever seen them.%SPEECH_OFF%%experthunter% saunters over to your side and appears to be measuring the tracks with a stick. %They_experthunter% sniffs the air uncomfortably loudly.%SPEECH_ON%We should head %direction%. They can't be far now.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_126.png[/img]{%experthunter% se adelanta de un salto y, antes de que puedas detener%lo_experthunter%, ya está a cuatro patas examinando las huellas.%SPEECH_ON%Mmm...%SPEECH_OFF%Un momento, ¿está lamiendo un poco de tierra de las huellas?%SPEECH_ON%Ah, sí. Tienen que ser %beasts%, sin duda.%SPEECH_OFF%Antes de que puedas preguntarle cómo lo sabe, se levanta y señala hacia el %direction%.%SPEECH_ON%Se fueron por ahí. Si nos damos prisa, podemos darles alcance antes de que hagan daño a nadie.%SPEECH_OFF% | %experthunter% te da unos golpecitos en el hombro por detrás.%SPEECH_ON%Son %beasts%, jefe. Me topé con esas bestias mientras exploraba más adelante.%SPEECH_OFF%Estás a punto de preguntarle cuándo se había ido siquiera, pero te interrumpe.%SPEECH_ON%No hay tiempo que perder. Deberíamos ir hacia el %direction% de inmediato si queremos asegurarnos de que no causen problemas.%SPEECH_OFF% | %SPEECH_ON%Si alguna vez he visto huellas de %beasts%, son estas.%SPEECH_OFF%%experthunter% se acerca a tu lado con andar tranquilo y parece estar midiendo las huellas con un palo. Olfatea el aire tan fuerte que resulta incómodo.%SPEECH_ON%Deberíamos ir hacia el %direction%. Ya no pueden estar lejos.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_126.png[/img]{%experthunter% springs forward, and before you can stop %them_experthunter%, %they_experthunter% is already on all fours examining the tracks.%SPEECH_ON%Hmmm...%SPEECH_OFF%Wait a minute, is %they_experthunter% licking a piece of dirt from the tracks?%SPEECH_ON%Ah, yes. These must be %beasts% indeed.%SPEECH_OFF%Before you are able to ask %them_experthunter% how %they_experthunter% knows, %they_experthunter% gets up and points to the %direction%.%SPEECH_ON%Their den is that way. If we hurry, we can catch them in it before they hurt anyone.%SPEECH_OFF% | %experthunter% taps you on the shoulder from behind.%SPEECH_ON%It's %beasts%, boss. I saw them while I was scouting ahead.%SPEECH_OFF%You are about to ask when did %they_experthunter% even leave in the first place, but %they_experthunter% interrupts you.%SPEECH_ON%There's no time to waste. We should head towards the %direction% immediately if we want to make sure they don't cause any trouble.%SPEECH_OFF% | %SPEECH_ON%Those are definitely the tracks of %beasts% if I have ever seen them.%SPEECH_OFF%%experthunter% saunters over to your side and appears to be measuring the tracks with a stick. %They_experthunter% sniffs the air uncomfortably loudly.%SPEECH_ON%We should head %direction%. They can't be far now.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_126.png[/img]{%experthunter% se adelanta de un salto y, antes de que puedas detener%lo_experthunter%, ya está a cuatro patas examinando las huellas.%SPEECH_ON%Mmm...%SPEECH_OFF%Un momento, ¿está lamiendo un poco de tierra de las huellas?%SPEECH_ON%Ah, sí. Tienen que ser %beasts%, sin duda.%SPEECH_OFF%Antes de que puedas preguntarle cómo lo sabe, se levanta y señala hacia el %direction%.%SPEECH_ON%Su guarida está por ahí. Si nos damos prisa, podemos pillarlas allí antes de que hagan daño a nadie.%SPEECH_OFF% | %experthunter% te da unos golpecitos en el hombro por detrás.%SPEECH_ON%Son %beasts%, jefe. Me topé con esas bestias mientras exploraba más adelante.%SPEECH_OFF%Estás a punto de preguntarle cuándo se había ido siquiera, pero te interrumpe.%SPEECH_ON%No hay tiempo que perder. Deberíamos ir hacia el %direction% de inmediato si queremos asegurarnos de que no causen problemas.%SPEECH_OFF% | %SPEECH_ON%Si alguna vez he visto huellas de %beasts%, son estas.%SPEECH_OFF%%experthunter% se acerca a tu lado con andar tranquilo y parece estar midiendo las huellas con un palo. Olfatea el aire tan fuerte que resulta incómodo.%SPEECH_ON%Deberíamos ir hacia el %direction%. Ya no pueden estar lejos.%SPEECH_OFF%}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
@@ -75632,10 +75624,11 @@ local pairs = [
     // en = "[img]gfx/ui/events/event_123.png[/img]\x7bYou order your men to scour the field and collect as many parts as they can of the spiders. A few make the mistake of touching the hairs on the webknechts' legs, leaving them scratching quickly forming rashes. | The spiders litter the field like they would the corner of an attic. In death, they look like giant gloves stiffly clasped together. You have the men wrench the legs apart to harvest evidence of the bestial remains. | The mercenaries scour the field, hacking and sawing at the spiders' stiff remains to take back to %employer%. Even in death, the webknechts are ghastly, looking only a moment away from flinching back to life and wrapping themselves around the nearest breathing animal. Their horrifying features and surreal size does not stop some sellswords from dancing around, clicking their tongues and hissing, and all around preying upon the phobias of those less inclined to go near the damned things.\x7d"
     // en base_es
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_04.png[/img]{You return to %employer% and lay one of the pelts clear across %their_employer% desk. Its limp claws rap against the side of the oak. The %person_employer% lifts one, then lets it fall again.%SPEECH_ON%I see you've found those beasts we were looking for.%SPEECH_OFF%You tell %them_employer% of the battle. %They_employer% seems most pleased, taking a small wooden chest out from %their_employer% bookshelf and handing it over.%SPEECH_ON%%reward_completion% crowns, as agreed upon. The people of %townname% deserve the reprieve you have given them from such horrors.%SPEECH_OFF% | When you step in %employer%'s room he recoils almost instantly.%SPEECH_ON%What in the hells of the gods is in your hand, sellsword?%SPEECH_OFF%You hold up the nape of a pelt. Black blood ropes out from the neck and splatters the floor.%SPEECH_ON%One of the beasts you were looking for. If you need evidence of the rest, I got those waiting outside...%SPEECH_OFF%The man holds his hand up, staying you.%SPEECH_ON%One is sufficient for my belief. Very good work, sellsword. Your pay will be with %randomname%, a councilman you probably passed in the halls. He's got the ugly mug on him and he'll be carrying the %reward_completion% crowns, as promised.%SPEECH_OFF%The man takes another look at the beast then slowly shakes his head.%SPEECH_ON%May the dead and their survivors find peace in the passing of those foul creatures.%SPEECH_OFF% | %employer% welcomes your return with a goblet of wine.%SPEECH_ON%Drink up, beast-slayer.%SPEECH_OFF%You're curious as to how he already knows of your success. He waves off your curiosity.%SPEECH_ON%I've many eyes and ears in this land - not spies, of course, but the common folk has a big mouth. I should know, I am one! You did well on this one, sellsword, so have a sip. It's mighty fine wine.%SPEECH_OFF%It's alright. The reward of %reward_completion% crowns you walk out with is far better, though. %employer% stops you.%SPEECH_ON%Just so you know, mercenary, those beasts killed some good men and women out there. Those people might be scared of you, being the sellsword that you are, but they are eternally grateful all the same.%SPEECH_OFF%You weigh the crowns. Quite grateful, yes... | %employer% takes a few steps back.%SPEECH_ON%Ah, uh, I see you've killed the beasts. That's a mighty fine pelt you got there.%SPEECH_OFF%You drop what you've brought: a thick, heavy mane of beastly origin collapsing into a pile of fur and flesh. The man, almost too scared to get close, tosses you a satchel.%SPEECH_ON%%reward_completion% crowns, as agreed upon. I will go to the people and tell them of your success. Finally, we can be at peace.%SPEECH_OFF% | %employer%'s sitting at his table, legs up over a corner. His eyes are staring at the ceiling, the corners of his face pinched with withered folds. He looks at you.%SPEECH_ON%Welcome back. I've been getting word of your doings... of your battles with the monsters.%SPEECH_OFF%You nod, looking around for your reward. The man shows you the door.%SPEECH_ON%%randomname%, a fellow councilman of %townname%, has your payment outside. %reward_completion% crowns as agreed upon. And the people of %townname%, fear you though they may, are blessed all the same by your arrival here. Thank you, mercenary.%SPEECH_OFF% | %employer%'s feeding one of his dogs when you return. The mutt drops its bone to sniff at what you've brought. The man points at the pelt.%SPEECH_ON%What kind of foul thing is that?%SPEECH_OFF%You shrug and toss it onto his table. The dog pokes its nose at one of the claws, growls, then begins to lick it. %employer% smiles briefly, but then goes to his bookshelf, picking up a wooden chest and handing it to you.%SPEECH_ON%%reward_completion% crowns, was it? You should know that you've brought peace to the people of %townname%.%SPEECH_OFF%You nod.%SPEECH_ON%Does their happiness also come in crowns?%SPEECH_OFF%%employer% frowns at your greedy humor.%SPEECH_ON%No, it does not. Have a good day, mercenary.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_04.png[/img]{Regresas ante %employer% y extiendes una de las pieles sobre su escritorio. Sus garras inertes golpean el costado del roble. %Art_employer% %hombre_employer% levanta una de ellas y luego la deja caer de nuevo.%SPEECH_ON%Veo que has encontrado esas bestias que buscábamos.%SPEECH_OFF%Le cuentas cómo fue la batalla. Parece muy satisfech%o_employer%; saca un pequeño cofre de madera de su estantería y te lo entrega.%SPEECH_ON%%reward_completion% coronas, como acordamos. El pueblo de %townname% se merecía el respiro que le has dado frente a tales horrores.%SPEECH_OFF% | Cuando entras en la habitación de %employer%, retrocede casi al instante.%SPEECH_ON%¿Qué diablos tienes en la mano, mercenario?%SPEECH_OFF%Sostienes una de las pieles por la nuca. La sangre negra chorrea del cuello y salpica el suelo.%SPEECH_ON%Una de las bestias que buscabas. Si necesitas pruebas del resto, las tengo esperando afuera...%SPEECH_OFF%%Art_employer% %hombre_employer% levanta la mano, deteniéndote.%SPEECH_ON%Con una me basta para creerte. Muy buen trabajo, mercenario. Tu pago lo tiene %randomname%, un concejal con el que seguramente te cruzaste en los pasillos. Es el de la cara fea, y llevará las %reward_completion% coronas, como se te prometió.%SPEECH_OFF%%Art_employer% %hombre_employer% vuelve a mirar el pellejo de la bestia y luego sacude lentamente la cabeza.%SPEECH_ON%Que los muertos y sus supervivientes encuentren paz con la desaparición de esas criaturas repugnantes.%SPEECH_OFF% | %employer% te da la bienvenida con una copa de vino.%SPEECH_ON%Bebe, cazador de bestias.%SPEECH_OFF%Te preguntas cómo es que ya sabe de tu éxito. Desecha tu curiosidad con un gesto de la mano.%SPEECH_ON%Tengo muchos ojos y oídos en estas tierras; no espías, por supuesto, pero la gente común habla mucho. ¡Bien lo sé yo, que soy parte de ella! Lo hiciste bien en este caso, mercenario, así que toma un sorbo. Es un vino muy bueno.%SPEECH_OFF%No está mal. Aunque el premio de %reward_completion% coronas con el que sales es mucho mejor. %employer% te detiene.%SPEECH_ON%Solo para que lo sepas, mercenario, esas bestias mataron a buenos hombres y mujeres allá afuera. Esas personas pueden tener miedo de ti, siendo el mercenario que eres, pero están eternamente agradecidas de todos modos.%SPEECH_OFF%Sopesas las coronas. Muy agradecidas, sí... | %employer% da unos pasos hacia atrás.%SPEECH_ON%Ah, eh, veo que has matado a las bestias. Menuda piel traes ahí.%SPEECH_OFF%Sueltas lo que has traído: una melena gruesa y pesada de origen bestial que se desploma en un montón de pelo y carne. %Art_employer% %hombre_employer%, casi demasiado asustad%o_employer% para acercarse, te arroja una bolsita.%SPEECH_ON%%reward_completion% coronas, como acordamos. Iré con la gente y les contaré tu éxito. Por fin podremos estar en paz.%SPEECH_OFF% | %employer% está sentad%o_employer% a su mesa, con las piernas encima de una esquina. Sus ojos están fijos en el techo, los rincones de su rostro surcados de arrugas profundas. Te mira.%SPEECH_ON%Bienvenido de vuelta. Me han llegado noticias de lo que has hecho... de tus batallas con los monstruos.%SPEECH_OFF%Asientes y buscas tu recompensa con la mirada. %Art_employer% %hombre_employer% te señala la puerta.%SPEECH_ON%%randomname%, un compañero concejal de %townname%, tiene tu pago afuera. %reward_completion% coronas, como acordamos. Y la gente de %townname%, aunque te tema, se siente bendecida por tu llegada. Gracias, mercenario.%SPEECH_OFF% | %employer% está alimentando a uno de sus perros cuando regresas. El chucho suelta el hueso para olfatear lo que has traído. %Art_employer% %hombre_employer% señala la piel.%SPEECH_ON%¿Qué clase de cosa repugnante es esa?%SPEECH_OFF%Te encoges de hombros y la lanzas sobre su mesa. El perro acerca el hocico a una de las garras, gruñe y luego empieza a lamerla. %employer% sonríe brevemente, pero luego va a su estantería, toma un cofre de madera y te lo entrega.%SPEECH_ON%%reward_completion% coronas, ¿no? Deberías saber que has traído la paz al pueblo de %townname%.%SPEECH_OFF%Asientes.%SPEECH_ON%¿Y su felicidad también se paga en coronas?%SPEECH_OFF%%employer% frunce el ceño ante tu humor codicioso.%SPEECH_ON%No. Que tengas un buen día, mercenario.%SPEECH_OFF%}"
     {
+        // corrige base: "the mutt" es un chucho, no un "sabueso"; "You hold up the nape of a pelt" es sostener la piel por la nuca, que la 1.0 omite; "Black blood ropes out" es que la sangre chorrea, no que "se desliza"
+        // corrige base: "He's got the ugly mug on him" identifica al concejal («Es el de la cara fea»), no "Tiene esa cara fea"; "Your pay will be with" es «Tu pago lo tiene», no el calco "Tu pago estará con"
         en = "[img]gfx/ui/events/event_04.png[/img]{You return to %employer% and lay one of the pelts clear across %their_employer% desk. Its limp claws rap against the side of the oak. The %person_employer% lifts one, then lets it fall again.%SPEECH_ON%I see you've found that den.%SPEECH_OFF%You tell %them_employer% of the battle. %They_employer% seems most pleased, taking a small wooden chest out from %their_employer% bookshelf and handing it over.%SPEECH_ON%%reward_completion% crowns, as agreed upon. The people of %townname% will never know how close such horrors came to their doors.%SPEECH_OFF% | When you step in %employer%'s room he recoils almost instantly.%SPEECH_ON%What in the hells of the gods is in your hand, sellsword?%SPEECH_OFF%You hold up the nape of a pelt. Black blood ropes out from the neck and splatters the floor.%SPEECH_ON%One of the beasts you were looking for. If you need evidence of the rest, I got those waiting outside...%SPEECH_OFF%The man holds his hand up, staying you.%SPEECH_ON%One is sufficient for my belief. Very good work, sellsword. Your pay will be with %randomname%, a councilman you probably passed in the halls. He's got the ugly mug on him and he'll be carrying the %reward_completion% crowns, as promised.%SPEECH_OFF%The man takes another look at the beast then slowly shakes his head.%SPEECH_ON%And to think, those foul creatures were nesting a short walk from our children. May it stay a story.%SPEECH_OFF% | %employer% welcomes your return with a goblet of wine.%SPEECH_ON%Drink up, beast-slayer.%SPEECH_OFF%You're curious as to how he already knows of your success. He waves off your curiosity.%SPEECH_ON%I've many eyes and ears in this land - not spies, of course, but the common folk has a big mouth. I should know, I am one! You did well on this one, sellsword, so have a sip. It's mighty fine wine.%SPEECH_OFF%It's alright. The reward of %reward_completion% crowns you walk out with is far better, though. %employer% stops you.%SPEECH_ON%Just so you know, mercenary, those beasts would have killed some good men and women before long. Those people might be scared of you, being the sellsword that you are, but they would be eternally grateful if they knew.%SPEECH_OFF%You weigh the crowns. Quite grateful, yes... | %employer% takes a few steps back.%SPEECH_ON%Ah, uh, I see you've killed the beasts. That's a mighty fine pelt you got there.%SPEECH_OFF%You drop what you've brought: a thick, heavy mane of beastly origin collapsing into a pile of fur and flesh. The man, almost too scared to get close, tosses you a satchel.%SPEECH_ON%%reward_completion% crowns, as agreed upon. I will go to the people and tell them of your success. Now we can all sleep easy.%SPEECH_OFF% | %employer%'s sitting at his table, legs up over a corner. His eyes are staring at the ceiling, the corners of his face pinched with withered folds. He looks at you.%SPEECH_ON%Welcome back. I've been getting word of your doings... of your battles with the monsters.%SPEECH_OFF%You nod, looking around for your reward. The man shows you the door.%SPEECH_ON%%randomname%, a fellow councilman of %townname%, has your payment outside. %reward_completion% crowns as agreed upon. And the people of %townname%, fear you though they may, are blessed all the same by your arrival here. Thank you, mercenary.%SPEECH_OFF% | %employer%'s feeding one of his dogs when you return. The mutt drops its bone to sniff at what you've brought. The man points at the pelt.%SPEECH_ON%What kind of foul thing is that?%SPEECH_OFF%You shrug and toss it onto his table. The dog pokes its nose at one of the claws, growls, then begins to lick it. %employer% smiles briefly, but then goes to his bookshelf, picking up a wooden chest and handing it to you.%SPEECH_ON%%reward_completion% crowns, was it? You should know that you've kept the peace for the people of %townname%.%SPEECH_OFF%You nod.%SPEECH_ON%Does their happiness also come in crowns?%SPEECH_OFF%%employer% frowns at your greedy humor.%SPEECH_ON%No, it does not. Have a good day, mercenary.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Regresas ante %employer% y extiendes una de las pieles sobre su escritorio. Sus garras inertes golpean el costado del roble. %Art_employer% %hombre_employer% levanta una de ellas y luego la deja caer de nuevo.%SPEECH_ON%Veo que has encontrado esa guarida.%SPEECH_OFF%Le cuentas cómo fue la batalla. Parece muy satisfech%o_employer%; saca un pequeño cofre de madera de su estantería y te lo entrega.%SPEECH_ON%%reward_completion% coronas, como acordamos. La gente de %townname% nunca sabrá lo cerca de sus puertas que llegaron tales horrores.%SPEECH_OFF% | Cuando entras en la habitación de %employer%, retrocede casi al instante.%SPEECH_ON%¿Qué diablos tienes en la mano, mercenario?%SPEECH_OFF%Sostienes una de las pieles por la nuca. La sangre negra chorrea del cuello y salpica el suelo.%SPEECH_ON%Una de las bestias que buscabas. Si necesitas pruebas del resto, las tengo esperando afuera...%SPEECH_OFF%%Art_employer% %hombre_employer% levanta la mano, deteniéndote.%SPEECH_ON%Con una me basta para creerte. Muy buen trabajo, mercenario. Tu pago lo tiene %randomname%, un concejal con el que seguramente te cruzaste en los pasillos. Es el de la cara fea, y llevará las %reward_completion% coronas, como se te prometió.%SPEECH_OFF%%Art_employer% %hombre_employer% vuelve a mirar el pellejo de la bestia y luego sacude lentamente la cabeza.%SPEECH_ON%Y pensar que esas criaturas repugnantes anidaban a un paseo de nuestros niños. Que todo quede en un cuento.%SPEECH_OFF% | %employer% te da la bienvenida con una copa de vino.%SPEECH_ON%Bebe, cazador de bestias.%SPEECH_OFF%Te preguntas cómo es que ya sabe de tu éxito. Desecha tu curiosidad con un gesto de la mano.%SPEECH_ON%Tengo muchos ojos y oídos en estas tierras; no espías, por supuesto, pero la gente común habla mucho. ¡Bien lo sé yo, que soy parte de ella! Lo hiciste bien en este caso, mercenario, así que toma un sorbo. Es un vino muy bueno.%SPEECH_OFF%No está mal. Aunque el premio de %reward_completion% coronas con el que sales es mucho mejor. %employer% te detiene.%SPEECH_ON%Solo para que lo sepas, mercenario, esas bestias no habrían tardado en matar a buenos hombres y mujeres. Esas personas pueden tener miedo de ti, siendo el mercenario que eres, pero te estarían eternamente agradecidas si lo supieran.%SPEECH_OFF%Sopesas las coronas. Muy agradecidas, sí... | %employer% da unos pasos hacia atrás.%SPEECH_ON%Ah, eh, veo que has matado a las bestias. Menuda piel traes ahí.%SPEECH_OFF%Sueltas lo que has traído: una melena gruesa y pesada de origen bestial que se desploma en un montón de pelo y carne. %Art_employer% %hombre_employer%, casi demasiado asustad%o_employer% para acercarse, te arroja una bolsita.%SPEECH_ON%%reward_completion% coronas, como acordamos. Iré con la gente y les contaré tu éxito. Ahora todos podremos dormir tranquilos.%SPEECH_OFF% | %employer% está sentad%o_employer% a su mesa, con las piernas encima de una esquina. Sus ojos están fijos en el techo, los rincones de su rostro surcados de arrugas profundas. Te mira.%SPEECH_ON%Bienvenido de vuelta. Me han llegado noticias de lo que has hecho... de tus batallas con los monstruos.%SPEECH_OFF%Asientes y buscas tu recompensa con la mirada. %Art_employer% %hombre_employer% te señala la puerta.%SPEECH_ON%%randomname%, un compañero concejal de %townname%, tiene tu pago afuera. %reward_completion% coronas, como acordamos. Y la gente de %townname%, aunque te tema, se siente bendecida por tu llegada. Gracias, mercenario.%SPEECH_OFF% | %employer% está alimentando a uno de sus perros cuando regresas. El chucho suelta el hueso para olfatear lo que has traído. %Art_employer% %hombre_employer% señala la piel.%SPEECH_ON%¿Qué clase de cosa repugnante es esa?%SPEECH_OFF%Te encoges de hombros y la lanzas sobre su mesa. El perro acerca el hocico a una de las garras, gruñe y luego empieza a lamerla. %employer% sonríe brevemente, pero luego va a su estantería, toma un cofre de madera y te lo entrega.%SPEECH_ON%%reward_completion% coronas, ¿no? Deberías saber que has mantenido la paz del pueblo de %townname%.%SPEECH_OFF%Asientes.%SPEECH_ON%¿Y su felicidad también se paga en coronas?%SPEECH_OFF%%employer% frunce el ceño ante tu humor codicioso.%SPEECH_ON%No. Que tengas un buen día, mercenario.%SPEECH_OFF%}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
@@ -75658,8 +75651,9 @@ local pairs = [
     // en base_es
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
+        // corrige base: "I will not go into the grave with a frown on my face" es con el ceño fruncido, no "con una mueca en la cara"; "the mischievous brigands" se pierde en la 1.0 («las pruebas de los bandidos»)
         en = "[img]gfx/ui/events/event_04.png[/img]{%employer% welcomes your return.%SPEECH_ON%I've already heard the, I suppose, splendid news. I can believe it, though. A bunch of brigands playing dress up. Wolves in... wolf clothing?%SPEECH_OFF%%They_employer% grins at you, expecting a laugh at his cheesy joke. You shrug. %They_employer% shrugs, too.%SPEECH_ON%Ah, well. Your payment, %reward_completion% crowns, is waiting for you outside. I will tell the people of %townname% that the monsters they fear are but men.%SPEECH_OFF% | You return with the costumes of the foolish brigands. %employer% tilts the disguises left to right.%SPEECH_ON%Interesting. They're very well done. I'd almost say the brigands were clever here.%SPEECH_OFF%%They_employer% picks up one of the masks and looks just about ready to try it on, then pauses as though %they_employer% shouldn't do this with an audience. %They_employer% puts it back down and smiles at you.%SPEECH_ON%Well, anyway, sellsword... good work. You'll have %reward_completion% crowns waiting for you outside with one of %townname%'s councilmen. %They_employer%'ll be looking out for you. Now, the people of %townname% can stop looking over their shoulders.%SPEECH_OFF% | %employer% reels in laughter at your reveal.%SPEECH_ON%Men? It was only men?%SPEECH_OFF%You nod, but try and get the man back on track.%SPEECH_ON%They would have killed a lot of peasants and they were still a dangerous lot.%SPEECH_OFF%Your employer nods.%SPEECH_ON%Of course, of course! I didn't mean to belittle anything or anyone. Don't dare assume things of me, sellsword, those are my friends and neighbors they were waiting for out there! Anyway, you did what I asked of you and for that I am very grateful.%SPEECH_OFF%%They_employer% hands over a satchel of crowns. You count %reward_completion% inside before making your leave. The %person_employer% hollers out to you.%SPEECH_ON%Surely you understand trying to find humor in this horrible world, right? Because it is I who would have gone to the funerals of all those slain. I will not go into the grave with a frown on my face, no matter how hard this damned place tries to force it on me.%SPEECH_OFF% | You show %employer% the evidence of the mischievous brigands. %They_employer% picks through the lumps of disguises, rubbing crusty blood off his fingers.%SPEECH_ON%That is the blood of men alright. Are you sure that they weren't just having fun playing pretend and the real monsters are still out there?%SPEECH_OFF%You purse your lips and explain that they attacked you with very not-pretend weapons. %employer% nods, seemingly understanding, though a little suspicious.%SPEECH_ON%Well, I suppose I could just wait and see if the monsters show up. If they do, well, a man betrayed makes for a mighty fine monster in and of itself, wouldn't you agree?%SPEECH_OFF%You just tell the man to pay you and wait and see if he should be so untrusting. %They_employer% nods, giving you %reward_completion% crowns and seeing you off.%SPEECH_ON%I truly do hope you are telling the truth, mercenary. %townname% could use a reprieve from the horrors that is constantly lashing out from this damned world.%SPEECH_OFF% | %employer% runs a finger along the edge of a disguise.%SPEECH_ON%The fur is soft to the touch. Very real...%SPEECH_OFF%%They_employer% looks up at you.%SPEECH_ON%I have to wonder if they killed the original monsters, and then... decided to wear their pelts? Why, though? Do you think they were cursed?%SPEECH_OFF%You shrug and answer.%SPEECH_ON%All I can say is that they had the guise of monsters, and the cruelty of them as well. They attacked us and paid for it. Have any of your locals spotted any creatures in awhile?%SPEECH_OFF%The man brings out a satchel of %reward_completion% crowns and slides it over to you.%SPEECH_ON%No, they haven't. In fact, the few who heard the stories are starting to venture out again. I don't mean down the roads, but leaving the safety of their front doors is a big step for some! You've definitely kept the peace here, sellsword, and for that we thank you.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{%employer% te da la bienvenida a tu regreso.%SPEECH_ON%Ya me han llegado las, supongo, espléndidas noticias. Aunque no me cuesta creerlo. Un grupo de bandidos disfrazados. ¿Lobos con... piel de lobo?%SPEECH_OFF%Te sonríe, esperando que te rías de su chiste malo. Te encoges de hombros. También se encoge de hombros.%SPEECH_ON%Ah, bueno. Tu pago, %reward_completion% coronas, te espera afuera. Le diré a la gente de %townname% que los monstruos a los que temen no son más que hombres.%SPEECH_OFF% | Regresas con los disfraces de los estúpidos bandidos. %employer% inclina los disfraces a un lado y a otro.%SPEECH_ON%Interesante. Están muy bien hechos. Casi diría que los bandidos fueron listos esta vez.%SPEECH_OFF%Toma una de las máscaras y parece a punto de probársela, pero se detiene como si no debiera hacerlo delante de público. La vuelve a dejar y te sonríe.%SPEECH_ON%Bueno, en cualquier caso, mercenario... buen trabajo. Tendrás %reward_completion% coronas esperándote afuera con uno de los concejales de %townname%. Estará pendiente de ti. Ahora la gente de %townname% puede dejar de mirar por encima del hombro.%SPEECH_OFF% | %employer% se ríe a carcajadas al oír tu revelación.%SPEECH_ON%¿Hombres? ¿Eran solo hombres?%SPEECH_OFF%Asientes, pero intentas reconducir la conversación.%SPEECH_ON%Habrían matado a muchos campesinos, y aun así eran un grupo peligroso.%SPEECH_OFF%%employer% asiente.%SPEECH_ON%¡Por supuesto, por supuesto! No pretendía menospreciar nada ni a nadie. No te atrevas a hacer suposiciones sobre mí, mercenario: ¡era a mis amigos y vecinos a quienes esperaban ahí fuera! En fin, hiciste lo que te pedí y por eso te estoy muy agradecid%o_employer%.%SPEECH_OFF%Te entrega una bolsa de coronas. Cuentas %reward_completion% en su interior antes de marcharte. %Art_employer% %hombre_employer% te grita mientras te alejas.%SPEECH_ON%Entenderás que uno intente encontrarle el humor a este mundo horrible, ¿verdad? Porque habría sido yo quien fuera a los funerales de todos los muertos. No me iré a la tumba con el ceño fruncido, por mucho que este maldito lugar se empeñe en ello.%SPEECH_OFF% | Le muestras a %employer% las pruebas de los bandidos bromistas. Revisa los montones de disfraces, limpiándose la sangre seca de los dedos.%SPEECH_ON%Esto es sangre de hombre, desde luego. ¿Seguro que no se estaban divirtiendo jugando a disfrazarse y que los verdaderos monstruos siguen ahí fuera?%SPEECH_OFF%Frunces los labios y explicas que te atacaron con armas muy reales, no de mentira. %employer% asiente, aparentemente comprendiendo, aunque un poco suspicaz.%SPEECH_ON%Bueno, supongo que podría esperar y ver si los monstruos aparecen. Si lo hacen, en fin, un hombre traicionado es de por sí un monstruo de lo más temible, ¿no te parece?%SPEECH_OFF%Solo le dices que te pague y que espere a ver si de verdad tiene motivos para ser tan desconfiad%o_employer%. Asiente, te entrega %reward_completion% coronas y te despide.%SPEECH_ON%De verdad espero que estés diciendo la verdad, mercenario. A %townname% le vendría bien un respiro de los horrores que este maldito mundo no deja de escupir.%SPEECH_OFF% | %employer% pasa un dedo por el borde de un disfraz.%SPEECH_ON%La piel es suave al tacto. Muy real...%SPEECH_OFF%Levanta la vista hacia ti.%SPEECH_ON%Me pregunto si mataron a los monstruos de verdad y luego... decidieron ponerse sus pieles. Pero ¿por qué? ¿Crees que estaban malditos?%SPEECH_OFF%Te encoges de hombros y respondes.%SPEECH_ON%Lo único que puedo decir es que tenían el aspecto de los monstruos, y también su crueldad. Nos atacaron y lo pagaron. ¿Alguno de tus vecinos ha visto alguna criatura últimamente?%SPEECH_OFF%%Art_employer% %hombre_employer% saca una bolsa con %reward_completion% coronas y te la desliza.%SPEECH_ON%No, ninguno. De hecho, los pocos que oyeron las historias empiezan a aventurarse fuera otra vez. No me refiero a salir a los caminos, ¡pero cruzar la puerta de casa ya es un gran paso para algunos! Sin duda has mantenido la paz aquí, mercenario, y por eso te lo agradecemos.%SPEECH_OFF%}"
     }
     // en = "Beast, men... what matters is the crowns."
     // en base_es
@@ -75667,8 +75661,9 @@ local pairs = [
     // en base_es
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
+        // corrige base: "resting on his laurels" es un eufemismo que el cubo revela después; la 1.0 lo explicita ("haciendo sus necesidades") y pierde el chiste: «descansando en sus laureles»
         en = "[img]gfx/ui/events/event_04.png[/img]{You find %employer% resting on %their_employer% laurels. %They_employer% stands and pulls %their_employer% pants up, a servant quickly retrieving a bucket from whence %they_employer% was sitting. The poor servant quickly rushes out of the room. %employer% points at the Nachzehrer head dangling from your hand.%SPEECH_ON%That is absolutely disgusting. %randomname%, give the %companyname% their pay. %reward_completion% crowns, was it?%SPEECH_OFF% | You place the Nachzehrer head onto %employer%'s desk. For some reason, fluids still issue from its neck, dribbling down the side of the oak and no doubt staining it. The %person_employer% leans back, tenting %their_employer% fingers on %their_employer% belly.%SPEECH_ON%Nachzehrers? And what else, ghosts?%SPEECH_OFF%The %person_employer% snickers to %themselves_employer%.%SPEECH_ON%Nothing is too difficult for you, sellsword.%SPEECH_OFF%%They_employer% snaps %their_employer% fingers and a servant comes up, handing you a satchel of %reward_completion% crowns. | Between the battle and walking to %employer%'s place, the maw of the Nachzehrer became filled with flies, its tongue replaced by a formless, throbbing black ball that's more buzz than bite. %employer% takes one look at it and puts a cloth to %their_employer% mouth.%SPEECH_ON%Yes, I get it, take it away, please.%SPEECH_OFF%%They_employer% waves one of %their_employer% guards over and you are handed a satchel of %reward_completion% crowns. | A steely eyed %employer% leans forward to get a good look at the Nachzehrer head you've brought in.%SPEECH_ON%That is quite the sight, mercenary. I'm happy you have brought it to me.%SPEECH_OFF%%They_employer% leans back.%SPEECH_ON%Leave it on my desk. Maybe I can scare the children with it. The little gits are getting too used to fineries methinks.%SPEECH_OFF%%They_employer% snaps his fingers and a servant comes to give you %reward_completion% crowns. | You bring the Nachzehrer head to %employer% who stares at it for a long time.%SPEECH_ON%That reminds me of someone. I can't quite put my finger on it, and I'm not sure I should. Excuse me, sellsword, I borrow your time without paying for it. Servant, give the %companyname% their money!%SPEECH_OFF%You are rewarded as promised. | %employer% takes the Nachzehrer head and holds it up. A few mewling cats seemingly appear out of nowhere, circling beneath it like buzzards would overhead. %They_employer% throws it out the window and the felines go running.%SPEECH_ON%Good work, sellsword. %reward_completion% crowns, as promised.%SPEECH_OFF% | You put a Nachzehrer head on %employer%'s table. %They_employer% looks up from a dinner plate, glances at the head, then at you.%SPEECH_ON%I was eating, sellsword.%SPEECH_OFF%The silverware clatters as the disgusted %person_employer% shoves the plate aside. A servant whisks the food away, probably to try and eat it himself. %employer% takes a satchel out and puts it on the table.%SPEECH_ON%%reward_completion% crowns as was promised.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Encuentras a %employer% descansando en sus laureles. Se levanta y se sube los pantalones, mientras un sirviente se apresura a retirar un cubo de donde estaba sentad%o_employer%. El pobre sirviente sale a toda prisa de la habitación. %employer% señala la cabeza de Nachzehrer que cuelga de tu mano.%SPEECH_ON%Esto es absolutamente repugnante. %randomname%, dale a la %companyname% su paga. ¿Eran %reward_completion% coronas?%SPEECH_OFF% | Colocas la cabeza de Nachzehrer sobre el escritorio de %employer%. Por alguna razón, aún le salen fluidos del cuello, que gotean por el costado del roble y sin duda lo manchan. %Art_employer% %hombre_employer% se recuesta y junta las yemas de los dedos sobre la barriga.%SPEECH_ON%¿Nachzehrers? ¿Y qué más, fantasmas?%SPEECH_OFF%%Art_employer% %hombre_employer% se ríe para sí.%SPEECH_ON%Nada es demasiado difícil para ti, mercenario.%SPEECH_OFF%Chasquea los dedos y se acerca un sirviente, que te entrega una bolsa con %reward_completion% coronas. | Entre la batalla y el camino hasta la casa de %employer%, las fauces del Nachzehrer se han llenado de moscas, y su lengua ha quedado reemplazada por una bola negra, informe y palpitante, que zumba más de lo que muerde. %employer% le echa un solo vistazo y se tapa la boca con un paño.%SPEECH_ON%Sí, ya lo veo, llévatela, por favor.%SPEECH_OFF%Hace una seña a uno de sus guardias y te entregan una bolsa con %reward_completion% coronas. | %employer%, con mirada de acero, se inclina hacia delante para ver bien la cabeza de Nachzehrer que has traído.%SPEECH_ON%Menudo espectáculo, mercenario. Me alegra que me la hayas traído.%SPEECH_OFF%Se recuesta.%SPEECH_ON%Déjala en mi escritorio. Quizá pueda asustar a los niños con ella. Me parece que los mocosos se están acostumbrando demasiado a los lujos.%SPEECH_OFF%Chasquea los dedos y un sirviente se acerca para darte %reward_completion% coronas. | Llevas la cabeza de Nachzehrer a %employer%, que se queda mirándola un buen rato.%SPEECH_ON%Me recuerda a alguien. No consigo saber a quién, y no estoy segur%o_employer% de querer saberlo. Disculpa, mercenario, te robo tu tiempo sin pagar por él. ¡Sirviente, dale a la %companyname% su dinero!%SPEECH_OFF%Recibes tu recompensa, como se te prometió. | %employer% toma la cabeza de Nachzehrer y la sostiene en alto. Unos cuantos gatos maullando aparecen como de la nada y dan vueltas debajo de ella como lo harían los buitres en el cielo. La tira por la ventana y los felinos salen corriendo tras ella.%SPEECH_ON%Buen trabajo, mercenario. %reward_completion% coronas, como se te prometió.%SPEECH_OFF% | Pones una cabeza de Nachzehrer sobre la mesa de %employer%. Levanta la vista de un plato de comida, mira la cabeza y luego a ti.%SPEECH_ON%Estaba comiendo, mercenario.%SPEECH_OFF%Los cubiertos repiquetean cuando %art_employer% %hombre_employer%, asquead%o_employer%, aparta el plato. Un sirviente se lleva la comida a toda prisa, probablemente para intentar comérsela él mismo. %employer% saca una bolsa y la deja sobre la mesa.%SPEECH_ON%%reward_completion% coronas, como se prometió.%SPEECH_OFF%}"
     }
     // en = "Rid the town of nachzehrers"
     // en base_es
@@ -75808,12 +75803,7 @@ local pairs = [
         es = "{%SPEECH_ON%Nos aseguraremos de que todo el pueblo sepa del buen trabajo que has hecho.%SPEECH_OFF%}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().start.List.push().text.::Const.LegendMod.Language.arrayToText()
-    {
-        // text = ::Const.LegendMod.Language.arrayToText(poachers, "and", ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len()," leaves", " leave") + " your party",
-        mode = "pattern"
-        en = "<::Const.LegendMod.Language.arrayToText(poachers, and, ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len(),  leaves,  leave)> your party"
-        es = ""
-    }
+    // en = "<::Const.LegendMod.Language.arrayToText(poachers, and, ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len(),  leaves,  leave)> your party"  // cubierto por los patrones "<names:str> leaves your party" y "<names:str> leave your party" que ya están traducidos en el corpus; convertirlo los duplicaría
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_10.png[/img]{Not all of the poachers who joined your hunt made it back alive, and as you part ways, you wonder if there was more you could've done.}"
@@ -76195,7 +76185,7 @@ local pairs = [
     // context: legend_belly_dancer_dances_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]Sitting around the campfire with the rest of the company, your thoughts almost melt with the licking flames as you stare into the heap of glowing logs and bramble. Much of the company is equally transfixed as a quiet contemplation enthralls them to the flame and the thoughts of recent days. Suddenly, a shadow sucks you out of your trance and you look up to see %belly_dancer%, the company belly dancer circling the flame, foot sweeping the ground between the company and the object of their focus. By design perhaps, most of the company has turned their focus to the southern woman, who with delicate yet deliberate movements is clearing a circle around the fire, kicking loose stones and outstretched legs to form a clear patch of earth. Sufficiently intrigued, the company obliges, pulling back and making space for the mysterious singer-dancer.\n\nHer stage now cleared and a suitably receptive audience acquired, the belly dancer begins her show, leading with a low chant and a slow, rhythmic dance. She methodically circles the flame, casting shadows that creep onto and past each member of the company as her chant becomes a gentle song you can't understand, although it stirs a sense of loss and longing within you. After a few moments of this, you think the belly dancer is almost done, but a sudden explosion in energy dispels such thoughts: her gentle circling of the flame has erupted into movements you can only describe as leaps as she repeatedly clears the flame in single, graceful movements. The awe of the company is clear- equal part impressed by her musical cadence and concerned that one wrong step would plunge her into the flames. As though playing into the fears of her crowd, %belly_dancer% edges closer to the flame, twirling and spinning in such elegant twists that she appeared as one with the flame itself, bursting forth from it to plaster shadows across the company, now thoroughly rapt by her dangerous and haunting performance. \n\nJust as you thought the dancer had in fact become the very flames she courted, a sudden wave of dust cakes the flame and tempers the raging storm within. A single movement signalled both the end of her dance and the flame's dominant presence before the company. With a simple bow and smile, the resplendent dancer thanks you for the company, and wishes everyone a good night. The crackling of the now subdued flame captures the mood well, with much of the company slack-jawed at the touching performance they just witnessed. Some take it as a good cue to leave for sleep, others remain by the fire, stunned into a new contemplation. Beside them, embers crack, and the fire begins to whisper back to life."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]Junto a la hoguera, con el resto de la compañía, tus pensamientos casi se funden con las lenguas de fuego mientras contemplas el montón de troncos y zarzas incandescentes. Buena parte de la compañía está igual de absorta, sumida en una callada contemplación que la mantiene prendida de las llamas y de los recuerdos de los últimos días. De pronto, una sombra te saca del trance y, al alzar la vista, ves a %belly_dancer%, la bailarina del vientre de la compañía, rodeando el fuego y barriendo con el pie el suelo entre la compañía y el objeto de su atención. Quizá a propósito, casi toda la compañía ha vuelto la atención hacia la mujer sureña, que con movimientos delicados pero deliberados va despejando un círculo alrededor del fuego, apartando a patadas piedras sueltas y piernas estiradas hasta dejar un trozo de tierra despejado. Ya con la curiosidad despierta, la compañía accede, se echa hacia atrás y deja sitio a la misteriosa cantante y bailarina.\n\nCon su escenario despejado y un público bien dispuesto, la bailarina del vientre empieza su espectáculo con un canto grave y una danza lenta y rítmica. Rodea las llamas con método, proyectando sombras que reptan sobre cada miembro de la compañía y más allá, mientras su canto se convierte en una suave canción que no entiendes, aunque despierta en ti una sensación de pérdida y de añoranza. Al cabo de unos momentos, crees que la bailarina ya casi ha terminado, pero un repentino estallido de energía disipa esa idea: su suave ronda alrededor del fuego se ha transformado en movimientos que solo puedes describir como saltos, pues salva las llamas una y otra vez de un solo y grácil impulso. El asombro de la compañía es evidente, a partes iguales impresionada por su cadencia musical y preocupada por que un mal paso la arroje a las llamas. Como si jugara con los temores de su público, %belly_dancer% se acerca aún más al fuego, girando y dando vueltas con tal elegancia que parece fundirse con las propias llamas, de las que brota para proyectar sombras sobre toda la compañía, ya por completo cautivada por su peligrosa e inquietante actuación. \n\nJusto cuando creías que la bailarina se había convertido de verdad en las mismas llamas que cortejaba, una repentina oleada de polvo cubre el fuego y aplaca la tormenta desatada en su interior. Un solo movimiento marca a la vez el final de su danza y el de la presencia dominante del fuego ante la compañía. Con una sencilla reverencia y una sonrisa, la resplandeciente bailarina te agradece la compañía y desea a todos buenas noches. El crepitar de las llamas, ahora apaciguadas, refleja bien el ánimo general: buena parte de la compañía se ha quedado boquiabierta ante la conmovedora actuación que acaba de presenciar. Algunos lo toman como la señal para irse a dormir; otros se quedan junto al fuego, sumidos por el asombro en una nueva contemplación. A su lado, las brasas crepitan y el fuego empieza a susurrar de nuevo a la vida."
     }
     // context: legend_belly_dancer_dances_encounter.createScreens.m.Screens.push().Options.Text
     {
@@ -76210,7 +76200,7 @@ local pairs = [
     // context: legend_belly_dancer_dances_encounter.createScreens.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Amazed by the belly dancer's mesmerising performance!"
-        es = ""
+        es = "¡Se maravilló con la hipnótica actuación de la bailarina del vientre!"
     }
     // FILE: scripts\encounters\camp\legend_bros_cure_traumatized_encounter.nut
     // context: legend_bros_cure_traumatized_encounter.createScreens.m.Screens.push().Title
@@ -76380,8 +76370,8 @@ local pairs = [
     {
         // text = ::format("You spend [color=" + ::Const.UI.Color.NegativeEventValue + "]%d[/color] Tools and Supplies", toolsSpent)
         mode = "pattern"
-        en = "<::format(You spend [color= + ::Const.UI.Color.NegativeEventValue + ]%d[/color] Tools and Supplies, toolsSpent)>"
-        es = ""
+        en = "You spend <v:int_tag> Tools and Supplies"
+        es = "Gastas <v> Herramientas y suministros"
     }
     // context: legend_ironmonger_offends_blacksmith_encounter.onPrepareVariables._vars.push()
     // en = "blacksmith"  // nombre de la variable %blacksmith%; no se muestra
@@ -76458,10 +76448,9 @@ local pairs = [
         es = "¿Cuánta arena guardas en esos bolsillos?"
     }
     // context: legend_nomad_remembers_past_encounter.::inherit().createScreens.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
-    // antes: en="{Reflected on %their_nomad% survival against the city states}" es="{Reflexionó sobre cómo sobrevivió a las ciudades estado}"
     {
         en = "Reflected on %their_nomad% survival against the city states"
-        es = ""
+        es = "Reflexionó sobre cómo sobrevivió a las ciudades estado"
     }
     // context: legend_nomad_remembers_past_encounter.::inherit().createScreens.m.Screens.push().start.List.push().::Legends.EventList.changeMood()._event.buildText()
     {
@@ -76477,10 +76466,9 @@ local pairs = [
         es = "El bosque arde..."
     }
     // context: legend_recruitment_druid_camp_encounter.createScreens.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_25.png[/img]{From a distance, you see a great blaze, the size of a small mountain, over a section of the old woods. You reckon it's perhaps a little under an hour's trek, but you feel oddly compelled to pay tribute to the death of something that has spanned so many centuries.}" es="[img]gfx/ui/events/event_25.png[/img]{A lo lejos ves un gran incendio, del tamaño de una pequeña montaña, sobre una parte del viejo bosque. Calculas que estará a algo menos de una hora de camino, pero sientes el extraño impulso de rendir tributo a la muerte de algo que ha abarcado tantos siglos.}"
     {
         en = "[img]gfx/ui/events/legend_forest_burns.png[/img]{From a distance, you see a great blaze, the size of a small mountain, over a section of the old woods. You reckon it's perhaps a little under an hour's trek, but you feel oddly compelled to pay tribute to the death of something that has spanned so many centuries.}"
-        es = ""
+        es = "[img]gfx/ui/events/legend_forest_burns.png[/img]{A lo lejos ves un gran incendio, del tamaño de una pequeña montaña, sobre una parte del viejo bosque. Calculas que estará a algo menos de una hora de camino, pero sientes el extraño impulso de rendir tributo a la muerte de algo que ha abarcado tantos siglos.}"
     }
     // context: legend_recruitment_druid_camp_encounter.createScreens.m.Screens.push().Text
     {
@@ -76521,7 +76509,7 @@ local pairs = [
     // context: legend_vala_crafts_staff_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/legend_vala_recruitment.png[/img]{The sounds of a heated argument draw you from your tent. You step outside to see %vala% rummaging through the inventory, frantically looking for something, while %randombrother% and %randombrother2% try to talk her out of it.%SPEECH_ON%Ye, daft witch! I spent hours organizing these!%SPEECH_OFF%%vala% doesn't even look their way and keeps at her task, while the two watch helplessly, clearly afraid of the wisewoman's growing powers. You shake your head and begin to step forward to interfere, just as the vala finally pulls a gnarled staff from the mess. You decide to remain in the shadows a while longer as she plants the staff into the earth and retrieves a runestone from her tunic. You feel your curiosity swelling as she works on securing the stone to the staff's tip. Suddenly, she turns her head towards you.%SPEECH_ON%Is it nice to creep up on a lady in the dark, captain?%SPEECH_OFF%She smiles and you walk out of the shadows, slightly embarrassed, even though you are sure you have made nary a sound. She shifts her focus back to the staff and starts chanting. Slowly, the dead wood sprouts and elongates, taking hold of the gemstone. The staff shifts like wet, unnatural flesh and you find your hand grasping your sword's handle firmly. \n\n The movement ends as abruptly as it had began, the roots twisting and coiling one last time until it looks as if the stone had always been a part of the weapon. It looks like it is not yet done, however. %Their_vala% eyes roll back, exposing only the whites, but even in her trance, you cannot help but be impressed by the practiced grace of an artisan spinning an invisible thread.\n\nAt least a minute passes in tense silence, your men watching the proceedings intently, when finally Vala's eyes return to normal and she exhales, clearly exhausted. Where the gnarled roots once twisted, the staff is now long and slender, etched with an ornate, pulsating pattern. It hums with latent power as %vala% shifts it in her grip. After a moment, she speaks.%SPEECH_ON%It is done. The enchantment is complete. You cannot sell this, captain. You simply can't.%SPEECH_OFF%You nod and turn around, feeling her gaze lingering on your back as you walk to your tent.}"
-        es = ""
+        es = "[img]gfx/ui/events/legend_vala_recruitment.png[/img]{El ruido de una acalorada discusión te hace salir de tu tienda. Fuera ves a %vala% revolviendo el inventario, buscando algo con frenesí, mientras %randombrother% y %randombrother2% intentan disuadirla.%SPEECH_ON%¡Bruja chiflada! ¡Me pasé horas ordenando todo esto!%SPEECH_OFF%%vala% ni siquiera los mira y sigue a lo suyo, mientras los dos observan impotentes, claramente asustados por los crecientes poderes de la sabia. Niegas con la cabeza y empiezas a avanzar para intervenir, justo cuando la vala por fin saca un bastón nudoso del desorden. Decides quedarte un rato más entre las sombras mientras ella clava el bastón en la tierra y saca una piedra rúnica de su túnica. Sientes crecer tu curiosidad mientras trabaja para fijar la piedra en la punta del bastón. De repente, vuelve la cabeza hacia ti.%SPEECH_ON%¿Te parece bonito acechar a una dama en la oscuridad, capitán?%SPEECH_OFF%Sonríe, y sales de las sombras con algo de vergüenza, aunque estás seguro de no haber hecho el menor ruido. Ella vuelve a centrarse en el bastón y empieza a salmodiar. Poco a poco, la madera muerta brota y se alarga, aferrando la gema. El bastón se retuerce como carne húmeda y antinatural, y descubres que tu mano aferra con fuerza el puño de tu espada. \n\n El movimiento termina tan bruscamente como había empezado: las raíces se retuercen y se enroscan una última vez, hasta que parece que la piedra siempre hubiera formado parte del arma. Sin embargo, no parece que haya terminado. Se le ponen los ojos en blanco, pero incluso en trance no puedes evitar admirar la gracia experta de una artesana que hila un hilo invisible.\n\nPasa al menos un minuto de tenso silencio, con tus hombres siguiendo el proceso con atención, hasta que por fin los ojos de la Vala vuelven a la normalidad y exhala, claramente agotada. Donde antes se retorcían las raíces nudosas, el bastón es ahora largo y esbelto, grabado con un dibujo ornamentado y palpitante. Zumba con un poder latente mientras %vala% lo acomoda en la mano. Al cabo de un momento, habla.%SPEECH_ON%Ya está. El encantamiento está completo. No puedes venderlo, capitán. Sencillamente no puedes.%SPEECH_OFF%Asientes y te das la vuelta, sintiendo su mirada clavada en tu espalda mientras caminas hacia tu tienda.}"
     }
     // en = "<bowyer:str>'s <name:str>"
     // en base_es
@@ -76590,7 +76578,7 @@ local pairs = [
     // context: legend_belly_dancer_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "I'll pay you 1000 crowns right now if you join us."
-        es = ""
+        es = "Te pagaré 1000 coronas en este momento si te unes a nosotros."
     }
     // context: legend_belly_dancer_encounter.createScreens.m.Screens.push().start._event.m.Dude.getBackground().m.RawDescription
     {
@@ -76609,7 +76597,7 @@ local pairs = [
     // context: legend_belly_dancer_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_163.png[/img]{You offer a thousand crowns to the dancer. She keeps picking up the coins from her performance- one at a time - and putting them in her clay pot. It is almost a silent affair, coins clapping loudly as they fall into a nearly empty barrel of clay. She looks up, looks down. She puts in one more crown then gets to her feet. She strips off her clothes and holds out her hand.%SPEECH_ON%The Gilded One must be gleaming upon us both, for you to have earned such keep, and no doubt He has guided your purse here to bring it to me.%SPEECH_OFF%You nod and shake her hand. The dancer asks that she take a look at your inventory.%SPEECH_ON%A body like mine, anything will fit, inside or out, I'll make it work.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_163.png[/img]{Le ofreces mil coronas a la bailarina. Ella sigue recogiendo las monedas de su actuación, una a una, y metiéndolas en su vasija de barro. Es un asunto casi silencioso; las monedas resuenan con fuerza al caer en un tarro de barro casi vacío. Levanta la vista, la baja. Echa una corona más y luego se pone en pie. Se quita la ropa y te tiende la mano.%SPEECH_ON%El Dorado debe de estar brillando sobre los dos para que hayas ganado semejante fortuna, y sin duda Él ha guiado tu bolsa hasta aquí para traérmela.%SPEECH_OFF%Asientes y le estrechas la mano. La bailarina pide echar un vistazo a tu inventario.%SPEECH_ON%En un cuerpo como el mío cabe cualquier cosa, por dentro o por fuera; ya haré que encaje.%SPEECH_OFF%}"
     }
     // FILE: scripts\encounters\events\legend_recruitment_nomad_encounter.nut
     // context: legend_recruitment_nomad_encounter.createScreens.m.Screens.extend().Title
@@ -76620,17 +76608,17 @@ local pairs = [
     // context: legend_recruitment_nomad_encounter.createScreens.m.Screens.extend().Text
     {
         en = "[img]gfx/ui/events/event_161.png[/img]The sun blisters and cracks what little is not covered by the sand. The tribe is doing well despite the heat, but all are silent, fearing to lose the remaining moisture in the mouths. \n\nDistantly, a figure crests dune — daubed in ragged silks and trailing themselves desperately. \nEventually you meet, they are the sole survivor of their nomad tribe, cut down to the last."
-        es = ""
+        es = "[img]gfx/ui/events/event_161.png[/img]El sol abrasa y agrieta lo poco que no cubre la arena. A la tribu le va bien pese al calor, pero todos guardan silencio por miedo a perder la poca humedad que les queda en la boca. \n\nA lo lejos, una figura corona una duna, envuelta en sedas andrajosas y arrastrándose con desesperación. \nPor fin se encuentran: nadie más de su tribu nómada ha sobrevivido; los abatieron hasta el último."
     }
     // context: legend_recruitment_nomad_encounter.createScreens.m.Screens.extend().Options.Text
     {
         en = "We always need more like us."
-        es = ""
+        es = "Siempre nos hacen falta más como nosotros."
     }
     // context: legend_recruitment_nomad_encounter.createScreens.m.Screens.extend().Options.Text
     {
         en = "Keep walking stranger."
-        es = ""
+        es = "Sigue tu camino, quienquiera que seas."
     }
     // FILE: scripts\encounters\events\legend_recruitment_vala_encounter.nut
     // context: legend_recruitment_vala_encounter.createScreens.m.Screens.extend().Text
@@ -76733,7 +76721,7 @@ local pairs = [
     // context: legend_camp_unlock_kitchen_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/legend_camp_hunt.png[/img]Passing by the local kitchen, you suddenly remember that the alcohol stocks are running low, perhaps it is time to get some ingredients for the camp's kitchen?\n\n%description%"
-        es = ""
+        es = "[img]gfx/ui/events/legend_camp_hunt.png[/img]Al pasar por la cocina del lugar, de repente recuerdas que las reservas de alcohol se están agotando. ¿Quizá sea hora de conseguir algunos ingredientes para la cocina del campamento?\n\n%description%"
     }
     // context: legend_camp_unlock_kitchen_encounter.createScreens.m.Screens.push().Options.Text
     {
@@ -76743,7 +76731,7 @@ local pairs = [
     // context: legend_camp_unlock_kitchen_encounter.createScreens.m.Screens.push().start.List.push().text
     {
         en = "Cooking unlocked in camp"
-        es = ""
+        es = "Cocina desbloqueada en el campamento"
     }
     // FILE: scripts\encounters\generic\legend_camp_unlock_painter_encounter.nut
     // context: legend_camp_unlock_painter_encounter.createScreens.m.Screens.push().Text
@@ -76815,10 +76803,9 @@ local pairs = [
     }
     // FILE: scripts\encounters\generic\legend_minstrel_performs_at_tavern_encounter.nut
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
-    // antes: en="Wandering around the town you spot your company gathered around a crackling fire. The familiar sounds of your mercenaries—laughing, drinking, and sharpening blades. %minstrel%, a quiet figure strumming his lute by the fire's edge, he spots you and approaches. %SPEECH_ON%Tonight, I'd like to perform.%SPEECH_OFF% You look up, raising an eyebrow. %SPEECH_ON%Perform? For who?%SPEECH_OFF% %minstrel% smiles at you. %SPEECH_ON%The tavern, the locals could use some cheering up. And the coin's always good.%SPEECH_OFF%" es="Paseando por el pueblo, ves a tu compañía reunida alrededor de un fuego chisporroteante. Los sonidos familiares de tus mercenarios: risas, bebida y hojas afilándose. %minstrel%, una figura callada que rasguea su laúd junto al fuego, te ve y se acerca. %SPEECH_ON%Esta noche me gustaría actuar.%SPEECH_OFF% Alzas la vista y levantas una ceja. %SPEECH_ON%¿Actuar? ¿Para quién?%SPEECH_OFF% %minstrel% te sonríe. %SPEECH_ON%En la taberna; a la gente del lugar no le vendría mal animarse un poco. Y las monedas nunca sobran.%SPEECH_OFF%"
     {
         en = "[img]gfx/ui/events/event_20.png[/img]Wandering around the town you spot your company gathered around a crackling fire. The familiar sounds of your company - laughing, drinking, and sharpening blades. %minstrel% spots you, gets up from strumming %their_minstrel% lute by the fire's edge and approaches hesitantly. %SPEECH_ON%Tonight, I'd like to perform.%SPEECH_OFF% You look up, raising an eyebrow. %SPEECH_ON%Perform? For whom?%SPEECH_OFF% The minstrel smiles at you. %SPEECH_ON%The tavern, who else, the locals and our boys and whoever's gonna have me! Everyone could use some cheering up. And the coin's always good.%SPEECH_OFF%At least the last part has some merit."
-        es = ""
+        es = "[img]gfx/ui/events/event_20.png[/img]Paseando por el pueblo, ves a tu compañía reunida alrededor de un fuego chisporroteante. Los sonidos familiares de tu compañía: risas, bebida y hojas afilándose. %minstrel% te ve, deja de rasguear su laúd junto al fuego, se levanta y se acerca con vacilación. %SPEECH_ON%Esta noche me gustaría actuar.%SPEECH_OFF% Alzas la vista y levantas una ceja. %SPEECH_ON%¿Actuar? ¿Para quién?%SPEECH_OFF% %minstrel% te sonríe. %SPEECH_ON%¡En la taberna, dónde si no! ¡Para la gente del lugar, para nuestros muchachos y para quien quiera oírme! A todos nos vendría bien animarnos un poco. Y las monedas nunca sobran.%SPEECH_OFF%Al menos lo último tiene algo de sentido."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
     {
@@ -76828,20 +76815,16 @@ local pairs = [
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.Text
     {
         en = "A little merriment has never hurt anybody."
-        es = ""
+        es = "Un poco de jolgorio nunca le ha hecho daño a nadie."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.getResult
-    {
-        // getResult = @(_event) ::Math.rand(0, 3) != 0 ? "Succeeded": "Failed"
-        en = "Succeeded"
-        es = ""
-    }
+    // en = "Succeeded"  // identificador de la pantalla de destino; no se muestra
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.getResult
     // en = "Failed"  // identificador de pantalla que devuelve getResult, no se muestra
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.Text
     {
         en = "No, I want everyone on their best behavior tonight."
-        es = ""
+        es = "No, esta noche quiero que todo el mundo se porte como es debido."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Title
     {
@@ -76849,10 +76832,9 @@ local pairs = [
         es = "En la taberna"
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
-    // antes: en="The tavern is packed with locals, the air thick with the smell of roasted meat and spilled ale. You stand near the door, watching as %minstrel% steps onto the makeshift stage, lute in hand. The chatter dies down, and with a few practiced strums, begins. The song fills the room—rich, smooth, and powerful—telling tales of heroic deeds of your company. The crowd listens, some swaying to the melody, others caught in the enchantment of his words. By the time the last note rings out, the room erupts into applause. The barkeep, a burly man with a wide grin, slaps a coin on the table, nodding at you. %SPEECH_ON%That was worth more than a tankard of ale!%SPEECH_OFF% %minstrel% smiles, accepting the praise with humility, and you watch as the tavern fills with laughter and cheer, the energy of the crowd lighter than it had been all day." es="La taberna está abarrotada de gente del lugar, y el aire está cargado del olor de la carne asada y la cerveza derramada. Te quedas cerca de la puerta y observas cómo %minstrel% sube al escenario improvisado, laúd en mano. Las conversaciones se apagan y, con unos cuantos rasgueos expertos, empieza. La canción llena la sala, rica, suave y poderosa, y cuenta las hazañas heroicas de tu compañía. El público escucha; algunos se mecen al ritmo de la melodía y otros quedan prendados del hechizo de sus palabras. Cuando suena la última nota, la sala estalla en aplausos. El tabernero, un hombre corpulento de amplia sonrisa, planta una moneda sobre la mesa y te hace un gesto con la cabeza. %SPEECH_ON%¡Eso ha valido más que una jarra de cerveza!%SPEECH_OFF% %minstrel% sonríe y acepta los elogios con humildad, y ves cómo la taberna se llena de risas y alegría; el ánimo del público es más ligero de lo que ha sido en todo el día."
     {
         en = "[img]gfx/ui/events/event_92.png[/img]The tavern is packed with locals, the air thick with the smell of roasted meat and spilled ale. You stand near the door, watching as %minstrel% steps onto the makeshift stage, lute in hand. The chatter dies down, and with a few practiced strums, the minstrel begins. The song fills the room - rich, smooth, and powerful—telling tales of heroic deeds of your company. The crowd listens, some swaying to the melody, others caught in the enchantment of %their_minstrel% words. By the time the last note rings out, the room erupts into applause. The barkeep, a burly man with a wide grin, slaps a coin on the table, nodding at you. %SPEECH_ON%That was worth more than a tankard of ale!%SPEECH_OFF% %minstrel% smiles, accepting the praise with humility, and you watch as the tavern fills with laughter and cheer, the energy of the crowd lighter than it had been all day."
-        es = ""
+        es = "[img]gfx/ui/events/event_92.png[/img]La taberna está abarrotada de gente del lugar, y el aire está cargado del olor de la carne asada y la cerveza derramada. Te quedas cerca de la puerta y observas cómo %minstrel% sube al escenario improvisado, laúd en mano. Las conversaciones se apagan y, con unos cuantos rasgueos expertos, empieza. La canción llena la sala, rica, suave y poderosa, y cuenta las hazañas heroicas de tu compañía. El público escucha; algunos se mecen al ritmo de la melodía y otros quedan prendados del hechizo de sus palabras. Cuando suena la última nota, la sala estalla en aplausos. El tabernero, un hombre corpulento de amplia sonrisa, planta una moneda sobre la mesa y te hace un gesto con la cabeza. %SPEECH_ON%¡Eso ha valido más que una jarra de cerveza!%SPEECH_OFF% %minstrel% sonríe y acepta los elogios con humildad, y ves cómo la taberna se llena de risas y alegría; el ánimo del público es más ligero de lo que ha sido en todo el día."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
     {
@@ -76860,10 +76842,9 @@ local pairs = [
         es = "La taberna está abarrotada de gente del lugar, y el aire está cargado del olor de la carne asada y la cerveza derramada. Te quedas cerca de la puerta y observas cómo %minstrel% sube al escenario improvisado, laúd en mano. Las conversaciones se apagan y, con unos cuantos rasgueos expertos, empieza. La canción llena la sala, rica, suave y poderosa, y cuenta las hazañas heroicas de tu compañía. El público escucha; algunos se mecen al ritmo de la melodía y otros quedan prendados del hechizo de sus palabras. Cuando suena la última nota, la sala estalla en aplausos. El tabernero, un hombre corpulento de amplia sonrisa, planta una moneda sobre la mesa y te hace un gesto con la cabeza. %SPEECH_ON%¡Eso ha valido más que una jarra de cerveza!%SPEECH_OFF% %minstrel% sonríe y acepta los elogios con humildad, y ves cómo la taberna se llena de risas y alegría; el ánimo del público es más ligero de lo que ha sido en todo el día."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.Text
-    // antes: en="Well done %minstrel%!" es="¡Bien hecho, %minstrel%!"
     {
         en = "Well done, %minstrel%!"
-        es = ""
+        es = "¡Bien hecho, %minstrel%!"
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.Text
     {
@@ -76871,10 +76852,9 @@ local pairs = [
         es = "¡Bien hecho, %minstrel%!"
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
-    // antes: en="%minstrel%'s lighthearted tune fills the tavern, but is quickly interrupted by a drunken patron. %SPEECH_ON%Is this a tavern or a bloody opera?%SPEECH_OFF% Laughter erupts from his table, and soon insults start flying. The minstrel keeps playing, but the jeers escalate.\n Suddenly, one man stumbles up, shoving another. %SPEECH_ON%Shut it!%SPEECH_OFF% He bellows, and before you know it, a full-blown fistfight erupts. Chairs crash, mugs shatter, and the room is chaos. You draw your blade, ready to end it, while %minstrel% steps back, shaking head with a grin. %SPEECH_ON%Next time, I'll sing quieter.%SPEECH_OFF% You and your men move in to break it up." es="La alegre melodía de %minstrel% llena la taberna, pero un cliente borracho la interrumpe enseguida. %SPEECH_ON%¿Esto es una taberna o una maldita ópera?%SPEECH_OFF% En su mesa estallan las carcajadas y pronto empiezan a volar los insultos. La música no se detiene, pero las burlas van a más.\n De repente, un hombre se levanta tambaleándose y empuja a otro. %SPEECH_ON%¡Cierra el pico!%SPEECH_OFF% Brama, y antes de que te des cuenta estalla una pelea a puñetazos en toda regla. Las sillas se estrellan, las jarras se hacen añicos y la sala es un caos. Desenvainas la espada para ponerle fin, mientras %minstrel% retrocede, negando con la cabeza con una sonrisa. %SPEECH_ON%La próxima vez cantaré más bajo.%SPEECH_OFF% Intervienes con tus hombres para separarlos."
     {
         en = "[img]gfx/ui/events/event_06.png[/img]%minstrel%'s lighthearted tune fills the tavern, but only to be quickly interrupted by a drunken patron. %SPEECH_ON%Is this a tavern or a bloody oper-uh?%SPEECH_OFF%Laughter erupts from his table, and soon other insults start flying. The minstrel decides to keep playing, but the jeers rapidly escalate.\nThen, a man gets up and shoves another.%SPEECH_ON%Shut it!%SPEECH_OFF%He bellows drunkenly and sure as the sun comes up, a full-blown brawl erupts. Mugs and chairs shatter on heads of neighbors and chaos ensues. You ready your knuckles to end it, signaling the men to do the same, while %minstrel% slinks out the back, shaking %their_minstrel% head with a grin. %SPEECH_ON%Next time, I'll sing quieter.%SPEECH_OFF%You and your men move in to break it up."
-        es = ""
+        es = "[img]gfx/ui/events/event_06.png[/img]La alegre melodía de %minstrel% llena la taberna, pero un cliente borracho no tarda en interrumpirla. %SPEECH_ON%¿Esto es una taberna o una maldita ópe-ra?%SPEECH_OFF%En su mesa estallan las carcajadas y pronto empiezan a volar otros insultos. %minstrel% decide seguir tocando, pero las burlas van rápidamente a más.\nEntonces un hombre se levanta y empuja a otro.%SPEECH_ON%¡Cierra el pico!%SPEECH_OFF%Brama, borracho, y tan seguro como que sale el sol, estalla una pelea en toda regla. Jarras y sillas se rompen en las cabezas de los vecinos y se desata el caos. Preparas los puños para ponerle fin y haces una señal a tus hombres para que hagan lo mismo, mientras %minstrel% se escabulle por la puerta de atrás, negando con la cabeza con una sonrisa. %SPEECH_ON%La próxima vez cantaré más bajo.%SPEECH_OFF%Intervienes con tus hombres para separarlos."
     }
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Text
     {
@@ -76884,7 +76864,7 @@ local pairs = [
     // context: legend_minstrel_performs_at_tavern_encounter.createScreens.m.Screens.extend().Options.Text
     {
         en = "A tough crowd..."
-        es = ""
+        es = "Un público difícil..."
     }
     // en = "Had a good brawl"
     // en base_es
@@ -76953,10 +76933,9 @@ local pairs = [
     }
     // FILE: scripts\encounters\situation\legend_greenskins_situation_encounter.nut
     // context: legend_greenskins_situation_encounter.createScreens.m.Screens.extend().Text
-    // antes: en="[img]gfx/ui/events/event_77.png[/img]{The market buzzes around you, when a woman's voice breaks through the noise. You overhear her speaking to a vendor, her words heavy with grief.%SPEECH_ON%My husband was a guard at the north gate%SPEECH_OFF%she says, her voice trembling.%SPEECH_ON%Orcs ambushed him at dawn. They... they took him down before he could even fight back. He never stood a chance%SPEECH_OFF% she adds quietly, wiping away a tear. You move on, the weight of her sorrow lingering in the air, a grim reminder of how quickly fate can strike.}" es="[img]gfx/ui/events/event_77.png[/img]{El mercado bulle a tu alrededor cuando la voz de una mujer se abre paso entre el ruido. La oyes hablar con un vendedor, con palabras cargadas de pena.%SPEECH_ON%Mi marido era guardia en la puerta norte%SPEECH_OFF%dice, con voz temblorosa.%SPEECH_ON%Los orcos le tendieron una emboscada al alba. Lo... lo derribaron antes de que pudiera siquiera defenderse. No tuvo ninguna oportunidad%SPEECH_OFF% añade en voz baja, enjugándose una lágrima. Sigues tu camino, con el peso de su dolor flotando en el aire, un sombrío recordatorio de lo rápido que puede golpear el destino.}"
     {
         en = "[img]gfx/ui/events/event_77.png[/img]{The market buzzes around you, when a woman's voice breaks through the noise. You overhear her speaking to a vendor, her words heavy with grief.%SPEECH_ON%My husband was a guard at the north gate%SPEECH_OFF%She says, her voice trembling.%SPEECH_ON%Orcs ambushed him at dawn. They... they took him down before he could even fight back. He never stood a chance%SPEECH_OFF%She adds quietly, wiping away a tear. You move on, the weight of her sorrow lingering in the air, a grim reminder of how quickly fate can strike.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_77.png[/img]{El mercado bulle a tu alrededor cuando la voz de una mujer se abre paso entre el ruido. La oyes hablar con un vendedor, con palabras cargadas de pena.%SPEECH_ON%Mi marido era guardia en la puerta norte%SPEECH_OFF%Dice, con voz temblorosa.%SPEECH_ON%Los orcos le tendieron una emboscada al alba. Lo... lo derribaron antes de que pudiera siquiera defenderse. No tuvo ninguna oportunidad%SPEECH_OFF%Añade en voz baja, enjugándose una lágrima. Sigues tu camino, con el peso de su dolor flotando en el aire, un sombrío recordatorio de lo rápido que puede golpear el destino.}"
     }
     // context: legend_greenskins_situation_encounter.createScreens.m.Screens.extend().Text
     {
@@ -76971,317 +76950,310 @@ local pairs = [
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Desperate Time"
-        es = ""
+        es = "Tiempos desesperados"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_92.png[/img]{The drought has turned %settlement% into a withered husk of itself. Crops have curled into ash and the peasantry looks like gaunt specters shuffling through the dust, their faces caved with hunger. As you try to come to a decision whether to make a stop or to simply push on forward, a sudden commotion in the town square draws your attention.\n\nA %person_dude% draped in bizarre clothing, laden with clinking talismans and tattered silks is hollering promises of salvation.%SPEECH_ON%The sky weeps, but it has forgotten how to shed its tears! I, the great %dude%, shall bring rain forth!%SPEECH_OFF%%They_dude% shakes %their_dude% wooden bowl and the desperate locals bring whatever coppers and family heirlooms they own.\n\nTaking the offerings, %they_dude% begins a frenzied, erratic dance, chanting in a language that sounds suspiciously like gibberish mixed with coughing. %They_dude% throws handfuls of sparkling dust into the dry air and drops to %their_dude% knees, throwing %their_dude% arms toward the cloudless sky.}",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_92.png[/img]{The drought has turned %settlement% into a withered husk of itself. Crops have curled into ash and the peasantry looks like gaunt specters shuffling through the dust, their faces caved with hunger. As you try to come to a decision whether to make a stop or to simply push on forward, a sudden commotion in the town square draws your attention.\n\nA %person_dude% draped in bizarre clothing, laden with clinking talismans and tattered silks is hollering promises of salvation.%SPEECH_ON%The sky weeps, but it has forgotten how to shed its tears! I, the great %dude%, shall bring rain forth!%SPEECH_OFF%%They_dude% shakes %their_dude% wooden bowl and the desperate locals bring whatever coppers and family heirlooms they own.\n\nTaking the offerings, %they_dude% begins a frenzied, erratic dance, chanting in a language that sounds suspiciously like gibberish mixed with coughing. %They_dude% throws handfuls of sparkling dust into the dry air and drops to %their_dude% knees, throwing %their_dude% arms toward the cloudless sky.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_92.png[/img]{La sequía ha convertido %settlement% en una cáscara marchita de lo que fue. Las cosechas se han retorcido hasta volverse ceniza y los campesinos parecen espectros demacrados que arrastran los pies por el polvo, con los rostros hundidos por el hambre. Mientras intentas decidir si hacer un alto o seguir adelante sin más, un repentino alboroto en la plaza del pueblo atrae tu atención.\n\n%Un_dude% %hombre_dude% vestid%o_dude% con ropas estrafalarias, cargad%o_dude% de talismanes tintineantes y sedas raídas, vocea promesas de salvación.%SPEECH_ON%¡El cielo llora, pero ha olvidado cómo derramar sus lágrimas! ¡Yo, %art_dude% gran %dude%, haré que llueva!%SPEECH_OFF%Agita su cuenco de madera y los lugareños, desesperados, le llevan las pocas monedas de cobre y reliquias familiares que poseen.\n\nTras recoger las ofrendas, empieza una danza frenética y errática, salmodiando en una lengua que suena sospechosamente a jerigonza mezclada con toses. Arroja puñados de polvo centelleante al aire seco y cae de rodillas, alzando los brazos hacia el cielo sin nubes.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Let's see if this buffoonery actually works."
-        es = ""
+        es = "Veamos si esta payasada funciona de verdad."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.getResult
-    {
-        // getResult = @(_event) ::Math.rand(1, 100) <= 10 ? "Rain" : "Drought"
-        en = "Rain"
-        es = ""
-    }
+    // en = "Rain"  // identificador de la pantalla de destino; no se muestra
     // en = "Drought"
     // en base_es
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "I can already see where this goes. Time to leave."
-        es = ""
+        es = "Ya veo cómo va a acabar esto. Hora de irse."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Miracle?"
-        es = ""
+        es = "¿Un milagro?"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_36.png[/img]{For a long, agonizing moment nothing happens and the crowd begins to murmur, their desperate hope slowly turning into anger. But then... a shadow falls over the plaza.\n\nA sudden, booming crack of thunder catches everyone unawares. Fat, heavy drops of water begin to smack against the parched earth, turning the dust into mud. Within moments, a torrential downpour washes over the settlement. The peasants erupt into cheers, weeping and dancing in the mud. The rainmaker looks just as surprised as you are, staring at %their_dude% own hands in utter disbelief before quickly puffing his chest out and taking a deep bow.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_36.png[/img]{Durante un largo y angustioso momento no pasa nada, y la multitud empieza a murmurar; su desesperada esperanza se va convirtiendo poco a poco en ira. Pero entonces... una sombra cae sobre la plaza.\n\nUn trueno repentino y atronador pilla a todos desprevenidos. Gruesas y pesadas gotas de agua empiezan a golpear la tierra reseca y convierten el polvo en barro. En unos instantes, un aguacero torrencial cae sobre el asentamiento. Los campesinos estallan en vítores, llorando y bailando en el barro. %Art_dude% hechicer%o_dude% de la lluvia parece tan sorprendid%o_dude% como tú y se mira las manos con total incredulidad, antes de hinchar el pecho a toda prisa y hacer una profunda reverencia.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Well, I'll be damned."
-        es = ""
+        es = "Vaya, que me aspen."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.List.push().text
     {
         // text = "The drought in " + town.getName() + " has ended"
         mode = "pattern"
-        en = "The drought in <town.getName()> has ended"
-        es = ""
+        en = "The drought in <town:str> has ended"
+        es = "La sequía en <town> ha terminado"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_41.png[/img]{The sky remains a harsh, unyielding blue. The sun beats down with mocking intensity.\n\nThe rainmaker stands up, dusts %their_dude% knees and resumes the dance, a nervous sweat breaking out across %their_dude% brow.%SPEECH_ON%Ah, the spirits are... stubborn today. Give them time!%SPEECH_OFF%%They_dude% stammers, slowly inching toward an alleyway. The crowd's murmurs turn into a low, dangerous growl. Hoes and pitchforks are gripped with intensity. The shuckster realizes %their_dude% luck has run dry, clutches %their_dude% heavy bowl of coppers tightly, and makes a mad dash for %their_dude% life.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_41.png[/img]{El cielo sigue de un azul duro e implacable. El sol cae a plomo con una intensidad burlona.\n\n%Art_dude% hechicer%o_dude% de la lluvia se levanta, se sacude el polvo de las rodillas y retoma la danza, con un sudor nervioso perlándole la frente.%SPEECH_ON%Ah, los espíritus están... tercos hoy. ¡Denles tiempo!%SPEECH_OFF%Tartamudea mientras se acerca poco a poco a un callejón. Los murmullos de la multitud se convierten en un gruñido grave y peligroso. Las manos se aferran con fuerza a azadas y horcas. %Art_dude% farsante se da cuenta de que se le ha acabado la suerte, se aferra a su pesado cuenco de monedas de cobre y echa a correr como alma que lleva el diablo.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "After %them_dude%!"
-        es = ""
+        es = "¡A por %el_dude%!"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Let's see how the locals handle this."
-        es = ""
+        es = "Veamos cómo se las arreglan los lugareños."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Not our problem. Time to leave."
-        es = ""
+        es = "No es asunto nuestro. Hora de irse."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.Options.push().Text
     {
         en = "%catcher% has a way with fleeing prey..."
-        es = ""
+        es = "%catcher% sabe cómo tratar a las presas que huyen..."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Hurried Retreat"
-        es = ""
+        es = "Una retirada apresurada"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_75.png[/img]{You decide a starving, furious mob is not something the company needs today. You quietly signal the men to back away into the side streets. You are almost in the clear when several of the peasants turn their furious glares toward your company. They spit at their feet, hurling insults and shaking their makeshift weapons at you. Clearly they won't be particularly happy to deal with outsiders for a while. You leave the settlement, leaving them to their misery.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_75.png[/img]{Decides que una turba hambrienta y furiosa no es algo que la compañía necesite hoy. Con discreción, haces una señal a los hombres para que se retiren por las calles laterales. Casi has salido del apuro cuando varios campesinos vuelven sus miradas furiosas hacia tu compañía. Escupen a sus pies, lanzan insultos y te amenazan con sus armas improvisadas. Está claro que no les hará mucha gracia tratar con forasteros durante una temporada. Abandonas el asentamiento y los dejas con su miseria.}"
     }
     // en = "Let's get out of here."
     // en base_es
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.::Legends.S.getClosestSettlement().getFactionOfType(::Const.FactionType.Settlement).addPlayerRelation()
     {
         en = "Blamed their woes during a drought on you"
-        es = ""
+        es = "Te culparon de sus penurias durante una sequía"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "Mob Justice"
-        es = ""
+        es = "Justicia de la turba"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_14.png[/img]{The rainmaker doesn't make it far. %Their_dude% elaborate robes snag on a broken cart, and the mob descends upon %them_dude% like a pack of starved hounds. You watch with grim detachment as the furious peasants exact their toll. It is not a clean or quiet affair. By the time they step back, panting and covered in blood, there is little more left of the shuckster than a broken pile of rags and meat.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_14.png[/img]{%Art_dude% hechicer%o_dude% de la lluvia no llega muy lejos. Su ostentosa túnica se engancha en un carro roto, y la turba se abalanza sobre %el_dude% como una jauría de perros hambrientos. Observas con sombría indiferencia cómo los campesinos furiosos se cobran su precio. No es un asunto limpio ni silencioso. Para cuando se apartan, jadeando y cubiertos de sangre, %del_dude% farsante apenas queda algo más que un montón destrozado de harapos y carne.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "A harsh world."
-        es = ""
+        es = "Un mundo cruel."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "Blood in the Valley"
-        es = ""
+        es = "Sangre en el valle"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_36.png[/img]{As the mob slowly walks away from the ruined corpse, a shadow falls over the village.\n\nA violent thunderclap shakes the earth, and heavy drops of rain begin to pour from the sky, washing the blood from the cobblestones, soaking the peasants and your company alike. The mob falls silent, their fury replaced by superstitious feelings of awe dread. Several drop to their knees in the mud, staring at the sky.\n\nPerhaps the gods didn't want a dance. They wanted a sacrifice.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_36.png[/img]{Mientras la turba se aleja despacio del cadáver destrozado, una sombra cae sobre la aldea.\n\nUn trueno violento sacude la tierra y gruesas gotas de lluvia empiezan a caer del cielo, lavando la sangre de los adoquines y empapando por igual a los campesinos y a tu compañía. La turba enmudece; su furia da paso a un sentimiento supersticioso de asombro y pavor. Varios caen de rodillas en el barro, con la vista clavada en el cielo.\n\nQuizá los dioses no querían una danza. Querían un sacrificio.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Uncanny."
-        es = ""
+        es = "Inquietante."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "Misplaced Anger"
-        es = ""
+        es = "Ira mal dirigida"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_43.png[/img]{The %person_dude% is dead, but the sky remains an unyielding blue. The mob's bloodlust however, has been stoked rather than sated. A gaunt man with a rusted sickle points a bloody finger directly at your company.%SPEECH_ON%They rode into town just as %they_dude% did! They're in on it! They came to laugh at our suffering!%SPEECH_OFF%The accusation hangs heavily in the air and the starving mob doesn't need much rousing. The crowd starts forward, makeshift weapons raised.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_43.png[/img]{%Art_dude% %hombre_dude% está muert%o_dude%, pero el cielo sigue de un azul implacable. Sin embargo, la sed de sangre de la turba se ha avivado en lugar de saciarse. Un hombre demacrado con una hoz oxidada señala con un dedo ensangrentado directamente a tu compañía.%SPEECH_ON%¡Llegaron al pueblo al mismo tiempo que %el_dude%! ¡Están compinchados! ¡Vinieron a reírse de nuestro sufrimiento!%SPEECH_OFF%La acusación queda flotando pesadamente en el aire, y a la turba hambrienta no hace falta azuzarla mucho. La multitud avanza con las armas improvisadas en alto.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Fall back! We're leaving!"
-        es = ""
+        es = "¡Retrocedan! ¡Nos vamos!"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Let's give the rabble a lesson."
-        es = ""
+        es = "Démosle una lección a la chusma."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_75.png[/img]{You decide a starving, furious mob is not something the company needs today. You hurriedly signal the men to back away. The peasants spit at their feet, hurling insults and shaking their makeshift weapons at you. Clearly they won't be particularly happy to deal with outsiders for a while. You leave the settlement, leaving them to their misery.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_75.png[/img]{Decides que una turba hambrienta y furiosa no es algo que la compañía necesite hoy. A toda prisa, haces una señal a los hombres para que se retiren. Los campesinos escupen a sus pies, lanzan insultos y te amenazan con sus armas improvisadas. Está claro que no les hará mucha gracia tratar con forasteros durante una temporada. Abandonas el asentamiento y los dejas con su miseria.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_43.png[/img]{What the rainmaker lacked in %their_dude% supposed craft, %they_dude% certainly doesn't in nimbleness and flight of feet. %They_dude% dodges grabbing hands and vaults a fence to disappear between the buildings. The mob howls in frustration. Denied their victim, the starving, furious crowd searches for anyone to vent their frustrations upon.%SPEECH_ON%Outsiders! They're all the same! Bleeding us dry!%SPEECH_OFF%One voice shrieks. Suddenly, stones and crude farming tools are being brandished in the direction of the company.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_43.png[/img]{Lo que %al_dude% hechicer%o_dude% de la lluvia le faltaba en su supuesto oficio, le sobra en agilidad y ligereza de pies. Esquiva las manos que intentan atrapar%lo_dude%, salta una valla y desaparece entre los edificios. La turba aúlla de frustración. Privada de su víctima, la multitud hambrienta y furiosa busca a alguien con quien desahogarse.%SPEECH_ON%¡Forasteros! ¡Son todos iguales! ¡Nos están desangrando!%SPEECH_OFF%Chilla una voz. De pronto, piedras y toscos aperos de labranza se blanden en dirección a la compañía.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Bloody Lesson"
-        es = ""
+        es = "Una lección sangrienta"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_141.png[/img]{You refuse to be chased off by a pack of half-starved peasants. You order the men into formation, and the resulting brawl is short and brutal. You don't use the edges of your blades, mostly relying on fists and the flat of your weapons, but the peasants give back almost as good as they take.\n\n Eventually, they break, groaning, leaving with bruised ribs. The men gather whatever crude implements they dropped in their haste to flee. You spit a curse at the town and order your battered men to march on.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_141.png[/img]{Te niegas a que una panda de campesinos medio muertos de hambre te eche de allí. Ordenas a los hombres que formen, y la pelea que sigue es breve y brutal. Nadie usa el filo de las hojas; todo son puños y golpes con la parte plana de las armas, pero los campesinos devuelven casi tantos golpes como reciben.\n\n Al final se dispersan entre gemidos, con las costillas magulladas. Los hombres recogen los toscos aperos que dejaron caer en su prisa por huir. Escupes una maldición contra el pueblo y ordenas a tus maltrechos hombres que sigan la marcha.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "I knew it would end up like this."
-        es = ""
+        es = "Sabía que acabaría así."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.::Legends.S.getClosestSettlement().getFactionOfType(::Const.FactionType.Settlement).addPlayerRelation()
     {
         en = "Brawled with the local peasantry"
-        es = ""
+        es = "Se enzarzó en una pelea con los campesinos del lugar"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_70.png[/img]{The rainmaker darts into an alley, but finds %themselves_dude% staring down the cold steel of %randombrother%. %dude% crashes to %their_dude% knees, throwing up %their_dude% hands in surrender as the roar of the angry mob can be heard from behind.%SPEECH_ON%Mercy! Please! I'm just trying to survive! I'm just a %person_dude% with a hungry belly!%SPEECH_OFF%%They_dude% pleads, trembling violently.\n\nThe mob is just around the corner. You have mere seconds to decide what to do with the scammer.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_70.png[/img]{%dude% se mete corriendo en un callejón, pero se encuentra de frente con el frío acero de %randombrother%. Cae de rodillas y levanta las manos en señal de rendición, mientras a su espalda se oye el rugido de la turba enfurecida.%SPEECH_ON%¡Piedad! ¡Por favor! ¡Solo intento sobrevivir! ¡No soy más que %un_dude% %hombre_dude% con el estómago vacío!%SPEECH_OFF%Suplica, temblando sin control.\n\nLa turba está a la vuelta de la esquina. Tienes apenas unos segundos para decidir qué hacer con %art_dude% farsante.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Hand %them_dude% over to the peasants."
-        es = ""
+        es = "Entréga%lo_dude% a los campesinos."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Stand your ground. We're keeping %them_dude%."
-        es = ""
+        es = "Mantengan la posición. Nos %lo_dude% quedamos."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Slippery Fish"
-        es = ""
+        es = "Un pez escurridizo"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_20.png[/img]{You order your men to fan out and cut off the rainmaker's escape, but %they're_dude% like a greased pig. %They_dude% slips through a gap in a rotting fence, scrambles over a low rooftop, and completely vanishes into the parched countryside. The mob howls in frustration behind you, but there is noone to vent their rage upon. The drought remains, as does the misery.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_20.png[/img]{Ordenas a tus hombres que se abran en abanico y le corten la huida %al_dude% hechicer%o_dude% de la lluvia, pero es como intentar atrapar un cerdo engrasado. Se cuela por un hueco de una valla podrida, trepa por un tejado bajo y desaparece por completo en el campo reseco. A tu espalda, la turba aúlla de frustración, pero no hay nadie en quien descargar su rabia. La sequía sigue, y la miseria también.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "%They're_dude% gone."
-        es = ""
+        es = "Se ha esfumado."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "The Death of a Shuckster"
-        es = ""
+        es = "El fin de la farsa"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_14.png[/img]{You step aside and shove the weeping %person_dude% toward the angry crowd. The seeming leader of the mob, grateful for your assistance in dispensing justice, offers a nod before falling upon the charlatan. It is a gruesome, bloody spectacle as they tear the false rainmaker limb from limb.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_14.png[/img]{Te haces a un lado y empujas %al_dude% %hombre_dude%, que no para de llorar, hacia la multitud enfurecida. El que parece el cabecilla de la turba, agradecido por tu ayuda para impartir justicia, te dedica un gesto de asentimiento antes de abalanzarse sobre %art_dude% farsante. Es un espectáculo truculento y sangriento: despedazan miembro a miembro a quien les prometía la lluvia.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "%They_dude% earned that."
-        es = ""
+        es = "Se lo ha ganado."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.::Legends.S.getClosestSettlement().getFactionOfType(::Const.FactionType.Settlement).addPlayerRelation()
     {
         en = "Helped the mob catch a scammer"
-        es = ""
+        es = "Ayudó a la turba a atrapar a quien la había estafado"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "Justice?"
-        es = ""
+        es = "¿Justicia?"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_79.png[/img]{The %person_dude% is dead, and the sky remains clear. The mob's bloodlust has been entirely quenched on the charlatan. They disperse slowly back to their homes, dragging what family heirlooms they were able to recover with them. You gather your men and depart the town.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_79.png[/img]{%Art_dude% %hombre_dude% está muert%o_dude%, y el cielo sigue despejado. La turba ha saciado por completo su sed de sangre en %art_dude% farsante. Poco a poco se dispersan de vuelta a sus casas, cargando con las reliquias familiares que han podido recuperar. Reúnes a tus hombres y abandonas el pueblo.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Time to move on."
-        es = ""
+        es = "Hora de seguir adelante."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Life for a Life"
-        es = ""
+        es = "Una vida por otra"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_141.png[/img]{You order your men into formation. When the peasants realize you intend to deny them their justice, a fight breaks out.\n\nThe resulting brawl is ugly. Your men use the flat of their blades and fists against farming tools and stones. Eventually, the battered mob breaks and scatters, but even as they retreat, they don't spare you their words.\n\nYou grab the trembling rainmaker by the scruff of %their_dude% neck.%SPEECH_ON%You owe us your life. The question is, how are you going to pay for it?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_141.png[/img]{Ordenas a tus hombres que formen. Cuando los campesinos se dan cuenta de que pretendes negarles su justicia, estalla una pelea.\n\nLa trifulca que sigue es fea. Tus hombres usan los puños y la parte plana de sus hojas contra aperos de labranza y piedras. Al final, la turba, maltrecha, se rompe y se dispersa, pero ni siquiera en la retirada se ahorran los insultos.\n\nAgarras por el cogote %al_dude% hechicer%o_dude% de la lluvia, que no deja de temblar.%SPEECH_ON%Nos debes la vida. La cuestión es cómo vas a pagarla.%SPEECH_OFF%}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         // Text = "We might yet make a %sibling_dude% out of you.",
         mode = "pattern"
         en = "We might yet make a %sibling_dude% out of you."
-        es = ""
+        es = "Puede que aún hagamos de ti %un_dude% herman%o_dude%."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.getResult._event.m.Dude.getBackground().m.RawDescription
     {
         en = "You saved %name% from a lynching. With nowhere else to go, the charlatan decided to put %their% talents to use as a mercenary."
-        es = ""
+        es = "Salvaste a %name% de un linchamiento. Sin ningún otro sitio adonde ir, decidió poner su talento para la charlatanería al servicio de la compañía como mercenari%o%."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "Get out of here before I change my mind."
-        es = ""
+        es = "Lárgate antes de que cambie de opinión."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.Options.Text[0]
     {
         // this.Options.Text[0] = ::World.Assets.getOrigin().getID() == "scenario.manhunters" ? "Keep %them_dude% chained, lest %they_dude% tries running again." : "We might yet make a %sibling_dude% out of you.";
         en = "Keep %them_dude% chained, lest %they_dude% tries running again."
-        es = ""
+        es = "Manténgan%lo_dude% encadenad%o_dude%, no vaya a intentar huir otra vez."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().start.::Legends.S.getClosestSettlement().getFactionOfType(::Const.FactionType.Settlement).addPlayerRelation()
     {
         en = "You brawled with the local peasantry to protect a scammer"
-        es = ""
+        es = "Te peleaste con los campesinos del lugar para proteger a quien los había estafado"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "New Blood"
-        es = ""
+        es = "Sangre nueva"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_92.png[/img]{%dude% vigorously nods, not realizing the grim fate that may be awaiting %them_dude%.%SPEECH_ON%Yes! Yes, a thousand times yes! My life is yours, captain! I promise you won't regret your decision!%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_92.png[/img]{%dude% asiente con energía, sin darse cuenta del sombrío destino que quizá %lo_dude% espera.%SPEECH_ON%¡Sí! ¡Sí, mil veces sí! ¡Mi vida es tuya, capitán! ¡Te prometo que no te arrepentirás de tu decisión!%SPEECH_OFF%}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "We'll see about that."
-        es = ""
+        es = "Eso ya lo veremos."
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Title
     {
         en = "A Grateful Charlatan"
-        es = ""
+        es = "Gratitud de charlatán"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]{The %person_dude% looks at you, stunned. %They_dude% drops to %their_dude% knees and presses a frantic kiss to your gauntlet.%SPEECH_ON%Thank you! The gods truly bless you, sir! I will sing praises of your company from here to the furthest corners of the world!%SPEECH_OFF%%They_dude% presses a small pouch of crowns into your hand before scrambling off into the dust.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{%Art_dude% %hombre_dude% te mira, atónit%o_dude%. Cae de rodillas y estampa un beso frenético en tu guantelete.%SPEECH_ON%¡Gracias! ¡Los dioses te bendicen de verdad, señor! ¡Cantaré alabanzas de tu compañía de aquí hasta los confines más lejanos del mundo!%SPEECH_OFF%Te pone en la mano una bolsita de coronas antes de escabullirse entre el polvo.}"
     }
     // context: legend_shuckster_encounter.createScreens.m.Screens.push().Options.Text
     {
         en = "What a curious day."
-        es = ""
+        es = "Qué día tan curioso."
     }
     // en = "You gain <v:val_tag> Crowns"
     // en base_es
     // context: legend_shuckster_encounter.onPrepareVariables._vars.push()
-    {
-        en = "catcher"
-        es = ""
-    }
+    // en = "catcher"  // nombre de la variable del evento (%catcher%), no se muestra
     // en = "dude"
     // FILE: scripts\entity\tactical\enemies\legend_bandit_outrider.nut
     // en = "wolf"
@@ -77324,12 +77296,7 @@ local pairs = [
     // en base_es
     // FILE: scripts\entity\tactical\enemies\legend_demon_hound.nut
     // context: legend_demon_hound.teleport.::logDebug()
-    {
-        // ::logDebug("legend_demon_hound: " + this.getName() + " was still being moved after 20 retries (involuntary: " + (this.m.CurrentMovementType == ::Const.Tactical.MovementType.Involuntary) + ", travelling: " + ::Tactical.getNavigator().isTravelling(this) + "), teleporting anyway");
-        mode = "pattern"
-        en = "legend_demon_hound: <this.getName()> was still being moved after 20 retries (involuntary: <this.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(this)>), teleporting anyway"
-        es = ""
-    }
+    // en = "legend_demon_hound: <this.getName()> was still being moved after 20 retries (involuntary: <this.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(this)>), teleporting anyway"  // mensaje de depuración que solo va al log (::logDebug), no se muestra en el juego
     // FILE: scripts\entity\tactical\enemies\legend_goblin_direwolf_rider.nut
     // en = "A Direwolf"
     // en base_es
@@ -77376,10 +77343,7 @@ local pairs = [
     }
     // FILE: scripts\entity\tactical\enemies\legend_rock_unhold.nut
     // context: legend_rock_unhold.m.Biome
-    {
-        en = "grass"
-        es = ""
-    }
+    // en = "grass"  // aspecto interno del unhold de roca (m.Biome), elige iconos y pinceles; no se muestra
     // context: legend_rock_unhold.generateCorpse.corpse.CorpseName
     {
         en = "A Rock Unhold"
@@ -77387,10 +77351,7 @@ local pairs = [
     }
     // FILE: scripts\entity\tactical\enemies\legend_rock_unhold_frost.nut
     // context: legend_rock_unhold_frost.create.m.Biome
-    {
-        en = "winter"
-        es = ""
-    }
+    // en = "winter"  // aspecto interno del unhold de roca (m.Biome), elige iconos y pinceles; no se muestra
     // FILE: scripts\entity\tactical\enemies\legend_spider_cluster.nut
     // context: legend_spider_cluster.generateCorpse.corpse.CorpseName
     {
@@ -77433,6 +77394,7 @@ local pairs = [
     // context: legends_player_horserider.setScenarioValues.newName
     {
         // local newName = riderName + " and " + horseName;
+        // DUDA: el patrón natural sería "<rider:str> and <horse:str>" → "<rider> y <horse>", pero "and" es palabra vacía para Rosetta, así que la regla quedaría sin clave y se probaría contra cualquier cadena sin traducir con " and " (p. ej. "Bows and arrows" saldría "Bows y arrows"); hace falta decidir si se acepta ese riesgo o se deja el nombre del jinete en inglés
         mode = "pattern"
         en = "<riderName> and <horseName>"
         es = ""
@@ -77468,12 +77430,12 @@ local pairs = [
     // context: legend_stalagmite.getName
     {
         en = "Stalagmite"
-        es = ""
+        es = "Estalagmita"
     }
     // context: legend_stalagmite.getDescription
     {
         en = "A solid rock wall. Blocks movement and line of sight."
-        es = ""
+        es = "Una sólida pared de roca. Bloquea el movimiento y la línea de visión."
     }
     // FILE: scripts\entity\tactical\objects\legend_tournament_spectator.nut
     // en = "Spectator"
@@ -77499,10 +77461,9 @@ local pairs = [
     // context: barber_building.create.m.Slot
     // en = "barber"  // identificador de ranura del edificio (m.Slot), no se muestra
     // context: barber_building.create.m.Description
-    // antes: en="Customize the appearance of the men in the company." es="Personaliza la apariencia de los hombres de la compañía."
     {
         en = "Customize the appearance of the mercenaries in the company."
-        es = ""
+        es = "Personaliza la apariencia de los mercenarios de la compañía."
     }
     // context: barber_building.create.m.Description
     {
@@ -77518,14 +77479,14 @@ local pairs = [
     // context: commander_building.create.m.Description
     {
         en = "Assign mercenaries to different tasks while encamped. Tasks that require leaving the camp are restricted while escorting."
-        es = ""
+        es = "Asigna distintas tareas a los mercenarios mientras acampas. Las tareas que exigen salir del campamento quedan restringidas durante una escolta."
     }
     // context: commander_building.getLevel
     // en = "full"  // nivel interno del edificio (getLevel), no se muestra
     // context: commander_building.getDescription
     {
         en = "Take care of your company needs while campaigning. Assign brothers to work in tents. Every tent action requires time and is only performed while camping unless stated otherwise. Tents can be upgraded in the retinue screen."
-        es = ""
+        es = "Atiende las necesidades de tu compañía durante la campaña. Asigna hermanos a trabajar en las tiendas. Cada acción de una tienda requiere tiempo y solo se realiza mientras acampas, salvo que se indique lo contrario. Las tiendas pueden mejorarse en la pantalla del séquito."
     }
     // context: commander_building.create.m.Description
     {
@@ -77583,14 +77544,11 @@ local pairs = [
         es = "Fabrica objetos"
     }
     // context: crafting_building.create.sounds.getCampSounds()
-    {
-        en = "taxidermist"
-        es = ""
-    }
+    // en = "taxidermist"  // nombre del juego de sonidos del campamento (getCampSounds), no se muestra
     // context: crafting_building.getDescription
     {
         en = "Craft items in selected order when encamped. Partial progress is kept."
-        es = ""
+        es = "Fabrica objetos en el orden elegido mientras acampas. Se conserva el progreso parcial."
     }
     // context: crafting_building.getDescription
     {
@@ -77677,7 +77635,7 @@ local pairs = [
     // context: enchanter_building.m.ActivityName
     {
         en = "Enchant"
-        es = ""
+        es = "Encantar"
     }
     // context: enchanter_building.create.m.Slot
     // en = "enchant"  // identificador de ranura del edificio (m.Slot), no se muestra
@@ -77689,7 +77647,7 @@ local pairs = [
     // context: enchanter_building.getDescription
     {
         en = "Inscribe runes in selected order when encamped. Partial progress is kept. Only the Vala can work here."
-        es = ""
+        es = "Inscribe runas en el orden elegido mientras acampas. Se conserva el progreso parcial. Solo la Vala puede trabajar aquí."
     }
     // context: enchanter_building.getDescription
     {
@@ -77772,10 +77730,7 @@ local pairs = [
         es = "Fabrica munición"
     }
     // context: fletcher_building.create.sounds.getCampSounds()
-    {
-        en = "fletcher"
-        es = ""
-    }
+    // en = "fletcher"  // nombre del juego de sonidos del campamento (getCampSounds), no se muestra
     // context: fletcher_building.getTitle
     {
         // return this.m.Name + " *Upgraded*";
@@ -77793,66 +77748,51 @@ local pairs = [
     // context: fletcher_building.getDescription
     {
         en = "Craft ammunition while encamped."
-        es = ""
+        es = "Fabrica munición mientras acampas."
     }
     // context: fletcher_building.getModifierTooltip.ret.text
     {
         // text = "Produces " + ::Legends.Text.colorizeAndPluralize(mod.Craft / 2.0, "positive", "unit") + " of ammo per hour."
         mode = "pattern"
-        en = "Produces <::Legends.Text.colorizeAndPluralize(mod.Craft/2.0, positive, unit)> of ammo per hour."
-        es = ""
+        en = "Produces <rate:val_tag> <u:word> of ammo per hour."
+        es = "Munición producida por hora: <rate>."
     }
     // context: fletcher_building.getModifierTooltip.ret.push().text.::Legends.Text.colorizeAndPluralize()
     {
         // text = ::Legends.Text.colorizeAndPluralize(bro[0] / 2.0, "positive", "unit") + " / hour " + bro[1] + " (" + bro[2] + ")"
         mode = "pattern"
-        en = "<::Legends.Text.colorizeAndPluralize(bro[0]/2.0, positive, unit)> / hour <bro[1]> (<bro[2]>)"
-        es = ""
+        en = "<rate:val_tag> <u:word> / hour <name:str> (<bg:str>)"
+        es = "<rate>/hora <name> (<bg>)"
     }
     // context: fletcher_building.getLevel
-    {
-        // return (this.getUpgraded() ? "tent" : "dude") + "_" + (this.getAssignedBros() > 0 ? "full" : "empty");
-        en = "tent_full"
-        es = ""
-    }
+    // en = "tent_full"  // nivel interno del edificio (getLevel), no se muestra
     // context: fletcher_building.getLevel
-    {
-        // return (this.getUpgraded() ? "tent" : "dude") + "_" + (this.getAssignedBros() > 0 ? "full" : "empty");
-        en = "tent_empty"
-        es = ""
-    }
+    // en = "tent_empty"  // nivel interno del edificio (getLevel), no se muestra
     // context: fletcher_building.getLevel
-    {
-        // return (this.getUpgraded() ? "tent" : "dude") + "_" + (this.getAssignedBros() > 0 ? "full" : "empty");
-        en = "dude_full"
-        es = ""
-    }
+    // en = "dude_full"  // nivel interno del edificio (getLevel), no se muestra
     // context: fletcher_building.getLevel
-    {
-        // return (this.getUpgraded() ? "tent" : "dude") + "_" + (this.getAssignedBros() > 0 ? "full" : "empty");
-        en = "dude_empty"
-        es = ""
-    }
+    // en = "dude_empty"  // nivel interno del edificio (getLevel), no se muestra
     // context: fletcher_building.getResults.res.push().text
     {
         // text = "You created " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.AmmoAdded), "positiveEvent", "unit") + " of ammunition."
         mode = "pattern"
-        en = "You created <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.AmmoAdded), positiveEvent, unit)> of ammunition."
-        es = ""
+        en = "You created <n:val_tag> <u:word> of ammunition."
+        es = "Munición fabricada: <n>."
     }
     // context: fletcher_building.getResults.res.push().text
     {
         // text = "You gained " + ::Legends.Text.colorizeAndPluralize(item.getName(), "positiveEvent", "unit") + "."
+        // colorizeAndPluralize recibe el nombre del objeto como valor y le añade " units" detrás; el patrón lo descarta.
         mode = "pattern"
-        en = "You gained <::Legends.Text.colorizeAndPluralize(item.getName(), positiveEvent, unit)>."
-        es = ""
+        en = "You gained <o:tag><item:str>[/color] <u:word>."
+        es = "Has obtenido <o><item>[/color]."
     }
     // context: fletcher_building.update
     {
         // return "Fletched ... " + ::Math.floor(this.m.AmmoAdded) + " " + ::Legends.Text.pluralize(::Math.floor(this.m.AmmoAdded), "unit") + " of ammunition";
         mode = "pattern"
-        en = "Fletched ... <::Math.floor(this.m.AmmoAdded)> <::Legends.Text.pluralize(::Math.floor(this.m.AmmoAdded), unit)> of ammunition"
-        es = ""
+        en = "Fletched ... <n:int> <u:word> of ammunition"
+        es = "Munición fabricada ... <n>"
     }
     // context: fletcher_building.getDescription
     {
@@ -77925,32 +77865,28 @@ local pairs = [
     // context: gatherer_building.create.m.Description
     {
         en = "Send mercenaries out to gather supplies - meat, herbs, plants, skins, wood and ore. Mining and Woodcutting require some knowledge."
-        es = ""
+        es = "Envía mercenarios a recolectar suministros: carne, hierbas, plantas, pieles, madera y mineral. La Minería y la Tala requieren ciertos conocimientos."
     }
     // context: gatherer_building.create.sounds.getCampSounds()
-    {
-        en = "gatherer"
-        es = ""
-    }
+    // en = "gatherer"  // nombre del juego de sonidos del campamento (getCampSounds), no se muestra
     // context: gatherer_building.getDescription
     {
         en = "Hunt for supplies - meat, herbs, plants, skins, wood and ore. Scrounging for supplies carries a risk of exhaustion and injury."
-        es = ""
+        es = "Busca suministros: carne, hierbas, plantas, pieles, madera y mineral. Rebuscar suministros conlleva riesgo de agotamiento y de heridas."
     }
     // context: gatherer_building.getResults.res.push().text
     {
         // text = "The gatherers brought " + ::Legends.Text.colorizeAndPluralize(item.getName(), "positiveEvent") + "."
         mode = "pattern"
-        en = "The gatherers brought <::Legends.Text.colorizeAndPluralize(item.getName(), positiveEvent)>."
-        es = ""
+        en = "The gatherers brought <item:str_tag>."
+        es = "Los recolectores han traído <item>."
     }
     // context: gatherer_building.getUpdateText.text
-    // antes: en="Gathered ... <meds:int> meds and <items:int> items" es="Recolectado ... <meds> de medicina y <items> objetos"
     {
         // local text = ["Gathered ... " + this.m.Items.len() + " items"];
         mode = "pattern"
-        en = "Gathered ... <this.m.Items.len()> items"
-        es = ""
+        en = "Gathered ... <items:int> items"
+        es = "Recolectado ... <items> objetos"
     }
     // context: gatherer_building.getUpdateText
     {
@@ -77969,70 +77905,69 @@ local pairs = [
     // context: gatherer_building.getUpdateText.text.push().::Legends.Text.pluralize()
     {
         // text.push((::Legends.Professions.ProfessionDefObjects[this.m.CurrentTarget.Profession].Name + " " + this.m.CurrentTarget.Name) + " ... " + hours + " " + ::Legends.Text.pluralize(hours, "hour"));
+        // Los nombres de profesión (Hunting, Mining...) son de una palabra; el resto hasta " ... " es el objetivo.
         mode = "pattern"
-        en = "<::Legends.Professions.ProfessionDefObjects[this.m.CurrentTarget.Profession].Name> <this.m.CurrentTarget.Name> ... <hours> <::Legends.Text.pluralize(hours, hour)>"
-        es = ""
+        en = "<prof:str> <target:str> ... <hours:int> <u:word>"
+        es = "<prof:t>: <target:t> ... <hours> h"
     }
     // context: gatherer_building.getUpdateText.text.push().::String.replace()
     {
         // text.push((::String.replace(::Legends.Professions.ProfessionDefObjects[this.m.PreviousTarget.Profession].Name, "ing", "ed ") + this.m.PreviousTarget.Name + "!") + " ... " + hours + " " + ::Legends.Text.pluralize(hours, "hour"));
+        // El verbo sale de la profesión con "ing" cambiado por "ed " (Hunted, Mined...); no se puede traducir suelto y se descarta.
         mode = "pattern"
-        en = "<::String.replace(::Legends.Professions.ProfessionDefObjects[this.m.PreviousTarget.Profession].Name, ing, ed ) + this.m.PreviousTarget.Name>! ... <hours> <::Legends.Text.pluralize(hours, hour)>"
-        es = ""
+        en = "<verb:word> <target:str>! ... <hours:int> <u:word>"
+        es = "¡Completado: <target:t>! ... <hours> h"
     }
     // context: gatherer_building.getInfo.ret
     {
         // local ret = ["Gathering points per hour: " + (::Math.floor(mod.Craft * 100) / 100.0)];
         mode = "pattern"
-        en = "Gathering points per hour: <::Math.floor(mod.Craft*100)/100.0>"
-        es = ""
+        en = "Gathering points per hour: <points:val>"
+        es = "Puntos de recolección por hora: <points>"
     }
     // context: gatherer_building.getInfo.ret.push()
     {
         // ret.push("Hunting Tier: " + (huntLevel != null ? (::Math.min(3, ::Math.floor(huntLevel / 7))) : 0));
         mode = "pattern"
-        en = "Hunting Tier: <::Math.min(3, ::Math.floor(huntLevel/7))>"
-        es = ""
+        en = "Hunting Tier: <tier:int>"
+        es = "Nivel de caza: <tier>"
     }
     // context: gatherer_building.getInfo.ret.push()
-    {
-        // ret.push("Hunting Tier: " + (huntLevel != null ? (::Math.min(3, ::Math.floor(huntLevel / 7))) : 0));
-        mode = "pattern"
-        en = "Hunting Tier: <0>"
-        es = ""
-    }
+    // en = "Hunting Tier: <0>"  // cubierto por el patrón "Hunting Tier: <tier:int>" de la entrada anterior; convertirlo lo duplicaría
     // context: gatherer_building.getInfo.ret.push()
     {
         // ret.push("Current biome: <span style=\"color:" + ::Const.UI.Color.getHighlightLightBackgroundValue() + ";\">" + ::Const.World.TerrainLocation[biome] + "</span>");
+        // Un patrón no admite la etiqueta <span> literal: <color> se lleva la apertura y <biome> el nombre con el </span>, así que el bioma queda en inglés.
         mode = "pattern"
-        en = "Current biome: <span style=\"color:<::Const.UI.Color.getHighlightLightBackgroundValue()>;\"><::Const.World.TerrainLocation[biome]></span>"
-        es = ""
+        en = "Current biome: <color:str>;\"><biome:str>"
+        es = "Bioma actual: <color>;\"><biome>"
     }
     // context: gatherer_building.getInfo.ret.push()
     {
         en = "No resources available in this location."
-        es = ""
+        es = "No hay recursos disponibles en este lugar."
     }
     // context: gatherer_building.getInfo.text
     {
         // local text = "- " + target.Name + (hours != null ? " (around " + hours + " " + ::Legends.Text.pluralize(hours, "hour") + ")" : "");
         mode = "pattern"
-        en = "- <target.Name> (around <hours> <::Legends.Text.pluralize(hours, hour)>)"
-        es = ""
+        en = "- <target:str> (around <hours:int> <u:word>)"
+        es = "- <target:t> (aprox. <hours> h)"
     }
     // context: gatherer_building.getInfo.text
     {
         // local text = "- " + target.Name + (hours != null ? " (around " + hours + " " + ::Legends.Text.pluralize(hours, "hour") + ")" : "");
         mode = "pattern"
-        en = "- <target.Name + >"
-        es = ""
+        en = "- <target:str>"
+        es = "- <target:t>"
     }
     // context: gatherer_building.getInfo.ret.push()
     {
         // ret.push("<span style=\"color:%negative%; display: inline-block; padding-left: 2rem;\">Requires Hunting Tier " + target.Tier + "</span>");
+        // Un patrón no admite la etiqueta <span> literal: <open> se lleva la apertura y <tier> el número con el </span>.
         mode = "pattern"
-        en = "<span style=\"color:%negative%; display: inline-block; padding-left: 2rem;\">Requires Hunting Tier <target.Tier></span>"
-        es = ""
+        en = "<open:str>Requires Hunting Tier <tier:str>"
+        es = "<open>Requiere nivel de caza <tier>"
     }
     // context: gatherer_building.create.m.Description
     {
@@ -78114,56 +78049,56 @@ local pairs = [
     // context: healer_building.getDescription
     {
         en = "Injuries are a daily occurrence in a life of a mercenary. Assign brothers to patch up injuries and recover wounds of anyone in the company. Treating an injury costs extra medicine."
-        es = ""
+        es = "Las heridas están a la orden del día en la vida de un mercenario. Asigna hermanos para que curen las heridas y sanen las lesiones de cualquier miembro de la compañía. Tratar una herida cuesta medicina adicional."
     }
     // context: healer_building.getModifierTooltip.ret.text
     {
         // text = "There are " + ::Legends.Text.colorizeAndPluralize(this.m.Queue.len(), "positive", "injury") + " queued to be treated."
         mode = "pattern"
-        en = "There are <::Legends.Text.colorizeAndPluralize(this.m.Queue.len(), positive, injury)> queued to be treated."
-        es = ""
+        en = "There are <n:val_tag> <u:word> queued to be treated."
+        es = "Heridas en cola para tratar: <n>."
     }
     // context: healer_building.getModifierTooltip.ret.text
     {
         // text = "It will take " + ::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), "positive", "hour") + " to treat all queued injuries."
         mode = "pattern"
-        en = "It will take <::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), positive, hour)> to treat all queued injuries."
-        es = ""
+        en = "It will take <hours:val_tag> <u:word> to treat all queued injuries."
+        es = "Tiempo para tratar todas las heridas en cola: <hours> h."
     }
     // context: healer_building.getModifierTooltip.ret.text
     {
         // text = "It will take " + ::Legends.Text.colorizeAndPluralize(::Math.ceil(this.m.PointsNeeded / this.getRate()), "positive", "hour") + " to heal all HP."
         mode = "pattern"
-        en = "It will take <::Legends.Text.colorizeAndPluralize(::Math.ceil(this.m.PointsNeeded/this.getRate()), positive, hour)> to heal all HP."
-        es = ""
+        en = "It will take <hours:val_tag> <u:word> to heal all HP."
+        es = "Tiempo para recuperar todos los puntos de vida: <hours> h."
     }
     // context: healer_building.getModifierTooltip.ret.text
     {
         // text = "Total healing modifier is " + ::Legends.Text.colorizeAndPluralize(this.m.Rate * 100.0, "positive", "", true) + "."
         mode = "pattern"
-        en = "Total healing modifier is <::Legends.Text.colorizeAndPluralize(this.m.Rate*100.0, positive, , true)>."
-        es = ""
+        en = "Total healing modifier is <rate:val_tag>."
+        es = "El modificador total de curación es del <rate>."
     }
     // context: healer_building.getModifierTooltip.ret.push().text.::Legends.Text.colorizeAndPluralize()
     {
         // text = ::Legends.Text.colorizeAndPluralize(bro[0] * 100.0, "positive", "", true) + " " + bro[1] + " (" + bro[2] + ")"
         mode = "pattern"
-        en = "<::Legends.Text.colorizeAndPluralize(bro[0]*100.0, positive, , true)> <bro[1]> (<bro[2]>)"
-        es = ""
+        en = "<rate:val_tag> <name:str> (<bg:str>)"
+        es = "<rate> <name> (<bg>)"
     }
     // context: healer_building.getResults.res.push().text
     {
         // text = "You used " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.MedsUsedInjury), "negativeEvent", "unit") + " of medicine and treated " + ::Legends.Text.colorizeAndPluralize(this.m.InjuriesHealed.len(), "positiveEvent", "injury") + "."
         mode = "pattern"
-        en = "You used <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.MedsUsedInjury), negativeEvent, unit)> of medicine and treated <::Legends.Text.colorizeAndPluralize(this.m.InjuriesHealed.len(), positiveEvent, injury)>."
-        es = ""
+        en = "You used <meds:val_tag> <u1:word> of medicine and treated <inj:val_tag> <u2:word>."
+        es = "Medicina usada: <meds>. Heridas tratadas: <inj>."
     }
     // context: healer_building.getResults.res.push().text
     {
         // text = "You used " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.MedsUsedHP), "negativeEvent", "unit") + " of medicine and healed " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.IntensiveHPHealed), "positiveEvent") + "."
         mode = "pattern"
-        en = "You used <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.MedsUsedHP), negativeEvent, unit)> of medicine and healed <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.IntensiveHPHealed), positiveEvent)>."
-        es = ""
+        en = "You used <meds:val_tag> <u:word> of medicine and healed <hp:val_tag>."
+        es = "Medicina usada: <meds>. Puntos de vida recuperados: <hp>."
     }
     // en = "<actor:str> had <name:str>"
     // en base_es
@@ -78171,8 +78106,8 @@ local pairs = [
     {
         // text = bro.getName() + " healed " + ::Legends.Text.colorizeAndPluralize(::Math.floor(bro.getCampHealing()), "positiveEvent", "point") + "."
         mode = "pattern"
-        en = "<bro.getName()> healed <::Legends.Text.colorizeAndPluralize(::Math.floor(bro.getCampHealing()), positiveEvent, point)>."
-        es = ""
+        en = "<name:str> healed <hp:val_tag> <u:word>."
+        es = "Puntos de vida recuperados por <name>: <hp>."
     }
     // context: healer_building.getUpdateText
     {
@@ -78201,17 +78136,17 @@ local pairs = [
     // context: healer_building.queryConfigureSettings.Title
     {
         en = "Auto Intensive Care"
-        es = ""
+        es = "Cuidados intensivos automáticos"
     }
     // context: healer_building.queryConfigureSettings.Buttons
     {
         en = "Manual"
-        es = ""
+        es = "Manual"
     }
     // context: healer_building.queryConfigureSettings.Buttons
     {
         en = "Auto"
-        es = ""
+        es = "Auto"
     }
     // context: healer_building.getDescription
     {
@@ -78286,10 +78221,7 @@ local pairs = [
     // context: kitchen_building.m.ActivityName
     // en = "Cook"  // clave interna de categoría de resultados (VerboseResults["Cook"]), no se muestra
     // context: kitchen_building.create.m.Slot
-    {
-        en = "cook"
-        es = ""
-    }
+    // en = "cook"  // identificador interno de la casilla del edificio en el campamento (m.Slot, compone la ruta de la imagen), no se muestra
     // context: kitchen_building.create.m.Name
     {
         en = "Kitchen"
@@ -78298,7 +78230,7 @@ local pairs = [
     // context: kitchen_building.getDescription
     {
         en = "Cook food in selected order when encamped. Partial progress is kept. Only brothers that know how to cook can work here."
-        es = ""
+        es = "Cocina comida en el orden elegido mientras acampas. El progreso parcial se conserva. Solo pueden trabajar aquí los hermanos que saben cocinar."
     }
     // FILE: scripts\entity\world\camp\buildings\painter_building.nut
     // context: painter_building.create.m.Slot
@@ -78318,7 +78250,7 @@ local pairs = [
     // context: painter_building.getDescription
     {
         en = "Customize the appearance of weapons and armor in the company."
-        es = ""
+        es = "Personaliza el aspecto de las armas y armaduras de la compañía."
     }
     // context: painter_building.getLevel
     // en = "empty"  // nivel interno del edificio (getLevel), no se muestra
@@ -78345,22 +78277,23 @@ local pairs = [
     // context: repair_building.getDescription
     {
         en = "Repair damaged items in selected order. Equipped items are added automatically to the front of the queue at the end of the battle.\n\nRepair speed increases considerably when encamped. Default repair speed is based on game combat difficulty."
-        es = ""
+        es = "Repara los objetos dañados en el orden elegido. Al terminar la batalla, los objetos equipados se añaden automáticamente al principio de la cola.\n\nLa velocidad de reparación aumenta considerablemente mientras acampas. La velocidad de reparación por defecto depende de la dificultad de combate de la partida."
     }
     // context: repair_building.getModifierTooltip.ret.text
     {
         // text = "There are " + ::Legends.Text.colorizeAndPluralize(nonNullEntries, "positive", "item") + " in the repair queue."
+        // La palabra (item/items) se captura para cubrir singular y plural; el es va en forma de etiqueta para no concordar con el número.
         mode = "pattern"
-        en = "There are <::Legends.Text.colorizeAndPluralize(nonNullEntries, positive, item)> in the repair queue."
-        es = ""
+        en = "There are <n:val_tag> <w:word> in the repair queue."
+        es = "Objetos en la cola de reparación: <n>."
     }
     // context: repair_building.getModifierTooltip.ret.text
-    // antes: en="It will take [color=%positive%]<hours:str>[/color] hours to repair all items in the queue." es="Llevará [color=%positive%]<hours>[/color] horas reparar todos los objetos de la cola."
     {
         // text = "It will take " + ::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), "positive", "hour") + " to repair all items in the queue."
+        // hour/hours se captura; la etiqueta evita «1 horas», que ahora sale a menudo porque getRequiredTime() redondea hacia arriba.
         mode = "pattern"
-        en = "It will take <::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), positive, hour)> to repair all items in the queue."
-        es = ""
+        en = "It will take <h:val_tag> <w:word> to repair all items in the queue."
+        es = "Horas necesarias para reparar todos los objetos de la cola: <h>."
     }
     // context: repair_building.getModifierToolip.ret.text
     {
@@ -78370,12 +78303,11 @@ local pairs = [
         es = "Llevará [color=%positive%]<hours>[/color] horas reparar todos los objetos de la cola."
     }
     // context: repair_building.getModifierTooltip.ret.text
-    // antes: en="Total repair modifier is [color=%positive%]<rate:str>[/color] units per hour." es="El modificador total de reparación es de [color=%positive%]<rate>[/color] unidades por hora."
     {
         // text = "Total repair modifier is " + ::Legends.Text.colorizeAndPluralize(mod.Craft, "positive", "unit") + " per hour."
         mode = "pattern"
-        en = "Total repair modifier is <::Legends.Text.colorizeAndPluralize(mod.Craft, positive, unit)> per hour."
-        es = ""
+        en = "Total repair modifier is <n:val_tag> <w:word> per hour."
+        es = "El modificador total de reparación es de <n> unidades por hora."
     }
     // context: repair_building.getModifierToolip.ret.text
     {
@@ -78387,16 +78319,17 @@ local pairs = [
     // context: repair_building.getModifierTooltip.ret.push().text.::Legends.Text.colorizeAndPluralize()
     {
         // text = ::Legends.Text.colorizeAndPluralize(bro[0], "positive", "unit") + " / hour " + bro[1] + " (" + bro[2] + ")"
+        // El nombre y el trasfondo ya llegan traducidos (getName y getNameOnly enganchados por Rosetta).
         mode = "pattern"
-        en = "<::Legends.Text.colorizeAndPluralize(bro[0], positive, unit)> / hour <bro[1]> (<bro[2]>)"
-        es = ""
+        en = "<n:val_tag> <w:word> / hour <name:str> (<bg:str>)"
+        es = "<n> unidades / hora <name> (<bg>)"
     }
     // context: repair_building.getResults.text
     {
         // text = "You used " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.ToolsUsed), "negativeEvent", "unit") + " of tools and repaired " + ::Legends.Text.colorizeAndPluralize(this.m.ItemsRepaired, "positiveEvent", "piece") + " of equipment."
         mode = "pattern"
-        en = "You used <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.ToolsUsed), negativeEvent, unit)> of tools and repaired <::Legends.Text.colorizeAndPluralize(this.m.ItemsRepaired, positiveEvent, piece)> of equipment."
-        es = ""
+        en = "You used <t:val_tag> <w1:word> of tools and repaired <r:val_tag> <w2:word> of equipment."
+        es = "Herramientas usadas: <t>. Piezas de equipo reparadas: <r>."
     }
     // context: repair_building.getUpdateText
     {
@@ -78411,9 +78344,10 @@ local pairs = [
     // context: repair_building.getUpdateText
     {
         // return "Repaired ... " + (::Math.floor((this.m.PointsRepaired / this.m.PointsNeeded) * 10000) / 100.0) + "%" + (::World.Assets.getArmorParts() == 0 ? "(No tools left!)" : "");
+        // str y no val: val se comería el «%» y el literal que sigue no casaría.
         mode = "pattern"
-        en = "Repaired ... <::Math.floor(this.m.PointsRepaired/this.m.PointsNeeded*10000)/100.0>%(No tools left!)"
-        es = ""
+        en = "Repaired ... <p:str>%(No tools left!)"
+        es = "Reparado ... <p>% (¡No quedan herramientas!)"
     }
     // context: repair_building.getUpdateText
     {
@@ -78487,10 +78421,9 @@ local pairs = [
         es = "Descanso"
     }
     // context: rest_building.create.m.Description
-    // antes: en="Company personnel who have not been assigned a task will rest and relax here. ." es="Los miembros de la compañía que no tengan tarea asignada descansarán y se relajarán aquí."
     {
         en = "Company personnel who have not been assigned a task will rest and relax here."
-        es = ""
+        es = "Los miembros de la compañía que no tengan tarea asignada descansarán y se relajarán aquí."
     }
     // context: rest_building.create.m.Description
     {
@@ -78498,10 +78431,9 @@ local pairs = [
         es = "Los miembros de la compañía que no tengan tarea asignada descansarán y se relajarán aquí."
     }
     // context: rest_building.getDescription
-    // antes: en="Resting can improve the mood of even the grumpiest mercenary." es="Descansar puede mejorar el ánimo hasta del mercenario más gruñón."
     {
         en = "Set your mercenaries to rest here. Prolonged rest can improve mood of even the grumpiest mercenary."
-        es = ""
+        es = "Pon aquí a descansar a tus mercenarios. Un descanso prolongado puede mejorar el ánimo hasta del mercenario más gruñón."
     }
     // context: rest_building.getDescription
     {
@@ -78677,6 +78609,7 @@ local pairs = [
     // context: rest_building.getRested.m.Results.push().text
     {
         // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        // DUDA: la conversión natural, "<act:str> and <mood:str>" con es "<act:t> y<mood:t>", no deja más clave de regla que la vacía («and» es palabra vacía de Rosetta), así que se probaría contra toda cadena sin traducir que lleve « and » y traduciría mal cosas como "Hitpoints and Fatigue". Propuesta: siete patrones, uno por estado de ánimo, con el texto de MoodStateEvent (que trae espacio inicial, de ahí los dos espacios): "<act:str> and  gets angry" → "<act:t> y está enojado", "and  gets disgruntled" → "y está descontento", "and  gets dissatisfied" → "y está insatisfecho", "and  is content" → "y está satisfecho", "and  is in good spirit" → "y está de buen ánimo", "and  gets eager" → "y está entusiasmado", "and  gets euphoric" → "y está eufórico" (las formas del base). Ninguno sale de esta pista, porque el tramo de una pista convertida tiene que llevar una captura.
         mode = "pattern"
         en = "<activities[::Math.rand(0, activities.len()-1)]> and <::Const.MoodStateEvent[bro.getMoodState()]>"
         es = ""
@@ -78709,21 +78642,21 @@ local pairs = [
     // context: scout_building.getDescription
     {
         en = "Assign men to scout around and reveal information about the surroundings. Scouting carries a risk of exhaustion and injury."
-        es = ""
+        es = "Asigna hombres para explorar los alrededores y descubrir información sobre ellos. Explorar conlleva riesgo de agotamiento y heridas."
     }
     // context: scout_building.getModifierTooltip.ret.text
     {
         // text = "Total patrol modifier is " + ::Legends.Text.colorizeAndPluralize(mod.Craft * 100.0, "positive", "", true) + "."
         mode = "pattern"
-        en = "Total patrol modifier is <::Legends.Text.colorizeAndPluralize(mod.Craft*100.0, positive, , true)>."
-        es = ""
+        en = "Total patrol modifier is <v:val_tag>."
+        es = "El modificador total de patrulla es del <v>."
     }
     // context: scout_building.completed.m.Results.push().Text
     {
         // Text = "Scouts covered the radius of " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.Radius), "positiveEvent") + " around the camp."
         mode = "pattern"
-        en = "Scouts covered the radius of <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.Radius), positiveEvent)> around the camp."
-        es = ""
+        en = "Scouts covered the radius of <r:val_tag> around the camp."
+        es = "Los exploradores cubrieron un radio de <r> alrededor del campamento."
     }
     // context: scout_building.completed.m.Results.push().Text
     {
@@ -78745,9 +78678,10 @@ local pairs = [
     // context: scout_building.completed.m.Results.push().Text
     {
         // Text = "While on patrol, " + mod.Modifiers[::Math.rand(0, mod.Modifiers.len() - 1)][1] + " came across some " + tracks + " tracks and followed them towards the " + ::Legends.Text.colorizeAndPluralize(location.getName(), "negativeEvent") + ". It is " + (::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len() - 1, playerTile.getDistanceTo(location.getTile()) / 30.0 * (::Const.Strings.Distance.len() - 1))]) + " to the " + ::Const.Strings.Direction8[playerTile.getDirection8To(location.getTile())] + "."
+        // El nombre del lugar ya llega traducido (world_entity.getName enganchado por Rosetta); huellas, distancia y dirección se traducen con :t como en el patrón antiguo de huellas.
         mode = "pattern"
-        en = "While on patrol, <mod.Modifiers[::Math.rand(0, mod.Modifiers.len()-1)][1]> came across some <tracks> tracks and followed them towards the <::Legends.Text.colorizeAndPluralize(location.getName(), negativeEvent)>. It is <::Const.Strings.Distance[::Math.min(::Const.Strings.Distance.len()-1, playerTile.getDistanceTo(location.getTile())/30.0*::Const.Strings.Distance.len()-1)]> to the <::Const.Strings.Direction8[playerTile.getDirection8To(location.getTile())]>."
-        es = ""
+        en = "While on patrol, <bro:str> came across some <tracks:str> tracks and followed them towards the <loc:str_tag>. It is <distance:str> to the <direction:str>."
+        es = "Durante la patrulla, <bro> se topó con unas huellas de <tracks:t> y las siguió hacia <loc>. Está <distance:t>, al <direction:t>."
     }
     // context: scout_building.getUpdateText
     {
@@ -78919,10 +78853,9 @@ local pairs = [
         es = "todo lo posible, "
     }
     // context: training_building.m.TrainingDescriptors.A
-    // antes: en="<name:str> feels ready for a fight" es="<name> se siente a punto para pelear"
     {
         en = " feels ready for a fight"
-        es = ""
+        es = " se siente a punto para pelear"
     }
     // context: training_building.m.TrainingDescriptors.A
     {
@@ -78932,10 +78865,9 @@ local pairs = [
         es = "<name> se siente a punto para pelear"
     }
     // context: training_building.m.TrainingDescriptors.A
-    // antes: en="<name:str> needs a real opponent" es="<name> necesita un rival de verdad"
     {
         en = " needs a real opponent"
-        es = ""
+        es = " necesita un rival de verdad"
     }
     // context: training_building.m.TrainingDescriptors.A
     {
@@ -78945,10 +78877,9 @@ local pairs = [
         es = "<name> necesita un rival de verdad"
     }
     // context: training_building.m.TrainingDescriptors.A
-    // antes: en="<name:str> is prepared for battle" es="<name> está en condiciones de combatir"
     {
         en = " is prepared for battle"
-        es = ""
+        es = " está en condiciones de combatir"
     }
     // context: training_building.m.TrainingDescriptors.A
     {
@@ -78958,10 +78889,9 @@ local pairs = [
         es = "<name> está en condiciones de combatir"
     }
     // context: training_building.m.TrainingDescriptors.A
-    // antes: en="<name:str> is keen to try it out" es="<name> tiene ganas de ponerlo a prueba"
     {
         en = " is keen to try it out"
-        es = ""
+        es = " tiene ganas de ponerlo a prueba"
     }
     // context: training_building.m.TrainingDescriptors.A
     {
@@ -78971,10 +78901,9 @@ local pairs = [
         es = "<name> tiene ganas de ponerlo a prueba"
     }
     // context: training_building.m.TrainingDescriptors.A
-    // antes: en="<name:str> is ready for a scrap" es="<name> está a punto para una buena trifulca"
     {
         en = " is ready for a scrap"
-        es = ""
+        es = " está a punto para una buena trifulca"
     }
     // context: training_building.m.TrainingDescriptors.A
     {
@@ -78998,39 +78927,44 @@ local pairs = [
     // context: training_building.getDescription
     {
         en = "Brothers will train here, gaining experience while camping. Every training session carries a risk of exhaustion and injury."
-        es = ""
+        es = "Los hermanos entrenarán aquí y ganarán experiencia mientras acampas. Cada sesión de entrenamiento conlleva riesgo de agotamiento y heridas."
     }
     // context: training_building.getModifierTooltip.ret.text
     {
         // text = "Total training modifier is " + ::Legends.Text.colorizeAndPluralize(mod.Craft * 100.0, "positive", "", true)
         mode = "pattern"
-        en = "Total training modifier is <::Legends.Text.colorizeAndPluralize(mod.Craft*100.0, positive, , true)>"
-        es = ""
+        en = "Total training modifier is <v:val_tag>"
+        es = "El modificador total de entrenamiento es del <v>"
     }
     // context: training_building.getModifierTooltip.ret.push().text.::Legends.Text.colorizeAndPluralize()
     {
         // text = ::Legends.Text.colorizeAndPluralize(bro[0] * 100.0, "positive", "", true) + " " + bro[1] + " (" + bro[2] + ")" + (bro[3] ? " [color=%negative%]Training fulfilled[/color]" : "")
+        // Sin el sufijo, la línea es la misma que la del sanador ("<v> <name> (<bg>)") y la cubre su patrón.
         mode = "pattern"
-        en = "<::Legends.Text.colorizeAndPluralize(bro[0]*100.0, positive, , true)> <bro[1]> (<bro[2]>) [color=%negative%]Training fulfilled[/color]"
-        es = ""
+        en = "<v:val_tag> <name:str> (<bg:str>) [color=%negative%]Training fulfilled[/color]"
+        es = "<v> <name> (<bg>) [color=%negative%]Entrenamiento completado[/color]"
     }
     // context: training_building.getDescriptors
     {
         // return "After practicing " + this.m.TrainingDescriptors.M[(r / (this.m.TrainingDescriptors.A.len() * this.m.TrainingDescriptors.T.len())) % this.m.TrainingDescriptors.M.len()] + this.m.TrainingDescriptors.T[(r / this.m.TrainingDescriptors.A.len()) % this.m.TrainingDescriptors.T.len()] + bro.getName() + this.m.TrainingDescriptors.A[r % this.m.TrainingDescriptors.A.len()];
+        // M y T van pegados sin separador, así que el patrón ancla en el texto de T. Este solo cubre
+        // T = "for hours, "; las otras cuatro (all day, / for several hours, / until exhaustion, /
+        // as long as possible, ) necesitan patrones hermanos con el mismo es ("todo el día, ",
+        // "durante varias horas, ", "hasta el agotamiento, ", "todo lo posible, "). <m:t> usa los
+        // pares de M con espacio final y <rest:t> los patrones "<name:str> feels ready for a fight"...
         mode = "pattern"
-        en = "After practicing <this.m.TrainingDescriptors.M>"
-        es = ""
+        en = "After practicing <m:str>for hours, <rest:str>"
+        es = "Tras practicar <m:t>durante horas, <rest:t>"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " learned a new move"
-        es = ""
+        es = " aprendió un movimiento nuevo"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
-    // antes: en="<name:str> finally nails the fancy parry they have been been practicing and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> por fin domina la vistosa parada que llevaba tiempo practicando y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " finally nails the fancy parry they have been been practicing"
-        es = ""
+        es = " por fin domina la vistosa parada que llevaba tiempo practicando"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
@@ -79042,18 +78976,17 @@ local pairs = [
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " invents an overly showy move"
-        es = ""
+        es = " inventa un movimiento demasiado vistoso"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " finds a stance that feels more natural"
-        es = ""
+        es = " encuentra una postura que le resulta más natural"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
-    // antes: en="<name:str> learns how to adjust the new armor so it fits better and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> aprende a ajustarse la armadura nueva para que le siente mejor y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " learns how to adjust the new armor so it fits better"
-        es = ""
+        es = " aprende a ajustarse la armadura nueva para que le siente mejor"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
@@ -79065,13 +78998,12 @@ local pairs = [
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " has perfected a new skill in practice"
-        es = ""
+        es = " ha perfeccionado una habilidad nueva entrenando"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
-    // antes: en="<name:str> had their ego bruised and wants an outlet for frustration and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> salió con el orgullo herido y busca dónde desahogar la frustración y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " had their ego bruised and wants an outlet for frustration"
-        es = ""
+        es = " salió con el orgullo herido y busca dónde desahogar la frustración"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
@@ -79081,10 +79013,9 @@ local pairs = [
         es = "<name> salió con el orgullo herido y busca dónde desahogar la frustración y gana [color=<color>]<xp>[/color] de experiencia."
     }
     // context: training_building.getTrained.extraTrainingDescriptors
-    // antes: en="<name:str> left the training dummy as nothing more than a pile of splinters and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> dejó el muñeco de entrenamiento hecho un montón de astillas y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " left the training dummy as nothing more than a pile of splinters"
-        es = ""
+        es = " dejó el muñeco de entrenamiento hecho un montón de astillas"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
@@ -79094,10 +79025,9 @@ local pairs = [
         es = "<name> dejó el muñeco de entrenamiento hecho un montón de astillas y gana [color=<color>]<xp>[/color] de experiencia."
     }
     // context: training_building.getTrained.extraTrainingDescriptors
-    // antes: en="<name:str> has practiced a skill so much it has become second nature and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> ha practicado tanto una habilidad que ya le sale de forma natural y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " has practiced a skill so much it has become second nature"
-        es = ""
+        es = " ha practicado tanto una habilidad que ya le sale de forma natural"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
@@ -79109,23 +79039,22 @@ local pairs = [
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " feels more comfortable with their weapon"
-        es = ""
+        es = " se maneja con más soltura con su arma"
     }
     // context: training_building.getTrained.extraTrainingDescriptors
     {
         en = " sets a new personal best in training"
-        es = ""
+        es = " bate su mejor marca personal en el entrenamiento"
     }
     // context: training_building.getTrained.extraTrainingDescriptors.push()
     {
         en = " figures out what end of the weapon to hold"
-        es = ""
+        es = " averigua por qué extremo se agarra el arma"
     }
     // context: training_building.getTrained.extraTrainingDescriptors.push()
-    // antes: en="<name:str> remembers that you can move your legs as well as your arms and gains [color=<color:str>]<xp:int>[/color] XP." es="<name> recuerda que también se pueden mover las piernas, no solo los brazos y gana [color=<color>]<xp>[/color] de experiencia."
     {
         en = " remembers that you can move your legs as well as your arms"
-        es = ""
+        es = " recuerda que también se pueden mover las piernas, no solo los brazos"
     }
     // context: training_building.getTrained.extraTrainingDescriptors.push()
     {
@@ -79137,20 +79066,20 @@ local pairs = [
     // context: training_building.getTrained.m.Results.push().Text
     {
         // Text = this.getDescriptors(bro, extraTrainingDescriptors) + " and gains " + ::Legends.Text.colorizeAndPluralize(bro.m.XP - originalXP, "positiveEvent") + " XP."
+        // <desc:t> necesita un patrón "<name:str> <trozo>" por cada trozo de extraTrainingDescriptors, como los que ya tiene el corpus para los trozos de la versión anterior.
         mode = "pattern"
-        en = "<this.getDescriptors(bro, extraTrainingDescriptors)> and gains <::Legends.Text.colorizeAndPluralize(bro.m.XP-originalXP, positiveEvent)> XP."
-        es = ""
+        en = "<desc:str> and gains <xp:val_tag> XP."
+        es = "<desc:t> y gana <xp> de experiencia."
     }
     // context: training_building.getTrainedAfter11.extraTrainingDescriptors
     {
         en = " learned how to get most of the next battle"
-        es = ""
+        es = " aprendió a sacarle el máximo partido a la próxima batalla"
     }
     // context: training_building.getTrainedAfter11.extraTrainingDescriptors
-    // antes: en="<name:str> finds a stance that can improve his experience in the next battle and gains a [color=<color:str>]10%[/color] xp increase for the next battle." es="<name> encuentra una postura que puede mejorar su experiencia en la próxima batalla y gana un [color=<color>]10%[/color] más de experiencia en la próxima batalla."
     {
         en = " finds a stance that can improve his experience in the next battle"
-        es = ""
+        es = " encuentra una postura que puede mejorar su experiencia en la próxima batalla"
     }
     // context: training_building.getTrainedAfter11.extraTrainingDescriptors
     {
@@ -79162,15 +79091,14 @@ local pairs = [
     // context: training_building.getTrainedAfter11.extraTrainingDescriptors
     {
         en = " is ready to learn more in the next battle"
-        es = ""
+        es = " tiene ganas de aprender más en la próxima batalla"
     }
     // context: training_building.getTrainedAfter11.m.Results.push().Text
-    // antes: en="<desc:str> and gains a [color=<color:str>]10%[/color] xp increase for the next battle." es="<desc:t> y gana un [color=<color>]10%[/color] más de experiencia en la próxima batalla."
     {
         // Text = this.getDescriptors(bro, extraTrainingDescriptors) + " and gains a [color=%positiveEvent%]10%[/color] XP increase for the next battle."
         mode = "pattern"
-        en = "<this.getDescriptors(bro, extraTrainingDescriptors)> and gains a [color=%positiveEvent%]10%[/color] XP increase for the next battle."
-        es = ""
+        en = "<desc:str> and gains a [color=%positiveEvent%]10%[/color] XP increase for the next battle."
+        es = "<desc:t> y gana un [color=%positiveEvent%]10%[/color] más de experiencia en la próxima batalla."
     }
     // context: training_building.getTrainedAfter11.m.Results.push().Text
     {
@@ -79192,24 +79120,21 @@ local pairs = [
         es = "Punto de vida"
     }
     // context: training_building.getBonus.::logDebug()
-    {
-        en = "Intensive training attribute selection bug, please report it."
-        es = ""
-    }
+    // en = "Intensive training attribute selection bug, please report it."  // solo va al registro (::logDebug), no se muestra en el juego
     // context: training_building.getBonus.m.Results.push().Text
     {
         // Text = bro.getName() + " completed the training course and gained [color=%positiveEvent%]1[/color] " + text + ", Perk Point and " + ::Legends.Text.colorizeAndPluralize(::Legends.Traits.get(bro, traitConst).getName(), "positiveEvent")
+        // <text> es el nombre del atributo en inglés (Fatigue, Initiative, Melee Skill...); el rasgo ya llega traducido (skill.getName enganchado por Rosetta).
         mode = "pattern"
-        en = "<bro.getName()> completed the training course and gained [color=%positiveEvent%]1[/color] <text>, Perk Point and <::Legends.Text.colorizeAndPluralize(::Legends.Traits.get(bro, , , traitConst).getName(), positiveEvent)>"
-        es = ""
+        en = "<name:str> completed the training course and gained [color=%positiveEvent%]1[/color] <text:str>, Perk Point and <trait:str_tag>"
+        es = "<name> completó el curso de entrenamiento y ganó [color=%positiveEvent%]1[/color] <text:t>, un punto de ventaja y <trait>"
     }
     // context: training_building.getBonus.m.Results.push().Text
-    // antes: en="<name:str> had a breakthrough training session and gains [color=<color:str>]1[/color] <text:str>" es="<name> logró un gran avance en el entrenamiento y gana [color=<color>]1[/color] <text:t>"
     {
         // Text = bro.getName() + " had a breakthrough training session and gains [color=%positiveEvent%]1[/color] " + text
         mode = "pattern"
-        en = "<bro.getName()> had a breakthrough training session and gains [color=%positiveEvent%]1[/color] <text>"
-        es = ""
+        en = "<name:str> had a breakthrough training session and gains [color=%positiveEvent%]1[/color] <text:str>"
+        es = "<name> logró un gran avance en el entrenamiento y gana [color=%positiveEvent%]1[/color] <text:t>"
     }
     // context: training_building.getBonus.m.Results.push().Text
     {
@@ -79465,22 +79390,21 @@ local pairs = [
     // context: workshop_building.getDescription
     {
         en = "Break down equipment into tools in selected order. Once an item reaches zero durability, it will be destroyed. Broken equipment that is set to autosalvage is scrapped for 1 tool each."
-        es = ""
+        es = "Desguaza el equipo en el orden elegido para obtener herramientas. Cuando un objeto llega a cero de durabilidad, se destruye. El equipo roto marcado para autodesguazar se desguaza a cambio de 1 herramienta por pieza."
     }
     // context: workshop_building.getModifierTooltip.ret.text
     {
         // text = "There are " + ::Legends.Text.colorizeAndPluralize(nonNullEntries, "positive", "item") + " in the salvage queue."
         mode = "pattern"
-        en = "There are <::Legends.Text.colorizeAndPluralize(nonNullEntries, positive, item)> in the salvage queue."
-        es = ""
+        en = "There are <n:val_tag> <w:word> in the salvage queue."
+        es = "Objetos en la cola de desguace: <n>."
     }
     // context: workshop_building.getModifierTooltip.ret.text
-    // antes: en="It will take [color=%positive%]<hours:str>[/color] hours to salvage all items in the queue." es="Desguazar todos los objetos de la cola llevará [color=%positive%]<hours>[/color] horas."
     {
         // text = "It will take " + ::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), "positive", "hour") + " to salvage all items in the queue."
         mode = "pattern"
-        en = "It will take <::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), positive, hour)> to salvage all items in the queue."
-        es = ""
+        en = "It will take <h:val_tag> <w:word> to salvage all items in the queue."
+        es = "Horas necesarias para desguazar todos los objetos de la cola: <h>."
     }
     // context: workshop_building.getModifierToolip.ret.text
     {
@@ -79490,12 +79414,11 @@ local pairs = [
         es = "Desguazar todos los objetos de la cola llevará [color=%positive%]<hours>[/color] horas."
     }
     // context: workshop_building.getModifierTooltip.ret.text
-    // antes: en="Total salvage modifier is [color=%positive%]<mod:str>[/color] units per hour." es="El modificador total de desguace es de [color=%positive%]<mod>[/color] unidades por hora."
     {
         // text = "Total salvage modifier is " + ::Legends.Text.colorizeAndPluralize(mod.Craft, "positive", "unit") + " per hour."
         mode = "pattern"
-        en = "Total salvage modifier is <::Legends.Text.colorizeAndPluralize(mod.Craft, positive, unit)> per hour."
-        es = ""
+        en = "Total salvage modifier is <n:val_tag> <w:word> per hour."
+        es = "El modificador total de desguace es de <n> unidades por hora."
     }
     // context: workshop_building.getModifierToolip.ret.text
     {
@@ -79508,15 +79431,15 @@ local pairs = [
     {
         // text = ::Legends.Text.colorizeAndPluralize(broken, "positive", "broken item") + " set to auto salvage or sell will be scrapped."
         mode = "pattern"
-        en = "<::Legends.Text.colorizeAndPluralize(broken, positive, broken item)> set to auto salvage or sell will be scrapped."
-        es = ""
+        en = "<n:val_tag> broken <w:word> set to auto salvage or sell will be scrapped."
+        es = "Se desguazarán los objetos rotos marcados para autodesguazar o vender: <n>."
     }
     // context: workshop_building.getResults.text
     {
         // text = "You created " + ::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.ToolsCreated), "positiveEvent", "unit") + " of tools and salvaged " + ::Legends.Text.colorizeAndPluralize(this.m.ItemsDestroyed, "negativeEvent", "piece") + " of equipment."
         mode = "pattern"
-        en = "You created <::Legends.Text.colorizeAndPluralize(::Math.floor(this.m.ToolsCreated), positiveEvent, unit)> of tools and salvaged <::Legends.Text.colorizeAndPluralize(this.m.ItemsDestroyed, negativeEvent, piece)> of equipment."
-        es = ""
+        en = "You created <t:val_tag> <w1:word> of tools and salvaged <s:val_tag> <w2:word> of equipment."
+        es = "Herramientas obtenidas: <t>. Piezas de equipo desguazadas: <s>."
     }
     // context: workshop_building.getUpdateText
     {
@@ -79532,8 +79455,8 @@ local pairs = [
     {
         // return "Salvaged ... " + (::Math.floor((this.m.PointsSalvaged / this.m.PointsNeeded) * 10000) / 100.0) + "%" + (::World.Assets.getArmorPartsF() == ::World.Assets.getMaxArmorParts() ? "(At max tools!)" : "");
         mode = "pattern"
-        en = "Salvaged ... <::Math.floor(this.m.PointsSalvaged/this.m.PointsNeeded*10000)/100.0>%(At max tools!)"
-        es = ""
+        en = "Salvaged ... <p:str>%(At max tools!)"
+        es = "Desguazado ... <p>% (¡Herramientas al máximo!)"
     }
     // context: workshop_building.getUpdateText
     {
@@ -79607,56 +79530,26 @@ local pairs = [
     }
     // FILE: scripts\entity\world\camp\camp_building.nut
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/<this.m.TerrainLabel>_<this.getSlot()>_<this.getLevel()>_day"
-        es = ""
-    }
+    // en = "ui/settlements/<this.m.TerrainLabel>_<this.getSlot()>_<this.getLevel()>_day"  // ruta de imagen, no se muestra
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/<this.m.TerrainLabel>_<this.getSlot()>_<this.getLevel()>_night"
-        es = ""
-    }
+    // en = "ui/settlements/<this.m.TerrainLabel>_<this.getSlot()>_<this.getLevel()>_night"  // ruta de imagen, no se muestra
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/0<_terrain>_<this.getSlot()>_<this.getLevel()>_day"
-        es = ""
-    }
+    // en = "ui/settlements/0<_terrain>_<this.getSlot()>_<this.getLevel()>_day"  // ruta de imagen, no se muestra
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/0<_terrain>_<this.getSlot()>_<this.getLevel()>_night"
-        es = ""
-    }
+    // en = "ui/settlements/0<_terrain>_<this.getSlot()>_<this.getLevel()>_night"  // ruta de imagen, no se muestra
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/<_terrain>_<this.getSlot()>_<this.getLevel()>_day"
-        es = ""
-    }
+    // en = "ui/settlements/<_terrain>_<this.getSlot()>_<this.getLevel()>_day"  // ruta de imagen, no se muestra
     // context: camp_building.getUIImage
-    {
-        // return "ui/settlements/" + (this.m.TerrainLabel != "" ? this.m.TerrainLabel : (_terrain < 10 ? "0" + _terrain : _terrain)) + "_" + this.getSlot() + "_" + this.getLevel() + "_" + (::World.getTime().IsDaytime ? "day" : "night");
-        mode = "pattern"
-        en = "ui/settlements/<_terrain>_<this.getSlot()>_<this.getLevel()>_night"
-        es = ""
-    }
+    // en = "ui/settlements/<_terrain>_<this.getSlot()>_<this.getLevel()>_night"  // ruta de imagen, no se muestra
     // context: camp_building.getTooltip.res.push().text
     {
         en = "Open Tent Dialog"
-        es = ""
+        es = "Abrir la ventana de la tienda"
     }
     // context: camp_building.getTooltip.res.push().text
     {
         en = "Open Tent Menu in Commander Dialog"
-        es = ""
+        es = "Abrir el menú de la tienda en la ventana del comandante"
     }
     // context: camp_building.isRecovering.addRecoveryReasonToResults()
     {
@@ -79666,87 +79559,90 @@ local pairs = [
     // context: camp_building.addRecoveryReasonToResults.m.Results.push().Text
     {
         // Text = _bro.getName() + " was " + cause + ", working at " + ::Math.round(::Legends.Camp.InjuredWorkMult * 100) + "% efficiency while " + this.m.ActivityName.tolower() + "."
+        // <cause> es "recovering from an injury" o el nombre ya traducido de una semiherida en minúscula, y la actividad
+        // va en minúscula (scouting, gathering), sin pares: el es los resume para que la línea salga siempre en castellano.
         mode = "pattern"
-        en = "<_bro.getName()> was <cause>, working at <::Math.round(::Legends.Camp.InjuredWorkMult*100)>% efficiency while <this.m.ActivityName.tolower()>."
-        es = ""
+        en = "<name:str> was <cause:str>, working at <pct:int>% efficiency while <act:str>."
+        es = "<name> trabajó al <pct>% de eficiencia por estar convaleciente."
     }
     // context: camp_building.addNegativeSideEffects.addSideEffectToResults()
     {
         // this.addSideEffectToResults("ui/icons/days_wounded.png", _bro.getName() + " suffers light wounds while " + this.m.ActivityName.tolower() + ".");
+        // La actividad en minúscula no tiene pares; los resultados salen por tienda, así que «su tarea» basta.
         mode = "pattern"
-        en = "<_bro.getName()> suffers light wounds while <this.m.ActivityName.tolower()>."
-        es = ""
+        en = "<name:str> suffers light wounds while <act:str>."
+        es = "<name> sufre heridas leves durante su tarea."
     }
     // context: camp_building.addNegativeSideEffects.addSideEffectToResults()
     {
         // this.addSideEffectToResults(injury.getIcon(), _bro.getName() + " suffers " + injury.getNameOnly() + " while " + this.m.ActivityName.tolower() + ".");
+        // getNameOnly() de la herida no pasa por Rosetta: <injury:t> usa los pares de nombres de heridas del base.
         mode = "pattern"
-        en = "<_bro.getName()> suffers <injury.getNameOnly()> while <this.m.ActivityName.tolower()>."
-        es = ""
+        en = "<name:str> suffers <injury:str> while <act:str>."
+        es = "<name> sufre una herida durante su tarea: <injury:t>."
     }
     // context: camp_building.addNegativeSideEffects.addSideEffectToResults()
     {
         // this.addSideEffectToResults(effect.getIcon(), "Hard work during " + this.m.ActivityName + " left " + _bro.getName() + " Exhausted.");
+        // ActivityName con mayúscula (Scouting, Training, Gathering) tiene par en el corpus.
         mode = "pattern"
-        en = "Hard work during <this.m.ActivityName> left <_bro.getName()> Exhausted."
-        es = ""
+        en = "Hard work during <act:str> left <name:str> Exhausted."
+        es = "El duro trabajo de <act:t> dejó a <name> con el estado Exhausto."
     }
     // FILE: scripts\entity\world\camp\item_crafting_building.nut
     // context: item_crafting_building.getModifierTooltip.ret.text
     {
         // text = "There are " + ::Legends.Text.colorizeAndPluralize(this.m.Queue.len(), "positive", "item") + " in the queue."
         mode = "pattern"
-        en = "There are <::Legends.Text.colorizeAndPluralize(this.m.Queue.len(), positive, item)> in the queue."
-        es = ""
+        en = "There are <n:val_tag> <w:word> in the queue."
+        es = "Objetos en la cola: <n>."
     }
     // context: item_crafting_building.getModifierTooltip.ret.text
     {
         // text = "It will take " + ::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), "positive", "hour") + " to finish."
         mode = "pattern"
-        en = "It will take <::Legends.Text.colorizeAndPluralize(this.getRequiredTime(), positive, hour)> to finish."
-        es = ""
+        en = "It will take <h:val_tag> <w:word> to finish."
+        es = "Horas necesarias para terminar: <h>."
     }
     // context: item_crafting_building.getModifierTooltip.ret.text
     {
         // text = "Total " + this.m.ActivityName.tolower() + "ing modifier is " + ::Legends.Text.colorizeAndPluralize(mod.Craft, "positive", "unit") + " per hour."
+        // La actividad en minúscula (craft, cook, enchant) no tiene pares; la tienda ya dice cuál es.
         mode = "pattern"
-        en = "Total <this.m.ActivityName.tolower()>ing modifier is <::Legends.Text.colorizeAndPluralize(mod.Craft, positive, unit)> per hour."
-        es = ""
+        en = "Total <act:str>ing modifier is <n:val_tag> <w:word> per hour."
+        es = "El modificador total es de <n> unidades por hora."
     }
     // context: item_crafting_building.getResults.res.push().text
     {
         // text = "Crafting completed: " + ::Legends.Text.colorizeAndPluralize(b.getName(), "positiveEvent") + "."
+        // El nombre del objeto ya llega traducido (item.getName enganchado por Rosetta).
         mode = "pattern"
-        en = "Crafting completed: <::Legends.Text.colorizeAndPluralize(b.getName(), positiveEvent)>."
-        es = ""
+        en = "Crafting completed: <item:str_tag>."
+        es = "Fabricación completada: <item>."
     }
     // context: item_crafting_building.getUpdateText
     {
         // return "No one assigned to " + this.m.ActivityName.tolower();
         mode = "pattern"
-        en = "No one assigned to <this.m.ActivityName.tolower()>"
-        es = ""
+        en = "No one assigned to <act:str>"
+        es = "No hay nadie asignado a esta tarea"
     }
     // context: item_crafting_building.getUpdateText.ret
+    // en = "<this.m.ActivityName>ed ... <crafted> / "  // prefijo de getUpdateText que nunca se muestra solo; el caso «ret + crafted» (cola sin nada fabricable) necesitaría un patrón "<act:str>ed ... <done:int> / <total:int>"
+    // context: item_crafting_building.getUpdateText
     {
-        // local ret = this.m.ActivityName + "ed ... " + crafted + " / ";
+        // return ret + numToCraft + " ... " + progress + "%" + (this.m.CurrentCraft != null ? " of " + this.m.CurrentCraft : "");
+        // ret = ActivityName + "ed ... " + crafted + " / " (Crafted, Cooked, Enchanted): el es no nombra la actividad.
         mode = "pattern"
-        en = "<this.m.ActivityName>ed ... <crafted> / "
-        es = ""
+        en = "<act:str>ed ... <done:int> / <total:int> ... <progress:str>% of <item:str>"
+        es = "Completados ... <done> / <total> ... <progress>% de <item>"
     }
     // context: item_crafting_building.getUpdateText
     {
         // return ret + numToCraft + " ... " + progress + "%" + (this.m.CurrentCraft != null ? " of " + this.m.CurrentCraft : "");
         mode = "pattern"
-        en = "<ret + numToCraft> ... <progress>% of <this.m.CurrentCraft>"
-        es = ""
-    }
-    // context: item_crafting_building.getUpdateText
-    {
-        // return ret + numToCraft + " ... " + progress + "%" + (this.m.CurrentCraft != null ? " of " + this.m.CurrentCraft : "");
-        mode = "pattern"
-        en = "<ret + numToCraft> ... <progress>%"
-        es = ""
+        en = "<act:str>ed ... <done:int> / <total:int> ... <progress:str>%"
+        es = "Completados ... <done> / <total> ... <progress>%"
     }
     // FILE: scripts\entity\world\locations\legend_beast_den_location.nut
     // context: legend_beast_den_location.onSpawned.m.Name
@@ -79757,7 +79653,7 @@ local pairs = [
     // context: legend_beast_den_location.onSpawned.m.Description
     {
         en = "Tracks lead into this cave in the rocks. Whatever made them is still inside."
-        es = ""
+        es = "Unas huellas se adentran en esta cueva entre las rocas. Lo que sea que las dejó sigue dentro."
     }
     // FILE: scripts\entity\world\locations\legend_spider_nest_location.nut
     // context: legend_spider_nest_location.getDescription
@@ -82618,10 +82514,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\legend_alchemist_crafts_thing_event.nut
     // context: legend_alchemist_crafts_thing_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_05.png[/img]{As you stop on the road you begin to take note of your surroundings, only to have your thoughts invaded by the smell of sulphur, meat and acid as if someone was attempting to cook a lindwurm on an open fire. \n\n Your suspicions are asserted when you turn to see %Alchemist% carefully measuring mixtures and heating equipment, keeping a steady eye on instruments while a bead of sweat trembles down their forehead. \n\n There is a sudden gasp and a flurry of action, you brace yourself and look for cover but in the seconds that pass %Alchemist% breathes a sigh of relief as if they had not been breathing at all since they started. A mess of hand motions quickly empties the mixture into a container with a few ingredients added as an afterthought, before the unknown item is committed to a small sack. \n\n %Alchemist% notices their audience and smiles, lobbing the sack and watching it float down into your outstretched palms like a beggar for a coin. \n\n Your heart did stop for a moment, but it begins beating again when %Alchemist% laughs and starts packing up their equipment, you peel back the sack opening and look at the wonders within...}" es="[img]gfx/ui/events/event_05.png[/img]{Al detenerte en el camino empiezas a fijarte en lo que te rodea, solo para que un olor a azufre, carne y ácido te invada los pensamientos, como si alguien intentara cocinar un lindwurm en una hoguera. \n\n Tus sospechas se confirman al volverte y ver a %Alchemist% midiendo mezclas con cuidado y calentando su equipo, sin quitar ojo de los instrumentos mientras una gota de sudor le resbala temblorosa por la frente. \n\n De pronto se oye un jadeo y hay un torbellino de movimiento; te preparas y buscas dónde cubrirte, pero en los segundos que pasan %Alchemist% suelta un suspiro de alivio, como si no hubiera respirado desde que empezó. Un lío de gestos vacía enseguida la mezcla en un recipiente, con unos pocos ingredientes añadidos a última hora, antes de que el misterioso objeto acabe guardado en un saquito. \n\n %Alchemist% se da cuenta de que tiene público y sonríe; lanza el saquito y lo ve caer flotando en tus palmas extendidas, como las de un mendigo que pide una moneda. \n\n El corazón se te paró un momento, pero vuelve a latir cuando %Alchemist% se ríe y empieza a recoger su equipo. Abres la boca del saquito y contemplas las maravillas que guarda...}"
     {
         en = "[img]gfx/ui/events/event_05.png[/img]{As you stop on the road you begin to take note of your surroundings, only to have your thoughts invaded by the smell of sulphur, meat and acid as if someone was attempting to cook a lindwurm on an open fire. \n\n Your suspicions are asserted when you turn to see %Alchemist% carefully measuring mixtures and heating equipment, keeping a steady eye on instruments while a bead of sweat trembles down their forehead. \n\n There is a sudden gasp and a flurry of action, you brace yourself and look for cover but in the seconds that pass %Alchemist% breathes a sigh of relief as if they had not been breathing at all since they started. A mess of hand motions quickly empties the mixture into a container with a few ingredients added as an afterthought, before the unknown item is committed to a small sack. \n\n%Alchemist% notices their audience and smiles, lobbing the sack and watching it float down into your outstretched palms like a beggar for a coin. \n\n Your heart did stop for a moment, but it begins beating again when %Alchemist% laughs and starts packing up their equipment, you peel back the sack opening and look at the wonders within...}"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]{Al detenerte en el camino empiezas a fijarte en lo que te rodea, solo para que un olor a azufre, carne y ácido te invada los pensamientos, como si alguien intentara cocinar un lindwurm en una hoguera. \n\n Tus sospechas se confirman al volverte y ver a %Alchemist% midiendo mezclas con cuidado y calentando su equipo, sin quitar ojo de los instrumentos mientras una gota de sudor le resbala temblorosa por la frente. \n\n De pronto se oye un jadeo y hay un torbellino de movimiento; te preparas y buscas dónde cubrirte, pero en los segundos que pasan %Alchemist% suelta un suspiro de alivio, como si no hubiera respirado desde que empezó. Un lío de gestos vacía enseguida la mezcla en un recipiente, con unos pocos ingredientes añadidos a última hora, antes de que el misterioso objeto acabe guardado en un saquito. \n\n%Alchemist% se da cuenta de que tiene público y sonríe; lanza el saquito y lo ve caer flotando en tus palmas extendidas, como las de un mendigo que pide una moneda. \n\n El corazón se te paró un momento, pero vuelve a latir cuando %Alchemist% se ríe y empieza a recoger su equipo. Abres la boca del saquito y contemplas las maravillas que guarda...}"
     }
     // context: legend_alchemist_crafts_thing_event.create.m.Screens.push().Text
     {
@@ -82639,38 +82534,35 @@ local pairs = [
         // Text = "[img]gfx/ui/events/event_63.png[/img]At a break on the road, you find %anatomist% and %surgeon% in deep conversation about something. The conversations seems to have been going on for quite some time. %SPEECH_ON%...and that is the problem, you don't need to take samples with a knife — if you don't require the specimen whole, you can saw off what you need and stick it into a boiling pot for a few hours. Aside from the consistency the results are mostly the same, and you don't spend hours peeling it off the bone.%SPEECH_OFF%%anatomist% crosses their arms and seems quite satisfied, while %surgeon% makes notes. %SPEECH_ON%In this case, you would only need roughly half a pound of ghoul flesh for this method — in turn meaning you could distill the gut lining with far less time and effort than before.%SPEECH_OFF% The Surgeon makes some final calculations based on the cut.%SPEECH_ON%So yes, I think your theory on using ghoul gut lining as a substitute for a bowstring would indeed work if you boiled it as sinew and made the correct cuts here, here... and, here.%SPEECH_OFF%",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_63.png[/img]At a break on the road, you find %anatomist% and %surgeon% in deep conversation about something. The conversations seems to have been going on for quite some time. %SPEECH_ON%...and that is the problem, you don't need to take samples with a knife — if you don't require the specimen whole, you can saw off what you need and stick it into a boiling pot for a few hours. Aside from the consistency the results are mostly the same, and you don't spend hours peeling it off the bone.%SPEECH_OFF%%anatomist% crosses their arms and seems quite satisfied, while %surgeon% makes notes. %SPEECH_ON%In this case, you would only need roughly half a pound of ghoul flesh for this method — in turn meaning you could distill the gut lining with far less time and effort than before.%SPEECH_OFF% The Surgeon makes some final calculations based on the cut.%SPEECH_ON%So yes, I think your theory on using ghoul gut lining as a substitute for a bowstring would indeed work if you boiled it as sinew and made the correct cuts here, here... and, here.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_63.png[/img]En una pausa del camino, encuentras a %anatomist% y %surgeon% en plena conversación sobre algo. Parece que la charla dura ya un buen rato. %SPEECH_ON%...y ese es el problema: no hace falta tomar muestras con cuchillo. Si no necesitas el espécimen entero, puedes serrar lo que te haga falta y echarlo unas horas a una olla hirviendo. Salvo por la consistencia, los resultados son casi los mismos, y no te pasas horas despegándolo del hueso.%SPEECH_OFF%%anatomist% se cruza de brazos con aire de gran satisfacción, mientras %surgeon% toma notas. %SPEECH_ON%En este caso, con este método solo necesitarías más o menos media libra de carne de necrófago, lo que a su vez significa que podrías destilar el revestimiento intestinal con mucho menos tiempo y esfuerzo que antes.%SPEECH_OFF% %surgeon% hace unos últimos cálculos a partir del corte.%SPEECH_ON%Así que sí, creo que tu teoría de usar el revestimiento intestinal de necrófago como sustituto de la cuerda del arco funcionaría de verdad si lo hirvieras como un tendón e hicieras los cortes correctos aquí, aquí... y aquí.%SPEECH_OFF%"
     }
     // context: legend_anatomist_surgeon_exchange_notes_event.create.m.Screens.push().Options.Text
     {
         en = "The first man to build their weapons from body parts gets a flogging."
-        es = ""
+        es = "El primero que se fabrique armas con partes del cuerpo se lleva unos azotes."
     }
     // context: legend_anatomist_surgeon_exchange_notes_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         // this.List.push(::Legends.EventList.changeMood(_event.m.Anatomist, 1.0, "Had some theories reaffirmed by " + _event.m.Surgeon.getName()));
         mode = "pattern"
-        en = "Had some theories reaffirmed by <_event.m.Surgeon.getName()>"
-        es = ""
+        en = "Had some theories reaffirmed by <name:str>"
+        es = "<name> le confirmó algunas teorías"
     }
     // context: legend_anatomist_surgeon_exchange_notes_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         // this.List.push(::Legends.EventList.changeMood(_event.m.Surgeon, 1.0, "Learned some new cutting techniques from " + _event.m.Anatomist.getName()));
         mode = "pattern"
-        en = "Learned some new cutting techniques from <_event.m.Anatomist.getName()>"
-        es = ""
+        en = "Learned some new cutting techniques from <name:str>"
+        es = "Aprendió nuevas técnicas de corte de <name>"
     }
     // en = "anatomist"
     // context: legend_anatomist_surgeon_exchange_notes_event.onPrepareVariables._vars.push()
-    {
-        en = "surgeon"
-        es = ""
-    }
+    // en = "surgeon"  // nombre de la variable %surgeon% de onPrepareVariables, no se muestra
     // FILE: scripts\events\events\legends\legend_anatomist_vs_alchemist_event.nut
     // context: legend_anatomist_vs_alchemist_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_63.png[/img]At a break on the march, you find %anatomist% and %alchemist% have set aside from the rest of the camp more than usual. You follow the assortment of dropped pans, vials and similar equipment to a tent staked at the periphery of camp. You enter the flap to a heady smell of fumes — of which both seem completely immunised.%SPEECH_ON%Captain! You're just in time!%SPEECH_OFF% The Alchemist grins and pours one liquid into another. Your anatomist is busy focusing on a simple apparatus, two vials oppose on another with a tube connecting the two. The neck of each vial has been securly wound several times over. %anatomist% makes some final notes as if they were %their% last — %alchemist% does the same and, with great precision, takes two steps backward. %anatomist% grimaces and upturns one vial onto the other in a quick but steady fashion. \n\nNothing happens, except the liquid now converges into the bottom vial and turns a threatening green hue. \n\nBoth exhale sharply, and exchange a solumn handshake with one another. The Anatomist finally notices your presence.%SPEECH_ON%Here scapegrace, you of all people should know what to do with this.%SPEECH_OFF% They hand you the vial and wipe their hands on their apron. You inquire briefly about what could've happened. %anatomist% shrugs and says not much, while %alchemist% in tandem says %SPEECH_ON%About fifty-fifty%SPEECH_OFF% You decide it may be best never to find out."
-        es = ""
+        es = "[img]gfx/ui/events/event_63.png[/img]En una pausa de la marcha, descubres que %anatomist% y %alchemist% se han apartado del resto del campamento más de lo habitual. Sigues el reguero de cazos, frascos y cachivaches parecidos tirados por el suelo hasta una tienda plantada en las afueras del campamento. Al cruzar la lona te recibe un olor embriagador a vapores, a los que ambos parecen del todo inmunes.%SPEECH_ON%¡Capitán! ¡Llegas justo a tiempo!%SPEECH_OFF% %alchemist% sonríe y vierte un líquido en otro. Tu anatomista se concentra en un aparato sencillo: dos frascos enfrentados, unidos por un tubo. El cuello de cada frasco se ha sellado con varias vueltas bien apretadas. %anatomist% toma unas notas finales como si fueran las últimas de su vida; %alchemist% hace lo mismo y, con gran precisión, da dos pasos atrás. %anatomist% hace una mueca y vuelca un frasco sobre el otro con un gesto rápido pero firme. \n\nNo pasa nada, salvo que el líquido se reúne ahora en el frasco de abajo y adquiere un amenazador tono verde. \n\nAmbos sueltan el aire de golpe e intercambian un solemne apretón de manos. %anatomist% por fin repara en tu presencia.%SPEECH_ON%Toma, bribón, tú mejor que nadie deberías saber qué hacer con esto.%SPEECH_OFF% Te da el frasco y se limpia las manos en el delantal. Preguntas por encima qué podría haber pasado. %anatomist% se encoge de hombros y dice que no gran cosa, mientras %alchemist%, a la vez, dice %SPEECH_ON%Más o menos mitad y mitad%SPEECH_OFF% Decides que quizá sea mejor no averiguarlo nunca."
     }
     // en = "Right."
     // en base_es
@@ -82678,21 +82570,18 @@ local pairs = [
     {
         // this.List.push(::Legends.EventList.changeMood(_event.m.Anatomist, 1.0, "Had a perplexing conundrum solved with help from " + _event.m.Alchemist.getName()));
         mode = "pattern"
-        en = "Had a perplexing conundrum solved with help from <_event.m.Alchemist.getName()>"
-        es = ""
+        en = "Had a perplexing conundrum solved with help from <name:str>"
+        es = "Resolvió un enigma desconcertante con la ayuda de <name>"
     }
     // context: legend_anatomist_vs_alchemist_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         // this.List.push(::Legends.EventList.changeMood(_event.m.Alchemist, 1.0, "Managed to help " + _event.m.Anatomist.getName()));
         mode = "pattern"
-        en = "Managed to help <_event.m.Anatomist.getName()>"
-        es = ""
+        en = "Managed to help <name:str>"
+        es = "Logró ayudar a <name>"
     }
     // context: legend_anatomist_vs_alchemist_event.onPrepareVariables._vars.push()
-    {
-        en = "alchemist"
-        es = ""
-    }
+    // en = "alchemist"  // nombre de la variable %alchemist% de onPrepareVariables, no se muestra
     // FILE: scripts\events\events\legends\legend_ardent_admirer_event.nut
     // context: legend_ardent_admirer_event.create.m.Title
     {
@@ -82750,10 +82639,9 @@ local pairs = [
         es = "Disfrutó viendo destripar a un idiota pesado"
     }
     // context: legend_ardent_admirer_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_24.png[/img]%handgonner% the company gunner steps up, handgonne in tow. %They_gunner%'s sizing up the irritating little man before %them_gunner%, perhaps questioning how someone so offensively annoying has managed to survive to such an age, or perhaps just daydreaming about what their handgonne would do to them. With a menacing tone, %they_gunner% ask the pest.%SPEECH_ON%Have you ever wanted to fly, little man?%SPEECH_OFF%Just as the fool primed to assault your ears again with his answer, your gunner quickly swings his handgonne into firing position, primes, and... Oh fuck.  You wince as the thunder of the gun assaults your every sense- your ears ring, your eyes pulse, your bones rattle as though the earth itself was splitting beneath you. Between scrunched up eyes, you can just make out the vague image of the fool as they shatter and rip apart, the force of the hand cannon proving too much for their feeble form. Flesh and hair is shredded and made to resemble autumn leaves as they are ejected from the mass of what was once human. An eye and ear and arm succumb to the torrent of shrapnel and blasting powder, seemingly racing to escape the onslaught before them as they're launched in almost every direction. Nearby, leaves rustle as birds make flight at the sudden disturbance to their rest.\nThe handgonner has hardly moved from their firing stance, the primal thunder of their tool of war revealing itself a familiar sensation to %them_gunner%. Instead, %they_gunner% surveys %their_gunner% handiwork, mapping the viscera that soaks the once-tranquil scene around them: limbs and chunks of bone are sprinkled in a cone from the gunner, sizzling flesh and boiling blood carpet the ground, a testament to the destructive power of their terrible weapon. What remains of the fool is a caricature of gore and barbarity, though between the shock, you can't help but feel a tad amused at the excessive display of cruel obliteration. Clearly, the handgonner agrees.%SPEECH_ON%Well, I'd say he flew pretty well, captain! It certainly beats his endless prattling, eh?%SPEECH_OFF%You suppose it does, as does much of the company as they whoop and clap at the gunner's impromptu execution of someone who's ultimate crime was being an annoying prat in the wrong place. A couple of the company approach a tree in the wake of the blast, claiming to spy brain matter and skull fragments amongst the branches, others make poor attempts at hiding their amusement by covering their smirks. Ultimately, you order the men back on the road, as you surely wouldn't want to be here to explain this... mess to any other passers by." es="[img]gfx/ui/events/event_24.png[/img]%handgonner%, %art_gunner% cañoner%o_gunner% de la compañía, da un paso al frente con el cañón de mano a cuestas. Mide con la mirada al irritante hombrecillo que tiene delante, quizá preguntándose cómo alguien tan ofensivamente pesado ha logrado sobrevivir hasta esa edad, o quizá simplemente soñando despiert%o_gunner% con lo que su cañón de mano le haría. Con tono amenazante, le pregunta al pesado.%SPEECH_ON%¿Alguna vez has querido volar, hombrecillo?%SPEECH_OFF%Justo cuando el idiota se disponía a asaltar de nuevo tus oídos con su respuesta, tu cañoner%o_gunner% se echa rápidamente el cañón de mano a la posición de disparo, lo ceba y... Oh, mierda. Haces una mueca cuando el trueno del arma asalta todos tus sentidos: te zumban los oídos, te palpitan los ojos, te traquetean los huesos como si la tierra misma se partiera bajo tus pies. Con los ojos entornados, apenas distingues la vaga imagen del idiota mientras se hace añicos y se desgarra; la fuerza del cañón de mano es demasiado para su endeble cuerpo. La carne y el pelo quedan triturados y parecen hojas de otoño mientras salen despedidos de la masa de lo que una vez fue un ser humano. Un ojo, una oreja y un brazo sucumben al torrente de metralla y pólvora, como si corrieran para escapar de la embestida, mientras salen disparados en casi todas direcciones. Cerca de allí, las hojas susurran mientras los pájaros alzan el vuelo ante la súbita perturbación de su descanso.\n%Art_gunner% cañoner%o_gunner% apenas se ha movido de su posición de tiro; el trueno primario de su herramienta de guerra resulta ser una sensación familiar para %el_gunner%. En cambio, contempla su obra y recorre con la vista las vísceras que empapan la escena, antes tranquila, a su alrededor: extremidades y trozos de hueso esparcidos en abanico desde su posición, carne chisporroteante y sangre hirviendo alfombrando el suelo, testimonio del poder destructivo de su terrible arma. Lo que queda del idiota es una caricatura de sangre y barbarie, aunque, entre la conmoción, no puedes evitar que te divierta un poco semejante muestra desmedida de cruel aniquilación. Está claro que %art_gunner% cañoner%o_gunner% opina lo mismo.%SPEECH_ON%Bueno, yo diría que voló bastante bien, ¡capitán! Desde luego, es mejor que su parloteo interminable, ¿eh?%SPEECH_OFF%Supones que sí, y lo mismo piensa buena parte de la compañía, que vitorea y aplaude la ejecución improvisada %del_gunner% cañoner%o_gunner% de alguien cuyo único crimen fue ser un imbécil pesado en el lugar equivocado. Un par de miembros de la compañía se acercan a un árbol tras la explosión, asegurando ver sesos y fragmentos de cráneo entre las ramas; otros intentan sin mucho éxito disimular la diversión tapándose las sonrisitas. Al final, ordenas a los hombres volver al camino, porque seguro que no querrías estar aquí para explicarle este... estropicio a ningún otro viajero."
     {
         en = "[img]gfx/ui/events/event_24.png[/img]%gunner% the company gunner steps up, handgonne in tow. %They_gunner%'s sizing up the irritating little man before %them_gunner%, perhaps questioning how someone so offensively annoying has managed to survive to such an age, or perhaps just daydreaming about what their handgonne would do to them. With a menacing tone, %they_gunner% ask the pest.%SPEECH_ON%Have you ever wanted to fly, little man?%SPEECH_OFF%Just as the fool primed to assault your ears again with his answer, your gunner quickly swings his handgonne into firing position, primes, and... Oh fuck.  You wince as the thunder of the gun assaults your every sense- your ears ring, your eyes pulse, your bones rattle as though the earth itself was splitting beneath you. Between scrunched up eyes, you can just make out the vague image of the fool as they shatter and rip apart, the force of the hand cannon proving too much for their feeble form. Flesh and hair is shredded and made to resemble autumn leaves as they are ejected from the mass of what was once human. An eye and ear and arm succumb to the torrent of shrapnel and blasting powder, seemingly racing to escape the onslaught before them as they're launched in almost every direction. Nearby, leaves rustle as birds make flight at the sudden disturbance to their rest.\nThe handgonner has hardly moved from their firing stance, the primal thunder of their tool of war revealing itself a familiar sensation to %them_gunner%. Instead, %they_gunner% surveys %their_gunner% handiwork, mapping the viscera that soaks the once-tranquil scene around them: limbs and chunks of bone are sprinkled in a cone from the gunner, sizzling flesh and boiling blood carpet the ground, a testament to the destructive power of their terrible weapon. What remains of the fool is a caricature of gore and barbarity, though between the shock, you can't help but feel a tad amused at the excessive display of cruel obliteration. Clearly, the handgonner agrees.%SPEECH_ON%Well, I'd say he flew pretty well, captain! It certainly beats his endless prattling, eh?%SPEECH_OFF%You suppose it does, as does much of the company as they whoop and clap at the gunner's impromptu execution of someone who's ultimate crime was being an annoying prat in the wrong place. A couple of the company approach a tree in the wake of the blast, claiming to spy brain matter and skull fragments amongst the branches, others make poor attempts at hiding their amusement by covering their smirks. Ultimately, you order the men back on the road, as you surely wouldn't want to be here to explain this... mess to any other passers by."
-        es = ""
+        es = "[img]gfx/ui/events/event_24.png[/img]%gunner%, %art_gunner% cañoner%o_gunner% de la compañía, da un paso al frente con el cañón de mano a cuestas. Mide con la mirada al irritante hombrecillo que tiene delante, quizá preguntándose cómo alguien tan ofensivamente pesado ha logrado sobrevivir hasta esa edad, o quizá simplemente soñando despiert%o_gunner% con lo que su cañón de mano le haría. Con tono amenazante, le pregunta al pesado.%SPEECH_ON%¿Alguna vez has querido volar, hombrecillo?%SPEECH_OFF%Justo cuando el idiota se disponía a asaltar de nuevo tus oídos con su respuesta, tu cañoner%o_gunner% se echa rápidamente el cañón de mano a la posición de disparo, lo ceba y... Oh, mierda. Haces una mueca cuando el trueno del arma asalta todos tus sentidos: te zumban los oídos, te palpitan los ojos, te traquetean los huesos como si la tierra misma se partiera bajo tus pies. Con los ojos entornados, apenas distingues la vaga imagen del idiota mientras se hace añicos y se desgarra; la fuerza del cañón de mano es demasiado para su endeble cuerpo. La carne y el pelo quedan triturados y parecen hojas de otoño mientras salen despedidos de la masa de lo que una vez fue un ser humano. Un ojo, una oreja y un brazo sucumben al torrente de metralla y pólvora, como si corrieran para escapar de la embestida, mientras salen disparados en casi todas direcciones. Cerca de allí, las hojas susurran mientras los pájaros alzan el vuelo ante la súbita perturbación de su descanso.\n%Art_gunner% cañoner%o_gunner% apenas se ha movido de su posición de tiro; el trueno primario de su herramienta de guerra resulta ser una sensación familiar para %el_gunner%. En cambio, contempla su obra y recorre con la vista las vísceras que empapan la escena, antes tranquila, a su alrededor: extremidades y trozos de hueso esparcidos en abanico desde su posición, carne chisporroteante y sangre hirviendo alfombrando el suelo, testimonio del poder destructivo de su terrible arma. Lo que queda del idiota es una caricatura de sangre y barbarie, aunque, entre la conmoción, no puedes evitar que te divierta un poco semejante muestra desmedida de cruel aniquilación. Está claro que %art_gunner% cañoner%o_gunner% opina lo mismo.%SPEECH_ON%Bueno, yo diría que voló bastante bien, ¡capitán! Desde luego, es mejor que su parloteo interminable, ¿eh?%SPEECH_OFF%Supones que sí, y lo mismo piensa buena parte de la compañía, que vitorea y aplaude la ejecución improvisada %del_gunner% cañoner%o_gunner% de alguien cuyo único crimen fue ser un imbécil pesado en el lugar equivocado. Un par de miembros de la compañía se acercan a un árbol tras la explosión, asegurando ver sesos y fragmentos de cráneo entre las ramas; otros intentan sin mucho éxito disimular la diversión tapándose las sonrisitas. Al final, ordenas a los hombres volver al camino, porque seguro que no querrías estar aquí para explicarle este... estropicio a ningún otro viajero."
     }
     // context: legend_ardent_admirer_event.create.m.Screens.push().Text
     {
@@ -82783,179 +82671,173 @@ local pairs = [
         // Text = "[img]gfx/ui/events/event_39.png[/img]Ambling through the camp, you hear a raised voice syllabizing words forcibly as to give a lecture. Your pace quickens as you locate the noise.\n\nOnly a few moments later, you spot %scholar% holding court before a flickering fire. In %their_scholar% hands is a crumbling, leather-bound tome, its pages thick with age.%SPEECH_ON%...and so the fourth failing is despair! When the veil tears and the blood runs cold - the mind will try to convince you that your struggles were for naught! You must not let the abyss break your spirit before your heart stops!%SPEECH_OFF%You notice the book is filled with macabre woodcuts: skeletal hands dragging men into the earth, towering greenskins standing over broken bodies...and terrified mercenaries surrounded by creeping, formless shadows.\n\nSpotting you, %scholar% quickly explains the tome as a salvaged text from the days of the Old Empire - a treatise on how to die well, and how to best prepare for it. The company looks uneasy, glancing at the flickering shadows beyond the firelight, acutely aware of their own mortality.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_39.png[/img]Ambling through the camp, you hear a raised voice syllabizing words forcibly as to give a lecture. Your pace quickens as you locate the noise.\n\nOnly a few moments later, you spot %scholar% holding court before a flickering fire. In %their_scholar% hands is a crumbling, leather-bound tome, its pages thick with age.%SPEECH_ON%...and so the fourth failing is despair! When the veil tears and the blood runs cold - the mind will try to convince you that your struggles were for naught! You must not let the abyss break your spirit before your heart stops!%SPEECH_OFF%You notice the book is filled with macabre woodcuts: skeletal hands dragging men into the earth, towering greenskins standing over broken bodies...and terrified mercenaries surrounded by creeping, formless shadows.\n\nSpotting you, %scholar% quickly explains the tome as a salvaged text from the days of the Old Empire - a treatise on how to die well, and how to best prepare for it. The company looks uneasy, glancing at the flickering shadows beyond the firelight, acutely aware of their own mortality."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]Mientras deambulas por el campamento, oyes una voz alzada que silabea las palabras con fuerza, como quien da una lección. Apuras el paso hasta dar con el origen del ruido.\n\nApenas unos instantes después, ves a %scholar% perorando ante un fuego parpadeante. Tiene en las manos un tomo encuadernado en cuero que se cae a pedazos, de páginas gruesas por los años.%SPEECH_ON%...¡y así, la cuarta flaqueza es la desesperación! Cuando el velo se rasga y la sangre se hiela, ¡la mente intentará convencerte de que tus esfuerzos fueron en vano! ¡No debes dejar que el abismo quiebre tu espíritu antes de que se te pare el corazón!%SPEECH_OFF%Te fijas en que el libro está lleno de grabados macabros: manos esqueléticas que arrastran a hombres bajo tierra, pieles verdes gigantescos que se alzan sobre cuerpos destrozados... y mercenarios aterrados, rodeados de sombras informes que se arrastran hacia ellos.\n\nAl verte, %scholar% se apresura a explicar que el tomo es un texto rescatado de los días del Antiguo Imperio: un tratado sobre cómo morir bien y cómo prepararse mejor para ello. La compañía parece inquieta; los hombres miran de reojo las sombras temblorosas más allá de la luz de la hoguera, muy conscientes de su propia mortalidad."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "A man's true measure is displayed in his final moments."
-        es = ""
+        es = "La verdadera talla de un hombre se ve en sus últimos momentos."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "What is %pessimist% groaning about now?"
-        es = ""
+        es = "¿Y ahora de qué se queja %pessimist%?"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "%optimist% seems entirely unbothered."
-        es = ""
+        es = "A %optimist% no parece importarle lo más mínimo."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "Let's hear %doubletonguedbro%'s take on this."
-        es = ""
+        es = "Oigamos qué opina %doubletonguedbro% de esto."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "%deathwishbro% is staring intently at the woodcuts."
-        es = ""
+        es = "%deathwishbro% mira fijamente los grabados."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "%cultist% is shaking %their_cultist% head."
-        es = ""
+        es = "%cultist% niega con la cabeza."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "This has to be stopped."
-        es = ""
+        es = "Hay que acabar con esto."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_39.png[/img]Stepping into the centre you nod, visibly.%SPEECH_ON%We sell our lives for coin, and eventually, that debt may come due. If your time comes, meet it with a steady hand. Let whatever gods are watching know that you died a proud mercenary of this company!%SPEECH_OFF%%scholar% looks pleased to have your backing, and a stoic quiet falls over the company. A few men don't seem to be too keen on the idea though - they may not like the thought, but they will respect the grim truth of it.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_39.png[/img]Stepping into the centre you nod, visibly.%SPEECH_ON%We sell our lives for coin, and eventually, that debt may come due. If your time comes, meet it with a steady hand. Let whatever gods are watching know that you died a proud mercenary of this company!%SPEECH_OFF%%scholar% looks pleased to have your backing, and a stoic quiet falls over the company. A few men don't seem to be too keen on the idea though - they may not like the thought, but they will respect the grim truth of it."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]Das un paso hacia el centro y asientes, bien a la vista de todos.%SPEECH_ON%Vendemos nuestras vidas por monedas y, tarde o temprano, puede que esa deuda venza. Si te llega la hora, recíbela con pulso firme. ¡Que los dioses que estén mirando sepan que moriste como un orgulloso mercenario de esta compañía!%SPEECH_OFF%%scholar% parece agradecer tu respaldo, y un silencio estoico cae sobre la compañía. Aunque a unos cuantos hombres la idea no parece entusiasmarles: puede que no les guste pensarlo, pero respetarán su cruda verdad."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Rest now. Tomorrow we march."
-        es = ""
+        es = "Ahora, a descansar. Mañana marchamos."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt validated by the commander"
-        es = ""
+        es = "El comandante le dio la razón"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Didn't like the sermon about death"
-        es = ""
+        es = "No le gustó el sermón sobre la muerte"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt reassured by captain's words"
-        es = ""
+        es = "Le reconfortaron las palabras del capitán"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_39.png[/img]You step forward and snatch the book out of the preacher's hands, snapping it shut with a thunderclap. %They_scholar% stumbles back with a glint of fear in %their_scholar% eyes. %SPEECH_ON%We're paid to kill and survive, not to romanticize lying down in the mud! I'll have no man in this company accepting death with open arms. Save the sermons for the worms.%SPEECH_OFF%With that, you give the preacher one final look before throwing the book to the fire. The flames are grateful, and with a roar begin to consume the book greedily. A few of the men let out a cheer, some visibly relax, relieved to have the oppressive atmosphere broken. %scholar% looks devastated and hangs %their_scholar% head in silence.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_39.png[/img]You step forward and snatch the book out of the preacher's hands, snapping it shut with a thunderclap. %They_scholar% stumbles back with a glint of fear in %their_scholar% eyes. %SPEECH_ON%We're paid to kill and survive, not to romanticize lying down in the mud! I'll have no man in this company accepting death with open arms. Save the sermons for the worms.%SPEECH_OFF%With that, you give the preacher one final look before throwing the book to the fire. The flames are grateful, and with a roar begin to consume the book greedily. A few of the men let out a cheer, some visibly relax, relieved to have the oppressive atmosphere broken. %scholar% looks devastated and hangs %their_scholar% head in silence."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]Das un paso al frente, le arrancas el libro de las manos a %scholar% y lo cierras de golpe con un estruendo. Retrocede a trompicones con un destello de miedo en los ojos. %SPEECH_ON%¡Nos pagan por matar y sobrevivir, no por idealizar lo de tumbarse en el barro! No quiero a nadie en esta compañía que reciba a la muerte con los brazos abiertos. Guárdate los sermones para los gusanos.%SPEECH_OFF%Dicho esto, le echas una última mirada a %scholar% antes de arrojar el libro al fuego. Las llamas lo agradecen y, con un rugido, empiezan a devorarlo con avidez. Algunos hombres sueltan un vítor y otros se relajan a ojos vistas, aliviados de que se haya roto el ambiente opresivo. %scholar% parece destrozad%o_scholar% y agacha la cabeza en silencio."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Get back to sharpening your steel. Tomorrow we fight!"
-        es = ""
+        es = "Vuelvan a afilar el acero. ¡Mañana luchamos!"
     }
     // en = "Felt humiliated in front of the company"
     // en base_es
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]%pessimist% sighs heavily and gets up. %SPEECH_ON%Look at that drawing 'ere! That massive farkin' greenskin loomin' 'ver the broken man? That's goin' to be me! I can already feel me bones snappin'! %They're_scholar% readin' that book because %they_scholar% knows our luck has ran out, and no amount of bravery is going to stop a heavy cleaver from separating me 'ead from me shoulders!%SPEECH_OFF%The grim reality of %pessimist%'s words settles over the men like a wet blanket, suffocating whatever comfort the book might have offered."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]%pessimist% suspira hondo y se levanta. %SPEECH_ON%¡Miren ese dibujo de ahí! ¿Ese maldito pielverde enorme que se cierne sobre el pobre desgraciao? ¡Ese voy a ser yo! ¡Ya noto cómo se me parten los huesos! ¡Si está leyendo ese libro es porque sabe que se nos ha acabao la suerte, y no hay valor que valga pa' impedir que una cuchilla bien pesada me separe la cabeza de los hombros!%SPEECH_OFF%La cruda realidad de las palabras de %pessimist% cae sobre los hombres como una manta mojada y ahoga el poco consuelo que el libro hubiera podido ofrecer."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Always a joy to have %pessimist% around."
-        es = ""
+        es = "Siempre es un placer tener cerca a %pessimist%."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt troubled by the pessimist's outlook on dying well"
-        es = ""
+        es = "Le inquietó la visión del pesimista sobre el buen morir"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]%optimist% breaks into a coarse laugh, slapping %their_optimist% hand against %their_optimist% thigh. %SPEECH_ON%I don't need no guide to know that I'd rather die fighting and farking and drinking in this here company than shivering from the bloody flux in some darn hovel. Let those who wish to take us on try, I say! I'd spit in their eyes and dance on their graves before death takes me!%SPEECH_OFF%The sheer bravado of the claim breaks the tension immediately. The men chuckle, shaking their heads at %optimist%'s defiance, and the morbid mood brought on by the text is entirely dispelled."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]%optimist% suelta una risotada basta y se da una palmada en el muslo. %SPEECH_ON%No me hace falta ninguna guía pa' saber que prefiero morir peleando, fornicando y bebiendo en esta compañía que tiritando de disentería en alguna maldita choza. ¡Que lo intenten los que quieran enfrentarse a nosotros, digo yo! ¡Les escupiré en los ojos y bailaré sobre sus tumbas antes de que la muerte me lleve!%SPEECH_OFF%La pura fanfarronería de la afirmación rompe la tensión de inmediato. Los hombres se ríen por lo bajo, sacudiendo la cabeza ante el desafío de %optimist%, y el ambiente morboso que había traído el texto se disipa por completo."
     }
     // en = "That's the spirit."
     // en base_es
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt reinvigorated by the optimist's outlook on dying well"
-        es = ""
+        es = "Le reanimó la visión del optimista sobre el buen morir"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_39.png[/img]%doubletonguedbro% flashes a crooked smile and leans in close to the preacher. %SPEECH_ON%You know, %scholar%, men usually only study death when they know something is coming their way. Did you shortchange a merchant recently? Or mayhaps you are simply expecting a dagger in the back from one of us, hmm?%SPEECH_OFF%%scholar% pales instantly, %their_scholar% fingers fumbling as the book falls onto the ground from %their_scholar% trembling hands. %They_scholar% scurries to pick it up and backs up, suddenly aware that %they_scholar% is surrounded by professional killers.\n\nThe sermon ends abruptly.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_39.png[/img]%doubletonguedbro% flashes a crooked smile and leans in close to the preacher. %SPEECH_ON%You know, %scholar%, men usually only study death when they know something is coming their way. Did you shortchange a merchant recently? Or mayhaps you are simply expecting a dagger in the back from one of us, hmm?%SPEECH_OFF%%scholar% pales instantly, %their_scholar% fingers fumbling as the book falls onto the ground from %their_scholar% trembling hands. %They_scholar% scurries to pick it up and backs up, suddenly aware that %they_scholar% is surrounded by professional killers.\n\nThe sermon ends abruptly."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]%doubletonguedbro% esboza una sonrisa torcida y se inclina hacia %scholar%. %SPEECH_ON%¿Sabes, %scholar%? Los hombres solo suelen estudiar la muerte cuando saben que algo se les viene encima. ¿Has estafado a algún mercader hace poco? ¿O a lo mejor solo esperas que alguno de nosotros te clave una daga por la espalda, eh?%SPEECH_OFF%%scholar% palidece al instante; los dedos le tiemblan y el libro se le escapa de las manos y cae al suelo. Se apresura a recogerlo y retrocede, consciente de pronto de que está rodead%o_scholar% de asesinos profesionales.\n\nEl sermón termina de golpe."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Heh. That should put an end to this."
-        es = ""
+        es = "Je. Con eso se acabó el asunto."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt threatened by the company"
-        es = ""
+        es = "Sintió la amenaza de la compañía"
     }
     // en = "<dude:str> is afraid"
     // en base_es
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]Rather than looking away, %deathwishbro% leans closer to the tome, practically burying %their_deathwishbro% face in the grim illustrations.%SPEECH_ON%Look at the size of the beast in this drawing...\n\n...and the sheer volume of the dead tearing at that man's armor! To be torn apart by such insurmountable forces, fighting until your sword shatters and your lungs give out... now that is what I call a true death...%SPEECH_OFF%%Their_deathwishbro%'s eyes glow maddeningly. %They_deathwishbro% traces the outlines of the monstrous figures with a strange reverence. The rest of the men slowly inch away, unsettled."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]En lugar de apartar la mirada, %deathwishbro% se inclina aún más sobre el tomo y casi hunde la cara en las sombrías ilustraciones.%SPEECH_ON%Miren el tamaño de la bestia de este dibujo...\n\n...¡y la cantidad de muertos que desgarran la armadura de ese hombre! Que te despedacen fuerzas tan insuperables, peleando hasta que se te rompa la espada y te fallen los pulmones... eso sí que es lo que yo llamo una muerte de verdad...%SPEECH_OFF%Los ojos le brillan con un fulgor enloquecido. Recorre los contornos de las figuras monstruosas con una extraña reverencia. El resto de los hombres se aparta poco a poco, inquieto."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Try to restrain yourself until the battle actually starts."
-        es = ""
+        es = "Intenta contenerte hasta que empiece la batalla de verdad."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt inspired by depictions of death"
-        es = ""
+        es = "Le inspiraron las representaciones de la muerte"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_39.png[/img]%cultist% gets up, not letting %their_cultist% gaze avert from the campfire, completely ignoring the book. %They_cultist% speaks up, %their_cultist% voice cutting resolutely through the crackling flames. %SPEECH_ON%Old hag's hogwash and lies - there is no 'art' to the end. The darkness comes, and Davkul takes all. No bravery nor unbroken spirit can make any difference - we are simply to be swallowed.%SPEECH_OFF%A profound silence washes over the camp, the only sounds coming from the campfire and the animals. %scholar% slowly closes the book, the words within suddenly unremarkable against the grim pall of %cultist%'s words.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_39.png[/img]%cultist% gets up, not letting %their_cultist% gaze avert from the campfire, completely ignoring the book. %They_cultist% speaks up, %their_cultist% voice cutting resolutely through the crackling flames. %SPEECH_ON%Old hag's hogwash and lies - there is no 'art' to the end. The darkness comes, and Davkul takes all. No bravery nor unbroken spirit can make any difference - we are simply to be swallowed.%SPEECH_OFF%A profound silence washes over the camp, the only sounds coming from the campfire and the animals. %scholar% slowly closes the book, the words within suddenly unremarkable against the grim pall of %cultist%'s words."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]%cultist% se levanta sin apartar la mirada de la hoguera, ignorando por completo el libro. Alza la voz, que corta con firmeza el crepitar de las llamas. %SPEECH_ON%Paparruchas y mentiras de vieja bruja: no hay ningún «arte» en el final. La oscuridad llega y Davkul se lo lleva todo. Ni la valentía ni un espíritu inquebrantable cambian nada: simplemente nos van a engullir.%SPEECH_OFF%Un profundo silencio se extiende por el campamento; solo se oyen la hoguera y los animales. %scholar% cierra despacio el libro; lo que dice parece de pronto insignificante ante el lúgubre manto de las palabras de %cultist%."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().Options.Text
     {
         en = "Enough of this macabre."
-        es = ""
+        es = "Basta ya de tanta cosa macabra."
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt good about being in the flock"
-        es = ""
+        es = "Le gustó sentirse parte del rebaño"
     }
     // context: legend_ars_moriendi_event.create.m.Screens.push().start.entry.::Legends.EventList.changeMood()
     {
         en = "Felt uneasy about the talk of death"
-        es = ""
+        es = "Le incomodó la charla sobre la muerte"
     }
     // en = "scholar"
     // en = "cultist"
     // context: legend_ars_moriendi_event.onPrepareVariables._vars.push()
-    {
-        en = "deathwishbro"
-        es = ""
-    }
+    // en = "deathwishbro"  // nombre de la variable %deathwishbro% de onPrepareVariables, no se muestra
     // context: legend_ars_moriendi_event.onPrepareVariables._vars.push()
-    {
-        en = "doubletonguedbro"
-        es = ""
-    }
+    // en = "doubletonguedbro"  // nombre de la variable %doubletonguedbro% de onPrepareVariables, no se muestra
     // en = "pessimist"
     // FILE: scripts\events\events\legends\legend_barbarian_vs_shieldmaiden.nut
     // context: legend_barbarian_vs_shieldmaiden.create.m.Screens.push().Text
@@ -82978,10 +82860,10 @@ local pairs = [
         es = "<text> %barbarian% carga contra %shieldmaiden% lanzando un tajo con todas sus fuerzas, como si quisiera partirla en dos, pero ella alza el escudo, desvía el golpe con destreza y contraataca al instante con un rápido golpe de escudo que aturde y hace retroceder a %barbarian%.%SPEECH_ON%¡Ves, te lo dije! Te lanzas sin pensar y ahora mírate, en el suelo...%SPEECH_OFF%"
     }
     // context: legend_barbarian_vs_shieldmaiden.create.m.Screens.push().start.List.extend().::Legends.EventList.changeMood()
-    // antes: en="victorious in a brawl" es="victoriosa en una pelea"
     {
+        // El mismo texto va a la doncella escudera y al bárbaro, que puede ser hombre: sin concordancia de género.
         en = "Victorious in a brawl"
-        es = ""
+        es = "Venció en una pelea"
     }
     // context: legend_barbarian_vs_shieldmaiden.create.m.Screens.push().start._event.m.Shieldmaiden.improveMood()
     {
@@ -83063,10 +82945,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\legend_blacksmith_crafts_crusadersword.nut
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_05.png[/img]%blacksmith% thumbs their tools in an idle manner, they pick up the iron ingots in the company stash and weigh them with their eyes. You can already tell that there is much more at work here than it seems, at it is only when %Blacksmith% notices you standing there that they put their plan into motion. %SPEECH_ON%I've been ponderin' this for some time capt'n, I see you lot running around in yer' fancy cloaks killin' all them strange folk comin' from the ground and it got me thinkin'. Me da' used to serve the order way back when — he showed me 'is sword a few times and I think, with your 'elp I could make it work. All I need is your eyes and this 'ere iron.%SPEECH_OFF% You make sustained eye contact with %Blacksmith% %SPEECH_ON%Okay, maybe a few crowns as well.%SPEECH_OFF%" es="[img]gfx/ui/events/event_05.png[/img]%blacksmith% manosea sus herramientas distraídamente, toma los lingotes de hierro del alijo de la compañía y los sopesa con la mirada. Ya te das cuenta de que aquí se trama más de lo que parece, y solo cuando %Blacksmith% advierte tu presencia pone su plan en marcha. %SPEECH_ON%Llevo un tiempo dándole vueltas a esto, capi. Los veo a ustedes corriendo por ahí con sus capas elegantes, matando a toda esa gente rara que sale de la tierra, y me puse a pensar. Mi viejo sirvió a la orden hace muchísimo; me enseñó su espada unas cuantas veces y creo que, con tu ayuda, podría hacerla funcionar. Solo necesito tus ojos y este hierro de aquí.%SPEECH_OFF% Le sostienes la mirada a %Blacksmith% sin pestañear %SPEECH_ON%Bueno, puede que también unas cuantas coronas.%SPEECH_OFF%"
     {
         en = "[img]gfx/ui/events/event_05.png[/img]%blacksmith% thumbs their tools in an idle manner, they pick up the iron ingots in the company stash and weigh them with their eyes. You can already tell that there is much more at work here than it seems, at it is only when %blacksmith% notices you standing there that they put their plan into motion. %SPEECH_ON%I've been ponderin' this for some time capt'n, I see you lot running around in yer' fancy cloaks killin' all them strange folk comin' from the ground and it got me thinkin'. Me da' used to serve the order way back when — he showed me 'is sword a few times and I think, with your 'elp I could make it work. All I need is your eyes and this 'ere iron.%SPEECH_OFF% You make sustained eye contact with %blacksmith% %SPEECH_ON%Okay, maybe a few crowns as well.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]%blacksmith% manosea sus herramientas distraídamente, toma los lingotes de hierro del alijo de la compañía y los sopesa con la mirada. Ya te das cuenta de que aquí se trama más de lo que parece, y solo cuando %blacksmith% advierte tu presencia pone su plan en marcha. %SPEECH_ON%Llevo un tiempo dándole vueltas a esto, capi. Los veo a ustedes corriendo por ahí con sus capas elegantes, matando a toda esa gente rara que sale de la tierra, y me puse a pensar. Mi viejo sirvió a la orden hace muchísimo; me enseñó su espada unas cuantas veces y creo que, con tu ayuda, podría hacerla funcionar. Solo necesito tus ojos y este hierro de aquí.%SPEECH_OFF% Le sostienes la mirada a %blacksmith% sin pestañear %SPEECH_ON%Bueno, puede que también unas cuantas coronas.%SPEECH_OFF%"
     }
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Text
     {
@@ -83081,10 +82962,9 @@ local pairs = [
     // en = "We don't have time for this."
     // en base_es
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_05.png[/img]{The blacksmith hammers the metal with the accuracy of a loom — twisting the metal this way and that while you point and mutter from behind. The hammering is ceaseless until the blade is committed back to the forge, at which point %Blacksmith% takes the lul to get up, stretch and talk with the others.\n\n A few more turns on the anvil and a successful quench later, %Blacksmith% fits and finishes the blade, proud of the masterpiece that has been lost for generations.}" es="[img]gfx/ui/events/event_05.png[/img]{%Blacksmith% martillea el metal con la precisión de un telar: lo retuerce de un lado a otro mientras tú señalas y murmuras por detrás. Los martillazos no cesan hasta que la hoja vuelve a la fragua, momento en que %Blacksmith% aprovecha la pausa para levantarse, estirarse y charlar con los demás.\n\n Unas cuantas vueltas más en el yunque y un templado logrado después, %Blacksmith% monta y remata la hoja, con el orgullo de quien recupera una obra maestra perdida durante generaciones.}"
     {
         en = "[img]gfx/ui/events/event_05.png[/img]{The blacksmith hammers the metal with the accuracy of a loom — twisting the metal this way and that while you point and mutter from behind. The hammering is ceaseless until the blade is committed back to the forge, at which point %blacksmith% takes the lul to get up, stretch and talk with the others.\n\n A few more turns on the anvil and a successful quench later, %blacksmith% fits and finishes the blade, proud of the masterpiece that has been lost for generations.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]{%blacksmith% martillea el metal con la precisión de un telar: lo retuerce de un lado a otro mientras tú señalas y murmuras por detrás. Los martillazos no cesan hasta que la hoja vuelve a la fragua, momento en que %blacksmith% aprovecha la pausa para levantarse, estirarse y charlar con los demás.\n\n Unas cuantas vueltas más en el yunque y un templado logrado después, %blacksmith% monta y remata la hoja, con el orgullo de quien recupera una obra maestra perdida durante generaciones.}"
     }
     // context: legend_blacksmith_crafts_crusadersword.create.m.Screens.push().Text
     {
@@ -83152,10 +83032,9 @@ local pairs = [
         es = "¡Que le venden esa herida!"
     }
     // context: legend_blacksmith_fix_equipment.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
-    // antes: en="Accidentally injured himself" es="Se hirió por accidente"
     {
         en = "Accidentally injured %themselves_blacksmith%"
-        es = ""
+        es = "Se hirió por accidente"
     }
     // context: legend_blacksmith_fix_equipment.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
@@ -83268,12 +83147,12 @@ local pairs = [
     // context: legend_cannibal_eats_part_of_brother.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_06.png[/img]A scream pierces the still night. %randombrother% hurtles into your tent with news of an attack. By the time you find the problem, you see you are not under attack at all, but instead %cannibal% has helped themselves to a bit of %dinner% for dinner. The happy cannibal gently cooks their haul in a pan over the campfire as their cattle screams in pain. \n\nThey do not move an inch."
-        es = ""
+        es = "[img]gfx/ui/events/event_06.png[/img]Un grito rasga la quietud de la noche. %randombrother% irrumpe en tu tienda con noticias de un ataque. Para cuando das con el problema, ves que no se trata de ningún ataque: %cannibal% se ha servido un pedacito de %dinner% para cenar. Con toda la felicidad del mundo, cocina a fuego lento su botín en una sartén sobre la hoguera mientras su ganado grita de dolor. \n\nNo se mueve ni un ápice."
     }
     // context: legend_cannibal_eats_part_of_brother.create.m.Screens.push().Options.Text
     {
         en = "Vile."
-        es = ""
+        es = "Repugnante."
     }
     // en = "<bro:str> suffers <injury:str>"
     // en base_es
@@ -83308,10 +83187,9 @@ local pairs = [
         es = "Tiempos extraños"
     }
     // context: legend_cannibal_recruitment.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_cannibal_recruitment.png[/img]You halt and turn your nose skyward, a thread of flavour is drifting on the wind — it is not grain or fruit, but instead something more sickly sweet. Following the trail like a hungry pig leads to a ramshackle camp — inhabited by a lonely figure basked in the light of a campfire.\n\n A vast array of utensils are laid out in the same manner as a torturer places his instruments before beginning their work. The figure shuffles slightly, exchanging a ladle for a spoon.\n A branch crunches and the figure twitches somewhat, but does not rise or jump as you would expect.\n\n Their grisly voice rings out towards your hide. %SPEECH_ON%Ther's enough fer all of yer's %SPEECH_OFF% The figure starts stirring the pot gently with their finger. You emerge into the dim dancing light of the open fire, the smell is stronger now, but there's something else in the air that was not there before.\n\n With a hand on your weapon and approaching slowly, you enter the innermost ring of the fire. The fire no longer dances, instead it mopes and tumbles slowly on the stranger's face — who is still fixated on the stew mere inches from the tip of their rankling nose. They motion for you to sit down, irritated by you towering over them.\n It's best to sit.\n The stranger, now half illuminated by the tired flame, moves from their spot to fix eyes with you. They stare and wait, as if they were mentally dissecting you.\n The thickness of the air starts to become noticeable this close to the ground. You wonder if this is what death feels like. The stranger hangs a crooked grin. %SPEECH_ON%Yer want somethin' 'ta eat?\n\nOr are ya lookin' fer a real artist like merself?%SPEECH_OFF% With a smile the grin becomes uncomfortably wide." es="[img]gfx/ui/events/legend_cannibal_recruitment.png[/img]Te detienes y alzas la nariz al cielo: un hilo de sabor flota en el viento: no es grano ni fruta, sino algo de un dulzor más empalagoso. Seguir el rastro como un cerdo hambriento te lleva a un campamento destartalado, habitado por una figura solitaria bañada por la luz de una hoguera.\n\n Hay un amplio surtido de utensilios dispuestos del mismo modo en que un torturador coloca sus instrumentos antes de ponerse manos a la obra. La figura se remueve un poco y cambia un cucharón por una cuchara.\n Una rama cruje y la figura se crispa ligeramente, pero no se levanta ni da un respingo, como cabría esperar.\n\n Su voz espeluznante resuena hacia tu escondite. %SPEECH_ON%Hay de sobra pa' tos ustedes %SPEECH_OFF% La figura empieza a remover la olla suavemente con el dedo. Sales a la tenue luz danzante de la hoguera; el olor es más fuerte ahora, pero hay algo más en el aire que antes no estaba.\n\n Con la mano en el arma y acercándote despacio, entras en el círculo más cercano al fuego. Las llamas ya no danzan; languidecen y ruedan lentamente sobre el rostro de la figura, que sigue con la vista clavada en el guiso, a apenas unos centímetros de la punta de su nariz enconada. Te indica con un gesto que te sientes; le molesta que te alces sobre su cabeza.\n Mejor sentarse.\n La figura, ahora medio iluminada por la llama cansada, se mueve de su sitio para clavarte la mirada. Te mira fijamente y espera, como si te estuviera diseccionando mentalmente.\n Tan cerca del suelo, lo denso del aire empieza a notarse. Te preguntas si esto es lo que se siente al morir. La figura esboza una sonrisa torcida. %SPEECH_ON%¿Quieres algo pa' comer?\n\n¿O andas buscando un verdadero artista como yo?%SPEECH_OFF% Al sonreír, la mueca se vuelve incómodamente ancha."
     {
         en = "[img]gfx/ui/events/legend_cannibal_recruitment.png[/img]You halt and turn your nose skyward, a thread of flavour is drifting on the wind — not grain or fruit, but instead more sickly sweet. Following the trail like a hungry pig leads to a ramshackle camp — inhabited by a lonely figure basked in the light of a campfire.\n\n A vast array of utensils is laid out in the same manner as a torturer places his instruments before beginning their work. The figure shuffles slightly, exchanging a ladle for a spoon.\n A branch crunches, the figure twitches somewhat, but does not rise or jump as you would expect.\n\n Their grisly voice drags out towards your hide. %SPEECH_ON%Ther's enough fer all of yer's %SPEECH_OFF% The figure starts stirring the pot gently with their finger. You emerge into the dim dancing light of the open fire, the smell is stronger now, but there's something else in the air that was not there before.\n\n With a hand on your weapon and approaching slowly, you enter the innermost ring of the fire. The light no longer dances, instead moping and tumbling on the stranger's face — who is still fixated on the stew mere inches from the tip of their rankling nose. They motion for you to sit down. The stranger, now half illuminated by the tired flame, moves from their spot to fix eyes with you. They stare and wait, as if mentally dissecting you.\n The thickness of the air starts to become noticeable. The stranger hangs a crooked grin. %SPEECH_ON%Yer want somethin' 'ta eat?\n\nOr are ya lookin' fer a real artist like merself?%SPEECH_OFF% With a smile the grin becomes uncomfortably wide."
-        es = ""
+        es = "[img]gfx/ui/events/legend_cannibal_recruitment.png[/img]Te detienes y alzas la nariz al cielo; un hilo de sabor flota en el viento: ni grano ni fruta, sino un dulzor más empalagoso. Seguir el rastro como un cerdo hambriento te lleva a un campamento destartalado, habitado por una figura solitaria bañada por la luz de una hoguera.\n\n Hay un amplio surtido de utensilios dispuestos del mismo modo en que un torturador coloca sus instrumentos antes de ponerse manos a la obra. La figura se remueve un poco y cambia un cucharón por una cuchara.\n Una rama cruje; la figura se crispa ligeramente, pero no se levanta ni da un respingo, como cabría esperar.\n\n Su voz espeluznante se arrastra hacia tu escondite. %SPEECH_ON%Hay de sobra pa' tos ustedes %SPEECH_OFF% La figura empieza a remover la olla suavemente con el dedo. Sales a la tenue luz danzante de la hoguera; el olor es más fuerte ahora, pero hay algo más en el aire que antes no estaba.\n\n Con la mano en el arma y acercándote despacio, entras en el círculo más cercano al fuego. La luz ya no danza; languidece y rueda sobre el rostro de la figura, que sigue con la vista clavada en el guiso, a apenas unos centímetros de la punta de su nariz enconada. Te indica con un gesto que te sientes. La figura, ahora medio iluminada por la llama cansada, se mueve de su sitio para clavarte la mirada. Te mira fijamente y espera, como si te diseccionara mentalmente.\n Lo denso del aire empieza a notarse. La figura esboza una sonrisa torcida. %SPEECH_ON%¿Quieres algo pa' comer?\n\n¿O andas buscando un verdadero artista como yo?%SPEECH_OFF% Al sonreír, la mueca se vuelve incómodamente ancha."
     }
     // context: legend_cannibal_recruitment.create.m.Screens.push().Text
     {
@@ -83321,17 +83199,17 @@ local pairs = [
     // context: legend_cannibal_recruitment.create.m.Screens.push().Options.Text
     {
         en = "We could use a good cook in %companyname%."
-        es = ""
+        es = "A %companyname% le vendría bien alguien que cocine bien."
     }
     // context: legend_cannibal_recruitment.create.m.Screens.push().Options.Text
     {
         en = "Leave the cook be."
-        es = ""
+        es = "Que siga con su guiso."
     }
     // context: legend_cannibal_recruitment.create.m.Screens.push().start._event.m.Cannibal.getBackground().m.RawDescription
     {
         en = "{An unpleasant man, %name% looks at your men oddly, as if an animal eyeing its next meal. | While speaking to %them%, %name% politely offers you some jerky, which you rapidly decline. | %name% is avoided by everyone else in the town, and %they% licks %their% lips hungrily as you approach. | %name% is a known name in the world, for they say wherever %they% goes, children seem to go missing. | Some men are murderers, some are monsters, %name% is a terrifying mix of both. | As you speak to %name%, a passing monk makes the sign of evil and holds %their% cross tight. | %name% claims to have exquisite tastes, taste in what, however, %they% does not say. | %name% is perhaps one of the friendliest people you've ever met, yet you almost feel as if %they% is buttering you up. | You found %name% licking %their% fingers and pointedly not mentioning what meal was so delicious. | Many killers have excuses, but %name% can not bring up a single one when you realize what %they% is. | A sad creature, %name% seems perpetually hungry, yet refuses all of your food.} { %name% claims %they% simply wishes to serve man. | %name% assures you that your company will find no trouble from %them%. | %name% tells you one of the funniest jokes you've ever heard, but even you find the subject matter too disturbing to justify laughter. | %They% loudly laughs at the mention of Gods, claiming that no living God would allow something like %them% to walk this world. | You hear the clattering of bones from within one of %their% pouch, to which %they% tells you are for the memories. | %Their% downright pleasant nature disturbs you, for there is nothing pleasant about what this %person% is. | The other brothers caution you about bringing %them% into the company, but %they% assures you that %they% will never harm his brothers. Unless ordered, at least. | You threaten to skewer %them% when %they% mentions how healthy you look, to which %they% quickly claims was just a passing compliment.} { Despite it all, %name% is good with a sword, and claims %they% rarely goes hungry. | A butcher like %them% will no doubt have little trouble carving the living. | %name% has doubtless had some experience butchering the living before. | Desperate times call for desperate measures, but how desperate are you to hire someone like this? | While some of %their%… skills… may be tempting, you know if you hire %them% you'll never sleep soundly as long as %they% lives. | The fact that creatures such as this exist makes you want to retch, but would many not say the same of you? | %They% eyes you queerly, as if %they% knows some secret joke that you never will. | When you are done speaking with %them%, %they% keeps talking. Quietly. To %themselves%. You do not like what you hear.}"
-        es = ""
+        es = "{%Un% %hombre% desagradable, %name% mira a tus hombres de una forma extraña, como un animal que contempla su próxima comida. | Mientras hablas con %el%, %name% te ofrece con educación un poco de cecina, que rechazas enseguida. | Todos en el pueblo evitan a %name%, que se relame con hambre cuando te acercas. | %name% es un nombre conocido en el mundo, pues dicen que allá donde va, desaparecen niños. | Hay hombres que son asesinos y otros que son monstruos; %name% es una mezcla aterradora de ambos. | Mientras hablas con %name%, un monje que pasa hace la señal contra el mal y aprieta con fuerza su cruz. | %name% asegura tener un gusto exquisito; gusto para qué, eso no lo dice. | %name% es quizá una de las personas más amables que has conocido, pero casi tienes la sensación de que te está ablandando. | Encontraste a %name% chupándose los dedos y evitando con cuidado decir qué comida estaba tan deliciosa. | Muchos asesinos tienen excusas, pero %name% no logra dar ni una sola cuando te das cuenta de lo que es. | Triste criatura, %name% parece tener hambre a todas horas, pero rechaza toda tu comida.} { %name% asegura que solo desea servir al hombre. | %name% te asegura que tu compañía no tendrá ningún problema con %el%. | %name% te cuenta uno de los chistes más graciosos que has oído nunca, pero hasta a ti el tema te parece demasiado perturbador como para reírte. | Se ríe a carcajadas cuando se mencionan los dioses y afirma que ningún dios vivo permitiría que algo como %el% caminara por este mundo. | Oyes el traqueteo de unos huesos dentro de una de sus bolsas, y te dice que son para el recuerdo. | Su carácter francamente agradable te inquieta, pues no hay nada agradable en lo que es %ese% %hombre%. | Los demás hermanos te advierten de que no %lo% metas en la compañía, pero te asegura que nunca hará daño a sus hermanos. Salvo que se lo ordenen, claro. | Amenazas con ensartar%lo% cuando comenta lo sano que te ves, y se apresura a decir que solo era un cumplido.} { Pese a todo, %name% es hábil con la espada y asegura que rara vez pasa hambre. | %Un% carnicer%o% como %el% no tendrá muchos problemas para trinchar a los vivos. | Sin duda, %name% ya tiene cierta experiencia descuartizando a los vivos. | A grandes males, grandes remedios, pero ¿tan desesperado estás como para contratar a alguien así? | Aunque algunas de sus… habilidades… puedan resultar tentadoras, sabes que si %lo% contratas nunca volverás a dormir tranquilo mientras viva. | Que existan criaturas así te da ganas de vomitar, pero ¿no dirían muchos lo mismo de ti? | Te mira de una forma extraña, como si conociera un chiste secreto que tú nunca entenderás. | Cuando terminas de hablar con %el%, sigue hablando. En voz baja. Consigo mism%o%. No te gusta lo que oyes.}"
     }
     // FILE: scripts\events\events\legends\legend_civilwar_noble_event.nut
     // context: legend_civilwar_noble_event.create.m.Screens.push().Text
@@ -83346,10 +83224,9 @@ local pairs = [
     // en = "crusader"
     // FILE: scripts\events\events\legends\legend_clothing_merchant_event.nut
     // context: legend_clothing_merchant_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_158.png[/img]{A merchant comes into view, but this one seems to travel alone with various boxes and baggage gently josttling in the back of her cart. The wagon rocks back and fourth along the road like an uneasy animal finding it's feet, while two donkeys — one much more worse for wear than the other, pull the cart along.\n The woman is dressed in a mix of southern and northern silks, leather, mail and other parts that are stitched togeather to make something very memorable.%SPEECH_ON%Crownlings, Mercenaries, yes? You look like one or the other but I'd rather know which i'm talkin' to before I tell you what I have — one has more of an urge for robbery than the other. I'll let you guess which.%SPEECH_OFF%Before you can muster a reply, she stands on the wagon seat — the whole contrapion rocks and wakes gently as the merchant finds her footing.%SPEECH_ON%I carry some of the finest cloths, silks and rare items you might find. As you can tell from what I wear — the best parts are not for sale. However, there is much more that could be yours. Tell me, are you of the gambling sort?%SPEECH_OFF%}" es="[img]gfx/ui/events/event_158.png[/img]{Aparece una mercader, pero esta parece viajar sola, con varias cajas y bultos traqueteando suavemente en la parte de atrás de su carro. El carromato se bambolea de un lado a otro por el camino como un animal inquieto que busca el equilibrio, mientras dos burros (uno mucho más maltrecho que el otro) tiran del carro.\n La mujer viste una mezcla de sedas sureñas y norteñas, cuero, malla y otras piezas cosidas entre sí que forman algo muy memorable.%SPEECH_ON%Cuentacoronas, mercenarios, ¿sí? Tienen pinta de lo uno o de lo otro, pero prefiero saber con quién hablo antes de contarles lo que tengo: unos tienen más ganas de robar que otros. Les dejo adivinar cuáles.%SPEECH_OFF%Antes de que puedas responder, se pone de pie en el pescante, y todo el artilugio se balancea suavemente mientras la mercader busca el equilibrio.%SPEECH_ON%Llevo algunas de las mejores telas, sedas y rarezas que puedan encontrar. Como ven por lo que llevo puesto, lo mejor no está a la venta. Sin embargo, hay mucho más que podría ser suyo. Dime, ¿eres de los que apuestan?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_158.png[/img]{A merchant comes into view, but this one seems to travel alone with various boxes and baggage gently jostling in the back of her cart. The wagon rocks back and fourth along the road like an uneasy animal finding it's feet, while two donkeys — one much more worse for wear than the other, pull the cart along.\n The woman is dressed in a mix of southern and northern silks, leather, mail and other parts that are stitched togeather to make something very memorable.%SPEECH_ON%Crownlings, Mercenaries, yes? You look like one or the other but I'd rather know which I'm talkin' to before I tell you what I have — one has more of an urge for robbery than the other. I'll let you guess which.%SPEECH_OFF%Before you can muster a reply, she stands on the wagon seat — the whole contrapion rocks and wakes gently as the merchant finds her footing.%SPEECH_ON%I carry some of the finest cloths, silks and rare items you might find. As you can tell from what I wear — the best parts are not for sale. However, there is much more that could be yours. Tell me, are you of the gambling sort?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_158.png[/img]{Aparece una mercader, pero esta parece viajar sola, con varias cajas y bultos traqueteando suavemente en la parte de atrás de su carro. El carromato se bambolea de un lado a otro por el camino como un animal inquieto que busca el equilibrio, mientras dos burros (uno mucho más maltrecho que el otro) tiran del carro.\n La mujer viste una mezcla de sedas sureñas y norteñas, cuero, malla y otras piezas cosidas entre sí que forman algo muy memorable.%SPEECH_ON%Cuentacoronas, mercenarios, ¿sí? Tienen pinta de lo uno o de lo otro, pero prefiero saber con quién hablo antes de contarles lo que tengo: unos tienen más ganas de robar que otros. Les dejo adivinar cuáles.%SPEECH_OFF%Antes de que puedas responder, se pone de pie en el pescante, y todo el artilugio se balancea suavemente mientras la mercader busca el equilibrio.%SPEECH_ON%Llevo algunas de las mejores telas, sedas y rarezas que puedan encontrar. Como ven por lo que llevo puesto, lo mejor no está a la venta. Sin embargo, hay mucho más que podría ser suyo. Dime, ¿eres de los que apuestan?%SPEECH_OFF%}"
     }
     // context: legend_clothing_merchant_event.create.m.Screens.push().Text
     {
@@ -83506,17 +83383,9 @@ local pairs = [
         es = "¡Allá va!"
     }
     // context: legend_falconflies_event.create.m.Screens.push().Options.getResult
-    {
-        // getResult = @(_event) ::Math.rand(1, 100) <= 66 ? "FlyAway" : "Reward"
-        en = "FlyAway"
-        es = ""
-    }
+    // en = "FlyAway"  // ID de pantalla del evento (getResult), no se muestra
     // context: legend_falconflies_event.create.m.Screens.push().Options.getResult
-    {
-        // getResult = @(_event) ::Math.rand(1, 100) <= 66 ? "FlyAway" : "Reward"
-        en = "Reward"
-        es = ""
-    }
+    // en = "Reward"  // ID de pantalla del evento (getResult), no se muestra
     // context: legend_falconflies_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_64.png[/img]Maybe we should wait a little longer?"
@@ -85105,160 +84974,160 @@ local pairs = [
     // context: legend_warhoundowner_event.create.m.Title
     {
         en = "At a Creek"
-        es = ""
+        es = "Junto a un arroyo"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_08.png[/img]As you trudge through the cold, the snow capitulates beneath the slow progress of %companyname%. The conditions out here are more brutal than you expected — and makes you wonder how anyone survives up here for so long. The wildmen whisper that this is the last foothold of the old gods, a refrain of their power here in the north. \n\nWith that thought, a figure comes into view by a creek daubed in furs and tattoos in equal measure, he skilfully skewers another fish from the water. He initially ignores you, only to peer at you from the corner of his vision, assess you, and return to his hunt.\n\n Meanwhile, %houndhandler% is struggling to keep the company warhound under control. The dog thrashes this way and that against their chain, almost pulling their handler into the stream."
-        es = ""
+        es = "[img]gfx/ui/events/event_08.png[/img]Mientras avanzas penosamente por el frío, la nieve cede bajo el lento avance de %companyname%. Las condiciones aquí son más brutales de lo que esperabas, y te hacen preguntarte cómo alguien sobrevive tanto tiempo aquí arriba. Los salvajes susurran que este es el último bastión de los viejos dioses, un eco de su poder aquí en el norte. \n\nCon ese pensamiento en la cabeza, junto a un arroyo aparece una figura cubierta a partes iguales de pieles y tatuajes, que ensarta con destreza otro pez del agua. Al principio te ignora; luego te mira de reojo, te evalúa y vuelve a su pesca.\n\n Mientras tanto, a %houndhandler% le cuesta mantener a raya al mastín de guerra de la compañía. El perro se revuelve a un lado y a otro contra la cadena y casi arrastra al arroyo a quien lo sujeta."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "See what it wants."
-        es = ""
+        es = "A ver qué quiere."
     }
     // en = "We move on."
     // en base_es
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_143.png[/img]%houndhandler% snatches the chain off the warhound, who immediately bolts for the man. Fearing an escalation, the company readies their weapons. The hound bounds into the man, who finally pays notice. \nAfter a few moments, what would be a savaging mauling, instead turns into play. The wrinkled man now beaming a smale at the hound as it desperately tries to climb into his shoulders. The fisherman checks the front paw of the hound, and his face churns into a more serious complexion, barking a question to you over the stream. %SPEECH_ON%%Where did you find this hound mercenary?%SPEECH_OFF% %houndhandler% makes the distance between you two, and enters a lengthy discussion as the dog bounds between them in excitement. After some time your mercenary returns, with the hound in tow. %SPEECH_ON%Turns out this man raised this dog as a puppy, which was taken from him a few seasons back by a thief. I asked for proof and he told us to check the front paw.%SPEECH_OFF% You lean down and check the front paw of the dog, who gives it willingly. Before releasing the man was referring to the other paw. %SPEECH_ON%Right there capt'n. A scar on the bottom of the paw. Just as the man said.%SPEECH_OFF%You consider your options — the man is either an exceptional liar, or is indeed the owner of this hound, which you must admit, you acquired under dubious circumstances.%SPEECH_ON%The wildling isn't twisting our arms neither, he wants to make a trade.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_143.png[/img]%houndhandler% suelta la cadena del mastín de guerra, que sale disparado hacia el hombre. Temiendo que la cosa se ponga fea, la compañía apresta las armas. El perro se abalanza sobre el hombre, que por fin le presta atención. \nAl cabo de unos instantes, lo que iba a ser una carnicería salvaje se convierte en un juego. El hombre arrugado le sonríe ahora de oreja a oreja al perro, que intenta desesperadamente subírsele a los hombros. El pescador examina la pata delantera del perro, su rostro adopta un gesto más serio y te ladra una pregunta desde el otro lado del arroyo. %SPEECH_ON%%¿Dónde encontraron a este perro, mercenario?%SPEECH_OFF% %houndhandler% recorre la distancia que los separa y se enzarza en una larga conversación mientras el perro brinca entre los dos, emocionado. Al cabo de un rato, %houndhandler% regresa con el perro detrás. %SPEECH_ON%Resulta que este hombre crio al perro desde cachorro, y un ladrón se lo robó hace unas cuantas estaciones. Le pedí pruebas y nos dijo que miráramos la pata delantera.%SPEECH_OFF% Te agachas y examinas la pata delantera del perro, que te la ofrece de buena gana. Antes de soltarla, te das cuenta de que el hombre se refería a la otra pata. %SPEECH_ON%Ahí mismo, capi. Una cicatriz en la planta de la pata. Tal como dijo el hombre.%SPEECH_OFF%Sopesas tus opciones: o el hombre es un mentiroso excepcional, o es de verdad el dueño de este perro, que, tienes que admitirlo, conseguiste en circunstancias dudosas.%SPEECH_ON%Y el salvaje tampoco nos está retorciendo el brazo, quiere hacer un trato.%SPEECH_OFF%"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "What has he got to trade?"
-        es = ""
+        es = "¿Qué tiene para intercambiar?"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "Just give him the hound."
-        es = ""
+        es = "Dale el perro y ya."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "How many crowns will he pay?"
-        es = ""
+        es = "¿Cuántas coronas pagará?"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "The hound is ours. We move on."
-        es = ""
+        es = "El perro es nuestro. Sigamos."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_136.png[/img]The wildman unpacks his sack, producing a few items of note. %hound% paces eagerly between you all."
-        es = ""
+        es = "[img]gfx/ui/events/event_136.png[/img]El salvaje abre su saco y saca unos cuantos objetos dignos de mención. %hound% va y viene, ansioso, entre todos ustedes."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_136.png[/img]The man in fur dumps his sack of belongings and fishes out a few choice items — namely a signet ring, some crushed valubles from an Unhold and some high quality fox fur. He presents them to you each in turn."
-        es = ""
+        es = "[img]gfx/ui/events/event_136.png[/img]El hombre de las pieles vuelca su saco de pertenencias y rebusca unos cuantos objetos escogidos: un anillo con sello, unos objetos de valor aplastados sacados de un trol y unas pieles de zorro de gran calidad. Te los presenta uno por uno."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "Deal. Give him the hound."
-        es = ""
+        es = "Trato hecho. Dale el perro."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "I've changed my mind, how many crowns is he willing to pay?"
-        es = ""
+        es = "He cambiado de opinión. ¿Cuántas coronas está dispuesto a pagar?"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "%merchant% has something to add..."
-        es = ""
+        es = "%merchant% tiene algo que añadir..."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_143.png[/img]The spearfisher is surprised, but makes the trade without hesitation. He unleashes the hound, which faithfully leans against his leg, playfully running his large fingers through its fur. As he packs up his camp, he swings a bundle of fish over his shoulder and smiles to you. %SPEECH_ON%You have made me a very happy man today sellsword.%SPEECH_OFF%You performs a gesture you do not recognise, you hesitate to mimic it back.%SPEECH_ON%May the old golds smile upon you, and may we meet again.%SPEECH_OFF% With that, the man and his canine companion vanish into the trees with catch in tow. You think to what you could have got in return, but that bitterness is washed over by a feeling that something is, indeed, smiling upon you. \n\nYou hope, at the very least, that dog will die of old age rather than the tip of a spear."
-        es = ""
+        es = "[img]gfx/ui/events/event_143.png[/img]El arponero se sorprende, pero cierra el trato sin vacilar. Libera al perro, que se recuesta fiel contra su pierna mientras él le pasa juguetón los dedazos por el pelaje. Mientras recoge su campamento, se echa al hombro un manojo de peces y te sonríe. %SPEECH_ON%Hoy me has hecho un hombre muy feliz, mercenario.%SPEECH_OFF%Hace un gesto que no reconoces, y dudas en devolvérselo.%SPEECH_ON%Que los viejos dioses te sonrían, y que volvamos a encontrarnos.%SPEECH_OFF% Dicho esto, el hombre y su compañero canino desaparecen entre los árboles con la pesca a cuestas. Piensas en lo que podrías haber conseguido a cambio, pero esa amargura se desvanece bajo la sensación de que algo, en efecto, te sonríe. \n\nEsperas, como mínimo, que el perro muera de viejo y no en la punta de una lanza."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "May we meet again."
-        es = ""
+        es = "Que volvamos a encontrarnos."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         en = "Gave a warhound a chance at a new life."
-        es = ""
+        es = "Dio a un mastín de guerra la oportunidad de una nueva vida."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Hound.getName() + " leaves for a better life."
         mode = "pattern"
-        en = "<_event.m.Hound.getName()> leaves for a better life."
-        es = ""
+        en = "<hound:str> leaves for a better life."
+        es = "<hound> se marcha en busca de una vida mejor."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().text
     {
         en = "Gained morality for doing a noble deed."
-        es = ""
+        es = "Ganas reputación moral por una acción noble."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]The stranger produces a large pouch of coins and counts out roughly half the bag — surmounting to 400 crowns total. It is offered to you with a neutral expression."
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]El desconocido saca una gran bolsa de monedas y cuenta más o menos la mitad: 400 coronas en total. Te las ofrece con expresión neutra."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "This isn't enough, what is he willing to trade?"
-        es = ""
+        es = "No es suficiente. ¿Qué está dispuesto a intercambiar?"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "%merchant% has some input..."
-        es = ""
+        es = "%merchant% tiene algo que decir..."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_143.png[/img]The spearfisher is satisfied with the trade, and hands over the valubles to you in the way a victim hands over their possessions to a brigand. Still, the man smiles at the hound as %houndhandler% gives him the chain, wordlessly departing both further down the creek without any trouble."
-        es = ""
+        es = "[img]gfx/ui/events/event_143.png[/img]El arponero queda satisfecho con el trato y te entrega los objetos de valor como una víctima entrega sus pertenencias a un bandido. Aun así, el hombre le sonríe al perro cuando %houndhandler% le da la cadena, y los dos se marchan sin decir palabra arroyo abajo, sin ningún problema."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "A good trade."
-        es = ""
+        es = "Un buen trato."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Hound.getName() + " has been sold."
         mode = "pattern"
-        en = "<_event.m.Hound.getName()> has been sold."
-        es = ""
+        en = "<hound:str> has been sold."
+        es = "Se ha vendido <hound>."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_143.png[/img]The spearfisher is satisfied with the trade, and hands over the crowns. His smile is gone, but returns when he looks at the hound once more. %houndhandler% hands over the chain and the man unshackles it without hesitation. The hound runs free around his legs and both depart further down the streams into the wilderness."
-        es = ""
+        es = "[img]gfx/ui/events/event_143.png[/img]El arponero queda satisfecho con el trato y te entrega las coronas. Su sonrisa ha desaparecido, pero vuelve cuando mira al perro una vez más. %houndhandler% le entrega la cadena y el hombre se la quita al perro sin vacilar. El perro corretea libre alrededor de sus piernas y los dos se marchan arroyo abajo, hacia la espesura."
     }
     // en = "You gain <v:val_tag> Crowns"
     // en base_es
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]%merchant% takes both you and %houndhandler% off to one side and explains the economics of the situation — you have something the man clearly and desperately wants, %companyname% also has to cover the cost of a new hound, the inconveniences of losing said hound, and the fact that the hound he knew is now better trained and battle-tested more than any kennel or village trainer could do. The peddler also pyramids their fingers. %SPEECH_ON%We also all saw there was at least half that amount of gold in that pouch, right?%SPEECH_OFF% Before you or your hound handler can discuss, the merchant paces confidently over to the towering man and reiterates the situation. Their face sours, but relaxes upon seeing the hound, which %merchant% has wryly brought with them without either of you noticing. \n\nThe fisherman relents, and hands over the whole bag to the peddler. You quickly take the bag before they can take their 'fee' from it."
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]%merchant% te lleva aparte junto con %houndhandler% y les explica la economía de la situación: tienes algo que el hombre desea a todas luces y con desesperación, %companyname% tiene que cubrir además el coste de un perro nuevo y los inconvenientes de perder este, y el perro que él conoció está ahora mejor adiestrado y más curtido en batalla de lo que podría dejarlo cualquier perrera o adiestrador de aldea. Además, %merchant% junta las yemas de los dedos. %SPEECH_ON%Y todos vimos que en esa bolsa había al menos otro tanto de oro, ¿verdad?%SPEECH_OFF% Antes de que tú o %houndhandler% puedan decir nada, %merchant% se acerca con aplomo al enorme hombre y le vuelve a exponer la situación. Su rostro se agria, pero se relaja al ver al perro, que %merchant% ha llevado consigo con disimulo sin que ninguno de ustedes dos se diera cuenta. \n\nEl pescador cede y entrega la bolsa entera a %merchant%. Tú te apresuras a tomar la bolsa antes de que pueda sacar de ella su «comisión»."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         en = "Traded a dog for a lot of crowns."
-        es = ""
+        es = "Cambió un perro por un montón de coronas."
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_143.png[/img]%merchant% intercedes after looking at the items on display. They turn back to the hound and showcase it as someone would a selection of pots and pans. The wildman is unamused, but still listens. After what feels like an eternity of this, the peddler comes to an agreement. The wildman departs with the hound in tow, handing something to the merchant begrudgingly. %merchant% comes back to you and %houndhandler% with a skilfully made set of throwing axes as payment. "
-        es = ""
+        es = "[img]gfx/ui/events/event_143.png[/img]%merchant% interviene tras mirar los objetos expuestos. Se vuelve hacia el perro y lo exhibe como quien muestra un surtido de ollas y sartenes. Al salvaje no le hace gracia, pero aun así escucha. Tras lo que parece una eternidad así, %merchant% llega a un acuerdo. El salvaje se marcha con el perro detrás, no sin entregarle algo a regañadientes a %merchant%. %merchant% vuelve contigo y con %houndhandler% con un juego de hachas arrojadizas de factura excelente como pago. "
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().Options.Text
     {
         en = "An exceptional item!"
-        es = ""
+        es = "¡Un objeto excepcional!"
     }
     // context: legend_warhoundowner_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         en = "Traded a dog for an exceptional set of axes."
-        es = ""
+        es = "Cambió un perro por un juego de hachas excepcional."
     }
     // FILE: scripts\events\events\legends\legend_warrior_vs_footsoldier_event.nut
     // context: legend_warrior_vs_footsoldier_event.create.m.Screens.push().Text
@@ -85281,67 +85150,64 @@ local pairs = [
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "%townImage%Some distance from %townname%, the company makes camp. Far enough away to escape any drunk militia, but close enough to make a break for safety. The sun wanes and as it does so, your wolf becomes more agitated — this creature is far from the dogs more common in these lands, and laity often gawk at having such a wild beast so close at all times. To them, your wolf may as well be bound by magic, which you hope is the case consdiering how much it trashes around in it's clearly-too-small of a cage. %wolfhandler% stands by, chin crandled in hand and deep in thought. %SPEECH_ON%I'd let it out, but I can't be sure what it'd do. These aren't the normal dogs. If it bolts it'll be gone for good and I ain't gettin' in it's way...%SPEECH_OFF%"
-        es = ""
+        es = "%townImage%A cierta distancia de %townname%, la compañía acampa. Lo bastante lejos para escapar de cualquier miliciano borracho, pero lo bastante cerca para huir a un lugar seguro. El sol declina y, a medida que lo hace, tu lobo se agita cada vez más: esta criatura poco tiene que ver con los perros, más comunes en estas tierras, y la gente llana suele quedarse boquiabierta al ver una bestia tan salvaje tan cerca en todo momento. Para ellos, tu lobo bien podría estar atado por arte de magia, y esperas que así sea, viendo cómo se revuelve en su jaula, a todas luces demasiado pequeña. %wolfhandler% aguarda a su lado, con la barbilla apoyada en la mano y la mente en otra parte. %SPEECH_ON%Lo sacaría, pero no sé qué haría. No son perros normales. Si sale corriendo, se habrá ido para siempre, y yo no pienso ponerme en su camino...%SPEECH_OFF%"
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Options.Text
     {
         en = "Open the cage."
-        es = ""
+        es = "Abre la jaula."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Options.Text
     {
         en = "It'll get out on our next contract."
-        es = ""
+        es = "Ya saldrá en nuestro próximo contrato."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "%townImage%%wolfhandler% grimaces, and with a practiced motion, %they% pulls the partion up and the wolf, in some confusion, stays put. You wonder if it thought it'd get this far at all. Your handler quickly wraps a chain around it's neck, which the wolf surprisingly does not seem to mind. \nAfter a few moments, the wolf hoists it's nose up in the air and gingerly exits the cage fully..."
-        es = ""
+        es = "%townImage%%wolfhandler% hace una mueca y, con un movimiento experto, levanta la trampilla; el lobo, algo confuso, se queda donde está. Te preguntas si llegó a pensar que llegaría tan lejos. %wolfhandler% le rodea rápidamente el cuello con una cadena, algo que, sorprendentemente, no parece molestar al lobo. \nAl cabo de unos instantes, el lobo alza el hocico y, con cautela, sale del todo de la jaula..."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Options.Text
     {
         en = "I hope we don't regret this..."
-        es = ""
+        es = "Espero que no nos arrepintamos de esto..."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_36.png[/img]The wolf takes great care around the camp, absorbing all the sights and smells it comes across. At times it yanks on the chain of %wolfhandler%, but no more than a curious and distracted dog would. After the third pass around the camp, the wolf has devised an escape plan — through careful testing of how strong a grip the chain has on it, it quickly doubles back between the legs of %wolfhandler%, pulling %them% downwards and then along the muck. In shock and pain, their grip loosens enough for a firm and final yank.\n\nBefore you can process what happened, the clattering of the chain disappears into the night."
-        es = ""
+        es = "[img]gfx/ui/events/event_36.png[/img]El lobo recorre el campamento con mucho cuidado, empapándose de todo lo que ve y huele. A ratos tira de la cadena de %wolfhandler%, pero no más de lo que tiraría un perro curioso y distraído. Tras la tercera vuelta al campamento, el lobo ya ha urdido un plan de fuga: después de comprobar con cuidado con qué fuerza lo sujeta la cadena, se revuelve de pronto entre las piernas de %wolfhandler%, que acaba en el suelo y a rastras por el barro. Entre la sorpresa y el dolor, la mano que sujeta la cadena se afloja lo bastante para un tirón firme y definitivo.\n\nAntes de que puedas asimilar lo ocurrido, el traqueteo de la cadena se pierde en la noche."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Wolf.getName() + " escapes."
         mode = "pattern"
-        en = "<_event.m.Wolf.getName()> escapes."
-        es = ""
+        en = "<wolf:str> escapes."
+        es = "<wolf> escapa."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_44.png[/img]The wolf tracks a figure around the camp, plotting a course to the outskirts. It freezes dead and looks into a secluded corpse of trees. In the next moment, undaunted, it yanks %wolfhandler% towards the treeline, who shoots you a concerned look as they are dragged ever closer to the darkness.\n\nUnder the treeline now, the moon barely touches the land here — tall bushes begin to look like men lying in wait, whistling wind starts to feel as if arrows have just missed you and every movement of the trees your mind takes account of. %wolfhandler% suddenly stops, almost falling over the wolf as it comes to a dead halt. Then the growling starts.\n\n A bear, slick with blood and moving at a stumble, emerges from a hollow. Your wolf slips the chain and bounds at the giant, cutting into it's flank before retreating out of range. It looks at you both with a quiet intelligence, expecting you to act. This is not an idle expediton, you are part of the pack now.\n%wolfhandler% raises their weapon and charges in, followed by yourself. The wounded bear stands little chance against three attackers from differant angles, and falls quickly."
-        es = ""
+        es = "[img]gfx/ui/events/event_44.png[/img]El lobo sigue el rastro de una figura alrededor del campamento y traza un rumbo hacia las afueras. Se queda inmóvil de golpe y mira hacia una arboleda apartada. Al instante, sin amilanarse, tira de %wolfhandler% hacia la linde del bosque, y %wolfhandler% te lanza una mirada de preocupación mientras la oscuridad está cada vez más cerca.\n\nYa bajo los árboles, la luna apenas toca el suelo: los arbustos altos empiezan a parecer hombres al acecho, el silbido del viento suena a flechas que acaban de pasarte rozando y tu mente registra cada movimiento de los árboles. %wolfhandler% se detiene de pronto y casi tropieza con el lobo, que se ha parado en seco. Entonces empiezan los gruñidos.\n\n Un oso, empapado de sangre y tambaleante, sale de una hondonada. Tu lobo se zafa de la cadena y se lanza contra el gigante, le abre un tajo en el costado y se retira fuera de su alcance. Los mira a los dos con una inteligencia silenciosa, esperando que actúen. Esto no es una expedición cualquiera: ahora forman parte de la manada.\n%wolfhandler% alza el arma y carga, y tú vas detrás. El oso herido tiene pocas posibilidades frente a tres atacantes desde ángulos distintos, y cae enseguida."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Options.Text
     {
         en = "A good hunt!"
-        es = ""
+        es = "¡Buena caza!"
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]%wolf% begins at a steady pace, only to pick up once you come across a foot trail in a furrow. It looks both ways and moves up and down the track for some time, before comitting to the east. The moon plaes the path as you quietly make your down into a cluster of trees. You are some way away from camp now — but another fire sets the shadows alight. A group of brigands camps in the forest, nursing wounds and tending their weapons. The wolf, however, picks a lone prey far away from the camp, chossing a brigand relieving himself against a tree. With his back turned, %wolfhandler% senses the plan and lets loose with a cheerful grin.\n\nThe wolf bounds at the man, pushing him against the tree and biting his head, which his helmet barely protects him from. Shaking the wolf loose, he makes a dash for the camp. %SPEECH_ON%THER'S A FARKIN' MONSTER I' TH' WOODS!%SPEECH_OFF% Brigands being true to their nature, snatch whatever is to hand and spread out into the darkness, the wolf still in hot pursuit of it's quarry.\n\n As you pick through the camp, the wolf returns with bloody crumpled helmet in their jaws, dropping it like a ball to rest by the still flickering fire. Not much was in the camp to begin with, but the brigands did leave their lockbox behind..."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]%wolf% empieza a paso firme y acelera en cuanto dan con un rastro de pisadas en un surco. Mira a ambos lados y recorre la senda arriba y abajo durante un rato, antes de decidirse por el este. La luna baña de luz pálida el camino mientras bajas en silencio hacia un grupo de árboles. Ya estás bastante lejos del campamento, pero otra hoguera prende de luz las sombras. Un grupo de bandidos acampa en el bosque, curándose las heridas y cuidando sus armas. El lobo, sin embargo, elige una presa solitaria lejos del campamento: un bandido que está orinando contra un árbol. Con el bandido de espaldas, %wolfhandler% intuye el plan y suelta al lobo con una sonrisa alegre.\n\nEl lobo se abalanza sobre el hombre, lo empuja contra el árbol y le muerde la cabeza; el yelmo apenas lo protege. El hombre se quita al lobo de encima y corre hacia el campamento. %SPEECH_ON%¡HAY UN PUÑETERO MONSTRUO EN EL BOSQUE!%SPEECH_OFF% Fieles a su naturaleza, los bandidos agarran lo que tienen a mano y se dispersan en la oscuridad, con el lobo aún pisándole los talones a su presa.\n\n Mientras rebuscas en el campamento, el lobo vuelve con un yelmo ensangrentado y abollado entre las fauces y lo deja caer como una pelota junto al fuego, que aún titila. No había gran cosa en el campamento, pero los bandidos sí que se dejaron el cofre..."
     }
     // context: legend_wolfhunts_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_83.png[/img]%wolf% darts into the treeline, completely slipping the chain of %wolfhandler%. Flying like an arrow, the wolf bounds into the brush with no hesitation. You squint in the darkness and in doing so, are met with a hail of arrows in response. The whole company is now on alert, and quickly rushes into the woods after their wolf. \n\nThe ambush site is a massacre — dead and dying greenskins litter the roots, %wolf% is engaged with a more ornately armoured and scarred goblin, who is quickly overpowered by the beast twice his size. His skull collapses with a sickening crunch as your wolf pins him down.\n A handful of stragglers remain, which are quickly finished off by the company. If not for your furry friend, your camp might've looked similar as the night went on. %wolfhandler% picks over the corpse of the goblin leader, finding a well crafted bow in the process."
-        es = ""
+        es = "[img]gfx/ui/events/event_83.png[/img]%wolf% se lanza hacia la linde del bosque y se zafa por completo de la cadena de %wolfhandler%. Raudo como una flecha, el lobo se mete en la maleza sin vacilar. Entornas los ojos en la oscuridad y, en respuesta, te recibe una lluvia de flechas. Toda la compañía se pone en alerta y corre de inmediato hacia el bosque tras su lobo. \n\nEl lugar de la emboscada es una masacre: pieles verdes muertos y moribundos cubren las raíces, y %wolf% está enzarzado con un goblin lleno de cicatrices y con una armadura más ornamentada, al que la bestia, el doble de grande que él, no tarda en dominar. Su cráneo se hunde con un crujido repugnante cuando tu lobo lo inmoviliza contra el suelo.\n Quedan unos pocos rezagados, de los que la compañía da cuenta enseguida. De no ser por tu amigo peludo, tu campamento podría haber acabado igual a lo largo de la noche. %wolfhandler% registra el cadáver del cabecilla goblin y encuentra un arco bien hecho."
     }
     // en = "Good boy."
     // en base_es
     // context: legend_wolfhunts_event.onPrepareVariables._vars.push()
-    {
-        en = "wolfhandler"
-        es = ""
-    }
+    // en = "wolfhandler"  // nombre de variable de evento (%wolfhandler%), no se muestra
     // FILE: scripts\events\events\legends\legends_adopt_warbear_event.nut
     // context: legends_adopt_warbear_event.create.m.Title
     {
@@ -85459,172 +85325,160 @@ local pairs = [
         // Text = "[img]gfx/ui/events/event_166.png[/img]%slave% has been with you for some time - regardless of where %they_slave% came from, %they_slave% has fully embraced the path of the interloper in both blood and spirit. The concept of keeping someone of %their_slave% kind is an uneasy one for you. They have served in the tribe without much gratitude or fair treatment. Perhaps it is time to cut the shackles and bring them into the fold?",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_166.png[/img]%slave% has been with you for some time - regardless of where %they_slave% came from, %they_slave% has fully embraced the path of the interloper in both blood and spirit. The concept of keeping someone of %their_slave% kind is an uneasy one for you. They have served in the tribe without much gratitude or fair treatment. Perhaps it is time to cut the shackles and bring them into the fold?"
-        es = ""
+        es = "[img]gfx/ui/events/event_166.png[/img]%slave% lleva tiempo contigo; venga de donde venga, ha abrazado por completo la senda del intruso, en sangre y en espíritu. La idea de tener como esclav%o_slave% a alguien así te resulta incómoda. Ha servido en la tribu sin mucha gratitud ni un trato justo. ¿Quizá sea hora de romper sus grilletes y acoger%lo_slave% en igualdad de condiciones?"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "It is time."
-        es = ""
+        es = "Ha llegado la hora."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "They are not ready."
-        es = ""
+        es = "Aún le falta preparación."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_166.png[/img]While %slave%, unsurprisingly, welcomes %their_slave% new freedom, earning %their_slave% keep now becomes a concern and there are several directions within the path of the interloper %they_slave% could travel towards. But once the journey is started, there is no going back...",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_166.png[/img]While %slave%, unsurprisingly, welcomes %their_slave% new freedom, earning %their_slave% keep now becomes a concern and there are several directions within the path of the interloper %they_slave% could travel towards. But once the journey is started, there is no going back..."
-        es = ""
+        es = "[img]gfx/ui/events/event_166.png[/img]Aunque %slave%, como era de esperar, recibe con gusto su nueva libertad, ganarse el sustento pasa ahora a ser una preocupación, y dentro de la senda del intruso hay varias direcciones que podría tomar. Pero, una vez emprendido el viaje, no hay vuelta atrás..."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Ask how %they_slave% feels about fighting in the front lines with the other nomads."
-        es = ""
+        es = "Pregúntale qué le parece luchar en primera línea con los demás nómadas."
     }
     // en = "C1"
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Test their skill with a sling and bow."
-        es = ""
+        es = "Pon a prueba su destreza con la honda y el arco."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.getResult
-    {
-        en = "C2"
-        es = ""
-    }
+    // en = "C2"  // id de pantalla que devuelve getResult, no se muestra
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Maybe %they_slave% wishes to travel the northern lands?"
-        es = ""
+        es = "¿Quizá quiera recorrer las tierras del norte?"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.getResult
-    {
-        en = "C3"
-        es = ""
-    }
+    // en = "C3"  // id de pantalla que devuelve getResult, no se muestra
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Perhaps %they_slave% are to become a blade dancer?"
-        es = ""
+        es = "¿Quizá su camino sea el de los Danzadores de la Espada?"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.getResult
-    {
-        en = "C4"
-        es = ""
-    }
+    // en = "C4"  // id de pantalla que devuelve getResult, no se muestra
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has been tested in the frontline more than most, and has found great company with those in the melee. After further consideration, %they_slave% agrees %their_slave% new family is at the heart of the fighting with %their_slave% nomad brothers - bloody saif in hand.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_156.png[/img]%slave% has been tested in the frontline more than most, and has found great company with those in the melee. After further consideration, %they_slave% agrees %their_slave% new family is at the heart of the fighting with %their_slave% nomad brothers - bloody saif in hand."
-        es = ""
+        es = "[img]gfx/ui/events/event_156.png[/img]%slave% se ha curtido en primera línea más que la mayoría y ha encontrado buena compañía entre quienes luchan cuerpo a cuerpo. Tras pensarlo bien, concluye que su nueva familia está en el corazón del combate, junto a sus hermanos nómadas, con un saif ensangrentado en la mano."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "They will do well here"
-        es = ""
+        es = "Le irá bien aquí"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start._event.m.Slave.getBackground().m.RawDescription
     {
         en = "Previously a slave, %name% found a new home in your tribe with the first line of defense, further cementing %their% place as a true and fearless nomad."
-        es = ""
+        es = "%name%, que antes vivía en la esclavitud, encontró un nuevo hogar en tu tribu, en la primera línea de defensa, lo que afianzó aún más su lugar como nómada auténtic%o% e intrépid%o%."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start.mood.::Legends.EventList.changeMood()
     {
         en = "Escaped a long life of servitude"
-        es = ""
+        es = "Escapó de una larga vida de servidumbre"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Slave.getName() + " is now paid a wage as a nomad"
         mode = "pattern"
-        en = "<_event.m.Slave.getName()> is now paid a wage as a nomad"
-        es = ""
+        en = "<name:str> is now paid a wage as a nomad"
+        es = "<name> ahora cobra un salario como nómada"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_170.png[/img]The cruelty %they_slave% endured at the hands of %their_slave% masters has made %slave% feel safer at a distance from bloodshed. What their masters mistook for cowardice, you realize is just a healthy dose of self preservation.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_170.png[/img]The cruelty %they_slave% endured at the hands of %their_slave% masters has made %slave% feel safer at a distance from bloodshed. What their masters mistook for cowardice, you realize is just a healthy dose of self preservation."
-        es = ""
+        es = "[img]gfx/ui/events/event_170.png[/img]La crueldad que sufrió a manos de sus amos ha hecho que %slave% se sienta más a salvo lejos del derramamiento de sangre. Lo que sus amos tomaban por cobardía, te das cuenta, no es más que una sana dosis de instinto de conservación."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "%They_slave% will do well here"
-        es = ""
+        es = "Le irá bien aquí"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start._event.m.Slave.getBackground().m.RawDescription
     {
         en = "Previously a slave, %name% adjusted well enough in your tribe to become one of the nomad marksmen."
-        es = ""
+        es = "%name%, que antes vivía en la esclavitud, se adaptó lo bastante bien a tu tribu como para pasar a formar parte de los tiradores nómadas."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_170.png[/img]While %slave% has shown commitment to the cause, you often catch %them_slave% speaking to northerners - seeking out crownlings and asking them about their homes, their work and their lives. Perhaps this is what the future has in store for all of you, a life between the worlds of the cold north and harsh south...",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_170.png[/img]While %slave% has shown commitment to the cause, you often catch %them_slave% speaking to northerners - seeking out crownlings and asking them about their homes, their work and their lives. Perhaps this is what the future has in store for all of you, a life between the worlds of the cold north and harsh south..."
-        es = ""
+        es = "[img]gfx/ui/events/event_170.png[/img]Aunque %slave% se ha mostrado comprometid%o_slave% con la causa, a menudo %lo_slave% sorprendes hablando con norteños: busca a los cuentacoronas y les pregunta por sus hogares, su trabajo y su vida. Quizá esto sea lo que el futuro les depara a todos ustedes, una vida entre los mundos del frío norte y el duro sur..."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "%They_slave% seem happy enough"
-        es = ""
+        es = "Parece bastante content%o_slave%"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start._event.m.Slave.getBackground().m.RawDescription
     {
         en = "Previously a slave, %name% became much more interested in the northerners than your own culture."
-        es = ""
+        es = "%name%, que antes vivía en la esclavitud, se interesó mucho más por los norteños que por tu propia cultura."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Slave.getName() + " is now paid a wage as a Muladi"
         mode = "pattern"
-        en = "<_event.m.Slave.getName()> is now paid a wage as a Muladi"
-        es = ""
+        en = "<name:str> is now paid a wage as a Muladi"
+        es = "<name> ahora cobra un salario como muladí"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown to be favoring speed and precision over other qualities of a warrior. Their new charge as a blade dancer suits them perfectly.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown to be favoring speed and precision over other qualities of a warrior. Their new charge as a blade dancer suits them perfectly."
-        es = ""
+        es = "[img]gfx/ui/events/event_156.png[/img]%slave% ha demostrado que prefiere la velocidad y la precisión a otras cualidades del guerrero. Su nuevo cometido entre los Danzadores de la Espada le va como anillo al dedo."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Gloriously Swift!"
-        es = ""
+        es = "¡Gloriosamente veloz!"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start._event.m.Slave.getBackground().m.RawDescription
     {
         en = "Previously a slave, %name% earned their place in the nomadic tribe as a Bladedancer"
-        es = ""
+        es = "%name%, que antes vivía en la esclavitud, se ganó su lugar en la tribu nómada entre los Danzadores de la Espada"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Slave.getName() + " is now paid a wage as a Bladedancer"
         mode = "pattern"
-        en = "<_event.m.Slave.getName()> is now paid a wage as a Bladedancer"
-        es = ""
+        en = "<name:str> is now paid a wage as a Bladedancer"
+        es = "<name> ahora cobra un salario como Danzador de la Espada"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
         // Text = "[img]gfx/ui/events/event_150.png[/img]You sense it is not the time yet, %slave% still has much to learn and there will always be another opportunity...",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_150.png[/img]You sense it is not the time yet, %slave% still has much to learn and there will always be another opportunity..."
-        es = ""
+        es = "[img]gfx/ui/events/event_150.png[/img]Sientes que aún no es el momento: a %slave% todavía le queda mucho por aprender, y siempre habrá otra oportunidad..."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Soon. But not now."
-        es = ""
+        es = "Pronto. Pero no ahora."
     }
     // context: legends_nomads_convert_slave_event.onPrepareVariables._vars.push()
-    {
-        en = "slave"
-        es = ""
-    }
+    // en = "slave"  // nombre de variable de evento (%slave%), no se muestra
     // FILE: scripts\events\events\legends\legends_player_is_rich_op_backgrounds_event.nut
     // context: legends_player_is_rich_op_backgrounds_event.create.m.Screens.push().Text
     {
@@ -85716,7 +85570,7 @@ local pairs = [
     // context: legend_mummy_enter_event.create.m.Screens.push().Options.Text
     {
         en = "The dead are upon us!"
-        es = ""
+        es = "¡Los muertos se nos echan encima!"
     }
     // context: legend_mummy_enter_event.create.m.Screens.push().Options.getResult.p.CombatID
     // en = "Mastaba"  // CombatID, identificador interno del combate
@@ -85744,10 +85598,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\location\legend_tournament_enter_event.nut
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{ You approach a large metal door set into a huge defensive wall. There is clearly only one way in. A guard calls down from the battlements %SPEECH_ON%Here for the tournament? Never heard of you. Prove yourselves in the southern arena before you tread these hallowed grounds.%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{ Te acercas a una gran puerta de metal encastrada en una enorme muralla defensiva. Está claro que solo hay una forma de entrar. Un guardia te grita desde las almenas %SPEECH_ON%¿Vienen al torneo? Nunca he oído hablar de ustedes. Demuestren su valía en la arena del sur antes de pisar este suelo sagrado.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{ You approach a large metal door set into a huge defensive wall. There is clearly only one way in. A guard calls down from the battlements %SPEECH_ON%Here for the tournament? Never heard of you. Prove yourselves in the southern arena before you tread these hallowed grounds.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{ Te acercas a una gran puerta de metal encastrada en una enorme muralla defensiva. Está claro que solo hay una forma de entrar. Un guardia te grita desde las almenas %SPEECH_ON%¿Vienen al torneo? Nunca he oído hablar de ustedes. Demuestren su valía en la arena del sur antes de pisar este suelo sagrado.%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85760,10 +85613,9 @@ local pairs = [
         es = "Debemos ir a la arena."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament_castle.png[/img]{ You approach a large metal door set into a huge defensive wall. There is clearly only one way in. A guard calls down from the battlements gesturing towards your arena veteran %SPEECH_ON%Hail %veteran%! I heard of your performance in the arena, but who are these welps with you? Your party will need at least three veterans before we can let you in to the grand tournament. Teach them your ways and come back, we look forward to seeing you in the tourney. %SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament_castle.png[/img]{ Te acercas a una gran puerta de metal encastrada en una enorme muralla defensiva. Está claro que solo hay una forma de entrar. Un guardia grita desde las almenas, señalando a quien de los tuyos ya se ha curtido en la arena %SPEECH_ON%¡Salve, %veteran%! He oído hablar de tu actuación en la arena, pero ¿quiénes son estos cachorros que te acompañan? Tu grupo necesitará al menos tres veteranos antes de que podamos dejarlos entrar en el gran torneo. Enséñales lo que sabes y vuelve; esperamos verte en el torneo. %SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_31.png[/img]{ You approach a large metal door set into a huge defensive wall. There is clearly only one way in. A guard calls down from the battlements gesturing towards your arena veteran %SPEECH_ON%Hail %veteran%! I heard of your performance in the arena, but who are these welps with you? Your party will need at least three veterans before we can let you in to the grand tournament. Teach them your ways and come back, we look forward to seeing you in the tourney. %SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_31.png[/img]{ Te acercas a una gran puerta de metal encastrada en una enorme muralla defensiva. Está claro que solo hay una forma de entrar. Un guardia grita desde las almenas, señalando a quien de los tuyos ya se ha curtido en la arena %SPEECH_ON%¡Salve, %veteran%! He oído hablar de tu actuación en la arena, pero ¿quiénes son estos cachorros que te acompañan? Tu grupo necesitará al menos tres veteranos antes de que podamos dejarlos entrar en el gran torneo. Enséñales lo que sabes y vuelve; esperamos verte en el torneo. %SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85776,10 +85628,9 @@ local pairs = [
         es = "Debemos volver a la arena."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{ You approach the huge defensive wall, the metal door opens without a guard in sight. As you pass through the gates a round of trumpets call out, and a voice echoes. %SPEECH_ON%Welcome %companyname% to the grand tournament!%SPEECH_OFF% A scattered round of applause follows the announcement and you head into the entrance hall.}" es="[img]gfx/ui/events/legend_tournament.png[/img]{ Te acercas a la enorme muralla defensiva y la puerta de metal se abre sin que haya un guardia a la vista. Al cruzar las puertas suena una salva de trompetas y resuena una voz. %SPEECH_ON%¡Bienvenidos al gran torneo, %companyname%!%SPEECH_OFF% Al anuncio le siguen unos aplausos dispersos y te diriges al vestíbulo.}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{You approach the huge defensive wall, the metal door opens without a guard in sight. As you pass through the gates a round of trumpets call out, and a voice echoes. %SPEECH_ON%Welcome %companyname% to the grand tournament!%SPEECH_OFF% A scattered round of applause follows the announcement and you head into the entrance hall.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Te acercas a la enorme muralla defensiva y la puerta de metal se abre sin que haya un guardia a la vista. Al cruzar las puertas suena una salva de trompetas y resuena una voz. %SPEECH_ON%¡Bienvenidos al gran torneo, %companyname%!%SPEECH_OFF% Al anuncio le siguen unos aplausos dispersos y te diriges al vestíbulo.}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85792,10 +85643,9 @@ local pairs = [
         es = "La bienvenida que merecemos."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament_artemesia.png[/img]{On the other side of the hall a door opens and a confident woman strides up to you. The trumpets sound again and a voice announces Artemisia, marshal of the grand tournament. She carries herself with the bearing of a fighter, wearing well made chainmail, a well worn scabbard and a welcoming smile. %SPEECH_ON%Good to see the renowned %companyname%, I am glad to see you have joined us among the ranks of the greatest fighters. Have you come for bragging rights, or coin? No matter, you shall find both here%SPEECH_OFF% She leads you to a window that looks down on a large grassy arena where rich patrons watch on as warriors are sparring with one another. %SPEECH_ON%We have three events to compete in today, a Show Match against a specific foe of your choosing, The Gauntlet against endless waves of humans, or The Grand Melee against a mix of all foes. Would you like to compete today? %SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament_artemesia.png[/img]{Al otro lado del vestíbulo se abre una puerta y una mujer de aire seguro se dirige hacia ti a grandes zancadas. Las trompetas vuelven a sonar y una voz anuncia a Artemisia, mariscal del gran torneo. Tiene el porte de una luchadora y lleva una cota de malla bien hecha, una vaina muy gastada y una sonrisa acogedora. %SPEECH_ON%Me alegra recibir a %companyname%, de tan merecido renombre; celebro que se hayan unido a nosotros entre las filas de los mejores luchadores. ¿Vienen por la fama o por el dinero? No importa, aquí encontrarán las dos cosas%SPEECH_OFF% Te conduce hasta una ventana que da a una gran arena cubierta de hierba, donde mecenas adinerados observan a unos guerreros que entrenan entre sí. %SPEECH_ON%Hoy tenemos tres pruebas en las que competir: un combate de exhibición contra el enemigo concreto que elijan, la Ordalía contra oleadas interminables de humanos, o la Gran Refriega contra una mezcla de todo tipo de enemigos. ¿Les gustaría competir hoy? %SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_91.png[/img]{On the other side of the hall a door opens and a confident woman strides up to you. The trumpets sound again and a voice announces Artemisia, marshal of the grand tournament. She carries herself with the bearing of a fighter, wearing well made chainmail, a well worn scabbard and a welcoming smile. %SPEECH_ON%Good to see the renowned %companyname%, I am glad to see you have joined us among the ranks of the greatest fighters. Have you come for bragging rights, or coin? No matter, you shall find both here%SPEECH_OFF% She leads you to a window that looks down on a large grassy arena where rich patrons watch on as warriors are sparring with one another. %SPEECH_ON%We have three events to compete in today, a Show Match against a specific foe of your choosing, The Gauntlet against endless waves of humans, or The Grand Melee against a mix of all foes. Would you like to compete today? %SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_91.png[/img]{Al otro lado del vestíbulo se abre una puerta y una mujer de aire seguro se dirige hacia ti a grandes zancadas. Las trompetas vuelven a sonar y una voz anuncia a Artemisia, mariscal del gran torneo. Tiene el porte de una luchadora y lleva una cota de malla bien hecha, una vaina muy gastada y una sonrisa acogedora. %SPEECH_ON%Me alegra recibir a %companyname%, de tan merecido renombre; celebro que se hayan unido a nosotros entre las filas de los mejores luchadores. ¿Vienen por la fama o por el dinero? No importa, aquí encontrarán las dos cosas%SPEECH_OFF% Te conduce hasta una ventana que da a una gran arena cubierta de hierba, donde mecenas adinerados observan a unos guerreros que entrenan entre sí. %SPEECH_ON%Hoy tenemos tres pruebas en las que competir: un combate de exhibición contra el enemigo concreto que elijan, la Ordalía contra oleadas interminables de humanos, o la Gran Refriega contra una mezcla de todo tipo de enemigos. ¿Les gustaría competir hoy? %SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85823,10 +85673,9 @@ local pairs = [
         es = "La verdad es que no..."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament_artemesia.png[/img]{You return to the main hall and find Artemesia talking with a ground of foreign fighters while they watch a bout of the Grand Melee through the viewing windows.  She sees you return, asks her leave from the fighters and greets you with a smile. %SPEECH_ON% So the %companyname% is not satisfied with mere Show Matches. I thought I saw a spark of something more in you. Which will it be, the Grand Melee or the Gauntlet?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament_artemesia.png[/img]{Vuelves al vestíbulo principal y encuentras a Artemisia charlando con un grupo de luchadores extranjeros mientras observan un asalto de la Gran Refriega a través de los ventanales. Te ve volver, se despide de los luchadores y te saluda con una sonrisa. %SPEECH_ON% Así que %companyname% no se conforma con simples combates de exhibición. Ya me pareció ver en ustedes la chispa de algo más. ¿Qué será, la Gran Refriega o la Ordalía?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_91.png[/img]{You return to the main hall and find Artemesia talking with a ground of foreign fighters while they watch a bout of the Grand Melee through the viewing windows.  She sees you return, asks her leave from the fighters and greets you with a smile. %SPEECH_ON% So the %companyname% is not satisfied with mere Show Matches. I thought I saw a spark of something more in you. Which will it be, the Grand Melee or the Gauntlet?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_91.png[/img]{Vuelves al vestíbulo principal y encuentras a Artemisia charlando con un grupo de luchadores extranjeros mientras observan un asalto de la Gran Refriega a través de los ventanales. Te ve volver, se despide de los luchadores y te saluda con una sonrisa. %SPEECH_ON% Así que %companyname% no se conforma con simples combates de exhibición. Ya me pareció ver en ustedes la chispa de algo más. ¿Qué será, la Gran Refriega o la Ordalía?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85839,10 +85688,9 @@ local pairs = [
         es = "Perdona, estoy buscando la salida."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia smiles and excitedly recites the rules of the Grand Melee %SPEECH_ON%These are the mandated rules of the Grand Melee, \n\n 1. Your company will fight round after round, against both humans and beasts of all kinds, without combat rules.  \n\n 2. The prize begins at 1000 crowns. With each battle, the difficulty will increase and the prize will double. \n\n 3. You may keep any loot you find after the battle.%SPEECH_OFF%She smiles again, with genuine interest. %SPEECH_ON%This is the most glorious of the tournament events and I am delighted to personally watch your performance.%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia sonríe y recita con entusiasmo las reglas de la Gran Refriega %SPEECH_ON%Estas son las reglas obligatorias de la Gran Refriega: \n\n 1. Tu compañía luchará ronda tras ronda contra humanos y bestias de toda clase, sin reglas de combate.  \n\n 2. El premio empieza en 1000 coronas. Con cada batalla, la dificultad aumentará y el premio se duplicará. \n\n 3. Puedes quedarte con todo el botín que encuentres después de la batalla.%SPEECH_OFF%Vuelve a sonreír, con genuino interés. %SPEECH_ON%Esta es la más gloriosa de las pruebas del torneo y será un placer presenciar en persona tu actuación.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{Artemisia smiles and excitedly recites the rules of the Grand Melee %SPEECH_ON%These are the mandated rules of the Grand Melee, \n\n 1. Your company will fight round after round, against both humans and beasts of all kinds, without combat rules.  \n\n 2. The prize begins at 1000 crowns. With each battle, the difficulty will increase and the prize will double. \n\n 3. You may keep any loot you find after the battle.%SPEECH_OFF%She smiles again, with genuine interest. %SPEECH_ON%This is the most glorious of the tournament events and I am delighted to personally watch your performance.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Artemisia sonríe y recita con entusiasmo las reglas de la Gran Refriega %SPEECH_ON%Estas son las reglas obligatorias de la Gran Refriega: \n\n 1. Tu compañía luchará ronda tras ronda contra humanos y bestias de toda clase, sin reglas de combate.  \n\n 2. El premio empieza en 1000 coronas. Con cada batalla, la dificultad aumentará y el premio se duplicará. \n\n 3. Puedes quedarte con todo el botín que encuentres después de la batalla.%SPEECH_OFF%Vuelve a sonreír, con genuino interés. %SPEECH_ON%Esta es la más gloriosa de las pruebas del torneo y será un placer presenciar en persona tu actuación.%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85873,10 +85721,9 @@ local pairs = [
         es = "La verdad es que no..."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{After the battle you fall back to a private antechamber off the main tourney grounds. Artemisia congratulates you on a round well fought and offers you a choice to keep going with the Melee or take your prize.}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Después de la batalla te retiras a una antecámara privada junto al campo principal del torneo. Artemisia te felicita por una ronda bien luchada y te da a elegir entre seguir en la Refriega o llevarte tu premio.}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{After the battle you fall back to a private antechamber off the main tourney grounds. Artemisia congratulates you on a round well fought and offers you a choice to keep going with the Melee or take your prize.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Después de la batalla te retiras a una antecámara privada junto al campo principal del torneo. Artemisia te felicita por una ronda bien luchada y te da a elegir entre seguir en la Refriega o llevarte tu premio.}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85896,10 +85743,9 @@ local pairs = [
     // context: legend_tournament_enter_event.create.m.Screens.push().ID
     // en = "F2"  // identificador de pantalla
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{After the battle you are led to the warrior hall where you are congratulated by the other warriors. A tournament official congratulates you on a round well fought and offers you a choice to keep going with the Gauntlet or take your prize}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Después de la batalla te llevan a la sala de los guerreros, donde los demás guerreros te felicitan. Un oficial del torneo te felicita por una ronda bien luchada y te da a elegir entre seguir en la Ordalía o llevarte tu premio}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{After the battle you are led to the warrior hall where you are congratulated by the other warriors. A tournament official congratulates you on a round well fought and offers you a choice to keep going with the Gauntlet or take your prize}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Después de la batalla te llevan a la sala de los guerreros, donde los demás guerreros te felicitan. Un oficial del torneo te felicita por una ronda bien luchada y te da a elegir entre seguir en la Ordalía o llevarte tu premio}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85938,10 +85784,9 @@ local pairs = [
         es = "[img]gfx/ui/events/event_04.png[/img]{El asistente te guía hasta un oficial del torneo, que consulta un gran libro de registro con los resultados de los combates.  %SPEECH_ON% Ah, sí, aquí están. %companyname%, participó en un pequeño combate de exhibición. Aquí tienen su recompensa.%SPEECH_OFF% El oficial te entrega una bolsa y el asistente te acompaña de vuelta a la salida por la puerta principal del torneo.}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia sighs a little before repeating a speech she has clearly given many times %SPEECH_ON%The rules of the Gauntlet are simple, \n\n One — fight as many battles in a row as you can. \n\n Two — you will fight a mix of human competitors from across the lands without combat rules. \n\n Three — the prize begins at 250 crowns, each battle the difficulty will increase and the prize will double.%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia suspira un poco antes de repetir un discurso que, sin duda, ha dado muchas veces %SPEECH_ON%Las reglas de la Ordalía son sencillas: \n\n Una: libra tantas batallas seguidas como puedas. \n\n Dos: lucharás contra una mezcla de competidores humanos de todos los rincones del mundo, sin reglas de combate. \n\n Tres: el premio empieza en 250 coronas; con cada batalla, la dificultad aumentará y el premio se duplicará.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{Artemisia sighs a little before repeating a speech she has clearly given many times %SPEECH_ON%The rules of the Gauntlet are simple, \n\n One — fight as many battles in a row as you can. \n\n Two — you will fight a mix of human competitors from across the lands without combat rules. \n\n Three — the prize begins at 250 crowns, each battle the difficulty will increase and the prize will double.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Artemisia suspira un poco antes de repetir un discurso que, sin duda, ha dado muchas veces %SPEECH_ON%Las reglas de la Ordalía son sencillas: \n\n Una: libra tantas batallas seguidas como puedas. \n\n Dos: lucharás contra una mezcla de competidores humanos de todos los rincones del mundo, sin reglas de combate. \n\n Tres: el premio empieza en 250 coronas; con cada batalla, la dificultad aumentará y el premio se duplicará.%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85964,10 +85809,9 @@ local pairs = [
         es = "Quizá solo un combate de exhibición."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia nods at your choice, though you detect some disapointment. %SPEECH_ON%Show Matches are our most basic format, \n\n 1. Fight as many battles in a row as you can.  \n\n  2. Each round you choose what kind of enemy you'll fight against \n\n 3. The prize begins at 100 crowns, each battle the difficulty will increase and the prize will double. \n\n 4. No looting.%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia asiente ante tu elección, aunque notas cierta decepción. %SPEECH_ON%Los combates de exhibición son nuestro formato más básico: \n\n 1. Libra tantas batallas seguidas como puedas.  \n\n  2. En cada ronda eliges contra qué tipo de enemigo lucharás \n\n 3. El premio empieza en 100 coronas; con cada batalla, la dificultad aumentará y el premio se duplicará. \n\n 4. No hay saqueo.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{Artemisia nods at your choice, though you detect some disapointment. %SPEECH_ON%Show Matches are our most basic format, \n\n 1. Fight as many battles in a row as you can.  \n\n  2. Each round you choose what kind of enemy you'll fight against \n\n 3. The prize begins at 100 crowns, each battle the difficulty will increase and the prize will double. \n\n 4. No looting.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Artemisia asiente ante tu elección, aunque notas cierta decepción. %SPEECH_ON%Los combates de exhibición son nuestro formato más básico: \n\n 1. Libra tantas batallas seguidas como puedas.  \n\n  2. En cada ronda eliges contra qué tipo de enemigo lucharás \n\n 3. El premio empieza en 100 coronas; con cada batalla, la dificultad aumentará y el premio se duplicará. \n\n 4. No hay saqueo.%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -85995,10 +85839,9 @@ local pairs = [
         es = "Creo que deberíamos irnos a prepararnos."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia leads you to one of the smaller tournament fields, she seems distracted or perhaps a little bored.%SPEECH_ON%Good luck with your show, I must return to the Grand Melee, I will leave you in the capable hands of an attendent.%SPEECH_OFF% She turns quickly and heads back to the grand hall towards the cheering crowds. An attendant had been standing so still by the wall you had not noticed them, they step forward with the neutral expression of one long wearied by a repeatitive task and asks very matter of factly.%SPEECH_ON%Which enemy would you like to fight?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Artemisia te conduce a uno de los campos más pequeños del torneo; parece distraída, o quizá un poco aburrida.%SPEECH_ON%Suerte con su exhibición. Debo volver a la Gran Refriega; los dejo en las capaces manos de un asistente.%SPEECH_OFF% Se da la vuelta con rapidez y regresa al gran salón, hacia el griterío del público. Junto a la pared había un asistente tan quieto que no habías reparado en su presencia; da un paso al frente con la expresión neutra de quien lleva mucho tiempo harto de una tarea repetitiva y pregunta sin rodeos.%SPEECH_ON%¿Contra qué enemigo les gustaría luchar?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{Artemisia leads you to one of the smaller tournament fields, she seems distracted or perhaps a little bored.%SPEECH_ON%Good luck with your show, I must return to the Grand Melee, I will leave you in the capable hands of an attendent.%SPEECH_OFF% She turns quickly and heads back to the grand hall towards the cheering crowds. An attendant had been standing so still by the wall you had not noticed them, they step forward with the neutral expression of one long wearied by a repeatitive task and asks very matter of factly.%SPEECH_ON%Which enemy would you like to fight?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Artemisia te conduce a uno de los campos más pequeños del torneo; parece distraída, o quizá un poco aburrida.%SPEECH_ON%Suerte con su exhibición. Debo volver a la Gran Refriega; los dejo en las capaces manos de un asistente.%SPEECH_OFF% Se da la vuelta con rapidez y regresa al gran salón, hacia el griterío del público. Junto a la pared había un asistente tan quieto que no habías reparado en su presencia; da un paso al frente con la expresión neutra de quien lleva mucho tiempo harto de una tarea repetitiva y pregunta sin rodeos.%SPEECH_ON%¿Contra qué enemigo les gustaría luchar?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86025,10 +85868,9 @@ local pairs = [
         es = "Prefiero volver con Artemisia."
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant is unphased by your decision and merely repeats %SPEECH_ON%Which enemy would you like to fight?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Tu decisión no inmuta al asistente, que se limita a repetir %SPEECH_ON%¿Contra qué enemigo les gustaría luchar?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant is unphased by your decision and merely repeats %SPEECH_ON%Which enemy would you like to fight?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Tu decisión no inmuta al asistente, que se limita a repetir %SPEECH_ON%¿Contra qué enemigo les gustaría luchar?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86049,10 +85891,9 @@ local pairs = [
         es = "Prefiero volver con Artemisia"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{After the match you are led back to a small room, the attendant asks if you'd like another Show Match or receive your reward.}" es="[img]gfx/ui/events/legend_tournament.png[/img]{Después del combate te llevan de vuelta a una pequeña sala, donde el asistente te pregunta si quieres otro combate de exhibición o recibir tu recompensa.}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{After the match you are led back to a small room, the attendant asks if you'd like another Show Match or receive your reward.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{Después del combate te llevan de vuelta a una pequeña sala, donde el asistente te pregunta si quieres otro combate de exhibición o recibir tu recompensa.}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86075,10 +85916,9 @@ local pairs = [
         es = "Aquí hemos terminado"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant appears unmoved by your choice. %SPEECH_ON%Very good, any preference to the kind of Greenskins?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente no parece inmutarse ante tu elección. %SPEECH_ON%Muy bien, ¿alguna preferencia en cuanto al tipo de Pieles verdes?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant appears unmoved by your choice. %SPEECH_ON%Very good, any preference to the kind of Greenskins?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente no parece inmutarse ante tu elección. %SPEECH_ON%Muy bien, ¿alguna preferencia en cuanto al tipo de Pieles verdes?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86102,10 +85942,9 @@ local pairs = [
         es = "Pensándolo mejor, quizá Pieles verdes no"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant does not react to your ghoulish request. %SPEECH_ON%Very good, any preference to the kind of abomination?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente no reacciona ante tu macabra petición. %SPEECH_ON%Muy bien, ¿alguna preferencia en cuanto al tipo de abominación?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant does not react to your ghoulish request. %SPEECH_ON%Very good, any preference to the kind of abomination?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente no reacciona ante tu macabra petición. %SPEECH_ON%Muy bien, ¿alguna preferencia en cuanto al tipo de abominación?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86130,10 +85969,9 @@ local pairs = [
         es = "Quizá los no muertos no"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant does not skip a beat. %SPEECH_ON%Very well, what kind of of beast?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente no titubea ni un instante. %SPEECH_ON%Muy bien, ¿qué tipo de bestia?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant does not skip a beat. %SPEECH_ON%Very well, what kind of of beast?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente no titubea ni un instante. %SPEECH_ON%Muy bien, ¿qué tipo de bestia?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86166,10 +86004,9 @@ local pairs = [
         es = "Quizá una bestia no"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant barely moves. %SPEECH_ON%Not a problem, any preference to which humans you fight?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente apenas se mueve. %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto a contra qué humanos luchar?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant barely moves. %SPEECH_ON%Not a problem, any preference to which humans you fight?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente apenas se mueve. %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto a contra qué humanos luchar?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86200,10 +86037,9 @@ local pairs = [
         es = "Pensándolo mejor, quizá otra cosa"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant barely moves %SPEECH_ON%Not a problem, any preference to which humans you fight?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente apenas se mueve %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto a contra qué humanos luchar?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant barely moves %SPEECH_ON%Not a problem, any preference to which humans you fight?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente apenas se mueve %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto a contra qué humanos luchar?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86221,10 +86057,9 @@ local pairs = [
         es = "Una ciudad-estado"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/legend_tournament.png[/img]{The attendant shifts slightly but says nothing. %SPEECH_ON%Not a problem, any preference to the kind of Outlaw?%SPEECH_OFF%}" es="[img]gfx/ui/events/legend_tournament.png[/img]{El asistente se mueve ligeramente, pero no dice nada. %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto al tipo de forajido?%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_74.png[/img]{The attendant shifts slightly but says nothing. %SPEECH_ON%Not a problem, any preference to the kind of Outlaw?%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_74.png[/img]{El asistente se mueve ligeramente, pero no dice nada. %SPEECH_ON%No hay problema, ¿alguna preferencia en cuanto al tipo de forajido?%SPEECH_OFF%}"
     }
     // context: legend_tournament_enter_event.create.m.Screens.push().Text
     {
@@ -86545,7 +86380,7 @@ local pairs = [
     // context: legend_find_slave_after_battle_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/legend_slave_undead.png[/img]{A %person_dude% steps into the open, practically wearing the surrounding graveyard. All manner of dirt, grime, and gore clings to the figure - a forearm grips the ankle, a nachzehrer horn is held loosely in hands dripping with blackened blood, and you swear you can see a faint blue shimmer too. %They_dude% slowly approaches and politely greets you, calmly explaining %they_dude% was held captive for some time. Only hours ago, the captors decided %they_dude% has outlived %their_dude% usefulness and as such, %they_dude% was left their slave here to die. Then, %they_dude% held out against the graveyard's inhabitants as best as possible, and then you showed up.\n\nYou're not sure you buy that story, but the clinging viscera does give a hint of credibility, and this in turn points to remarkable resilience. Maybe this survivor would be a useful addition to the %companyname%? | Seemingly from nowhere, a person with hands bound approaches you. %They_dude% makes a pathetic whimpering sound and holds hands out towards you begging to be cut free. You do so without further hesitation. The captive must surely have quite a story to tell, but it's evident from the scars that mark the naked body and the lack of fat on those bones that captivity has taken quite a toll on the %person_dude%. Perhaps in exchange for freedom and a reliable meal, this survivor would be willing to join the %companyname%? | A figure runs out from behind a gravestone yelling and raving madly. You almost cut %them_dude% down in surprise, but the %person_dude% throws %themselves_dude% at your feet and starts sobbing out thanks. It takes several minutes for the pitiful moans to finally calm down enough to form some coherent sentences. The %person_dude% speaks of dark things, of profane experiments performed on both the living and the dead by a man in a black attire. The captive before you is supposedly the sole survivor, escaping the fate of the others by hiding under a pile of corpses deemed too rotten to be of use. That part of the tale, at least, is lent credence by %their_dude% appearance.\n\nWhile the survivor is thoroughly wretched and obviously abused, they clearly have the resourcefulness and the tenacity that would serve well in a mercenary outfit. Perhaps there is a place for %them_dude% in the %companyname%? }"
-        es = ""
+        es = "[img]gfx/ui/events/legend_slave_undead.png[/img]{%Un_dude% %hombre_dude% sale a campo abierto, prácticamente vestid%o_dude% con el cementerio que %lo_dude% rodea. Toda clase de tierra, mugre y vísceras se le pegan a la figura: un antebrazo le agarra el tobillo, sostiene sin fuerza un cuerno de nachzehrer en unas manos que chorrean sangre ennegrecida, y juras que también ves un tenue destello azul. Se acerca despacio, te saluda con educación y te explica con calma que estuvo cautiv%o_dude% durante un tiempo. Hace solo unas horas, sus captores decidieron que ya no les era útil y, por eso, %lo_dude% dejaron aquí a morir. Después resistió como pudo contra los habitantes del cementerio, y entonces apareciste tú.\n\nNo estás seguro de creerte esa historia, pero las vísceras que se le pegan le dan cierta credibilidad, y eso a su vez apunta a una resistencia notable. ¿Quizá %ese_dude% superviviente sería una incorporación útil para %companyname%? | Como salida de la nada, se te acerca una persona con las manos atadas. Emite un gemido lastimero y te tiende las manos, suplicando que le cortes las ataduras. Lo haces sin más vacilación. %Art_dude% cautiv%o_dude% debe de tener toda una historia que contar, pero por las cicatrices que marcan su cuerpo desnudo y la falta de grasa en esos huesos es evidente que el cautiverio le ha pasado factura %al_dude% %hombre_dude%. ¿Quizá, a cambio de la libertad y de una comida segura, %ese_dude% superviviente estaría dispuest%o_dude% a unirse a %companyname%? | Una figura sale corriendo de detrás de una lápida, gritando y desvariando como loca. La sorpresa casi te lleva a abatir%lo_dude%, pero %art_dude% %hombre_dude% se arroja a tus pies y empieza a darte las gracias entre sollozos. Pasan varios minutos hasta que los lastimosos gemidos se calman lo bastante como para formar frases coherentes. %Art_dude% %hombre_dude% habla de cosas oscuras, de experimentos profanos que un hombre vestido de negro realizaba con vivos y muertos. %Art_dude% cautiv%o_dude% que tienes delante es, al parecer, %art_dude% únic%o_dude% superviviente: escapó del destino de los demás escondiéndose bajo un montón de cadáveres demasiado podridos para servir de algo. Esa parte del relato, al menos, la respalda su aspecto.\n\nAunque %art_dude% superviviente está hech%o_dude% una ruina y es obvio que ha sufrido malos tratos, está claro que tiene el ingenio y la tenacidad que le servirían bien en una banda de mercenarios. ¿Quizá haya un sitio para %el_dude% en %companyname%? }"
     }
     // context: legend_find_slave_after_battle_event.create.m.Screens.push().start.backgroundText3
     {
@@ -86930,10 +86765,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\scenario\legend_necro_intro_event.nut
     // context: legend_necro_intro_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_132.png[/img]{The necromancer felt their heart claw and writhe inside their chest. The struggle continued but after a moment longer the master necromancer left this earth. A death such as this was very rare, especially considering the age of the once proud figure now lain before their students.\n\n The trio saw an opportunity. An agreement was formed and preperations were made. The old master drunkenly fell from the table, animating as if a madman had tangled the strings of their puppet. Their flesh almost immediately went into decay — great chunks began to peel a slough off their face.\n\n Ironic... despite all their knowledge they could not even save themselves from a fate they once imposed upon countless others.\n\n With a new pet the situation was still dire — three students of the dark arts were now free from their master's trappings and could finally venture into the world. Their studies were incomplete, but each of them managed to master a cornerstone of necromancy, however their practical experience thus far had been limited to dead rats and the occasional vagrant.\n\n Every budding necromancer knows that many hands make light work — living or dead. So why be one frail old man when you can be three ambitious and young prodigies? The world belongs to the young and the bold!\n\n With their tutorship incomplete the trio take their new plaything and seek their own potential, but what they find in the real world will greatly differ to what they have read in their books...}" es="[img]gfx/ui/events/event_132.png[/img]{El nigromante sintió cómo el corazón le arañaba y se retorcía dentro del pecho. La lucha continuó, pero al cabo de un momento el maestro nigromante abandonó este mundo. Una muerte así era muy poco común, sobre todo teniendo en cuenta la edad de aquella figura, antaño orgullosa, que ahora yacía ante sus aprendices.\n\n El trío vio una oportunidad. Se llegó a un acuerdo y se hicieron los preparativos. El viejo maestro cayó de la mesa tambaleándose como un borracho y cobró vida como si un loco hubiera enredado los hilos de su marioneta. Su carne empezó a pudrirse casi de inmediato; grandes trozos comenzaron a desprenderse de su cara.\n\n Qué ironía... con todo su saber, no pudo salvarse de un destino que una vez impuso a incontables personas.\n\n Con una nueva mascota, la situación seguía siendo grave: tres estudiantes de las artes oscuras se habían librado de las ataduras de su maestro y por fin podían salir al mundo. Sus estudios estaban incompletos, pero cada uno había logrado dominar un pilar de la nigromancia, aunque hasta entonces su experiencia práctica se había limitado a ratas muertas y algún que otro vagabundo.\n\n Todo nigromante en ciernes sabe que muchas manos aligeran el trabajo, vivas o muertas. Así que, ¿por qué ser un viejo frágil cuando se puede ser tres prodigios jóvenes y ambiciosos? ¡El mundo es de los jóvenes y los audaces!\n\n Con su formación incompleta, el trío toma su nuevo juguete y sale en busca de su propio potencial, pero lo que encuentre en el mundo real será muy distinto de lo que han leído en sus libros...}"
     {
         en = "[img]gfx/ui/events/event_132.png[/img]{The necromancer felt their heart claw and writhe inside their chest. The struggle continued but after a moment longer the master necromancer left this earth. A death such as this was very rare, especially considering the age of the once proud figure now lain before their students.\n\n The trio saw an opportunity. An agreement was formed and preparations were made. The old master drunkenly fell from the table, animating as if a madman had tangled the strings of their puppet. Their flesh almost immediately went into decay — great chunks began to peel a slough off their face.\n\n Ironic... despite all their knowledge they could not even save themselves from a fate they once imposed upon countless others.\n\n With a new pet the situation was still dire — three students of the dark arts were now free from their master's trappings and could finally venture into the world. Their studies were incomplete, but each of them managed to master a cornerstone of necromancy, however their practical experience thus far had been limited to dead rats and the occasional vagrant.\n\n Every budding necromancer knows that many hands make light work — living or dead. So why be one frail old man when you can be three ambitious and young prodigies? The world belongs to the young and the bold!\n\n With their tutorship incomplete the trio take their new plaything and seek their own potential, but what they find in the real world will greatly differ to what they have read in their books...}"
-        es = ""
+        es = "[img]gfx/ui/events/event_132.png[/img]{El nigromante sintió cómo el corazón le arañaba y se retorcía dentro del pecho. La lucha continuó, pero al cabo de un momento el maestro nigromante abandonó este mundo. Una muerte así era muy poco común, sobre todo teniendo en cuenta la edad de aquella figura, antaño orgullosa, que ahora yacía ante sus aprendices.\n\n El trío vio una oportunidad. Se llegó a un acuerdo y se hicieron los preparativos. El viejo maestro cayó de la mesa tambaleándose como un borracho y cobró vida como si un loco hubiera enredado los hilos de su marioneta. Su carne empezó a pudrirse casi de inmediato; grandes trozos comenzaron a desprenderse de su cara.\n\n Qué ironía... con todo su saber, no pudo salvarse de un destino que una vez impuso a incontables personas.\n\n Con una nueva mascota, la situación seguía siendo grave: tres estudiantes de las artes oscuras se habían librado de las ataduras de su maestro y por fin podían salir al mundo. Sus estudios estaban incompletos, pero cada uno había logrado dominar un pilar de la nigromancia, aunque hasta entonces su experiencia práctica se había limitado a ratas muertas y algún que otro vagabundo.\n\n Todo nigromante en ciernes sabe que muchas manos aligeran el trabajo, vivas o muertas. Así que, ¿por qué ser un viejo frágil cuando se puede ser tres prodigios jóvenes y ambiciosos? ¡El mundo es de los jóvenes y los audaces!\n\n Con su formación incompleta, el trío toma su nuevo juguete y sale en busca de su propio potencial, pero lo que encuentre en el mundo real será muy distinto de lo que han leído en sus libros...}"
     }
     // context: legend_necro_intro_event.create.m.Screens.push().Text
     {
@@ -86963,10 +86797,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\scenario\legend_party_intro_event.nut
     // context: legend_party_intro_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_80.png[/img]The valley ahead lies wide and open, the breeze seems to carry the scent of opportunity. This unlikely crew was brought together out of a lust for gold, adventure, fame and power. With you are %bro1%, %bro2%, %bro3%, %bro4%, %bro5% and %bro6%, an unlikely group. There were tensions from the start, but each could respect the power the others held, and together you can take on bigger contracts and tougher enemies. Together they formed %companyname%.\n\n The lands are dangerous these times. Robbers and pillagers lay in ambush by the roads, wild beasts roam the dark forests and orc tribes are restless beyond the boundaries of civilization. There are rumors even of dark magic being at work, the dead rising from their graves and walking again. There is plenty of opportunity to earn good money, whether by taking on contracts you can find in the villages and cities all over the land, or by venturing out on your own to explore and raid.\n\nYour men look to you to give a command. They live and die for the %companyname% now." es="[img]gfx/ui/events/event_80.png[/img]El valle que se extiende ante ustedes es amplio y abierto, y la brisa parece traer el aroma de la oportunidad. Esta improbable cuadrilla se reunió por ansia de oro, aventura, fama y poder. Contigo están %bro1%, %bro2%, %bro3%, %bro4%, %bro5% y %bro6%, un grupo de lo más insólito. Hubo tensiones desde el principio, pero cada cual sabía respetar el poder de los demás, y juntos pueden aceptar contratos más grandes y enemigos más duros. Juntos formaron %companyname%.\n\n Estas tierras son peligrosas en estos tiempos. Ladrones y saqueadores acechan junto a los caminos, bestias salvajes merodean por los bosques oscuros y las tribus de orcos se agitan más allá de las fronteras de la civilización. Incluso se rumorea que hay magia oscura en marcha, que los muertos se levantan de sus tumbas y vuelven a caminar. Hay muchas oportunidades de ganar buen dinero, ya sea aceptando los contratos que encontrarás en aldeas y ciudades de todo el país, o aventurándote por tu cuenta a explorar y saquear.\n\nTus hombres te miran a la espera de una orden. Ahora viven y mueren por %companyname%."
     {
         en = "[img]gfx/ui/events/event_80.png[/img]The valley ahead lies wide and open, the breeze seems to carry the scent of opportunity. This unlikely crew was brought together out of a lust for gold, adventure, fame and power. With you are %bro1%, %bro2%, %bro3%, %bro4%, %bro5% and %bro6%, an unlikely group. There were tensions from the start, but each could respect the power the others held, and together you can take on bigger contracts and tougher enemies. Together you formed %companyname%.\n\n The lands are dangerous these times. Robbers and pillagers lay in ambush by the roads, wild beasts roam the dark forests and orc tribes are restless beyond the boundaries of civilization. There are rumors even of dark magic being at work, the dead rising from their graves and walking again. There is plenty of opportunity to earn good money, whether by taking on contracts you can find in the villages and cities all over the land, or by venturing out on your own to explore and raid.\n\nYour men look to you to give a command. They live and die for the %companyname% now."
-        es = ""
+        es = "[img]gfx/ui/events/event_80.png[/img]El valle que se extiende ante ustedes es amplio y abierto, y la brisa parece traer el aroma de la oportunidad. Esta improbable cuadrilla se reunió por ansia de oro, aventura, fama y poder. Contigo están %bro1%, %bro2%, %bro3%, %bro4%, %bro5% y %bro6%, un grupo de lo más insólito. Hubo tensiones desde el principio, pero cada cual sabía respetar el poder de los demás, y juntos pueden aceptar contratos más grandes y enemigos más duros. Juntos formaron ustedes %companyname%.\n\n Estas tierras son peligrosas en estos tiempos. Ladrones y saqueadores acechan junto a los caminos, bestias salvajes merodean por los bosques oscuros y las tribus de orcos se agitan más allá de las fronteras de la civilización. Incluso se rumorea que hay magia oscura en marcha, que los muertos se levantan de sus tumbas y vuelven a caminar. Hay muchas oportunidades de ganar buen dinero, ya sea aceptando los contratos que encontrarás en aldeas y ciudades de todo el país, o aventurándote por tu cuenta a explorar y saquear.\n\nTus hombres te miran a la espera de una orden. Ahora viven y mueren por %companyname%."
     }
     // context: legend_party_intro_event.create.m.Screens.push().Text
     {
@@ -86974,12 +86807,7 @@ local pairs = [
         es = "[img]gfx/ui/events/event_80.png[/img]El valle que se extiende ante ustedes es amplio y abierto, y la brisa parece traer el aroma de la oportunidad. Esta improbable cuadrilla se reunió por ansia de oro, aventura, fama y poder. Contigo están %bro1%, %bro2%, %bro3%, %bro4%, %bro5% y %bro6%, un grupo de lo más insólito. Hubo tensiones desde el principio, pero cada cual sabía respetar el poder de los demás, y juntos pueden aceptar contratos más grandes y enemigos más duros. Juntos formaron %companyname%.\n\n Estas tierras son peligrosas en estos tiempos. Ladrones y saqueadores acechan junto a los caminos, bestias salvajes merodean por los bosques oscuros y las tribus de orcos se agitan más allá de las fronteras de la civilización. Incluso se rumorea que hay magia oscura en marcha, que los muertos se levantan de sus tumbas y vuelven a caminar. Hay muchas oportunidades de ganar buen dinero, ya sea aceptando los contratos que encontrarás en aldeas y ciudades de todo el país, o aventurándote por tu cuenta a explorar y saquear.\n\nTus hombres te miran a la espera de una orden. Ahora viven y mueren por %companyname%."
     }
     // context: legend_party_intro_event.onPrepare.m.Title
-    {
-        // this.m.Title = "The " + ::World.Assets.getName();
-        mode = "pattern"
-        en = "The <::World.Assets.getName()>"
-        es = ""
-    }
+    // en = "The <::World.Assets.getName()>"  // título «The » + nombre de la compañía; como en base_es (VACIOS.md), una regla «The <x>» sería letalmente golosa y se deja en inglés
     // context: legend_party_intro_event.onPrepareVariables._vars.push()
     // en = "bro3"  // nombre de variable del evento, no se muestra
     // context: legend_party_intro_event.onPrepareVariables._vars.push()
@@ -87024,10 +86852,9 @@ local pairs = [
     }
     // FILE: scripts\events\events\legends\scenario\legend_risen_legion_intro_event.nut
     // context: legend_risen_legion_intro_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_73.png[/img]You firmly pinch the weathered page in your hands.%SPEECH_ON%The Empire is rising once more, you must lead them to glory...%SPEECH_OFF% Your socketless eyes rise from the the top of the letter, fixing themselves on the messenger. You look through them, in both a literal and figurative sense — despite being unable to show emotion, he shifts uneasily.\nYour attention draws back to the page.\n %SPEECH_ON%Your orders are as follows:\n Lay waste to any and all works of the enemy.\n Seek out and cut down their scouts.\n Sow confusion where possible.\n\n We will be expecting news of your success soon, we assume you have not already engaged the enemy.\n\n Glory to the Emperor. %SPEECH_OFF% The screams come back into focus once again. The pyres burn higher into the sky as more chairs, tables and corpses are added. Some still live, weeping and frozen in fear as you pass by. The messenger primes a quill and paper, ready to take a message back.\n\n You kneel at the fire, a distant feeling of warmth is expected, but does not materialise. Hacking at a burnt body, you take the child's arm — blistered and marked by the fire, and wrap it in the original letter as a butcher does for meat. The messenger shows a grim understanding, and makes their journey back to the north.\n\n You need everyone to see this — and they will." es="[img]gfx/ui/events/event_73.png[/img]Sujetas con firmeza entre los dedos la página ajada.%SPEECH_ON%El Imperio se alza una vez más, debes llevarlos a la gloria...%SPEECH_OFF% Tus cuencas vacías se alzan desde lo alto de la carta y se clavan en el mensajero. Lo atraviesas con la mirada, en sentido literal y figurado; aunque eres incapaz de mostrar emoción alguna, él se remueve incómodo.\nTu atención vuelve a la página.\n %SPEECH_ON%Tus órdenes son las siguientes:\n Arrasa todas y cada una de las obras del enemigo.\n Busca y abate a sus exploradores.\n Siembra la confusión siempre que puedas.\n\n Esperamos tener pronto noticias de tu éxito; suponemos que aún no te has enfrentado al enemigo.\n\n Gloria al Emperador. %SPEECH_OFF% Los gritos vuelven a ocupar tu atención. Las piras arden cada vez más alto a medida que se añaden más sillas, mesas y cadáveres. Algunos siguen con vida, llorando y paralizados por el miedo cuando pasas a su lado. El mensajero prepara pluma y papel, listo para llevar un mensaje de vuelta.\n\n Te arrodillas junto al fuego; esperas sentir un calor lejano, pero no llega. A tajos sobre un cuerpo quemado, tomas el brazo del niño, lleno de ampollas y marcado por el fuego, y lo envuelves en la carta original como hace un carnicero con la carne. El mensajero muestra una sombría comprensión y emprende el viaje de vuelta al norte.\n\n Necesitas que todos vean esto, y lo verán."
     {
         en = "[img]gfx/ui/events/event_73.png[/img]You firmly pinch the weathered page in your hands.%SPEECH_ON%The Empire is rising once more, you must lead them to glory...%SPEECH_OFF% Your socketless eyes rise from the top of the letter, fixing themselves on the messenger. You look through them, in both a literal and figurative sense — despite being unable to show emotion, he shifts uneasily.\nYour attention draws back to the page.\n %SPEECH_ON%Your orders are as follows:\n Lay waste to any and all works of the enemy.\n Seek out and cut down their scouts.\n Sow confusion where possible.\n\n We will be expecting news of your success soon, we assume you have not already engaged the enemy.\n\n Glory to the Emperor. %SPEECH_OFF% The screams come back into focus once again. The pyres burn higher into the sky as more chairs, tables and corpses are added. Some still live, weeping and frozen in fear as you pass by. The messenger primes a quill and paper, ready to take a message back.\n\n You kneel at the fire, a distant feeling of warmth is expected, but does not materialise. Hacking at a burnt body, you take the child's arm — blistered and marked by the fire, and wrap it in the original letter as a butcher does for meat. The messenger shows a grim understanding, and makes their journey back to the north.\n\n You need everyone to see this — and they will."
-        es = ""
+        es = "[img]gfx/ui/events/event_73.png[/img]Sujetas con firmeza entre los dedos la página ajada.%SPEECH_ON%El Imperio se alza una vez más, debes llevarlos a la gloria...%SPEECH_OFF% Tus cuencas vacías se alzan desde lo alto de la carta y se clavan en el mensajero. Lo atraviesas con la mirada, en sentido literal y figurado; aunque eres incapaz de mostrar emoción alguna, él se remueve incómodo.\nTu atención vuelve a la página.\n %SPEECH_ON%Tus órdenes son las siguientes:\n Arrasa todas y cada una de las obras del enemigo.\n Busca y abate a sus exploradores.\n Siembra la confusión siempre que puedas.\n\n Esperamos tener pronto noticias de tu éxito; suponemos que aún no te has enfrentado al enemigo.\n\n Gloria al Emperador. %SPEECH_OFF% Los gritos vuelven a ocupar tu atención. Las piras arden cada vez más alto a medida que se añaden más sillas, mesas y cadáveres. Algunos siguen con vida, llorando y paralizados por el miedo cuando pasas a su lado. El mensajero prepara pluma y papel, listo para llevar un mensaje de vuelta.\n\n Te arrodillas junto al fuego; esperas sentir un calor lejano, pero no llega. A tajos sobre un cuerpo quemado, tomas el brazo del niño, lleno de ampollas y marcado por el fuego, y lo envuelves en la carta original como hace un carnicero con la carne. El mensajero muestra una sombría comprensión y emprende el viaje de vuelta al norte.\n\n Necesitas que todos vean esto, y lo verán."
     }
     // context: legend_risen_legion_intro_event.create.m.Screens.push().Text
     {
@@ -87138,10 +86965,9 @@ local pairs = [
         es = "Cerca del monolito negro..."
     }
     // context: legion_origin_black_monolith_recruitment_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_101.png[/img]{As you patrol near the imposing Monolith, a rythmic hum fills your skull. Soon, you come across a lone sentry, dressed well and of some previously high stature. They stare into the distance, watching for an enemy that possibly never came. They pay no attention to you, instead fixing their gaze on the horizon. As you depart, you notice that they have, without question or further interaction, begun to follow you. | Nearing the Monolith, a sensation greets you that you have not felt in some time — as if you are drowning in warm water while everything around you freezes. With little warning, a legionary of some high statue approaches your band. Quickly producing a written set of transfer orders. You notice that the page is smudged and decaying in great flakes. The transfer order is for a legion wiped out before the clamity, and you can only make out a few words, including their name — %joiner%. Regardless, %joiner% falls into place without a word. | Nearing the Monolith, you feel a faint feeling of both dread and home, as if two sides of you are fighting within. Nearby, a tree shields a campfire. On investion with weapons drawn, your legion discovers several other legionaries, all in various states of decay. One legionary, with little pause, rises from the campfire and joins the company, feet partially charred from the open fire.}" es="[img]gfx/ui/events/event_101.png[/img]{Mientras patrullas cerca del imponente Monolito, un zumbido rítmico te llena el cráneo. Pronto te topas con alguien que monta guardia en solitario, con buenas ropas y de una posición antaño elevada. Mira a lo lejos, a la espera de un enemigo que quizá nunca llegó. No te presta atención y mantiene la vista fija en el horizonte. Al marcharte, te das cuenta de que, sin preguntar ni mediar palabra, ha empezado a seguirte. | Al acercarte al Monolito, te invade una sensación que no sentías desde hacía tiempo: como si te ahogaras en agua tibia mientras todo a tu alrededor se congela. Sin apenas aviso, se acerca a tu banda una figura legionaria de alto rango y presenta enseguida unas órdenes de traslado por escrito. Te fijas en que la página está emborronada y se deshace en grandes escamas. La orden de traslado es para una legión aniquilada antes de la calamidad, y solo alcanzas a distinguir unas pocas palabras, entre ellas su nombre: %joiner%. Aun así, %joiner% ocupa su lugar sin decir palabra. | Al acercarte al Monolito, sientes a la vez un leve temor y la sensación de estar en casa, como si dos partes de ti lucharan por dentro. Cerca, un árbol oculta una hoguera. Al investigar con las armas desenvainadas, tu legión descubre a varios legionarios más, todos en distintos estados de descomposición. Sin apenas detenerse, una de esas figuras se levanta de la hoguera y se une a la compañía, con los pies medio carbonizados por el fuego.}"
     {
         en = "[img]gfx/ui/events/event_101.png[/img]{As you patrol near the imposing Monolith, a rhythmic hum fills your skull. Soon, you come across a lone sentry, dressed well and of some previously high stature. They stare into the distance, watching for an enemy that possibly never came. They pay no attention to you, instead fixing their gaze on the horizon. As you depart, you notice that they have, without question or further interaction, begun to follow you. | Nearing the Monolith, a sensation greets you that you have not felt in some time — as if you are drowning in warm water while everything around you freezes. With little warning, a legionary of some high statue approaches your band. Quickly producing a written set of transfer orders. You notice that the page is smudged and decaying in great flakes. The transfer order is for a legion wiped out before the calamity, and you can only make out a few words, including their name — %joiner%. Regardless, %joiner% falls into place without a word. | Nearing the Monolith, you feel a faint feeling of both dread and home, as if two sides of you are fighting within. Nearby, a tree shields a campfire. On investigation with weapons drawn, your legion discovers several other legionaries, all in various states of decay. One legionary, with little pause, rises from the campfire and joins the company, feet partially charred from the open fire.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_101.png[/img]{Mientras patrullas cerca del imponente Monolito, un zumbido rítmico te llena el cráneo. Pronto te topas con alguien que monta guardia en solitario, con buenas ropas y de una posición antaño elevada. Mira a lo lejos, a la espera de un enemigo que quizá nunca llegó. No te presta atención y mantiene la vista fija en el horizonte. Al marcharte, te das cuenta de que, sin preguntar ni mediar palabra, ha empezado a seguirte. | Al acercarte al Monolito, te invade una sensación que no sentías desde hacía tiempo: como si te ahogaras en agua tibia mientras todo a tu alrededor se congela. Sin apenas aviso, se acerca a tu banda una figura legionaria de alto rango y presenta enseguida unas órdenes de traslado por escrito. Te fijas en que la página está emborronada y se deshace en grandes escamas. La orden de traslado es para una legión aniquilada antes de la calamidad, y solo alcanzas a distinguir unas pocas palabras, entre ellas su nombre: %joiner%. Aun así, %joiner% ocupa su lugar sin decir palabra. | Al acercarte al Monolito, sientes a la vez un leve temor y la sensación de estar en casa, como si dos partes de ti lucharan por dentro. Cerca, un árbol oculta una hoguera. Al investigar con las armas desenvainadas, tu legión descubre a varios legionarios más, todos en distintos estados de descomposición. Sin apenas detenerse, una de esas figuras se levanta de la hoguera y se une a la compañía, con los pies medio carbonizados por el fuego.}"
     }
     // context: legion_origin_black_monolith_recruitment_event.create.m.Screens.push().Text
     {
@@ -87162,10 +86988,9 @@ local pairs = [
         es = "Cerca del castillo enterrado..."
     }
     // context: legion_origin_buried_castle_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_73.png[/img]{As you patrol near the ancient fortifications, a familiar feeling passes over you, as if you had been here before some time ago. The landscape has changed significantly, but some details remain in the distance. A legionary rises from the sunken structure, and falls almost immediately into formation. | As the legion picks its way through the rubble and old siege equiment, some remains strike you as familiar — you begin to make out the faces of family, friends and neighbours from the time before on the skeletons. As you reminisce, a legionary pulls themselves from a collapsed siege tower, making great effort to not damage their armour in the process — they fall into line with %companyname%. | Near the fortifications, a great battle has raged some time ago. Under the thick clumps of soil and wreathes of grass you can hear the bones cracking of ages past. In the distance, you see a lone legionary, rising and pulling a sword lodged between their ribcage. With a nod of a skinless head %joiner% claims to be at the speartip of the Emperor's purpose. You nod and welcome %joiner% into the %companyname%.}" es="[img]gfx/ui/events/event_73.png[/img]{Mientras patrullas cerca de las antiguas fortificaciones, te invade una sensación familiar, como si ya hubieras estado aquí hace tiempo. El paisaje ha cambiado mucho, pero a lo lejos quedan algunos detalles. Una figura legionaria se alza de la estructura hundida y forma en las filas casi de inmediato. | Mientras la legión se abre paso entre los escombros y el viejo equipo de asedio, algunos restos te resultan familiares: empiezas a reconocer en los esqueletos los rostros de familiares, amigos y vecinos de otros tiempos. Mientras recuerdas, una silueta con armadura de legionario sale a rastras de una torre de asedio derrumbada, con mucho cuidado de no dañar su armadura, y se une a las filas de %companyname%. | Cerca de las fortificaciones se libró hace tiempo una gran batalla. Bajo los gruesos terrones y las matas de hierba se oyen crujir los huesos de épocas pasadas. A lo lejos ves a una figura legionaria solitaria, que se levanta y se arranca una espada clavada entre las costillas. Con un gesto de su cabeza descarnada, %joiner% afirma estar en la punta de lanza del propósito del Emperador. Asientes y das la bienvenida a %joiner% en %companyname%.}"
     {
         en = "[img]gfx/ui/events/event_73.png[/img]{As you patrol near the ancient fortifications, a familiar feeling passes over you, as if you had been here before some time ago. The landscape has changed significantly, but some details remain in the distance. A legionary rises from the sunken structure, and falls almost immediately into formation. | As the legion picks its way through the rubble and old siege equipment, some remains strike you as familiar — you begin to make out the faces of family, friends and neighbours from the time before on the skeletons. As you reminisce, a legionary pulls themselves from a collapsed siege tower, making great effort to not damage their armour in the process — they fall into line with %companyname%. | Near the fortifications, a great battle has raged some time ago. Under the thick clumps of soil and wreathes of grass you can hear the bones cracking of ages past. In the distance, you see a lone legionary, rising and pulling a sword lodged between their ribcage. With a nod of a skinless head %joiner% claims to be at the speartip of the Emperor's purpose. You nod and welcome %joiner% into the %companyname%.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_73.png[/img]{Mientras patrullas cerca de las antiguas fortificaciones, te invade una sensación familiar, como si ya hubieras estado aquí hace tiempo. El paisaje ha cambiado mucho, pero a lo lejos quedan algunos detalles. Una figura legionaria se alza de la estructura hundida y forma en las filas casi de inmediato. | Mientras la legión se abre paso entre los escombros y el viejo equipo de asedio, algunos restos te resultan familiares: empiezas a reconocer en los esqueletos los rostros de familiares, amigos y vecinos de otros tiempos. Mientras recuerdas, una silueta con armadura de legionario sale a rastras de una torre de asedio derrumbada, con mucho cuidado de no dañar su armadura, y se une a las filas de %companyname%. | Cerca de las fortificaciones se libró hace tiempo una gran batalla. Bajo los gruesos terrones y las matas de hierba se oyen crujir los huesos de épocas pasadas. A lo lejos ves a una figura legionaria solitaria, que se levanta y se arranca una espada clavada entre las costillas. Con un gesto de su cabeza descarnada, %joiner% afirma estar en la punta de lanza del propósito del Emperador. Asientes y das la bienvenida a %joiner% en %companyname%.}"
     }
     // context: legion_origin_buried_castle_event.create.m.Screens.push().Text
     {
@@ -87176,23 +87001,23 @@ local pairs = [
     // context: legion_origin_generic_deathspiral_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_101.png[/img]As you approach a slope, a strange sight unfolds — hundreds of muddle around a black monolith much smaller than the one you are already familiar with. Crowds of auxiliaries, labourers and unidentifiable legionaries circle the monument like ants in a deathspiral.\n Many are physically broken, hobbling along after what must be years of walking in circles. The less fortunate are crushed underfoot, still attempting to crawl in the hypnotic pattern. Given time, the rest of the structure may be uncovered purely by the unknowning toil of those it has drawn in.\n\n For the briefest of moments, you are drawn to it — even at this distance. The hum is quiet, yet soothing."
-        es = ""
+        es = "[img]gfx/ui/events/event_101.png[/img]Al acercarte a una ladera, se despliega ante ti una visión extraña: cientos de figuras deambulan sin rumbo alrededor de un monolito negro mucho más pequeño que el que ya conoces. Multitudes de auxiliares, peones y legionarios irreconocibles rodean el monumento como hormigas en una espiral de la muerte.\n Muchos están destrozados y avanzan cojeando tras lo que deben de ser años caminando en círculos. Los menos afortunados acaban aplastados bajo los pies de los demás, y aun así intentan arrastrarse siguiendo el patrón hipnótico. Con el tiempo, el resto de la estructura podría quedar al descubierto solo por el esfuerzo inconsciente de quienes ha atraído.\n\n Por un brevísimo instante, algo tira de ti, incluso a esta distancia. El zumbido es tenue, pero reconfortante."
     }
     // context: legion_origin_generic_deathspiral_event.create.m.Screens.push().Options.Text
     {
         en = "Maybe this will be us one day..."
-        es = ""
+        es = "Quizá algún día acabemos así..."
     }
     // FILE: scripts\events\events\legends\scenario\legion\legion_origin_generic_trenches_event.nut
     // context: legion_origin_generic_trenches_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_128.png[/img]As you cross the border of an ancient farmstead, you nearly fall into a trench. A labourer rises her head from the trench, peeking over the meridian, before returning to work silently save for the scratching of her hands against the soil.\n Further along shows a similar story — another labourer fruitlessly digging into a boulder with a shovel that has been blistered down to the shaft. From a better vantage the situation is clear, if not puzzling. A maze of trenches, palisades and bridges scour the landscape, each with labourers digging in separate, uncoordinated directions. A lashlord holds a frayed whip high, bringing it down on a labourer who has long since fallen into a pile of bones face-first in a collapsed trench.\n Further into the labyrinth the fortifications have more structure. The palisades are better maintained, the pits defensible. At the epicenter sits a collapsed tent with barely any fabric remaining, attendants stand ready with poised filthy quills at a table with a commander who is more lifeless than is to be ideal, slumped in a beaten dark oak chair over documents long since faded and ruined.\n\n The pensman turn to you in unison, then uncaringly back to their commander. Waiting for orders that will never come."
-        es = ""
+        es = "[img]gfx/ui/events/event_128.png[/img]Al cruzar el límite de una antigua granja, casi caes en una trinchera. Una peona asoma la cabeza de la trinchera, mira por encima del borde y vuelve al trabajo en silencio, salvo por el arañar de sus manos contra la tierra.\n Más adelante se repite la historia: otro peón cava inútilmente en una roca con una pala gastada hasta el mango. Desde un punto más elevado, la situación queda clara, aunque desconcertante. Un laberinto de trincheras, empalizadas y puentes surca el paisaje, y en cada uno hay peones cavando en direcciones distintas, sin coordinación alguna. Un señor del látigo alza un látigo deshilachado y lo descarga sobre un peón que hace mucho que cayó de bruces en una trinchera derrumbada, convertido en un montón de huesos.\n Más adentro del laberinto, las fortificaciones tienen más orden. Las empalizadas están mejor cuidadas y los fosos se pueden defender. En el epicentro hay una tienda derrumbada a la que apenas le queda tela; junto a una mesa aguardan unos ayudantes con las plumas sucias en ristre, al lado de un comandante más inerte de lo que sería deseable, desplomado en una maltrecha silla de roble oscuro sobre documentos hace tiempo descoloridos y echados a perder.\n\n Los escribanos se vuelven hacia ti al unísono y luego, con indiferencia, de nuevo hacia su comandante. Esperando órdenes que nunca llegarán."
     }
     // context: legion_origin_generic_trenches_event.create.m.Screens.push().Options.Text
     {
         en = "Watch your step."
-        es = ""
+        es = "Cuidado dónde pisas."
     }
     // FILE: scripts\events\events\legends\scenario\legion\legion_origin_item_delivery_event.nut
     // context: legion_origin_item_delivery_event.create.m.Screens.push().Text
@@ -87209,42 +87034,42 @@ local pairs = [
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_128.png[/img]{These forests are infested with greenskins — a remarkably vile addition to the legion's combat record, and one that you are poorly equipped to fight.\n On high alert, a legionary picks up a new trail. Following the trail you begin to feel a sense of otherworldly warmth. There is something very familiar and very powerful here. In the back of your fractured mind, you feel some familiarity.\n\n The landscape shifts into a clearing. Down into a hidden grove lies several crypts, long since subsided and buried within the hills. Many are completely covered while a few have unwelcome squatters — greenskins. Of the larger variety.\n The sense of power lingers down into their camp. It will be a dangerous fight, but likely worthwhile.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_128.png[/img]{Estos bosques están infestados de pieles verdes, un añadido especialmente vil al historial de combate de la legión, y uno contra el que no tienes el equipo adecuado para luchar.\n En plena alerta, un legionario da con un rastro nuevo. Al seguirlo, empiezas a sentir un calor de otro mundo. Aquí hay algo muy familiar y muy poderoso. En el fondo de tu mente fracturada, algo te resulta conocido.\n\n El paisaje se abre en un claro. Abajo, en una arboleda oculta, hay varias criptas, hundidas hace mucho y enterradas entre las colinas. Muchas están completamente cubiertas, y unas pocas tienen inquilinos indeseados: pieles verdes. De los grandes.\n La sensación de poder se extiende hasta su campamento. Será una lucha peligrosa, pero seguramente valdrá la pena.}"
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Options.Text
     {
         en = "Lead the legion down into the camp."
-        es = ""
+        es = "Guía a la legión hasta el campamento."
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_93.png[/img]{The greenskins initially ignore your approach — opting to go about their business fighting one another or thinking about fighting one another. However, as you descend down the hill, more of them take notice and ready their weapons. The tide of metal and flesh is near endless, with a particularly large lump of a creature leading from the front.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_93.png[/img]{Al principio, los pieles verdes no hacen caso de tu llegada: prefieren seguir con lo suyo, pelearse entre ellos o pensar en pelearse entre ellos. Sin embargo, a medida que bajas por la colina, cada vez más se fijan en ti y aprestan las armas. La marea de metal y carne parece no tener fin, y al frente va un mazacote de criatura especialmente grande.}"
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Options.Text
     {
         en = "For the Emperor!"
-        es = ""
+        es = "¡Por el Emperador!"
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_81.png[/img]{The last brute is slain — even half dead or partially dismembered they continue to put up a fight as slash after slash rains down on them. You take time to scout the tombs, many of which have been defiled. Skin hangs as parchment across the antechambers, with large fists and fat hands marking something significant. A receded sarcophagus in a central room is filled with a black-brown broth, which bubbles of its own accord.\n\n %companyname% begins excavating the sealed tombs. After several false starts and dashed hopes, a few remain mostly intact. One item in particular stands out. Wielding it, the humming in your mind ceases.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_81.png[/img]{Cae el último bruto; incluso medio muertos o parcialmente desmembrados, siguen plantando cara mientras tajo tras tajo llueve sobre ellos. Te tomas tu tiempo para explorar las tumbas, muchas de ellas profanadas. De las antecámaras cuelga piel a modo de pergamino, con grandes puños y manos gruesas que marcan algo importante. Un sarcófago hundido en una sala central está lleno de un caldo negro parduzco que burbujea por sí solo.\n\n %companyname% empieza a excavar las tumbas selladas. Tras varios intentos fallidos y esperanzas frustradas, unas pocas siguen casi intactas. Un objeto en particular destaca. Al empuñarlo, el zumbido de tu mente cesa.}"
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Options.Text
     {
         en = "We got what we came for."
-        es = ""
+        es = "Ya tenemos lo que vinimos a buscar."
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_73.png[/img]You beat a hasty retreat from the clearing — you turn this way and that through the trees, bushes and overgrown ruins.\n\n What remains of the company waits on your orders. However, you realise that while you lost your pursuers you also lost the trail leading back into the hidden grove. You will need to come back again to find it later..."
-        es = ""
+        es = "[img]gfx/ui/events/event_73.png[/img]Te retiras a toda prisa del claro, girando a un lado y a otro entre los árboles, los arbustos y las ruinas invadidas por la maleza.\n\n Lo que queda de la compañía espera tus órdenes. Sin embargo, te das cuenta de que, aunque has despistado a tus perseguidores, también has perdido el rastro que llevaba de vuelta a la arboleda oculta. Tendrás que volver más adelante para encontrarlo..."
     }
     // context: legion_origin_legendary_crypt_event.create.m.Screens.push().Options.Text
     {
         en = "We should return here when we are more ready."
-        es = ""
+        es = "Deberíamos volver cuando estemos mejor preparados."
     }
     // FILE: scripts\events\events\legends\scenario\legion\legion_origin_mass_grave_event.nut
     // context: legion_origin_mass_grave_event.create.m.Title
@@ -87261,24 +87086,24 @@ local pairs = [
     // context: legion_origin_raid_farmstead_event.create.m.Title
     {
         en = "At a farmstead..."
-        es = ""
+        es = "En una granja..."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_72.png[/img]%randombrother% comes to you with a report, not far from here is a farmstead, lightly guarded, if indeed at all. While you have no use for food, it makes a fair target to exploit. \n\nBased on the report, reinforcements could be expected, but unlikely."
-        es = ""
+        es = "[img]gfx/ui/events/event_72.png[/img]%randombrother% se te acerca con un informe: no lejos de aquí hay una granja con poca guardia, si es que tiene alguna. Aunque la comida no te sirve de nada, es un objetivo razonable que aprovechar. \n\nSegún el informe, podrían llegar refuerzos, aunque es poco probable."
     }
     // en = "We raid it."
     // en base_es
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_72.png[/img]Marching in a column towards the farm, you make yourself known. Hay bailers drop their pitchforks and run. Threshers abandon their flails in the fields. A distant woman holds a basket, watching with macabre interest. \nThe heavy clatter of armour evokes a distant memory, which quickly dissolves upon seeing the rest of the farm. \nThe farm is in a poorer state than initially thought — something has been through here not long ago, torching the barn and killing some cattle. A sheephound lies decaying on the road. With this known, the legion waits for your next order."
-        es = ""
+        es = "[img]gfx/ui/events/event_72.png[/img]Avanzas en columna hacia la granja y te haces notar. Los que empacan el heno sueltan las horcas y huyen. Los trilladores abandonan sus mayales en los campos. A lo lejos, una mujer sostiene una cesta y observa con un interés macabro. \nEl pesado traqueteo de las armaduras despierta un recuerdo lejano, que se disuelve en cuanto ves el resto de la granja. \nLa granja está en peor estado de lo que parecía: algo pasó por aquí no hace mucho, incendió el granero y mató a parte del ganado. Un perro pastor yace pudriéndose en el camino. Sabido esto, la legión espera tu siguiente orden."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Options.Text
     {
         en = "Take what you can carry. Ignore the survivors"
-        es = ""
+        es = "Tomen lo que puedan cargar. Ignoren a los supervivientes"
     }
     // en = "Take everything."
     // en base_es
@@ -87287,38 +87112,32 @@ local pairs = [
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_73.png[/img]Your legionaries disperse, with the usual suspects pairing up or forming small groups. Some go it alone — but all fan out in each degree of interest. \n\nYour fighter's visage alone is enough to flush the peasants from their buildings, causing them to use windows to escape being trapped within. Despite the initial chaos, the raid is organised and for the most part, clean. A small group tries to make a stand near a grain silo, but their resolve quickly breaks when %legionary1% inflicts a grazing wound on their ringleader. \nAfter just an hour, the farmstead has been mostly picked clean, save for the items too heavy to carry. Very little blood was spilt."
-        es = ""
+        es = "[img]gfx/ui/events/event_73.png[/img]Tus legionarios se dispersan; los de siempre se emparejan o forman pequeños grupos. Algunos van por su cuenta, pero todos se despliegan según lo que les interesa. \n\nEl solo aspecto de tus combatientes basta para sacar a los campesinos de sus edificios, que saltan por las ventanas para no quedar atrapados dentro. Pese al caos inicial, el saqueo es ordenado y, en su mayor parte, limpio. Un pequeño grupo intenta resistir junto a un silo de grano, pero su valor se quiebra enseguida cuando %legionary1% le hace una herida superficial a su cabecilla. \nEn apenas una hora, la granja queda prácticamente vaciada, salvo lo que pesa demasiado para cargarlo. Se ha derramado muy poca sangre."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Options.Text
     {
         en = "Quick and clean."
-        es = ""
+        es = "Rápido y limpio."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_94.png[/img]Your legion moves from you with practiced pacing. Each one makes a beeline for a structure, cutting down the odd farmhand here and there as they go. \nBeing the professional soldiers they are, your legionaries prioritise any peasant putting up a fight holding a flail or club first, before rotating to the less dangerous targets thereafter. \n\nAfter a short amount of further resistance, the rest of the workers flee into the fields. Your fighters take no care in taking what they can — including ripping apart furniture for materials. After some while longer, the farm is stripped bare and desolate save for the uncaring cattle in a nearby pen."
-        es = ""
+        es = "[img]gfx/ui/events/event_94.png[/img]Tu legión se aparta de ti con un paso ensayado. Cada uno va directo a un edificio y abate a algún que otro jornalero por el camino. \nComo los soldados profesionales que son, tus legionarios se ocupan primero de cualquier campesino que plante cara con un mayal o un garrote, y después pasan a los objetivos menos peligrosos. \n\nTras un breve rato más de resistencia, el resto de los trabajadores huye a los campos. Tus combatientes se llevan todo lo que pueden sin ningún miramiento, hasta el punto de destrozar los muebles para aprovechar los materiales. Al cabo de un rato más, la granja queda desnuda y desolada, salvo por el ganado indiferente de un corral cercano."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Options.Text
     {
         en = "A successful raid."
-        es = ""
+        es = "Un saqueo con éxito."
     }
     // context: legion_origin_raid_farmstead_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_30.png[/img]Your legion disperses with an un-natural vigor. You haven't seen them this riled up in decades. %legionary1% spares no hesitation in setting the field on fire, while the rest of the legion, mostly immune to the flames, corral the workers into killzones where they are quickly felled. \n\nCorpses begin to form small piles — either deliberately dragged into open areas for what comes next, or from what was a final stand of a brave man leading the desperate. The bodies of the previous raid catch fire, letting out an acrid black pall into the air, forcing some militia to drop their weapons in favour of covering their faces. \nHours pass, and the entire farmstead is now razed to the foundations. Charred remains sweep the crossroads, what remains of the barn and the fields. Little was looted that couldn't resist the flames. %legionary2% summons you over, and opens a hatch leading to a cellar within the barn. At the bottom of the steps lies a man smoked alive — his skin peeling, jellied and soft off the bone. Within the cellar lies a small forge, a now ruined suit of armour and an anvil. The tools on the anvil catch your attention, daubed with strange markings, which you take by instinct. \n\n%legionary1% summons you back upstairs, only for you to see a throng of eager and recently paid mercenaries drawing a net around you..."
-        es = ""
+        es = "[img]gfx/ui/events/event_30.png[/img]Tu legión se dispersa con un vigor antinatural. Hace décadas que no los veías tan encendidos. %legionary1% no duda ni un instante en prender fuego al campo, mientras el resto de la legión, casi inmune a las llamas, acorrala a los trabajadores en zonas de matanza donde caen enseguida. \n\nLos cadáveres empiezan a formar pequeñas pilas: unos, arrastrados a propósito a zonas abiertas para lo que viene después; otros, caídos en la última resistencia de un valiente que encabezaba a los desesperados. Los cuerpos del saqueo anterior prenden y sueltan al aire un manto de humo negro y acre que obliga a algunos milicianos a soltar las armas para taparse la cara. \nPasan las horas y la granja entera queda arrasada hasta los cimientos. Los restos calcinados cubren el cruce de caminos, lo que queda del granero y los campos. Poco se pudo saquear, salvo lo que resistió a las llamas. %legionary2% te llama y abre una trampilla que da a un sótano bajo el granero. Al pie de los escalones yace un hombre ahumado vivo, con la piel desprendiéndose del hueso, blanda y gelatinosa. En el sótano hay una pequeña forja, una armadura ya echada a perder y un yunque. Te llaman la atención las herramientas del yunque, embadurnadas con marcas extrañas, y las tomas por instinto. \n\n%legionary1% te llama de vuelta arriba, solo para que veas a una multitud de mercenarios ansiosos y recién pagados cerrando un cerco a tu alrededor..."
     }
     // context: legion_origin_raid_farmstead_event.onPrepareVariables._vars.push()
-    {
-        en = "legionary1"
-        es = ""
-    }
+    // en = "legionary1"  // nombre de variable de texto (%legionary1%), no se muestra
     // context: legion_origin_raid_farmstead_event.onPrepareVariables._vars.push()
-    {
-        en = "legionary2"
-        es = ""
-    }
+    // en = "legionary2"  // nombre de variable de texto (%legionary2%), no se muestra
     // FILE: scripts\events\events\legends\scenario\legion\legion_origin_recruitment_event.nut
     // context: legion_origin_recruitment_event.create.m.Screens.push().Text
     {
@@ -87334,12 +87153,12 @@ local pairs = [
     // context: legion_origin_training_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_45.png[/img]As time passes, the conflict takes shape — what seemed to be a scouring of primitive tribes in both north and south has turned into a grinding conflict. This will be no quick war.\n\n Your conscience turns to your cohort — which has now grown to a reasonable number. Combat has shaped all of you, while you have been training in brief moments of respite, the training you have done is a shadow of what was done all those lifetimes ago. With this thought, you prepare the legion for intensive training."
-        es = ""
+        es = "[img]gfx/ui/events/event_45.png[/img]Con el paso del tiempo, el conflicto toma forma: lo que parecía una limpieza de tribus primitivas en el norte y en el sur se ha convertido en una guerra de desgaste. No será una guerra rápida.\n\n Tus pensamientos se vuelven hacia tu cohorte, que ya ha crecido hasta un número razonable. El combate los ha forjado a todos y, aunque han entrenado en breves momentos de respiro, ese entrenamiento es una sombra del que hacían hace tantas vidas. Con esa idea, preparas a la legión para un entrenamiento intensivo."
     }
     // context: legion_origin_training_event.create.m.Screens.push().Options.Text
     {
         en = "We'll be better prepared from now on."
-        es = ""
+        es = "A partir de ahora estaremos mejor preparados."
     }
     // FILE: scripts\events\events\legends\scenario\lone_wolf\legend_lonewolf_companion_berserker_event.nut
     // context: legend_lonewolf_companion_berserker_event.create.m.Title
@@ -87363,10 +87182,9 @@ local pairs = [
         es = "Descansar y marcharse."
     }
     // context: legend_lonewolf_companion_berserker_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_76.png[/img]{You wind your way through the sea of tents and huts to find a pile of corpses in the middle of what appears to be an area. The edges are clearly marked with large stones in an oval that is nearly twenty paces from the furthest edges. Two-dozen bodies burn on the the pyre in the middle of the area, some melted away while others have been added more recently.\n\n You follow the screaming to find a lone fighter — a barely dressed and heavily bleeding mountain of a northman who is in the process of ripping a necrosavant's head in two by parting its upper and lower jaw away with their bare hands like a scribe would part a large tome with a stiff spine. You cannot tell if the screaming is from the berserker or the bloodsucker which is now clawing for freedom to no avail.\n A crack is heard and the vampire falls to the ground with its lower jaw lolling free. It hits the snow the pale skin turns to ash like a book soaked in heavy rain. Two more of it's kind emerge from a longhouse, as you draw your weapon with a hurried breath they both disappear back into the storm.\n\n Of the two of you, the berserker is the first to speak. %SPEECH_ON%My name is %dude%, and what you see around me is the last of my people...%SPEECH_OFF% You cast a gaze around, anticipating more will emerge from the huts. But no survivors present themselves aside from the remains on the still-burning pyre. %SPEECH_ON%I am hungry for revenge, outlander. And I think you are too.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_76.png[/img]{Te abres paso entre el mar de tiendas y chozas hasta encontrar una pila de cadáveres en medio de lo que parece un ruedo. Sus bordes están claramente marcados con grandes piedras dispuestas en un óvalo de casi veinte pasos de extremo a extremo. Dos docenas de cuerpos arden en la pira del centro del ruedo; algunos ya se han consumido y otros los han añadido hace menos.\n\n Sigues los gritos hasta dar con una figura que lucha en solitario: una mole del norte, apenas vestida y sangrando a chorros, que está partiendo en dos la cabeza de un necrosavant, separándole la mandíbula superior de la inferior con las manos desnudas, como un escriba abriría un gran tomo de lomo rígido. No sabrías decir si los gritos salen de esa furia norteña o del chupasangres, que ahora se revuelve, sin éxito, para liberarse.\n Se oye un crujido y el vampiro cae al suelo con la mandíbula inferior colgando. Al tocar la nieve, su piel pálida se deshace en ceniza como un libro empapado por un aguacero. Dos más de su especie salen de una casa comunal y, mientras desenvainas el arma con la respiración agitada, ambos vuelven a desaparecer en la tormenta.\n\n De los dos, es la furia del norte quien habla primero. %SPEECH_ON%Me llamo %dude%, y lo que ves a mi alrededor es lo último que queda de mi pueblo...%SPEECH_OFF% Echas un vistazo alrededor, esperando que salgan más de las chozas. Pero no aparece ningún superviviente, aparte de los restos de la pira que aún arde. %SPEECH_ON%Tengo hambre de venganza. Y creo que tú también.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_76.png[/img]{You wind your way through the sea of tents and huts to find a pile of corpses in the middle of what appears to be an area. The edges are clearly marked with large stones in an oval that is nearly twenty paces from the furthest edges. Two-dozen bodies burn on the pyre in the middle of the area, some melted away while others have been added more recently.\n\n You follow the screaming to find a lone fighter — a barely dressed and heavily bleeding mountain of a northman who is in the process of ripping a necrosavant's head in two by parting its upper and lower jaw away with their bare hands like a scribe would part a large tome with a stiff spine. You cannot tell if the screaming is from the berserker or the bloodsucker which is now clawing for freedom to no avail.\n A crack is heard and the vampire falls to the ground with its lower jaw lolling free. It hits the snow the pale skin turns to ash like a book soaked in heavy rain. Two more of it's kind emerge from a longhouse, as you draw your weapon with a hurried breath they both disappear back into the storm.\n\n Of the two of you, the berserker is the first to speak. %SPEECH_ON%My name is %dude%, and what you see around me is the last of my people...%SPEECH_OFF% You cast a gaze around, anticipating more will emerge from the huts. But no survivors present themselves aside from the remains on the still-burning pyre. %SPEECH_ON%I am hungry for revenge, outlander. And I think you are too.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_76.png[/img]{Te abres paso entre el mar de tiendas y chozas hasta encontrar una pila de cadáveres en medio de lo que parece un ruedo. Sus bordes están claramente marcados con grandes piedras dispuestas en un óvalo de casi veinte pasos de extremo a extremo. Dos docenas de cuerpos arden en la pira del centro del ruedo; algunos ya se han consumido y otros los han añadido hace menos.\n\n Sigues los gritos hasta dar con una figura que lucha en solitario: una mole del norte, apenas vestida y sangrando a chorros, que está partiendo en dos la cabeza de un necrosavant, separándole la mandíbula superior de la inferior con las manos desnudas, como un escriba abriría un gran tomo de lomo rígido. No sabrías decir si los gritos salen de esa furia norteña o del chupasangres, que ahora se revuelve, sin éxito, para liberarse.\n Se oye un crujido y el vampiro cae al suelo con la mandíbula inferior colgando. Al tocar la nieve, su piel pálida se deshace en ceniza como un libro empapado por un aguacero. Dos más de su especie salen de una casa comunal y, mientras desenvainas el arma con la respiración agitada, ambos vuelven a desaparecer en la tormenta.\n\n De los dos, es la furia del norte quien habla primero. %SPEECH_ON%Me llamo %dude%, y lo que ves a mi alrededor es lo último que queda de mi pueblo...%SPEECH_OFF% Echas un vistazo alrededor, esperando que salgan más de las chozas. Pero no aparece ningún superviviente, aparte de los restos de la pira que aún arde. %SPEECH_ON%Tengo hambre de venganza. Y creo que tú también.%SPEECH_OFF%}"
     }
     // context: legend_lonewolf_companion_berserker_event.create.m.Screens.push().Text
     {
@@ -87582,10 +87400,9 @@ local pairs = [
         es = "{Luchar en primera línea nunca es fácil. | Al menos aguantas unos cuantos golpes. | Lo de verdad será muy distinto.}"
     }
     // context: legend_lonewolf_companion_melee_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_76.png[/img]%recruit% shrugs. %SPEECH_ON%Truth be told, I'm new to all of this. My old master died a few months ago and {he | she} left everything to me — I've been lookin' to fill their boots but so far i/'m struggling to keep up with all the tournaments and areas.%SPEECH_OFF%" es="[img]gfx/ui/events/event_76.png[/img]%recruit% se encoge de hombros. %SPEECH_ON%A decir verdad, todo esto es nuevo para mí. {Mi maestro | Mi maestra} murió hace unos meses y me lo dejó todo; he intentado ocupar su lugar, pero de momento me cuesta seguir el ritmo de tantos torneos y arenas.%SPEECH_OFF%"
     {
         en = "[img]gfx/ui/events/event_76.png[/img]%recruit% shrugs. %SPEECH_ON%Truth be told, I'm new to all of this. My old master died a few months ago and {he | she} left everything to me — I've been lookin' to fill their boots but so far i'm struggling to keep up with all the tournaments and areas.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_76.png[/img]%recruit% se encoge de hombros. %SPEECH_ON%A decir verdad, todo esto es nuevo para mí. {Mi maestro | Mi maestra} murió hace unos meses y me lo dejó todo; he intentado ocupar su lugar, pero de momento me cuesta seguir el ritmo de tantos torneos y arenas.%SPEECH_OFF%"
     }
     // context: legend_lonewolf_companion_melee_event.create.m.Screens.push().Text
     {
@@ -87663,96 +87480,96 @@ local pairs = [
     // context: legend_anatomist_studies_puppet_event.create.m.Title
     {
         en = "Too Curious..."
-        es = ""
+        es = "Demasiada curiosidad..."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_05.png[/img]As you check in on your supplies, you overhear a commotion — someone is arguing loudly but receiving no response. Fearing the worst, you hurry to investigate and find %anatomist% and %puppet% in a one-sided standoff. The anatomist is circling the thrall with great interest, making notes within notes to a small stained ledger. %puppet% seems completely unamused, lolling %their_puppet% jaw and only briefly tracking %their_puppet% observer when %they_anatomist% moves slightly too fast and comes across more as prey.%SPEECH_ON%Can you PLEASE just stay still? If only for a moment!?%SPEECH_OFF%%They_anatomist% frustratingly turns and circles counter-clockwise, stopping to see you.%SPEECH_ON%I have never been able to get this close to something like this before! At least not... well...%SPEECH_OFF%You get the strong impression a request is about to follow.%SPEECH_ON%I just need to do a little examination. Just something very small to prove a theory of mine.%SPEECH_OFF%%They_anatomist% subsequently trails off. Another thought has crossed %their_anatomist% mind. %Their_anatomist% eyes light up as %puppet% tracks a bird.%SPEECH_ON%You could let me... you know... 'examine' it further. It won't survive of course — but it is already dead, no?%SPEECH_OFF% "
-        es = ""
+        es = "[img]gfx/ui/events/event_05.png[/img]Mientras revisas las provisiones, oyes un alboroto: alguien discute a voces pero no recibe respuesta. Temiéndote lo peor, te apresuras a ver qué pasa y encuentras a %anatomist% y a %puppet% en un enfrentamiento de una sola parte. %Art_anatomist% anatomista da vueltas alrededor del siervo con gran interés, apuntando notas dentro de notas en un pequeño cuaderno manchado. %puppet% no parece nada divertid%o_puppet%: deja colgar la mandíbula y apenas sigue un instante con la mirada a %art_anatomist% anatomista cuando se mueve demasiado rápido y parece más una presa.%SPEECH_ON%¿Puedes, POR FAVOR, quedarte quiet%o_puppet%? ¡¿Aunque sea un momento?!%SPEECH_OFF%Frustrad%o_anatomist%, da media vuelta y rodea al siervo en sentido contrario a las agujas del reloj, hasta que se detiene al verte.%SPEECH_ON%¡Nunca había podido acercarme tanto a algo así! Al menos no... bueno...%SPEECH_OFF%Tienes la clara impresión de que está a punto de llegar una petición.%SPEECH_ON%Solo necesito hacer un pequeño examen. Algo muy pequeño para demostrar una teoría mía.%SPEECH_OFF%Luego se le va apagando la voz. Se le ha ocurrido otra cosa. Se le iluminan los ojos mientras %puppet% sigue a un pájaro con la mirada.%SPEECH_ON%Podrías dejarme... ya sabes... «examinarlo» más a fondo. No sobrevivirá, claro, pero ya está muerto, ¿no?%SPEECH_OFF% "
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "You can look, but best not touch."
-        es = ""
+        es = "Puedes mirar, pero mejor no toques."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "I'm not sacrificing a thrall. Go ahead and touch but don't blame me if you get hurt."
-        es = ""
+        es = "No voy a sacrificar a un siervo. Adelante, toca, pero no me culpes si te haces daño."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Do whatever you want with it. Kill it — take it apart."
-        es = ""
+        es = "Haz lo que quieras con él. Mátalo, despiézalo."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_63.png[/img]Dejected, %anatomist% brings to bear a second, larger, heavier book. Pulling up a chair, %they_anatomist% makes great pains in sketching out the form of %puppet%, including noting down pre and post damage to their condition. The frenzied scribbling lasts an hour and %anatomist% never gets within a few feet of %puppet%. %They_anatomist% ends %their_anatomist% frenzied state with numerous angry question marks over some of their larger notes. %SPEECH_ON%That'll have to do.%SPEECH_OFF%"
-        es = ""
+        es = "[img]gfx/ui/events/event_63.png[/img]Desanimad%o_anatomist%, %anatomist% saca un segundo libro, más grande y más pesado. Acerca una silla y se esmera en dibujar la figura de %puppet%, anotando incluso su estado antes y después de los daños. El garabateo frenético dura una hora y %anatomist% nunca se acerca a menos de unos pies de %puppet%. Termina su frenesí con numerosos signos de interrogación furiosos sobre algunas de sus notas más largas. %SPEECH_ON%Tendrá que bastar.%SPEECH_OFF%"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Curiosity sated."
-        es = ""
+        es = "Curiosidad saciada."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.extend().::Legends.EventList.changeMood()
     {
         en = "Studied a living cadaver"
-        es = ""
+        es = "Estudió un cadáver viviente"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_19.png[/img]%anatomist% begins at once — clearly well prepared for this situation. %They_anatomist% begins with poking and prodding %puppet% with a cane. Methodically testing the reaction times and effects of the stick on the cadaver. Nothing much happens as the corpse simply daydreams the punishment away.\n\nA new tool comes out, this one with a pronounced point. The anatomist stabs into the shoulder of %puppet%, provoking a mild response but nothing more. Suddenly, something catches %their_anatomist% eye between changing tools. Something you didn't notice. %They_anatomist% moves towards %puppet% and casts an eye down %their_puppet% lolling jaw. %SPEECH_ON%I think... I think I see something!%SPEECH_OFF% Before you can intercede, %anatomist% sticks a finger down the throat of %puppet%. Suddenly there is screaming. Blood — with a slow, gentle crunching sound from %puppet%.\n%anatomist% quickly bandages %their_anatomist% finger and douses it with a foul smelling liquid. But between gasps and gritted curses quickly commits what %they_anatomist% saw to parchment."
-        es = ""
+        es = "[img]gfx/ui/events/event_19.png[/img]%anatomist% empieza de inmediato, a todas luces bien preparad%o_anatomist% para esta situación. Comienza pinchando y hurgando a %puppet% con un bastón, comprobando con método los tiempos de reacción y los efectos del palo sobre el cadáver. No pasa gran cosa: el cuerpo se limita a dejar pasar el castigo como quien sueña despierto.\n\nSale una herramienta nueva, esta con una punta bien marcada. %Art_anatomist% anatomista se la clava en el hombro a %puppet% y provoca una reacción leve, pero nada más. De pronto, entre un cambio de herramienta y otro, algo le llama la atención. Algo que tú no habías notado. Se acerca a %puppet% y echa un vistazo dentro de su mandíbula colgante. %SPEECH_ON%Creo... ¡creo que veo algo!%SPEECH_OFF% Antes de que puedas intervenir, %anatomist% le mete un dedo por la garganta a %puppet%. De pronto, hay gritos. Sangre, y un crujido lento y suave que sale de %puppet%.\n%anatomist% se venda el dedo a toda prisa y lo empapa con un líquido maloliente. Aun así, entre jadeos y maldiciones entre dientes, se apresura a plasmar en un pergamino lo que ha visto."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Have you had enough now?"
-        es = ""
+        es = "¿Ya has tenido suficiente?"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.extend().::Legends.EventList.changeMood()
     {
         en = "Lost a finger in search of knowledge"
-        es = ""
+        es = "Perdió un dedo en busca de conocimiento"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_15.png[/img]%anatomist% begins at once — clearly well prepared for this situation. %They_anatomist% begins with poking and prodding %puppet% with a cane. Methodically testing the reaction times and effects of the stick on the cadaver. Nothing much happens as the corpse simply daydreams the punishment away.\n\nA new tool comes out, this one with a pronounced point. The anatomist stabs into the shoulder of %puppet%, provoking a mild response but nothing more. Suddenly, something catches %their_anatomist% eye between changing tools. Something you didn't notice. %They_anatomist% moves towards %puppet% and casts an eye down %their_puppet% lolling jaw. %SPEECH_ON%I think... I think I see something!%SPEECH_OFF% Before you can intercede, %anatomist% sticks a finger down the throat of %puppet%. Initially, the puppet seems to resist, but eventually calms down and stares in response with pallid eyes. The anatomist withdraws %their_anatomist% fingers, producing a black mucus dripping from the ends. %They_anatomist% quickly bottles the substance and keenly observes it outside under the sun. %They_anatomist% stays transfixed as a cat by a bird — occasionally tapping the vial for any reaction and making frantic, yet methodical notes."
-        es = ""
+        es = "[img]gfx/ui/events/event_15.png[/img]%anatomist% empieza de inmediato, a todas luces bien preparad%o_anatomist% para esta situación. Comienza pinchando y hurgando a %puppet% con un bastón, comprobando con método los tiempos de reacción y los efectos del palo sobre el cadáver. No pasa gran cosa: el cuerpo se limita a dejar pasar el castigo como quien sueña despierto.\n\nSale una herramienta nueva, esta con una punta bien marcada. %Art_anatomist% anatomista se la clava en el hombro a %puppet% y provoca una reacción leve, pero nada más. De pronto, entre un cambio de herramienta y otro, algo le llama la atención. Algo que tú no habías notado. Se acerca a %puppet% y echa un vistazo dentro de su mandíbula colgante. %SPEECH_ON%Creo... ¡creo que veo algo!%SPEECH_OFF% Antes de que puedas intervenir, %anatomist% le mete un dedo por la garganta a %puppet%. Al principio, la marioneta parece resistirse, pero acaba calmándose y responde con una mirada fija de ojos pálidos. %Art_anatomist% anatomista retira los dedos, de cuyas puntas gotea una mucosidad negra. Embotella enseguida la sustancia y sale a observarla con atención bajo el sol. Se queda absort%o_anatomist% como un gato ante un pájaro, dando de vez en cuando golpecitos al frasco por si reacciona y tomando notas frenéticas pero metódicas."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "That's enough for one day."
-        es = ""
+        es = "Ya basta por hoy."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.extend().::Legends.EventList.changeMood()
     {
         en = "Performed a study on the living dead"
-        es = ""
+        es = "Hizo un estudio sobre los muertos vivientes"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_63.png[/img]%anatomist%, with a sudden spring in their step, unfurls an array of tools of unclear purpose - be it medical or torture. %They_anatomist% retreat to %their_anatomist% tent, only to emerge with thin gloves, a face covering and what you can only surmise as a butcher's apron. %They_anatomist% finds a spare table and sets out an open air surgery in the middle of the camp. The rest of %companyname% originally pays no notice, but keeps a curious eye on the excitement. You order %puppet% to shed it's armour and climb onto the table. To no surprise %anatomist% does not make any effort to put the creature out of it's misery for what comes next.\n\n%anatomist% starts at the legs, mumbling to %themselves_anatomist% as %their_anatomist% carpenter's saw bites into the dead flesh. %SPEECH_ON%...and here, the damage from the weight of the armour is starting to show. The amount of weight needed to hold itself up and all that metal has caused the bone to come under tremendous stress...%SPEECH_OFF%%randombrother% passes by, and is pulled into observing what is going on with a morbid curiosity. The surgeon does not pause. %SPEECH_ON%...over here — a similar story in the upper arms. In some places broken but still functional enough to swing or grab...%SPEECH_OFF%%anatomist% hands a part of %puppet%, who is calmly observing %their_puppet% own vivisection, to the now growing crowd, who are nodding along.%SPEECH_ON%...and now...%SPEECH_OFF%The anatomist stops in %their_anatomist% tracks as %they_anatomist% cuts open the chest. To you, all you see is a putrid mass of decayed organs in a slurry or jellied state. But to the trained eye, something seems amiss here. The silence is broken by a cleaver hacking violently at the neck of %puppet%, who offers no resistance aside from a gurgle. %anatomist% severs the head on the third swing, which curiously refuses to die. After inspecting the still-living head as a washerwoman would a melon, the anatomist scoops out a black mucus from inside the throat from the wrong end. In doing this, the head spasms and falls silent. As %they_anatomist% commit some notes, you see quite a crowd has formed, all of which seem to be visually dissecting the remains on the table."
-        es = ""
+        es = "[img]gfx/ui/events/event_63.png[/img]Con un repentino brío en el paso, %anatomist% despliega un surtido de herramientas de propósito incierto, ya sea médico o de tortura. Se retira a su tienda y sale con unos guantes finos, algo que le cubre la cara y lo que solo puedes suponer que es un delantal de carnicero. Encuentra una mesa libre y monta un quirófano al aire libre en medio del campamento. Al principio, el resto de %companyname% no le presta atención, pero no pierde de vista tanto alboroto. Ordenas a %puppet% que se quite la armadura y se suba a la mesa. Como era de esperar, %anatomist% no hace ningún esfuerzo por ahorrarle a la criatura el sufrimiento de lo que viene a continuación.\n\n%anatomist% empieza por las piernas, murmurando para sí mientras su sierra de carpintero muerde la carne muerta. %SPEECH_ON%...y aquí empieza a notarse el daño del peso de la armadura. El peso que hace falta sostener, el del propio cuerpo y el de todo ese metal, ha sometido el hueso a una tensión tremenda...%SPEECH_OFF%%randombrother% pasa por allí y se queda mirando lo que ocurre con una curiosidad morbosa. %Art_anatomist% cirujan%o_anatomist% no se detiene. %SPEECH_ON%...por aquí, algo parecido en la parte superior de los brazos. Rotos en algunos puntos, pero aún lo bastante funcionales para blandir o agarrar...%SPEECH_OFF%%anatomist% le pasa una parte de %puppet%, que observa con calma su propia vivisección, a la multitud cada vez mayor, que asiente a cada explicación.%SPEECH_ON%...y ahora...%SPEECH_OFF%%Art_anatomist% anatomista se detiene en seco al abrir el pecho. Tú solo ves una masa pútrida de órganos descompuestos, entre papilla y gelatina. Pero a un ojo entrenado, algo no cuadra. Rompe el silencio una cuchilla de carnicero que golpea con violencia el cuello de %puppet%, que no opone más resistencia que un gorgoteo. %anatomist% le cercena la cabeza al tercer tajo, y la cabeza, curiosamente, se niega a morir. Tras examinar la cabeza aún viva como una lavandera examinaría un melón, %art_anatomist% anatomista extrae una mucosidad negra del interior de la garganta, por el extremo equivocado. Al hacerlo, la cabeza sufre un espasmo y se queda en silencio. Mientras toma unas notas, ves que se ha formado una buena multitud, y todos parecen estar diseccionando con la mirada los restos de la mesa."
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.extend().::Legends.EventList.changeMood()
     {
         en = "Vivisected and thoroughly studied the living dead"
-        es = ""
+        es = "Practicó la vivisección a los muertos vivientes y los estudió a fondo"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.extend().text
     {
         // text = bro.getName() + " no longer fears undead"
         mode = "pattern"
-        en = "<bro.getName()> no longer fears undead"
-        es = ""
+        en = "<name:str> no longer fears undead"
+        es = "<name> ya no teme a los no muertos"
     }
     // context: legend_anatomist_studies_puppet_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Puppet.getName() + " [color=%negative%]has been dismembered and met %their% final death.[/color]"
         mode = "pattern"
-        en = "<_event.m.Puppet.getName()> [color=%negative%]has been dismembered and met %their% final death.[/color]"
-        es = ""
+        en = "<name:str> [color=%negative%]has been dismembered and met %their% final death.[/color]"
+        es = "<name> [color=%negative%]ha encontrado su muerte definitiva tras el desmembramiento.[/color]"
     }
     // FILE: scripts\events\events\legends\scenario\necromancers\legend_cabal_puppet_event.nut
     // context: legend_cabal_puppet_event.create.m.Title
@@ -87779,247 +87596,235 @@ local pairs = [
     // context: legend_cultist_converts_to_puppet_event.create.m.Title
     {
         en = "A Higher Purpose"
-        es = ""
+        es = "Un propósito superior"
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_03.png[/img]The day is, by sellsword standards, quiet. However, the entrance of %cultist% seeks to jeopardise that calm with new ramblings and portents of doom.%SPEECH_ON%I have been in your service for days! WHY WILL YOU NOT LET ME ASCEND!?%SPEECH_OFF% The words roll around in your head for a moment — but you still don't quite get the meaning. You get the impression if you keep nodding along something will come of it. %SPEECH_ON%There MUST be a sacrifice. There is ALWAYS a sacrifice. There HASN'T been a sacrifice! I ask you take me, make me you you raise so I cna serve both you and him...%SPEECH_OFF%There it is. There is always a request. There is always questions around saving a loved one from death or curing ailments using dark magic. This, however, is a very unusual request. But not one that couldn't be granted..."
-        es = ""
+        es = "[img]gfx/ui/events/event_03.png[/img]El día está tranquilo, para lo que se estila entre mercenarios. Sin embargo, la llegada de %cultist% amenaza esa calma con nuevos desvaríos y augurios funestos.%SPEECH_ON%¡Llevo días a tu servicio! ¡¿POR QUÉ NO ME DEJAS ASCENDER?!%SPEECH_OFF% Las palabras te dan vueltas en la cabeza un momento, pero sigues sin captar del todo el sentido. Te da la impresión de que, si sigues asintiendo, algo saldrá de ahí. %SPEECH_ON%TIENE que haber un sacrificio. SIEMPRE hay un sacrificio. ¡Y NO ha habido ningún sacrificio! Te pido que me tomes, que me alces como alzas a los otros, para que pueda servirte a ti y a él...%SPEECH_OFF%Ahí está. Siempre hay una petición. Siempre hay preguntas sobre salvar de la muerte a un ser querido o curar males con magia oscura. Esta, sin embargo, es una petición muy poco común. Pero no una que no pueda concederse..."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Grant the wish."
-        es = ""
+        es = "Concede el deseo."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Decline the wish."
-        es = ""
+        es = "Rechaza el deseo."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_140.png[/img]%cultist% is overjoyed — So overjoyed in fact that they take a knife from a table and cut their own throat open. \n\nAs they lay there. Bleeding. Dead. A thought crosses your mind. You have usually settled for scraps and corpses in much worse states than this. If you acted now and raised %cultist%, there is a strong potential that they would become thing much stronger than what you normally find. You have sold yourself on the idea. Even if it was after the fact that the affected party made the final commitment to do so. \nA ritual is prepared, and a new puppet is remade. The blood still seeping from the wound. The newly raised looks at you with lifeless eyes, you gaze into them and see something remains of %cultist% in this new vessel.\n Are they happy? Do they have the answers they dedicated their life to? It is hard to judge these things beyond the veil. \n\nYou think you hear them murmur something, but brush it aside as nothing more than the wind."
-        es = ""
+        es = "[img]gfx/ui/events/event_140.png[/img]%cultist% rebosa de alegría. Tanta, de hecho, que toma un cuchillo de una mesa y se abre la garganta. \n\nYace ahí. Sangrando. Sin vida. Se te pasa una idea por la cabeza. Normalmente te conformas con despojos y cadáveres en un estado mucho peor que este. Si actuaras ahora y alzaras a %cultist%, es muy posible que se convirtiera en algo mucho más fuerte de lo que sueles encontrar. Ya te has convencido de la idea. Aunque haya sido después de que la parte afectada diera el paso definitivo. \nSe prepara un ritual y se rehace una nueva marioneta. La sangre aún mana de la herida. La nueva marioneta te mira con ojos sin vida; le sostienes la mirada y ves que algo de %cultist% permanece en este nuevo recipiente.\n ¿Será feliz? ¿Tendrá las respuestas a las que dedicó su vida? Es difícil juzgar estas cosas más allá del velo. \n\nTe parece oír que murmura algo, pero lo descartas como nada más que el viento."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "This has to be a first..."
-        es = ""
+        es = "Esto no se había visto nunca..."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().start._event.m.Cultist.getBackground().m.RawDescription
     {
         en = "%name% was, or perhaps still somewhat is, a cultist of Davkul — but now serves a different master. You wonder if they have any regrets behind those lifeless, pallid eyes..."
-        es = ""
+        es = "%name% fue, o quizá aún es en parte, cultista de Davkul, pero ahora sirve a otro amo. Te preguntas si guardará algún arrepentimiento tras esos ojos pálidos y sin vida..."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Cultist.getName() + " [color=" + ::Const.UI.Color.NegativeEventValue + "]has been reborn.[/color]"
         mode = "pattern"
-        en = "<_event.m.Cultist.getName()> [color=<::Const.UI.Color.NegativeEventValue>]has been reborn.[/color]"
-        es = ""
+        en = "<name:str> [color=<c:str>]has been reborn.[/color]"
+        es = "<name> [color=<c>]ha renacido.[/color]"
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().start.List.push().text
     {
         // text = "[color=" + ::Const.UI.Color.PositiveEventValue + "]Your sacrifice has some supernatural strength![/color]"
         mode = "pattern"
-        en = "[color=<::Const.UI.Color.PositiveEventValue>]Your sacrifice has some supernatural strength![/color]"
-        es = ""
+        en = "[color=<c:str>]Your sacrifice has some supernatural strength![/color]"
+        es = "[color=<c>]¡Tu sacrificio tiene cierta fuerza sobrenatural![/color]"
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]The proposal is too strange for you to consider, plus %cultist% does good work for %companyname% and the ritual would be dangerous. They remain disgruntled, but this will pass."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]La propuesta es demasiado extraña como para planteártela; además, %cultist% hace un buen trabajo para %companyname% y el ritual sería peligroso. Sigue de mal humor, pero ya se le pasará."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().Options.Text
     {
         en = "Let's go."
-        es = ""
+        es = "Vamos."
     }
     // context: legend_cultist_converts_to_puppet_event.create.m.Screens.push().start.List.push().::Legends.EventList.changeMood()
     {
         en = "Was rejected from ascending"
-        es = ""
+        es = "Se le negó la ascensión"
     }
     // FILE: scripts\events\events\legends\scenario\necromancers\legend_necro_vs_witchhunters_event.nut
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_07.png[/img]While on the road, you pass by a caravan. They gawk as the caravan guards ready their weapons for impending attack, but seem rather surprised as you pass on by with little more than a prying gaze. Some time later, you are much less lucky — %companyname% finds themselves blocked on the road by several mercenaries and some rather interesting hooded figures. A younger man approaches, leveling a finger of scrutiny at the company. %SPEECH_ON%YOU THERE! WITCH!%SPEECH_OFF% The hooded figures ready their crossbows, some stuff cloth into their ears and another older man douses the tips of his bolts in a jar of liquid.%SPEECH_ON%YOUR TIME HERE IS UP, SURRENDER AND YOU MAY FIND MERCY%SPEECH_OFF% The rest of the cohort seems more reserved. A grizzled rotund man sporting a missing hand and full plate seems disinterested until the younger witch hunter shoots him a fiery look, to which he begrudgingly raises his good hand for the rest of mercenaries, a parity of leather and metal in comparison, to make ready. \n\nInstead of drawing his weapon, he reaches into a pack and resumes eating an apple as a spectator."
-        es = ""
+        es = "[img]gfx/ui/events/event_07.png[/img]Por el camino, te cruzas con una caravana. Sus integrantes se quedan mirando boquiabiertos mientras los guardias preparan las armas ante un ataque inminente, pero parecen bastante sorprendidos cuando sigues de largo sin más que una mirada curiosa. Algo más tarde, tienes mucha menos suerte: varios mercenarios y unas figuras encapuchadas bastante llamativas le cortan el camino a %companyname%. Se acerca un hombre más joven, que señala a la compañía con un dedo acusador. %SPEECH_ON%¡EH, TÚ! ¡NIGROMANTE!%SPEECH_OFF% Las figuras encapuchadas preparan sus ballestas; algunas se meten trapos en los oídos y otro hombre, mayor, empapa las puntas de sus virotes en un tarro de líquido.%SPEECH_ON%¡SE TE ACABÓ EL TIEMPO! ¡RÍNDETE Y QUIZÁ HALLES PIEDAD!%SPEECH_OFF% El resto de la cuadrilla parece más comedido. Un hombre orondo y curtido, al que le falta una mano y que va con armadura de placas completa, parece desinteresado hasta que el cazador de brujas más joven le lanza una mirada encendida; a regañadientes, levanta la mano buena para que se preparen el resto de los mercenarios, una mezcla pareja de cuero y metal en comparación. \n\nEn lugar de desenvainar el arma, mete la mano en un morral y vuelve a comerse una manzana como un espectador más."
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Options.Text
     {
         en = "A fight it is!"
-        es = ""
+        es = "¡Pues habrá pelea!"
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Options.getResult
-    {
-        en = "Fight"
-        es = ""
-    }
+    // en = "Fight"  // identificador de pantalla que devuelve getResult, no se muestra
     // en = "Surely this isn't something that can't be solved with a fat purse of crowns?"
     // en base_es
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().start.Options.push().Text
     {
         en = "You know who it is you're threatening? %companyname%!"
-        es = ""
+        es = "¿Acaso sabes a quiénes estás amenazando? ¡A %companyname%!"
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().start.Options.push().getResult
-    {
-        en = "Intimidate"
-        es = ""
-    }
+    // en = "Intimidate"  // identificador de pantalla que devuelve getResult, no se muestra
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().start.Options.push().getResult
-    {
-        en = "Fight2"
-        es = ""
-    }
+    // en = "Fight2"  // identificador de pantalla que devuelve getResult, no se muestra
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_78.png[/img]The mercenaries, now with a clear signal of intent, respond by drawing up into a battle line as the witch hunters fall back behind them."
-        es = ""
+        es = "[img]gfx/ui/events/event_78.png[/img]Ahora que la intención está clara, los mercenarios responden formando en línea de batalla mientras los cazadores de brujas se repliegan tras ellos."
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_75.png[/img]The fat man tosses his apple and strides across the soon-to-be battlefield. The witchhunters get more anxious as the mercenaries become more ready to fight — edging closer to make up the distance between them and their commander slipping away. Stopping with a practiced halt, standing almost six foot tall and maybe half that lengthways, his armour is clean, but used. A crest adorns his shoulderplate of a noble house you can't quite place.%SPEECH_ON%I thought I recognised you. Witch. Mercenary. Whichever you prefer — I have seen some of your work and, just this once, I am willing to walk away. You have brought some honour to our work...%SPEECH_OFF%He looks %witch% up and down, and his tone shifts downwards.%SPEECH_ON%...origins.%SPEECH_OFF%With that, the captain of the mercenaries departs. He strides back to his mercenaries and speaks to a woman driving a cart, who whips the horses and turns around to leave. There is little confusion in the matter, some mercenaries jump onto the cart, while others take a brisk pace at each side of it. The retinue proceeds down the road and out of sight. \nThe witchhunters do not share the same level of cohesion — they shout and yell at the departing mercenaries. Now quickly realising you have not done the same, and their hired help just abandoned them on this very quiet road..."
-        es = ""
+        es = "[img]gfx/ui/events/event_75.png[/img]El gordo tira la manzana y cruza a grandes zancadas el que pronto será el campo de batalla. Los cazadores de brujas se ponen más nerviosos a medida que los mercenarios se aprestan para luchar, y se acercan poco a poco para acortar la distancia con su comandante, que se les aleja. Se detiene en seco con soltura de veterano; mide casi seis pies de alto y quizá la mitad de ancho, y su armadura está limpia, pero gastada. En la hombrera luce el blasón de una casa noble que no logras ubicar.%SPEECH_ON%Ya me parecía que te conocía. Nigromante. Espada de alquiler. Como prefieras. He visto parte de tu trabajo y, solo por esta vez, estoy dispuesto a marcharme. Has traído algo de honra a nuestro oficio...%SPEECH_OFF%Mira a %witch% de arriba abajo y su tono se ensombrece.%SPEECH_ON%...y a sus orígenes.%SPEECH_OFF%Dicho esto, el capitán de los mercenarios se marcha. Vuelve a grandes zancadas con sus mercenarios y habla con una mujer que conduce un carro, que fustiga a los caballos y da la vuelta para irse. No hay mucha confusión: algunos mercenarios saltan al carro y otros caminan a paso vivo a cada lado. El séquito sigue camino abajo hasta perderse de vista. \nLos cazadores de brujas no comparten el mismo grado de cohesión: gritan y vociferan a los mercenarios que se van. Enseguida se dan cuenta de que tú no has hecho lo mismo, y de que la ayuda que contrataron acaba de abandonarlos en este camino tan tranquilo..."
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_75.png[/img]There is an interlude after the name is shouted across the battlefield. The mercenaries whisper behind their shields as their hounds bark murder. The captain remains unphased, but after a few moments pulls aside a witchhunter. The standoff happens for some time, but with little else said, both parties leave without incident. \n\nIt seems your cruel reputation, on this occasion, has preceded you."
-        es = ""
+        es = "[img]gfx/ui/events/event_75.png[/img]Tras gritar el nombre de un lado a otro del campo de batalla, se hace una pausa. Los mercenarios cuchichean tras sus escudos mientras sus perros ladran con ganas de matar. El capitán no se inmuta, pero al cabo de unos momentos se lleva aparte a un cazador de brujas. El tenso enfrentamiento se prolonga un rato, pero, sin que se diga mucho más, ambos bandos se marchan sin incidentes. \n\nParece que, esta vez, tu reputación de crueldad te ha precedido."
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Options.Text
     {
         en = "As it should!"
-        es = ""
+        es = "¡Como debe ser!"
     }
     // context: legend_necro_vs_witchhunters_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]Tossing a bag of crowns, then another — and another. The mercenaries muddle with interest. The captain signals a man to go out there, and they quickly retrieve your bags of crowns. The captain speaks with a witchhunter, the conversation is brief but results in the mercenary band departing. The witchhunters take their hounds and vigour with them as they slink into the gloom of the forest, bitterness in every step and action."
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]Lanzas una bolsa de coronas, luego otra, y otra más. Los mercenarios se arremolinan con interés. El capitán le hace una señal a uno de sus hombres para que salga, y este recoge enseguida tus bolsas de coronas. El capitán habla con un cazador de brujas; la conversación es breve, pero termina con la partida de la banda de mercenarios. Los cazadores de brujas se llevan sus perros y su ímpetu mientras se escabullen en la penumbra del bosque, con amargura en cada paso y cada gesto."
     }
     // en = "Phew."
     // en base_es
     // context: legend_necro_vs_witchhunters_event.onPrepareVariables._vars.push()
-    {
-        en = "witch"
-        es = ""
-    }
+    // en = "witch"  // nombre de variable de texto (%witch%), no se muestra
     // FILE: scripts\events\events\legends\scenario\necromancers\legends_necromancer_origins_grave_recruit_event.nut
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Title
     {
         en = "Near the mass grave..."
-        es = ""
+        es = "Cerca de la fosa común..."
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_132.png[/img]{While on the road, you notice a corpse face first in the dirt. After some time another appears. Then another — and another. The decaying human breadcrumbs culminate into a large battlefield boasting a hastily dug pit filled with corpses, presumably not the victor's... \n\n...if indeed there was one. \n\nCircling the site the battle appeared to be recent, some corpses are remarkably fresh in what appears to be a mix between an ambush, a counter ambush and a third party that was in the wrong place at the wrong time.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_132.png[/img]{Por el camino, ves un cadáver bocabajo en la tierra. Al rato aparece otro. Luego otro, y otro más. El rastro de migas humanas en descomposición desemboca en un gran campo de batalla con una fosa cavada a toda prisa y llena de cadáveres, presumiblemente no del vencedor... \n\n...si es que lo hubo. \n\nAl rodear el lugar, la batalla parece reciente: algunos cadáveres están notablemente frescos, en lo que parece una mezcla de emboscada, contraemboscada y un tercero que estaba en el lugar equivocado en el momento equivocado.}"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Options.Text
     {
         en = "Try to raise something."
-        es = ""
+        es = "Intenta alzar algo."
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Options.Text
     {
         en = "Loot the battlefield."
-        es = ""
+        es = "Saquea el campo de batalla."
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_29.png[/img]{Seeing opportunity, a ritual is performed — and you manage to pull a new recruit from the grip of death before they became a mindless thrall to another. You looked deep into them, and name them %joiner%.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_29.png[/img]{Viendo la oportunidad, se celebra un ritual y logras arrancar de las garras de la muerte una nueva incorporación antes de que quedara sometida a otro como un siervo sin mente. Escrutas su interior y le pones por nombre %joiner%.}"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Options.Text
     {
         en = "Time to dress you up nicely!"
-        es = ""
+        es = "¡Hora de vestirte como es debido!"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().start._event.m.Dude.getBackground().m.RawDescription
     {
         en = "You pulled this minion from a mass grave. You know little about who they once were — nor do you care."
-        es = ""
+        es = "Sacaste de una fosa común a esta criatura a tu servicio. Sabes poco de quién fue en vida, y tampoco te importa."
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().start.List.push().text
     {
         // text = "[color=" + ::Const.UI.Color.NegativeEventValue + "]Your reputation with everyone has decreased slightly[/color]"
         mode = "pattern"
-        en = "[color=<::Const.UI.Color.NegativeEventValue>]Your reputation with everyone has decreased slightly[/color]"
-        es = ""
+        en = "[color=<c:str>]Your reputation with everyone has decreased slightly[/color]"
+        es = "[color=<c>]Tu reputación con todos ha disminuido ligeramente[/color]"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().start.List.push().text
     {
         // text = "[color=" + ::Const.UI.Color.PositiveEventValue + "]Your reputation with the undead has increased slightly[/color]"
         mode = "pattern"
-        en = "[color=<::Const.UI.Color.PositiveEventValue>]Your reputation with the undead has increased slightly[/color]"
-        es = ""
+        en = "[color=<c:str>]Your reputation with the undead has increased slightly[/color]"
+        es = "[color=<c>]Tu reputación con los no muertos ha aumentado ligeramente[/color]"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().start.n.addPlayerRelation()
     {
         en = "Became a greater threat"
-        es = ""
+        es = "Se convirtió en una amenaza mayor"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().start.n.addPlayerRelation()
     {
         en = "You should not see this"
-        es = ""
+        es = "No deberías ver esto"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_22.png[/img]{You move on, but not without alleviating the dead of their worldly possessions...}"
-        es = ""
+        es = "[img]gfx/ui/events/event_22.png[/img]{Sigues adelante, no sin antes aliviar a los muertos de sus posesiones terrenales...}"
     }
     // context: legends_necromancer_origins_grave_recruit_event.create.m.Screens.push().Options.Text
     {
         en = "We shouldn't draw attention to ourselves."
-        es = ""
+        es = "No deberíamos llamar la atención."
     }
     // FILE: scripts\events\events\legends\scenario\necromancers\legends_necromancer_origins_resurrect_knight_event.nut
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Title
     {
         en = "A last stand..."
-        es = ""
+        es = "Una última resistencia..."
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_28.png[/img]{As you trapse through the woods, something catches your eye — a freshly fallen knight. It has no particular livery you would recognise, and lies in a crumpled mess between two trees. \nThis lone wolf now lies silent, but you sense a feeling coming from this corpse. A feeling that this would be a powerful minion indeed. \n\nHowever, the knight has been here for some time, and coaxing that vigor out of it would be very difficult. \n\nIn these woods it would be unwise to stay for long.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_28.png[/img]{Mientras avanzas a trancas por el bosque, algo te llama la atención: un caballero caído hace poco. No lleva ninguna librea que reconozcas y yace hecho un guiñapo entre dos árboles. \nEste lobo solitario yace ahora en silencio, pero percibes algo que emana del cadáver. La sensación de que sería un esbirro poderoso de verdad. \n\nSin embargo, el caballero lleva aquí un tiempo, y arrancarle ese vigor sería muy difícil. \n\nNo sería prudente quedarse mucho tiempo en este bosque.}"
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Options.Text
     {
         en = "Try to raise it."
-        es = ""
+        es = "Intenta alzarlo."
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Options.Text
     {
         en = "Leave it be."
-        es = ""
+        es = "Déjalo estar."
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_25.png[/img]{Taking every precaution you can, a ritual circle is formed and the process begins. Even in death, the knight fights you — attempting to twist away from your control. \n\nEventually, it's strength gives out and relents. It is now bound to itself once more, with much stronger energy than those currently with you.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_25.png[/img]{Tomando todas las precauciones posibles, se traza un círculo ritual y comienza el proceso. Incluso muerto, el caballero se te resiste e intenta zafarse de tu control. \n\nAl final, sus fuerzas flaquean y cede. Vuelve a estar ligado a sí mismo, con una energía mucho más poderosa que la de quienes te acompañan ahora.}"
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Options.Text
     {
         en = "You will serve nicely."
-        es = ""
+        es = "Me servirás bien."
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().start._event.m.Dude.getBackground().m.RawDescription
     {
         en = "This one, in normal circumstances, would be marked for greatness. That is — if they were not foolish enough to die in the first place."
-        es = ""
+        es = "En circunstancias normales, le aguardaría la grandeza. Eso, claro, si no hubiera cometido la necedad de morir."
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_25.png[/img]{Taking every precaution you can, a ritual circle is formed and the process begins. Even in death, the knight fights you — attempting to twist away from your control. \n\nEventually, your hold gives out, but not before you pull a fragment of itself back into the corpse. It is now bound to itself once more, but much duller than you hoped.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_25.png[/img]{Tomando todas las precauciones posibles, se traza un círculo ritual y comienza el proceso. Incluso muerto, el caballero se te resiste e intenta zafarse de tu control. \n\nAl final, tu dominio cede, pero no antes de que logres devolver al cadáver un fragmento de su ser. Vuelve a estar ligado a sí mismo, pero mucho más apagado de lo que esperabas.}"
     }
     // context: legends_necromancer_origins_resurrect_knight_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_04.png[/img]{You ignore the possibility, instead opting to turn out what remains in their mouldy knapsack.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Descartas la posibilidad y prefieres vaciar lo que queda en su mochila mohosa.}"
     }
     // FILE: scripts\events\events\legends\special\legends_retinue_brother_lost.nut
     // context: legends_retinue_brother_lost.create.m.Title
@@ -88055,10 +87860,9 @@ local pairs = [
         es = "Informe del campamento"
     }
     // context: camp_completed_event.create.m.Screens.push().Text
-    // antes: en="[img]gfx/ui/events/event_26.png[/img]Afer a well deserved rest, the company Sergeant hands you a report from the previous nights activites." es="[img]gfx/ui/events/event_26.png[/img]Tras un merecido descanso, quien ejerce de Sargento de la compañía te entrega un informe de las actividades de la noche anterior."
     {
         en = "[img]gfx/ui/events/event_26.png[/img]Afer a well deserved rest, the company Sergeant hands you a report from the camp's activities."
-        es = ""
+        es = "[img]gfx/ui/events/event_26.png[/img]Tras un merecido descanso, quien ejerce de Sargento de la compañía te entrega un informe de las actividades del campamento."
     }
     // context: camp_completed_event.create.m.Screens.push().Text
     {
@@ -88068,7 +87872,7 @@ local pairs = [
     // context: camp_completed_event.create.m.Screens.push().start.Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]Afer a well deserved rest, here's the report of your camping activities."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]Tras un merecido descanso, aquí tienes el informe de las actividades del campamento."
     }
     // context: camp_completed_event.create.m.Screens.push().start.Options.Text
     {
@@ -88084,17 +87888,17 @@ local pairs = [
     // context: legends_camp_attacked_event.create.m.Title
     {
         en = "We are under attack!"
-        es = ""
+        es = "¡Nos atacan!"
     }
     // context: legends_camp_attacked_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]The camp is under attack! As weapons are drawn and orders shouted, the Sergeant hands you a report of the camp's final activities before rushing to the battle line."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]¡Atacan el campamento! Mientras se desenvainan armas y se gritan órdenes, quien ejerce de Sargento te entrega un informe de las últimas actividades del campamento antes de correr a la línea de batalla."
     }
     // context: legends_camp_attacked_event.create.m.Screens.push().start.Text
     {
         en = "[img]gfx/ui/events/event_39.png[/img]The camp is under attack! Here is the report of your camping activities before you grab your gear and fight."
-        es = ""
+        es = "[img]gfx/ui/events/event_39.png[/img]¡Atacan el campamento! Aquí tienes el informe de las actividades del campamento antes de que agarres tu equipo y te lances a luchar."
     }
     // en = "To battle!"
     // en base_es
@@ -88204,26 +88008,13 @@ local pairs = [
     }
     // FILE: scripts\items\accessory\gloves\legend_named_glove.nut
     // context: legend_named_glove.createRandomName
-    {
-        // return this.getRandomCharacterName(::Const.Strings.KnightNames) + "\'s ";
-        mode = "pattern"
-        en = "<this.getRandomCharacterName(::Const.Strings.KnightNames)>'s "
-        es = ""
-    }
+    // en = "<this.getRandomCharacterName(::Const.Strings.KnightNames)>'s "  // prefijo que setName completa con la NameList; el nombre entero lo cubre el patrón del base <bowyer:str>'s <name:str>
     // context: legend_named_glove.createRandomName
-    {
-        // return this.getRandomCharacterName(::Const.Strings.BanditLeaderNames) + "\'s ";
-        mode = "pattern"
-        en = "<this.getRandomCharacterName(::Const.Strings.BanditLeaderNames)>'s "
-        es = ""
-    }
+    // en = "<this.getRandomCharacterName(::Const.Strings.BanditLeaderNames)>'s "  // prefijo que setName completa con la NameList; el nombre entero lo cubre el patrón del base <bowyer:str>'s <name:str>
     // context: legend_named_glove.onEquip.setName()
     // en = "<this.getArmor().getContainer().getActor().getName()>'s "  // igual que la 94 (onEquip, nombre del portador + NameList); lo cubre el patrón del base <bowyer:str>'s <name:str>
     // context: legend_named_glove.getTooltip.::Legends.Items.Named.HighlightNamedRoll[k].isRightTooltip()
-    {
-        en = "gloves"
-        es = ""
-    }
+    // en = "gloves"  // identificador interno que se pasa a isRightTooltip y se compara en items_named.nut, no se muestra
     // FILE: scripts\items\accessory\gloves\legend_spiked_gauntlets_item.nut
     // context: legend_spiked_gauntlets_item.create.m.Name
     {
@@ -88449,12 +88240,12 @@ local pairs = [
     // context: legend_redback_poison_item.create.m.Description
     {
         en = "A flask of redback spider poison."
-        es = ""
+        es = "Un frasco de veneno de araña de lomo rojo."
     }
     // context: legend_redback_poison_item.getTooltip.result.extend().text
     {
         en = "Can be used to coat your weapons and arrowtips in Redback Poison"
-        es = ""
+        es = "Puede usarse para cubrir tus armas y puntas de flecha con Veneno de lomo rojo"
     }
     // context: legend_redback_poison_item.setAmmo.m.Name
     {
@@ -88523,10 +88314,9 @@ local pairs = [
         es = "Este frasco contiene la sangre de un stollwurm, que otorga una fuerza y una fortaleza intensas. Al extenderse por todo el cuerpo, convierte tu piel en piedra durante un breve tiempo."
     }
     // context: legend_stollwurm_blood_flask_item.getTooltip.result.push().text
-    // antes: en="grants [color=%positive%]50%[/color] damage reduction, and immunity to stun, grab and knockback for three turns" es="otorga un [color=%positive%]50%[/color] de reducción de daño e inmunidad al aturdimiento, los agarres y los empujones durante tres turnos"
     {
         en = "Grants [color=%positive%]50%[/color] damage reduction, and immunity to stun, grab and knockback for three turns."
-        es = ""
+        es = "Otorga un [color=%positive%]50%[/color] de reducción de daño e inmunidad al aturdimiento, los agarres y los empujones durante tres turnos."
     }
     // context: legend_stollwurm_blood_flask_item.getTooltip.result.push().text
     {
@@ -88760,7 +88550,7 @@ local pairs = [
     // context: legend_armor_piercing_bolts.getTooltip.result.push().text
     {
         en = "Contains [color=%positive%]%_ammo%[/color] bolts"
-        es = ""
+        es = "Contiene [color=%positive%]%_ammo%[/color] virotes"
     }
     // FILE: scripts\items\ammo\legend_broad_head_arrows.nut
     // context: legend_broad_head_arrows.create.m.Name
@@ -88856,7 +88646,7 @@ local pairs = [
     // context: legend_large_armor_piercing_bolts.getTooltip.result.push().text
     {
         en = "[color=%negative%]%_stamina%[/color] fatigue"
-        es = ""
+        es = "[color=%negative%]%_stamina%[/color] de fatiga"
     }
     // FILE: scripts\items\ammo\legend_large_broad_head_arrows.nut
     // context: legend_large_broad_head_arrows.create.m.Name
@@ -89934,10 +89724,9 @@ local pairs = [
         es = "Manto de piel de lobo blanco"
     }
     // context: legend_armor_white_wolf_pelt_cloak.create.m.Description
-    // antes: en="A cloak swen from the cured pelts taken from white wolves, worn as a beast hunter's trophy. It looks terrifying when donned." es="Una capa cosida con pieles curtidas de lobos blancos, que se lleva como trofeo de cazador de bestias. Puesta, resulta aterradora."
     {
         en = "A cloak sewn from the cured pelts taken from white wolves, worn as a beast hunter's trophy. It looks terrifying when donned."
-        es = ""
+        es = "Una capa cosida con pieles curtidas de lobos blancos, que se lleva como trofeo de cazador de bestias. Puesta, resulta aterradora."
     }
     // context: legend_armor_white_wolf_pelt_cloak.create.m.Description
     {
@@ -90000,10 +89789,9 @@ local pairs = [
         es = "Incluye una capa elegante."
     }
     // context: legend_hexen_leader_cloak.getTooltip.result.push().text
-    // antes: en="Increases resolve by [color=%positive%]+10%[/color] and provides [color=%positive%]+40[/color] resolve at morale checks against fear, panic or mind control effects" es="Aumenta la Resolución en un [color=%positive%]+10%[/color] y otorga [color=%positive%]+40[/color] de Resolución en las pruebas de moral contra efectos de miedo, pánico o control mental"
     {
         en = "[color=%positive%]+40[/color] resolve for morale checks against fear, panic or mind control effects"
-        es = ""
+        es = "[color=%positive%]+40[/color] de Resolución en las pruebas de moral contra efectos de miedo, pánico o control mental"
     }
     // context: legend_hexen_leader_cloak.getTooltip.result.push().text
     {
@@ -90123,8 +89911,10 @@ local pairs = [
     {
         // NAME = uname + " on " + this.getName();
         mode = "pattern"
-        en = "<uname> on <this.getName()>"
-        es = ""
+        en = "<upgrade:str> on <armor:str>"
+        // Con :t a propósito, como el patrón del base <bowyer:str>'s <name:str>:
+        // " on " es muy genérico; si las piezas no traducen, la regla muere y el inglés queda intacto.
+        es = "<upgrade:t> sobre <armor:t>"
     }
     // context: legend_armor.makeName.NAME
     // en = "<this.getUpgrade(1).getName()> on <this.getName()>"  // cubierto por el patrón "<upgrade:str> on <armor:str>"
@@ -90141,8 +89931,8 @@ local pairs = [
     {
         // text = "Fatigue Weight Penalty: " + ::Legends.Text.addSignAndColorize(this.getStaminaModifier(), false)
         mode = "pattern"
-        en = "Fatigue Weight Penalty: <::Legends.Text.addSignAndColorize(this.getStaminaModifier(), false)>"
-        es = ""
+        en = "Fatigue Weight Penalty: <v:int_tag>"
+        es = "Penalización de Fatiga por peso: <v>"
     }
     // context: legend_armor.getTooltip.result.push().text.format()
     {
@@ -90164,12 +89954,7 @@ local pairs = [
         es = "Armadura: <armor>"
     }
     // context: legend_armor.getTooltip.result.push().text
-    {
-        // text = "Fatigue Weight Penalty: " + ::Legends.Text.addSignAndColorize(this.m.StaminaModifier, false)
-        mode = "pattern"
-        en = "Fatigue Weight Penalty: <::Legends.Text.addSignAndColorize(this.m.StaminaModifier, false)>"
-        es = ""
-    }
+    // en = "Fatigue Weight Penalty: <::Legends.Text.addSignAndColorize(this.m.StaminaModifier, false)>"  // cubierto por el patrón "Fatigue Weight Penalty: <v:int_tag>"
     // context: legend_armor.getTooltip.result.push().text
     {
         en = "Shift + Right-click to remove all layers."
@@ -90179,69 +89964,59 @@ local pairs = [
     {
         // text = ::Legends.Text.highlightForLightBackground("Currently equipped set:\n%_item%"),
         mode = "pattern"
-        en = "<::Legends.Text.highlightForLightBackground(Currently equipped set:\n%_item%)>"
-        es = ""
+        en = "<c:tag>Currently equipped set:\n%_item%[/color]"
+        es = "<c>Conjunto equipado actualmente:\n%_item%[/color]"
     }
     // context: legend_armor.getBaseCompareTooltip.result.push().text.::Legends.Text.highlightForLightBackground()
     {
         // text = ::Legends.Text.highlightForLightBackground("Currently equipped base armor:\n%_item%"),
         mode = "pattern"
-        en = "<::Legends.Text.highlightForLightBackground(Currently equipped base armor:\n%_item%)>"
-        es = ""
+        en = "<c:tag>Currently equipped base armor:\n%_item%[/color]"
+        es = "<c>Armadura base equipada actualmente:\n%_item%[/color]"
     }
     // context: legend_armor.getBaseCompareTooltip.result.push().text.format()
     // en = "(<this.m.ConditionMax/1.0*::Math.abs(this.m.StaminaModifier)> Armor per 1 Weight)"  // cubierto por el patrón "(<ratio:str> Armor per 1 Weight)"
     // context: legend_armor.applyCompareHints.itemText
     {
         en = "armor set"
-        es = ""
+        es = "este conjunto de armadura"
     }
     // context: legend_armor.applyCompareHints.itemText
     {
         en = "base armor layer"
-        es = ""
+        es = "esta capa base de armadura"
     }
     // context: legend_armor.applyCompareHints._tooltipList.push().text.::Legends.Text.highlightForLightBackground()
     {
         // text = ::Legends.Text.highlightForLightBackground("Changes if you equip this %itemText%:"),
         mode = "pattern"
-        en = "<::Legends.Text.highlightForLightBackground(Changes if you equip this %itemText%:)>"
-        es = ""
+        en = "<c:tag>Changes if you equip this %itemText%:[/color]"
+        es = "<c>Cambios si equipas %itemText%:[/color]"
     }
     // context: legend_armor.applyCompareHints._tooltipList.push().text
     {
         en = "%_diff% Armor (%_this_armor% vs %_compared_armor%)"
-        es = ""
+        es = "%_diff% de armadura (%_this_armor% frente a %_compared_armor%)"
     }
     // context: legend_armor.applyCompareHints._tooltipList.push().text
     {
         en = "%_diff% Fatigue Weight Penalty (%_this_weight% vs %_compared_weight%)"
-        es = ""
+        es = "%_diff% de penalización de Fatiga por peso (%_this_weight% frente a %_compared_weight%)"
     }
     // context: legend_armor.applyCompareHints._tooltipList.push().text
     {
         en = "%_diff% Armor per 1 Weight (%_this_efficiency% vs %_other_efficiency%)"
-        es = ""
+        es = "%_diff% de armadura por 1 de peso (%_this_efficiency% frente a %_other_efficiency%)"
     }
     // context: legend_armor.applyCompareHints._tooltipList.push().text
     {
         en = "No difference"
-        es = ""
+        es = "Sin diferencias"
     }
     // context: legend_armor.onDamageReceived.::Tactical.EventLog.logEx()
-    {
-        // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s " + this.makeName() + " is hit for [b]" + ::Math.floor(_damage) + "[/b] damage and has been destroyed!");
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.makeName()> is hit for [b]<::Math.floor(_damage)>[/b] damage and has been destroyed!"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.makeName()> is hit for [b]<::Math.floor(_damage)>[/b] damage and has been destroyed!"  // cubierto por el patrón del base "<actor:str_tag>'s <item:str> is hit for [b]<dmg:int>[/b] damage and has been destroyed!"
     // context: legend_armor.onDamageReceived.::Tactical.EventLog.logEx()
-    {
-        // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s " + this.makeName() + " is hit for [b]" + ::Math.floor(_damage) + "[/b] damage");
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.makeName()> is hit for [b]<::Math.floor(_damage)>[/b] damage"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.makeName()> is hit for [b]<::Math.floor(_damage)>[/b] damage"  // cubierto por el patrón del base "<actor:str_tag>'s <part:str> is hit for [b]<dmg:int>[/b] damage"
     // context: legend_armor.getTooltip.result.push().text
     {
         // text = "Weight: " + ::Legends.S.colorize("" + ::Legends.S.getSign(this.getStaminaModifier()) + this.Math.abs(this.getStaminaModifier()), this.getStaminaModifier())
@@ -90290,8 +90065,8 @@ local pairs = [
     {
         // text = ::Legends.Text.highlightForLightBackground("Currently equipped:\n%_item%"),
         mode = "pattern"
-        en = "<::Legends.Text.highlightForLightBackground(Currently equipped:\n%_item%)>"
-        es = ""
+        en = "<c:tag>Currently equipped:\n%_item%[/color]"
+        es = "<c>Equipado actualmente:\n%_item%[/color]"
     }
     // context: legend_armor_upgrade.updateAppearance.key
     // en = "Chain"  // clave interna de sprite de capa, no se muestra
@@ -90311,8 +90086,8 @@ local pairs = [
     {
         // text = ::Legends.Text.highlightForLightBackground("Changes if you equip this layer:")
         mode = "pattern"
-        en = "<::Legends.Text.highlightForLightBackground(Changes if you equip this layer:)>"
-        es = ""
+        en = "<c:tag>Changes if you equip this layer:[/color]"
+        es = "<c>Cambios si equipas esta capa:[/color]"
     }
     // context: legend_armor_upgrade.getTooltip.result.push().text
     {
@@ -90353,12 +90128,7 @@ local pairs = [
     }
     // FILE: scripts\items\legend_armor\legend_cloth_named.nut
     // context: legend_cloth_named.onEquip.setName()
-    {
-        // this.setName(this.getContainer().getActor().getName() + "\'s ");
-        mode = "pattern"
-        en = "<this.getContainer().getActor().getName()>'s "
-        es = ""
-    }
+    // en = "<this.getContainer().getActor().getName()>'s "  // prefijo que setName completa con la NameList; el nombre entero lo cubre el patrón del base <bowyer:str>'s <name:str>
     // FILE: scripts\items\legend_armor\legendary\legend_armor_mountain_named.nut
     // context: legend_armor_mountain_named.create.m.Description
     {
@@ -90768,7 +90538,7 @@ local pairs = [
     // context: legend_helmet_demon_alp_helmet.create.m.ArmorDescription
     {
         en = "Includes a terrifying helm."
-        es = ""
+        es = "Incluye un yelmo aterrador."
     }
     // FILE: scripts\items\legend_helmets\helm\legend_helmet_mountain_helmet.nut
     // context: legend_helmet_mountain_helmet.create.m.Name
@@ -90808,19 +90578,9 @@ local pairs = [
     // en = "Vision <vision:val_tag>"
     // en base_es
     // context: legend_helmet.onDamageReceived.::Tactical.EventLog.logEx()
-    {
-        // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s " + this.getName() + " is hit for [b]" + ::Math.floor(_damage) + "[/b] damage and has been destroyed!");
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.getName()> is hit for [b]<::Math.floor(_damage)>[/b] damage and has been destroyed!"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.getName()> is hit for [b]<::Math.floor(_damage)>[/b] damage and has been destroyed!"  // cubierto por el patrón del base "<actor:str_tag>'s <item:str> is hit for [b]<dmg:int>[/b] damage and has been destroyed!"
     // context: legend_helmet.onDamageReceived.::Tactical.EventLog.logEx()
-    {
-        // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(this.getContainer().getActor()) + "\'s " + this.getName() + " is hit for [b]" + ::Math.floor(_damage) + "[/b] damage");
-        mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.getName()> is hit for [b]<::Math.floor(_damage)>[/b] damage"
-        es = ""
-    }
+    // en = "<::Const.UI.getColorizedEntityName(this.getContainer().getActor())>'s <this.getName()> is hit for [b]<::Math.floor(_damage)>[/b] damage"  // cubierto por el patrón del base "<actor:str_tag>'s <part:str> is hit for [b]<dmg:int>[/b] damage"
     // FILE: scripts\items\legend_helmets\legend_helmet_upgrade.nut
     // context: legend_helmet_upgrade.getTooltip.result.push().text
     {
@@ -90996,12 +90756,12 @@ local pairs = [
     // context: legend_helmet_demon_alp_crest.create.m.Description
     {
         en = "A crest of flesh taken from a demon that hunts in the night."
-        es = ""
+        es = "Una cresta de carne arrancada a un demonio que caza de noche."
     }
     // context: legend_helmet_demon_alp_crest.create.m.ArmorDescription
     {
         en = "Includes a crest of demon flesh."
-        es = ""
+        es = "Incluye una cresta de carne de demonio."
     }
     // context: legend_helmet_demon_alp_crest.onArmorTooltip.result.push().text
     {
@@ -91059,10 +90819,9 @@ local pairs = [
         es = "Inmunidad a empujones y agarres"
     }
     // context: legend_helmet_lindwurm_helm.onArmorTooltip.result.push().text
-    // antes: en="Being surrounded no longer affects this character's defences at all" es="Los enemigos que lo rodean ya no afectan en absoluto a las defensas de este personaje"
     {
         en = "Surrounding enemies no longer reduce this character's Defenses"
-        es = ""
+        es = "Los enemigos que lo rodean ya no reducen las defensas de este personaje"
     }
     // context: legend_helmet_lindwurm_helm.onArmorTooltip.result.push().text
     {
@@ -91083,17 +90842,17 @@ local pairs = [
     // context: legend_helmet_mountain_horns.create.m.Description
     {
         en = "The horns and tusks of a rock unhold, mounted as a crest."
-        es = ""
+        es = "Los cuernos y colmillos de un trol de roca, montados como cresta."
     }
     // context: legend_helmet_mountain_horns.create.m.ArmorDescription
     {
         en = "Includes a crest of rock unhold horns."
-        es = ""
+        es = "Incluye una cresta de cuernos de trol de roca."
     }
     // context: legend_helmet_mountain_horns.onArmorTooltip.result.push().text
     {
         en = "Restores 10% helmet armor each turn, and the whole helmet after each battle"
-        es = ""
+        es = "Restaura un 10% de la armadura del casco cada turno, y el casco entero tras cada combate"
     }
     // FILE: scripts\items\legend_helmets\vanity\legend_helmet_nach_helm.nut
     // context: legend_helmet_nach_helm.create.m.Name
@@ -91257,17 +91016,17 @@ local pairs = [
     // context: legend_basilisk_drone_potion_item.create.m.Description
     {
         en = "Why hack away at thick chest armor when one well-placed crack to the skull ends the argument immediately? Imbibe this draught and perfect the way of solving problems with a good smack to the head!"
-        es = ""
+        es = "¿Para qué tajar una gruesa coraza cuando un buen golpe en el cráneo zanja la discusión al instante? ¡Bebe este brebaje y perfecciona el arte de resolver los problemas con un buen porrazo en la cabeza!"
     }
     // context: legend_basilisk_drone_potion_item.getTooltip.result.push().text
     {
         en = "Grants [color=%positive%]+5%[/color] chance to hit the head"
-        es = ""
+        es = "Otorga [color=%positive%]+5%[/color] de probabilidad de impactar en la cabeza"
     }
     // context: legend_basilisk_drone_potion_item.getTooltip.result.push().text
     {
         en = "Grants [color=%positive%]+10%[/color] Damage when hitting the head with any weapon"
-        es = ""
+        es = "Otorga [color=%positive%]+10%[/color] de daño al golpear en la cabeza con cualquier arma"
     }
     // en = "Right-click or drag onto the currently selected character in order to drink. This item will be consumed in the process."
     // en base_es
@@ -91277,14 +91036,14 @@ local pairs = [
     // context: legend_basilisk_sentry_potion_item.create.m.Description
     {
         en = "Any half-decent poisoner learns early on to sample their own supply in small doses. Drink this bitter concoction of basilisk blood to purge your bloodflow of weakness!"
-        es = ""
+        es = "Cualquier envenenador que se precie aprende pronto a probar su propia mercancía en pequeñas dosis. ¡Bebe este amargo brebaje de sangre de basilisco para purgar de debilidad tu torrente sanguíneo!"
     }
     // context: legend_basilisk_sentry_potion_item.getTooltip.result.push().text
     {
         // text = "Any negative status effect with a finite duration (e.g., [color=%status%]Bleeding[/color], [color=%status%]Charmed[/color]) has its duration reduced by five turns."
         mode = "pattern"
         en = "Any negative status effect with a finite duration (e.g., [color=%status%]Bleeding[/color], [color=%status%]Charmed[/color]) has its duration reduced by five turns."
-        es = ""
+        es = "Cualquier efecto de estado negativo de duración limitada (p. ej., [color=%status%]Sangrado[/color], [color=%status%]Encantado[/color]) ve reducida su duración en cinco turnos."
     }
     // FILE: scripts\items\misc\anatomist\legend_conqueror_potion_item.nut
     // context: legend_conqueror_potion_item.create.m.Name
@@ -91295,12 +91054,12 @@ local pairs = [
     // context: legend_conqueror_potion_item.create.m.Description
     {
         en = "A true sovereign bleeds his subjects dry in taxes in levies, never the other way around. Imbibing of this gilded draught ensures your veins remain firmly sealed against peasant steel, though you may develop an urge to demand tribute from your own paymaster!"
-        es = ""
+        es = "Un verdadero soberano desangra a sus súbditos con impuestos y levas, nunca al revés. Beber este brebaje dorado mantiene tus venas bien selladas contra el acero campesino, ¡aunque puede que te entren ganas de exigirle tributo a quien te paga!"
     }
     // context: legend_conqueror_potion_item.getTooltip.result.push().text
     {
         en = "Grants immunity to Bleeding"
-        es = ""
+        es = "Otorga inmunidad al Sangrado"
     }
     // FILE: scripts\items\misc\anatomist\legend_demon_alp_potion_item.nut
     // context: legend_demon_alp_potion_item.create.m.Name
@@ -91311,12 +91070,12 @@ local pairs = [
     // context: legend_demon_alp_potion_item.create.m.Description
     {
         en = "A turned back deserves a knife, unless you are the danger in the dark. Swallowing this ichor makes you aware of the enemies behind your back even if they aren't really there!"
-        es = ""
+        es = "Quien da la espalda merece un cuchillo, salvo que el peligro en la oscuridad seas tú. ¡Tragar este icor te hace consciente de los enemigos a tu espalda, aunque en realidad no estén ahí!"
     }
     // context: legend_demon_alp_potion_item.getTooltip.result.push().text
     {
         en = "Grants immunity to Surrounding"
-        es = ""
+        es = "Otorga inmunidad al Cerco"
     }
     // FILE: scripts\items\misc\anatomist\legend_demon_hound_potion_item.nut
     // context: legend_demon_hound_potion_item.create.m.Name
@@ -91327,12 +91086,12 @@ local pairs = [
     // context: legend_demon_hound_potion_item.create.m.Description
     {
         en = "Unlike the weak living flesh, that tires after a brink sprint, the demon hound brims with unnatural vitality. Take a swig of this potion and you can delay resting until you're dead!"
-        es = ""
+        es = "A diferencia de la débil carne viva, que se cansa tras una breve carrera, el sabueso demoníaco rebosa de una vitalidad antinatural. ¡Échale un trago a esta poción y podrás dejar el descanso para cuando estés muerto!"
     }
     // context: legend_demon_hound_potion_item.getTooltip.result.push().text
     {
         en = "Grants [color=%positive%]+3[/color] Fatigue Recovery per turn"
-        es = ""
+        es = "Otorga [color=%positive%]+3[/color] de Fatiga recuperada por turno"
     }
     // FILE: scripts\items\misc\anatomist\legend_fallen_betrayer_potion_item.nut
     // context: legend_fallen_betrayer_potion_item.create.m.Name
@@ -91343,12 +91102,12 @@ local pairs = [
     // context: legend_fallen_betrayer_potion_item.create.m.Description
     {
         en = "Guilt is a heavy burden to carry and it helps to share the weight with others. Imbibe this tincture to imbue your strikes with a lifetime of bad decisions!"
-        es = ""
+        es = "La culpa es una carga pesada y ayuda compartir el peso con los demás. ¡Bebe esta tintura para impregnar tus golpes de toda una vida de malas decisiones!"
     }
     // context: legend_fallen_betrayer_potion_item.getTooltip.result.push().text
     {
         en = "Fatigue inflicted from successful hits is increased by [color=%positive%]50%[/color]"
-        es = ""
+        es = "La Fatiga que infliges con los golpes que aciertan aumenta en un [color=%positive%]50%[/color]"
     }
     // FILE: scripts\items\misc\anatomist\legend_greenwood_schrat_potion_item.nut
     // context: legend_greenwood_schrat_potion_item.create.m.Name
@@ -91359,12 +91118,12 @@ local pairs = [
     // context: legend_greenwood_schrat_potion_item.create.m.Description
     {
         en = "An oak doesn't whine or ask for a bandage when an axe sinks into its bark - it simply stands there and endures. Swallow this potion made of sap to develop a healthy dose of ignorance to make sure worries can wait after the action is over!"
-        es = ""
+        es = "Un roble no se queja ni pide una venda cuando un hacha se le hunde en la corteza: se queda ahí y aguanta. ¡Trágate esta poción de savia para desarrollar una sana dosis de ignorancia y que las preocupaciones esperen a que acabe la acción!"
     }
     // context: legend_greenwood_schrat_potion_item.getTooltip.result.push().text
     {
         en = "Grants immunity to the effects of fresh Injuries"
-        es = ""
+        es = "Otorga inmunidad a los efectos de las Heridas frescas"
     }
     // FILE: scripts\items\misc\anatomist\legend_hexe_leader_potion_item.nut
     // context: legend_hexe_leader_potion_item.create.m.Name
@@ -91375,7 +91134,7 @@ local pairs = [
     // context: legend_hexe_leader_potion_item.create.m.Description
     {
         en = "Youth rushes into panic, while age knows that a little more time can always bring a turn to a sour situation. Sip of this tonic while chewing green leaves to contemplate your very own second chance!"
-        es = ""
+        es = "La juventud se precipita al pánico, mientras que la vejez sabe que un poco más de tiempo siempre puede darle la vuelta a una situación agria. ¡Sorbe este tónico mientras masticas hojas verdes para contemplar tu propia segunda oportunidad!"
     }
     // en = "Re-roll every failed morale check for a second chance"
     // en base_es
@@ -91388,12 +91147,12 @@ local pairs = [
     // context: legend_necrosavant_lord_potion_item.create.m.Description
     {
         en = "Those who stand their ground with pride do not end up living their days out and definitely do not become ancient bloodsucking vampires. Swallow this tonic to forget your pride in a jiffy!"
-        es = ""
+        es = "Quienes se mantienen firmes por orgullo no llegan a viejos y, desde luego, no se convierten en antiguos vampiros chupasangres. ¡Trágate este tónico para olvidarte del orgullo en un santiamén!"
     }
     // context: legend_necrosavant_lord_potion_item.getTooltip.result.push().text
     {
         en = "Ignore Zone of Control(ZOC) if hitpoints are below [color=%negative%]50%[/color]"
-        es = ""
+        es = "Ignora la Zona de Control si los Puntos de vida están por debajo del [color=%negative%]50%[/color]"
     }
     // FILE: scripts\items\misc\anatomist\legend_orc_behemoth_potion_item.nut
     // context: legend_orc_behemoth_potion_item.create.m.Name
@@ -91404,12 +91163,12 @@ local pairs = [
     // context: legend_orc_behemoth_potion_item.create.m.Description
     {
         en = "Pumping blood through a frame the size of a barn requires an obscenely strong heart. Drink deep of this blood-based potion to feel the rush of youth again!"
-        es = ""
+        es = "Bombear sangre por un cuerpo del tamaño de un granero requiere un corazón obscenamente fuerte. ¡Bebe a fondo esta poción a base de sangre para volver a sentir el ímpetu de la juventud!"
     }
     // context: legend_orc_behemoth_potion_item.getTooltip.result.push().text
     {
         en = "The Fatigue cost of the Adrenaline skill is reduced by [color=%positive%]60%[/color]"
-        es = ""
+        es = "El coste de Fatiga de la habilidad Adrenalina se reduce en un [color=%positive%]60%[/color]"
     }
     // FILE: scripts\items\misc\anatomist\legend_orc_elite_potion_item.nut
     // context: legend_orc_elite_potion_item.create.m.Name
@@ -91420,12 +91179,12 @@ local pairs = [
     // context: legend_orc_elite_potion_item.create.m.Description
     {
         en = "Strapping half a blacksmith's forge to the chest usually slows a man to a crawl, but an Orc Dreadnought is no man. Swallow this potent tincture to turn a lumbering tin can into a swift-striking juggernaut!"
-        es = ""
+        es = "Atarse al pecho media forja de herrero suele dejar a un hombre arrastrándose, pero un orco acorazado no es un hombre. ¡Trágate esta potente tintura para convertir una torpe lata andante en un coloso de golpe rápido!"
     }
     // context: legend_orc_elite_potion_item.getTooltip.result.push().text
     {
         en = "The penalty to Maximum Fatigue and Initiative from equipped items in your head, body, mainhand and offhand slots is reduced by [color=%positive%]20%[/color]"
-        es = ""
+        es = "La penalización a la Fatiga máxima y a la Iniciativa de los objetos equipados en las ranuras de cabeza, cuerpo, mano principal y mano secundaria se reduce en un [color=%positive%]20%[/color]"
     }
     // FILE: scripts\items\misc\anatomist\legend_raging_hyena_potion_item.nut
     // context: legend_raging_hyena_potion_item.create.m.Name
@@ -91436,12 +91195,12 @@ local pairs = [
     // context: legend_raging_hyena_potion_item.create.m.Description
     {
         en = "There aren't many animals able to move with such effortlessness and agility as hyenas. Drinking this musky elixir will make you at least two-thirds as swift as them. No refunds!"
-        es = ""
+        es = "No hay muchos animales capaces de moverse con la soltura y la agilidad de las hienas. Beber este elixir almizclado te dará al menos dos tercios de su rapidez. ¡No se aceptan devoluciones!"
     }
     // context: legend_raging_hyena_potion_item.getTooltip.result.push().text
     {
         en = "Tabards, cloaks and helmet vanity layers weigh nothing. This impacts [color=%perk%]Nimble[/color] and [color=%perk%]Lithe[/color]."
-        es = ""
+        es = "Los tabardos, las capas y los adornos de yelmo no pesan nada. Esto afecta a [color=%perk%]Ligero[/color] y a [color=%perk%]Grácil[/color]."
     }
     // FILE: scripts\items\misc\anatomist\legend_redback_potion_item.nut
     // context: legend_redback_potion_item.create.m.Name
@@ -91452,12 +91211,12 @@ local pairs = [
     // context: legend_redback_potion_item.create.m.Description
     {
         en = "First you can run, but you cannot hide. One bite and you cannot run anymore neither. Drink deep of this acrid tonic and have your prey wait for you as well!"
-        es = ""
+        es = "Primero puedes correr, pero no esconderte. Un mordisco y ya tampoco puedes correr. ¡Bebe a fondo este tónico acre y haz que tus presas también te esperen!"
     }
     // context: legend_redback_potion_item.getTooltip.result.push().text
     {
         en = "Attacks always apply redback poison, dealing 10 damage a turn for 3 turns and leaving the target Baffled, then Dazed, then Stunned"
-        es = ""
+        es = "Los ataques siempre aplican veneno de lomo rojo, que inflige 10 de daño por turno durante 3 turnos y deja al objetivo Desconcertado, luego Atontado y luego Aturdido"
     }
     // FILE: scripts\items\misc\anatomist\legend_rock_unhold_potion_item.nut
     // context: legend_rock_unhold_potion_item.create.m.Name
@@ -91468,17 +91227,17 @@ local pairs = [
     // context: legend_rock_unhold_potion_item.create.m.Description
     {
         en = "Mountains stand there through wind, rain and those greedy enough to take them on. Imbibing this dense concoction makes you hard as a rock!"
-        es = ""
+        es = "Las montañas siguen en pie pese al viento, la lluvia y quienes son lo bastante codiciosos para enfrentarse a ellas. ¡Beber este denso brebaje te vuelve duro como una roca!"
     }
     // context: legend_rock_unhold_potion_item.getTooltip.result.push().text
     {
         en = "Grants [color=%positive%]+15%[/color] total Body armor"
-        es = ""
+        es = "Otorga un [color=%positive%]+15%[/color] de armadura corporal total"
     }
     // context: legend_rock_unhold_potion_item.getTooltip.result.push().text
     {
         en = "Grants [color=%positive%]+15%[/color] total Head armor"
-        es = ""
+        es = "Otorga un [color=%positive%]+15%[/color] de armadura de cabeza total"
     }
     // FILE: scripts\items\misc\anatomist\legend_skin_ghoul_potion_item.nut
     // context: legend_skin_ghoul_potion_item.create.m.Name
@@ -91489,23 +91248,23 @@ local pairs = [
     // context: legend_skin_ghoul_potion_item.create.m.Description
     {
         en = "Why stab at a problem when you can rip, tear and sever at it? This potion will grant you the unmatched ferocity of a ravenous beast!"
-        es = ""
+        es = "¿Por qué apuñalar un problema cuando puedes desgarrarlo, despedazarlo y cercenarlo? ¡Esta poción te concederá la ferocidad sin igual de una bestia hambrienta!"
     }
     // context: legend_skin_ghoul_potion_item.getTooltip.result.push().text
     {
         en = "Lowers the threshold to inflict injuries to enemies by [color=%negative%]40%[/color] for both melee and ranged attacks"
-        es = ""
+        es = "Reduce un [color=%negative%]40%[/color] el umbral para infligir heridas a los enemigos, tanto en ataques cuerpo a cuerpo como a distancia"
     }
     // FILE: scripts\items\misc\anatomist\legend_stollwurm_potion_item.nut
     // context: legend_stollwurm_potion_item.create.m.Description
     {
         en = "Headbutting through solid rock can turn anyone's brow to steel. Drink this earthy elixir to make yourself as pigheaded as the best of them!"
-        es = ""
+        es = "Abrirse paso a cabezazos a través de la roca maciza puede volver de acero la frente de cualquiera. ¡Bebe este elixir terroso y vuélvete tan cabezota como el que más!"
     }
     // context: legend_stollwurm_potion_item.getTooltip.result.push().text
     {
         en = "Grants immunity to Stun"
-        es = ""
+        es = "Otorga inmunidad al Aturdimiento"
     }
     // FILE: scripts\items\misc\anatomist\legend_white_direwolf_potion_item.nut
     // context: legend_white_direwolf_potion_item.create.m.Name
@@ -91516,12 +91275,12 @@ local pairs = [
     // context: legend_white_direwolf_potion_item.create.m.Description
     {
         en = "Watch a White Direwolf hunt in deep snow and you'll witness a lethal grace that makes seasoned swordsmen look like drunken oafs. Swallow this chilly draught and be possessed of the same icy composure!"
-        es = ""
+        es = "Mira cazar a un Lobo huargo blanco en la nieve profunda y verás una gracia letal que hace que espadachines curtidos parezcan patanes borrachos. ¡Trágate este brebaje helado y hazte con la misma compostura gélida!"
     }
     // context: legend_white_direwolf_potion_item.getTooltip.result.push().text
     {
         en = "Immune to Overwhelm"
-        es = ""
+        es = "Inmune a Abrumar"
     }
     // FILE: scripts\items\misc\legend_ancient_green_wood_item.nut
     // context: legend_ancient_green_wood_item.create.m.Name
@@ -91553,42 +91312,44 @@ local pairs = [
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         // return _actor.getName() + "has had enough of such scrolls for a lifetime.";
+        // El original no deja espacio tras el nombre; el castellano lo pone.
         mode = "pattern"
-        en = "<_actor.getName()>has had enough of such scrolls for a lifetime."
-        es = ""
+        en = "<name:str>has had enough of such scrolls for a lifetime."
+        es = "<name> ya ha tenido pergaminos de estos para toda una vida."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         // return _actor.getName() + " is too [color=%negative%]Dumb[/color] to understand this.";
+        // Dicho con el rasgo, como en el corpus («tiene el rasgo Tonto»), para no fijar el género del personaje.
         mode = "pattern"
-        en = "<_actor.getName()> is too [color=%negative%]Dumb[/color] to understand this."
-        es = ""
+        en = "<name:str> is too [color=%negative%]Dumb[/color] to understand this."
+        es = "<name> tiene el rasgo [color=%negative%]Tonto[/color] y no puede entender esto."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         // return _actor.getName() + " looks at you sideways. Reading comes hard to the [color=%negative%]Brain Damaged[/color].";
         mode = "pattern"
-        en = "<_actor.getName()> looks at you sideways. Reading comes hard to the [color=%negative%]Brain Damaged[/color]."
-        es = ""
+        en = "<name:str> looks at you sideways. Reading comes hard to the [color=%negative%]Brain Damaged[/color]."
+        es = "<name> te mira de reojo. Leer cuesta mucho con [color=%negative%]Daño cerebral[/color]."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         en = "Trying to make an animal read? Madness."
-        es = ""
+        es = "¿Intentas que un animal lea? Una locura."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         // return _actor.getName() + "'s head still hurts after the previous time. ([color=%negative%]" + injury.m.HealingTimeMin + "-" + injury.m.HealingTimeMax +"[/color] days because of [color=%status%]" + injury.getName() + "[/color]).";
         mode = "pattern"
-        en = "<_actor.getName()>'s head still hurts after the previous time. ([color=%negative%]<injury.m.HealingTimeMin>-<injury.m.HealingTimeMax>[/color] days because of [color=%status%]<injury.getName()>[/color])."
-        es = ""
+        en = "<name:str>'s head still hurts after the previous time. ([color=%negative%]<min:int>-<max:int>[/color] days because of [color=%status%]<injury:str>[/color])."
+        es = "A <name> todavía le duele la cabeza de la vez anterior. ([color=%negative%]<min>-<max>[/color] días por [color=%status%]<injury>[/color])."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
         // return _actor.getName() + " knocks your hand away, clearly irritated. ([color=%negative%]" + effect.m.HealingTime + "[/color] days because of [color=%status%]" + effect.getName() + "[/color]).";
         mode = "pattern"
-        en = "<_actor.getName()> knocks your hand away, clearly irritated. ([color=%negative%]<effect.m.HealingTime>[/color] days because of [color=%status%]<effect.getName()>[/color])."
-        es = ""
+        en = "<name:str> knocks your hand away, clearly irritated. ([color=%negative%]<days:int>[/color] days because of [color=%status%]<effect:str>[/color])."
+        es = "<name> te aparta la mano de un manotazo, con evidente irritación. ([color=%negative%]<days>[/color] días por [color=%status%]<effect>[/color])."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
@@ -91644,41 +91405,41 @@ local pairs = [
     // context: legend_balanced_rucksack_item.create.m.Description
     {
         en = "A backpack worn by journeying sellswords, which allows easily reachable weapons and tools should their travels demand it."
-        es = ""
+        es = "Una mochila que llevan los mercenarios en sus viajes y que permite tener a mano armas y herramientas si el camino lo exige."
     }
     // context: legend_balanced_rucksack_item.getTooltip.result.push().text
     {
         en = "Consume to grant the user [color=%positive%]+2[/color] bag slots"
-        es = ""
+        es = "Consúmela para dar al usuario [color=%positive%]+2[/color] ranuras de bolsa"
     }
     // context: legend_balanced_rucksack_item.getTooltip.result.push().text
     {
         en = "It doesn't fit on an animal"
-        es = ""
+        es = "No se le puede poner a un animal"
     }
     // context: legend_balanced_rucksack_item.getTooltip.result.push().text
     {
         // text = actor.getName() + " can use this item"
         mode = "pattern"
-        en = "<actor.getName()> can use this item"
-        es = ""
+        en = "<name:str> can use this item"
+        es = "<name> puede usar este objeto"
     }
     // context: legend_balanced_rucksack_item.getTooltip.result.push().text
     {
         // text = "Cannot be used as " + actor.getName() + " already has a rucksack"
         mode = "pattern"
-        en = "Cannot be used as <actor.getName()> already has a rucksack"
-        es = ""
+        en = "Cannot be used as <name:str> already has a rucksack"
+        es = "No se puede usar: <name> ya tiene una mochila"
     }
     // context: legend_balanced_rucksack_item.onUse.::World.State.m.CharacterScreen.m.JSHandle.asyncCall().::Legends.tooltip()
     {
         en = "Are you trying to put a rucksack on an animal?"
-        es = ""
+        es = "¿Intentas ponerle una mochila a un animal?"
     }
     // context: legend_balanced_rucksack_item.onUse.::World.State.m.CharacterScreen.m.JSHandle.asyncCall().::Legends.tooltip()
     {
         en = "Failed to use this item as the user already has a rucksack."
-        es = ""
+        es = "No se pudo usar este objeto porque el usuario ya tiene una mochila."
     }
     // FILE: scripts\items\misc\legend_banshee_essence_item.nut
     // context: legend_banshee_essence_item.create.m.Name
@@ -91790,12 +91551,11 @@ local pairs = [
         es = "Por desgracia, este mapa es ilegible, aunque quizá encuentres a alguien dispuesto a pagar una buena suma por él."
     }
     // context: legend_map_legendary_item.setLocation.m.Description
-    // antes: en="This map seems to have marked location and a lot of annotations. After studing it for a moment, you conclude that it might be [color=<color:str>]<name:str>[/color]" es="Este mapa parece tener una ubicación marcada y muchas anotaciones. Tras estudiarlo un momento, concluyes que podría tratarse de [color=<color>]<name>[/color]"
     {
         // this.m.Description = "This map seems to have marked location and a lot of annotations. After studying it for a moment, you conclude that it might be [color=" + ::Const.UI.Color.PositiveEventValue + "]" + _name + "[/color]";
         mode = "pattern"
-        en = "This map seems to have marked location and a lot of annotations. After studying it for a moment, you conclude that it might be [color=<::Const.UI.Color.PositiveEventValue>]<_name>[/color]"
-        es = ""
+        en = "This map seems to have marked location and a lot of annotations. After studying it for a moment, you conclude that it might be [color=<color:str>]<name:str>[/color]"
+        es = "Este mapa parece tener una ubicación marcada y muchas anotaciones. Tras estudiarlo un momento, concluyes que podría tratarse de [color=<color>]<name>[/color]"
     }
     // context: legend_map_legendary_item.setLocation.m.Description
     {
@@ -91894,10 +91654,9 @@ local pairs = [
     // en = "Paint Remover"
     // en base_es
     // context: legend_paint_remover_item.create.m.Description
-    // antes: en="A bucket of paint remover. Everyone makes mistakes, and this is a good way for those with shakey hands to cover up their mistakes without looking like a charlatan." es="Un cubo de quitapinturas. Todo el mundo comete errores, y esta es una buena forma de que quienes tienen el pulso tembloroso tapen los suyos sin parecer unos charlatanes."
     {
         en = "A bucket of paint remover. Everyone makes mistakes, and this is a good way for those with shaky hands to cover them up without looking like a charlatan."
-        es = ""
+        es = "Un cubo de quitapinturas. Todo el mundo comete errores, y esta es una buena forma de que quienes tienen el pulso tembloroso los tapen sin parecer unos charlatanes."
     }
     // context: legend_paint_remover_item.create.m.Description
     {
@@ -92285,12 +92044,11 @@ local pairs = [
         es = "Obtienes gratis la ventaja [color=<color>]Dotado[/color], equivalente a una subida de nivel de atributos."
     }
     // context: legend_scroll_item.::inherit().gainTrainingEffect.trained.m.Description.format()
-    // antes: en="Trained effect (: +50% XP for <n:int> battles" es="Efecto de entrenamiento (: +50% de experiencia durante <n> batallas"
     {
         // trained.m.Description = format("Trained effect: +50% XP for %i battles", trained.m.Duration);
         mode = "pattern"
-        en = "Trained effect: +50% XP for <trained.m.Duration> battles"
-        es = ""
+        en = "Trained effect: +50% XP for <n:int> battles"
+        es = "Efecto de entrenamiento: +50% de experiencia durante <n> batallas"
     }
     // context: legend_scroll_item.::inherit().gainTrainingEffect.trained.m.Description.format()
     {
@@ -92300,10 +92058,9 @@ local pairs = [
         es = "Efecto de entrenamiento (: +50% de experiencia durante <n> batallas"
     }
     // context: legend_scroll_item.::inherit().gainTrainingEffect.trained.m.Description
-    // antes: en="Trained effect (: +50% exp for 3 battles" es="Efecto de entrenamiento (: +50% de experiencia durante 3 batallas"
     {
         en = "Trained effect: +50% exp for 3 battles"
-        es = ""
+        es = "Efecto de entrenamiento: +50% de experiencia durante 3 batallas"
     }
     // context: legend_scroll_item.::inherit().gainTrainingEffect.trained.m.Description
     {
@@ -92382,10 +92139,9 @@ local pairs = [
         es = "Aplicará un tiempo de espera de <cooldown> días hasta que puedas volver a leer."
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
-    // antes: en="You can only read one skill book per character, so choose wisely" es="Solo se puede leer un libro de habilidades por personaje, así que elige bien"
     {
         en = "Every character can only read one skill book, so choose wisely"
-        es = ""
+        es = "Cada personaje solo puede leer un libro de habilidades, así que elige bien"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
     {
@@ -92400,10 +92156,9 @@ local pairs = [
         es = "Leerlo permitirá aprender el grupo de ventajas [color=%positive%]<group:t>[/color]. Se añadirán las siguientes ventajas si no están ya en el árbol:"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
-    // antes: en="Reading this will allow the user to learn a perk group, but the company does not have a Scholar to know which exactly" es="Leerlo permitirá aprender un grupo de ventajas, pero la compañía no tiene un Erudito que sepa exactamente cuál"
     {
         en = "Reading this will allow the user to learn a perk group, but the company does not know anyone who can Interpret which one exactly"
-        es = ""
+        es = "Leerlo permitirá aprender un grupo de ventajas, pero en la compañía no hay nadie con Interpretación que sepa decir exactamente cuál"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
     {
@@ -92414,18 +92169,17 @@ local pairs = [
     {
         // text = "Cannot be used as " + actor.getName() + " has had enough of such scrolls"
         mode = "pattern"
-        en = "Cannot be used as <actor.getName()> has had enough of such scrolls"
-        es = ""
+        en = "Cannot be used as <name:str> has had enough of such scrolls"
+        es = "No se puede usar: <name> ya ha tenido bastantes pergaminos de estos"
     }
     // context: legend_skill_book.::inherit().getTooltip.m.ID.find()
     // en = "<this.m.ID.find(book)!=null>"  // condición de código, no es texto visible
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
-    // antes: en="Cannot be used as this chracter has already read a skill book" es="No se puede usar: este personaje ya leyó un libro de habilidades"
     {
         // text = "Cannot be used as " + actor.getName() + " has already read a skill book"
         mode = "pattern"
-        en = "Cannot be used as <actor.getName()> has already read a skill book"
-        es = ""
+        en = "Cannot be used as <name:str> has already read a skill book"
+        es = "No se puede usar: <name> ya leyó un libro de habilidades"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
     {
@@ -92436,22 +92190,22 @@ local pairs = [
     {
         // text = actor.getName() + " has a headache and won't read for now. ([color=%negative%]" + injury.m.HealingTimeMin + "-" + injury.m.HealingTimeMax + "[/color] days because of a [color=%status%]" + injury.getName() + "[/color])"
         mode = "pattern"
-        en = "<actor.getName()> has a headache and won't read for now. ([color=%negative%]<injury.m.HealingTimeMin>-<injury.m.HealingTimeMax>[/color] days because of a [color=%status%]<injury.getName()>[/color])"
-        es = ""
+        en = "<name:str> has a headache and won't read for now. ([color=%negative%]<min:int>-<max:int>[/color] days because of a [color=%status%]<injury:str>[/color])"
+        es = "A <name> le duele la cabeza y no leerá por ahora. ([color=%negative%]<min>-<max>[/color] días por [color=%status%]<injury>[/color])"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
     {
         // text = actor.getName() + " is irritable and won't read for now. ([color=%negative%]" + effect.m.HealingTime + "[/color] days because of [color=%status%]" + effect.getName() + "[/color])"
         mode = "pattern"
-        en = "<actor.getName()> is irritable and won't read for now. ([color=%negative%]<effect.m.HealingTime>[/color] days because of [color=%status%]<effect.getName()>[/color])"
-        es = ""
+        en = "<name:str> is irritable and won't read for now. ([color=%negative%]<days:int>[/color] days because of [color=%status%]<effect:str>[/color])"
+        es = "<name> está irritable y no leerá por ahora. ([color=%negative%]<days>[/color] días por [color=%status%]<effect>[/color])"
     }
     // context: legend_skill_book.::inherit().getTooltip.result.push().text
     {
         // text = actor.getName() + " already knows this perk tree"
         mode = "pattern"
-        en = "<actor.getName()> already knows this perk tree"
-        es = ""
+        en = "<name:str> already knows this perk tree"
+        es = "<name> ya conoce este árbol de ventajas"
     }
     // context: legend_skill_book.::inherit().getName
     {
@@ -92464,19 +92218,18 @@ local pairs = [
     {
         // return _actor.getName() + " has had enough books for a lifetime.";
         mode = "pattern"
-        en = "<_actor.getName()> has had enough books for a lifetime."
-        es = ""
+        en = "<name:str> has had enough books for a lifetime."
+        es = "<name> ya ha tenido libros para toda una vida."
     }
     // context: legend_skill_book.::inherit().onUse.::World.State.m.CharacterScreen.m.JSHandle.asyncCall().::Legends.tooltip()
     {
         en = "[color=%negativeEvent%]This character already knows this tree.[/color]"
-        es = ""
+        es = "[color=%negativeEvent%]Este personaje ya conoce este árbol.[/color]"
     }
     // context: legend_skill_book.::inherit().onUse.::World.State.m.CharacterScreen.m.JSHandle.asyncCall().::Legends.tooltip()
-    // antes: en="The [color=%negative%]%group%[/color] perk group has been added to this character." es="Se ha añadido a este personaje el grupo de ventajas [color=%positive%]%group%[/color]."
     {
         en = "The [color=%positiveEvent%]%group%[/color] perk group has been added to this character."
-        es = ""
+        es = "Se ha añadido a este personaje el grupo de ventajas [color=%positiveEvent%]%group%[/color]."
     }
     // context: legend_skill_book.::inherit().onUse.::World.State.m.CharacterScreen.m.JSHandle.asyncCall().::Legends.tooltip()
     {
@@ -92735,10 +92488,9 @@ local pairs = [
         es = "Escudo de árbol viviente verde"
     }
     // context: legend_craftable_greenwood_schrat_shield.create.m.Description
-    // antes: en="This shield carved out of the remains of a living tree is lighter and sturdier than those made of common wood. At a glance, it almost looks as if its grotesque face is still moving." es="Este escudo tallado a partir de los restos de un árbol vivo es más ligero y resistente que los de madera común. A primera vista, casi parece como si su grotesco rostro todavía se estuviera moviendo."
     {
         en = "This shield carved out of the remains of a living tree slowly regrows if it sustains any damage. At a glance, it almost looks as if its grotesque face is still moving. Once per battle this shield will regenerate to full if destroyed."
-        es = ""
+        es = "Este escudo tallado a partir de los restos de un árbol vivo vuelve a crecer lentamente si sufre algún daño. A primera vista, casi parece como si su grotesco rostro todavía se estuviera moviendo. Una vez por combate, este escudo se regenera por completo si queda destruido."
     }
     // context: legend_craftable_greenwood_schrat_shield.create.m.Description
     {
@@ -92755,14 +92507,14 @@ local pairs = [
     // context: legend_craftable_greenwood_schrat_shield.getTooltip.result.push().text
     {
         en = "Will regenerate itself to full upon being destroyed"
-        es = ""
+        es = "Se regenera por completo al ser destruido"
     }
     // context: legend_craftable_greenwood_schrat_shield.applyShieldDamage.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "\'s shield regrows to full durability");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)>'s shield regrows to full durability"
-        es = ""
+        en = "<name:str>'s shield regrows to full durability"
+        es = "El escudo de <name> vuelve a crecer hasta recuperar toda su durabilidad"
     }
     // context: legend_craftable_greenwood_schrat_shield.onTurnStart.::Tactical.EventLog.log()
     {
@@ -92783,8 +92535,8 @@ local pairs = [
     {
         // text = "Regenerates itself by up to [color=%positive%]" + ::Math.floor(this.getConditionMax() * 0.2) + "[/color] of maximum durability each turn"
         mode = "pattern"
-        en = "Regenerates itself by up to [color=%positive%]<::Math.floor(this.getConditionMax()*0.2)>[/color] of maximum durability each turn"
-        es = ""
+        en = "Regenerates itself by up to [color=%positive%]<amount:int>[/color] of maximum durability each turn"
+        es = "Se regenera cada turno hasta [color=%positive%]<amount>[/color] de su durabilidad máxima"
     }
     // FILE: scripts\items\spawns\legend_cart_large_item.nut
     // context: legend_cart_large_item.create.m.Name
@@ -92890,7 +92642,7 @@ local pairs = [
     // context: legend_bear_meat_item.create.m.Description
     {
         en = "Provisions. Large chunks of foul smelling meat from a ferocious bear."
-        es = ""
+        es = "Provisiones. Grandes trozos de carne maloliente de un oso feroz."
     }
     // context: legend_bear_meat_item.create.m.Description
     {
@@ -92906,7 +92658,7 @@ local pairs = [
     // context: legend_beef_item.create.m.Description
     {
         en = "Provisions. Luxurious slab of meat from an ox or cow."
-        es = ""
+        es = "Provisiones. Una lujosa pieza de carne de buey o de vaca."
     }
     // context: legend_beef_item.create.m.Description
     {
@@ -92922,7 +92674,7 @@ local pairs = [
     // context: legend_boar_meat_item.create.m.Description
     {
         en = "Provisions. The rewards of a good hunt, savory meat from a wild boar."
-        es = ""
+        es = "Provisiones. La recompensa de una buena cacería: sabrosa carne de jabalí."
     }
     // context: legend_boar_meat_item.create.m.Description
     {
@@ -92938,7 +92690,7 @@ local pairs = [
     // context: legend_bug_meat_item.create.m.Description
     {
         en = "Provisions. Disgusting fat writhing bugs... A pitiful meal sure to make anyone weep."
-        es = ""
+        es = "Provisiones. Bichos gordos y repugnantes que se retuercen... Una comida lamentable que hará llorar a cualquiera."
     }
     // context: legend_bug_meat_item.create.m.Description
     {
@@ -92949,7 +92701,7 @@ local pairs = [
     // context: legend_clams_item.create.m.Description
     {
         en = "Provisions. Shelled fish, a bit slimy but a filling meal favored by fishmongers."
-        es = ""
+        es = "Provisiones. Marisco con concha, algo viscoso, pero una comida saciante que gusta mucho a los pescaderos."
     }
     // context: legend_clams_item.create.m.Description
     {
@@ -92960,7 +92712,7 @@ local pairs = [
     // context: legend_crab_meat_item.create.m.Description
     {
         en = "Provisions. Strange shelled fish with eight legs and a pair of claws. Tough but tasty once cooked."
-        es = ""
+        es = "Provisiones. Un extraño marisco con ocho patas y un par de pinzas. Duro, pero sabroso una vez cocinado."
     }
     // context: legend_crab_meat_item.create.m.Description
     {
@@ -92974,10 +92726,9 @@ local pairs = [
         es = "Raciones mal curadas"
     }
     // context: legend_cured_rations_item.create.m.Description
-    // antes: en="These rations have been hastily made for the purpose of survival, not taste. They will serve the same purpose but are unlikely to get much of a price at a market. Can be eaten in battle to provide up to 5 healing and fatigue recovery over ten turns, based on the amount remaining. Will be used as provisions if left in the company stash." es="Estas raciones se prepararon a toda prisa pensando en sobrevivir, no en el sabor. Cumplen la misma función, pero es poco probable que saquen buen precio en un mercado. Se pueden comer en combate para obtener hasta 5 de curación y recuperación de fatiga durante diez turnos, según la cantidad restante. Se usarán como provisiones si se dejan en el alijo de la compañía."
     {
         en = "These rations have been hastily made for the purpose of survival, not taste. They will serve the same purpose but are unlikely to get much of a price at a market."
-        es = ""
+        es = "Estas raciones se prepararon a toda prisa pensando en sobrevivir, no en el sabor. Cumplen la misma función, pero es poco probable que saquen buen precio en un mercado."
     }
     // context: legend_cured_rations_item.create.m.Description
     {
@@ -92993,7 +92744,7 @@ local pairs = [
     // context: legend_curry_item.create.m.Description
     {
         en = "Provisions. A delicious meal."
-        es = ""
+        es = "Provisiones. Una comida deliciosa."
     }
     // context: legend_curry_item.create.m.Description
     {
@@ -93009,7 +92760,7 @@ local pairs = [
     // context: legend_dog_meat_item.create.m.Description
     {
         en = "Provisions. The meat of the desperate and poor... Or sick and depraved."
-        es = ""
+        es = "Provisiones. La carne de los desesperados y los pobres... O de los enfermos y los depravados."
     }
     // context: legend_dog_meat_item.create.m.Description
     {
@@ -93025,7 +92776,7 @@ local pairs = [
     // context: legend_edible_moss_item.create.m.Description
     {
         en = "Provisions. Dried herbs, slightly tasteless, but nourishing. Will be gradually used as provisions if left in the company stash."
-        es = ""
+        es = "Provisiones. Hierbas secas, algo insípidas, pero nutritivas. Se irán usando como provisiones si se dejan en el alijo de la compañía."
     }
     // FILE: scripts\items\supplies\legend_fresh_dates_item.nut
     // context: legend_fresh_dates_item.create.m.Name
@@ -93036,7 +92787,7 @@ local pairs = [
     // context: legend_fresh_dates_item.create.m.Description
     {
         en = "Provisions. Sweet and delicious, dates are common in the South. Will not last long unless preserved."
-        es = ""
+        es = "Provisiones. Dulces y deliciosos, los dátiles son comunes en el sur. No durarán mucho si no se conservan."
     }
     // context: legend_fresh_dates_item.create.m.Description
     {
@@ -93052,7 +92803,7 @@ local pairs = [
     // context: legend_fresh_fish_item.create.m.Description
     {
         en = "Provisions. Freshly caught and butchered, this fish tastes good but will not last long without curing."
-        es = ""
+        es = "Provisiones. Recién pescado y limpiado, este pescado sabe bien, pero no durará mucho si no se cura."
     }
     // context: legend_fresh_fish_item.create.m.Description
     {
@@ -93068,7 +92819,7 @@ local pairs = [
     // context: legend_fresh_fruit_item.create.m.Description
     {
         en = "Provisions. Freshly picked, this fruit tastes great but will not last long."
-        es = ""
+        es = "Provisiones. Recién recogida, esta fruta sabe de maravilla, pero no durará mucho."
     }
     // context: legend_fresh_fruit_item.create.m.Description
     {
@@ -93084,7 +92835,7 @@ local pairs = [
     // context: legend_fresh_meat_item.create.m.Description
     {
         en = "Provisions. Freshly caught and butchered, this meat tastes good but will not last long without curing."
-        es = ""
+        es = "Provisiones. Recién cazada y despiezada, esta carne sabe bien, pero no durará mucho si no se cura."
     }
     // context: legend_fresh_meat_item.create.m.Description
     {
@@ -93100,7 +92851,7 @@ local pairs = [
     // context: legend_fresh_milk_item.create.m.Description
     {
         en = "Provisions. Freshly milked, it tastes good but will not last long without being turned into cheese."
-        es = ""
+        es = "Provisiones. Leche recién ordeñada; sabe bien, pero no durará mucho si no se convierte en queso."
     }
     // context: legend_fresh_milk_item.create.m.Description
     {
@@ -93116,7 +92867,7 @@ local pairs = [
     // context: legend_fresh_mushrooms_item.create.m.Description
     {
         en = "Provisions. Mushrooms are aplenty in swampy regions. They will last much longer if preserved."
-        es = ""
+        es = "Provisiones. Los champiñones abundan en las regiones pantanosas. Durarán mucho más si se conservan."
     }
     // context: legend_fresh_mushrooms_item.create.m.Description
     {
@@ -93132,7 +92883,7 @@ local pairs = [
     // context: legend_fresh_poultry_item.create.m.Description
     {
         en = "Provisions. Game hens, pheasants and ducks. All make for a delightful meal or soup stock."
-        es = ""
+        es = "Provisiones. Gallinas, faisanes y patos. Todos dan para una comida deliciosa o para un buen caldo."
     }
     // context: legend_fresh_poultry_item.create.m.Description
     {
@@ -93148,7 +92899,7 @@ local pairs = [
     // context: legend_fresh_roots_and_berries_item.create.m.Description
     {
         en = "Provisions. Fresh roots and berries are easy to find and fairly common, but require preservation to last longer."
-        es = ""
+        es = "Provisiones. Las raíces y bayas frescas son fáciles de encontrar y bastante comunes, pero hay que conservarlas para que duren más."
     }
     // context: legend_fresh_roots_and_berries_item.create.m.Description
     {
@@ -93199,7 +92950,7 @@ local pairs = [
     // context: legend_mutton_item.create.m.Description
     {
         en = "Provisions. Tender meat from a goat or lamb, succulent and flavorful."
-        es = ""
+        es = "Provisiones. Carne tierna de cabra o de cordero, suculenta y sabrosa."
     }
     // context: legend_mutton_item.create.m.Description
     {
@@ -93210,7 +92961,7 @@ local pairs = [
     // context: legend_nuts_and_seeds_item.create.m.Description
     {
         en = "Provisions. Feast for a squirrel, well kept snack for any wayward traveler."
-        es = ""
+        es = "Provisiones. Un festín para una ardilla y un tentempié que se conserva bien para cualquier viajero errante."
     }
     // context: legend_nuts_and_seeds_item.create.m.Description
     {
@@ -93226,7 +92977,7 @@ local pairs = [
     // context: legend_pie_item.create.m.Description
     {
         en = "A large pie made from freshly sourced ingredients."
-        es = ""
+        es = "Un gran pastel hecho con ingredientes frescos."
     }
     // context: legend_pie_item.create.m.Description
     {
@@ -93242,7 +92993,7 @@ local pairs = [
     // context: legend_porridge_item.create.m.Description
     {
         en = "Provisions. A staple meal that can be made from whatever ingredients are to hand."
-        es = ""
+        es = "Provisiones. Una comida básica que se puede preparar con los ingredientes que se tengan a mano."
     }
     // context: legend_porridge_item.create.m.Description
     {
@@ -93258,7 +93009,7 @@ local pairs = [
     // context: legend_pudding_item.create.m.Description
     {
         en = "Provisions. A huge pudding made from fresh ingredients."
-        es = ""
+        es = "Provisiones. Un enorme pudin hecho con ingredientes frescos."
     }
     // context: legend_pudding_item.create.m.Description
     {
@@ -93274,7 +93025,7 @@ local pairs = [
     // context: legend_rabbit_meat_item.create.m.Description
     {
         en = "Provisions. Common game meat, the perfect meal for peasant and poacher alike."
-        es = ""
+        es = "Provisiones. Carne de caza común, la comida perfecta tanto para campesinos como para cazadores furtivos."
     }
     // context: legend_rabbit_meat_item.create.m.Description
     {
@@ -93290,7 +93041,7 @@ local pairs = [
     // context: legend_snake_meat_item.create.m.Description
     {
         en = "Provisions. Odd textured meat from a snake. Tastes like chicken?"
-        es = ""
+        es = "Provisiones. Carne de serpiente de textura extraña. ¿Sabe a pollo?"
     }
     // context: legend_snake_meat_item.create.m.Description
     {
@@ -93306,7 +93057,7 @@ local pairs = [
     // context: legend_squirrel_meat_item.create.m.Description
     {
         en = "Provisions. Tasty morsels of squirrel, once fattened on acorns make a decent meal."
-        es = ""
+        es = "Provisiones. Sabrosos bocados de ardilla; una vez engordada con bellotas, da para una comida decente."
     }
     // context: legend_squirrel_meat_item.create.m.Description
     {
@@ -93322,7 +93073,7 @@ local pairs = [
     // context: legend_wolf_meat_item.create.m.Description
     {
         en = "Provisions. Foul smelling meat from the howling bane of shepherds."
-        es = ""
+        es = "Provisiones. Carne maloliente de la aullante pesadilla de los pastores."
     }
     // context: legend_wolf_meat_item.create.m.Description
     {
@@ -93338,7 +93089,7 @@ local pairs = [
     // context: legend_yummy_sausages.create.m.Description
     {
         en = "Provisions. A suspiciously lumpy sausage made from dubious ingredients. The taste is deeply unsettling."
-        es = ""
+        es = "Provisiones. Una salchicha sospechosamente grumosa hecha con ingredientes dudosos. Su sabor es profundamente inquietante."
     }
     // context: legend_yummy_sausages.create.m.Name
     {
@@ -93370,13 +93121,12 @@ local pairs = [
     // context: legend_unhold_throwing_net.create.m.Description
     {
         en = "A net provided by barbarian tribe infused with a special poison, used to bind unholds."
-        es = ""
+        es = "Una red impregnada de un veneno especial, obra de una tribu bárbara, que se usa para atar troles."
     }
     // context: legend_unhold_throwing_net.getTooltip.result.push().text
-    // antes: en="Will root a [color=%negative%]dazed[/color], [color=%negative%]baffled[/color] or with less than 25% Healthpoints Unhold in place and make it docile" es="Inmoviliza a un Trol [color=%positive%]atontado[/color], [color=%positive%]desconcertado[/color] o con menos del 25% de Puntos de vida y lo vuelve dócil"
     {
         en = "Will root a [color=%effect%]Dazed[/color], [color=%effect%]Baffled[/color] or damaged below 25% Healthpoints Unhold in place and make it docile"
-        es = ""
+        es = "Inmoviliza a un Trol [color=%effect%]Atontado[/color], [color=%effect%]Desconcertado[/color] o herido por debajo del 25% de sus Puntos de vida y lo vuelve dócil"
     }
     // context: legend_unhold_throwing_net.getTooltip.result.push().text
     {
@@ -93399,13 +93149,13 @@ local pairs = [
     // context: legend_bronze_ingots_item.create.m.Description
     {
         en = "Copper and Tin smelted together and cast into ingots of hardened bronze. Traders will pay good coin for this."
-        es = ""
+        es = "Cobre y estaño fundidos juntos y vertidos en lingotes de bronce endurecido. Los comerciantes pagarán buenas monedas por esto."
     }
     // FILE: scripts\items\trade\legend_coal_item.nut
     // context: legend_coal_item.create.m.Description
     {
         en = "A dense lump of black carbon, valued for its forge fire fueling ability."
-        es = ""
+        es = "Un trozo denso de carbón negro, apreciado porque sirve para alimentar el fuego de la fragua."
     }
     // FILE: scripts\items\trade\legend_cooking_spices_trade_item.nut
     // context: legend_cooking_spices_trade_item.create.m.Name
@@ -93434,13 +93184,13 @@ local pairs = [
     // context: legend_copper_ore_item.create.m.Description
     {
         en = "A coarse lump of unrefined brassy ore, waiting to be smelted."
-        es = ""
+        es = "Un tosco trozo de mineral sin refinar, de color de latón, a la espera de ser fundido."
     }
     // FILE: scripts\items\trade\legend_firewood_item.nut
     // context: legend_firewood_item.create.m.Description
     {
         en = "Mostly dry kindling. Fit to feed any fire."
-        es = ""
+        es = "Leña menuda, casi toda seca. Sirve para alimentar cualquier fuego."
     }
     // FILE: scripts\items\trade\legend_gem_shards_item.nut
     // context: legend_gem_shards_item.create.m.Name
@@ -93485,7 +93235,7 @@ local pairs = [
     // context: legend_hardwood_item.create.m.Description
     {
         en = "High quality raw product used all over the known world."
-        es = ""
+        es = "Materia prima de alta calidad que se usa en todo el mundo conocido."
     }
     // FILE: scripts\items\trade\legend_iron_ingots_item.nut
     // context: legend_iron_ingots_item.create.m.Name
@@ -93502,13 +93252,13 @@ local pairs = [
     // context: legend_iron_ore_item.create.m.Description
     {
         en = "A chunk of iron ore, unshaped and unguided."
-        es = ""
+        es = "Un trozo de mineral de hierro, sin forma y sin trabajar."
     }
     // FILE: scripts\items\trade\legend_petrified_wood_item.nut
     // context: legend_petrified_wood_item.create.m.Description
     {
         en = "An ancient chunk of wood that has turned to stone in its entirety. Traders will pay good coin for this."
-        es = ""
+        es = "Un antiguo trozo de madera que se ha convertido por completo en piedra. Los comerciantes pagarán buenas monedas por esto."
     }
     // FILE: scripts\items\trade\legend_raw_wood_item.nut
     // context: legend_raw_wood_item.create.m.Description
@@ -93525,7 +93275,7 @@ local pairs = [
     // context: legend_resin_item.create.m.Description
     {
         en = "High quality resin used in coatings and adhesives. Traders will pay good coin for this."
-        es = ""
+        es = "Resina de alta calidad que se usa en recubrimientos y adhesivos. Los comerciantes pagarán buenas monedas por esto."
     }
     // FILE: scripts\items\trade\legend_seashells_item.nut
     // context: legend_seashells_item.create.m.Name
@@ -93534,10 +93284,9 @@ local pairs = [
         es = "Conchas marinas"
     }
     // context: legend_seashells_item.create.m.Description
-    // antes: en="Pretty sea shells used in cheap necklaces and rings, often collected while looking for amber on beaches. Folks inland will pay something for these" es="Bonitas conchas marinas que se usan en collares y anillos baratos; a menudo se recogen mientras se busca ámbar en las playas. La gente del interior pagará algo por ellas"
     {
         en = "Pretty sea shells used in cheap necklaces and rings, often collected while looking for amber on beaches. Folks inland will pay for these."
-        es = ""
+        es = "Bonitas conchas marinas que se usan en collares y anillos baratos; a menudo se recogen mientras se busca ámbar en las playas. La gente del interior pagará por ellas."
     }
     // context: legend_seashells_item.create.m.Description
     {
@@ -93551,10 +93300,9 @@ local pairs = [
         es = "Lingotes de plata"
     }
     // context: legend_silver_ingots_item.create.m.Description
-    // antes: en="Silver smolten and cast into ingots for easy transportation. Traders will pay good coin for this." es="Plata fundida y vertida en lingotes para transportarla con facilidad. Los comerciantes pagarán buen dinero por esto."
     {
         en = "Smelted silver cast into neat ingots for easy transportation. Traders will pay good coin for this."
-        es = ""
+        es = "Plata fundida y vertida en lingotes bien formados para transportarla con facilidad. Los comerciantes pagarán buen dinero por esto."
     }
     // context: legend_silver_ingots_item.create.m.Description
     {
@@ -93565,7 +93313,7 @@ local pairs = [
     // context: legend_silver_ore_item.create.m.Description
     {
         en = "This rock shines brightly with fine silver. Traders will pay good coin for this."
-        es = ""
+        es = "Esta roca brilla intensamente con vetas de plata fina. Los comerciantes pagarán buenas monedas por esto."
     }
     // FILE: scripts\items\trade\legend_small_furs_item.nut
     // context: legend_small_furs_item.create.m.Name
@@ -93582,7 +93330,7 @@ local pairs = [
     // context: legend_stone_item.create.m.Description
     {
         en = "Heavy blocks of stone, often used as a building material."
-        es = ""
+        es = "Pesados bloques de piedra que se usan a menudo como material de construcción."
     }
     // FILE: scripts\items\trade\legend_tin_ingots_item.nut
     // context: legend_tin_ingots_item.create.m.Name
@@ -93931,7 +93679,7 @@ local pairs = [
     // context: legend_barbdiche.create.m.Description
     {
         en = "A slab of sharpened metal placed on a long haft that can be brought down for devastating effect."
-        es = ""
+        es = "Una plancha de metal afilado montada en un asta larga que se puede descargar con efectos devastadores."
     }
     // FILE: scripts\items\weapons\legend_battle_glaive.nut
     // context: legend_battle_glaive.create.m.Name
@@ -94039,10 +93787,9 @@ local pairs = [
         es = "Ballesta de mano"
     }
     // context: legend_hand_crossbow.create.m.Description
-    // antes: en="A miniature pull-lever crossbow that can propel bolts over medium distances attached to the wrist. The small size reduces power, but doesn't impede the hands so a melee weapon can be held in both hands. Requires almost a full turn to reload." es="Una ballesta de palanca en miniatura, sujeta a la muñeca, que dispara virotes a media distancia. Su pequeño tamaño reduce la potencia, pero no estorba a las manos, así que se puede empuñar un arma cuerpo a cuerpo con ambas. Necesita casi un turno entero para recargar."
     {
         en = "A miniature pull-lever crossbow that can propel bolts over medium distances attached to the wrist. The small size reduces power, but doesn't impede the hands. Requires almost a full turn to reload."
-        es = ""
+        es = "Una ballesta de palanca en miniatura, sujeta a la muñeca, que dispara virotes a media distancia. Su pequeño tamaño reduce la potencia, pero no estorba a las manos. Necesita casi un turno entero para recargar."
     }
     // context: legend_hand_crossbow.create.m.Description
     {
@@ -94067,10 +93814,9 @@ local pairs = [
         es = "Hacha de infantería"
     }
     // context: legend_infantry_axe.create.m.Description
-    // antes: en="A long, two-handed axe used by footmen in the noble wars" es="Un hacha larga a dos manos que usaban los soldados de infantería en las guerras nobiliarias"
     {
         en = "A long, two-handed axe used by footmen in the noble wars."
-        es = ""
+        es = "Un hacha larga a dos manos que usaban los soldados de infantería en las guerras nobiliarias."
     }
     // context: legend_infantry_axe.create.m.Description
     {
@@ -94174,10 +93920,9 @@ local pairs = [
         es = "Una daga hecha con el colmillo y la glándula venenosa de una araña de lomo rojo; puede inyectar veneno de lomo rojo en un objetivo"
     }
     // context: legend_redback_dagger.getTooltip.result.push().text
-    // antes: en="Applies redback poison to the target on any successful attack, dealing [color=%damage%]55[/color] damage over [color=%damage%]10[/color] turns." es="Aplica veneno de lomo rojo al objetivo con cualquier ataque exitoso, infligiendo [color=%damage%]55[/color] de daño a lo largo de [color=%damage%]10[/color] turnos."
     {
         en = "Applies redback poison to the target on any successful attack, dealing [color=%damage%]10[/color] damage a turn for [color=%damage%]3[/color] turns. The poison leaves the target Baffled on the first turn, Dazed on the second and Stunned on the third."
-        es = ""
+        es = "Aplica veneno de lomo rojo al objetivo con cualquier ataque exitoso, infligiendo [color=%damage%]10[/color] de daño por turno durante [color=%damage%]3[/color] turnos. El veneno deja al objetivo Desconcertado el primer turno, Atontado el segundo y Aturdido el tercero."
     }
     // context: legend_redback_dagger.getTooltip.result.push().text
     {
@@ -94185,10 +93930,9 @@ local pairs = [
         es = "Aplica veneno de lomo rojo al objetivo con cualquier ataque exitoso, infligiendo [color=%damage%]55[/color] de daño a lo largo de [color=%damage%]10[/color] turnos."
     }
     // context: legend_redback_dagger.getTooltip.result.push().text
-    // antes: en="Puncture damage is increased by [color=%positive%]33%[/color] vs rooted targets" es="El daño de Punción aumenta un [color=%positive%]33%[/color] contra objetivos inmovilizados"
     {
         en = "Puncture damage is increased by [color=%positive%]33%[/color] vs Rooted targets"
-        es = ""
+        es = "El daño de Punción aumenta un [color=%positive%]33%[/color] contra objetivos Enraizados"
     }
     // context: legend_redback_dagger.getTooltip.result.push().text
     {
@@ -94392,10 +94136,9 @@ local pairs = [
         es = "Bastón mágico con hoja"
     }
     // context: legend_mage_swordstaff.create.m.Description
-    // antes: en="While the nature of its construction remains a myth, this unique mage's swordstaff is permeated with magic. The blade almost hums through the air and it can slice through armor like butter." es="Aunque cómo se forjó sigue siendo un mito, este singular bastón de espada de mago está impregnado de magia. La hoja casi zumba al cortar el aire y atraviesa la armadura como si fuera mantequilla."
     {
         en = "While its origins remain shrouded in mystery, this unique swordstaff is permeated with magic. The blade hums as it slices through flesh and armor alike."
-        es = ""
+        es = "Aunque su origen sigue envuelto en misterio, este singular bastón de espada está impregnado de magia. La hoja zumba al atravesar por igual carne y armadura."
     }
     // context: legend_mage_swordstaff.create.m.Description
     {
@@ -94417,27 +94160,29 @@ local pairs = [
     // context: legend_named_barbdiche.create.m.Description
     {
         en = "This ornamented battleaxe betrays a certain care for the weapon that is uncharacteristic to the northern tribes."
-        es = ""
+        es = "Esta hacha de batalla ornamentada delata un cuidado por el arma impropio de las tribus del norte."
     }
     // FILE: scripts\items\weapons\named\legend_named_flamberge.nut
     // context: legend_named_flamberge.m.EffectTooltip.Text.(_item)()
     {
         // Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
+        // getRangeOfSpecialEffect da "\n[color=%positive%][min to max][/color]" con el ajuste ShowPotentialOnItems (activo por defecto); el patrón lo lleva escrito porque el rango tiene corchetes y una captura str no lo casa. Con el ajuste apagado lo cubre el patrón del corpus "[color=%positive%]<block:val>[/color] Block".
         mode = "pattern"
-        en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Block<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
-        es = ""
+        en = "[color=%positive%]+<v:int>[/color] Block\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "[color=%positive%]+<v>[/color] de Bloqueo\n[color=%positive%][<min> a <max>][/color]"
     }
     // context: legend_named_flamberge.m.EffectTooltip.Text.(_item)()
     {
         // Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
+        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min% to max][/color]%". Con el ajuste apagado el texto acaba en "on Hit " y este patrón no lo casa.
         mode = "pattern"
-        en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>%[/color] to apply Bleeding to the Target on Hit <::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"
-        es = ""
+        en = "[color=%positive%]+<v:int>%[/color] to apply Bleeding to the Target on Hit \n[color=%positive%][<min:int>% to <max:int>][/color]%"
+        es = "[color=%positive%]+<v>%[/color] de probabilidad de hacer sangrar al objetivo al impactar\n[color=%positive%][<min>% a <max>][/color]%"
     }
     // context: legend_named_flamberge.create.m.Description
     {
         en = "The flamberge is of similar length and weight as other zweihanders, but what makes it special is its jagged edge, capable of leaving nasty gashes in the body of the unwise victim."
-        es = ""
+        es = "El flamberge tiene una longitud y un peso parecidos a los de otros mandobles, pero lo que lo hace especial es su filo ondulado, capaz de dejar tajos feos en el cuerpo de la víctima imprudente."
     }
     // context: legend_named_flamberge.create.m.Description
     {
@@ -94497,10 +94242,9 @@ local pairs = [
     }
     // FILE: scripts\items\weapons\named\legend_named_goblin_staff.nut
     // context: legend_named_goblin_staff.create.m.Description
-    // antes: en="A gnarly staff carved from old and hard wood, decorated with a menacing skull, feathers and small bones. The runes on the head are intricate and tell a story that only the goblins can read." es="Un bastón nudoso tallado en madera vieja y dura, decorado con una calavera amenazante, plumas y huesecillos. Las runas de la cabeza son intrincadas y cuentan una historia que solo los goblins saben leer."
     {
         en = "A gnarly staff carved from old and hard wood, decorated with a menacing skull, feathers and small bones. The runes on the head are intricate and tell a story that only it's carver can read."
-        es = ""
+        es = "Un bastón nudoso tallado en madera vieja y dura, decorado con una calavera amenazante, plumas y huesecillos. Las runas de la cabeza son intrincadas y cuentan una historia que solo quien lo talló sabe leer."
     }
     // context: legend_named_goblin_staff.create.m.Description
     {
@@ -94545,10 +94289,9 @@ local pairs = [
     // en base_es
     // FILE: scripts\items\weapons\named\legend_named_infantry_axe.nut
     // context: legend_named_infantry_axe.create.m.Description
-    // antes: en="A long, exceptionally well crafted two-handed axe used by footmen in the noble wars" es="Un hacha larga a dos manos, de factura excepcional, que usaban los soldados de infantería en las guerras nobiliarias"
     {
         en = "A long, exceptionally well crafted two-handed axe used by footmen in the noble wars."
-        es = ""
+        es = "Un hacha larga a dos manos, de factura excepcional, que usaban los soldados de infantería en las guerras nobiliarias."
     }
     // context: legend_named_infantry_axe.create.m.Description
     {
@@ -94565,30 +94308,22 @@ local pairs = [
     // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
     {
         // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min to max][/color]". Con el ajuste apagado este patrón no lo casa.
         mode = "pattern"
-        en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Hitpoints<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
-        es = ""
+        en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<v:int>[/color] Hitpoints\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "[color=%skill%]Canción de vida[/color] recupera [color=%positive%]+<v>[/color] Puntos de vida\n[color=%positive%][<min> a <max>][/color]"
     }
+    // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
+    // en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Fatigue<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"  // combinación del extractor que el juego no produce (PossibleEffectIdx 0 da siempre Song of Life con Hitpoints)
+    // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
+    // en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Hitpoints<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"  // combinación del extractor que el juego no produce (PossibleEffectIdx 1 da siempre War Chant con Fatigue)
     // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
     {
         // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
+        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min to max][/color]". Con el ajuste apagado este patrón no lo casa.
         mode = "pattern"
-        en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Fatigue<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
-        es = ""
-    }
-    // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
-    {
-        // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
-        mode = "pattern"
-        en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Hitpoints<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
-        es = ""
-    }
-    // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
-    {
-        // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
-        mode = "pattern"
-        en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Fatigue<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
-        es = ""
+        en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<v:int>[/color] Fatigue\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+<v>[/color] de Fatiga\n[color=%positive%][<min> a <max>][/color]"
     }
     // context: legend_named_lute.create.m.Description
     {
@@ -94701,7 +94436,7 @@ local pairs = [
     // context: legend_named_staff_vala.getTooltip.result.push().text
     {
         en = "[color=%positive%]+15[/color] Block"
-        es = ""
+        es = "[color=%positive%]+15[/color] de Bloqueo"
     }
     // FILE: scripts\items\weapons\named\legend_named_swordstaff.nut
     // context: legend_named_swordstaff.create.m.Description
@@ -94723,12 +94458,7 @@ local pairs = [
     }
     // FILE: scripts\mapgen\templates\tactical\tactical_legend_beast_den_forest.nut
     // context: tactical_legend_beast_den_forest.plant.tree.hasSprite()
-    {
-        // if (tree.hasSprite("web") && ::Math.rand(1, 100) <= _webChance)
-        mode = "pattern"
-        en = "<tree.hasSprite(web)&&::Math.rand(1, 100)<=_webChance>"
-        es = ""
-    }
+    // en = "<tree.hasSprite(web)&&::Math.rand(1, 100)<=_webChance>"  // condición de código (if de generación de mapa); no se muestra
     // FILE: scripts\preload.nut
     // en = "<scriptsConfigPath>global"
     // en = "<scriptsConfigPath>ui"
@@ -94768,12 +94498,12 @@ local pairs = [
     // context: crafting_upgrade.create.m.Description
     {
         en = "Boxes, vials and racks - all organized well, so the craftsman always knows where to look."
-        es = ""
+        es = "Cajas, viales y estantes, todo bien organizado para que el artesano siempre sepa dónde buscar."
     }
     // context: crafting_upgrade.create.m.Effects
     {
         en = "Increase crafting speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de fabricación"
     }
     // FILE: scripts\retinue\followers\enchanter_upgrade.nut
     // context: enchanter_upgrade.create.m.Name
@@ -94784,17 +94514,17 @@ local pairs = [
     // context: enchanter_upgrade.create.m.Description
     {
         en = "The right tools, incense and a generous amount of candles all serve to create the proper setting for runecrafting."
-        es = ""
+        es = "Las herramientas adecuadas, el incienso y una generosa cantidad de velas sirven para crear el ambiente propicio para el grabado de runas."
     }
     // context: enchanter_upgrade.create.m.Effects
     {
         en = "Increase enchanting speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de encantamiento"
     }
     // context: enchanter_upgrade.create.m.Effects
     {
         en = "Produced runes have 50% increased potential"
-        es = ""
+        es = "Las runas producidas tienen un 50% más de potencial"
     }
     // FILE: scripts\retinue\followers\fletcher_upgrade.nut
     // context: fletcher_upgrade.create.m.Name
@@ -94805,12 +94535,12 @@ local pairs = [
     // context: fletcher_upgrade.create.m.Description
     {
         en = "Nothing warms a fighters heart like a full stockpile of ammunition."
-        es = ""
+        es = "Nada reconforta tanto el corazón de un luchador como una buena reserva de munición."
     }
     // context: fletcher_upgrade.create.m.Effects
     {
         en = "Increase fletching speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de fabricación de flechas"
     }
     // FILE: scripts\retinue\followers\gatherer_upgrade.nut
     // context: gatherer_upgrade.create.m.Name
@@ -94821,22 +94551,22 @@ local pairs = [
     // context: gatherer_upgrade.create.m.Description
     {
         en = "Long treks into the wilds require being able to take care of oneself. And to carry the supplies."
-        es = ""
+        es = "Las largas travesías por tierras salvajes exigen saber valerse por uno mismo. Y cargar con los suministros."
     }
     // context: gatherer_upgrade.create.m.Effects
     {
         en = "Increase gathering speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de recolección"
     }
     // context: gatherer_upgrade.create.m.Effects
     {
         en = "Reduces the chance of getting injured while gathering"
-        es = ""
+        es = "Reduce la probabilidad de herirse mientras se recolecta"
     }
     // context: gatherer_upgrade.create.m.Effects
     {
         en = "Reduces the search time for new gathering targets"
-        es = ""
+        es = "Reduce el tiempo de búsqueda de nuevos objetivos de recolección"
     }
     // FILE: scripts\retinue\followers\healer_upgrade.nut
     // context: healer_upgrade.create.m.Name
@@ -94847,22 +94577,22 @@ local pairs = [
     // context: healer_upgrade.create.m.Description
     {
         en = "A sturdy table and all the instruments needed to stich flesh and set limbs. Or to saw them off if needs be."
-        es = ""
+        es = "Una mesa robusta y todos los instrumentos necesarios para coser carne y recolocar miembros. O para serrarlos si hace falta."
     }
     // context: healer_upgrade.create.m.Effects
     {
         en = "Increase health regeneration speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de regeneración de salud"
     }
     // context: healer_upgrade.create.m.Effects
     {
         en = "Decreases the medicine cost of treating injuries by 25% and time by 33%"
-        es = ""
+        es = "Reduce un 25% el coste en medicina de tratar heridas y un 33% el tiempo"
     }
     // context: healer_upgrade.create.m.Effects
     {
         en = "Enables intensive treatment - healing hitpoints faster at the cost of medicine"
-        es = ""
+        es = "Permite el tratamiento intensivo: cura Puntos de vida más rápido a costa de medicina"
     }
     // FILE: scripts\retinue\followers\kitchen_upgrade.nut
     // context: kitchen_upgrade.create.m.Name
@@ -94873,33 +94603,33 @@ local pairs = [
     // context: kitchen_upgrade.create.m.Description
     {
         en = "A heavy iron pot in which stew is boiled. Proper grub for weary mercenaries."
-        es = ""
+        es = "Una pesada olla de hierro en la que se hierve el estofado. Rancho como es debido para mercenarios cansados."
     }
     // context: kitchen_upgrade.create.m.Effects
     {
         en = "Increase cooking speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de cocina"
     }
     // context: kitchen_upgrade.create.m.Effects
     {
         en = "Lower the amount of provisions used by the company by 20%"
-        es = ""
+        es = "Reduce un 20% la cantidad de provisiones que consume la compañía"
     }
     // FILE: scripts\retinue\followers\repair_upgrade.nut
     // context: repair_upgrade.create.m.Description
     {
         en = "No forge can function without an anvil or a hammer. And no company can function for long without a blacksmith."
-        es = ""
+        es = "Ninguna fragua puede funcionar sin un yunque o un martillo. Y ninguna compañía puede funcionar mucho tiempo sin un herrero."
     }
     // context: repair_upgrade.create.m.Effects
     {
         en = "Increases repairing speed by 33%"
-        es = ""
+        es = "Aumenta un 33% la velocidad de reparación"
     }
     // context: repair_upgrade.create.m.Effects
     {
         en = "Increases tool efficiency while repairing by 33%"
-        es = ""
+        es = "Aumenta un 33% la eficiencia de las herramientas al reparar"
     }
     // FILE: scripts\retinue\followers\scout_upgrade.nut
     // context: scout_upgrade.create.m.Name
@@ -94910,38 +94640,38 @@ local pairs = [
     // context: scout_upgrade.create.m.Description
     {
         en = "Maps, documents and scouting reports. Necessary equipment of every serious commander."
-        es = ""
+        es = "Mapas, documentos e informes de exploración. Equipo imprescindible de todo comandante serio."
     }
     // context: scout_upgrade.create.m.Effects
     {
         en = "Increase scouting speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de exploración"
     }
     // context: scout_upgrade.create.m.Effects
     {
         en = "Reduces the chance of getting injured while scouting"
-        es = ""
+        es = "Reduce la probabilidad de herirse mientras se explora"
     }
     // context: scout_upgrade.create.m.Effects
     {
         en = "Scout distant locations and reveal them on the map"
-        es = ""
+        es = "Explora lugares lejanos y los revela en el mapa"
     }
     // FILE: scripts\retinue\followers\training_upgrade.nut
     // context: training_upgrade.create.m.Description
     {
         en = "Dull swords, heavy weights and a training dummy - tools which can turn a farmer into a mercenary."
-        es = ""
+        es = "Espadas romas, pesas y un muñeco de entrenamiento: herramientas que pueden convertir a un granjero en un mercenario."
     }
     // context: training_upgrade.create.m.Effects
     {
         en = "Allows brothers to train more intensively and permanently increase their stats"
-        es = ""
+        es = "Permite a los hermanos entrenar con más intensidad y aumentar sus atributos de forma permanente"
     }
     // context: training_upgrade.create.m.Effects
     {
         en = "Reduces the chance of getting injured while training"
-        es = ""
+        es = "Reduce la probabilidad de herirse mientras se entrena"
     }
     // FILE: scripts\retinue\followers\workshop_upgrade.nut
     // context: workshop_upgrade.create.m.Name
@@ -94952,17 +94682,17 @@ local pairs = [
     // context: workshop_upgrade.create.m.Description
     {
         en = "Material oft goes to waste when there isn't enough space to take full stock of the inventory."
-        es = ""
+        es = "A menudo se desperdicia material cuando no hay espacio suficiente para hacer un inventario completo de las existencias."
     }
     // context: workshop_upgrade.create.m.Effects
     {
         en = "Increases salvage speed by 15%"
-        es = ""
+        es = "Aumenta un 15% la velocidad de desguace"
     }
     // context: workshop_upgrade.create.m.Effects
     {
         en = "Increases tool efficiency while salvaging by 40%"
-        es = ""
+        es = "Aumenta un 40% la eficiencia de las herramientas al desguazar"
     }
     // FILE: scripts\scenarios\tactical\legend_scenario_basilisks.nut
     // en = "ScenarioDefendTheHill::generate()"
@@ -95241,10 +94971,9 @@ local pairs = [
         es = "La Camarilla"
     }
     // context: legends_necro_scenario.create.m.Description
-    // antes: en="[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] Death is no barrier, others flee from its yawning abyss, but we embrace the other side. \n\n[color=#bcad8c]Dark arts:[/color] Start with three apprentice necromancers, each with their own strengths and weaknesses. Killed fighters in your employ have a chance to survive as undead.\n[color=#bcad8c]Gruesome harvest:[/color] Collect human corpses to fashion new minions, maintain them with medical supplies.\n[color=#bcad8c]Blood magic:[/color] Cultists and other macabre backgrounds will flock to join you and cost 25% less to maintain. Cannot hire pious backgrounds. Everyone else costs 50% more to upkeep.\n[color=#bcad8c]Avatars:[/color] If all three necromancers die, the spell is broken and the story ends.[/p]" es="[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#dda21f]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#dda21f]Cosecha macabra:[/color] Recoge cadáveres humanos para fabricar nuevos esbirros y mantenlos con medicina.\n[color=#dda21f]Magia de sangre:[/color] Los cultistas y otros trasfondos macabros acudirán en masa a unirse a ti y su mantenimiento costará un [color=%positive%]25%[/color] menos. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un [color=%negative%]50%[/color] más.\n[color=#dda21f]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] Death is no barrier, others flee from its yawning abyss, but we embrace the other side. \n\n[color=#bcad8c]Dark Arts:[/color] Start with three apprentice necromancers, each with their own strengths and weaknesses. Killed fighters in your employ have a chance to survive as undead.\n[color=#bcad8c]Blood magic:[/color] Cultists, gravediggers and similar  backgrounds will cost 25% less to maintain and gain +10 melee skill. Gravediggers and graverobbers will aid you more in gathering corpses. Cannot hire pious backgrounds. Everyone else costs 20% more to upkeep.\n[color=#bcad8c]Avatars:[/color] If all three necromancers die, the spell is broken and the story ends.[/p]"
-        es = ""
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#bcad8c]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#bcad8c]Magia de sangre:[/color] Los cultistas, sepultureros y trasfondos similares cuestan un 25% menos de mantener y obtienen +10 de Habilidad cuerpo a cuerpo. Los sepultureros y ladrones de tumbas te ayudarán más a reunir cadáveres. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un 20% más.\n[color=#bcad8c]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
     }
     // context: legends_necro_scenario.create.m.Description
     {
@@ -95334,10 +95063,9 @@ local pairs = [
         es = "Tribu nómada"
     }
     // context: legends_nomad_scenario.create.m.Description
-    // antes: en="[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript hunted in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States are hostile and will always decline in favour with you while Northern Nobles will have a cold relationship with you but will not decline. The more nomads in your party the stronger this effect will be.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Settlements may contain Nomads and Bladedancers displaced from their lands willing to fight for you. Nomads, Muladis and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Other Nomads are friendly to you.[/p]" es="[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta perseguidos en el desierto. \n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado son hostiles y su favor hacia ti no dejará de caer, mientras que los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Cuantos más nómadas haya en tu grupo, más fuerte será este efecto.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=%positive%]30%[/color] en el mapa del mundo. En los asentamientos puede haber nómadas y Danzadores de la Espada desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes y Danzadores de la Espada cuestan un [color=%positive%]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja 'Lector del viento' al ser reclutados. Los Danzadores de la Espada obtienen la ventaja 'Esquivar'. Los demás nómadas te son amistosos.[/p]"
     {
         en = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States will start and remain hostile. Northern Nobles will have a cold relationship with you but will not decline. Other Nomads are friendly to you.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Steppe settlements may contain Nomads displaced from their lands willing to fight for you. Nomads, Muladis, Indebted and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Indebted gain 'Colossus'.[/p]"
-        es = ""
+        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta en el desierto. \n[color=#bcad8c]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado empiezan siendo hostiles y lo seguirán siendo. Los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Los demás nómadas te son amistosos.\n[color=#bcad8c]Vida nómada:[/color] El radio de visión aumenta un 30% en el mapa del mundo. En los asentamientos de la estepa puede haber nómadas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes, endeudados y Danzadores de la Espada cuestan un 25% menos de contratar y mantener.\n[color=#bcad8c]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja 'Lector del viento' al ser reclutados. Los Danzadores de la Espada obtienen la ventaja 'Esquivar'. Los endeudados obtienen 'Coloso'.[/p]"
     }
     // context: legends_nomad_scenario.create.m.Description
     {
@@ -95365,10 +95093,9 @@ local pairs = [
         es = "{Sabes poco de %name%, que prefiere guardar silencio y no relacionarse con nadie. Sin embargo, su lealtad a la tribu nunca se ha puesto en duda.}"
     }
     // context: legends_nomad_scenario.onSpawnAssets.bros[4].getBackground().m.RawDescription
-    // antes: en="{Be it rabbit, snake or hyena - little stands a chance against %name% who readily hits their target with all the same precision. The change to conscripts over wildlife came as a challenge at first until they realised they just needed to aim slightly lower than normal.}" es="{Ya sea conejo, serpiente o hiena, pocas presas tienen alguna oportunidad contra %name%, que acierta a su blanco siempre con la misma precisión. Pasar de la fauna salvaje a los reclutas fue un desafío al principio, hasta que se dio cuenta de que solo tenía que apuntar un poco más bajo de lo normal.}"
     {
         en = "{Be it rabbit, snake or hyena - little stands a chance against %name% who readily hits their target with all the same precision. The change to conscripts over wildlife came as a challenge at first until they realised they just needed to aim slightly high than usual.}"
-        es = ""
+        es = "{Ya sea conejo, serpiente o hiena, pocas presas tienen alguna oportunidad contra %name%, que acierta a su blanco siempre con la misma precisión. Pasar de la fauna salvaje a los reclutas fue un desafío al principio, hasta que se dio cuenta de que solo tenía que apuntar un poco más alto de lo habitual.}"
     }
     // context: legends_nomad_scenario.onSpawnAssets.bros[4].getBackground().m.RawDescription
     {
@@ -95398,7 +95125,7 @@ local pairs = [
     // context: legends_nomad_scenario.onHiredByScenario._bro.improveMood()
     {
         en = "I was emancipated!"
-        es = ""
+        es = "¡Me dieron la libertad!"
     }
     // context: legends_nomad_scenario.onHiredByScenario._bro.worsenMood()
     {
@@ -95506,10 +95233,9 @@ local pairs = [
         es = "{%name% nació de los amoríos ilegítimos de una noble, que abandonó a la criatura en una zanja al borde del bosque para que se la llevaran los lobos. Funcionó, aunque no como esperaba: %name% acabó al cuidado de una loba sin cachorros propios. Cuando unos cazadores furtivos vengativos mataron a la loba, %name% se propuso vivir lo más lejos posible de la sociedad. Hasta el día en que alguien de los guardabosques cayó de cabeza en su choza}"
     }
     // context: legends_rangers_scenario.onSpawnAssets.bros[1].worsenMood()
-    // antes: en="Had my home destroyed by an idiot" es="Alguien con muy pocas luces me destrozó la casa"
     {
         en = "Had his home destroyed by a clumsy intruder"
-        es = ""
+        es = "Un intruso torpe le destrozó la casa"
     }
     // context: legends_rangers_scenario.onSpawnAssets.bros[1].worsenMood()
     {
@@ -95593,10 +95319,9 @@ local pairs = [
     }
     // FILE: scripts\scenarios\world\legends_solo_necro_scenario.nut
     // context: legends_solo_necro_scenario.create.m.Description
-    // antes: en="[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] What is there to do when you have reached the top? Perhaps more dangers and intrigue await? \n\n[color=#bcad8c]Dark sway:[/color] Start with a master necromancer, two puppets and three mortals.\n[color=#bcad8c]Not a fighter:[/color] The master necromancer gains martial perks later into their development, but gains experience faster. If the master necromancer dies, the binds are broken and the journey ends. Puppets under your control gain bonuses to health, while mortals wither away from sickness. There is a chance mortals in your party will be risen again as undead if killed.\n[color=#bcad8c]Dark company:[/color] Cultists, Gravediggers, Graverobbers and Anatomists will flock to join you and gain the 'Siphon' skill. Most other backgrounds cost 20% more to recruit and maintain. Cannot hire pious backgrounds.\n[color=#bcad8c]A terrible reputation:[/color] Recruits cannot hate the undead, relationships are poor with all factions and degrade slowly each day. Undead are passive towards you, and will steadily gain in relationship over time if attacked.[/p]" es="[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] ¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#dda21f]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos marionetas y tres mortales.\n[color=#dda21f]Sin madera de luchador:[/color] Tu nigromante obtiene ventajas marciales más adelante en su desarrollo, pero gana experiencia más rápido. Si tu nigromante muere, los lazos se rompen y el viaje termina. Las marionetas bajo tu control obtienen bonificaciones de salud, mientras que los mortales se consumen por la enfermedad. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#dda21f]Compañía oscura:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad 'Absorber'. La mayoría de los demás trasfondos cuestan un [color=%negative%]20%[/color] más de reclutar y mantener. No puedes contratar trasfondos piadosos.\n[color=#dda21f]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son atacados.[/p]"
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] What is there to do when you have reached the top? Perhaps more dangers and intrigue await? \n\n[color=#bcad8c]Dark Sway:[/color] Start with a master necromancer, two undead and three mortals. The master necromancer gains experience faster, but the story ends if he dies. Puppets under your control gain bonus health..\n[color=#bcad8c]Morbid Company:[/color] Cultists, Gravediggers, Graverobbers and Anatomists will flock to join you and gain the 'Siphon' skill. Cannot hire pious backgrounds and other mortals will get sick under your command.There is a chance mortals in your party will be risen again as undead if killed.\n[color=#bcad8c]A Terrible Reputation:[/color] Recruits cannot hate undead, relationships are poor with all factions and degrade slowly each day. Undead are passive towards you, and will steadily gain in relationship over time if betrayed.[/p]"
-        es = ""
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] ¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#bcad8c]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos no muertos y tres mortales. Tu nigromante gana experiencia más rápido, pero la historia termina si muere. Las marionetas bajo tu control obtienen una bonificación de salud.\n[color=#bcad8c]Compañía morbosa:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad 'Absorber'. No puedes contratar trasfondos piadosos, y los demás mortales enfermarán bajo tu mando. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#bcad8c]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son traicionados.[/p]"
     }
     // context: legends_solo_necro_scenario.create.m.Description
     {
@@ -95710,10 +95435,9 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\legend_apothecary_mushrooms_skill.nut
     // context: legend_apothecary_mushrooms_skill.create.m.Description
-    // antes: en="Give these strange mushrooms to an adjacent ally, or eat them yourself to enter a state of trance-like state with otherworldy dodging and no sense of pain. May result in sickness. The effect will slowly wear off over 4 turns. Can not be used while engaged in melee, and anyone receiving the item needs to have a free bag slot." es="Da estos extraños champiñones a un aliado adyacente, o cómetelos para entrar en un estado de trance con una capacidad de esquiva sobrenatural y sin sentir dolor. Puede provocar enfermedad. El efecto se disipa poco a poco a lo largo de [color=#135213]4[/color] turnos. No se puede usar mientras se está trabado en combate cuerpo a cuerpo, y quien reciba el objeto necesita tener una ranura libre en la bolsa."
     {
         en = "Give these strange mushrooms to an adjacent ally, or eat them yourself to enter a state of trance-like state with otherworldly dodging and no sense of pain. May result in sickness. The effect will slowly wear off over 4 turns. Can not be used while engaged in melee, and anyone receiving the item needs to have a free bag slot."
-        es = ""
+        es = "Da estos extraños champiñones a un aliado adyacente, o cómetelos para entrar en un estado de trance con una capacidad de esquiva sobrenatural y sin sentir dolor. Puede provocar enfermedad. El efecto se disipa poco a poco a lo largo de 4 turnos. No se puede usar mientras se está trabado en combate cuerpo a cuerpo, y quien reciba el objeto necesita tener una ranura libre en la bolsa."
     }
     // context: legend_apothecary_mushrooms_skill.create.m.Description
     {
@@ -95753,17 +95477,17 @@ local pairs = [
     // context: legend_backstab_skill.create.m.Description
     {
         en = "A quick and fast stab that takes advantage of a distracted target."
-        es = ""
+        es = "Una puñalada rápida y veloz que se aprovecha de un objetivo distraído."
     }
     // context: legend_backstab_skill.getTooltip.ret.extend().text
     {
         en = "Deal an additional [color=%positive%]5%[/color] Damage per target surrounding the target up to a maximum of [color=%positive%]25%[/color]"
-        es = ""
+        es = "Inflige un [color=%positive%]5%[/color] de daño adicional por cada combatiente que rodee al objetivo, hasta un máximo del [color=%positive%]25%[/color]"
     }
     // context: legend_backstab_skill.getTooltip.ret.extend().text
     {
         en = "An additional [color=%positive%]3%[/color] of any damage ignores armor per target surrounding the target up to a maximum of [color=%positive%]15%[/color]"
-        es = ""
+        es = "Un [color=%positive%]3%[/color] adicional de cualquier daño ignora la armadura por cada combatiente que rodee al objetivo, hasta un máximo del [color=%positive%]15%[/color]"
     }
     // FILE: scripts\skills\actives\legend_banshee_scream_skill.nut
     // context: legend_banshee_scream_skill.onUse.::Tactical.EventLog.log()
@@ -95858,15 +95582,14 @@ local pairs = [
     // context: legend_buckler_bash_skill.getTooltip.ret.push().text
     {
         en = "Inflicts [color=%damage%]%_fatPerHit%[/color] extra fatigue"
-        es = ""
+        es = "Inflige [color=%damage%]%_fatPerHit%[/color] de fatiga adicional"
     }
     // context: legend_buckler_bash_skill.getTooltip.ret.push().text
-    // antes: en="Has a [color=%positive%]100%[/color] chance to baffle on a hit" es="Tiene un [color=%positive%]100%[/color] de probabilidad de desconcertar al impactar"
     {
         // text = "Has a [color=%positive%]100%[/color] chance to apply [color=%status%]Baffled[/color] on a hit"
         mode = "pattern"
         en = "Has a [color=%positive%]100%[/color] chance to apply [color=%status%]Baffled[/color] on a hit"
-        es = ""
+        es = "Tiene un [color=%positive%]100%[/color] de probabilidad de aplicar [color=%status%]Desconcertado[/color] al impactar"
     }
     // context: legend_buckler_bash_skill.getTooltip.ret.push().text
     {
@@ -95884,7 +95607,7 @@ local pairs = [
     // context: legend_cacophony_skill.create.m.Description
     {
         en = "Assault the senses of your target with a wild clamor and noise from your instrument, leaving them distracted. Does no damage and requires an instrument."
-        es = ""
+        es = "Asalta los sentidos de tu objetivo con el estruendo salvaje y el ruido de tu instrumento, y déjalo distraído. No inflige daño y requiere un instrumento."
     }
     // context: legend_cacophony_skill.onUse.logString
     {
@@ -95934,10 +95657,9 @@ local pairs = [
     // en base_es
     // FILE: scripts\skills\actives\legend_chain_lightning_skill.nut
     // context: legend_chain_lightning_skill.create.m.Description
-    // antes: en="Unleash an arcing barrage that strikes an opponent, sending sparks from opponent to opponent. Fatigue and action costs from staff mastery. " es="Desata una descarga en arco que golpea a un oponente y salta en chispas de un oponente a otro. Costes de Fatiga y de acción según la maestría con bastón. "
     {
         en = "Unleash an arcing barrage that strikes an opponent, sending sparks from opponent to opponent."
-        es = ""
+        es = "Desata una descarga en arco que golpea a un oponente y salta en chispas de un oponente a otro."
     }
     // context: legend_chain_lightning_skill.create.m.Description
     {
@@ -95950,21 +95672,20 @@ local pairs = [
     {
         // text = "Chance to hit is based on Resolve, and damage is increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]" + this.m.DamageResolveCutoff + "[/color]"
         mode = "pattern"
-        en = "Chance to hit is based on Resolve, and damage is increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]<this.m.DamageResolveCutoff>[/color]"
-        es = ""
+        en = "Chance to hit is based on Resolve, and damage is increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]<cutoff:int>[/color]"
+        es = "La probabilidad de impactar depende de la Resolución, y el daño aumenta en [color=%positive%]1[/color] por cada punto de Resolución por encima de [color=%positive%]<cutoff>[/color]"
     }
     // context: legend_chain_lightning_skill.getTooltip.ret.extend().text
     {
         // text = "Chains to up to [color=%positive%]" + this.m.ChainingTimes + "[/color] more enemies next to the target on a hit, each taking the same damage"
         mode = "pattern"
-        en = "Chains to up to [color=%positive%]<this.m.ChainingTimes>[/color] more enemies next to the target on a hit, each taking the same damage"
-        es = ""
+        en = "Chains to up to [color=%positive%]<n:int>[/color] more enemies next to the target on a hit, each taking the same damage"
+        es = "Al impactar, salta hasta a [color=%positive%]<n>[/color] enemigos más adyacentes al objetivo, y cada uno recibe el mismo daño"
     }
     // context: legend_chain_lightning_skill.getTooltip.ret.push().text
-    // antes: en="[color=%negative%]This character must be equipped with a magic staff[/color]" es="[color=%negative%]Este personaje debe llevar equipado un bastón mágico[/color]"
     {
         en = "[color=%negative%]Can only be used while wielding a magic staff[/color]"
-        es = ""
+        es = "[color=%negative%]Solo se puede usar empuñando un bastón mágico[/color]"
     }
     // context: legend_chain_lightning_skill.getTooltip.ret.push().text
     {
@@ -95974,7 +95695,7 @@ local pairs = [
     // context: legend_chain_lightning_skill.getTooltip.ret.push().text
     {
         en = "[color=%negative%]Cannot be used while engaged in melee[/color]"
-        es = ""
+        es = "[color=%negative%]No se puede usar mientras se está en combate cuerpo a cuerpo[/color]"
     }
     // context: legend_chain_lightning_skill.getTooltip.ret.extend().text
     {
@@ -96001,10 +95722,9 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\legend_choke_skill.nut
     // context: legend_choke_skill.create.m.Description
-    // antes: en="A well-placed attack at an opponent's neck. Ignores all armor but is harder to hit with. Hit chance is based on target's fatigue. Damage is based on the difference in fatigue. Deals 50% damage against grappled or choked enemies. Hit chance is increased against grappled, stunned, netted, dazed, parried or sleeping enemies. Requires both hands to be free." es="Un ataque bien colocado al cuello de un oponente. Ignora toda la armadura, pero es más difícil acertar con él. La probabilidad de acierto depende de la fatiga del objetivo. El daño depende de la diferencia de fatiga. Inflige un 50% del daño contra enemigos agarrados o estrangulados. La probabilidad de acierto aumenta contra enemigos agarrados, aturdidos, enredados en una red, atontados, contrarrestados o dormidos. Requiere tener ambas manos libres."
     {
         en = "A well-placed attack at an opponent's neck. Ignores all armor but is harder to hit with. Hit chance is based on target's fatigue and damage is based on the difference in fatigue. Requires both hands to be free."
-        es = ""
+        es = "Un ataque bien colocado al cuello de un oponente. Ignora toda la armadura, pero es más difícil acertar con él. La probabilidad de acierto depende de la fatiga del objetivo, y el daño, de la diferencia de fatiga. Requiere tener ambas manos libres."
     }
     // context: legend_choke_skill.create.m.Description
     {
@@ -96029,7 +95749,7 @@ local pairs = [
     // context: legend_choke_skill.getTooltip.tooltip.extend().text
     {
         en = "Additionally if your target is [color=%effect%]Bewildered[/color], [color=%effect%]Dazed[/color] or [color=%effect%]Parried[/color] hitchance is increased by [color=%positive%]+10%[/color], if they are stunned or rooted you gain [color=%positive%]+25%[/color], if they are [color=%effect%]Grappled[/color], [color=%effect%]Tackled[/color], [color=%effect%]Fleeing[/color] or [color=%effect%]Sleeping[/color] you gain [color=%positive%]+50%[/color]"
-        es = ""
+        es = "Además, si tu objetivo está [color=%effect%]Perplejo[/color], [color=%effect%]Atontado[/color] o [color=%effect%]Contrarrestado[/color], la probabilidad de impactar aumenta un [color=%positive%]+10%[/color]; si está aturdido o enraizado, ganas un [color=%positive%]+25%[/color], y si está [color=%effect%]Agarrado[/color], [color=%effect%]Derribado[/color], [color=%effect%]Huyendo[/color] o [color=%effect%]Durmiendo[/color], ganas un [color=%positive%]+50%[/color]"
     }
     // context: legend_choke_skill.onUse.::Tactical.EventLog.log()
     {
@@ -99293,10 +99013,9 @@ local pairs = [
         es = "Los vendedores de sanguijuelas tienen una mentalidad dudosa incluso en sus mejores momentos, pero sus insólitos remedios suelen ayudar a quienes no pueden pagarse un sanador de verdad."
     }
     // context: legend_leech_peddler_background.create.m.GoodEnding
-    // antes: en="%name% continued their bizaare adventure after you left %companyname%, soon after they made their way back to the swamps in search of new 'pets'. They happened to bump into a {wildwoman | wildman} who was almost derranged as they were. They quickly formed a bond and it is said they adopted children and now leave peacefully in the swamp. However you suspect said children are really just more leeches." es="%name% continuó con su estrafalaria aventura cuando dejaste %companyname%, y poco después volvió a los pantanos en busca de nuevas «mascotas». Allí se topó con {una salvaje | un salvaje} que tenía la cabeza casi tan perdida como la suya. Enseguida congeniaron y, según dicen, adoptaron hijos y ahora viven en paz en el pantano. Aunque sospechas que esos hijos no son más que otras sanguijuelas."
     {
         en = "%name% continued %their% bizarre adventure after you left %companyname%, soon after %they% made %their% way back to the swamps in search of new 'pets'. %They% happened to bump into a {wildwoman | wildman} who was almost as deranged as %they% is. %They% quickly formed a bond and it is said %they% adopted children and now leave peacefully in the swamp. However you suspect said children are really just more leeches."
-        es = ""
+        es = "%name% continuó con su estrafalaria aventura cuando dejaste %companyname%, y poco después volvió a los pantanos en busca de nuevas «mascotas». Allí se topó con {una salvaje | un salvaje} que tenía la cabeza casi tan perdida como la suya. Enseguida congeniaron y, según dicen, adoptaron hijos y ahora viven en paz en el pantano. Aunque sospechas que esos hijos no son más que otras sanguijuelas."
     }
     // context: legend_leech_peddler_background.create.m.GoodEnding
     {
@@ -99304,10 +99023,9 @@ local pairs = [
         es = "%name% continuó con su estrafalaria aventura cuando dejaste %companyname%, y poco después volvió a los pantanos en busca de nuevas «mascotas». Allí se topó con {una salvaje | un salvaje} que tenía la cabeza casi tan perdida como la suya. Enseguida congeniaron y, según dicen, adoptaron hijos y ahora viven en paz en el pantano. Aunque sospechas que esos hijos no son más que otras sanguijuelas."
     }
     // context: legend_leech_peddler_background.create.m.BadEnding
-    // antes: en="%name% went off to join another mercanry company in a large city somewhere. They travelled with what is said to be a witch hunter and a small boy. What became of %name% is unknown at that point - some say they were killed... or worse." es="%name% se marchó para unirse a otra compañía de mercenarios en alguna gran ciudad. Según dicen, viajaba con un cazador de brujas y un niño pequeño. A partir de ahí, se desconoce qué fue de %name%: hay quien dice que encontró la muerte... o algo peor."
     {
         en = "%name% went off to join another mercenary company in a large city somewhere. %They% traveled with what is said to be a witch hunter and a small boy. What became of %name% is unknown at that point - some say they were killed... or worse."
-        es = ""
+        es = "%name% se marchó para unirse a otra compañía de mercenarios en alguna gran ciudad. Según dicen, viajaba con un cazador de brujas y un niño pequeño. A partir de ahí, se desconoce qué fue de %name%: hay quien dice que encontró la muerte... o algo peor."
     }
     // context: legend_leech_peddler_background.create.m.BadEnding
     {
@@ -99335,10 +99053,9 @@ local pairs = [
         es = "el Tarrero"
     }
     // context: legend_leech_peddler_background.onBuildDescription
-    // antes: en="{%name% is an odd sort - clearly unhinged enough to go hunting for bloodsucking worms but also to treat them as their own children. | If you look closely, %name% will stroke a small jar of leeches under their arm and 'play' with them - as if playing with an infant. | If you listen carefully, you can make out %name% pressing their lips to the glass jar of angry leeches and whispering to them about this and that. | No matter the weather, the leeches must be cared and accounted for. | %name% will frequently dive into pools of murky water for more leeches. The location or current situation they perform this in seems to have no impact on them. | If you look closely, you can make out that the leeches are scared of %name% and, under no circamstances, attempt to feed off them. Makes you wonder if they know something you don't... | Everyone needs a hobby, and %name% managed to make their dreams become reality - even if that means wading waist deep through cold, murky water. | In a time of war, healers are always needed. However the profession can be somewhat...muddy at times. Often requiring mercenaries to look for alternative methods for healing.} {%name% talks at length about how to catch and care for leeches, often three or four times a day. Everyone normally zones out during these times however, so what %name% says could well be gibberish. | %name% assures you they are of sound mind - often saying that they worked for nobles. However the fact that they are still wading through water looking for bloodsucking worms may say a lot about that venture. | %name% sometimes breaks into a weep - going into detail about how they once sold leeches and never forgave themselves for it. Someone normally has to hug them to stop the flow of tears and sobbing. | Their background is somewhat a mystery - they live as a hermit would but are educated like a scribe would be. Perhaps they were never always like this? | They offer you a fat leech, one of the largest you have ever seen. You shake your head sideways. Dejected they kiss the leech on where it's forehad would be before comitting it back to the jar. | %name% sometimes goes into depth about how they were once in love with a young man. However at the end of the story you still have doubts as if to this mystery lover is a man or leech. | The peddler assures you that all their leeches have names. They go to press their finger against the razor maw of each leech pushing angrily against their glass prison but you interject in time to say that won't be needed. Somehow they still seem happy. | %name% says that this job puts food on the table for their family. You eye the jar of leeches and ask where they live. But you think you already know what she means.} {It didn't take long for war and famine to find %name%'s village, but instead of being forced out they made a tidy sum offering 'leech based services' to the dying locals. They also refuse to say what became of all of them. | %name% is always happy to find a bountiful harvest - however you suspect they do not mean crops or other things normal people would mean by that. | %name% was captured by bandits a few nights ago. Where any other woman would've been beaten and killed, the bandits instead decided to let her go. Looking at the way she strokes that jar, you can see why. | %name% says she founded a cult just outside of %randomtown%, she askes you if you'd like to guess as to what they worshipped. But you suspect you know the answer already. | When asked as to why she would join a band of militia, %name% simply stares over your shoulder, occasioanlly breaking character to check her leeches are still okay. | %name% says they tried to be a merchant at one point in life, but it turns out everyone else is 'too uneducated' to apprecaite the value of leech companions.}" es="{%name% es una mujer peculiar: lo bastante trastornada como para salir a cazar gusanos chupasangre, pero también para tratarlos como a sus propios hijos. | Si te fijas bien, verás a %name% acariciar un tarrito de sanguijuelas que lleva bajo el brazo y «jugar» con ellas, como quien juega con un bebé. | Si escuchas con atención, alcanzas a oír a %name% pegar los labios al tarro de cristal lleno de sanguijuelas furiosas y susurrarles sobre esto y aquello. | Haga el tiempo que haga, hay que cuidar de las sanguijuelas y tenerlas todas contadas. | %name% se zambulle a menudo en charcas de agua turbia en busca de más sanguijuelas. El lugar o la situación en que lo haga no parecen importarle lo más mínimo. | Si te fijas bien, notarás que las sanguijuelas temen a %name% y que no intentan alimentarse de ella bajo ninguna circunstancia. Te hace pensar que saben algo que tú no... | Todo el mundo necesita una afición, y %name% logró hacer realidad sus sueños, aunque eso suponga meterse hasta la cintura en aguas frías y turbias. | En tiempos de guerra siempre hacen falta sanadores. Sin embargo, la profesión puede ser algo... fangosa a veces, y a menudo obliga a los mercenarios a buscar métodos alternativos de curación.} {%name% habla largo y tendido sobre cómo atrapar y cuidar sanguijuelas, a menudo tres o cuatro veces al día. Pero en esos momentos todos suelen desconectar, así que lo que dice %name% bien podrían ser sandeces. | %name% te asegura que está en su sano juicio, y a menudo dice que trabajó para nobles. Sin embargo, que siga vadeando aguas en busca de gusanos chupasangre quizá diga mucho de cómo le fue en aquella empresa. | A veces %name% rompe a llorar y cuenta con todo detalle cómo una vez vendió sanguijuelas y nunca se lo perdonó. Normalmente alguien tiene que abrazarla para que deje de llorar y sollozar. | Su pasado es todo un misterio: vive como una ermitaña, pero tiene la educación de una escriba. ¿Quizá no siempre fue así? | Te ofrece una sanguijuela gorda, una de las más grandes que has visto nunca. Niegas con la cabeza. Abatida, besa la sanguijuela en lo que sería su frente antes de devolverla al tarro. | A veces %name% se explaya contando que una vez estuvo enamorada de un joven. Pero al final de la historia aún te queda la duda de si ese amor misterioso era una persona o una sanguijuela. | La vendedora te asegura que todas sus sanguijuelas tienen nombre. Se dispone a apretar el dedo contra las fauces afiladas de cada una, que empujan furiosas contra su prisión de cristal, pero intervienes a tiempo para decirle que no hará falta. Aun así, de algún modo parece contenta. | %name% dice que este trabajo le permite llevar comida a la mesa de su familia. Miras el tarro de sanguijuelas y le preguntas dónde viven. Pero crees que ya sabes a qué se refiere.} {La guerra y el hambre no tardaron en llegar a la aldea de %name%, pero en vez de verse obligada a marcharse, sacó una buena suma ofreciendo «servicios a base de sanguijuelas» a los lugareños moribundos. Eso sí, se niega a contar qué fue de todos ellos. | A %name% siempre le alegra encontrar una cosecha abundante, aunque sospechas que no se refiere a cultivos ni a nada de lo que entendería por eso la gente normal. | Unos bandidos capturaron a %name% hace unas noches. Donde a cualquier otra mujer la habrían apaleado y matado, los bandidos decidieron dejarla marchar. Viendo cómo acaricia ese tarro, entiendes por qué. | %name% dice que fundó una secta a las afueras de %randomtown% y te pregunta si quieres adivinar a qué rendían culto. Pero sospechas que ya sabes la respuesta. | Cuando le preguntas por qué se uniría a una banda de milicianos, %name% se limita a mirar por encima de tu hombro, y solo sale de su ensimismamiento de vez en cuando para comprobar que sus sanguijuelas siguen bien. | %name% cuenta que una vez intentó ser mercader, pero resulta que todos los demás son «demasiado incultos» para apreciar el valor de tener sanguijuelas por compañía.}"
     {
         en = "{%name% is an odd sort - clearly unhinged enough to go hunting for bloodsucking worms but also to treat them as %their% own children. | If you look closely, %name% will stroke a small jar of leeches under %their% arm and 'play' with them - as if playing with an infant. | If you listen carefully, you can make out %name% pressing %their% lips to the glass jar of angry leeches and whispering to them about this and that. | No matter the weather, the leeches must be cared and accounted for. | %name% will frequently dive into pools of murky water for more leeches. The location or current situation they perform this in seems to have no impact on them. | If you look closely, you can make out that the leeches are scared of %name% and, under no circumstances, attempt to feed off %them%. Makes you wonder if they know something you don't... | Everyone needs a hobby, and %name% managed to make %their% dreams become reality - even if that means wading waist deep through cold, murky water. | In a time of war, healers are always needed. However the profession can be somewhat...muddy at times. Often requiring mercenaries to look for alternative methods for healing.} {%name% talks at length about how to catch and care for leeches, often three or four times a day. Everyone normally zones out during these times however, so what %name% says could well be gibberish. | %name% assures you %they% is of sound mind - often saying that %they% worked for nobles. However the fact that %they% is still wading through water looking for bloodsucking worms may say a lot about that venture. | %name% sometimes breaks into a weep - going into detail about how %they% once sold leeches and never forgave %themselves% for it. Someone normally has to hug %them% to stop the flow of tears and sobbing. | %Their% background is somewhat a mystery - %they% lives as a hermit would but is educated like a scribe would be. Perhaps %they% wasn't always like this? | %They% offers you a fat leech, one of the largest you have ever seen. You shake your head sideways. Dejected they kiss the leech on where it's forehead would be, before pushing it gently back in the jar. | %name% sometimes goes in depth about how %they% was once in love. However at the end of the story you still have doubts as if this mystery lover is a person or a leech. | The peddler assures you that all %their% leeches have names. %They% presses %their% finger against the razor maw of each leech pushing angrily against their glass prison but you interject in time to say that won't be needed. Somehow %they% still seems happy. | %name% says that this job puts food on the table for their family. You eye the jar of leeches and ask where they live. But you think you already know what %they% mean.} {It didn't take long for war and famine to find %name%'s village, but instead of being forced out %they% made a tidy sum offering 'leech based services' to the dying locals. %They% also refuses to say what became of all of them. | %name% is always happy to find a bountiful harvest - however you suspect they do not mean crops or other things normal people would mean by that. | %name% was captured by bandits a few nights ago. Where any other %person% would've been beaten, killed or worse, the bandits instead decided to let %them% go. Looking at the way %they% strokes that jar, you can see why. | %name% says %they% founded a cult just outside of %randomtown%, %they% asks you if you'd like to guess as to what they worshipped. But you suspect you know the answer already. | When asked as to why %they% would join a band of militia, %name% simply stares over your shoulder, occasionally breaking character to check if %their% leeches are still okay. | %name% says they tried to be a merchant at one point in life, but it turns out everyone else is 'too uneducated' to appreciate the value of leech companions.}"
-        es = ""
+        es = "{%name% es un caso peculiar: lo bastante trastornad%o% como para salir a cazar gusanos chupasangre, pero también para tratarlos como a sus propios hijos. | Si te fijas bien, verás a %name% acariciar un tarrito de sanguijuelas que lleva bajo el brazo y «jugar» con ellas, como quien juega con un bebé. | Si escuchas con atención, alcanzas a oír a %name% pegar los labios al tarro de cristal lleno de sanguijuelas furiosas y susurrarles sobre esto y aquello. | Haga el tiempo que haga, hay que cuidar de las sanguijuelas y tenerlas todas contadas. | %name% se zambulle a menudo en charcas de agua turbia en busca de más sanguijuelas. El lugar o la situación en que lo haga no parecen importarle lo más mínimo. | Si te fijas bien, notarás que las sanguijuelas temen a %name% y que no intentan alimentarse de %el% bajo ninguna circunstancia. Te hace pensar que saben algo que tú no... | Todo el mundo necesita una afición, y %name% logró hacer realidad sus sueños, aunque eso suponga meterse hasta la cintura en aguas frías y turbias. | En tiempos de guerra siempre hacen falta sanadores. Sin embargo, la profesión puede ser algo... fangosa a veces, y a menudo obliga a los mercenarios a buscar métodos alternativos de curación.} {%name% habla largo y tendido sobre cómo atrapar y cuidar sanguijuelas, a menudo tres o cuatro veces al día. Pero en esos momentos todos suelen desconectar, así que lo que dice %name% bien podrían ser sandeces. | %name% te asegura que está en su sano juicio, y a menudo dice que trabajó para nobles. Sin embargo, que siga vadeando aguas en busca de gusanos chupasangre quizá diga mucho de cómo le fue en aquella empresa. | A veces %name% rompe a llorar y cuenta con todo detalle cómo una vez vendió sanguijuelas y nunca se lo perdonó. Normalmente alguien tiene que abrazar%lo% para que deje de llorar y sollozar. | Su pasado es todo un misterio: vive como %un% ermitañ%o%, pero tiene la educación de %un% escriba. ¿Quizá no siempre fue así? | Te ofrece una sanguijuela gorda, una de las más grandes que has visto nunca. Niegas con la cabeza. Abatid%o%, besa la sanguijuela en lo que sería su frente antes de volver a meterla con cuidado en el tarro. | A veces %name% se explaya contando que una vez estuvo enamorad%o%. Pero al final de la historia aún te queda la duda de si ese amor misterioso era una persona o una sanguijuela. | %Art% buhoner%o% te asegura que todas sus sanguijuelas tienen nombre. Se pone a apretar el dedo contra las fauces afiladas de cada una, que empujan furiosas contra su prisión de cristal, pero intervienes a tiempo para decirle que no hará falta. Aun así, de algún modo parece content%o%. | %name% dice que este trabajo le permite llevar comida a la mesa de su familia. Miras el tarro de sanguijuelas y le preguntas dónde viven. Pero crees que ya sabes a qué se refiere.} {La guerra y el hambre no tardaron en llegar a la aldea de %name%, pero en vez de verse obligad%o% a marcharse, sacó una buena suma ofreciendo «servicios a base de sanguijuelas» a los lugareños moribundos. Eso sí, se niega a contar qué fue de todos ellos. | A %name% siempre le alegra encontrar una cosecha abundante, aunque sospechas que no se refiere a cultivos ni a nada de lo que entendería por eso la gente normal. | Unos bandidos capturaron a %name% hace unas noches. Donde a cualquier otr%o% %hombre% %lo% habrían apaleado, matado o algo peor, los bandidos decidieron dejar%lo% marchar. Viendo cómo acaricia ese tarro, entiendes por qué. | %name% dice que fundó una secta a las afueras de %randomtown% y te pregunta si quieres adivinar a qué rendían culto. Pero sospechas que ya sabes la respuesta. | Cuando le preguntas por qué se uniría a una banda de milicianos, %name% se limita a mirar por encima de tu hombro, y solo sale de su ensimismamiento de vez en cuando para comprobar si sus sanguijuelas siguen bien. | %name% cuenta que una vez intentó ser mercader, pero resulta que todos los demás son «demasiado incultos» para apreciar el valor de tener sanguijuelas por compañía.}"
     }
     // context: legend_leech_peddler_background.onBuildDescription
     {
@@ -99357,10 +99074,9 @@ local pairs = [
     }
     // FILE: scripts\skills\backgrounds\legend_legion_auxiliary_background.nut
     // context: legend_legion_auxiliary_background.create.m.BackgroundDescription
-    // antes: en="Pressed onto service by some means or another, the Auxiliary serves their masters in exchange of a promise for a better life." es="Forzados a prestar servicio de un modo u otro, los Auxiliares sirven a sus amos a cambio de la promesa de una vida mejor."
     {
         en = "Pressed onto service by some means or another, the Auxiliary serves their masters in exchange for a promise of a better life."
-        es = ""
+        es = "Forzados a prestar servicio de un modo u otro, los Auxiliares sirven a sus amos a cambio de la promesa de una vida mejor."
     }
     // context: legend_legion_auxiliary_background.create.m.BackgroundDescription
     {
@@ -99368,10 +99084,9 @@ local pairs = [
         es = "Forzados a prestar servicio de un modo u otro, los Auxiliares sirven a sus amos a cambio de la promesa de una vida mejor."
     }
     // context: legend_legion_auxiliary_background.onBuildDescription
-    // antes: en="{Having been recruited by the Legion after falling to a plague, %name% believed their fighting days were soundly finished. Now, new battles await, and this call to violence cannot be refused. | %name% is no stranger to battle considering the myriad cuts, crushes, and fractures that dot their husked frame. While death may grant reprieve for some, in the Legion, it merely ensures your everlasting service. | Death in battle is no excuse to rest, and %name% knows this all too well. Being pressed into the Legion's auxiliary ranks, a violent destruction is all but assured unless their knowledge of wars past guides them through another day. | Brought in under the illusion of imperial citizenship and the promise of steady work, %name% know finds themselves an agent of the Legion's restless war machine, the completion of their service always one more campaign away | Dragged from their restful death, %name% fills the unenviable role of a front line skirmisher in the resurgent legion. Now a new lifetime of war and carnage await, with them tossed into the maelstrom at the Emperor's command.} {Skilled in various forms of combat, this auxiliary is pressed to bolster the legion's ranks through skirmishes and mixed support. Whether they 'survive' to fight another day is frankly optional. | Primed to fill gaps in the frontlines, the role of an auxiliary is often short-lived and underappreciated, if they make it out intact, a new battle is always on the horizon. | Scouting, mapping, trapping, and killing- the work of an imperial auxiliary is one of constant peril and exertion. Should one survive an ordeal, a fresh danger always lingers behind every tree and over every hill, for the empire's enemies are plentiful and relentless. | Often sent in waves of bone and bronze to buy opportunities for more valuable troops, auxiliaries can depend on receiving the most dangerous orders, with little interest as to their success or destruction. If they kill a foe or two, even better, if not, there are always more bodies. | The first to fight and often to fall, auxiliaries are routinely used to probe enemy formations to find weaknesses for more important soldiers, often boasting strong skirmishing skills. While some find success on the frontlines, most are expected to soften the enemy before their inevitable destruction.} {Though they have heard little of this legion or the emperor it serves, %name% now serves through a confused mix of fear and admiration for their work, and hopes to carve out a better status within it. The horrors of their doomed station have not yet dawned on them, or perhaps they are simply wilfully blind to them. | Seemingly undisturbed by their station or the perils it entails, %name% wields a drive and thoroughness that would undoubtedly secure advancement anywhere else in the legion. At the front however, they might be lucky to last half a campaign... | If %name% still had flesh to plaster their cracked skull, it would undoubtedly paint a face of terror for all to see. The prospect of death in battle or at the hands of disappointed superiors disturbs this auxiliary on the regular, driving them to more reckless fights in hopes of escaping this cycle of horror. | An ardent believer in the empire and legion's mission, %auxiliary% hopes that their brief stint in the auxiliary troop will ensure their recognition and swift promotion to a station that befits their loyalty. Whether they make it that far remains to be seen... | Nervous and ever paranoid that they are being judged by their peers, %auxiliary% makes up for a lifetime of indecision through reckless abandon for their new unlife, seeking to prove themself and make the best of their peculiar new position within the legion.}" es="{Cuando la Legión reclutó a %name%, tras sucumbir a una plaga, creía que sus días de lucha habían acabado para siempre. Ahora le esperan nuevas batallas, y esta llamada a la violencia no admite negativa. | La batalla no le es ajena a %name%, a juzgar por los innumerables cortes, aplastamientos y fracturas que salpican su cuerpo marchito. Puede que para algunos la muerte sea un respiro, pero en la Legión solo garantiza que sirvas para siempre. | Morir en batalla no es excusa para descansar, y %name% lo sabe de sobra. Ahora que forma parte de las filas auxiliares de la Legión, su destrucción violenta está casi asegurada, a menos que su conocimiento de guerras pasadas le permita sobrevivir un día más. | Con la ilusión de la ciudadanía imperial y la promesa de un trabajo estable como cebo, %name% es ahora una pieza más de la incansable maquinaria de guerra de la Legión, con el final de su servicio siempre a una campaña de distancia | Le arrebataron su apacible muerte, y ahora %name% cumple el poco envidiable papel de hostigar en primera línea para la resurgida Legión. Le aguarda toda una nueva vida de guerra y matanza, y entrará en la vorágine en cuanto lo ordene el Emperador.} {Gracias a su destreza en diversas formas de combate, le toca reforzar las filas de la Legión con escaramuzas y apoyo de todo tipo. Que «sobreviva» para luchar otro día es, francamente, opcional. | Pensado para cubrir huecos en primera línea, el papel de un auxiliar suele ser breve y poco valorado; y si se sale de una pieza, siempre hay una nueva batalla en el horizonte. | Explorar, cartografiar, tender trampas y matar: el trabajo de un auxiliar imperial es de peligro y esfuerzo constantes. Si se sobrevive a una prueba, siempre acecha un nuevo peligro tras cada árbol y sobre cada colina, pues los enemigos del Imperio son numerosos e implacables. | Enviados a menudo en oleadas de hueso y bronce para abrir oportunidades a tropas más valiosas, los auxiliares pueden contar con recibir las órdenes más peligrosas, sin que a nadie le importe mucho si triunfan o perecen. Si matan a un enemigo o dos, mejor; si no, siempre hay más cuerpos. | Los primeros en luchar y a menudo en caer, los auxiliares se usan de forma rutinaria para tantear las formaciones enemigas y encontrar puntos débiles para soldados más importantes, y suelen destacar en las escaramuzas. Aunque algunos triunfan en primera línea, de la mayoría se espera que debiliten al enemigo antes de su inevitable destrucción.} {Aunque sabe poco de esta Legión o del Emperador al que sirve, %name% sirve ahora en ella con una confusa mezcla de miedo y admiración por su labor, y espera labrarse una posición mejor dentro de sus filas. Los horrores de su destino condenado aún no se le han revelado, o quizá simplemente se niega a verlos. | Sin que parezcan inquietarle su puesto ni los peligros que conlleva, %name% muestra un empuje y una minuciosidad que sin duda le asegurarían el ascenso en cualquier otro lugar de la Legión. En el frente, en cambio, tendrá suerte si dura media campaña... | Si a %name% aún le quedara carne para cubrir su cráneo agrietado, sin duda mostraría a todos un rostro de terror. La perspectiva de morir en batalla o a manos de superiores decepcionados no deja de inquietarle, así que se lanza a combates cada vez más temerarios con la esperanza de escapar de este ciclo de horror. | Ferviente creyente en la misión del Imperio y de la Legión, %auxiliary% espera que su breve paso por la tropa auxiliar le asegure reconocimiento y un rápido ascenso a un puesto a la altura de su lealtad. Está por ver si llega tan lejos... | Con los nervios a flor de piel y la paranoia constante de ser objeto del juicio de sus compañeros, %auxiliary% compensa toda una vida de indecisión entregándose con temeridad a su nueva no-vida, con afán de demostrar su valía y sacar el máximo partido a su peculiar nueva posición en la Legión.}"
     {
         en = "{Having been recruited by the Legion after falling to a plague, %name% believed their fighting days were soundly finished. Now, new battles await, and this call to violence cannot be refused. | %name% is no stranger to battle considering the myriad cuts, crushes, and fractures that dot their husked frame. While death may grant reprieve for some, in the Legion, it merely ensures your everlasting service. | Death in battle is no excuse to rest, and %name% knows this all too well. Being pressed into the Legion's auxiliary ranks, a violent destruction is all but assured unless their knowledge of wars past guides them through another day. | Brought in under the illusion of imperial citizenship and the promise of steady work, %name% know finds themselves an agent of the Legion's restless war machine, the completion of their service always one more campaign away | Dragged from their restful death, %name% fills the unenviable role of a front line skirmisher in the resurgent legion. Now a new lifetime of war and carnage await, with them tossed into the maelstrom at the Emperor's command.} {Skilled in various forms of combat, this auxiliary is pressed to bolster the legion's ranks through skirmishes and mixed support. Whether they 'survive' to fight another day is frankly, optional. | Primed to fill gaps in the front lines, the role of an auxiliary is often short-lived and underappreciated, if they make it out intact, a new battle is always on the horizon. | Scouting, mapping, trapping, and killing- the work of an imperial auxiliary is one of constant peril and exertion. Should one survive an ordeal, a fresh danger always lingers behind every tree and over every hill, for the empire's enemies are plentiful and relentless. | Often sent in waves of bone and bronze to buy opportunities for more valuable troops, auxiliaries can depend on receiving the most dangerous orders, with little interest as to their success or destruction. If they kill a foe or two, even better, if not, there are always more bodies. | The first to fight and often to fall, auxiliaries are routinely used to probe enemy formations to find weaknesses for more important soldiers, often boasting strong skirmishing skills. While some find success on the front lines, most are expected to soften the enemy before their inevitable destruction.} {Though they have heard little of this legion or the emperor it serves, %name% now serves through a confused mix of fear and admiration for their work, and hopes to carve out a better status within it. The horrors of their doomed station have not yet dawned on them, or perhaps they are simply wilfully blind to them. | Seemingly undisturbed by their station or the perils it entails, %name% wields a drive and thoroughness that would undoubtedly secure advancement anywhere else in the legion. At the front however, they might be lucky to last half a campaign... | If %name% still had flesh to plaster their cracked skull, it would undoubtedly paint a face of terror for all to see. The prospect of death in battle or at the hands of disappointed superiors disturbs this auxiliary on the regular, driving them to more reckless fights in hopes of escaping this cycle of horror. | An ardent believer in the empire and legion's mission, %name% hopes that their brief stint in the auxiliary troop will ensure their recognition and swift promotion to a station that befits their loyalty. Whether they make it that far remains to be seen... | Nervous and ever paranoid that they are being judged by their peers, %name% makes up for a lifetime of indecision through reckless abandon for their new unlife, seeking to prove %themselves% and make the best of their peculiar new position within the legion.}"
-        es = ""
+        es = "{Cuando la Legión reclutó a %name%, tras sucumbir a una plaga, creía que sus días de lucha habían acabado para siempre. Ahora le esperan nuevas batallas, y esta llamada a la violencia no admite negativa. | La batalla no le es ajena a %name%, a juzgar por los innumerables cortes, aplastamientos y fracturas que salpican su cuerpo marchito. Puede que para algunos la muerte sea un respiro, pero en la Legión solo garantiza que sirvas para siempre. | Morir en batalla no es excusa para descansar, y %name% lo sabe de sobra. Ahora que forma parte de las filas auxiliares de la Legión, su destrucción violenta está casi asegurada, a menos que su conocimiento de guerras pasadas le permita sobrevivir un día más. | Con la ilusión de la ciudadanía imperial y la promesa de un trabajo estable como cebo, %name% es ahora una pieza más de la incansable maquinaria de guerra de la Legión, con el final de su servicio siempre a una campaña de distancia | Le arrebataron su apacible muerte, y ahora %name% cumple el poco envidiable papel de hostigar en primera línea para la resurgida Legión. Le aguarda toda una nueva vida de guerra y matanza, y entrará en la vorágine en cuanto lo ordene el Emperador.} {Gracias a su destreza en diversas formas de combate, le toca reforzar las filas de la Legión con escaramuzas y apoyo de todo tipo. Que «sobreviva» para luchar otro día es, francamente, opcional. | Pensado para cubrir huecos en primera línea, el papel de un auxiliar suele ser breve y poco valorado; y si se sale de una pieza, siempre hay una nueva batalla en el horizonte. | Explorar, cartografiar, tender trampas y matar: el trabajo de un auxiliar imperial es de peligro y esfuerzo constantes. Si se sobrevive a una prueba, siempre acecha un nuevo peligro tras cada árbol y sobre cada colina, pues los enemigos del Imperio son numerosos e implacables. | Enviados a menudo en oleadas de hueso y bronce para abrir oportunidades a tropas más valiosas, los auxiliares pueden contar con recibir las órdenes más peligrosas, sin que a nadie le importe mucho si triunfan o perecen. Si matan a un enemigo o dos, mejor; si no, siempre hay más cuerpos. | Los primeros en luchar y a menudo en caer, los auxiliares se usan de forma rutinaria para tantear las formaciones enemigas y encontrar puntos débiles para soldados más importantes, y suelen destacar en las escaramuzas. Aunque algunos triunfan en primera línea, de la mayoría se espera que debiliten al enemigo antes de su inevitable destrucción.} {Aunque sabe poco de esta Legión o del Emperador al que sirve, %name% sirve ahora en ella con una confusa mezcla de miedo y admiración por su labor, y espera labrarse una posición mejor dentro de sus filas. Los horrores de su destino condenado aún no se le han revelado, o quizá simplemente se niega a verlos. | Sin que parezcan inquietarle su puesto ni los peligros que conlleva, %name% muestra un empuje y una minuciosidad que sin duda le asegurarían el ascenso en cualquier otro lugar de la Legión. En el frente, en cambio, tendrá suerte si dura media campaña... | Si a %name% aún le quedara carne para cubrir su cráneo agrietado, sin duda mostraría a todos un rostro de terror. La perspectiva de morir en batalla o a manos de superiores decepcionados no deja de inquietarle, así que se lanza a combates cada vez más temerarios con la esperanza de escapar de este ciclo de horror. | Ferviente creyente en la misión del Imperio y de la Legión, %name% espera que su breve paso por la tropa auxiliar le asegure reconocimiento y un rápido ascenso a un puesto a la altura de su lealtad. Está por ver si llega tan lejos... | Con los nervios a flor de piel y la paranoia constante de ser objeto del juicio de sus compañeros, %name% compensa toda una vida de indecisión entregándose con temeridad a su nueva no-vida, con afán de demostrar su valía y sacar el máximo partido a su peculiar nueva posición en la Legión.}"
     }
     // context: legend_legion_auxiliary_background.onBuildDescription
     {
@@ -99382,27 +99097,27 @@ local pairs = [
     // context: legend_legion_background.getTooltip.ret.extend().text
     {
         en = "Immune to Bleeding, poison and most fresh injuries"
-        es = ""
+        es = "Inmune al sangrado, al veneno y a la mayoría de las heridas recientes"
     }
     // context: legend_legion_background.getTooltip.ret.extend().text
     {
         en = "Recovers hitpoints at only 20% of the normal rate and requires no food. and has resistance to piercing type attacks"
-        es = ""
+        es = "Recupera Puntos de vida a solo un 20% del ritmo normal, no necesita comida y es resistente a los ataques perforantes"
     }
     // context: legend_legion_background.getTooltip.ret.extend().text
     {
         en = "Has resistance to piercing type attacks"
-        es = ""
+        es = "Es resistente a los ataques perforantes"
     }
     // context: legend_legion_background.getTooltip.ret.extend().text
     {
         en = "Effected by fatigue at 10% normal rate"
-        es = ""
+        es = "La Fatiga le afecta a un 10% del ritmo normal"
     }
     // context: legend_legion_background.getTooltip.ret.extend().text
     {
         en = "Not affected by morale checks or allies fleeing and dying"
-        es = ""
+        es = "No le afectan las pruebas de moral ni que sus aliados huyan o mueran"
     }
     // FILE: scripts\skills\backgrounds\legend_legion_centurion_background.nut
     // context: legend_legion_centurion_background.create.m.BackgroundDescription
@@ -99411,10 +99126,9 @@ local pairs = [
         es = "Líder de muchos, esclavo de unos pocos."
     }
     // context: legend_legion_centurion_background.onBuildDescription
-    // antes: en="{%name% had once given a lifetime of service to the Empire. In this new life, and new Legion, they pledge their undying loyalty to the Emperor as one of the finest military leaders of their time. | Hailing from the finest noble stock, %name% rose through the Legion's leadership and achieved senior command. Back from beyond, the mission has changed, but their zeal to serve persists. | Few would suspect %name%'s humble roots given their status as one of the finest commanders in the Empire. What life they had before however is long gone, and now, only the Legion remains. | Few would suspect %name%'s humble roots given their status as one of the finest commanders in the Empire. What life they had before however is long gone, and now, only the Legion remains. | Death could not stop %name%. As one of the Empire's most decorated commanders, in ages past their reputation would precede them. Now, they seek to restore their fearsome title as both a leader and killer of men. | To plan, execute, adapt, and triumph in the face of great adversity is %name%'s speciality. Having whet their teeth against some of the Empire's toughest foes, they answer the call for one final mission.} {Even in undeath, %name% wears numerous scars down to the bone. | %name% wears their armour as if it were a second skin. | %name% has an aura of authority about them. | %name% has a commanding presence, even when not on the battlefield. | %name% has witnessed many battles with the scars to prove it.} {Leading from the front, this centurion stands as an inspiring beacon to the Legion, and a terrible demon to its foes. Leading groups of soldiers in extended combats, they can be trusted to fight to the end, and beyond. | Centurions are responsible for commanding troops in battle. Seasoned, grizzled, and beyond loyal, they represent the best of the Empire's fighting troops. Death has little chance of stopping them. | The life of a centurion is one of mixed administration and combat leadership. From directing work around camp, to launching a raid on the enemy's, a centurion's work is dynamic and vital to the Legion's success. | Few men have the mettle for what being a Legion centurion entails. An artist on the battlefield, they paint with troop movements and battle tactics, creating masterpieces of imperial ingenuity, signed with a swathe of enemy dead. | Soldiers need orders. The centurion provides direction and determination to the ranks, leading battles and facing the enemy head-on. | They keep a keen view on who exists and enters camp, even in death where spies would be obvious, they still act as if any newcomer could be an infiltrator. | They always keep several legionaries perpetually building fortifications. Many of which are pointless given the situation — from latrines to irrigation wells.} {They are always pacing around camp, ordering legionaries in charge of logistics to buy more grain. The legonaries pile the grain in the tent, but none touch it thereafter. | Upbeat even in spite of their skeletal form, %name% clearly relishes the opportunity to lead their troops once more. When moods sour and times get tough, they're the first to rally the men into a beaming fervour. | One can tell that %name% worked their way through the Legion's ranks, even if a lifetime ago. They aren't afraid to help with the donkey's work around camp or reminisce with old brothers in arms, sharing tales of their lives and deaths. | A mean streak to boot, and a taste for order that would give the Emperor pause, %name% manifests the rugged discipline of the Legion's finest. They strive for absolute excellence, and expect nothing less from their men. | %name%'s death was a mercy for both their men and the enemy. %name%'s cruel genius exacted a heavy toll from all who dared to stand against them. Now, with a new life and mission, all will find death's mercy was but a temporary reprieve. | Fear is as alien a concept to %name% as defeat is. Their unsettlingly calm demeanour against seemingly insurmountable odds betrays them as one of the Legion's most dauntless leaders.}" es="{%name% ya dio una vida entera de servicio al Imperio. En esta nueva vida, y en esta nueva Legión, jura lealtad inmortal al Emperador como una de las mejores mentes militares de su tiempo. | Procedente del mejor linaje noble, %name% ascendió en la cúpula de la Legión hasta alcanzar el alto mando. De vuelta del más allá, la misión ha cambiado, pero su celo por servir perdura. | Pocos sospecharían los humildes orígenes de %name%, dada su posición entre los mejores comandantes del Imperio. Pero la vida que tuvo antes quedó atrás hace mucho, y ahora solo queda la Legión. | Pocos sospecharían los humildes orígenes de %name%, dada su posición entre los mejores comandantes del Imperio. Pero la vida que tuvo antes quedó atrás hace mucho, y ahora solo queda la Legión. | La muerte no pudo detener a %name%. Por contarse entre los comandantes más condecorados del Imperio, en otros tiempos su fama le precedía. Ahora busca recuperar su temible reputación como líder y como azote de hombres. | Planificar, ejecutar, adaptarse y triunfar ante la mayor adversidad es la especialidad de %name%. Tras foguearse contra algunos de los enemigos más duros del Imperio, responde a la llamada para una última misión.} {Incluso en la no muerte, %name% luce numerosas cicatrices que llegan hasta el hueso. | %name% lleva la armadura como si fuera una segunda piel. | %name% desprende un aura de autoridad. | %name% tiene una presencia imponente, incluso fuera del campo de batalla. | %name% ha vivido muchas batallas, y tiene las cicatrices que lo demuestran.} {Al dirigir desde la vanguardia, los centuriones son un faro de inspiración para la Legión y un demonio terrible para sus enemigos. Al frente de grupos de soldados en combates prolongados, se puede confiar en que lucharán hasta el final, y más allá. | Los centuriones se encargan de dirigir a las tropas en batalla. Curtidos, aguerridos y de una lealtad a toda prueba, representan lo mejor de las tropas de combate del Imperio. La muerte tiene pocas posibilidades de detenerlos. | La vida de un centurión combina la administración con el mando en combate. Desde dirigir las tareas del campamento hasta lanzar una incursión contra el del enemigo, su trabajo es dinámico y vital para el éxito de la Legión. | Pocos hombres tienen el temple que exige ser centurión de la Legión. Son artistas del campo de batalla que pintan con movimientos de tropas y tácticas de combate, y crean obras maestras del ingenio imperial firmadas con un reguero de enemigos muertos. | Los soldados necesitan órdenes. Los centuriones dan rumbo y determinación a las filas, dirigen las batallas y se enfrentan cara a cara al enemigo. | Vigila con atención quién sale y entra del campamento; incluso en la muerte, cuando los espías saltarían a la vista, sigue actuando como si cualquier recién llegado pudiera ser un infiltrado. | Siempre tiene a varios legionarios construyendo fortificaciones sin descanso, muchas de ellas inútiles dada la situación, desde letrinas hasta pozos de riego.} {Siempre anda de un lado a otro del campamento, ordenando a los legionarios encargados de la logística que compren más grano. Los legionarios amontonan el grano en la tienda, pero nadie vuelve a tocarlo. | Con buen humor pese a su forma esquelética, %name% disfruta a todas luces de la ocasión de volver a dirigir a sus tropas. Cuando los ánimos se agrian y vienen tiempos duros, es quien antes enardece a los hombres con un fervor radiante. | Se nota que %name% ascendió en la Legión desde abajo, aunque fuera hace una vida entera. No le importa echar una mano con las faenas más pesadas del campamento ni rememorar viejos tiempos con antiguos hermanos de armas, compartiendo historias de sus vidas y sus muertes. | Con una vena despiadada por si fuera poco, y un gusto por el orden que haría titubear al propio Emperador, %name% encarna la férrea disciplina de lo mejor de la Legión. Aspira a la excelencia absoluta y no espera menos de sus hombres. | La muerte de %name% fue un acto de piedad tanto para sus hombres como para el enemigo. El cruel genio de %name% se cobró un alto precio entre todos los que se atrevieron a plantarle cara. Ahora, con una nueva vida y una nueva misión, todos descubrirán que la piedad de la muerte no fue más que un respiro pasajero. | El miedo es un concepto tan ajeno para %name% como la derrota. Su calma inquietante ante dificultades aparentemente insalvables revela que se cuenta entre los líderes más intrépidos de la Legión.}"
     {
         en = "{%name% had once given a lifetime of service to the Empire. In this new life, and new Legion, they pledge their undying loyalty to the Emperor as one of the finest military leaders of their time. | Hailing from the finest noble stock, %name% rose through the Legion's leadership and achieved senior command. Back from beyond, the mission has changed, but their zeal to serve persists. | Few would suspect %name%'s humble roots given their status as one of the finest commanders in the Empire. What life they had before however is long gone, and now, only the Legion remains. | Few would suspect %name%'s humble roots given their status as one of the finest commanders in the Empire. What life they had before however is long gone, and now, only the Legion remains. | Death could not stop %name%. As one of the Empire's most decorated commanders, in ages past their reputation would precede them. Now, they seek to restore their fearsome title as both a leader and killer of men. | To plan, execute, adapt, and triumph in the face of great adversity is %name%'s specialty. Having whet their teeth against some of the Empire's toughest foes, they answer the call for one final mission.} {Even in undeath, %name% wears numerous scars down to the bone. | %name% wears their armour as if it were a second skin. | %name% has an aura of authority about them. | %name% has a commanding presence, even when not on the battlefield. | %name% has witnessed many battles with the scars to prove it.} {Leading from the front, this centurion stands as an inspiring beacon to the Legion, and a terrible demon to its foes. Leading groups of soldiers in extended combats, they can be trusted to fight to the end, and beyond. | Centurions are responsible for commanding troops in battle. Seasoned, grizzled, and beyond loyal, they represent the best of the Empire's fighting troops. Death has little chance of stopping them. | The life of a centurion is one of mixed administration and combat leadership. From directing work around camp, to launching a raid on the enemy's, a centurion's work is dynamic and vital to the Legion's success. | Few men have the mettle for what being a Legion centurion entails. An artist on the battlefield, they paint with troop movements and battle tactics, creating masterpieces of imperial ingenuity, signed with a swathe of enemy dead. | Soldiers need orders. The centurion provides direction and determination to the ranks, leading battles and facing the enemy head-on. | They keep a keen view on who exists and enters camp, even in death where spies would be obvious, they still act as if any newcomer could be an infiltrator. | They always keep several legionaries perpetually building fortifications. Many of which are pointless given the situation — from latrines to irrigation wells.} {They are always pacing around camp, ordering legionaries in charge of logistics to buy more grain. The legionaries pile the grain in the tent, but none touch it thereafter. | Upbeat even in spite of their skeletal form, %name% clearly relishes the opportunity to lead their troops once more. When moods sour and times get tough, they're the first to rally the men into a beaming fervour. | One can tell that %name% worked their way through the Legion's ranks, even if a lifetime ago. They aren't afraid to help with the donkey's work around camp or reminisce with old brothers in arms, sharing tales of their lives and deaths. | A mean streak to boot, and a taste for order that would give the Emperor pause, %name% manifests the rugged discipline of the Legion's finest. They strive for absolute excellence, and expect nothing less from their men. | %name%'s death was a mercy for both their men and the enemy. %name%'s cruel genius exacted a heavy toll from all who dared to stand against them. Now, with a new life and mission, all will find death's mercy was but a temporary reprieve. | Fear is as alien a concept to %name% as defeat is. Their unsettlingly calm demeanour against seemingly insurmountable odds betrays them as one of the Legion's most dauntless leaders.}"
-        es = ""
+        es = "{%name% ya dio una vida entera de servicio al Imperio. En esta nueva vida, y en esta nueva Legión, jura lealtad inmortal al Emperador como una de las mejores mentes militares de su tiempo. | Procedente del mejor linaje noble, %name% ascendió en la cúpula de la Legión hasta alcanzar el alto mando. De vuelta del más allá, la misión ha cambiado, pero su celo por servir perdura. | Pocos sospecharían los humildes orígenes de %name%, dada su posición entre los mejores comandantes del Imperio. Pero la vida que tuvo antes quedó atrás hace mucho, y ahora solo queda la Legión. | Pocos sospecharían los humildes orígenes de %name%, dada su posición entre los mejores comandantes del Imperio. Pero la vida que tuvo antes quedó atrás hace mucho, y ahora solo queda la Legión. | La muerte no pudo detener a %name%. Por contarse entre los comandantes más condecorados del Imperio, en otros tiempos su fama le precedía. Ahora busca recuperar su temible reputación como líder y como azote de hombres. | Planificar, ejecutar, adaptarse y triunfar ante la mayor adversidad es la especialidad de %name%. Tras foguearse contra algunos de los enemigos más duros del Imperio, responde a la llamada para una última misión.} {Incluso en la no muerte, %name% luce numerosas cicatrices que llegan hasta el hueso. | %name% lleva la armadura como si fuera una segunda piel. | %name% desprende un aura de autoridad. | %name% tiene una presencia imponente, incluso fuera del campo de batalla. | %name% ha vivido muchas batallas, y tiene las cicatrices que lo demuestran.} {Al dirigir desde la vanguardia, los centuriones son un faro de inspiración para la Legión y un demonio terrible para sus enemigos. Al frente de grupos de soldados en combates prolongados, se puede confiar en que lucharán hasta el final, y más allá. | Los centuriones se encargan de dirigir a las tropas en batalla. Curtidos, aguerridos y de una lealtad a toda prueba, representan lo mejor de las tropas de combate del Imperio. La muerte tiene pocas posibilidades de detenerlos. | La vida de un centurión combina la administración con el mando en combate. Desde dirigir las tareas del campamento hasta lanzar una incursión contra el del enemigo, su trabajo es dinámico y vital para el éxito de la Legión. | Pocos hombres tienen el temple que exige ser centurión de la Legión. Son artistas del campo de batalla que pintan con movimientos de tropas y tácticas de combate, y crean obras maestras del ingenio imperial firmadas con un reguero de enemigos muertos. | Los soldados necesitan órdenes. Los centuriones dan rumbo y determinación a las filas, dirigen las batallas y se enfrentan cara a cara al enemigo. | Vigila con atención quién sale y entra del campamento; incluso en la muerte, cuando los espías saltarían a la vista, sigue actuando como si cualquier recién llegado pudiera ser un infiltrado. | Siempre tiene a varios legionarios construyendo fortificaciones sin descanso, muchas de ellas inútiles dada la situación, desde letrinas hasta pozos de riego.} {Siempre anda de un lado a otro del campamento, ordenando a los legionarios encargados de la logística que compren más grano. Los legionarios amontonan el grano en la tienda, pero nadie vuelve a tocarlo. | Con buen humor pese a su forma esquelética, %name% disfruta a todas luces de la ocasión de volver a dirigir a sus tropas. Cuando los ánimos se agrian y vienen tiempos duros, es quien antes enardece a los hombres con un fervor radiante. | Se nota que %name% ascendió en la Legión desde abajo, aunque fuera hace una vida entera. No le importa echar una mano con las faenas más pesadas del campamento ni rememorar viejos tiempos con antiguos hermanos de armas, compartiendo historias de sus vidas y sus muertes. | Con una vena despiadada por si fuera poco, y un gusto por el orden que haría titubear al propio Emperador, %name% encarna la férrea disciplina de lo mejor de la Legión. Aspira a la excelencia absoluta y no espera menos de sus hombres. | La muerte de %name% fue un acto de piedad tanto para sus hombres como para el enemigo. El cruel genio de %name% se cobró un alto precio entre todos los que se atrevieron a plantarle cara. Ahora, con una nueva vida y una nueva misión, todos descubrirán que la piedad de la muerte no fue más que un respiro pasajero. | El miedo es un concepto tan ajeno para %name% como la derrota. Su calma inquietante ante dificultades aparentemente insalvables revela que se cuenta entre los líderes más intrépidos de la Legión.}"
     }
     // context: legend_legion_centurion_background.onBuildDescription
     {
@@ -99428,10 +99142,9 @@ local pairs = [
         es = "Líder de pocos, esclavo de muchos."
     }
     // context: legend_legion_gladiator_background.onBuildDescription
-    // antes: en="{Although scarred and worn, %name% frequently stands out of place in the wider display of the legion. | After completing their contract at their gladiator school, %name% sought to apply their skills to the Legion. Eagerly accepted, they now seek to carve their name into the minds of their foes as well as fans. | Having been defeated in the arena, %name% believed their career to be over. After being found by the Legion however, a new opportunity for redemption and glory presents itself, one that will not be ignored. | %name% comes from one of the many imperial fighting pits, a slave-made-soldier in the blood sport industry. When the Legion came through, they saw the perfect opportunity to make a better name for themselves. | Killing can be made art in the right hands. %name% commanded the respect and admiration of much of the Empire at their zenith; now they serve the Legion, another faceless agent of carnage. | %name% led a once prestigious gladiator school, but time has since erased both from the world's memory. Now, they practice their trade of vicious combat in the rugged Legion, a far cry from days past. | The experience of fighting both man and beast has given %name% unique talents on the battlefield — preferring to trap their targets rather than forming shieldwalls or pike lines. | Despite the unusual methods of %name%, they fit well into the legion. | While different from the rest of the legion, %name% provides a skillset that many of the other legionaries could not hold a candle to.} {They prefer to wear a lighter set of armour, still dodging with uncanny speed despite their appearance. | Excelling at brutal and flashy bouts of violence, this gladiator is at home in the fighting pits. In the Legion, they will have to adapt their theatrical skills of arms if they hope to survive the harsher reality of real war. | Laying waste to beasts, slaves, and the condemned criminals of the empire, this gladiator boasts impressive martial skills, albeit with limited experience in larger scale combat. |  Better suited to dramatic and performative combat than rigid formation warfare, this gladiator promises a strong martial foundation, if they can adapt to life outside the pits. | Skilled in nets, lassos, whips, tridents, and other unconventional weapons of war, this gladiator presents a remarkable proficiency in adaptable combat. Whether they can transfer these skills to the Legion remains to be seen. | This imperial gladiator boasts intimate experience in slaying the myriad monsters of the world with ceremonial flair. Time will tell if their pit knowledge transfers well against human prey. | As the rest of the camp sharpens weapons, %they% fixes their nets for beasts and soldiers alike. | Often opting for unconventional weapons, %name% managed to fill a role within the legion that few can match, which is to say, working alone. | They have a habit of pacing around the camp's edge, watching for trespassers on two legs or more. | %name% has a supernatural amount in finesse about them, often outperforming their fellow fights in speed and precision.} {Years of training and hardship endure in what remains of them, even in death they are still little more than a slave. | On the whole, they are not far detached from the camp slaves or auxiliaries — often spending more time in quiet communion with them than the other groups. | Despite their clear strength, the years have taken a toll on them, showing confusion when claws of beasts do not draw blood, or jaws that would rip their skin merely clamp on their bones. | Boastful and loud, %name% practically demands attention at every moment. Perhaps forgetting their position in the Legion, they are quick to suffer reprimands from their superiors. | %name%'s hollow face shows a clear mourning for their old position in the fighting pits. When the order comes to fight, they put their old experience to use, perhaps remembering better days. | %name% spends much of their time in confused sparring matches against vanquished foes centuries past. Whether they believe themself still in the arena, or seeking a desperate attempt to relive old glories is uncertain. | Not all gladiators miss their old trade, and %name% seems to one of them. Eager to work with their new brothers in arms in collaboration instead of contest, they now fight and die for the Legion. | Perhaps lamenting the new chain of command they're beholden to, %name% appears crestfallen and underappreciated. While killing might be celebrated in the arena, in the Legion, it's just part of the job.}" es="{Pese a sus cicatrices y su desgaste, %name% desentona a menudo en el conjunto de la Legión. | Tras cumplir su contrato en la escuela de gladiadores, %name% quiso poner su destreza al servicio de la Legión. Aceptad%o% con entusiasmo, ahora busca grabar su nombre en la mente de sus enemigos y también de sus admiradores. | Tras su derrota en la arena, %name% creía acabada su carrera. Pero cuando la Legión %lo% encontró, se le presentó una nueva oportunidad de redención y gloria, y no piensa desaprovecharla. | %name% procede de uno de los muchos fosos de combate imperiales: %un% esclav%o% convertid%o% en soldado del negocio de los deportes de sangre. Cuando la Legión pasó por allí, vio la ocasión perfecta para labrarse un nombre mejor. | En las manos adecuadas, matar puede convertirse en arte. En su apogeo, %name% se ganó el respeto y la admiración de buena parte del Imperio; ahora sirve a la Legión, una pieza anónima más de la carnicería. | %name% dirigió una escuela de gladiadores antaño prestigiosa, pero el tiempo ha borrado de la memoria del mundo tanto la escuela como a quien la dirigía. Ahora ejerce su despiadado oficio de combate en la curtida Legión, muy lejos de los días de antaño. | La experiencia de luchar tanto contra hombres como contra bestias le ha dado a %name% un talento único en el campo de batalla: prefiere atrapar a sus objetivos antes que formar muros de escudos o líneas de picas. | Pese a los métodos poco habituales de %name%, encaja bien en la Legión. | Aunque es distint%o% al resto de la Legión, %name% aporta unas habilidades que muchos de los otros legionarios ni de lejos podrían igualar.} {Prefiere llevar una armadura más ligera, y aun así esquiva con una rapidez asombrosa pese a su aspecto. | Con un don para los combates brutales y vistosos, %ese% combatiente se siente como en casa en los fosos de lucha. En la Legión tendrá que adaptar su teatral destreza con las armas si espera sobrevivir a la realidad más dura de la guerra de verdad. | Tras arrasar con bestias, esclavos y criminales condenados del Imperio, %ese% combatiente de la arena presume de una impresionante destreza marcial, aunque con poca experiencia en combates a mayor escala. | Más dotad%o% para el combate dramático y teatral que para la rígida guerra en formación, %ese% combatiente promete una sólida base marcial, si logra adaptarse a la vida fuera de los fosos. | Diestr%o% con redes, lazos, látigos, tridentes y otras armas de guerra poco convencionales, %ese% combatiente muestra una notable soltura en el combate versátil. Está por ver si sabrá trasladar estas habilidades a la Legión. | %Ese% combatiente imperial tiene una experiencia íntima en matar a los innumerables monstruos del mundo con un estilo ceremonioso. El tiempo dirá si lo que aprendió en los fosos sirve igual contra presas humanas. | Mientras el resto del campamento afila las armas, remienda sus redes para bestias y soldados por igual. | Con su afición por las armas poco convencionales, %name% ha logrado ocupar dentro de la Legión un papel que pocos pueden igualar: trabajar en solitario. | Tiene la costumbre de rondar el perímetro del campamento, atent%o% a intrusos de dos patas o más. | %name% tiene una delicadeza sobrenatural, y a menudo supera a sus compañeros de lucha en rapidez y precisión.} {Los años de entrenamiento y penurias perduran en lo que queda de %el%; incluso muert%o%, sigue siendo poco más que %un% esclav%o%. | En general, no se aleja mucho de los esclavos del campamento ni de los auxiliares, y a menudo pasa más tiempo en silenciosa comunión con ellos que con los demás grupos. | Pese a su evidente fuerza, los años le han pasado factura: se muestra confus%o% cuando las garras de las bestias no le hacen sangrar, o cuando unas fauces que deberían desgarrarle la piel se limitan a cerrarse sobre sus huesos. | Jactancios%o% y escandalos%o%, %name% exige atención prácticamente a cada momento. Quizá porque olvida su lugar en la Legión, no tarda en ganarse reprimendas de sus superiores. | El rostro hueco de %name% muestra un claro duelo por su antiguo puesto en los fosos de lucha. Cuando llega la orden de combatir, pone en práctica su vieja experiencia, quizá recordando tiempos mejores. | %name% pasa gran parte del tiempo en confusos combates de práctica contra enemigos vencidos hace siglos. No está claro si cree seguir en la arena o si es un intento desesperado de revivir viejas glorias. | No todos los gladiadores echan de menos su antiguo oficio, y %name% parece encontrarse entre ellos. Con ganas de colaborar con sus nuevos hermanos de armas en lugar de competir con ellos, ahora lucha y muere por la Legión. | Quizá porque lamenta la nueva cadena de mando a la que debe obediencia, %name% parece abatid%o% y poco valorad%o%. Puede que matar se celebre en la arena, pero en la Legión no es más que parte del trabajo.}"
     {
         en = "{Although scarred and worn, %name% frequently stands out of place in the wider display of the legion. | After completing their contract at their gladiator school, %name% sought to apply their skills to the Legion. Eagerly accepted, they now seek to carve their name into the minds of their foes as well as fans. | Having been defeated in the arena, %name% believed their career to be over. After being found by the Legion however, a new opportunity for redemption and glory presents itself, one that will not be ignored. | %name% comes from one of the many imperial fighting pits, a slave-made-soldier in the blood sport industry. When the Legion came through, they saw the perfect opportunity to make a better name for themselves. | Killing can be made art in the right hands. %name% commanded the respect and admiration of much of the Empire at their zenith; now they serve the Legion, another faceless agent of carnage. | %name% led a once prestigious gladiator school, but time has since erased both from the world's memory. Now, they practice their trade of vicious combat in the rugged Legion, a far cry from days past. | The experience of fighting both man and beast has given %name% unique talents on the battlefield — preferring to trap their targets rather than forming shield walls or pike lines. | Despite the unusual methods of %name%, they fit well into the legion. | While different from the rest of the legion, %name% provides a skill set that many of the other legionaries could not hold a candle to.} {They prefer to wear a lighter set of armour, still dodging with uncanny speed despite their appearance. | Excelling at brutal and flashy bouts of violence, this gladiator is at home in the fighting pits. In the Legion, they will have to adapt their theatrical skills of arms if they hope to survive the harsher reality of real war. | Laying waste to beasts, slaves, and the condemned criminals of the empire, this gladiator boasts impressive martial skills, albeit with limited experience in larger scale combat. |  Better suited to dramatic and performative combat than rigid formation warfare, this gladiator promises a strong martial foundation, if they can adapt to life outside the pits. | Skilled in nets, lassos, whips, tridents, and other unconventional weapons of war, this gladiator presents a remarkable proficiency in adaptable combat. Whether they can transfer these skills to the Legion remains to be seen. | This imperial gladiator boasts intimate experience in slaying the myriad monsters of the world with ceremonial flair. Time will tell if their pit knowledge transfers well against human prey. | As the rest of the camp sharpens weapons, %they% fixes their nets for beasts and soldiers alike. | Often opting for unconventional weapons, %name% managed to fill a role within the legion that few can match, which is to say, working alone. | They have a habit of pacing around the camp's edge, watching for trespassers on two legs or more. | %name% has a supernatural amount in finesse about them, often outperforming their fellow fights in speed and precision.} {Years of training and hardship endure in what remains of them, even in death they are still little more than a slave. | On the whole, they are not far detached from the camp slaves or auxiliaries — often spending more time in quiet communion with them than the other groups. | Despite their clear strength, the years have taken a toll on them, showing confusion when claws of beasts do not draw blood, or jaws that would rip their skin merely clamp on their bones. | Boastful and loud, %name% practically demands attention at every moment. Perhaps forgetting their position in the Legion, they are quick to suffer reprimands from their superiors. | %name%'s hollow face shows a clear mourning for their old position in the fighting pits. When the order comes to fight, they put their old experience to use, perhaps remembering better days. | %name% spends much of their time in confused sparring matches against vanquished foes centuries past. Whether %they% believes %themselves% still in the arena, or seeking a desperate attempt to relive old glories is uncertain. | Not all gladiators miss their old trade, and %name% seems to one of them. Eager to work with their new brothers in arms in collaboration instead of contest, they now fight and die for the Legion. | Perhaps lamenting the new chain of command they're beholden to, %name% appears crestfallen and underappreciated. While killing might be celebrated in the arena, in the Legion, it's just part of the job.}"
-        es = ""
+        es = "{Pese a sus cicatrices y su desgaste, %name% desentona a menudo en el conjunto de la Legión. | Tras cumplir su contrato en la escuela de gladiadores, %name% quiso poner su destreza al servicio de la Legión. Aceptad%o% con entusiasmo, ahora busca grabar su nombre en la mente de sus enemigos y también de sus admiradores. | Tras su derrota en la arena, %name% creía acabada su carrera. Pero cuando la Legión %lo% encontró, se le presentó una nueva oportunidad de redención y gloria, y no piensa desaprovecharla. | %name% procede de uno de los muchos fosos de combate imperiales: %un% esclav%o% convertid%o% en soldado del negocio de los deportes de sangre. Cuando la Legión pasó por allí, vio la ocasión perfecta para labrarse un nombre mejor. | En las manos adecuadas, matar puede convertirse en arte. En su apogeo, %name% se ganó el respeto y la admiración de buena parte del Imperio; ahora sirve a la Legión, una pieza anónima más de la carnicería. | %name% dirigió una escuela de gladiadores antaño prestigiosa, pero el tiempo ha borrado de la memoria del mundo tanto la escuela como a quien la dirigía. Ahora ejerce su despiadado oficio de combate en la curtida Legión, muy lejos de los días de antaño. | La experiencia de luchar tanto contra hombres como contra bestias le ha dado a %name% un talento único en el campo de batalla: prefiere atrapar a sus objetivos antes que formar muros de escudos o líneas de picas. | Pese a los métodos poco habituales de %name%, encaja bien en la Legión. | Aunque es distint%o% al resto de la Legión, %name% aporta unas habilidades que muchos de los otros legionarios ni de lejos podrían igualar.} {Prefiere llevar una armadura más ligera, y aun así esquiva con una rapidez asombrosa pese a su aspecto. | Con un don para los combates brutales y vistosos, %ese% combatiente se siente como en casa en los fosos de lucha. En la Legión tendrá que adaptar su teatral destreza con las armas si espera sobrevivir a la realidad más dura de la guerra de verdad. | Tras arrasar con bestias, esclavos y criminales condenados del Imperio, %ese% combatiente de la arena presume de una impresionante destreza marcial, aunque con poca experiencia en combates a mayor escala. | Más dotad%o% para el combate dramático y teatral que para la rígida guerra en formación, %ese% combatiente promete una sólida base marcial, si logra adaptarse a la vida fuera de los fosos. | Diestr%o% con redes, lazos, látigos, tridentes y otras armas de guerra poco convencionales, %ese% combatiente muestra una notable soltura en el combate versátil. Está por ver si sabrá trasladar estas habilidades a la Legión. | %Ese% combatiente imperial tiene una experiencia íntima en matar a los innumerables monstruos del mundo con un estilo ceremonioso. El tiempo dirá si lo que aprendió en los fosos sirve igual contra presas humanas. | Mientras el resto del campamento afila las armas, remienda sus redes para bestias y soldados por igual. | Con su afición por las armas poco convencionales, %name% ha logrado ocupar dentro de la Legión un papel que pocos pueden igualar: trabajar en solitario. | Tiene la costumbre de rondar el perímetro del campamento, atent%o% a intrusos de dos patas o más. | %name% tiene una delicadeza sobrenatural, y a menudo supera a sus compañeros de lucha en rapidez y precisión.} {Los años de entrenamiento y penurias perduran en lo que queda de %el%; incluso muert%o%, sigue siendo poco más que %un% esclav%o%. | En general, no se aleja mucho de los esclavos del campamento ni de los auxiliares, y a menudo pasa más tiempo en silenciosa comunión con ellos que con los demás grupos. | Pese a su evidente fuerza, los años le han pasado factura: se muestra confus%o% cuando las garras de las bestias no le hacen sangrar, o cuando unas fauces que deberían desgarrarle la piel se limitan a cerrarse sobre sus huesos. | Jactancios%o% y escandalos%o%, %name% exige atención prácticamente a cada momento. Quizá porque olvida su lugar en la Legión, no tarda en ganarse reprimendas de sus superiores. | El rostro hueco de %name% muestra un claro duelo por su antiguo puesto en los fosos de lucha. Cuando llega la orden de combatir, pone en práctica su vieja experiencia, quizá recordando tiempos mejores. | %name% pasa gran parte del tiempo en confusos combates de práctica contra enemigos vencidos hace siglos. No está claro si cree seguir en la arena o si es un intento desesperado de revivir viejas glorias. | No todos los gladiadores echan de menos su antiguo oficio, y %name% parece encontrarse entre ellos. Con ganas de colaborar con sus nuevos hermanos de armas en lugar de competir con ellos, ahora lucha y muere por la Legión. | Quizá porque lamenta la nueva cadena de mando a la que debe obediencia, %name% parece abatid%o% y poco valorad%o%. Puede que matar se celebre en la arena, pero en la Legión no es más que parte del trabajo.}"
     }
     // context: legend_legion_gladiator_background.onBuildDescription
     {
@@ -99440,10 +99153,9 @@ local pairs = [
     }
     // FILE: scripts\skills\backgrounds\legend_legion_honour_guard_background.nut
     // context: legend_legion_honour_guard_background.create.m.BackgroundDescription
-    // antes: en="A veteran of hundreds of battles, the honour guard is rewarded for their prowess with ever increasing danger." es="Con cientos de batallas a sus espaldas, quien sirve en la guardia de honor recibe como premio a su destreza peligros cada vez mayores."
     {
         en = "A veteran of hundreds of battles, the honour guard is rewarded for their luck and prowess with ever increasing danger."
-        es = ""
+        es = "Con cientos de batallas a sus espaldas, quien sirve en la guardia de honor recibe como premio a su suerte y su destreza peligros cada vez mayores."
     }
     // context: legend_legion_honour_guard_background.create.m.BackgroundDescription
     {
@@ -99459,7 +99171,7 @@ local pairs = [
     // context: legend_legion_legate_background.create.m.BackgroundDescription
     {
         en = "A military figure of great experience and prowess, the legate has risen through the ranks with bloody blade in hand."
-        es = ""
+        es = "Figura militar de gran experiencia y destreza, el legado ha ascendido en el escalafón con la hoja ensangrentada en la mano."
     }
     // context: legend_legion_legate_background.getTooltip.ret.push().text
     {
@@ -99469,7 +99181,7 @@ local pairs = [
     // context: legend_legion_legate_background.onBuildDescription
     {
         en = "{%name% was destined for leadership since they were a child — their family marking them out for something greater. | Initially struggling in life, %name% went through several prestigious military schools. | %name% never wished to be in command. A simple legionary in the beginning, they killed their commanding officer and was awarded with their rank after investigations found them to be a traitor. | In the heat of a losing battle, %name% rose to the occasion to become the man of the hour — turning the tide from a crushing defeat into a pyrrhic victory.} {Feeling underwhelmed by their rank, they took to taking a more active role in the field. | Tired with battle reports, meetings and strategy — they frequently absconded from their duties. | Taking the rank in their stride, %name% did what they could to serve the Empire.}"
-        es = ""
+        es = "{Desde la infancia, el destino de %name% era el mando: su familia ya le auguraba algo más grande. | Tras unos comienzos difíciles en la vida, %name% pasó por varias academias militares de prestigio. | %name% nunca quiso estar al mando. Empezó como simple soldado de la Legión, mató a su oficial al mando y recibió su rango como recompensa cuando las pesquisas revelaron que aquel oficial era un traidor. | En el fragor de una batalla perdida, %name% estuvo a la altura y se convirtió en la figura del momento: cambió las tornas y transformó una derrota aplastante en una victoria pírrica.} {Su rango le sabía a poco, así que empezó a asumir un papel más activo en el campo de batalla. | Con hastío de informes de batalla, reuniones y estrategia, a menudo se escaqueaba de sus obligaciones. | Sin que el rango le pesara, %name% hizo lo que pudo por servir al Imperio.}"
     }
     // context: legend_legion_legate_background.create.m.BackgroundDescription
     {
@@ -99483,10 +99195,9 @@ local pairs = [
     }
     // FILE: scripts\skills\backgrounds\legend_legion_legionary_background.nut
     // context: legend_legion_legionary_background.create.m.BackgroundDescription
-    // antes: en="The backbone of the Empire, the Legionary has seen horrors far and wide — and now travels those lands as one." es="Columna vertebral del Imperio, el Legionario ha visto horrores por todas partes, y ahora recorre esas tierras siendo uno de ellos."
     {
         en = "The backbone of the Empire, the legionary sees horrors far and wide — and now travels those lands as one."
-        es = ""
+        es = "Columna vertebral del Imperio, el legionario ve horrores por todas partes, y ahora recorre esas tierras siendo uno de ellos."
     }
     // context: legend_legion_legionary_background.create.m.BackgroundDescription
     {
@@ -99494,10 +99205,9 @@ local pairs = [
         es = "Columna vertebral del Imperio, el Legionario ha visto horrores por todas partes, y ahora recorre esas tierras siendo uno de ellos."
     }
     // context: legend_legion_legionary_background.onBuildDescription
-    // antes: en="{Hailing from a long line of soldiers, %name% joined the Legion eager to serve the Emperor through force of arms. | With few prospects in civilian life, %name% turned to a career in the military as a rank and file soldier. After falling into the Legion, they have dedicated their new life to perfecting their martial skills in hopes of one day finding peace. | Having signed a short military contract to pay off debts, %name% found their service extended indefinitely upon being drafted into the Legion. While they still hope to one day complete their contract, for now- duty calls. | With a choice between punishment in a penal colony, or a shorter sentence in the Legion, %name% figured the latter would be safer and better for their personal growth. Wrong on both counts and bound by eternal service, the Legion is the only place they have left. | Found amongst an old battlefield by the Legion, %name% was all too eager to link up with their new unit upon hearing their mission. With new companions and a purpose renewed, they promise a strong presence in the ranks.} {Confidently filling the ranks of the fighting Legion, this legionary is well versed in formation fighting and sustained combat- through years of training, they're well equipped to deliver death to the Emperor's foes. | Killing men is this legionary's speciality, able to maintain pike ranks with relentless discipline and lead charges in shield formation. With men needing killing more than ever, the front might just be this legionary's best chance at it. | Between battles, the endless apparatus of the Legion is maintained by its many skilled troops. This legionary in particular assists in the logistics and camp works before whetting their blade on the Emperor's foes. | When orders are given, you need strong and devoted men to obey them. This legionary follows the call of duty without question, and is invaluable in any formation, whether protecting their comrades or slaying the enemy.} {Stoic and reserved, %name% dedicates what's left of their humanity to quiet reflection, and is often seen reflecting on the minutia of their daily observations. Whether they're still lucid enough to understand or appreciate them is another matter. | %name% brings a loud and haughty personality to the ranks that betrays a deep satisfaction in their station. While simple to some, they enjoy the honest routine that comes from their position. | Thriving on a diet of violence and honourable service, %name% relishes each encounter with the enemy as a fresh opportunity to see their foes vanquished and the Empire's glory bolstered. | %name% avoids their fellow soldiers when they can, muttering nonsense about the dead not staying dead. While peculiar at times, they remain a strong and loyal soldier to the Emperor. | Between the cynical mockery of their station and cheek often bordering on insubordinate, %name% is as devoted to the Emperor as they come, and is ready to lay down their life for their mission when the time comes.}" es="{Descendiente de un largo linaje de soldados, %name% se unió a la Legión con ganas de servir al Emperador por la fuerza de las armas. | Con pocas perspectivas en la vida civil, %name% se dedicó a la carrera militar como soldado de a pie. Desde que acabó en la Legión, ha consagrado su nueva vida a perfeccionar sus habilidades marciales con la esperanza de encontrar algún día la paz. | Tras firmar un breve contrato militar para saldar sus deudas, %name% vio cómo su servicio se prolongaba sin fecha de fin al pasar a las filas de la Legión. Aunque aún espera cumplir algún día su contrato, por ahora, el deber llama. | Ante la elección entre cumplir condena en una colonia penal o una sentencia más corta en la Legión, %name% pensó que lo segundo sería más seguro y mejor para su crecimiento personal. Se equivocó en las dos cosas y ahora, con un servicio eterno por delante, la Legión es el único lugar que le queda. | Cuando la Legión dio con %name% en un antiguo campo de batalla, no se hizo de rogar para unirse a su nueva unidad en cuanto supo cuál era su misión. Con nuevos compañeros y un propósito renovado, promete ser una presencia sólida en las filas.} {Ocupa con aplomo su puesto en las filas de la Legión combatiente y domina la lucha en formación y el combate prolongado; tras años de entrenamiento, tiene todo lo necesario para llevar la muerte a los enemigos del Emperador. | Matar hombres es su especialidad: sabe mantener las filas de picas con una disciplina implacable y encabezar cargas en formación de escudos. Ahora que hay más hombres que matar que nunca, puede que el frente sea su mejor oportunidad para hacerlo. | Entre batalla y batalla, el interminable aparato de la Legión se mantiene gracias a sus muchas tropas hábiles. En su caso, colabora en la logística y las obras del campamento antes de afilar su hoja en los enemigos del Emperador. | Cuando se dan órdenes, hacen falta hombres fuertes y entregados que las cumplan. Sigue la llamada del deber sin rechistar y resulta inestimable en cualquier formación, ya sea protegiendo a sus camaradas o matando al enemigo.} {Con estoicismo y reserva, %name% dedica lo que le queda de humanidad a la reflexión silenciosa, y a menudo se le ve cavilando sobre las minucias de lo que observa a diario. Otra cosa es que aún conserve la lucidez suficiente para entenderlas o apreciarlas. | %name% aporta a las filas una personalidad ruidosa y altiva que delata una profunda satisfacción con su puesto. Aunque para algunos sea poca cosa, disfruta de la honrada rutina que conlleva su posición. | %name% prospera a base de violencia y servicio honorable, y saborea cada encuentro con el enemigo como una nueva oportunidad de ver a sus enemigos vencidos y la gloria del Imperio reforzada. | %name% evita a sus compañeros siempre que puede y masculla sinsentidos sobre muertos que no se quedan muertos. Aunque a veces tiene sus rarezas, sigue sirviendo al Emperador con fuerza y lealtad. | Pese a sus burlas cínicas sobre su puesto y un descaro que a menudo roza la insubordinación, nadie sirve al Emperador con más devoción que %name%, que cuando llegue el momento dará la vida por su misión.}"
     {
         en = "{Hailing from a long line of soldiers, %name% joined the Legion eager to serve the Emperor through force of arms. | With few prospects in civilian life, %name% turned to a career in the military as a rank and file soldier. After falling into the Legion, they have dedicated their new life to perfecting their martial skills in hopes of one day finding peace. | Having signed a short military contract to pay off debts, %name% found their service extended indefinitely upon being drafted into the Legion. While they still hope to one day complete their contract, for now- duty calls. | With a choice between punishment in a penal colony, or a shorter sentence in the Legion, %name% figured the latter would be safer and better for their personal growth. Wrong on both counts and bound by eternal service, the Legion is the only place they have left. | Found amongst an old battlefield by the Legion, %name% was all too eager to link up with their new unit upon hearing their mission. With new companions and a purpose renewed, they promise a strong presence in the ranks.} {Confidently filling the ranks of the fighting Legion, this legionary is well versed in formation fighting and sustained combat- through years of training, they're well equipped to deliver death to the Emperor's foes. | Killing men is this legionary's specialty, able to maintain pike ranks with relentless discipline and lead charges in shield formation. With men needing killing more than ever, the front might just be this legionary's best chance at it. | Between battles, the endless apparatus of the Legion is maintained by its many skilled troops. This legionary in particular assists in the logistics and camp works before whetting their blade on the Emperor's foes. | When orders are given, you need strong and devoted men to obey them. This legionary follows the call of duty without question, and is invaluable in any formation, whether protecting their comrades or slaying the enemy.} {Stoic and reserved, %name% dedicates what's left of their humanity to quiet reflection, and is often seen reflecting on the minutia of their daily observations. Whether they're still lucid enough to understand or appreciate them is another matter. | %name% brings a loud and haughty personality to the ranks that betrays a deep satisfaction in their station. While simple to some, they enjoy the honest routine that comes from their position. | Thriving on a diet of violence and honourable service, %name% relishes each encounter with the enemy as a fresh opportunity to see their foes vanquished and the Empire's glory bolstered. | %name% avoids their fellow soldiers when they can, muttering nonsense about the dead not staying dead. While peculiar at times, they remain a strong and loyal soldier to the Emperor. | Between the cynical mockery of their station and cheek often bordering on insubordinate, %name% is as devoted to the Emperor as they come, and is ready to lay down their life for their mission when the time comes.}"
-        es = ""
+        es = "{Descendiente de un largo linaje de soldados, %name% se unió a la Legión con ganas de servir al Emperador por la fuerza de las armas. | Con pocas perspectivas en la vida civil, %name% se dedicó a la carrera militar como soldado de a pie. Desde que acabó en la Legión, ha consagrado su nueva vida a perfeccionar sus habilidades marciales con la esperanza de encontrar algún día la paz. | Tras firmar un breve contrato militar para saldar sus deudas, %name% vio cómo su servicio se prolongaba sin fecha de fin al pasar a las filas de la Legión. Aunque aún espera cumplir algún día su contrato, por ahora, el deber llama. | Ante la elección entre cumplir condena en una colonia penal o una sentencia más corta en la Legión, %name% pensó que lo segundo sería más seguro y mejor para su crecimiento personal. Se equivocó en las dos cosas y ahora, con un servicio eterno por delante, la Legión es el único lugar que le queda. | Cuando la Legión dio con %name% en un antiguo campo de batalla, no se hizo de rogar para unirse a su nueva unidad en cuanto supo cuál era su misión. Con nuevos compañeros y un propósito renovado, promete ser una presencia sólida en las filas.} {Ocupa con aplomo su puesto en las filas de la Legión combatiente y domina la lucha en formación y el combate prolongado; tras años de entrenamiento, tiene todo lo necesario para llevar la muerte a los enemigos del Emperador. | Matar hombres es su especialidad: sabe mantener las filas de picas con una disciplina implacable y encabezar cargas en formación de escudos. Ahora que hay más hombres que matar que nunca, puede que el frente sea su mejor oportunidad para hacerlo. | Entre batalla y batalla, el interminable aparato de la Legión se mantiene gracias a sus muchas tropas hábiles. En su caso, colabora en la logística y las obras del campamento antes de afilar su hoja en los enemigos del Emperador. | Cuando se dan órdenes, hacen falta hombres fuertes y entregados que las cumplan. Sigue la llamada del deber sin rechistar y resulta inestimable en cualquier formación, ya sea protegiendo a sus camaradas o matando al enemigo.} {Con estoicismo y reserva, %name% dedica lo que le queda de humanidad a la reflexión silenciosa, y a menudo se le ve cavilando sobre las minucias de lo que observa a diario. Otra cosa es que aún conserve la lucidez suficiente para entenderlas o apreciarlas. | %name% aporta a las filas una personalidad ruidosa y altiva que delata una profunda satisfacción con su puesto. Aunque para algunos sea poca cosa, disfruta de la honrada rutina que conlleva su posición. | %name% prospera a base de violencia y servicio honorable, y saborea cada encuentro con el enemigo como una nueva oportunidad de ver a sus enemigos vencidos y la gloria del Imperio reforzada. | %name% evita a sus compañeros siempre que puede y masculla sinsentidos sobre muertos que no se quedan muertos. Aunque a veces tiene sus rarezas, sigue sirviendo al Emperador con fuerza y lealtad. | Pese a sus burlas cínicas sobre su puesto y un descaro que a menudo roza la insubordinación, nadie sirve al Emperador con más devoción que %name%, que cuando llegue el momento dará la vida por su misión.}"
     }
     // context: legend_legion_legionary_background.onBuildDescription
     {
@@ -99511,10 +99221,9 @@ local pairs = [
         es = "Alguien con cierto rango en la administración, al servicio de una persona cuyo nombre y título desconoces."
     }
     // context: legend_legion_prefect_background.onBuildDescription
-    // antes: en="{Having completed their academic training quicker than their peers, %name% was fingered for a role in the Legion as one of its administrative clerks. Though the task is daunting, they eagerly accepted to serve the Empire on the battlefield of ink and paper. | Having served on various campaigns in the past, %name% was eager to rise from their grave to conduct the administrative duties of the resurgent Legion. Tome in hand, they swear their new life to the Emperor once more. | Few %people_name% truly excel at the art of shifting numbers. %name% handily stands out as unmatched in their discipline, taking their smarts from the imperial academy and applying it to a real cause. | The third child of a major royal house, %name% had earned their laurels serving in the Legion's administrative divisions centuries past, and rises once more to ensure none forget their name.} {Through a talented regime of both carrot and stick, this prefect understands the importance of motivation amongst the troops. %They_name% keep a bony finger on the pulse of the Legion, quelling dissent before it festers. | Others fight with sword and axe. This prefect favours the quill and inkwell. When poor coordination, logistics, morale, and vision pose a lethal threat to the Legion, this champion of ink rises to strike them down. | Managing numbers, collating reports, amassing intel, and possessing the disparate limbs of the Legion into one united amalgam, this prefect is a master of coordination and clerical planning. | Some prefects content themselves to a life strapped to a desk. This prefect however thrives right behind the battle lines, allocating tactical support and skilfully manoeuvring the Legion's many martial assets. | Although the Legion doesn't march on its stomach like in ages past, this prefect ensures that the men remain content, efficient, and honed to fight at a moments notice. Although often unseen, their work oils the ever-turning wheels of the Legion's war machine.} {%name% seemingly delights in their undeath. Whilst the peons waste time to eat and sleep, the lack of bodily upkeep allows this erudite scribe to endlessly log and detail the Legion's activities and many triumphs. | There is much to do, and %name% is rarely seen outside of the officer's tent, endlessly slaving away to maintain the Legion and its warriors. When others do see them, it's often with a look of scholarly smugness, and a fresh ream of paper under-arm. | In the rare moments of quiet, %name% appears to panic upon the fresh realisation of their undeath. Only through constant occupation of their fierce and brilliant mind can they quiet the horrors that surround them. | %name% isn't afraid to debase their station through eager interaction with their subordinates. While unorthodox, their methods allow enhanced observation of the Legion's morale and attitudes — a scroll rarely leaving their hand. | The scholarly and inquisitive %name% took quite nicely to their new form, eager to explore its implications and potential. When not balancing Legion books, they can be seen furiously scribbling in their own private tomes.}" es="{Tras completar su formación académica antes que sus compañeros, a %name% le asignaron un puesto de escribiente administrativo en la Legión. Aunque la tarea intimida, aceptó con entusiasmo servir al Imperio en el campo de batalla de la tinta y el papel. | Tras servir en diversas campañas en el pasado, %name% se levantó de su tumba con ganas de desempeñar las tareas administrativas de la Legión resurgida. Tomo en mano, consagra una vez más su nueva vida al Emperador. | Pocas personas destacan de verdad en el arte de mover cifras. %name% sobresale sin esfuerzo como alguien sin rival en su disciplina, y lleva lo aprendido en la academia imperial a una causa real. | Tercer vástago de una gran casa real, %name% se ganó sus laureles sirviendo en las divisiones administrativas de la Legión hace siglos, y vuelve a alzarse para que nadie olvide su nombre.} {Con un hábil régimen de palo y zanahoria, demuestra entender la importancia de mantener motivada a la tropa. Toma el pulso de la Legión con un dedo huesudo y sofoca el descontento antes de que se encone. | Otros luchan con espada y hacha; sus armas predilectas son la pluma y el tintero. Cuando una mala coordinación, logística, moral o visión suponen una amenaza letal para la Legión, se alza para abatirlas a golpe de tinta. | Gestiona cifras, compila informes, reúne información y gobierna los miembros dispares de la Legión hasta fundirlos en una sola amalgama: domina como nadie la coordinación y la planificación administrativa. | Algunos prefectos se conforman con una vida atada al escritorio. No es su caso: se crece justo detrás de las líneas de batalla, asignando apoyo táctico y maniobrando con destreza los muchos recursos marciales de la Legión. | Aunque la Legión ya no marcha sobre su estómago como antaño, se encarga de que los hombres sigan contentos, eficaces y listos para luchar al menor aviso. Aunque su labor rara vez se ve, engrasa las ruedas siempre en marcha de la maquinaria de guerra de la Legión.} {Aparentemente, %name% disfruta de su no muerte. Mientras los peones pierden el tiempo comiendo y durmiendo, no tener un cuerpo que mantener le permite registrar y detallar sin descanso, con pluma de escriba erudit%o_name%, las actividades y los muchos triunfos de la Legión. | Hay mucho que hacer, y rara vez se ve a %name% fuera de la tienda de los oficiales, dejándose la piel sin descanso para mantener a la Legión y a sus guerreros. Cuando alguien se cruza con su figura, suele lucir un aire de suficiencia erudita y una resma de papel nueva bajo el brazo. | En los raros momentos de calma, %name% parece sentir pánico al darse cuenta de nuevo de su no muerte. Solo manteniendo ocupada sin cesar su mente feroz y brillante logra acallar los horrores de su alrededor. | A %name% no le importa rebajar su rango tratando de buen grado con sus subordinados. Aunque poco ortodoxos, sus métodos permiten observar mejor la moral y las actitudes de la Legión, y rara vez suelta el pergamino de la mano. | Con su carácter erudito e inquisitivo, %name% se adaptó muy bien a su nueva forma, con ganas de explorar sus implicaciones y su potencial. Cuando no cuadra las cuentas de la Legión, se le puede ver garabateando con furia en sus propios tomos privados.}"
     {
         en = "{Having completed their academic training quicker than their peers, %name% was fingered for a role in the Legion as one of its administrative clerks. Though the task is daunting, they eagerly accepted to serve the Empire on the battlefield of ink and paper. | Having served on various campaigns in the past, %name% was eager to rise from their grave to conduct the administrative duties of the resurgent Legion. Tome in hand, they swear their new life to the Emperor once more. | Few %people_name% truly excel at the art of shifting numbers. %name% handily stands out as unmatched in their discipline, taking their smarts from the imperial academy and applying it to a real cause. | The third child of a major royal house, %name% had earned their laurels serving in the Legion's administrative divisions centuries past, and rises once more to ensure none forget their name.} {Through a talented regime of both carrot and stick, this prefect understands the importance of motivation amongst the troops. %They_name% keep a bony finger on the pulse of the Legion, quelling dissent before it festers. | Others fight with sword and axe. This prefect favours the quill and inkwell. When poor coordination, logistics, morale, and vision pose a lethal threat to the Legion, this champion of ink rises to strike them down. | Managing numbers, collating reports, amassing intel, and possessing the disparate limbs of the Legion into one united amalgam, this prefect is a master of coordination and clerical planning. | Some prefects content themselves to a life strapped to a desk. This prefect however thrives right behind the battle lines, allocating tactical support and skilfully manoeuvering the Legion's many martial assets. | Although the Legion doesn't march on its stomach like in ages past, this prefect ensures that the men remain content, efficient, and honed to fight at a moments notice. Although often unseen, their work oils the ever-turning wheels of the Legion's war machine.} {%name% seemingly delights in their undeath. Whilst the peons waste time to eat and sleep, the lack of bodily upkeep allows this erudite scribe to endlessly log and detail the Legion's activities and many triumphs. | There is much to do, and %name% is rarely seen outside of the officer's tent, endlessly slaving away to maintain the Legion and its warriors. When others do see them, it's often with a look of scholarly smugness, and a fresh ream of paper under-arm. | In the rare moments of quiet, %name% appears to panic upon the fresh realisation of their undeath. Only through constant occupation of their fierce and brilliant mind can they quiet the horrors that surround them. | %name% isn't afraid to debase their station through eager interaction with their subordinates. While unorthodox, their methods allow enhanced observation of the Legion's morale and attitudes — a scroll rarely leaving their hand. | The scholarly and inquisitive %name% took quite nicely to their new form, eager to explore its implications and potential. When not balancing Legion books, they can be seen furiously scribbling in their own private tomes.}"
-        es = ""
+        es = "{Tras completar su formación académica antes que sus compañeros, a %name% le asignaron un puesto de escribiente administrativo en la Legión. Aunque la tarea intimida, aceptó con entusiasmo servir al Imperio en el campo de batalla de la tinta y el papel. | Tras servir en diversas campañas en el pasado, %name% se levantó de su tumba con ganas de desempeñar las tareas administrativas de la Legión resurgida. Tomo en mano, consagra una vez más su nueva vida al Emperador. | Pocas personas destacan de verdad en el arte de mover cifras. %name% sobresale sin esfuerzo como alguien sin rival en su disciplina, y lleva lo aprendido en la academia imperial a una causa real. | Tercer vástago de una gran casa real, %name% se ganó sus laureles sirviendo en las divisiones administrativas de la Legión hace siglos, y vuelve a alzarse para que nadie olvide su nombre.} {Con un hábil régimen de palo y zanahoria, demuestra entender la importancia de mantener motivada a la tropa. Toma el pulso de la Legión con un dedo huesudo y sofoca el descontento antes de que se encone. | Otros luchan con espada y hacha; sus armas predilectas son la pluma y el tintero. Cuando una mala coordinación, logística, moral o visión suponen una amenaza letal para la Legión, se alza para abatirlas a golpe de tinta. | Gestiona cifras, compila informes, reúne información y gobierna los miembros dispares de la Legión hasta fundirlos en una sola amalgama: domina como nadie la coordinación y la planificación administrativa. | Algunos prefectos se conforman con una vida atada al escritorio. No es su caso: se crece justo detrás de las líneas de batalla, asignando apoyo táctico y maniobrando con destreza los muchos recursos marciales de la Legión. | Aunque la Legión ya no marcha sobre su estómago como antaño, se encarga de que los hombres sigan contentos, eficaces y listos para luchar al menor aviso. Aunque su labor rara vez se ve, engrasa las ruedas siempre en marcha de la maquinaria de guerra de la Legión.} {Aparentemente, %name% disfruta de su no muerte. Mientras los peones pierden el tiempo comiendo y durmiendo, no tener un cuerpo que mantener le permite registrar y detallar sin descanso, con pluma de escriba erudit%o_name%, las actividades y los muchos triunfos de la Legión. | Hay mucho que hacer, y rara vez se ve a %name% fuera de la tienda de los oficiales, dejándose la piel sin descanso para mantener a la Legión y a sus guerreros. Cuando alguien se cruza con su figura, suele lucir un aire de suficiencia erudita y una resma de papel nueva bajo el brazo. | En los raros momentos de calma, %name% parece sentir pánico al darse cuenta de nuevo de su no muerte. Solo manteniendo ocupada sin cesar su mente feroz y brillante logra acallar los horrores de su alrededor. | A %name% no le importa rebajar su rango tratando de buen grado con sus subordinados. Aunque poco ortodoxos, sus métodos permiten observar mejor la moral y las actitudes de la Legión, y rara vez suelta el pergamino de la mano. | Con su carácter erudito e inquisitivo, %name% se adaptó muy bien a su nueva forma, con ganas de explorar sus implicaciones y su potencial. Cuando no cuadra las cuentas de la Legión, se le puede ver garabateando con furia en sus propios tomos privados.}"
     }
     // context: legend_legion_prefect_background.onBuildDescription
     {
@@ -99523,10 +99232,9 @@ local pairs = [
     }
     // FILE: scripts\skills\backgrounds\legend_legion_slave_background.nut
     // context: legend_legion_slave_background.create.m.BackgroundDescription
-    // antes: en="Taken from a distant land lost to time, this slave still fights for their household." es="Arrebatada a una tierra lejana perdida en el tiempo, esta alma esclava sigue luchando por la casa a la que pertenece."
     {
         en = "Taken from a distant land lost to time, this slave still fights for their master."
-        es = ""
+        es = "Arrebatada a una tierra lejana perdida en el tiempo, esta alma esclava sigue luchando por su amo."
     }
     // context: legend_legion_slave_background.create.m.BackgroundDescription
     {
@@ -99534,10 +99242,9 @@ local pairs = [
         es = "Arrebatada a una tierra lejana perdida en el tiempo, esta alma esclava sigue luchando por la casa a la que pertenece."
     }
     // context: legend_legion_slave_background.onBuildDescription
-    // antes: en="{%name% hunches and hobbles along as though their bone frame was still burdened by calloused flesh and aching muscles. | %name% appears oblivious to their undeath, limping and lamenting their station, ever fearful of their superiors overhearing and adding to their misfortunes. | Wearing the scars of decades of servitude at the bottom of the Legion, %name%'s bony frame threatens to crumble under the weight of more orders. | March. Dig. Cook. Build. March. Kill. March. The endless labours of %name% persist even in the face of their undeath. | With a bony frame that portrays weakness and years of backbreaking work even after death, %name% shuffles with a stiffness that betrays their battered state.} {A slave in the Legion, their station affords them an excessive regime of endless work. Digging trenches, stripping corpses, and making said corpses dominate the daily unlife of this walking cadaver. | Filling the disposable ranks of the Legion's many slaves, their work is dominated with manual and violent tasks to ensure the unimpeded task of the machine-like Legion. | As one of many faceless slaves within the Legion, they fill the role of the disposable body to throw at problems — fighting, carrying of supplies, and their eventual destruction are vital parts of their role. | Providing comforts to the rest of the Legion at the expense of their own, the work of a Legion slave is one of never-ending toil and torment. | The often unseen labour behind the Legion's frightening efficiency, the labouring slave shares no glory and wins no accolades for its success, but is first to suffer setbacks both on and off the battlefield.} {If %name%'s face had any flesh or human features left, it would betray unspeakable sadness and desperation in the face of their endless torment. Instead, a cold and hollow skull hides such inconveniences, only presenting as ready for more orders. | Despite their station, %name% wears a misplaced enthusiasm to serve and better their situation, tricked by their own delusion that eventually, their toils will end, and they will rise through the Legion as a respected figure. | Fearing the ever-present judgement of their betters, %name% toils with a fervour that threatens to break apart their fragile frame. | The resignation to their fate is clear in how %name% carries themself. Aware of their nature within the Legion's endless campaign, they seemingly await their destruction to return them to the earth, were they so lucky. | Having spent little time in their station, the almost eager demeanour of %name% is likely to be short lived. With the weight of the Legion's endless orders upon their hollow shoulders, one must wonder how long they'll last before crumbling into dust...}" es="{%name% avanza a trompicones y con la espalda doblada, como si su esqueleto aún cargara con carne encallecida y músculos doloridos. | %name% no parece ser consciente de su no muerte: cojea y se lamenta de su condición, siempre con miedo de que sus superiores escuchen sus quejas y sumen más desgracias a las suyas. | Con las cicatrices de décadas de servidumbre en lo más bajo de la Legión, el armazón huesudo de %name% amenaza con desmoronarse bajo el peso de más órdenes. | Marchar. Cavar. Cocinar. Construir. Marchar. Matar. Marchar. Ni siquiera la no muerte pone fin a las interminables labores de %name%. | Con un esqueleto que transmite debilidad y años de trabajo extenuante incluso después de la muerte, %name% arrastra los pies con una rigidez que delata lo maltrecho de su estado.} {Su condición de esclavitud en la Legión le depara un régimen desmedido de trabajo sin fin. Cavar trincheras, despojar cadáveres y fabricar esos mismos cadáveres llenan la no vida diaria de este cadáver andante. | Entre las filas prescindibles de los muchos esclavos de la Legión, su trabajo lo copan las tareas manuales y violentas que garantizan el avance sin trabas de una Legión que funciona como una máquina. | Entre los muchos esclavos sin rostro de la Legión, cumple la función de cuerpo desechable que lanzar contra los problemas: luchar, cargar suministros y su destrucción final son partes vitales de su cometido. | La labor de los esclavos de la Legión, que procuran comodidades al resto a costa de las suyas, es un trabajo sin fin de fatiga y tormento. | Mano de obra a menudo invisible tras la temible eficiencia de la Legión, quienes cargan con el trabajo esclavo no comparten la gloria ni reciben honores por su éxito, pero son los primeros en sufrir los reveses, dentro y fuera del campo de batalla.} {Si al rostro de %name% le quedara algo de carne o rasgos humanos, delataría una tristeza y una desesperación indecibles ante su tormento sin fin. En cambio, un cráneo frío y hueco oculta tales inconvenientes y solo muestra disposición a recibir más órdenes. | Pese a su condición, %name% luce un entusiasmo fuera de lugar por servir y mejorar su situación, víctima de su propio delirio: cree que algún día sus penurias terminarán y ascenderá en la Legión hasta ser una figura respetada. | Con temor al juicio siempre presente de sus superiores, %name% se afana con un fervor que amenaza con despedazar su frágil esqueleto. | La resignación ante su destino se nota en el porte de %name%. Consciente de su naturaleza dentro de la interminable campaña de la Legión, parece esperar la destrucción que devuelva sus huesos a la tierra, si tiene esa suerte. | Con poco tiempo aún en su puesto, la actitud casi entusiasta de %name% probablemente durará poco. Con el peso de las interminables órdenes de la Legión sobre sus hombros huecos, cabe preguntarse cuánto aguantará antes de desmoronarse en polvo...}"
     {
         en = "{%name% hunches and hobbles along as though %their% bone frame was still burdened by calloused flesh and aching muscles. | %name% appears oblivious to %their% undeath, limping and lamenting %their% station, ever fearful of %their% superiors overhearing and adding to %their% misfortunes. | Wearing the scars of decades of servitude at the bottom of the Legion, %name%'s bony frame threatens to crumble under the weight of more orders. | March. Dig. Cook. Build. March. Kill. March. The endless labours of %name% persist even in the face of %their% undeath. | With a bony frame that portrays weakness and years of backbreaking work even after death, %name% shuffles with a stiffness that betrays %their% battered state.} {A slave in the Legion, %their% station affords %them% an excessive regime of endless work. Digging trenches, stripping corpses, and making said corpses dominate the daily unlife of this walking cadaver. | Filling the disposable ranks of the Legion's many slaves, %their% work is dominated with manual and violent tasks to ensure the unimpeded task of the machine-like Legion. | As one of many faceless slaves within the Legion, %they% fills the role of the disposable body to throw at problems — fighting, carrying of supplies, and %their% eventual destruction are vital parts of %their% role. | Providing comforts to the rest of the Legion at the expense of %their% own, the work of a Legion slave is one of never-ending toil and torment. | The often unseen labour behind the Legion's frightening efficiency, the labouring slave shares no glory and wins no accolades for its success, but is first to suffer setbacks both on and off the battlefield.} {If %name%'s face had any flesh or human features left, it would betray unspeakable sadness and desperation in the face of %their% endless torment. Instead, a cold and hollow skull hides such inconveniences, only presenting as ready for more orders. | Despite their station, %name% wears a misplaced enthusiasm to serve and better %their% situation, tricked by %their% own delusion that eventually, %their% toils will end, and %they% will rise through the Legion as a respected figure. | Fearing the ever-present judgement of their betters, %name% toils with a fervour that threatens to break apart %their% fragile frame. | The resignation to %their% fate is clear in how %name% carries %themselves%. Aware of %their% nature within the Legion's endless campaign, %they% seemingly awaits %their% destruction to return %them% to the earth, were %they% so lucky. | Having spent little time in %their% station, the almost eager demeanour of %name% is likely to be short lived. With the weight of the Legion's endless orders upon %their% hollow shoulders, one must wonder how long they'll last before crumbling into dust...}"
-        es = ""
+        es = "{%name% avanza a trompicones y con la espalda doblada, como si su esqueleto aún cargara con carne encallecida y músculos doloridos. | %name% no parece ser consciente de su no muerte: cojea y se lamenta de su condición, siempre con miedo de que sus superiores escuchen sus quejas y sumen más desgracias a las suyas. | Con las cicatrices de décadas de servidumbre en lo más bajo de la Legión, el armazón huesudo de %name% amenaza con desmoronarse bajo el peso de más órdenes. | Marchar. Cavar. Cocinar. Construir. Marchar. Matar. Marchar. Ni siquiera la no muerte pone fin a las interminables labores de %name%. | Con un esqueleto que transmite debilidad y años de trabajo extenuante incluso después de la muerte, %name% arrastra los pies con una rigidez que delata lo maltrecho de su estado.} {Su condición de esclavitud en la Legión le depara un régimen desmedido de trabajo sin fin. Cavar trincheras, despojar cadáveres y fabricar esos mismos cadáveres llenan la no vida diaria de este cadáver andante. | Entre las filas prescindibles de los muchos esclavos de la Legión, su trabajo lo copan las tareas manuales y violentas que garantizan el avance sin trabas de una Legión que funciona como una máquina. | Entre los muchos esclavos sin rostro de la Legión, cumple la función de cuerpo desechable que lanzar contra los problemas: luchar, cargar suministros y su destrucción final son partes vitales de su cometido. | La labor de los esclavos de la Legión, que procuran comodidades al resto a costa de las suyas, es un trabajo sin fin de fatiga y tormento. | Mano de obra a menudo invisible tras la temible eficiencia de la Legión, quienes cargan con el trabajo esclavo no comparten la gloria ni reciben honores por su éxito, pero son los primeros en sufrir los reveses, dentro y fuera del campo de batalla.} {Si al rostro de %name% le quedara algo de carne o rasgos humanos, delataría una tristeza y una desesperación indecibles ante su tormento sin fin. En cambio, un cráneo frío y hueco oculta tales inconvenientes y solo muestra disposición a recibir más órdenes. | Pese a su condición, %name% luce un entusiasmo fuera de lugar por servir y mejorar su situación, víctima de su propio delirio: cree que algún día sus penurias terminarán y ascenderá en la Legión hasta ser una figura respetada. | Con temor al juicio siempre presente de sus superiores, %name% se afana con un fervor que amenaza con despedazar su frágil esqueleto. | La resignación ante su destino se nota en el porte de %name%. Consciente de su naturaleza dentro de la interminable campaña de la Legión, parece esperar la destrucción que devuelva sus huesos a la tierra, si tiene esa suerte. | Con poco tiempo aún en su puesto, la actitud casi entusiasta de %name% probablemente durará poco. Con el peso de las interminables órdenes de la Legión sobre sus hombros huecos, cabe preguntarse cuánto aguantará antes de desmoronarse en polvo...}"
     }
     // context: legend_legion_slave_background.onBuildDescription
     {
@@ -99567,10 +99274,9 @@ local pairs = [
         es = "Su presencia inquieta, incluso entre sectarios. Siempre en silencio, con aire sombrío, pero con unos ojos tan agudos como los de un dios vengativo."
     }
     // context: legend_lurker_background.onBuildDescription
-    // antes: en="{%name% has always been a quiet sort, preferring to observe rather than act impulsively. | They gravitate to the darkest places possible and have no problem marching through difficult terrain. | Shot in the head by a bolt at close range, %name% was pulled from a shallow grave far in the southern sands by a healer, now they seek reprisal. | Clothed in rags, %name% is suprisingly at ease with their surroundings, ever watchful of potential predators...or prey. | %name% carries a myriad of makeshift arrows, some bone and others metal. However a few shafts and arrowheads seem more otherworldly than the others... | Looking at %name% you can't help but feel that you have met one another before. A familial bond links the two of you together as if you have known each other a lifetime before.} They place a finger on their lips and your thoughts evaporate. \"Davkul awaits us all, chosen one\"." es="{%name% siempre ha sido de pocas palabras y prefiere observar antes que actuar por impulso. | Busca siempre los lugares más oscuros posibles y no tiene problema en marchar por terreno difícil. | Un virote a quemarropa en la cabeza mandó a %name% a una tumba poco profunda en las lejanas arenas del sur, de la que un sanador logró sacar su cuerpo. Ahora busca represalias. | Con harapos por toda vestimenta, %name% está sorprendentemente a gusto en su entorno, siempre al acecho de posibles depredadores... o presas. | %name% lleva una miríada de flechas improvisadas, unas de hueso y otras de metal. Sin embargo, algunas astas y puntas parecen más de otro mundo que las demás... | Al mirar a %name%, no puedes evitar sentir que ya se conocían de antes. Un vínculo familiar los une a los dos, como si se hubieran conocido en una vida anterior.} Se lleva un dedo a los labios y tus pensamientos se evaporan. \"Davkul nos espera a todos, alma elegida\"."
     {
         en = "{%name% has always been a quiet sort, preferring to observe rather than act impulsively. | %name% gravitates to the darkest places possible and has no problem marching through difficult terrain. | Shot in the head by a bolt at close range, %name% was pulled from a shallow grave far in the southern sands by a healer, now %they% seek reprisal. | Clothed in rags, %name% is surprisingly at ease with their surroundings, ever watchful of potential predators...or prey. | %name% carries a myriad of makeshift arrows, some bone and others metal. However a few shafts and arrowheads seem more otherworldly than the others... | Looking at %name% you can't help but feel that you have met one another before. A familial bond links the two of you together as if you have known each other a lifetime before.} %They% places a finger on %their% lips and your thoughts evaporate. \"Davkul awaits us all, chosen one\"."
-        es = ""
+        es = "{%name% siempre ha sido de pocas palabras y prefiere observar antes que actuar por impulso. | %name% busca siempre los lugares más oscuros posibles y no tiene problema en marchar por terreno difícil. | Un virote a quemarropa en la cabeza mandó a %name% a una tumba poco profunda en las lejanas arenas del sur, de la que un sanador logró sacar su cuerpo. Ahora busca represalias. | Con harapos por toda vestimenta, %name% está sorprendentemente a gusto en su entorno, siempre al acecho de posibles depredadores... o presas. | %name% lleva una miríada de flechas improvisadas, unas de hueso y otras de metal. Sin embargo, algunas astas y puntas parecen más de otro mundo que las demás... | Al mirar a %name%, no puedes evitar sentir que ya se conocían de antes. Un vínculo familiar los une a los dos, como si se hubieran conocido en una vida anterior.} Se lleva un dedo a los labios y tus pensamientos se evaporan. \"Davkul nos espera a todos, alma elegida\"."
     }
     // context: legend_lurker_background.onBuildDescription
     {
@@ -99579,10 +99285,9 @@ local pairs = [
     }
     // FILE: scripts\skills\backgrounds\legend_magister_background.nut
     // context: legend_magister_background.create.m.BackgroundDescription
-    // antes: en="Magisters are a unique breed of insane. While among the ranks of the insane preside over, their quiet madness eclipses all and causes the rest to fall in line." es="Los magísteres son una clase única de locos. Entre las filas de dementes a las que presiden, su silenciosa locura lo eclipsa todo y hace que los demás acaten su orden."
     {
         en = "Magisters are a unique breed of insane. While among the ranks of the insane they preside over, their quiet madness eclipses all and causes the rest to fall in line."
-        es = ""
+        es = "Los magísteres son una clase única de locos. Entre las filas de dementes a las que presiden, su silenciosa locura lo eclipsa todo y hace que los demás acaten su orden."
     }
     // context: legend_magister_background.create.m.BackgroundDescription
     {
@@ -99591,14 +99296,14 @@ local pairs = [
     }
     // context: legend_magister_background.create.m.GoodEnding
     {
+        // corrige base: «te encuentras quedándote despierto» calca «you find yourself staying up» y «en lo absoluto» es la variante regional de «en absoluto»; se dejan en «te quedas despierto» y «en absoluto»
         en = "The cultist, %name%, left the company with a band of cloaked converts. You know not what became of the fanatic, but every so often %they% appear in your dreams. Often standing alone in a great void and there is always someone, or something, lingering in the black beyond. Every night, this image gets a little more clear, and each night you find yourself staying up later and later just to avoid dreaming at all."
-        es = ""
+        es = "%Art% cultista, %name%, dejó la compañía con un grupo de conversos encapuchados. No sabes qué fue de %ese% fanátic%o%, pero de vez en cuando aparece en tus sueños. A menudo está sol%o% en un gran vacío, y siempre hay alguien, o algo, acechando en la oscuridad más allá. Cada noche, esta imagen se vuelve un poco más clara, y cada noche te quedas despierto hasta más tarde solo para no soñar en absoluto."
     }
     // context: legend_magister_background.onBuildDescription
-    // antes: en="{Magisters are a conduit of evil in the world, seemingly sucking up all the suffering around them and directing it upon whoever they please.} {%name% is wreathed in fabrics that seem to obey a differant set of rules to the rest of the world. | %name% occasionally turns their head as if an unseen force was whispering to them, nodding and whispering back to the unseen force in kind, almost as if affirming their own madness. | %name% whispers into their weapon and nods in agreement with it, almost as if conversing with a long lost friend. | The stranger tracks and nods towards unseen figures like a ringmaster for a ghostly parade. | The look in the eyes of %name% reveals little, aside from the fact that the more you look at them the more you notice the irregularaties, having a smaller, second pupil for instance. | They stand with a a crooked posture, as if holding up a heavy and unseen burden.} \"Davkul awaits us all\" %name% parrots. You are not certain, but you feel a second voice repeat those words in unison from deep inside your mind." es="{Los magísteres son un conducto del mal en el mundo: aparentemente absorben todo el sufrimiento que los rodea y lo dirigen contra quien les place.} {Envuelven a %name% unas telas que parecen obedecer reglas distintas a las del resto del mundo. | De vez en cuando, %name% gira la cabeza como si una fuerza invisible le susurrara, asiente y le devuelve el susurro, casi como si reafirmara su propia locura. | %name% le susurra a su arma y asiente como si le diera la razón, casi como si conversara con un viejo amigo perdido hace mucho. | Sigue con la mirada a figuras invisibles y les hace señas con la cabeza, como quien dirige un desfile fantasmal. | La mirada de %name% revela poco, salvo que cuanto más miras esos ojos, más irregularidades notas, como una segunda pupila más pequeña, por ejemplo. | Tiene una postura torcida, como si sostuviera una carga pesada e invisible.} \"Davkul nos espera a todos\", repite %name% como un loro. No lo sabes con certeza, pero sientes que una segunda voz repite al unísono esas palabras desde lo más hondo de tu mente."
     {
         en = "{Magisters are a conduit of evil in the world, seemingly sucking up all the suffering around them and directing it upon whoever they please.} {%name% is wreathed in fabrics that seem to obey a different set of rules to the rest of the world. | %name% occasionally turns their head as if an unseen force was whispering to them, nodding and whispering back to the unseen force in kind, almost as if affirming their own madness. | %name% whispers into their weapon and nods in agreement with it, almost as if conversing with a long lost friend. | %name% tracks and nods towards unseen figures like a ringmaster for a ghostly parade. | The look in the eyes of %name% reveals little, aside from the fact that the more you look at %them% the more you notice the irregularities, having a smaller, second pupil for instance. | %name% stands with a a crooked posture, as if holding up a heavy and unseen burden.} \"Davkul awaits us all\" %they% parrot. You are not certain, but you feel a second voice repeat those words in unison from deep inside your mind."
-        es = ""
+        es = "{Los magísteres son un conducto del mal en el mundo: aparentemente absorben todo el sufrimiento que los rodea y lo dirigen contra quien les place.} {Envuelven a %name% unas telas que parecen obedecer reglas distintas a las del resto del mundo. | De vez en cuando, %name% gira la cabeza como si una fuerza invisible le susurrara, asiente y le devuelve el susurro, casi como si reafirmara su propia locura. | %name% le susurra a su arma y asiente como si le diera la razón, casi como si conversara con un viejo amigo perdido hace mucho. | %name% sigue con la mirada a figuras invisibles y les hace señas con la cabeza, como quien dirige un desfile fantasmal. | La mirada de %name% revela poco, salvo que cuanto más %lo% miras, más irregularidades notas, como una segunda pupila más pequeña, por ejemplo. | %name% tiene una postura torcida, como si sostuviera una carga pesada e invisible.} \"Davkul nos espera a todos\", repite como un loro. No lo sabes con certeza, pero sientes que una segunda voz repite al unísono esas palabras desde lo más hondo de tu mente."
     }
     // context: legend_magister_background.onBuildDescription
     {
@@ -99644,10 +99349,9 @@ local pairs = [
         es = "Los Maestros arqueros han pasado años perfeccionando su oficio en la caza, el deporte y la guerra."
     }
     // context: legend_master_archer_background.create.m.GoodEnding
-    // antes: en="While the %companyname% continued on with great success, %name% the hunter eventually saw fit to leave it all behind. They returned to the life of an archer, working for who ever paid the best. %name% rarely showed the grim reality of hunting humans, but you have to imagine they'd just rather stop doing it. As far as you know, %name% is doing well these days. The archer purchased a bit of land and helps guide nobles on pricey hunting trips." es="Mientras %companyname% seguía adelante con gran éxito, %name% acabó por dejarlo todo atrás. Volvió a vivir del arco, trabajando para quien mejor pagara. Rara vez dejaba ver %name% lo sombrío de cazar humanos, pero cabe imaginar que preferiría dejar de hacerlo. Que tú sepas, a %name% le va bien estos días: compró un poco de tierra y ayuda a guiar a nobles en costosas partidas de caza."
     {
         en = "While the %companyname% continued on with great success, %name% the master archer eventually saw fit to leave it all behind. %They% returned to the life of an archer, working for whoever paid the best. %They% rarely showed the grim reality of hunting humans, but you have to imagine they'd just rather stop doing it. As far as you know, %they% is doing well these days. %They% purchased a bit of land and helps guide nobles on pricey hunting trips."
-        es = ""
+        es = "Mientras %companyname% seguía adelante con gran éxito, %name%, maestr%o% arquer%o%, acabó por dejarlo todo atrás. Volvió a vivir del arco, trabajando para quien mejor pagara. Rara vez dejaba ver lo sombrío de cazar humanos, pero cabe imaginar que preferiría dejar de hacerlo. Que tú sepas, le va bien estos días: compró un poco de tierra y ayuda a guiar a nobles en costosas partidas de caza."
     }
     // context: legend_master_archer_background.create.m.GoodEnding
     {
@@ -99655,10 +99359,9 @@ local pairs = [
         es = "Mientras %companyname% seguía adelante con gran éxito, %name% acabó por dejarlo todo atrás. Volvió a vivir del arco, trabajando para quien mejor pagara. Rara vez dejaba ver %name% lo sombrío de cazar humanos, pero cabe imaginar que preferiría dejar de hacerlo. Que tú sepas, a %name% le va bien estos días: compró un poco de tierra y ayuda a guiar a nobles en costosas partidas de caza."
     }
     // context: legend_master_archer_background.create.m.BadEnding
-    // antes: en="With the decline of the %companyname% readily obvious, %name% the master archer departed from the company and returned to archery contests. Unfortunately, a shoot off went awry while shooting apples off each other's heads. The master archer was the better shot, but being better does not help if you're dead." es="Con el declive de %companyname% bien a la vista, %name% dejó la compañía con toda su maestría con el arco y volvió a los concursos de tiro. Por desgracia, un desempate salió mal en una prueba en la que cada uno disparaba a una manzana sobre la cabeza del otro. Su puntería era mejor, pero ser mejor no sirve de nada si estás muerto."
     {
         en = "With the decline of the %companyname% readily obvious, %name% the master archer departed from the company and returned to archery contests. Unfortunately, a shoot off went awry while shooting apples off each other's heads. %They% was the better shot, but being better does not help if you're dead."
-        es = ""
+        es = "Con el declive de %companyname% bien a la vista, %name%, maestr%o% arquer%o%, dejó la compañía y volvió a los concursos de tiro. Por desgracia, un desempate salió mal en una prueba en la que cada uno disparaba a una manzana sobre la cabeza del otro. Su puntería era mejor, pero ser mejor no sirve de nada si estás muerto."
     }
     // context: legend_master_archer_background.create.m.BadEnding
     {
@@ -99702,10 +99405,9 @@ local pairs = [
         es = "Los muladíes están acostumbrados al sur, aunque los lugareños no terminan de aceptarlos."
     }
     // context: legend_muladi_background.create.m.GoodEnding
-    // antes: en="Ever an outcast, %name% returned home and used the crowns gained from their adventures to buy a home far away from those who scorned them in the past. The link between nature and %name% strengthened, acting a safe safe haven for those wronged or on the run." es="Siempre en los márgenes, %name% volvió a casa y usó las coronas ganadas en sus aventuras para comprar un hogar lejos de quienes le hicieron el vacío en el pasado. El vínculo entre %name% y la naturaleza se fortaleció, y su hogar se convirtió en un refugio seguro para quienes sufrían agravios o huían."
     {
         en = "Ever an outcast, %name% returned home and used the crowns gained from %their% adventures to buy a home far away from those who scorned %them% in the past. The link between nature and %name% strengthened, acting a safe haven for those wronged or on the run."
-        es = ""
+        es = "Siempre en los márgenes, %name% volvió a casa y usó las coronas ganadas en sus aventuras para comprar un hogar lejos de quienes le hicieron el vacío en el pasado. El vínculo entre %name% y la naturaleza se fortaleció, y su hogar se convirtió en un refugio seguro para quienes sufrían agravios o huían."
     }
     // context: legend_muladi_background.create.m.GoodEnding
     {
@@ -99713,10 +99415,9 @@ local pairs = [
         es = "Siempre en los márgenes, %name% volvió a casa y usó las coronas ganadas en sus aventuras para comprar un hogar lejos de quienes le hicieron el vacío en el pasado. El vínculo entre %name% y la naturaleza se fortaleció, y su hogar se convirtió en un refugio seguro para quienes sufrían agravios o huían."
     }
     // context: legend_muladi_background.create.m.BadEnding
-    // antes: en="Living on the divide was a dangerous business, in attempting to return home they were driven out by northern militia on a border town with the desert. Alone, hungry and desperate. %name% was easy prey for the wild animals they once called kin." es="Vivir en la frontera entre dos mundos era un asunto peligroso: al intentar volver a casa, la milicia norteña le hizo huir de un pueblo fronterizo con el desierto. Sin compañía, con hambre y sin esperanza. %name% fue presa fácil de los animales salvajes que antaño consideró de su misma sangre."
     {
         en = "Living on the divide was a dangerous business, in attempting to return home %they% were driven out by northern militia on a border town with the desert. Alone, hungry and desperate. %name% was easy prey for the wild animals %they% once called kin."
-        es = ""
+        es = "Vivir en la frontera entre dos mundos era un asunto peligroso: al intentar volver a casa, la milicia norteña le hizo huir de un pueblo fronterizo con el desierto. Sol%o%, hambrient%o% y desesperad%o%, %name% fue presa fácil de los animales salvajes que antaño consideró de su misma sangre."
     }
     // context: legend_muladi_background.create.m.BadEnding
     {
@@ -99731,7 +99432,7 @@ local pairs = [
     // context: legend_muladi_background.onAdded.actor.setTitle()
     {
         en = "the Muladi"
-        es = ""
+        es = "el Muladí"
     }
     // context: legend_muladi_background.onAdded.actor.setTitle()
     {
@@ -99774,10 +99475,9 @@ local pairs = [
         es = "La guardia nocturna la forman unos pocos desafortunados elegidos para disolver peleas y mantener el orden en los pueblos en la peor hora del día."
     }
     // context: legend_nightwatch_background.create.m.GoodEnding
-    // antes: en="%name% found themselves quite comfortable within the darkness, mingling with the company and learning many valuable skills. After they retired from service, they joined with a group of beast hunters that sought to hunt down the horrors of the night. Last you heard, they have been doing quite well for themselves. Able to spot and expell an alp from a village without breaking a sweat." es="%name% se encontró muy a gusto en la oscuridad, codeándose con la compañía y aprendiendo muchas habilidades valiosas. Tras retirarse del servicio, se unió a un grupo de cazadores de bestias que buscaban dar caza a los horrores de la noche. Lo último que supiste es que le va bastante bien. Es capaz de detectar a un alp y expulsarlo de una aldea sin sudar siquiera."
     {
         en = "%name% found themselves quite comfortable within the darkness, mingling with the company and learning many valuable skills. After %they% retired from service, %they% joined with a group of beast hunters that sought to hunt down the horrors of the night. Last you heard, %they% have been doing quite well for themselves. Able to spot and expel an alp from a village without breaking a sweat."
-        es = ""
+        es = "%name% se encontró muy a gusto en la oscuridad, codeándose con la compañía y aprendiendo muchas habilidades valiosas. Tras retirarse del servicio, se unió a un grupo de cazadores de bestias que buscaban dar caza a los horrores de la noche. Lo último que supiste es que le va bastante bien. Es capaz de detectar a un alp y expulsarlo de una aldea sin sudar siquiera."
     }
     // context: legend_nightwatch_background.create.m.GoodEnding
     {
@@ -99785,10 +99485,9 @@ local pairs = [
         es = "%name% se encontró muy a gusto en la oscuridad, codeándose con la compañía y aprendiendo muchas habilidades valiosas. Tras retirarse del servicio, se unió a un grupo de cazadores de bestias que buscaban dar caza a los horrores de la noche. Lo último que supiste es que le va bastante bien. Es capaz de detectar a un alp y expulsarlo de una aldea sin sudar siquiera."
     }
     // context: legend_nightwatch_background.create.m.BadEnding
-    // antes: en="After many sleepless nights, remembering the horrors they faced within the company, %Name% returned to their village and became a night watchman once more. Unfortunately, a few days later they were found dead at their post. Their eyes shut, yet face contorted into a look of horror. Not a single villager heard any commotion during the night, but one reported seeing a pale figure stalking off in the moonlight." es="Tras muchas noches en vela recordando los horrores que vivió en la compañía, %Name% volvió a su aldea y retomó las guardias nocturnas. Por desgracia, pocos días después apareció sin vida en su puesto. Tenía los ojos cerrados, pero el rostro contraído en una mueca de horror. Ni un solo aldeano oyó alboroto alguno durante la noche, pero uno contó haber visto una figura pálida alejándose sigilosa a la luz de la luna."
     {
         en = "After many sleepless nights, remembering the horrors %they% faced within the company, %Name% returned to %their% village and became a night watchman once more. Unfortunately, a few days later %they% were found dead at their post. %Their% eyes shut, yet face contorted into a look of horror. Not a single villager heard any commotion during the night, but one reported seeing a pale figure stalking off in the moonlight."
-        es = ""
+        es = "Tras muchas noches en vela recordando los horrores que vivió en la compañía, %Name% volvió a su aldea y retomó las guardias nocturnas. Por desgracia, pocos días después apareció sin vida en su puesto. Tenía los ojos cerrados, pero el rostro contraído en una mueca de horror. Ni un solo aldeano oyó alboroto alguno durante la noche, pero uno contó haber visto una figura pálida alejándose sigilosa a la luz de la luna."
     }
     // context: legend_nightwatch_background.create.m.BadEnding
     {
@@ -99847,10 +99546,9 @@ local pairs = [
         es = "Su muerte no provoca pruebas de moral en los aliados que no sean peregrinos"
     }
     // context: legend_pilgrim_background.onBuildDescription
-    // antes: en="{%name% has walked long and hard to almost all the holy sites. | As a shepherd's wife of a rural farm out in the hinterlands, %name% often dealt with trepassers. One day a budding necromancer and his three apprentices took the farm for herself. Her husband was slain and still wanders someplace between the world of the living and the dead. Ever since %name% has been looking for a way to avenge her husband's death and purge the land of the undead. | A fight with an innkeeper over the rates that they were charging for beds quickly escalated into a brawl. After the the night watch broke up and took all of %name%'s crowns for 'services', they did what they could to find safe passage to her last designation. Thats where you come in. | A northerner with a hefty and well known family name marked %name% as a target the moment they set foot on the road alone with little more than a staff and good intentions. Bandits quickly descended upon her. Without passes and forms to prove her status as a pilgrim %name% had all but given up hope of ever getting out on the road again. | %name% talks at great lengths about her vocation as a missionary and woman of god. However a large stash of valubles they accumulate leads to to believe something more sinister is afoot.}" es="{%name% ha caminado largo y tendido hasta casi todos los lugares sagrados. | Como esposa de un pastor en una granja perdida en las tierras remotas, %name% solía lidiar con intrusos. Un día, un nigromante en ciernes y sus tres aprendices se apoderaron de la granja. Su marido fue asesinado y aún vaga en algún lugar entre el mundo de los vivos y el de los muertos. Desde entonces, %name% busca la manera de vengar la muerte de su marido y purgar la tierra de no muertos. | Una discusión con un posadero sobre lo que cobraba por las camas no tardó en convertirse en una pelea. Después de que la guardia nocturna pusiera fin a la trifulca y se quedara con todas las coronas de %name% en concepto de 'servicios', ella hizo lo que pudo por encontrar un paso seguro hasta su último destino. Ahí es donde entras tú. | Ser norteña y llevar un apellido de peso y bien conocido convirtió a %name% en un blanco en cuanto pisó el camino a solas, con poco más que un bastón y buenas intenciones. Los bandidos no tardaron en caer sobre ella. Sin salvoconductos ni papeles que acreditaran su condición de peregrina, %name% casi había perdido la esperanza de volver a recorrer los caminos. | %name% habla largo y tendido de su vocación como misionera y mujer de dios. Sin embargo, el gran alijo de objetos de valor que acumula te lleva a pensar que se trama algo más siniestro.}"
     {
         en = "{%name% has walked long and hard to almost all the holy sites. | As a shepherd's wife of a rural farm out in the hinterlands, %name% often dealt with trespassers. One day a budding necromancer and his three apprentices took the farm for herself. Her husband was slain and still wanders someplace between the world of the living and the dead. Ever since %name% has been looking for a way to avenge her husband's death and purge the land of the undead. | A fight with an innkeeper over the rates that they were charging for beds quickly escalated into a brawl. After the night watch broke up and took all of %name%'s crowns for 'services', they did what they could to find safe passage to her last designation. Thats where you come in. | A northerner with a hefty and well known family name marked %name% as a target the moment they set foot on the road alone with little more than a staff and good intentions. Bandits quickly descended upon her. Without passes and forms to prove her status as a pilgrim %name% had all but given up hope of ever getting out on the road again. | %name% talks at great lengths about her vocation as a missionary and woman of god. However a large stash of valuables they accumulate leads to to believe something more sinister is afoot.}"
-        es = ""
+        es = "{%name% ha caminado largo y tendido hasta casi todos los lugares sagrados. | Como esposa de un pastor en una granja perdida en las tierras remotas, %name% solía lidiar con intrusos. Un día, un nigromante en ciernes y sus tres aprendices se apoderaron de la granja. Su marido fue asesinado y aún vaga en algún lugar entre el mundo de los vivos y el de los muertos. Desde entonces, %name% busca la manera de vengar la muerte de su marido y purgar la tierra de no muertos. | Una discusión con un posadero sobre lo que cobraba por las camas no tardó en convertirse en una pelea. Después de que la guardia nocturna pusiera fin a la trifulca y se quedara con todas las coronas de %name% en concepto de 'servicios', ella hizo lo que pudo por encontrar un paso seguro hasta su último destino. Ahí es donde entras tú. | Ser norteña y llevar un apellido de peso y bien conocido convirtió a %name% en un blanco en cuanto pisó el camino a solas, con poco más que un bastón y buenas intenciones. Los bandidos no tardaron en caer sobre ella. Sin salvoconductos ni papeles que acreditaran su condición de peregrina, %name% casi había perdido la esperanza de volver a recorrer los caminos. | %name% habla largo y tendido de su vocación como misionera y mujer de dios. Sin embargo, el gran alijo de objetos de valor que acumula te lleva a pensar que se trama algo más siniestro.}"
     }
     // context: legend_pilgrim_background.onBuildDescription
     {
@@ -99858,10 +99556,9 @@ local pairs = [
         es = "{%name% ha caminado largo y tendido hasta casi todos los lugares sagrados. | Como esposa de un pastor en una granja perdida en las tierras remotas, %name% solía lidiar con intrusos. Un día, un nigromante en ciernes y sus tres aprendices se apoderaron de la granja. Su marido fue asesinado y aún vaga en algún lugar entre el mundo de los vivos y el de los muertos. Desde entonces, %name% busca la manera de vengar la muerte de su marido y purgar la tierra de no muertos. | Una discusión con un posadero sobre lo que cobraba por las camas no tardó en convertirse en una pelea. Después de que la guardia nocturna pusiera fin a la trifulca y se quedara con todas las coronas de %name% en concepto de 'servicios', ella hizo lo que pudo por encontrar un paso seguro hasta su último destino. Ahí es donde entras tú. | Ser norteña y llevar un apellido de peso y bien conocido convirtió a %name% en un blanco en cuanto pisó el camino a solas, con poco más que un bastón y buenas intenciones. Los bandidos no tardaron en caer sobre ella. Sin salvoconductos ni papeles que acreditaran su condición de peregrina, %name% casi había perdido la esperanza de volver a recorrer los caminos. | %name% habla largo y tendido de su vocación como misionera y mujer de dios. Sin embargo, el gran alijo de objetos de valor que acumula te lleva a pensar que se trama algo más siniestro.}"
     }
     // context: legend_pilgrim_background.onBuildDescription
-    // antes: en="{%name% has walked long and hard to almost all the holy sites. | As a farmhand in an orchard around the border towns of the south and north %name% lived a peaceful life until a throng of anicent dead swept through the village and burnt everything to the ground. Ever since a fire has burned in his heart to clean the land of the dead that still walk the earth. | Once a billman in service to a local lord, %name% quickly fell out of service when said lord was drowned in the river by an angry mob. Now with a target painted on his back, %name% tries to blend in to the crowd as a pilgrim. They say they always wanted to give 'this holy lark' a 'fair shake' anyway. | Born a bastard to a local lord, %name% lived most of his life in the countryside as a farmhand. One day a messanger arrived, escorted by a dozen or so footmen 'requesting' that they come pay respects to a new lord of the land. Sensing a trap %name% made a break for it and spends his time far away from the nobility as possible. | %name% is lucky to be alive, if the tales are true then they are one of the few survivors of a small hamlet in the north swarming with undead. A local necromancer has since seized the hamlet for himself. Wanting to do more and reclaim his home, he now searches for the wisdom of the old gods to fight back.}" es="{%name% ha caminado largo y tendido hasta casi todos los lugares sagrados. | Como jornalero en un huerto de frutales cerca de los pueblos fronterizos entre el sur y el norte, %name% llevaba una vida tranquila hasta que una multitud de muertos antiguos arrasó la aldea y la redujo a cenizas. Desde entonces arde en su corazón un fuego por limpiar la tierra de los muertos que aún caminan por ella. | Antes piquero al servicio de un señor local, %name% se quedó rápidamente sin empleo cuando una turba furiosa ahogó a dicho señor en el río. Ahora, con una diana pintada en la espalda, %name% intenta pasar desapercibido entre la multitud como peregrino. Dice que, de todos modos, siempre quiso darle una 'oportunidad justa' a 'esto de la santidad'. | Hijo bastardo de un señor local, %name% pasó la mayor parte de su vida en el campo como jornalero. Un día llegó un mensajero, escoltado por una docena de soldados de a pie, 'solicitando' que fuera a presentar sus respetos al nuevo señor de aquellas tierras. Oliéndose una trampa, %name% puso pies en polvorosa y desde entonces pasa el tiempo lo más lejos posible de la nobleza. | %name% tiene suerte de seguir con vida: si las historias son ciertas, es uno de los pocos supervivientes de una pequeña aldea del norte infestada de no muertos. Desde entonces, un nigromante de la zona se ha apoderado de ella. Con ganas de hacer más y recuperar su hogar, ahora busca la sabiduría de los viejos dioses para contraatacar.}"
     {
         en = "{%name% has walked long and hard to almost all the holy sites. | As a farmhand in an orchard around the border towns of the south and north %name% lived a peaceful life until a throng of ancient dead swept through the village and burnt everything to the ground. Ever since a fire has burned in his heart to clean the land of the dead that still walk the earth. | Once a billman in service to a local lord, %name% quickly fell out of service when said lord was drowned in the river by an angry mob. Now with a target painted on his back, %name% tries to blend in to the crowd as a pilgrim. They say they always wanted to give 'this holy lark' a 'fair shake' anyway. | Born a bastard to a local lord, %name% lived most of his life in the countryside as a farmhand. One day a messenger arrived, escorted by a dozen or so footmen 'requesting' that they come pay respects to a new lord of the land. Sensing a trap %name% made a break for it and spends his time far away from the nobility as possible. | %name% is lucky to be alive, if the tales are true then they are one of the few survivors of a small hamlet in the north swarming with undead. A local necromancer has since seized the hamlet for himself. Wanting to do more and reclaim his home, he now searches for the wisdom of the old gods to fight back.}"
-        es = ""
+        es = "{%name% ha caminado largo y tendido hasta casi todos los lugares sagrados. | Como jornalero en un huerto de frutales cerca de los pueblos fronterizos entre el sur y el norte, %name% llevaba una vida tranquila hasta que una multitud de muertos antiguos arrasó la aldea y la redujo a cenizas. Desde entonces arde en su corazón un fuego por limpiar la tierra de los muertos que aún caminan por ella. | Antes piquero al servicio de un señor local, %name% se quedó rápidamente sin empleo cuando una turba furiosa ahogó a dicho señor en el río. Ahora, con una diana pintada en la espalda, %name% intenta pasar desapercibido entre la multitud como peregrino. Dice que, de todos modos, siempre quiso darle una 'oportunidad justa' a 'esto de la santidad'. | Hijo bastardo de un señor local, %name% pasó la mayor parte de su vida en el campo como jornalero. Un día llegó un mensajero, escoltado por una docena de soldados de a pie, 'solicitando' que fuera a presentar sus respetos al nuevo señor de aquellas tierras. Oliéndose una trampa, %name% puso pies en polvorosa y desde entonces pasa el tiempo lo más lejos posible de la nobleza. | %name% tiene suerte de seguir con vida: si las historias son ciertas, es uno de los pocos supervivientes de una pequeña aldea del norte infestada de no muertos. Desde entonces, un nigromante de la zona se ha apoderado de ella. Con ganas de hacer más y recuperar su hogar, ahora busca la sabiduría de los viejos dioses para contraatacar.}"
     }
     // context: legend_pilgrim_background.onBuildDescription
     {
@@ -106265,10 +105962,7 @@ local pairs = [
     }
     // FILE: scripts\ui\screens\world\camp_screen.nut
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Commander].name
-    {
-        en = "Commander"
-        es = ""
-    }
+    // en = "Commander"  // nombre interno del módulo: forma la ruta camp_commander_dialog_module y la llamada JS showCommanderDialog; no se muestra
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Enchanter].name
     {
         en = "Enchanter"
@@ -106285,31 +105979,17 @@ local pairs = [
         es = "Sanador"
     }
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Painter].name
-    {
-        en = "Painter"
-        es = ""
-    }
+    // en = "Painter"  // nombre interno del módulo: forma la ruta camp_painter_dialog_module y la llamada JS showPainterDialog; no se muestra
     // en = "Workshop"
     // en base_es
     // context: camp_screen.create
-    {
-        // this.m.Modules["Main"] <- this.new("scripts/ui/screens/world/modules/camp_screen/camp_main_dialog_module");
-        mode = "pattern"
-        en = "<this.m.Modules[>Main<]>"
-        es = ""
-    }
+    // en = "<this.m.Modules[>Main<]>"  // no es texto: clave interna "Main" de la tabla de módulos del campamento
     // context: camp_screen.create
-    {
-        en = "Main"
-        es = ""
-    }
+    // en = "Main"  // clave interna de la tabla de módulos del campamento (this.m.Modules["Main"]), no se muestra
     // en = "hide"
     // en = "refresh"
     // context: camp_screen.showCampBuildingDialog.m.JSHandle.asyncCall()
-    {
-        en = "Dialog"
-        es = ""
-    }
+    // en = "Dialog"  // sufijo del nombre de la función JS ("show" + name + "Dialog"), no se muestra
     // context: camp_screen.getTimeRequired
     {
         en = "No camp tasks have been scheduled..."
@@ -106319,7 +105999,7 @@ local pairs = [
     // context: camp_commander_dialog_module.m.Description
     {
         en = "Left click or drag assigns a Primary task, right click or drag a Secondary task."
-        es = ""
+        es = "Clic izquierdo o arrastrar asigna una tarea principal; clic derecho o arrastrar, una tarea secundaria."
     }
     // context: camp_commander_dialog_module.m.Description
     {
@@ -106348,7 +106028,7 @@ local pairs = [
     // context: camp_kitchen_dialog_module.m.Description
     {
         en = "Cook food while encamped."
-        es = ""
+        es = "Cocina comida mientras acampas."
     }
     // FILE: scripts\ui\screens\world\modules\camp_screen\camp_painter_dialog_module.nut
     // context: camp_painter_dialog_module.queryRosterInformation.SubTitle
@@ -106370,10 +106050,9 @@ local pairs = [
     }
     // FILE: scripts\ui\screens\world\modules\camp_screen\camp_workshop_dialog_module.nut
     // context: camp_workshop_dialog_module.m.Description
-    // antes: en="Salvage equipment and produce tools. Queue is left to right, top to bottom. Assign workers to salvage items in the commanders tent." es="Desmonta equipo y produce herramientas. La cola va de izquierda a derecha y de arriba abajo. Asigna trabajadores para desmontar objetos en la tienda del comandante."
     {
         en = "Salvage equipment to produce tools in order left to right, top to bottom. Assign workers in the commanders tent."
-        es = ""
+        es = "Desmonta equipo para producir herramientas en orden de izquierda a derecha y de arriba abajo. Asigna trabajadores en la tienda del comandante."
     }
     // context: camp_workshop_dialog_module.m.Description
     {
