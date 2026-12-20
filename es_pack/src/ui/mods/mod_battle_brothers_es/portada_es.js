@@ -7,7 +7,7 @@
 // VERSION tiene que coincidir con la del pack: lo comprueba test_build_dist.
 (function ()
 {
-	var VERSION = '5.1.0';
+	var VERSION = '5.1.1';
 	var linea = 'Juegas con Battle Brothers en Español ' + VERSION + '. ¡Gracias por jugar en castellano!';
 
 	var pon = function ()
