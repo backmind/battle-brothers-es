@@ -1387,16 +1387,43 @@ def muestra(ruta):
         return ruta.as_posix()
 
 
-def comprobar_lote(ruta, mod, sin_fusionar=False):
+@dataclass
+class Referencia:
+    """Contra qué se valida un lote de un mod: se carga una vez por mod, no por lote."""
+    corpus: dict | None  # en -> Bloque del corpus del mod; None si el mod no tiene corpus
+    base: set
+    glosario: list
+
+
+def referencia(mod, base):
+    ruta = corpus_de(mod)
+    if not ruta.is_file():
+        return Referencia(None, base, [])
+    return Referencia({b.en: b for b in bloques(ruta.read_bytes().decode("utf-8"))}, base, glosario_de(mod))
+
+
+def referencias():
+    """Referencia de cada mod, cargada la primera vez que se pide; el base, una sola vez."""
+    base, cache = [], {}
+
+    def de(mod):
+        if mod not in cache:
+            if not base:
+                base.append(ens_base())
+            cache[mod] = referencia(mod, base[0])
+        return cache[mod]
+    return de
+
+
+def comprobar_lote(ruta, mod, sin_fusionar=False, ref=None):
     """(errores, avisos) de un lote publicado, como «fichero:línea: mensaje»."""
     errores, avisos = [], []
-    corpus = corpus_de(mod)
-    if not corpus.is_file():
+    ref = ref or referencia(mod, ens_base())
+    if ref.corpus is None:
         return ["%s:1: la carpeta %s no es la de ningún mod con corpus" % (muestra(ruta), mod)], []
     texto = ruta.read_bytes().decode("utf-8").replace("\r\n", "\n")
     lineas = texto.split("\n")
-    del_corpus = {b.en: b for b in bloques(corpus.read_bytes().decode("utf-8"))}
-    base, glosario = ens_base(), glosario_de(mod)
+    del_corpus, base, glosario = ref.corpus, ref.base, ref.glosario
     donde = lambda i: "%s:%d: " % (muestra(ruta), i + 1)
     for i, linea in enumerate(lineas):
         if IGNORADO_RE.match(linea):
@@ -1444,8 +1471,9 @@ def comprobar(rutas=None, sin_fusionar=False):
     """Revisa los lotes publicados sin escribir nada; 0 si todos valen."""
     n_err = n_av = 0
     todos = lotes_publicados(rutas)
+    de = referencias()
     for ruta, mod in todos:
-        errores, avisos = comprobar_lote(ruta, mod, sin_fusionar)
+        errores, avisos = comprobar_lote(ruta, mod, sin_fusionar, de(mod))
         for x in errores + avisos:
             print(x)
         n_err, n_av = n_err + len(errores), n_av + len(avisos)
@@ -1479,9 +1507,10 @@ def fusionar_publicados():
     """Lleva al corpus los pares rellenos de traducir/ y los quita del lote;
     también salen los vacíos que el corpus ya no tiene pendientes. Un lote que
     no pasa comprobar no se toca. Borra el lote que se queda sin pares."""
-    fallidos = 0
+    fallidos, base = 0, ens_base()
     for ruta, mod in lotes_publicados():
-        errores, _ = comprobar_lote(ruta, mod)
+        # El corpus se relee en cada lote: el anterior puede haberlo cambiado.
+        errores, _ = comprobar_lote(ruta, mod, ref=referencia(mod, base))
         if errores:
             print("\n".join(errores))
             print("%s: no se fusiona hasta corregirlo" % muestra(ruta))

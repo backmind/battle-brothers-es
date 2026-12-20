@@ -1201,6 +1201,18 @@ def test_comprobar_toma_el_mod_de_la_carpeta(publicados, capsys):
     assert "stronghold/0001.nut" in capsys.readouterr().out
 
 
+def test_comprobar_carga_el_base_una_vez_y_cada_corpus_una_vez_por_mod(publicados, monkeypatch):
+    tmp_path, _ = publicados
+    rutas = _publica(tmp_path, tamano=1)
+    assert len(rutas) == 3
+    cargas = []
+    monkeypatch.setattr(lotes, "ens_base", lambda: cargas.append("base") or {"Already in base"})
+    leer = lotes.corpus_de
+    monkeypatch.setattr(lotes, "corpus_de", lambda mod: cargas.append(mod) or leer(mod))
+    assert lotes.comprobar() == 0
+    assert cargas == ["base", "legends"]
+
+
 def test_comprobar_sin_fusionar_falla_con_aportes_fuera_del_corpus(publicados):
     tmp_path, _ = publicados
     ruta = _publica(tmp_path)[0]
