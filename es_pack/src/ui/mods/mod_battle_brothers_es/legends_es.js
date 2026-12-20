@@ -457,6 +457,24 @@
 			});
 		});
 
+	// Tienda de fabricación: loadFromData enseña sus filtros solo si el título es
+	// "Crafting", y Squirrel lo manda traducido (legends.nut, queryLoad). El
+	// inglés viaja en TitleEn: el original recibe una copia con ese título y el
+	// castellano se pinta después.
+	if (typeof CampScreenCraftingDialogModule !== 'undefined'
+		&& typeof CampScreenCraftingDialogModule.prototype.loadFromData === 'function')
+	{
+		var cargaFabricacion = CampScreenCraftingDialogModule.prototype.loadFromData;
+		CampScreenCraftingDialogModule.prototype.loadFromData = function (_data)
+		{
+			if (!_data || typeof _data.TitleEn !== 'string' || _data.TitleEn === _data.Title)
+				return cargaFabricacion.apply(this, arguments);
+			var ret = cargaFabricacion.call(this, $.extend({}, _data, { Title: _data.TitleEn }));
+			try { this.mDialogContainer.findDialogTitle().html(_data.Title); } catch (e) {}
+			return ret;
+		};
+	}
+
 	if (typeof CharacterScreenLeftPanelHeaderModule !== 'undefined')
 		['createDismissDialogContent', 'createChangeNameAndTitleDialogContent', 'createLevelUpDialogContent'].forEach(function (_nombre)
 		{

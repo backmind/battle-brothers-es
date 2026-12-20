@@ -1580,6 +1580,36 @@ def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
+    """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
+    zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
+    actualización sale en castellano, y lo que decide por un texto que el pack
+    traduce sigue funcionando. Necesita node y el zip de Legends; sin ellos, se
+    salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    if not zip_legends.is_file():
+        pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+    with zipfile.ZipFile(zip_legends) as z:
+        z.extractall(tmp_path, [n for n in z.namelist() if n.startswith("ui/") and n.endswith(".js")])
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_legends_ui.js"), str(tmp_path / "ui"),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "legends_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_los_valores_de_las_listas_de_ajustes_de_legends_tienen_traduccion():
     """Los botones de los ajustes de lista enseñan el valor en inglés, y
     legends_es.js solo lo traduce si todos los valores del ajuste están en su

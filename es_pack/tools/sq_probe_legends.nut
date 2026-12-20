@@ -20,8 +20,11 @@ local raiz = getenv("ROSETTA_DIR");
 // El enganche también envuelve ::Legends.tooltip y engancha las armaduras por
 // capas; aquí solo se mira el hook del actor (los textos, en sq_probe_legends_textos.nut).
 ::Legends <- {S = {isNull = @(_x) _x == null}, tooltip = @(_t, ...) _t};
+::probe.hooks <- {};
 local enganche = function (_src, _f) {
     if (_src == "scripts/entity/tactical/actor") ::probe.hook = _f;
+    if (!(_src in ::probe.hooks)) ::probe.hooks[_src] <- [];
+    ::probe.hooks[_src].push(_f);
 };
 ::Hooks <- {getMod = @(_id) {hookTree = enganche, hook = enganche}};
 ::mods_hookNewObject <- @(_src, _f) null;
@@ -29,7 +32,7 @@ local enganche = function (_src, _f) {
 ::mods_hookBaseClass <- @(_src, _f) null;
 ::mods_hookExactClass <- @(_src, _f) null;
 local tr = {["the Brave"] = "el Valiente", ["the Old Wolf"] = "el Viejo Lobo",
-            ["the Shieldmaiden"] = "la Escudera"};
+            ["the Shieldmaiden"] = "la Escudera", Crafting = "Fabricación"};
 ::Rosetta <- {_ = @(_s, _id = null) _s in tr ? tr[_s] : _s};
 
 dofile(getenv("LEGENDS_DIR") + "/mod_legends/config/z_legends_language.nut", true);
@@ -95,5 +98,18 @@ foreach (caso in [
     comprueba("getTitle, " + caso[0], getTitle.call(caso[1]), caso[2]);
     comprueba("getName, " + caso[0], getName.call(caso[1]), caso[3]);
 }
+
+print("=== título de la tienda de fabricación ===\n");
+// El JS de Legends decide sus filtros por el título inglés: viaja en TitleEn.
+local fabricacion = "scripts/ui/screens/world/modules/camp_screen/camp_crafting_dialog_module";
+local qf = {};
+qf.setdelegate({_set = function (_k, _v) { this.rawset(_k, _v); }});
+foreach (f in (fabricacion in ::probe.hooks ? ::probe.hooks[fabricacion] : [])) f(qf);
+if ("queryLoad" in qf) {
+    local datos = qf.queryLoad(@() {Title = "Crafting", SubTitle = "Crafting"})();
+    comprueba("Title", datos.Title, "Fabricación");
+    comprueba("TitleEn", "TitleEn" in datos ? datos.TitleEn : "<sin TitleEn>", "Crafting");
+}
+else comprueba("queryLoad enganchado", "no", "sí");
 
 print("FALLOS: " + ::probe.fallos + "\n");

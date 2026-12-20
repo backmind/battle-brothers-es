@@ -363,10 +363,21 @@ mod.hook("scripts/entity/world/world_entity", function (q) {
     }
 })
 local CAMP = "scripts/ui/screens/world/modules/camp_screen/camp_";
-foreach (m in ["commander", "crafting", "enchanter", "healer", "repair", "workshop"])
+foreach (m in ["commander", "enchanter", "healer", "repair", "workshop"])
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryLoad = @(__original) function () { return tituloES(__original()); }
     })
+// El JS de fabricación de Legends 20 (camp_screen_crafting_dialog_module.js,
+// loadFromData) enseña sus filtros solo si el título es "Crafting". El título
+// va traducido, y el inglés viaja aparte en TitleEn: legends_es.js se lo da al
+// original y pinta después el castellano.
+mod.hook(CAMP + "crafting_dialog_module", function (q) {
+    q.queryLoad = @(__original) function () {
+        local t = __original();
+        if (typeof t == "table" && "Title" in t && typeof t.Title == "string") t.TitleEn <- t.Title;
+        return tituloES(t);
+    }
+})
 foreach (m in ["barber", "painter"])
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryRosterInformation = @(__original) function () { return tituloES(__original()); }
