@@ -227,6 +227,20 @@
 
 	if (typeof NewCampaignMenuModule !== 'undefined')
 		envuelve(NewCampaignMenuModule.prototype, 'createDIV', function () { traduceCampania(this); });
+
+	// Cabeceras de grupo de la lista de orígenes (Legends 20, addScenarioHeader):
+	// se dibujan al llegar los orígenes, después de createDIV. Las de los
+	// submods traen su propio texto y no se tocan.
+	var gruposOrigen = { 'Solo Avatar': 'Con avatar', 'Special': 'Especiales', 'Custom': 'A medida', 'Random': 'Aleatorios' };
+	if (typeof NewCampaignMenuModule !== 'undefined')
+		envuelve(NewCampaignMenuModule.prototype, 'addScenarioHeader', function (_grupo, _fila)
+		{
+			var cabecera = _fila.children().last();
+			if (!cabecera.hasClass('title')) return;
+			var html = cabecera.html();
+			if (/^Difficulty: /.test(html)) cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
+			else if (propio(gruposOrigen, html)) cabecera.html(gruposOrigen[html]);
+		});
 	try { traduceCampania(Screens.MainMenuScreen.mNewCampaignModule); } catch (e) {}
 
 	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el

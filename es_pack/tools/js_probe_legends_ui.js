@@ -149,7 +149,8 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 [
 	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
 	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
-	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js'
+	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
+	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
@@ -201,6 +202,20 @@ console.log('=== ficha: pestañas del panel derecho ===');
 	comprueba('modo alijo', texto('mSwitchToInventoryButton'), 'Alijo');
 	m.updateButtonsByInventoryMode(modo.Ground);
 	comprueba('modo suelo (combate)', texto('mSwitchToInventoryButton'), 'Suelo');
+}
+
+console.log('=== campaña nueva: cabeceras de la lista de orígenes ===');
+{
+	const m = nuevo('NewCampaignMenuModule', {});
+	const fila = $('<div class="row"/>');
+	[0, 3, 4, 98, 99, 5].forEach((g) => m.addScenarioHeader(g, fila, ['Submod Origins']));
+	const titulos = fila.children().nodos.map((n) => n.interior);
+	comprueba('dificultad', titulos[0], 'Dificultad: <img src="coui://gfx/ui/images/difficulty_easy.png"/>');
+	comprueba('con avatar', titulos[1], 'Con avatar');
+	comprueba('especiales', titulos[2], 'Especiales');
+	comprueba('a medida', titulos[3], 'A medida');
+	comprueba('aleatorios', titulos[4], 'Aleatorios');
+	comprueba('la de un submod no se toca', titulos[5], 'Submod Origins');
 }
 
 console.log('FALLOS: ' + fallos);
