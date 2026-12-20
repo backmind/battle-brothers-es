@@ -504,6 +504,32 @@ def test_categoria():
     assert lotes.categoria(r"mod_legends\!!config\x.nut", "::Const.Strings.LegendArmorLayers") == "objeto"
 
 
+def test_terminos_conserva_los_ya_traducidos(tmp_path, monkeypatch):
+    # Al subir de versión, el glosario de la anterior ya está traducido y
+    # aplicado; sus términos siguen sirviendo en la cabecera de cada lote.
+    glosario, base = tmp_path / "glosario_legends.tsv", tmp_path / "glosario_base.tsv"
+    lotes.escribir_glosario(glosario, [lotes.Termino("Profession", "Profesión", "general", "a.nut")])
+    lotes.escribir_glosario(base, [])
+    corpus = tmp_path / "mod_legends_es.nut"
+    corpus.write_bytes((CABECERA % "20.0.9" + '''    // FILE: scripts\\skills\\actives\\a_skill.nut
+    // context: a_skill.create.m.Name
+    {
+        en = "Full Draw"
+        es = ""
+    }
+    // context: b_skill.create.m.Name
+    {
+        en = "Profession"
+        es = ""
+    }
+''' + COLA).encode("utf-8"))
+    monkeypatch.setattr(lotes, "GLOSARIO_LEGENDS", glosario)
+    monkeypatch.setattr(lotes, "GLOSARIO_BASE", base)
+    monkeypatch.setattr(lotes, "CORPUS_LEGENDS", corpus)
+    lotes.terminos()
+    assert {t.en: t.es for t in lotes.leer_glosario(glosario)} == {"Profession": "Profesión", "Full Draw": ""}
+
+
 def test_terminos_en_mas_largo_primero_y_con_mayusculas():
     axe = lotes.Termino("Axe", "Hacha", "objeto", "f")
     hand = lotes.Termino("Hand Axe", "Hacha de mano", "objeto", "f")

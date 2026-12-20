@@ -320,7 +320,10 @@ def glosario_base():
 
 def terminos():
     base = leer_glosario(GLOSARIO_BASE)
-    vistos, res = set(), []
+    # Los ya traducidos (de la versión anterior del mod) se quedan: siguen
+    # sirviendo en la cabecera de cada lote.
+    res = [t for t in leer_glosario(GLOSARIO_LEGENDS) if t.es] if GLOSARIO_LEGENDS.exists() else []
+    vistos = {t.en for t in res}
     for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")):
         # Los títulos de pantalla de los eventos son prosa, no terminología.
         if (not b.es and es_termino(b) and grupo(b) == "termino" and b.en not in vistos
