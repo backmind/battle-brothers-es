@@ -559,6 +559,16 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
     comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
+
+    // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
+    // el juego es la del preload (deja tal cual los textos de Hechos), no con
+    // ::Rosetta._, que es la original de Rosetta.
+    local translate = ::Rosetta.translate, llamadas = [];
+    ::Rosetta.translate = function (_s, _id = null, _r = null) { llamadas.push(_s); return translate.call(::Rosetta, _s, _id, _r); };
+    local fuera = ::Legends.tooltip("Steady");
+    ::Rosetta.translate = translate;
+    comprueba("::Legends.tooltip traduce con translate", llamadas.find("Steady") != null, true);
+    comprueba("::Legends.tooltip: el texto sale traducido", fuera, ::Rosetta.translate("Steady"));
     comprueba("cambio de objeto de la bolsa", Str.join(" | ", te.onQuerySkillTooltipData(1, "objeto").map(@(f) f.text)),
         "Cambiar a Wooden Shield | Cambia rápidamente a otro objeto de tu bolsa | Cambiar cuesta [b][color=%positive%] 4[/color][/b] PA");
     comprueba("tooltip de habilidad, sin tocar", te.onQuerySkillTooltipData(1, "skill")[0].text, "Insufficient Renown");

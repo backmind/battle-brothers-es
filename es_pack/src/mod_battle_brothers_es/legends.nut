@@ -92,6 +92,12 @@ local tooltip = ::Legends.tooltip, GRUPO = "[color=#0b0084]From the ";
 // confunde con el verde de las cifras favorables. Legends fija su paleta en
 // una tabla local al cargar, así que se antepone aquí a sus variables.
 local PERK = "#00594a";
+// Va con translate, no con _: translate es la del preload, que deja tal cual
+// los textos de Hechos y recuerda lo ya traducido. Legends 20 pasa además por
+// aquí cada línea de tooltip ya traducida (patchTooltip, en
+// hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
+// también el envoltorio de Rosetta a ::buildTextFromTemplate, que
+// ::Legends.tooltip llama, así que saltarla aquí no la evita.
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -101,7 +107,7 @@ local PERK = "#00594a";
     if (typeof _text != "string") return tooltip.acall(args);
     local i = _text.find(GRUPO);
     if (i == null) {
-        args[1] = ::Rosetta._(_text);
+        args[1] = ::Rosetta.translate(_text);
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
