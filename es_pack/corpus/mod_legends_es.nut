@@ -118351,5 +118351,508 @@ local pairs = [
         en = "a Wicht"
         es = "un wicht"
     }
+    // FILE: mod_legends\!!config\actives_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // context: actives_defs.LegendHoldTheLine.Name
+    {
+        en = "Hold the Line"
+        es = "Mantener la línea"
+    }
+    // context: actives_defs.LegendCull.Name
+    {
+        en = "Cull"
+        es = ""
+    }
+    // context: actives_defs.LegendVolley.Name
+    {
+        en = "Volley"
+        es = ""
+    }
+    // context: actives_defs.LegendRedbackSpiderBite.Name
+    {
+        en = "Redback Spider Bite"
+        es = ""
+    }
+    // context: actives_defs.LegendCheerOn.Name
+    {
+        en = "Cheer on"
+        es = "Animar"
+    }
+    // context: actives_defs.LegendSlumber.Name
+    {
+        en = "Slumber"
+        es = ""
+    }
+    // context: actives_defs.LegendExsanguinate.Name
+    {
+        en = "Exsanguinate"
+        es = ""
+    }
+    // context: actives_defs.LegendFlowingSlash.Name
+    {
+        en = "Flowing Slash"
+        es = ""
+    }
+    // context: actives_defs.LegendCacophony.Name
+    {
+        en = "Cacophony"
+        es = ""
+    }
+    // context: actives_defs.LegendGut.Name
+    {
+        en = "Gut"
+        es = ""
+    }
+    // context: actives_defs.LegendParalyze.Name
+    {
+        en = "Paralyze"
+        es = ""
+    }
+    // context: actives_defs.LegendPiercingJavelin.Name
+    {
+        en = "Piercing Javelin"
+        es = ""
+    }
+    // context: actives_defs.LegendIntoTheFray.Name
+    {
+        en = "Into the Fray"
+        es = "A la refriega"
+    }
+    // context: actives_defs.LegendWhiteWolfBite.Name
+    {
+        en = "White Wolf Bite"
+        es = ""
+    }
+    // context: actives_defs.LegendFullDraw.Name
+    {
+        en = "Full Draw"
+        es = ""
+    }
+    // context: actives_defs.LegendWarforkDisarm.Name
+    {
+        en = "Warfork Disarm"
+        es = ""
+    }
+    // context: actives_defs.LegendDrainingTouch.Name
+    {
+        en = "Draining Touch"
+        es = ""
+    }
+    // FILE: mod_legends\!!config\effects_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // context: effects_defs.LegendLightningReflexes.Name
+    {
+        en = "Lightning Reflexes"
+        es = ""
+    }
+    // context: effects_defs.LegendHorserider.Name
+    {
+        en = "Horserider"
+        es = ""
+    }
+    // en = "Demon Hound Aura Source"  // oculto (m.IsHidden)
+    // context: effects_defs.LegendForcefulSwings.Name
+    {
+        en = "Forceful Swings"
+        es = ""
+    }
+    // context: effects_defs.LegendImmobilized.Name
+    {
+        en = "Immobilized"
+        es = ""
+    }
+    // en = "Bag Fatigue"  // el nombre lo pone el script del juego base
+    // context: effects_defs.LegendCoordinatingVolleys.Name
+    {
+        en = "Coordinating Volleys"
+        es = ""
+    }
+    // context: effects_defs.LegendWineTipsy.Name
+    {
+        en = "Wine Tipsy"
+        es = ""
+    }
+    // context: effects_defs.LegendBracingForImpact.Name
+    {
+        en = "Bracing for Impact"
+        es = ""
+    }
+    // en = "Named Block"  // oculto (m.IsHidden)
+    // context: effects_defs.LegendCheeredOn.Name
+    {
+        en = "Cheered on"
+        es = "Animado"
+    }
+    // en = "Stats Collector"  // el nombre lo pone el script del juego base
+    // context: effects_defs.LegendHexeIchor.Name
+    {
+        en = "Hexe Ichor"
+        es = ""
+    }
+    // context: effects_defs.LegendMeadWarmth.Name
+    {
+        en = "Mead Warmth"
+        es = ""
+    }
+    // context: effects_defs.LegendValaTranceMalevolent.Name
+    {
+        en = "Vala Trance Malevolent"
+        es = ""
+    }
+    // en = "Named Warsong"  // oculto (m.IsHidden)
+    // en = "Named Lifesong"  // oculto (m.IsHidden)
+    // FILE: mod_legends\!!config\perks_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // context: perks_defs.LegendPushTheAdvantage.Name
+    {
+        en = "Push the Advantage"
+        es = "Aprovechar la ventaja"
+    }
+    // context: perks_defs.LegendZombieBite.Name
+    {
+        en = "Zombie Bite"
+        es = "Mordida de zombi"
+    }
+    // context: perks_defs.LegendWideSwings.Name
+    {
+        en = "Wide Swings"
+        es = ""
+    }
+    // context: perks_defs.LegendHammerTheGap.Name
+    {
+        en = "Hammer the Gap"
+        es = ""
+    }
+    // context: perks_defs.LegendNearDeathExperience.Name
+    {
+        en = "Near Death Experience"
+        es = ""
+    }
+    // context: perks_defs.LegendPummelIntoSubmission.Name
+    {
+        en = "Pummel Into Submission"
+        es = "Moler a golpes"
+    }
+    // context: perks_defs.LegendPoisoner.Name
+    {
+        en = "Poisoner"
+        es = ""
+    }
+    // context: perks_defs.LegendUnburdened.Name
+    {
+        en = "Unburdened"
+        es = ""
+    }
+    // context: perks_defs.LegendMindOverBody.Name
+    {
+        en = "Mind Over Body"
+        es = "Mente sobre cuerpo"
+    }
+    // context: perks_defs.LegendManipulative.Name
+    {
+        en = "Manipulative"
+        es = ""
+    }
+    // context: perks_defs.LegendDeflection.Name
+    {
+        en = "Deflection"
+        es = ""
+    }
+    // FILE: mod_legends\!!config\backgrounds_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // en = "Muladi"  // el script pone su propio m.Name
+    // context: backgrounds_defs.LegendNightwatch.Name
+    {
+        en = "Nightwatch"
+        es = ""
+    }
+    // context: backgrounds_defs.LegendHorseCourser.Name
+    {
+        en = "Horse Courser"
+        es = ""
+    }
+    // context: backgrounds_defs.LegendReanimator.Name
+    {
+        en = "Reanimator"
+        es = ""
+    }
+    // context: backgrounds_defs.Crucified.Name
+    {
+        en = "Crucified"
+        es = ""
+    }
+    // context: backgrounds_defs.LegendHorseRouncey.Name
+    {
+        en = "Horse Rouncey"
+        es = ""
+    }
+    // context: backgrounds_defs.LegendHorseDestrier.Name
+    {
+        en = "Horse Destrier"
+        es = ""
+    }
+    // context: backgrounds_defs.MonkTurnedFlagellant.Name
+    {
+        en = "Monk Turned Flagellant"
+        es = "Monje convertido en Flagelante"
+    }
+    // context: backgrounds_defs.LegendHouseGuard.Name
+    {
+        en = "House Guard"
+        es = ""
+    }
+    // FILE: mod_legends\!!config\professions_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // context: professions_defs.LegendProsthetics.Name
+    {
+        en = "Prosthetics"
+        es = ""
+    }
+    // context: professions_defs.LegendShadyDeals.Name
+    {
+        en = "Shady Deals"
+        es = ""
+    }
+    // context: professions_defs.LegendFieldSurgery.Name
+    {
+        en = "Field Surgery"
+        es = ""
+    }
+    // context: professions_defs.LegendFerretItOut.Name
+    {
+        en = "Ferret It Out"
+        es = ""
+    }
+    // context: professions_defs.LegendPersonalSeal.Name
+    {
+        en = "Personal Seal"
+        es = ""
+    }
+    // context: professions_defs.LegendVulture.Name
+    {
+        en = "Vulture"
+        es = ""
+    }
+    // context: professions_defs.LegendFoodPreservation.Name
+    {
+        en = "Food Preservation"
+        es = ""
+    }
+    // context: professions_defs.LegendEyeForTalent.Name
+    {
+        en = "Eye for Talent"
+        es = ""
+    }
+    // context: professions_defs.LegendLayOfTheLand.Name
+    {
+        en = "Lay of the Land"
+        es = ""
+    }
+    // context: professions_defs.LegendHammerThemOut.Name
+    {
+        en = "Hammer Them Out"
+        es = ""
+    }
+    // context: professions_defs.LegendAmmoScrounger.Name
+    {
+        en = "Ammo Scrounger"
+        es = ""
+    }
+    // context: professions_defs.LegendSizeThemUp.Name
+    {
+        en = "Size Them Up"
+        es = ""
+    }
+    // context: professions_defs.LegendThrifty.Name
+    {
+        en = "Thrifty"
+        es = ""
+    }
+    // context: professions_defs.LegendBraggart.Name
+    {
+        en = "Braggart"
+        es = ""
+    }
+    // context: professions_defs.LegendAncientKnowledge.Name
+    {
+        en = "Ancient Knowledge"
+        es = ""
+    }
+    // context: professions_defs.LegendTrophyCarving.Name
+    {
+        en = "Trophy Carving"
+        es = ""
+    }
+    // context: professions_defs.LegendAmusingOurselvesToDeath.Name
+    {
+        en = "Amusing Ourselves to Death"
+        es = ""
+    }
+    // context: professions_defs.LegendRationing.Name
+    {
+        en = "Rationing"
+        es = ""
+    }
+    // context: professions_defs.LegendBlackBook.Name
+    {
+        en = "Black Book"
+        es = ""
+    }
+    // context: professions_defs.LegendWhipThemIntoShape.Name
+    {
+        en = "Whip Them Into Shape"
+        es = ""
+    }
+    // context: professions_defs.LegendAlcoholPreparation.Name
+    {
+        en = "Alcohol Preparation"
+        es = ""
+    }
+    // context: professions_defs.LegendLeatherworking.Name
+    {
+        en = "Leatherworking"
+        es = ""
+    }
+    // context: professions_defs.LegendSilverTongued.Name
+    {
+        en = "Silver Tongued"
+        es = ""
+    }
+    // context: professions_defs.LegendReserveBundles.Name
+    {
+        en = "Reserve Bundles"
+        es = ""
+    }
+    // context: professions_defs.LegendTrailblazer.Name
+    {
+        en = "Trailblazer"
+        es = ""
+    }
+    // context: professions_defs.LegendSkinning.Name
+    {
+        en = "Skinning"
+        es = ""
+    }
+    // context: professions_defs.LegendOnTheGrapevine.Name
+    {
+        en = "On the Grapevine"
+        es = ""
+    }
+    // context: professions_defs.LegendButcherBarber.Name
+    {
+        en = "Butcher Barber"
+        es = ""
+    }
+    // context: professions_defs.LegendSpotTheTells.Name
+    {
+        en = "Spot the Tells"
+        es = ""
+    }
+    // context: professions_defs.LegendDrillSergeant.Name
+    {
+        en = "Drill Sergeant"
+        es = ""
+    }
+    // context: professions_defs.LegendHighwayman.Name
+    {
+        en = "Highwayman"
+        es = ""
+    }
+    // context: professions_defs.LegendBalladeInTheMaking.Name
+    {
+        en = "Ballade in the Making"
+        es = ""
+    }
+    // context: professions_defs.LegendGreasedPalms.Name
+    {
+        en = "Greased Palms"
+        es = ""
+    }
+    // context: professions_defs.LegendCutToTheChase.Name
+    {
+        en = "Cut to the Chase"
+        es = ""
+    }
+    // context: professions_defs.LegendMaterialist.Name
+    {
+        en = "Materialist"
+        es = ""
+    }
+    // context: professions_defs.LegendPetardry.Name
+    {
+        en = "Petardry"
+        es = ""
+    }
+    // context: professions_defs.LegendMetalworking.Name
+    {
+        en = "Metalworking"
+        es = ""
+    }
+    // context: professions_defs.LegendNegotiator.Name
+    {
+        en = "Negotiator"
+        es = ""
+    }
+    // context: professions_defs.LegendDiplomacy.Name
+    {
+        en = "Diplomacy"
+        es = ""
+    }
+    // context: professions_defs.LegendCarouser.Name
+    {
+        en = "Carouser"
+        es = ""
+    }
+    // context: professions_defs.LegendCharlatan.Name
+    {
+        en = "Charlatan"
+        es = ""
+    }
+    // context: professions_defs.LegendCartographer.Name
+    {
+        en = "Cartographer"
+        es = ""
+    }
+    // context: professions_defs.LegendTradesman.Name
+    {
+        en = "Tradesman"
+        es = ""
+    }
+    // context: professions_defs.LegendFriendsInRightPlaces.Name
+    {
+        en = "Friends in Right Places"
+        es = ""
+    }
+    // context: professions_defs.LegendTailoring.Name
+    {
+        en = "Tailoring"
+        es = ""
+    }
+    // context: professions_defs.LegendBandageBales.Name
+    {
+        en = "Bandage Bales"
+        es = ""
+    }
+    // FILE: mod_legends\!!config\trait_defs.nut
+    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
+    // context: trait_defs.LegendDeathlySpectre.Name
+    {
+        en = "Deathly Spectre"
+        es = "Espectro mortal"
+    }
+    // en = "Lone Wolf Relationship"  // oculto (m.IsHidden)
+    // en = "Player"  // el nombre lo pone el script del juego base
+    // en = "Cultist Acolyte"  // el nombre lo pone el script del juego base
+    // en = "Cultist Prophet"  // el nombre lo pone el script del juego base
+    // en = "Cultist Disciple"  // el nombre lo pone el script del juego base
+    // en = "Cultist Zealot"  // el nombre lo pone el script del juego base
+    // en = "Cultist Chosen"  // el nombre lo pone el script del juego base
+    // en = "Teamplayer"  // el nombre lo pone el script del juego base
+    // en = "Cultist Fanatic"  // el nombre lo pone el script del juego base
+    // context: trait_defs.LegendDoubleTongued.Name
+    {
+        en = "Double Tongued"
+        es = "Lengua bífida"
+    }
 ]
 ::Rosetta.add(rosetta, pairs);
