@@ -85,9 +85,13 @@ SIN_COMMIT = "<sin fijar>"
 FILE_RE = re.compile(r"^\s*// FILE: (.+)$")
 CONTEXT_RE = re.compile(r"^\s*// context: (.+)$")
 EN_LINEA_RE = re.compile(r'^\s*en = ("(?:[^"\\]|\\.)*")\s*$', re.M)
-# Con -r la cabecera sale del corpus de referencia (id "mod_"; "mod_..." sin
-# él, desde Rosetta 0.6.0) y la versión es la de -v.
+# La cabecera que escribe el extractor: id "mod_" hasta Rosetta 0.5, "mod_..."
+# desde la 0.6.0.
 CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_(?:\.\.\.)?", version = "[^"]*"\}')
+# La versión de la cabecera de un corpus, para vaciarla en la referencia.
+REF_VERSION_RE = re.compile(r'(\bmod\s*=\s*\{[^}]*\bversion\s*=\s*)"[^"]*"')
+# La versión en la cabecera del corpus de un mod, que conserva la suya.
+VERSION_CORPUS_RE = re.compile(r'(\bmod = \{id = "[^"]*", version = ")[^"]*(")')
 # Fuera del bloque, como `// base:`: dentro, get_field leería su en= como el del par.
 ANTES = "    // antes: "
 
@@ -1149,11 +1153,21 @@ def extraer_carpeta(carpeta, fuente):
     es el de mod_hooks (21.1, en !!redirect.nut): una versión de otro mod, y
     flotante, que al compararla con la «...» de la cabecera de base_es.nut
     hacía float("...") y paraba la extracción.
+
+    La referencia (-r) es base_es.nut, que sirve para cribar lo que el base ya
+    traduce y no es una versión anterior de este mod. Desde Rosetta 0.6.0, si la
+    referencia declara versión, el extractor reparte la salida por versiones:
+    lo de la fuente bajo ">=20.0.9" y los pares del base que la fuente no tiene
+    bajo "<20.0.9", en grupos aparte detrás del principal. Su regex de versión
+    toma también la «...» de base_es.nut. Por eso se le pasa una copia con la
+    versión vacía, y la salida es un único grupo, como antes de 0.6.0.
     """
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as tmp_ref:
+        ref = Path(tmp_ref) / CORPUS.name
+        ref.write_bytes(REF_VERSION_RE.sub(r'\1""', CORPUS.read_bytes().decode("utf-8"), count=1).encode("utf-8"))
         copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
         salida = subprocess.run(
-            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS),
+            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(ref),
              "-v", fuente["etiqueta"]],
             cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
     sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
@@ -1212,7 +1226,13 @@ def extraer(forzar, diferencia=False):
         texto, n = rellenar(texto, de_legends)
         print("prerrellenados con el corpus de Legends: %d" % n)
     if diferencia:
-        texto, cuenta = sobre_corpus(texto, CORPUS_LEGENDS.read_bytes().decode("utf-8"), ens_base())
+        viejo = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+        texto, cuenta = sobre_corpus(texto, viejo, ens_base())
+        # El corpus conserva su cabecera (la guarda de versión de Rosetta es
+        # del pack, no del extractor), con la versión de la fuente nueva.
+        marca = "local pairs = [\n"
+        cabecera = VERSION_CORPUS_RE.sub(r"\g<1>%s\g<2>" % fuente["etiqueta"], viejo[:viejo.index(marca)], count=1)
+        texto = cabecera + texto[texto.index(marca):]
         dups = duplicados(texto)
         if dups:
             print("\n".join(dups[:20]))

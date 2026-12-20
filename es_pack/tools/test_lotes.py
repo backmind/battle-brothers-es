@@ -103,6 +103,11 @@ def test_extraer_carpeta_usa_la_etiqueta_y_no_la_version_de_otro_mod(tmp_path):
         'this.m.Name = "Zorblax the Unlikely Test Sword";\n', encoding="utf-8")
     texto = lotes.extraer_carpeta(tmp_path, {"rutas": ["scripts"], "etiqueta": "20.0.9"})
     assert "Zorblax the Unlikely Test Sword" in texto
+    # Un solo grupo: base_es.nut es la criba, no una versión anterior del mod,
+    # y con versión en la referencia Rosetta 0.6.0 repartía la salida en
+    # grupos ">=20.0.9" y "<20.0.9" que sobre_corpus no lee.
+    assert texto.count("::Rosetta.add(") == 1
+    assert '">=' not in texto and '"<' not in texto
 
 
 CABECERA = '''if (!("Rosetta" in getroottable())) return;
