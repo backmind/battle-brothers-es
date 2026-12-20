@@ -3,6 +3,7 @@
 Usage:
     python rosetta.py <mod-file> > <to-file> [options]
     python rosetta.py <mod-dir> > <to-file> [options]
+    python rosetta.py -c<file> <mod-file-or-dir>... [options]
 
 Extracts strings and prepares a rosetta style translation file.
 
@@ -16,7 +17,9 @@ Options:
     -t<engine>    Use automatic translation. Available options are:
                       yt (Yandex Translate), claude35 (Anthropic Claude-3.5-sonnet)
     -r<file>      Use this as reference translation
-    -c<file>      Check mode: report new, unmatched and partial entries, exit 1 if any
+    -c<file>      Check mode: report new, unmatched and partial entries, exit 1 if any,
+                  2 if a source failed to extract
+    -v<version>   Version of the mod sources, detected from scripts/!mods_preload by default
     -f            Overwrite existing files
     -q            Less output
     -x            Stop on error
@@ -45,20 +48,23 @@ from pprint import pprint, pformat
 
 
 NUT_HEADER = """
-if (!("Rosetta" in getroottable())) return;
-if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
-
 local rosetta = {{
-    mod = {{id = "mod_", version = "..."}}
+    mod = {{id = "mod_...", version = "..."}}
     author = "..."
     lang = "{lang}"
+    min_rosetta = "0.6.0"
 }}
+
+if (!("Rosetta" in getroottable())) return;
+if ("checkVersion" in ::Rosetta) {{ if (!::Rosetta.checkVersion(rosetta)) return }}
+else if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion(rosetta.min_rosetta)) return;
+
 local pairs = [""".lstrip()
 NUT_FOOTER = """
 ]
 ::Rosetta.add(rosetta, pairs);""".lstrip()
 
-OPTS = {"lang": "ru", "engine": None, "ref": None, "check": None,
+OPTS = {"lang": "ru", "engine": None, "ref": None, "check": None, "version": None,
         "debug": False, "failfast": False, "context": False, "quiet": False}
 
 def main():
@@ -68,7 +74,7 @@ def main():
 
     bool_opts = {"f": "force", "t": "tabs", "d": "debug", "x": "failfast", "q": "quiet"}
     long_opts = {"context": "context"}
-    arg_opts = {"l": "lang", "t": "engine", "r": "ref", "c": "check"}
+    arg_opts = {"l": "lang", "t": "engine", "r": "ref", "c": "check", "v": "version"}
 
     # Parse options
     args = []
@@ -95,11 +101,8 @@ def main():
     # Validate args
     if len(args) < 1:
         exit("Please specify file or dir")
-    elif len(args) > 2:
+    elif len(args) > 1 and not OPTS["check"]:
         exit("Too many arguments")
-
-    path = args[0]
-    outfile = args[1] if len(args) >= 2 else None
 
     if OPTS["engine"]:
         import xt
@@ -111,13 +114,15 @@ def main():
 
     if OPTS["check"]:
         load_ref(OPTS["check"])
-        run_check(path)
+        run_check(*args)
         return
 
     if OPTS["ref"]:
         load_ref(OPTS["ref"])
+        print(extract_with_ref(args[0]), end='')
+        return
 
-    extract_path(path)
+    extract_path(args[0])
 
 
 def exit(message):
@@ -137,14 +142,18 @@ def debug(*args):
         print(*args, file=sys.stderr)
 
 
-def run_check(path):
+def run_check(*paths):
     out = lambda s: print(s, file=sys.stderr)
-    new_blocks, unmatched_blocks, partial_blocks = check(path)
-
+    new_blocks, unmatched_blocks, partial_blocks = check(*paths)
+    version, ref_version = _sources_version(paths), REF_INFO["version"]
+    stale = version and ref_version and cmp_version(version, ref_version) > 0
 
     if new_blocks or unmatched_blocks or partial_blocks or DUP_BLOCKS or DUP_CAPTURE_BLOCKS \
-            or BAD_PATTERN_BLOCKS:
+            or BAD_PATTERN_BLOCKS or OUT_OF_RANGE_BLOCKS or STALE_CODE_BLOCKS or stale:
         print(yellow(f"CHECK: {OPTS['check']}"), file=sys.stderr)
+        if stale:
+            out(red(f"VERSION: the translation is for {ref_version}, the sources are {version},"
+                    " update it with -r"))
         if new_blocks:
             out(red("NEW:"))
             for b in new_blocks:
@@ -166,31 +175,55 @@ def run_check(path):
             out(red("DUP CAPTURES (a name is reused in 'en' - captures collapse to the last match, give each a unique name):"))
             for b in DUP_CAPTURE_BLOCKS:
                 out(_format(b))
+        if OUT_OF_RANGE_BLOCKS:
+            out(red(f"OUT OF RANGE (in the sources of {version}, but their block's condition excludes it):"))
+            for b in OUT_OF_RANGE_BLOCKS:
+                out(_format(b))
+        if STALE_CODE_BLOCKS:
+            out(red("STALE CODE (the // comment matches no source code - put back the code the extractor gives):"))
+            for b in STALE_CODE_BLOCKS:
+                out(b)
         if BAD_PATTERN_BLOCKS:
             out(red("BAD PATTERNS (raw extractor hint left in 'en' - rewrite as a <name:type> capture, it never matches at runtime):"))
             for b in BAD_PATTERN_BLOCKS:
                 out(_format(b))
         sys.exit(1)
+    elif FAILED_FILES:
+        out(red(f"FAILED to extract {len(FAILED_FILES)} files, see above"))
+        sys.exit(2)
     else:
         out(green("Rosetta OK"))
 
 
-def check(path):
+def check(*paths):
     lang = OPTS["lang"]
+    version = _sources_version(paths)
     collected = []
-    extract_path(path, out=collected.append)
+    if len(paths) == 1:
+        extract_path(paths[0], out=collected.append)
+    else:
+        extract_files([f for p in map(Path, paths) for f in (sorted(p.glob("**/*.nut")) if p.is_dir() else [p])],
+                      out=collected.append)
 
     new_blocks = [b for b in collected if f'{lang} = ""' in b]
 
     used_ens = {ast.literal_eval(f'"{m.group(1)}"') for b in collected if f'{lang} = ""' not in b
-                for m in re.finditer(r'\ben\s*=\s*"([^"]+)"', b, re.MULTILINE)}
+                for m in re.finditer(r'\ben\s*=\s*"((?:[^"\\]|\\.)+)"', b, re.MULTILINE)}
     # A <x:t> capture recursively translates the captured value, so the pairs translating the
     # candidate literals (listed in the block's code-reference comment) are used through the
     # capture, even though those literals are never extracted as standalone strings.
     for b in collected:
         if f'{lang} = ""' not in b and re.search(r'<[\w.]+:t>', b):
             used_ens.update(_comment_strings(b))
-    unmatched_blocks = [REF_BLOCKS[en] for en in set(REF_BLOCKS) - used_ens]
+    unmatched_blocks = [REF_BLOCKS[en] for en in set(REF_BLOCKS) - used_ens
+                        if _cond_active(REF_CONDS.get(en), version)]
+    OUT_OF_RANGE_BLOCKS.extend(REF_ALL_BLOCKS[en] for en in used_ens
+                               if en in REF_ALL_BLOCKS and not _cond_active(REF_CONDS[en], version))
+
+    # ref_code() empties a code rule once the extractor meets its code
+    if not FAILED_FILES:
+        STALE_CODE_BLOCKS.extend(CODE_RULES[key] for key, ens in CODE_ENS.items()
+                                 if CODE_RULES[key] and any(_cond_active(REF_CONDS.get(en), version) for en in ens))
 
     new_set = set(new_blocks)
     seen = set()
@@ -209,7 +242,8 @@ def _leaked_literals(block, seen):
         if re.search(r'^[+-]\d+%?$', s): continue
         if s in seen: continue
         seen.add(s)
-        if set(_iter_keys(s)) <= KNOWN_WORDS: continue
+        # _iter_keys passes signed numbers as words, a number is not a literal to translate
+        if {k for k in _iter_keys(s) if not re.fullmatch(r'[+-]\d[\d.,]*', k)} <= KNOWN_WORDS: continue
         leaked.append(s)
     return leaked
 
@@ -229,7 +263,7 @@ r')')
 
 def iter_ref_tokens(text):
     for m in _REF_TOKEN_RE.finditer(text):
-        yield m.group(0), m.lastgroup, m.group(m.lastgroup)
+        yield m.start(), m.group(0), m.lastgroup, m.group(m.lastgroup)
 
 REF_PAIRS = {}
 REF_RULES = defaultdict(list)
@@ -238,6 +272,12 @@ REF_BLOCKS = {}   # en -> block, for all non-silent ref entries; used to report 
 DUP_BLOCKS = []
 DUP_CAPTURE_BLOCKS = []  # en patterns reusing a capture name - they collapse to the last match
 BAD_PATTERN_BLOCKS = []  # en patterns left as raw extractor hints, e.g. <item.getName()>
+REF_CONDS = {}           # en -> version condition of its ::Rosetta.add() block, None for all versions
+REF_ALL_BLOCKS = {}      # en -> block, skip_unmatched ones included
+REF_INFO = {"version": None, "text": ""}  # mod version the translation is checked against
+OUT_OF_RANGE_BLOCKS = []  # strings found in sources whose block condition excludes their version
+CODE_ENS = defaultdict(list)  # code key -> en of its blocks, to tell stale code comments
+STALE_CODE_BLOCKS = []  # blocks whose code comment matches no source code
 
 _CAPTURE_RE = re.compile(r'<(\w+):\w+>')
 def _dup_captures(en):
@@ -246,19 +286,26 @@ def _dup_captures(en):
 
 _HINT_RE = re.compile(r'<[^>]*>')
 def _bad_pattern_captures(en):
-    # The runtime only accepts <name:type> captures (patternRe in !rosetta.nut). Any other
+    # The runtime only accepts <name:type> captures (patternRe in rosetta/core.nut). Any other
     # angle-bracketed bit is a raw extractor hint like <item.getName()> that silently degrades
     # to literal text at runtime and never matches - the regex-vs-hint check can't see this.
     return _HINT_RE.findall(_CAPTURE_RE.sub('', en))
+_SKIP_UNMATCHED_RE = re.compile(r'\bskip_unmatched\s*=\s*true\b')
 KNOWN_WORDS = set()  # words seen in any en/no_en (mod + silent pack), for PARTIAL check
 
 def load_ref(ref_file, silent=False):
     if not OPTS["quiet"] and not hasattr(ref_file, 'read'):
         print(yellow(f"REF: {ref_file}"), file=sys.stderr)
     with (ref_file if hasattr(ref_file, 'read') else open(ref_file)) as fd:
+        text = fd.read()
+        if not silent:
+            REF_INFO["text"] = text
+            if version := re_find(r'\bmod\s*=\s*\{[^}]*\bversion\s*=\s*"?([\d.]+)', text):
+                REF_INFO["version"] = version
+        conds = _cond_regions(text)
         block, en, code, meat = '', None, [], False
         level = 0
-        for m, tok, val in iter_ref_tokens(fd.read()):
+        for pos, m, tok, val in iter_ref_tokens(text):
             block += m
             if tok == 'open':
                 if level <= 0:
@@ -271,12 +318,18 @@ def load_ref(ref_file, silent=False):
                         DUP_BLOCKS.append(block)
                         continue
                     pair = '' if silent else block
+                    if en and not silent:
+                        REF_ALL_BLOCKS[en] = block
+                        REF_CONDS[en] = next((c for start, end, c in conds if start < pos < end), None)
                     # Ref by commented out code
                     if code:
                         CODE_RULES[_code_key(code)] += pair
+                        if not silent:
+                            CODE_ENS[_code_key(code)].append(en)
                     # Ref by en
                     if en:
-                        if not silent:
+                        # A string glued at runtime is never extracted, so it can't be unmatched
+                        if not silent and not _SKIP_UNMATCHED_RE.search(block):
                             REF_BLOCKS[en] = block
                         if "<" in en:
                             if not silent and _dup_captures(en):
@@ -303,7 +356,63 @@ def load_ref(ref_file, silent=False):
                 if level > 0:
                     meat = True
 
-LITERAL_SUB_RES = {  # mirror of subRes in !rosetta.nut for captures matching plain literals
+_COND_ADD_RE = re.compile(r'::Rosetta\.add\(\s*\w+\s*,\s*"([^"]*)"\s*,\s*\[')
+_ADD_END_RE = re.compile(r'\n\s*\]\s*\)\s*;?')
+
+def _cond_regions(text):
+    regions = []
+    for m in _COND_ADD_RE.finditer(text):
+        end = _ADD_END_RE.search(text, m.end())
+        regions.append((m.end(), end.start() if end else len(text), m.group(1)))
+    return regions
+
+_COND_PART_RE = re.compile(r'^([<>!=]=?)\s*(\S+)$')
+
+def _version_key(v):
+    return [int(p) for p in re_find(r'^[\d.]*', str(v)).split('.') if p]
+
+def cmp_version(a, b):
+    # Mirrors rosetta/core.nut: Adam's hooks mods are registered with a float version
+    if not re.match(r'^\d+\.\d+\.\d+', str(a)):
+        x, y = float(a), float(b)
+    else:
+        x, y = _version_key(a), _version_key(b)
+        n = max(len(x), len(y))
+        x, y = x + [0] * (n - len(x)), y + [0] * (n - len(y))
+    return (x > y) - (x < y)
+
+def version_matches(version, cond):
+    for part in cond.split(','):
+        m = _COND_PART_RE.match(part.strip())
+        if not m:
+            exit(f"Bad version condition '{cond}'")
+        op, c = m.group(1), cmp_version(version, m.group(2))
+        ok = {'<': c < 0, '<=': c <= 0, '>': c > 0, '>=': c >= 0, '!=': c != 0}.get(op, c == 0)
+        if not ok:
+            return False
+    return True
+
+def _cond_active(cond, version):
+    return cond is None or version is None or version_matches(version, cond)
+
+_REGISTER_VERSION_RE = re.compile(r'mods_registerMod\(\s*"[^"]*"\s*,\s*(\d[\d.]*)')
+_VERSION_RE = re.compile(r'\bVersion\s*(?:=|<-)\s*(?:"(\d[^"]*)"|(\d[\d.]*))')
+
+def detect_version(paths):
+    for path in map(Path, paths):
+        files = sorted(path.glob("scripts/!mods_preload/*.nut")) if path.is_dir() else [path]
+        for f in files:
+            code = f.read_text(encoding='utf8', errors='replace')
+            if m := _REGISTER_VERSION_RE.search(code) or _VERSION_RE.search(code):
+                return next(g for g in m.groups() if g)
+
+def _sources_version(paths):
+    version = OPTS["version"] or detect_version(paths)
+    if version is None and any(REF_CONDS.values()):
+        exit("Can't detect the mod version of the sources, pass it with -v")
+    return version
+
+LITERAL_SUB_RES = {  # mirror of subRes in rosetta/core.nut for captures matching plain literals
     'int': r'|[+\-]?\d+',
     'val': r'|[+\-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?%?',
 }
@@ -383,6 +492,8 @@ def _iter_keys(s):
 
 # Extraction
 
+FAILED_FILES = []  # sources that failed to extract, a check over them is incomplete
+
 FILES_SKIP_RE = re.compile(
     r'(\b|_)(rosetta(\w+)?|mocks|test|hack_msu)(\b|[_.-])|(?:^|[/\\])(!!redirect|~~finalize)')
 
@@ -397,11 +508,67 @@ def extract_path(path, out=print):
     else:
         exit("File not found: " + str(path))
 
+def extract_with_ref(path):
+    pieces = []
+    extract_path(path, out=pieces.append)
+    version, ref_version = _sources_version([path]), REF_INFO["version"]
+    if version is None or ref_version is None:
+        return '\n'.join(pieces) + '\n'
+
+    # A new string is bounded below by the version it was first seen in, a gone one above by the one
+    # it was first missed in: an unseen version in between keeps the old pairs and gets no new ones
+    newer = cmp_version(version, ref_version) > 0
+    groups, emitted = {None: []}, set()
+    for piece in pieces[1:-1]:
+        cond = None
+        if (en := _block_en(piece)) is not None:
+            emitted.add(en)
+            if en in REF_CONDS:
+                cond = REF_CONDS[en]
+                if not _cond_active(cond, version):
+                    warn(f"OUT OF RANGE, moved to all versions: {en}")
+                    cond = None
+            elif newer:
+                cond = f">={version}"
+        groups.setdefault(cond, []).append(piece)
+    for en, block in REF_ALL_BLOCKS.items():
+        if en in emitted:
+            continue
+        cond = REF_CONDS[en]
+        if not _SKIP_UNMATCHED_RE.search(block) and _cond_active(cond, version):
+            if not newer:
+                continue
+            cond = (cond + ", " if cond else "") + f"<{version}"
+        groups.setdefault(cond, []).append(_format(block))
+
+    out = [_ref_header(version) or pieces[0]] + groups.pop(None) + [NUT_FOOTER]
+    for cond, group in groups.items():
+        out += [f'::Rosetta.add(rosetta, "{cond}", ['] + group + [']);']
+    return '\n'.join(out) + '\n'
+
+def _block_en(piece):
+    if m := re.search(r'(?:^|\{)\s*en\s*=\s*("(?:[^"\\]|\\.)+")', piece, re.MULTILINE):
+        return ast.literal_eval(m.group(1))
+
+def _ref_header(version):
+    text = REF_INFO["text"]
+    if (end := text.find('local pairs = [')) >= 0:
+        header = text[:end + len('local pairs = [')]
+    elif (end := text.find('::Rosetta.add(')) >= 0:
+        header = text[:end] + 'local pairs = ['
+    else:
+        return None
+    return re.sub(r'(\bmod\s*=\s*\{[^}]*\bversion\s*=\s*)("?)[\d.]+"?',
+                  lambda m: m.group(1) + m.group(2) + version + m.group(2), header, count=1)
+
 def extract_dir(path, out=print):
+    extract_files(sorted(path.glob("**/*.nut")), out)
+
+def extract_files(files, out=print):
     count, skipped, failed = 0, 0, 0
     out(NUT_HEADER.format(**OPTS))
 
-    for subfile in sorted(path.glob("**/*.nut")):
+    for subfile in files:
         if FILES_SKIP_RE.search(str(subfile)):
             if not OPTS["quiet"]:
                 print(yellow("SKIPPING: %s" % subfile), file=sys.stderr)
@@ -417,6 +584,7 @@ def extract_dir(path, out=print):
                 raise
             import traceback
             warn(traceback.format_exc())
+            FAILED_FILES.append(subfile)
             failed += 1
 
         count += 1
@@ -581,7 +749,8 @@ def extract(code, filename=None):
             code, pair = None, None
             if expr.op != 'str' or '<' in opt or '%s' in opt:
                 # A single token expr leaves the stream on it, so peek(-1) points before its line
-                code = lines[expr.n - 1:max(expr.n, stream.peek(-1).n)]
+                # Nothing before it when the previous string ends right there, as in an array without commas
+                code = lines[expr.n - 1:max(expr.n, stream.peek(-1).n or expr.n)]
                 pair = ref_code(code)
                 if pair is None:
                     pair = ref_en(opt)
@@ -636,6 +805,11 @@ def extract_expr(stream, lines):
             stream.pos = prev_pos
             return None
 
+        if is_bool_expr(expr):
+            debug('bool')
+            stream.pos = prev_pos
+            return None
+
         if is_str_expr(expr):
             return expr
 
@@ -663,10 +837,12 @@ def value_destroyed(stream):
 
 def expr_destroyed(stream):
     peek_back = stream.peek(-1)
-    if peek_back.val in {'throw', 'typeof', 'case', '==', '!=', '>=', '<='}:
+    if peek_back.val in {'throw', 'typeof', 'case', '!', '==', '!=', '>=', '<='}:
         return True
 
     if peek_back.val == '(':
+        if stream.peek(-2).val in {'if', 'while'}:
+            return True
         func = _extract_lhs(stream, 1)
         if FIRST_ARG_STOP_RE.search(func) or STOP_FUNCS_RE.search(func):
             return True
@@ -689,6 +865,12 @@ def _extract_lhs(stream, i=0):
             break
     return ''.join(stream.peek(-j).val for j in range(i - 1, start, -1))
 
+def is_bool_expr(expr):
+    """A condition, its value and everything in it is never shown"""
+    if expr.op != 'expr' or expr.val[0].val in ('[', '{'):  # a literal's tokens are flat, not ops
+        return False
+    return expr.val[0].val == '!' or any(t.op == 'op' and t.val in BOOL_OPS for t in expr.val)
+
 def is_str_expr(expr):
     if expr.op == 'func':  # bare function literal never carries a translatable string
         return False
@@ -700,9 +882,9 @@ def is_str_expr(expr):
         elif len(expr.val) >= 2 and expr.val[1].val == 'in':
             return False
         # A call chain a(...).b("str") is an operand, not a concatenation: its value is the
-        # last call's, so it falls under the same rule as a bare call.
+        # last call's, so it falls under the same rule as a bare call; a[...] or a.b is no string.
         elif not any(t.op == 'op' and t.val in BINARY_OPS for t in expr.val):
-            return is_str_expr(expr.val[-1])
+            return expr.val[-1].op == 'call' and is_str_expr(expr.val[-1])
     return True
 
 
@@ -714,7 +896,7 @@ STOP_FUNCS = [
     r'regexp|rawin|rawget|createColor|getSprite|addSprite|setSpriteOffset',
     r'startswith|endswith|cutprefix|cutsuffix',
     r'log(Info|Warning|Error)|Debug\.with|Debug\.log|logRepr|printData|printLog',
-    r'mods_queue|queue|require|conf|getSetting|hasSetting',
+    r'mods_queue|queue|require|conflictWith|conf|getSetting|hasSetting',
     r'isKindOf|mods_isClass|Properties\.(get|remove)',
     r'(has|get|getAsInt|getAsFloat|remove|increment)|Flags\.(set|pack|unpack)|getFlags\(\)\.\w+',
 ]
@@ -791,7 +973,8 @@ def revert_pos(func):
 
 
 UNARY_OPS = {'!', '-', '--', '++'}
-BINARY_OPS = {'==', '>=', '<=', '!=', 'in', '&&', '||'} | set('+-/*<>')
+BOOL_OPS = {'==', '>=', '<=', '!=', '&&', '||', '<', '>'}  # not `in`, foreach has it too
+BINARY_OPS = BOOL_OPS | {'in'} | set('+-/*')
 
 def parse_expr(stream):
     args = []
@@ -1152,6 +1335,8 @@ INTERNAL_RES = {
     "file": r'^\w+/|\.[a-z0-9]{2,3}$',
     "url": r'^https?://',
     "num": r'^[0-9.]+$',
+    "no_letters": r'^[^a-zA-Z]+$',
+    "css_size": r'^[0-9.]+(rem|px|em|vh|vw)$',
     "hex": r'^#[a-fA-F0-9]+$',
     "snake": r'^[_a-zA-Z]*_\w*$',
     "mixed": r'^[a-z]+[A-Z]+[A-Za-z0-9]*$',
