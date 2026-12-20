@@ -32,7 +32,7 @@ local enganche = function (_src, _f) {
 ::mods_hookBaseClass <- @(_src, _f) null;
 ::mods_hookExactClass <- @(_src, _f) null;
 local tr = {["the Brave"] = "el Valiente", ["the Old Wolf"] = "el Viejo Lobo",
-            ["the Shieldmaiden"] = "la Escudera", Crafting = "Fabricación"};
+            ["the Shieldmaiden"] = "la Escudera", Crafting = "Fabricación", Cooking = "Cocina"};
 ::Rosetta <- {_ = @(_s, _id = null) _s in tr ? tr[_s] : _s};
 
 dofile(getenv("LEGENDS_DIR") + "/mod_legends/config/z_legends_language.nut", true);
@@ -111,5 +111,16 @@ if ("queryLoad" in qf) {
     comprueba("TitleEn", "TitleEn" in datos ? datos.TitleEn : "<sin TitleEn>", "Crafting");
 }
 else comprueba("queryLoad enganchado", "no", "sí");
+
+print("=== título de la cocina del campamento (Legends 20) ===\n");
+local cocina = "scripts/ui/screens/world/modules/camp_screen/camp_kitchen_dialog_module";
+local qk = {};
+qk.setdelegate({_set = function (_k, _v) { this.rawset(_k, _v); }});
+foreach (f in (cocina in ::probe.hooks ? ::probe.hooks[cocina] : [])) f(qk);
+if ("queryLoad" in qk) {
+    local datos = qk.queryLoad(@() {Title = "Cooking", SubTitle = "Cook food while encamped."})();
+    comprueba("Title de la cocina", datos.Title, "Cocina");
+}
+else comprueba("queryLoad de la cocina enganchado", "no", "sí");
 
 print("FALLOS: " + ::probe.fallos + "\n");

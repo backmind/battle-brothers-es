@@ -363,7 +363,7 @@ mod.hook("scripts/entity/world/world_entity", function (q) {
     }
 })
 local CAMP = "scripts/ui/screens/world/modules/camp_screen/camp_";
-foreach (m in ["commander", "enchanter", "healer", "repair", "workshop"])
+foreach (m in ["commander", "enchanter", "healer", "kitchen", "repair", "workshop"])
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryLoad = @(__original) function () { return tituloES(__original()); }
     })

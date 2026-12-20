@@ -19699,7 +19699,13 @@ local pairs = [
         es = "Fabricación"
     }
     // context: ::Legends.Blueprint.LegendBeer.BlueprintType
-    // en = "Cooking"  // tipo interno de receta (BlueprintType): crafting_manager lo compara y blueprint_defs forma con él la ruta del script, no se muestra
+    // context: camp_kitchen_dialog_module.m.Title
+    // Como tipo de receta no se muestra (crafting_manager lo compara en crudo);
+    // como título de la cocina del campamento sí (queryLoad, legends.nut).
+    {
+        en = "Cooking"
+        es = "Cocina"
+    }
     // context: ::Legends.Blueprint.LegendRsaEndurance.BlueprintType
     {
         en = "Enchanting"
