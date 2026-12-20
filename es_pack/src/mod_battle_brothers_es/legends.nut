@@ -396,19 +396,27 @@ mod.hook("scripts/entity/world/camp/buildings/healer_building", function (q) {
     }
 })
 
-// Jimmy's Tooltips, que viene en el zip de Legends, crea sus ajustes de MSU sin
-// nombre visible, y MSU muestra el id ("ItemDurability"). Se les pone nombre
-// sin tocar el id, que es lo que guarda la configuración. La cola va tras la
-// suya; si el mod falta o cambia sus ids, no se toca nada.
-if ("ModJimmysTooltips" in getroottable() && "Mod" in ::ModJimmysTooltips) try {
-    local ajustes = ::ModJimmysTooltips.Mod.ModSettings;
-    local pagina = ajustes.getPage("page_one");
-    pagina.Name = "Ficha táctica de Jimmy";
-    pagina.get("title").Name = "Puedes elegir qué se ve en la ficha táctica";
-    foreach (id, nombre in {DefaultTooltip = "Ficha por defecto", ProgressBarValues = "Valores en las barras",
-            Items = "Objetos", ItemDurability = "Durabilidad de objetos", Skills = "Habilidades", Stats = "Atributos"})
-        ajustes.getSetting(id).Name = nombre;
-} catch (e) {}
+// Jimmy's Tooltips crea sus ajustes de MSU sin nombre visible, y MSU muestra el
+// id ("ItemDurability"). Se les pone nombre sin tocar el id, que es lo que
+// guarda la configuración. En Legends 20 va integrado (::Legends.JimmysTooltips)
+// y sus ajustes son de Legends, en la página «Tooltips / UI», que ya trae
+// título con par; en la 19 era el mod suelto ::ModJimmysTooltips, con su página
+// «page_one». Si faltan o cambian los ids, no se toca nada.
+local nombresJimmy = {DefaultTooltip = "Ficha por defecto", ProgressBarValues = "Valores en las barras",
+    Items = "Objetos", ItemDurability = "Durabilidad de objetos", Skills = "Habilidades", Stats = "Atributos"};
+if ("JimmysTooltips" in ::Legends) {
+    try {
+        foreach (id, nombre in nombresJimmy) ::Legends.Mod.ModSettings.getSetting(id).Name = nombre;
+    } catch (e) {}
+} else if ("ModJimmysTooltips" in getroottable() && "Mod" in ::ModJimmysTooltips) {
+    try {
+        local ajustes = ::ModJimmysTooltips.Mod.ModSettings;
+        local pagina = ajustes.getPage("page_one");
+        pagina.Name = "Ficha táctica de Jimmy";
+        pagina.get("title").Name = "Puedes elegir qué se ve en la ficha táctica";
+        foreach (id, nombre in nombresJimmy) ajustes.getSetting(id).Name = nombre;
+    } catch (e) {}
+}
 
 // Legends une las listas con arrayToText («A, B and C»), y una captura del corpus
 // recibe la lista entera con su «and». Aquí se traduce cada elemento y la
@@ -711,14 +719,22 @@ foreach (clase in ["scripts/items/legend_armor/legend_armor_upgrade", "scripts/i
 // con la inicial ya coloreada aparte, así que ningún par la casa. Aquí se
 // cambian las cabeceras (sin los dos puntos sueltos de dos de ellas) y se
 // rehace la lista con cada nombre traducido. actor.nut busca la función en la
-// tabla en cada llamada, así que basta con sustituirla.
-if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmysTooltips) {
+// tabla en cada llamada, así que basta con sustituirla. En Legends 20 la tabla
+// es ::Legends.JimmysTooltips (helper/jimmys_tooltips.nut) y trae además los
+// efectos de estado, las inmunidades (la misma lista con la inicial en color)
+// y «Item(s) on the ground»; en la 19 era ::ModJimmysTooltips.
+local jimmy = "JimmysTooltips" in ::Legends ? ::Legends.JimmysTooltips
+    : "ModJimmysTooltips" in getroottable() ? ::ModJimmysTooltips : null;
+if (jimmy != null && "modTacticalTooltip" in jimmy) {
     local CABECERAS = {
         "Status perks": "Ventajas de estado", "Usable perks": "Ventajas utilizables", "Perks": "Ventajas",
         "Equipped Items:": "Objetos equipados", "Bags": "Bolsas", "Accessory": "Accesorio", "Ammo": "Munición",
         "Item on ground": "Objeto en el suelo", "Items on ground": "Objetos en el suelo",
+        "Item on the ground": "Objeto en el suelo", "Items on the ground": "Objetos en el suelo",
+        "Status effects": "Efectos de estado", "Immunities": "Inmunidades",
         "Chance to loot equipment:": "Probabilidad de saquear el equipo"
     };
+    local LISTAS = {["ui/icons/perks.png"] = true, ["ui/icons/immunity.png"] = true};
     local INI = "[color=%negative%]", FIN = "[/color]";
     // La inicial en color, como la pone Legends; si es una vocal con tilde, sus dos bytes.
     local inicial = @(s) (s[0] & 0xFF) >= 0xC0 ? 2 : 1;
@@ -731,8 +747,8 @@ if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmys
         }
         return nombres.len() ? ::std.Str.join(", ", nombres) : _text;
     }
-    local original = ::ModJimmysTooltips.modTacticalTooltip;
-    ::ModJimmysTooltips.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
+    local original = jimmy.modTacticalTooltip;
+    jimmy.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
         local ret = original(_tooltip, _targetedWithSkill, _entity);
         foreach (fila in ret) {
             // Los efectos de cada herida van en children, donde translateTooltip no entra.
@@ -744,7 +760,7 @@ if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmys
             if (::std.Str.startswith(t, "[u][size=14]") && ::std.Str.endswith(t, "[/size][/u]")) {
                 local titulo = t.slice(12, -11);
                 if (titulo in CABECERAS) fila.text = "[u][size=14]" + CABECERAS[titulo] + "[/size][/u]";
-            } else if ("icon" in fila && fila.icon == "ui/icons/perks.png" && t.find(INI) == 0) {
+            } else if ("icon" in fila && fila.icon in LISTAS && t.find(INI) == 0) {
                 fila.text = ventajas(t);
             } else if (t.find(" Ammo: ") != null || ::std.Str.endswith(t, " Ammo: infinite")) {
                 fila.text = ::std.Str.replace(::std.Str.replace(t, " Ammo: infinite", " Munición: infinita"), " Ammo: ", " Munición: ");

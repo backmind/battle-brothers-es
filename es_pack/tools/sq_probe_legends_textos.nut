@@ -94,7 +94,18 @@ local function plantilla( _text, _vars ) {
 
 dofile(fuente + "!!config/_color_ui.nut", true);
 dofile(fuente + "!!config/_tooltip_templates.nut", true);
-::ModJimmysTooltips <- {modTacticalTooltip = @(_t, _s, _e) _t};
+// Jimmy's Tooltips va integrado en Legends 20: se carga la tabla real y se
+// sustituye su modTacticalTooltip por uno que devuelve las filas tal cual (el
+// real necesita una partida en curso). ::ModJimmysTooltips, el mod suelto de la
+// 19, no existe. Sus ajustes son de Legends: getSetting da una tabla por id.
+dofile(fuente + "helper/jimmys_tooltips.nut", true);
+comprueba("JT: la tabla de Legends 20 existe", "modTacticalTooltip" in ::Legends.JimmysTooltips, true);
+::Legends.JimmysTooltips.modTacticalTooltip = @(_t, _s, _e) _t;
+local ajustesJimmy = {};
+::Legends.Mod <- {ModSettings = {getSetting = function (_id) {
+    if (!(_id in ajustesJimmy)) ajustesJimmy[_id] <- {Name = _id};
+    return ajustesJimmy[_id];
+}}};
 local original = ::Legends.tooltip;
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
@@ -394,19 +405,33 @@ foreach (caso in [
 {
     // El tooltip táctico de Jimmy's Tooltips: cabeceras y lista de ventajas.
     local f = @(_t) "[u][size=14]" + _t + "[/size][/u]";
-    local filas = ::ModJimmysTooltips.modTacticalTooltip([
+    local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 150, type = "text", text = f("Status perks")},
         {id = 300, type = "text", text = f("Perks")},
         {id = 301, type = "text", icon = "ui/icons/perks.png", text = "[color=%negative%]F[/color]earsome, [color=%negative%]R[/color]otation"},
         {id = 400, type = "text", text = f("Equipped Items:")},
         {id = 701, type = "text", text = "Throwing Spear Ammo: infinite"},
-        {id = 700, type = "hint", text = f("Chance to loot equipment:")}], null, null);
+        {id = 700, type = "hint", text = f("Chance to loot equipment:")},
+        // Lo nuevo de Legends 20.
+        {id = 100, type = "text", text = f("Status effects")},
+        {id = 250, type = "text", text = f("Immunities")},
+        {id = 199, type = "text", icon = "ui/icons/immunity.png", text = "[color=%negative%]S[/color]tun, [color=%negative%]K[/color]nockback"},
+        {id = 700, type = "text", text = f("Items on the ground")},
+        {id = 700, type = "text", text = f("Item on the ground")}], null, null);
     comprueba("JT: cabecera de estado", filas[0].text, f("Ventajas de estado"));
     comprueba("JT: cabecera de ventajas", filas[1].text, f("Ventajas"));
     comprueba("JT: lista de ventajas", filas[2].text, "[color=%negative%]T[/color]emible, [color=%negative%]R[/color]otación");
     comprueba("JT: objetos equipados sin dos puntos", filas[3].text, f("Objetos equipados"));
     comprueba("JT: munición", filas[4].text, "Throwing Spear Munición: infinita");
     comprueba("JT: botín", filas[5].text, f("Probabilidad de saquear el equipo"));
+    comprueba("JT: efectos de estado", filas[6].text, f("Efectos de estado"));
+    comprueba("JT: inmunidades", filas[7].text, f("Inmunidades"));
+    comprueba("JT: lista de inmunidades", filas[8].text, "[color=%negative%]A[/color]turdir, [color=%negative%]E[/color]mpujones");
+    comprueba("JT: objetos en el suelo", filas[9].text, f("Objetos en el suelo"));
+    comprueba("JT: objeto en el suelo", filas[10].text, f("Objeto en el suelo"));
+    // Los ajustes sin nombre de la página «Tooltips / UI».
+    comprueba("JT: ajuste DefaultTooltip con nombre", ajustesJimmy.DefaultTooltip.Name, "Ficha por defecto");
+    comprueba("JT: ajuste ItemDurability con nombre", ajustesJimmy.ItemDurability.Name, "Durabilidad de objetos");
 }
 
 comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries"), "2 Soldados auxiliares ancestrales");
@@ -663,7 +688,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
 }
 {
     // Jimmy's Tooltips: efectos de cada herida en children.
-    local filas = ::ModJimmysTooltips.modTacticalTooltip([
+    local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 200, type = "text", text = "Pierced Hand", children = [{id = 1, type = "text", text = "[color=%negative%]-10[/color] Melee Skill"}]}], null, null);
     comprueba("JT: efecto de herida", filas[0].children[0].text, ::Rosetta.translate("[color=%negative%]-10[/color] Melee Skill"));
     comprueba("JT: efecto de herida traducido", filas[0].children[0].text.find("Melee Skill") == null, true);
