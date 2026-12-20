@@ -367,6 +367,12 @@
 		'New Savegame': 'Nuevo guardado',
 		'Add to obituary?': '¿Añadir al obituario?',
 		'Click here to level up!': '¡Sube de nivel!',
+		// Legends 20: relaciones, séquito, pintor y obituario.
+		'Factions & Relations': 'Facciones y relaciones',
+		'Purchase Camp Tools': 'Comprar útiles de acampada',
+		'Mainhand': 'Mano principal',
+		'Offhand': 'Mano secundaria',
+		'Professions': 'Profesiones',
 		'Nothing can be crafted from your combination of trophies.': 'No se puede fabricar nada a partir de tu combinación de trofeos.',
 		'No one has been assigned to this tent.': 'No hay nadie asignado a esta tienda.'
 	};
@@ -377,6 +383,7 @@
 		[/^Really dismiss (.*)\?$/, '¿Quieres despedir a $1?'],
 		[/^Really free (.*)\?$/, '¿Quieres liberar a $1?'],
 		[/^(.*) will permanently leave you and place his <br\/?>current equipment in the stash\.$/, '$1 te dejará de forma permanente y colocará <br/>su equipo actual en el alijo.'],
+		[/^(.*) will permanently leave the company\. Current equipment will be placed in the stash\.$/, '$1 dejará la compañía de forma permanente. Su equipo actual irá al alijo.'],
 		[/^Pay (<img[^>]*>)(\d+) Compensation$/, 'Paga $1$2 de compensación'],
 		[/^Pay (<img[^>]*>)(\d+) Reparations$/, 'Paga $1$2 por reparaciones'],
 		[/^Permanently delete the campaign (<span[^>]*>.*<\/span>)\?$/, '¿Eliminar definitivamente la campaña $1?']
@@ -441,7 +448,7 @@
 		'CampScreenWorkshopDialogModule', 'WorldObituaryScreen', 'WorldCampfireScreenMainDialogModule',
 		'WorldCampfireScreenHireDialogModule', 'WorldTownScreenBarberDialogModule', 'WorldTownScreenHireDialogModule',
 		'WorldTownScreenMainDialogModule', 'WorldTownScreenShopDialogModule', 'WorldTownScreenTaxidermistDialogModule',
-		'LoadCampaignMenuModule', 'SaveCampaignMenuModule'].forEach(function (_nombre)
+		'LoadCampaignMenuModule', 'SaveCampaignMenuModule', 'WorldRelationsScreen'].forEach(function (_nombre)
 	{
 		var clase = window[_nombre];
 		if (typeof clase !== 'function') return;
@@ -470,6 +477,61 @@
 				if (_nombre === 'showHunterPopupDialog') retoca(this.mPopupDialog, '.label', modosCaza);
 			});
 		});
+
+	// Legends 20: configuración de la recolección. Cada botón dice «<modo>: ON»
+	// u «OFF», y al pulsarlo su callback lo reescribe con data('ID'), que es el
+	// modo en inglés y lo que vuelve a Squirrel. Mientras se crea la ventana,
+	// createTextButton traduce lo pintado y envuelve el callback para volver a
+	// traducirlo después de cada clic; data('ID') no se toca. El título lo pone
+	// fijos («Configuration») y el de la del sanador llega de Squirrel.
+	var modosRecoleccion = { 'Foraging': 'Forrajeo', 'Hunting': 'Caza', 'Mining': 'Minería', 'Woodcutting': 'Tala' };
+	var estadoModo = function (_texto)
+	{
+		var m = /^(.*): (ON|OFF)$/.exec(_texto);
+		return m ? tr(modosRecoleccion, m[1]) + (m[2] === 'ON' ? ': sí' : ': no') : _texto;
+	};
+	if (typeof CampScreenCommanderDialogModule !== 'undefined'
+		&& typeof CampScreenCommanderDialogModule.prototype.showGathererPopupDialog === 'function')
+	{
+		var recoleccion = CampScreenCommanderDialogModule.prototype.showGathererPopupDialog;
+		CampScreenCommanderDialogModule.prototype.showGathererPopupDialog = function ()
+		{
+			var crea = $.fn.createTextButton;
+			$.fn.createTextButton = function (_texto, _callback)
+			{
+				var args = Array.prototype.slice.call(arguments);
+				args[0] = estadoModo(_texto);
+				if (typeof _callback === 'function')
+					args[1] = function (_boton)
+					{
+						var ret = _callback.apply(this, arguments);
+						try { var etiqueta = _boton.find('.label'); etiqueta.text(estadoModo(etiqueta.text())); } catch (e) {}
+						return ret;
+					};
+				return crea.apply(this, args);
+			};
+			try { return recoleccion.apply(this, arguments); }
+			finally { $.fn.createTextButton = crea; }
+		};
+	}
+
+	// Legends 20: los dos umbrales de automatización del inventario (clic
+	// derecho en marcar para reparar o para desguazar).
+	if (typeof CharacterScreenInventoryListModule !== 'undefined'
+		&& typeof CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup === 'function')
+	{
+		var umbral = CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup;
+		var umbrales = {
+			'Gold per 10 durability repaired': 'Coronas por cada 10 de durabilidad reparada',
+			'Gold per tool recovered': 'Coronas por herramienta recuperada'
+		};
+		CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup = function (_titulo)
+		{
+			var args = Array.prototype.slice.call(arguments);
+			args[0] = tr(umbrales, _titulo);
+			return umbral.apply(this, args);
+		};
+	}
 
 	// Tienda de fabricación: loadFromData enseña sus filtros solo si el título es
 	// "Crafting", y Squirrel lo manda traducido (legends.nut, queryLoad). El
@@ -550,7 +612,16 @@
 		'Stash Size Changed': 'Cambio de tamaño del inventario',
 		'Change Formation Name': 'Cambiar nombre de la formación',
 		'Stash': 'Alijo',
-		'Professions': 'Profesiones'
+		'Professions': 'Profesiones',
+		// Legends 20: ventana de ventajas conocidas, desbloqueo de profesión,
+		// ventanas de configuración del campamento, sanador y séquito.
+		'Perks and Professions': 'Ventajas y profesiones',
+		'Unlock Profession': 'Desbloquear profesión',
+		'Configuration': 'Configuración',
+		'Intensive Care': 'Cuidados intensivos',
+		'Intensive: On': 'Intensivos: sí',
+		'Intensive: Off': 'Intensivos: no',
+		'Purchase': 'Comprar'
 	};
 	['createTextButton', 'createTabTextButton', 'changeButtonText', 'createPopupDialog'].forEach(function (_nombre)
 	{

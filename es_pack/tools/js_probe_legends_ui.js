@@ -128,6 +128,14 @@ J.prototype.createTabTextButton = creaBoton;
 J.prototype.findButtonText = function () { return this.find('.label'); };
 J.prototype.changeButtonText = function (_t) { this.findButtonText().html(_t); return this; };
 J.prototype.click = function () { const cb = this.data('callback'); if (cb) cb(this); return this; };
+J.prototype.createPopupDialog = function (_titulo)
+{
+	const d = $('<div class="popup"/>');
+	d.append($('<div class="title"/>').html(_titulo));
+	d.addPopupDialogOkButton = () => d;
+	d.addPopupDialogContent = (_c) => { d.append(_c); return d; };
+	return d;
+};
 const dialogo = () =>
 {
 	const d = $('<div class="dialog"/>');
@@ -150,7 +158,8 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
 	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
 	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
-	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js'
+	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
+	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
@@ -216,6 +225,27 @@ console.log('=== campaña nueva: cabeceras de la lista de orígenes ===');
 	comprueba('a medida', titulos[3], 'A medida');
 	comprueba('aleatorios', titulos[4], 'Aleatorios');
 	comprueba('la de un submod no se toca', titulos[5], 'Submod Origins');
+}
+
+console.log('=== campamento: configuración de la recolección ===');
+{
+	const pulsados = [];
+	const m = nuevo('CampScreenCommanderDialogModule', {
+		notifyBackendPopupDialogIsVisible: () => {},
+		notifyBackendPopupButtonPressed: (_id, _f) => pulsados.push(_id + ' ' + _f)
+	});
+	m.showGathererPopupDialog({ Buttons: ['Foraging', 'Mining'], States: { Foraging: true, Mining: false } });
+	const dialogo = m.mPopupDialog;
+	const botones = dialogo.find('.button');
+	comprueba('título', dialogo.find('.title').html(), 'Configuración');
+	comprueba('forrajeo activado', botones.eq(0).find('.label').text(), 'Forrajeo: sí');
+	comprueba('minería desactivada', botones.eq(1).find('.label').text(), 'Minería: no');
+	botones.eq(1).click();
+	comprueba('tras pulsar: minería activada', botones.eq(1).find('.label').text(), 'Minería: sí');
+	comprueba('tras pulsar: el ID sigue en inglés', botones.eq(1).data('ID'), 'Mining');
+	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
+	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
+	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
 }
 
 console.log('FALLOS: ' + fallos);
