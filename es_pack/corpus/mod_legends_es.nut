@@ -95840,40 +95840,40 @@ local pairs = [
     // context: legend_cull_skill.create.m.Description
     {
         en = "A heavy axe to the back when your enemy's morale is broken and they're at their most vulnerable."
-        es = ""
+        es = "Un hachazo brutal en la espalda cuando la moral del enemigo se ha quebrado y está más vulnerable que nunca."
     }
     // context: legend_cull_skill.create.m.KilledString
     {
         en = "Culled"
-        es = ""
+        es = "Sacrificado"
     }
     // context: legend_cull_skill.getTooltip.ret.extend().text
     {
         // text = "[color=%positive%]20%[/color] extra damage done against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]30%[/color] against enemies that are [color=%status%]Fleeing[/color]"
         mode = "pattern"
         en = "[color=%positive%]20%[/color] extra damage done against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]30%[/color] against enemies that are [color=%status%]Fleeing[/color]"
-        es = ""
+        es = "Un [color=%positive%]20%[/color] de daño adicional contra los enemigos en estado [color=%status%]Vacilante[/color] o [color=%status%]Viniéndose abajo[/color], y un [color=%positive%]30%[/color] contra los que estén [color=%status%]Huyendo[/color]"
     }
     // context: legend_cull_skill.getTooltip.ret.extend().text
     {
         // text = "[color=%positive%]+10%[/color] of any damage ignores armor against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]20%[/color] against enemies that are [color=%status%]Fleeing[/color]"
         mode = "pattern"
         en = "[color=%positive%]+10%[/color] of any damage ignores armor against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]20%[/color] against enemies that are [color=%status%]Fleeing[/color]"
-        es = ""
+        es = "Un [color=%positive%]+10%[/color] de cualquier daño ignora la armadura contra los enemigos en estado [color=%status%]Vacilante[/color] o [color=%status%]Viniéndose abajo[/color], y un [color=%positive%]20%[/color] contra los que estén [color=%status%]Huyendo[/color]"
     }
     // context: legend_cull_skill.getTooltip.ret.extend().text
     {
         // text = "Has [color=%positive%]+10%[/color] chance to hit against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]20%[/color] against enemies that are [color=%status%]Fleeing[/color]"
         mode = "pattern"
         en = "Has [color=%positive%]+10%[/color] chance to hit against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]20%[/color] against enemies that are [color=%status%]Fleeing[/color]"
-        es = ""
+        es = "Tiene un [color=%positive%]+10%[/color] de probabilidad de impactar contra los enemigos en estado [color=%status%]Vacilante[/color] o [color=%status%]Viniéndose abajo[/color], y un [color=%positive%]20%[/color] contra los que estén [color=%status%]Huyendo[/color]"
     }
     // context: legend_cull_skill.getTooltip.ret.extend().text
     {
         // text = "Reduce the damage mitigated from block by [color=%negative%]50%[/color] against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]100%[/color] against enemies that are [color=%status%]Fleeing[/color]"
         mode = "pattern"
         en = "Reduce the damage mitigated from block by [color=%negative%]50%[/color] against enemies that are [color=%status%]Wavering[/color] or [color=%status%]Breaking[/color], and [color=%positive%]100%[/color] against enemies that are [color=%status%]Fleeing[/color]"
-        es = ""
+        es = "Reduce en un [color=%negative%]50%[/color] el daño que mitiga el Bloqueo de los enemigos en estado [color=%status%]Vacilante[/color] o [color=%status%]Viniéndose abajo[/color], y en un [color=%positive%]100%[/color] el de los que estén [color=%status%]Huyendo[/color]"
     }
     // FILE: scripts\skills\actives\legend_curseofyears_skill.nut
     // context: legend_curseofyears_skill.create.m.Description
@@ -95920,14 +95920,14 @@ local pairs = [
     // context: legend_debilitate_skill.create.m.Description
     {
         en = "Deliver a biting strike that leaves your opponent weakened."
-        es = ""
+        es = "Asesta un golpe incisivo que deja debilitado a tu oponente."
     }
     // context: legend_debilitate_skill.getTooltip.ret.push().text
     {
         // text = "Inflicts [color=%status%]Debilitated[/color] for 2 turns"
         mode = "pattern"
         en = "Inflicts [color=%status%]Debilitated[/color] for 2 turns"
-        es = ""
+        es = "Inflige [color=%status%]Debilitado[/color] durante 2 turnos"
     }
     // FILE: scripts\skills\actives\legend_demon_hound_bite_skill.nut
     // context: legend_demon_hound_bite_skill.create.m.KilledString
@@ -95987,7 +95987,7 @@ local pairs = [
     // context: legend_draining_touch_skill.getTooltip.text
     {
         en = "cannot exceed tbd."
-        es = ""
+        es = "no puede superar (por determinar)."
     }
     // FILE: scripts\skills\actives\legend_drink_beer_skill.nut
     // context: legend_drink_beer_skill.create.m.Description
@@ -96248,29 +96248,29 @@ local pairs = [
     {
         // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + ::Const.UI.getColorizedEntityName(target) + (rolled > chance ? " and fails" : " and succeeds") + " (Chance: " + chance + ", Rolled: " + rolled + ")");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_user)> uses <this.getName()> on <::Const.UI.getColorizedEntityName(target)> and fails (Chance: <chance>, Rolled: <rolled>)"
-        es = ""
+        en = "<user:str_tag> uses <skill:str> on <target:str_tag> and fails (Chance: <chance:int>, Rolled: <rolled:int>)"
+        es = "<user> usa <skill:t> sobre <target> y falla (Probabilidad: <chance>, Tirada: <rolled>)"
     }
     // context: legend_entice_skill.onUse.::Tactical.EventLog.logEx()
     {
         // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " uses " + this.getName() + " on " + ::Const.UI.getColorizedEntityName(target) + (rolled > chance ? " and fails" : " and succeeds") + " (Chance: " + chance + ", Rolled: " + rolled + ")");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_user)> uses <this.getName()> on <::Const.UI.getColorizedEntityName(target)> and succeeds (Chance: <chance>, Rolled: <rolled>)"
-        es = ""
+        en = "<user:str_tag> uses <skill:str> on <target:str_tag> and succeeds (Chance: <chance:int>, Rolled: <rolled:int>)"
+        es = "<user> usa <skill:t> sobre <target> y lo consigue (Probabilidad: <chance>, Tirada: <rolled>)"
     }
     // context: legend_entice_skill.onUse.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has nowhere to be pulled to");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(target)> has nowhere to be pulled to"
-        es = ""
+        en = "<target:str_tag> has nowhere to be pulled to"
+        es = "No hay sitio al que atraer a <target>"
     }
     // context: legend_entice_skill.onUse.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " cannot be moved");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(target)> cannot be moved"
-        es = ""
+        en = "<target:str_tag> cannot be moved"
+        es = "No se puede mover a <target>"
     }
     // en = "<user:str_tag> hooks in <entity:str_tag>"
     // en base_es
@@ -96284,14 +96284,14 @@ local pairs = [
     // context: legend_exsanguinate_skill.create.m.Description
     {
         en = "A strike that will punish a bleeding or poisoned opponent."
-        es = ""
+        es = "Un golpe que castigará a un oponente que sangre o esté envenenado."
     }
     // context: legend_exsanguinate_skill.getTooltip.ret.push().text
     {
         // text = "Instantly triggers every [color=%status%]Bleed[/color], [color=%status%]Graze[/color] or damaging [color=%status%]Poison[/color] upon hitting your target"
         mode = "pattern"
         en = "Instantly triggers every [color=%status%]Bleed[/color], [color=%status%]Graze[/color] or damaging [color=%status%]Poison[/color] upon hitting your target"
-        es = ""
+        es = "Al impactar en tu objetivo, activa al instante todos sus efectos de [color=%status%]Sangrado[/color], [color=%status%]Rozadura[/color] o [color=%status%]Veneno[/color] que causen daño"
     }
     // FILE: scripts\skills\actives\legend_falcon_skill.nut
     // context: legend_falcon_skill.create.m.Description
@@ -96315,19 +96315,19 @@ local pairs = [
     // context: legend_firefield_skill.getTooltip.ret.extend().text
     {
         en = "Sets the target tile and the [color=%positive%]6[/color] tiles around it ablaze, burning anyone inside twice for [color=%damage%]15[/color] - [color=%damage%]30[/color] damage each"
-        es = ""
+        es = "Prende fuego a la casilla objetivo y a las [color=%positive%]6[/color] casillas que la rodean, y quema dos veces a quien esté dentro, con [color=%damage%]15[/color] - [color=%damage%]30[/color] de daño cada vez"
     }
     // context: legend_firefield_skill.getTooltip.ret.extend().text
     {
         // text = "The fire burns for [color=%positive%]" + this.m.FireDuration + "[/color] rounds, burning anyone who ends their turn inside it again"
         mode = "pattern"
-        en = "The fire burns for [color=%positive%]<this.m.FireDuration>[/color] rounds, burning anyone who ends their turn inside it again"
-        es = ""
+        en = "The fire burns for [color=%positive%]<turns:int>[/color] rounds, burning anyone who ends their turn inside it again"
+        es = "El fuego arde durante [color=%positive%]<turns>[/color] rondas y vuelve a quemar a quien termine su turno dentro"
     }
     // context: legend_firefield_skill.getTooltip.ret.extend().text
     {
         en = "Burns allies as well as enemies"
-        es = ""
+        es = "Quema tanto a aliados como a enemigos"
     }
     // context: legend_firefield_skill.getTooltip.ret.extend().text
     {
@@ -96390,18 +96390,17 @@ local pairs = [
     // context: legend_flourish_skill.getTooltip.text
     {
         en = "[color=%positive%]+75%[/color] Fatigue cost of all attack skills"
-        es = ""
+        es = "[color=%positive%]+75%[/color] al coste de Fatiga de todas las habilidades de ataque"
     }
     // context: legend_flourish_skill.getTooltip.text
     {
         en = "[color=%positive%]+1[/color] Action Point cost of all attack skills"
-        es = ""
+        es = "[color=%positive%]+1[/color] al coste en Puntos de acción de todas las habilidades de ataque"
     }
     // context: legend_flourish_skill.getTooltip.text
-    // antes: en="Chance on each attack to ignore armor completely, the chance is [color=%positive%]50%[/color] of the Initiative difference between you and the target as long as you are faster" es="Cada ataque tiene una probabilidad de ignorar por completo la armadura igual al [color=%positive%]50%[/color] de la diferencia de Iniciativa entre tú y el objetivo, siempre que tu Iniciativa sea mayor"
     {
         en = "Chance on each attack equal to [color=%positive%]50%[/color] of the positive Initiative difference between you and the target to completely ignore the target's armor"
-        es = ""
+        es = "Cada ataque tiene una probabilidad de ignorar por completo la armadura del objetivo igual al [color=%positive%]50%[/color] de la diferencia positiva de Iniciativa entre tú y el objetivo"
     }
     // context: legend_flourish_skill.getTooltip.text
     {
@@ -96409,10 +96408,9 @@ local pairs = [
         es = "Cada ataque tiene una probabilidad de ignorar por completo la armadura igual al [color=%positive%]50%[/color] de la diferencia de Iniciativa entre tú y el objetivo, siempre que tu Iniciativa sea mayor"
     }
     // context: legend_flourish_skill.getTooltip.text
-    // antes: en="As long as you are faster than the target, any attack that inflicts at least [color=%positive%]1[/color] point of damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target" es="Mientras tu Iniciativa sea mayor que la del objetivo, cualquier ataque que inflija al menos [color=%positive%]1[/color] punto de daño a los Puntos de vida provoca una prueba de moral al oponente con una penalización igual al [color=%positive%]20%[/color] de la diferencia de Iniciativa entre tú y el objetivo"
     {
         en = "If your Initiative is higher than the target's, any attack that inflicts damage to Hitpoints triggers a morale check for the opponent with a penalty equal to [color=%negative%]20%[/color] of the Initiative difference between you and the target"
-        es = ""
+        es = "Si tu Iniciativa es mayor que la del objetivo, cualquier ataque que inflija daño a los Puntos de vida provoca una prueba de moral al oponente con una penalización igual al [color=%negative%]20%[/color] de la diferencia de Iniciativa entre tú y el objetivo"
     }
     // context: legend_flourish_skill.getTooltip.text
     {
@@ -96433,52 +96431,52 @@ local pairs = [
     // context: legend_flowing_slash_skill.create.m.Description
     {
         en = "A skillful slash that easily flows into another attack."
-        es = ""
+        es = "Un tajo diestro que enlaza con facilidad con otro ataque."
     }
     // context: legend_flowing_slash_skill.getTooltip.ret.push().text
     {
         en = "Has a [color=%positive%]%_chance%%[/color] chance to reroll a missed attack"
-        es = ""
+        es = "Tiene un [color=%positive%]%_chance%%[/color] de probabilidad de repetir la tirada de un ataque fallido"
     }
     // FILE: scripts\skills\actives\legend_full_draw_skill.nut
     // context: legend_full_draw_skill.create.m.Description
     {
         en = "Take full advantage of the draw weight of your bow to deliver a devastating and accurate shot. Will target a zone around the target and if the tile is empty it'll pick a random tile from those around it. Can not be used while engaged in melee."
-        es = ""
+        es = "Aprovecha al máximo la potencia de tensado de tu arco para lanzar un disparo devastador y preciso. Apunta a una zona alrededor del objetivo y, si la casilla está vacía, elige al azar una de las casillas que la rodean. No se puede utilizar mientras se está en combate cuerpo a cuerpo."
     }
     // context: legend_full_draw_skill.getTooltip.tooltip.push().text
     {
         en = "Aim at a tile and release an arrow with a delay"
-        es = ""
+        es = "Apunta a una casilla y suelta una flecha con retardo"
     }
     // context: legend_full_draw_skill.getTooltip.tooltip.push().text
     {
         en = "If the tile is empty, you will attack a random target from the surrounding tiles"
-        es = ""
+        es = "Si la casilla está vacía, atacarás a un objetivo al azar de las casillas circundantes"
     }
     // context: legend_full_draw_skill.getTooltip.tooltip.push().text
     {
         en = "Releases the shot on the following turn"
-        es = ""
+        es = "Suelta el disparo en el turno siguiente"
     }
     // context: legend_full_draw_skill.getTooltip.tooltip.push().text
     {
         // text = (!::Tactical.isActive() || actor.isAbleToWait()) ? "Releases the shot at the end of the current round of combat": "Releases the shot at the beginning of your next turn",
         en = "Releases the shot at the end of the current round of combat"
-        es = ""
+        es = "Suelta el disparo al final de la ronda de combate actual"
     }
     // context: legend_full_draw_skill.getTooltip.tooltip.push().text
     {
         // text = (!::Tactical.isActive() || actor.isAbleToWait()) ? "Releases the shot at the end of the current round of combat": "Releases the shot at the beginning of your next turn",
         en = "Releases the shot at the beginning of your next turn"
-        es = ""
+        es = "Suelta el disparo al comienzo de tu siguiente turno"
     }
     // context: legend_full_draw_skill.onUse.::Tactical.EventLog.logEx()
     {
         // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_user) + " draws the bow to it's maximum and prepares a shot");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_user)> draws the bow to it's maximum and prepares a shot"
-        es = ""
+        en = "<user:str_tag> draws the bow to it's maximum and prepares a shot"
+        es = "<user> tensa el arco al máximo y prepara un disparo"
     }
     // FILE: scripts\skills\actives\legend_grapple_skill.nut
     // context: legend_grapple_skill.create.m.Description
@@ -96533,22 +96531,22 @@ local pairs = [
     // context: legend_gut_skill.create.m.Description
     {
         en = "A series of thrusts to the body made in quick succession meant to gut them like a fish. Depending on how many injuries the opponent has suffered the attacks will increase."
-        es = ""
+        es = "Una serie de estocadas al cuerpo en rápida sucesión, pensadas para destripar al enemigo como a un pez. Los ataques aumentan según cuántas heridas haya sufrido el oponente."
     }
     // context: legend_gut_skill.create.m.KilledString
     {
         en = "Spilled their guts"
-        es = ""
+        es = "Destripado"
     }
     // context: legend_gut_skill.getTooltip.ret.extend().text
     {
         en = "Always hits the body"
-        es = ""
+        es = "Siempre golpea el cuerpo"
     }
     // context: legend_gut_skill.getTooltip.ret.extend().text
     {
         en = "Perform an additional attack for every injury on the target"
-        es = ""
+        es = "Realiza un ataque adicional por cada herida del objetivo"
     }
     // FILE: scripts\skills\actives\legend_haftstrike_skill.nut
     // context: legend_haftstrike_skill.create.m.Description
@@ -96582,13 +96580,12 @@ local pairs = [
     // context: legend_harvest_skill.create.m.Description
     {
         en = "A seemingly weak attack meant to finish off a wounded enemy."
-        es = ""
+        es = "Un ataque en apariencia débil, pensado para rematar a un enemigo herido."
     }
     // context: legend_harvest_skill.getTooltip.ret.push().text
-    // antes: en="Inflicts [color=%damage%]20%[/color] more damage against bleeding enemies" es="Inflige un [color=%damage%]20%[/color] más de daño contra enemigos que sangran"
     {
         en = "Inflicts [color=%damage%]20%[/color] more damage for each injury on the target"
-        es = ""
+        es = "Inflige un [color=%damage%]20%[/color] más de daño por cada herida del objetivo"
     }
     // context: legend_harvest_skill.getTooltip.ret.push().text
     {
@@ -96598,7 +96595,7 @@ local pairs = [
     // context: legend_harvest_skill.getTooltip.ret.push().text
     {
         en = "Killing your target will grant [color=%positive%]6[/color] Action Points"
-        es = ""
+        es = "Matar a tu objetivo te otorga [color=%positive%]6[/color] Puntos de acción"
     }
     // context: legend_harvest_skill.create.m.Description
     {
@@ -96631,7 +96628,7 @@ local pairs = [
     // context: legend_hew_skill.getTooltip.tooltip.push().text
     {
         en = "Hits both head and body"
-        es = ""
+        es = "Golpea a la vez la cabeza y el cuerpo"
     }
     // context: legend_hew_skill.getTooltip.tooltip.push().text
     {
@@ -96716,12 +96713,12 @@ local pairs = [
     // context: legend_improvised_strike_skill.getTooltip.ret.extend().text
     {
         en = "Inflicts [color=%damage%]%_fatigue%[/color] extra fatigue"
-        es = ""
+        es = "Inflige [color=%damage%]%_fatigue%[/color] de fatiga adicional"
     }
     // context: legend_improvised_strike_skill.getTooltip.ret.extend().text
     {
         en = "Has a [color=%positive%]%_chance%%[/color] chance to [color=%effect%]Daze[/color] or [color=%effect%]Stagger[/color] on a hit and [color=%effect%]Stun[/color] on a hit to the head"
-        es = ""
+        es = "Tiene un [color=%positive%]%_chance%%[/color] de probabilidad de [color=%effect%]atontar[/color] o [color=%effect%]hacer tambalear[/color] al impactar, y de [color=%effect%]aturdir[/color] al impactar en la cabeza"
     }
     // FILE: scripts\skills\actives\legend_incoming_skill.nut
     // context: legend_incoming_skill.create.m.Description
@@ -96756,8 +96753,8 @@ local pairs = [
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " is infatuated");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(target)> is infatuated"
-        es = ""
+        en = "<target:str_tag> is infatuated"
+        es = "<target> queda enamorado"
     }
     // FILE: scripts\skills\actives\legend_inspire_skill.nut
     // context: legend_inspire_skill.create.m.Description
@@ -96789,10 +96786,9 @@ local pairs = [
         es = "Patea a un objetivo para hacerle perder el equilibrio. El golpe inflige Fatiga adicional, deja al objetivo Tambaleante y además puede dejarlo Atontado. Muro de escudos, Muro de lanzas, Devolver el favor y Contraataque se cancelan en un objetivo alcanzado con éxito."
     }
     // context: legend_kick_skill.getTooltip.ret.extend().text
-    // antes: en="Has a [color=%positive%]%_dazeChance%[/color] chance to daze on a hit" es="Tiene un [color=%positive%]%_dazeChance%[/color] de probabilidad de atontar al impactar"
     {
         en = "Has a [color=%positive%]%_dazeChance%[/color] chance to Daze on a hit"
-        es = ""
+        es = "Tiene un [color=%positive%]%_dazeChance%[/color] de probabilidad de Atontar al impactar"
     }
     // context: legend_kick_skill.getTooltip.ret.extend().text
     {
@@ -96800,10 +96796,9 @@ local pairs = [
         es = "Tiene un [color=%positive%]%_dazeChance%[/color] de probabilidad de atontar al impactar"
     }
     // context: legend_kick_skill.getTooltip.ret.extend().text
-    // antes: en="Inflicts [color=%damage%]%_fatigueDamage%[/color] fatigue on hit" es="Inflige [color=%damage%]%_fatigueDamage%[/color] de Fatiga al impactar"
     {
         en = "Inflicts [color=%damage%]%_fatigueDamage%[/color] Fatigue on hit"
-        es = ""
+        es = "Inflige [color=%damage%]%_fatigueDamage%[/color] de Fatiga al impactar"
     }
     // context: legend_kick_skill.getTooltip.ret.extend().text
     {
@@ -96894,19 +96889,19 @@ local pairs = [
     // context: legend_leap_skill.create.m.Description
     {
         en = "Jump over distance or obstacles and unsuspecting enemies to gain tactical advantage."
-        es = ""
+        es = "Salta distancias u obstáculos, y por encima de enemigos desprevenidos, para obtener ventaja táctica."
     }
     // context: legend_leap_skill.getTooltip.ret.push().text
     {
         en = "[color=%negative%]Cannot be used while rooted[/color]"
-        es = ""
+        es = "[color=%negative%]No se puede utilizar estando Enraizado[/color]"
     }
     // context: legend_leap_skill.getTooltip.ret.push().text
     {
         // text = "Fatigue cost increased by [color=%negative%]" + extraFatigueCost + "[/color] due to equipped armor's weight"
         mode = "pattern"
-        en = "Fatigue cost increased by [color=%negative%]<extraFatigueCost>[/color] due to equipped armor's weight"
-        es = ""
+        en = "Fatigue cost increased by [color=%negative%]<extra:int>[/color] due to equipped armor's weight"
+        es = "El coste de Fatiga aumenta en [color=%negative%]<extra>[/color] por el peso de la armadura equipada"
     }
     // context: legend_leap_skill.create.m.Description
     {
@@ -96958,7 +96953,7 @@ local pairs = [
     // context: legend_magic_missile_skill.create.m.Description
     {
         en = "A small force bolt made of solid magic, shot straight at your foe."
-        es = ""
+        es = "Un pequeño proyectil de fuerza hecho de magia sólida, disparado directamente contra tu enemigo."
     }
     // en = "Shot"
     // en base_es
@@ -96966,8 +96961,8 @@ local pairs = [
     {
         // text = "Chance to hit is based on Ranged Skill, and damage is increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]" + this.m.DamageInitiativeCutoff + "[/color]"
         mode = "pattern"
-        en = "Chance to hit is based on Ranged Skill, and damage is increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]<this.m.DamageInitiativeCutoff>[/color]"
-        es = ""
+        en = "Chance to hit is based on Ranged Skill, and damage is increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]<cutoff:int>[/color]"
+        es = "La probabilidad de impactar depende de la Habilidad a distancia, y el daño aumenta en [color=%positive%]1[/color] por cada punto de Iniciativa por encima de [color=%positive%]<cutoff>[/color]"
     }
     // context: legend_magic_missile_skill.create.m.Description
     {
@@ -97000,7 +96995,7 @@ local pairs = [
     // context: legend_mark_target_skill.getTooltip.ret.extend().text
     {
         en = "Can be used on any enemy this character can see"
-        es = ""
+        es = "Se puede usar sobre cualquier enemigo que este personaje pueda ver"
     }
     // context: legend_mark_target_skill.getTooltip.ret.extend().text
     {
@@ -97020,12 +97015,12 @@ local pairs = [
     // context: legend_mark_target_skill.getTooltip.ret.push().text
     {
         en = "Has [color=%positive%]%_uses%[/color] remaining uses this turn"
-        es = ""
+        es = "Le quedan [color=%positive%]%_uses%[/color] usos este turno"
     }
     // context: legend_mark_target_skill.getTooltip.ret.push().text
     {
         en = "Has [color=%positive%]%_uses%[/color] per turn in combat"
-        es = ""
+        es = "Tiene [color=%positive%]%_uses%[/color] usos por turno en combate"
     }
     // context: legend_mark_target_skill.onUse.::Tactical.EventLog.log()
     {
@@ -97036,10 +97031,9 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\legend_martial_march_skill.nut
     // context: legend_martial_march_skill.create.m.Description
-    // antes: en="A good marching melody uplifts the company, granting them temporary AP. Targets can only be inspired once per turn." es="Una buena melodía de marcha levanta el ánimo de la compañía y le otorga PA temporales. Cada objetivo solo puede inspirarse una vez por turno."
     {
         en = "A good marching melody uplifts the company, granting them temporary AP. Targets can only be inspired once per turn, but the second application will attempt to rally them."
-        es = ""
+        es = "Una buena melodía de marcha levanta el ánimo de la compañía y le otorga PA temporales. Cada objetivo solo puede inspirarse una vez por turno, pero la segunda aplicación intentará reagruparlo."
     }
     // context: legend_martial_march_skill.create.m.Description
     {
@@ -97054,7 +97048,7 @@ local pairs = [
     // context: legend_martial_march_skill.getTooltip.ret.text
     {
         en = "The second time this skill is applied it triggers a morale check to rally allies, with a bonus to Resolve of [color=%positive%]+%_bravery%[/color] based on this character's Resolve"
-        es = ""
+        es = "La segunda vez que se aplica esta habilidad, activa una prueba de moral para reagrupar a los aliados, con una bonificación a la Resolución de [color=%positive%]+%_bravery%[/color] basada en la Resolución de este personaje"
     }
     // FILE: scripts\skills\actives\legend_miasma_skill.nut
     // context: legend_miasma_skill.create.m.Description
@@ -97093,7 +97087,7 @@ local pairs = [
     // context: legend_ninetails_disarm_skill.getTooltip.ret.push().text
     {
         en = "Has [color=%negative%]%_chanceHit%%[/color] chance to hit"
-        es = ""
+        es = "Tiene un [color=%negative%]%_chanceHit%%[/color] de probabilidad de impactar"
     }
     // context: legend_ninetails_disarm_skill.getTooltip.ret.push().text
     {
@@ -97198,18 +97192,18 @@ local pairs = [
     // context: legend_piercing_javelin_skill.::inherit().create.m.Description
     {
         en = "A throw with so much force that it passes straight through the target to whoever is behind them."
-        es = ""
+        es = "Un lanzamiento con tanta fuerza que atraviesa al objetivo de lado a lado y alcanza a quien esté detrás."
     }
     // context: legend_piercing_javelin_skill.::inherit().getTooltip.ret.insert().text
     {
         en = "If the javelin hits its target, it will continue through and damage any target behind, dealing 75% damage."
-        es = ""
+        es = "Si la jabalina impacta en su objetivo, lo atravesará y dañará a cualquier objetivo que haya detrás, con un 75% del daño."
     }
     // FILE: scripts\skills\actives\legend_possess_undead_skill.nut
     // context: legend_possess_undead_skill.create.m.Description
     {
         en = "Enter the mind of a thrall and lend it your power for one turn."
-        es = ""
+        es = "Entra en la mente de un siervo y préstale tu poder durante un turno."
     }
     // FILE: scripts\skills\actives\legend_prayer_of_faith_skill.nut
     // context: legend_prayer_of_faith_skill.create.m.Description
@@ -97285,10 +97279,9 @@ local pairs = [
         es = "Prepara una mezcla de olores tan fétida y nociva que obligas a tu objetivo a retroceder solo para poder respirar. Los objetivos alcanzados reciben Fatiga y pueden sufrir daño si son empujados varios niveles de altura hacia abajo. Muro de escudos, Muro de lanzas y Contraataque se cancelan en un objetivo que sea repelido con éxito. Un objetivo enraizado no puede ser repelido. Usa la Habilidad a distancia."
     }
     // context: legend_revolt_skill.getTooltip.ret.push().text
-    // antes: en="Has [color=%negative%]-15%[/color] chance to hit targets directly adjacent, unless specialised in staves" es="Tiene un [color=%negative%]-15%[/color] de probabilidad de acertar a objetivos directamente adyacentes, salvo con especialización en bastones"
     {
         en = "Has [color=%negative%]-15%[/color] chance to hit targets directly adjacent, unless specialized in staves"
-        es = ""
+        es = "Tiene un [color=%negative%]-15%[/color] de probabilidad de acertar a objetivos directamente adyacentes, salvo con especialización en bastones"
     }
     // context: legend_revolt_skill.getTooltip.ret.push().text
     {
@@ -97303,8 +97296,8 @@ local pairs = [
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " has nowhere to be knocked back to");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(target)> has nowhere to be knocked back to"
-        es = ""
+        en = "<target:str_tag> has nowhere to be knocked back to"
+        es = "No hay sitio al que hacer retroceder a <target>"
     }
     // en = "<user:str_tag> has knocked back <target:str_tag>"
     // en base_es
@@ -97324,10 +97317,9 @@ local pairs = [
     // en base_es
     // FILE: scripts\skills\actives\legend_rust_skill.nut
     // context: legend_rust_skill.create.m.Description
-    // antes: en="Tarnish leather and metal with rapid age, thereby undermining the solidity of the armor worn by your target. Damaged done is based off current initiative.\nHitchcance is determined by Ranged Skill." es="Desgasta el cuero y el metal con un envejecimiento acelerado, debilitando así la solidez de la armadura que lleva tu objetivo. El daño infligido depende de la Iniciativa actual.\nLa probabilidad de acierto depende de la Habilidad a distancia."
     {
         en = "Tarnish leather and metal with rapid age, thereby undermining the solidity of the armor worn by your target. Damaged done is based off current initiative.\nHitchance is determined by Ranged Skill."
-        es = ""
+        es = "Desgasta el cuero y el metal con un envejecimiento acelerado, debilitando así la solidez de la armadura que lleva tu objetivo. El daño infligido depende de la Iniciativa actual.\nLa probabilidad de impactar depende de la Habilidad a distancia."
     }
     // context: legend_rust_skill.create.m.Description
     {
@@ -97343,10 +97335,9 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\legend_safeguard_skill.nut
     // context: legend_safeguard_skill.create.m.Description
-    // antes: en="Use your shield to protect an ally, leaving yourself exposed." es="Usa tu escudo para proteger a un aliado, dejándote al descubierto."
     {
         en = "Use your shield to protect an ally, leaving yourself exposed"
-        es = ""
+        es = "Usa tu escudo para proteger a un aliado, dejándote al descubierto"
     }
     // context: legend_safeguard_skill.create.m.Description
     {
@@ -97356,13 +97347,12 @@ local pairs = [
     // context: legend_safeguard_skill.getTooltip.ret.push().text
     {
         en = "Applies [color=%effect%]Safeguard[/color] to someone, increasing their Block by [color=%positive%]%_block%[/color]"
-        es = ""
+        es = "Aplica [color=%effect%]Salvaguardia[/color] a alguien y aumenta su Bloqueo en [color=%positive%]%_block%[/color]"
     }
     // context: legend_safeguard_skill.getTooltip.ret.push().text
-    // antes: en="Reduces your own defenses by [color=%negative%]-10[/color]" es="Reduce tus propias defensas en [color=%negative%]-10[/color]"
     {
         en = "Reduces your own Block to [color=%negative%]0[/color]"
-        es = ""
+        es = "Reduce tu propio Bloqueo a [color=%negative%]0[/color]"
     }
     // context: legend_safeguard_skill.getTooltip.ret.push().text
     {
@@ -97435,7 +97425,7 @@ local pairs = [
     // context: legend_skin_ghoul_claws_skill.create.m.Description
     {
         en = "Tear into flesh across multiple opponents and leave them bleeding with very long, sharp claws."
-        es = ""
+        es = "Desgarra la carne de varios oponentes con unas garras muy largas y afiladas, y déjalos sangrando."
     }
     // FILE: scripts\skills\actives\legend_skin_ghoul_swallow_whole_skill.nut
     // en = "<user:str_tag> devours <entity:str_tag>"
@@ -97460,7 +97450,7 @@ local pairs = [
     // context: legend_slumber_skill.create.m.Description
     {
         en = "Use soothing vapours to lull an enemy to sleep."
-        es = ""
+        es = "Usa vapores sedantes para sumir a un enemigo en el sueño."
     }
     // context: legend_slumber_skill.create.m.KilledString
     {
@@ -97475,46 +97465,46 @@ local pairs = [
     // context: legend_slumber_skill.getTooltip.ret.push().text
     {
         en = "Hit chance based on the difference of Resolve between the user and the target."
-        es = ""
+        es = "Probabilidad de impactar basada en la diferencia de Resolución entre el usuario y el objetivo."
     }
     // context: legend_slumber_skill.onDelayedEffect.logString
     {
         // local logString = ::Const.UI.getColorizedEntityName(_user) + " tries to put " + ::Const.UI.getColorizedEntityName(target) + " to sleep (Chance: " + chance + ", Rolled: " + roll + ")\n";
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_user)> tries to put <::Const.UI.getColorizedEntityName(target)> to sleep (Chance: <chance>, Rolled: <roll>)\n"
-        es = ""
+        en = "<user:str_tag> tries to put <target:str_tag> to sleep (Chance: <chance:int>, Rolled: <roll:int>)\n"
+        es = "<user> intenta dormir a <target> (Probabilidad: <chance>, Tirada: <roll>)\n"
     }
     // context: legend_slumber_skill.onDelayedEffect.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(logString + ::Const.UI.getColorizedEntityName(target) + " falls into a magical sleep.");
         mode = "pattern"
-        en = "<logString + ::Const.UI.getColorizedEntityName(target)> falls into a magical sleep."
-        es = ""
+        en = "<user:str_tag> tries to put <target:str_tag> to sleep (Chance: <chance:int>, Rolled: <roll:int>)\n<target2:str_tag> falls into a magical sleep."
+        es = "<user> intenta dormir a <target> (Probabilidad: <chance>, Tirada: <roll>)\n<target2> cae en un sueño mágico."
     }
     // context: legend_slumber_skill.onDelayedEffect.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(logString + ::Const.UI.getColorizedEntityName(target) + " resists the urge to fall asleep.");
         mode = "pattern"
-        en = "<logString + ::Const.UI.getColorizedEntityName(target)> resists the urge to fall asleep."
-        es = ""
+        en = "<user:str_tag> tries to put <target:str_tag> to sleep (Chance: <chance:int>, Rolled: <roll:int>)\n<target2:str_tag> resists the urge to fall asleep."
+        es = "<user> intenta dormir a <target> (Probabilidad: <chance>, Tirada: <roll>)\n<target2> resiste el impulso de dormirse."
     }
     // FILE: scripts\skills\actives\legend_song_of_life_skill.nut
     // context: legend_song_of_life_skill.create.m.Description
     {
         en = "Sing a Song of Life, restoring the health of all allies within 8 tiles. Must be holding a musical instrument to use."
-        es = ""
+        es = "Entona una Canción de vida que restaura la salud de todos los aliados en un radio de 8 casillas. Hay que empuñar un instrumento musical para usarla."
     }
     // context: legend_song_of_life_skill.getTooltip.ret.text
     {
         // text = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]",
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]"
-        es = ""
+        es = "Restaura [color=%positive%]%_bonus%[/color] Puntos de vida a los aliados en un radio de 8 casillas y [color=%positive%]%_bonusHalf%[/color] a los aliados que ya hayan recibido el efecto de [color=%skill%]Canción de guerra[/color]"
     }
     // context: legend_song_of_life_skill.getTooltip.ret.push().text
     {
         en = "[color=%negative%]Can only be used while holding a Musical Instrument[/color]"
-        es = ""
+        es = "[color=%negative%]Solo se puede usar empuñando un instrumento musical[/color]"
     }
     // FILE: scripts\skills\actives\legend_spawn_skill.nut
     // context: legend_spawn_skill.getCostString
@@ -97590,12 +97580,12 @@ local pairs = [
     // context: legend_strafing_run_skill.create.m.Description
     {
         en = "Quickly reposition and fire if your crossbow is loaded."
-        es = ""
+        es = "Cambia de posición rápidamente y dispara si tu ballesta está cargada."
     }
     // context: legend_strafing_run_skill.getTooltip.tooltip.push().text
     {
         en = "After moving, fires at a target in range of [color=%positive%]4[/color] tiles"
-        es = ""
+        es = "Tras moverse, dispara a un objetivo a [color=%positive%]4[/color] casillas o menos"
     }
     // context: legend_strafing_run_skill.getTooltip.tooltip.push().text
     {
@@ -97625,7 +97615,7 @@ local pairs = [
     // context: legend_stupefy_skill.create.m.Description
     {
         en = "Assault the senses of your target with a conjured flurry of colorful sparks, whirs, and pops. Such an astonishing display is sure to leave anyone too bewildered to fight effectively."
-        es = ""
+        es = "Asalta los sentidos de tu objetivo con una lluvia conjurada de chispas de colores, zumbidos y chasquidos. Semejante espectáculo dejará a cualquiera demasiado perplejo para luchar con eficacia."
     }
     // en = "Dazed"
     // en base_es
@@ -97654,10 +97644,9 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\legend_summon_storm_skill.nut
     // context: legend_summon_storm_skill.create.m.Description
-    // antes: en="Summons rain to the battlefield. Anyone caught in the rain will have their vision reduced by 1 and their ranged skill and ranged defense reduces by 10%. If cast when you are already wet, it will be like drinking a lionheart potion." es="Invoca la lluvia sobre el campo de batalla. Quien quede bajo la lluvia verá reducida su visión en [color=#8f1e1e]1[/color] y su Habilidad a distancia y su Defensa a distancia en un [color=#8f1e1e]10%[/color]. Si lo lanzas cuando la lluvia ya te ha calado, será como beber una Poción Corazón de León."
     {
         en = "Summons rain to the battlefield. Anyone caught in the rain will have their vision and ranged skill reduced by 1 and 10% respectively and their ranged defense increased by 10%. If cast when you are already wet, it will be like drinking a lionheart potion."
-        es = ""
+        es = "Invoca la lluvia sobre el campo de batalla. Quien quede bajo la lluvia verá reducidas su visión y su Habilidad a distancia en 1 y en un 10%, respectivamente, y aumentada su Defensa a distancia en un 10%. Si lo lanzas cuando la lluvia ya te ha calado, será como beber una Poción Corazón de León."
     }
     // context: legend_summon_storm_skill.create.m.Description
     {
@@ -97701,12 +97690,12 @@ local pairs = [
     // context: legend_throw_backup_axe_skill.getTooltip.tooltip.push().text
     {
         en = "Has [color=%positive%]%_ammo%[/color] backup axes left"
-        es = ""
+        es = "Le quedan [color=%positive%]%_ammo%[/color] hachas de reserva"
     }
     // context: legend_throw_backup_axe_skill.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]No backup axes left[/color]"
-        es = ""
+        es = "[color=%negative%]Sin hachas de reserva[/color]"
     }
     // FILE: scripts\skills\actives\legend_throw_backup_spear_skill.nut
     // context: legend_throw_backup_spear_skill.create.m.Description
@@ -97778,7 +97767,7 @@ local pairs = [
     // context: legend_vala_chant_disharmony_skill.getTooltip.tooltip.push().text
     {
         en = "Until the start of her next turn, enemies within 4 tiles of the Vala will receive a reduction to Initiative. The strength of the Chant decreases with distance"
-        es = ""
+        es = "Hasta el inicio de su siguiente turno, los enemigos a 4 casillas o menos de la Vala sufrirán una reducción de Iniciativa. La fuerza del Canto disminuye con la distancia"
     }
     // context: legend_vala_chant_disharmony_skill.getTooltip.tooltip.push().text
     {
@@ -97788,7 +97777,7 @@ local pairs = [
     // context: legend_vala_chant_disharmony_skill.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]Vala is currently chanting[/color]"
-        es = ""
+        es = "[color=%negative%]La Vala ya está cantando[/color]"
     }
     // FILE: scripts\skills\actives\legend_vala_chant_fury_skill.nut
     // context: legend_vala_chant_fury_skill.create.m.Description
@@ -97799,7 +97788,7 @@ local pairs = [
     // context: legend_vala_chant_fury_skill.getTooltip.tooltip.push().text
     {
         en = "Until the start of her next turn all allies within 4 tiles of the Vala receive a bonus to Damage and a chance to retaliate against melee attackers. The strength of the Chant decreases with distance"
-        es = ""
+        es = "Hasta el inicio de su siguiente turno, todos los aliados a 4 casillas o menos de la Vala reciben una bonificación al daño y una probabilidad de contraatacar a quienes los ataquen cuerpo a cuerpo. La fuerza del Canto disminuye con la distancia"
     }
     // FILE: scripts\skills\actives\legend_vala_chant_heightened_senses_skill.nut
     // context: legend_vala_chant_heightened_senses_skill.create.m.Description
@@ -97810,7 +97799,7 @@ local pairs = [
     // context: legend_vala_chant_heightened_senses_skill.getTooltip.tooltip.push().text
     {
         en = "Until the start of her next turn all allies within 4 tiles of the Vala receive a bonus to Melee and Ranged Defense. The strength of the Chant decreases with distance"
-        es = ""
+        es = "Hasta el inicio de su siguiente turno, todos los aliados a 4 casillas o menos de la Vala reciben una bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia. La fuerza del Canto disminuye con la distancia"
     }
     // FILE: scripts\skills\actives\legend_violent_decomposition_skill.nut
     // context: legend_violent_decomposition_skill.getDescription
@@ -97852,30 +97841,30 @@ local pairs = [
     // context: legend_volley_skill.getTooltip.ret.extend().text
     {
         en = "Increases damage by [color=%negative%]%_initiativeDamage%[/color] of the Initiative difference between you and the target"
-        es = ""
+        es = "Aumenta el daño en un [color=%negative%]%_initiativeDamage%[/color] de la diferencia de Iniciativa entre tú y el objetivo"
     }
     // context: legend_volley_skill.getTooltip.ret.extend().text
     {
         en = "The penalty to hitchance when shooting at a target you have no clear line of fire to is increased by [color=%positive%]50%[/color]"
-        es = ""
+        es = "La penalización a la probabilidad de impactar al disparar a un objetivo sin línea de tiro despejada aumenta en un [color=%positive%]50%[/color]"
     }
     // FILE: scripts\skills\actives\legend_war_chant_skill.nut
     // context: legend_war_chant_skill.create.m.Description
     {
         en = "Push allies on with your music, lowering the fatigue of all allies within 8 tiles. Must be holding a musical instrument to use."
-        es = ""
+        es = "Empuja a tus aliados a seguir adelante con tu música y reduce la fatiga de todos los aliados en un radio de 8 casillas. Hay que empuñar un instrumento musical para usarla."
     }
     // context: legend_war_chant_skill.getTooltip.ret.text
     {
         en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles"
-        es = ""
+        es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas"
     }
     // context: legend_war_chant_skill.getTooltip.ret.text
     {
         // text = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]",
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]"
-        es = ""
+        es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas que ya hayan recibido el efecto de [color=%skill%]Canto de guerra[/color]"
     }
     // FILE: scripts\skills\actives\legend_warfork_disarm_skill.nut
     // context: legend_warfork_disarm_skill.create.m.Description
@@ -97902,7 +97891,7 @@ local pairs = [
     // context: legend_whip_debilitate_skill.create.m.Description
     {
         en = "Crack your whip to deliver a biting strike that leaves your opponent weakened."
-        es = ""
+        es = "Haz restallar tu látigo para asestar un golpe incisivo que deja debilitado a tu oponente."
     }
     // FILE: scripts\skills\actives\legend_wind_up_skill.nut
     // context: legend_wind_up_skill.create.m.Description
@@ -97960,17 +97949,17 @@ local pairs = [
     // context: legend_arbalester_background.create.m.GoodEnding
     {
         en = "A supporter of your cause from the start, %name%, has joined you in retirement, leaving the company not long after you did. Though %they% was a lowly peasant, %they% proved %themselves% in battle after battle and slowly became as trusted and valued a friend as one can find in a mercenary company."
-        es = ""
+        es = "Partidari%o% de tu causa desde el principio, %name% te ha acompañado en el retiro y dejó la compañía poco después que tú. Aunque era %un% humilde campesin%o%, demostró su valía batalla tras batalla y poco a poco se convirtió en una amistad tan fiel y apreciada como la que más en una compañía de mercenarios."
     }
     // context: legend_arbalester_background.create.m.BadEnding
     {
         en = "Supporting you from the start, %name% was as loyal as %they% was talented. %They% stayed with the company for a time before eventually leaving to forge out a path for %themselves%. The other day, you received a letter from the mercenary stating that %they% had started %their% own company and was in dire need of help. Unfortunately, the message was dated to nearly a full year ago. When you investigated the existence of %their% company, you learned that it had been completely annihilated in a battle between nobles."
-        es = ""
+        es = "%name%, que te apoyó desde el principio, tenía tanta lealtad como talento. Permaneció en la compañía un tiempo antes de acabar marchándose para abrirse su propio camino. Hace unos días recibiste una carta suya en la que decía que había fundado su propia compañía y que necesitaba ayuda con urgencia. Por desgracia, el mensaje estaba fechado casi un año atrás. Cuando averiguaste qué había sido de su compañía, supiste que había sido aniquilada por completo en una batalla entre nobles."
     }
     // context: legend_arbalester_background.onBuildDescription
     {
         en = "%name% is one of the more talented marksmen you've encountered in your travels. {After %they% saved your life with an arrow shot straight into the heart of a would-be assassin, you hired the %person% on the spot. | Learning of the %person% was easy - you just had to find the winner of a local shooting competition. | %They% once won an archery contest that had over a hundred participants from all the lands. | It is said that %they% can split an arrow - mid-flight. | You found the %person% on a farm where, obviously, you thought %their% shooting talents were going to waste. | A poacher, a bowyer, an archer, the %person%'s skills have gotten plenty of use. You suspect %they% readily accepted your offer for mercenary work just to say '%they're% done it all'. | You once saw %them% shoot the moon, but that may have been some sort of trick. | A clever bowman, %they% once loosed two arrows simultaneously to kill a charging set of brigands.} While %they% has a fondness for killing from afar, %name%'s no slouch in close-quarters combat."
-        es = ""
+        es = "En tus viajes has conocido a poca gente con tanto talento para el tiro como %name%. {Después de que te salvara la vida clavándole una flecha en pleno corazón a un aspirante a asesino, %lo% contrataste en el acto. | Dar con %ese% %hombre% fue fácil: solo tuviste que buscar a quien había ganado un concurso de tiro local. | Una vez ganó un concurso de tiro con arco con más de cien participantes de todas las tierras. | Se dice que puede partir una flecha en pleno vuelo. | Encontraste a %ese% %hombre% en una granja donde, evidentemente, pensaste que su talento para el tiro se estaba desperdiciando. | Cazar furtivamente, fabricar arcos, tirar con arco: las habilidades de %ese% %hombre% han tenido mucho uso. Sospechas que aceptó de buen grado tu oferta de trabajo como mercenari%o% solo para poder decir que 'lo ha hecho todo'. | Una vez %lo% viste dispararle a la luna, pero puede que fuera algún tipo de truco. | Arquer%o% astut%o%, una vez soltó dos flechas a la vez para matar a un grupo de bandidos que cargaba contra %el%.} Aunque le gusta matar desde lejos, %name% no se queda atrás en el combate cuerpo a cuerpo."
     }
     // FILE: scripts\skills\backgrounds\legend_battle_sister_background.nut
     // context: legend_battle_sister_background.create.m.BackgroundDescription
@@ -97992,7 +97981,7 @@ local pairs = [
     // context: legend_belly_dancer_background.create.m.BackgroundDescription
     {
         en = "The bellydancer is a slave, seductive and knowledgeable."
-        es = ""
+        es = "La bailarina del vientre es una esclava, seductora y erudita."
     }
     // context: legend_belly_dancer_background.create.m.GoodEnding
     {
@@ -98012,17 +98001,17 @@ local pairs = [
     // context: legend_belly_dancer_background.create.m.Titles
     {
         en = "the Dancer"
-        es = ""
+        es = "el Danzante"
     }
     // context: legend_belly_dancer_background.create.m.Titles
     {
         en = "the Alluring"
-        es = ""
+        es = "el Irresistible"
     }
     // context: legend_belly_dancer_background.create.m.Titles
     {
         en = "of the Dance"
-        es = ""
+        es = "de la Danza"
     }
     // context: legend_belly_dancer_background.onBuildDescription
     {
@@ -98038,12 +98027,13 @@ local pairs = [
     // context: legend_berserker_background.create.m.GoodEnding
     {
         en = "While the %companyname% visited a town for rest and recuperation, a local princess took a shine to %name% the berserker. %They% was 'purchased' for a large sum of gold and given to the noblewoman. You went and visited the %person% recently. For dinner, %they% sat at a kingly table, grinning goofily and mimicking the nobles around %them% as best %they% could. %Their% new and inexplicable %partner% adored %them%, and %them% her. When you said your goodbyes, %they% offered you a heavy golden crown off the top of %their% head. It weighed heavy with traditions and ancient histories. You said it'd be best if %they% kept it. The wildman shrugged and walked off, spinning the circlet around a finger."
-        es = ""
+        es = "Mientras %companyname% visitaba una ciudad para descansar y recuperarse, alguien de la realeza local se encaprichó de %name%, %art% berserker. %Lo% 'compraron' por una gran suma de oro y %lo% entregaron a la corte. Hace poco fuiste a ver%lo%. En la cena, se sentó a una mesa digna de un rey, sonriendo como %un% bob%o% e imitando lo mejor que podía a los nobles que %lo% rodeaban. Su reciente e inexplicable %pareja% %lo% adoraba, y el sentimiento era mutuo. Cuando te despediste, te ofreció una pesada corona de oro que llevaba en la cabeza. Pesaba con el lastre de tradiciones e historias antiguas. Le dijiste que sería mejor que se la quedara. %Art% salvaje se encogió de hombros y se alejó, haciendo girar la diadema en un dedo."
     }
     // context: legend_berserker_background.create.m.BadEnding
     {
+        // corrige base: la 1.0 cierra con «Extrañarás al cabezota.», frase que el inglés no tiene; además «un dibujo en el suelo acerca de %companyname%» es «un dibujo en la tierra de %companyname%».
         en = "%name% the wildman stayed with the fragmenting %companyname% for a time and then, just like that, %they% was gone. The company went out looking for %them% in a forest, eventually finding some sort of crude note: an enormous pile of crowns next to a dirt-drawing of the %companyname% and some of its members, all of them being hugged by a big, literal stick figure with a goofy smile on its face. There was also an offering of a dead, half-eaten rabbit."
-        es = ""
+        es = "%name%, %art% %hombre% salvaje, se quedó un tiempo con %companyname% mientras se desmoronaba y luego, sin más, desapareció. La compañía salió a buscar%lo% a un bosque y acabó encontrando una especie de nota tosca: un enorme montón de coronas junto a un dibujo en la tierra de %companyname% y algunos de sus miembros, todos abrazados por una figura grande hecha literalmente de palitos, con una sonrisa boba en la cara. También había una ofrenda: un conejo muerto y medio comido."
     }
     // en = "the Berserker"
     // en base_es
@@ -98069,10 +98059,9 @@ local pairs = [
         es = "Los herreros suelen ser fuertes y hábiles reparando equipo."
     }
     // context: legend_blacksmith_background.create.m.GoodEnding
-    // antes: en="Perhaps one of the strongest men you've ever met, %name% the blacksmith was a vital asset in the %companyname%, repairing both their own equipment and that of their comrades with practiced hands. With plenty of crowns stored, he retired from fighting and blacksmithing both. Last you heard he was living out their years comfortably on the coast." es="Quizá uno de los hombres más fuertes que hayas conocido, %name% el herrero fue una pieza fundamental de %companyname%: reparaba con manos expertas tanto su propio equipo como el de sus camaradas. Con muchas coronas ahorradas, se retiró del combate y también de la herrería. Lo último que supiste es que vivía cómodamente sus años en la costa."
     {
         en = "Perhaps one of the strongest %people% you've ever met, %name% the blacksmith was a vital asset in the %companyname%, repairing both %their% own equipment and that of %their% comrades with practiced hands. With plenty of crowns stored, %they% retired from fighting and blacksmithing both. Last you heard %they% was living out %their% years comfortably on the coast."
-        es = ""
+        es = "Quizá una de las personas más fuertes que hayas conocido, %name%, %art% herrer%o%, fue una pieza fundamental de %companyname%: reparaba con manos expertas tanto su propio equipo como el de sus camaradas. Con muchas coronas ahorradas, se retiró del combate y también de la herrería. Lo último que supiste es que vivía cómodamente sus años en la costa."
     }
     // context: legend_blacksmith_background.create.m.GoodEnding
     {
@@ -98080,10 +98069,9 @@ local pairs = [
         es = "Quizá uno de los hombres más fuertes que hayas conocido, %name% el herrero fue una pieza fundamental de %companyname%: reparaba con manos expertas tanto su propio equipo como el de sus camaradas. Con muchas coronas ahorradas, se retiró del combate y también de la herrería. Lo último que supiste es que vivía cómodamente sus años en la costa."
     }
     // context: legend_blacksmith_background.create.m.BadEnding
-    // antes: en="%name% the blacksmith was a strong and capable sellsword in the %companyname%. He held out until the bitter end, sticking with the company as it lurched from one disaster to the next. Perhaps, had he been born in a different time he would have gone on to do great things, making legendary weapons for regal kings. Instead, many wars, invasions, and plagues spreading across the land ultimately ensured %name% and many other talented men went to total waste." es="%name% el herrero fue un mercenario fuerte y capaz de %companyname%. Aguantó hasta el amargo final, fiel a la compañía mientras esta se tambaleaba de un desastre al siguiente. Quizá, de haber nacido en otra época, habría llegado a hacer grandes cosas, forjando armas legendarias para reyes majestuosos. En cambio, las muchas guerras, invasiones y plagas que se extendieron por estas tierras acabaron por echar a perder del todo a %name% y a muchos otros hombres de talento."
     {
         en = "%name% the blacksmith was a strong and capable sellsword in the %companyname%. %They% held out until the bitter end, sticking with the company as it lurched from one disaster to the next. Perhaps, had %they% been born in a different time %they% would have gone on to do great things, making legendary weapons for regal kings. Instead, many wars, invasions, and plagues spreading across the land ultimately ensured %name% and many other talented %people% went to total waste."
-        es = ""
+        es = "%name%, %art% herrer%o%, fue %un% mercenari%o% fuerte y capaz de %companyname%. Aguantó hasta el amargo final, fiel a la compañía mientras esta se tambaleaba de un desastre al siguiente. Quizá, de haber nacido en otra época, habría llegado a hacer grandes cosas, forjando armas legendarias para reyes majestuosos. En cambio, las muchas guerras, invasiones y plagas que se extendieron por estas tierras acabaron por echar a perder del todo a %name% y a muchas otras personas de talento."
     }
     // context: legend_blacksmith_background.create.m.BadEnding
     {
@@ -98128,10 +98116,9 @@ local pairs = [
         es = "el Forjametales"
     }
     // context: legend_blacksmith_background.onBuildDescription
-    // antes: en="{Most every town has a resident blacksmith, | The local blacksmith is always an important person in the village, | Key to the success of any town is the skills of its resident blacksmith,} {%name% needed to repair tools of every kind and the equipment of the local militia. | Vital to the maintenance of sword and plow alike. | relied upon by the whole village for tools of every sort, from horseshoes to axes.} {%name%, learning from %their% father, was the resident blacksmith of %townname%. | Understanding this, %name% took up an apprenticeship in %randomtown% and, once having mastered the craft, settled down as the blacksmith of %townname%. | The son of one such blacksmith, %name% was forced into the profession by %their% overzealous father, though %they% cared little for it. | Hastily trained during a greenskin incursion, %name% eventually settled down as one such blacksmith, in %townname%. | %name% was one such blacksmith.} {Unfortunately, %name%'s partner was killed in a freak accident. Unable to remain in %townname% any longer, %name% sold all they had and left, wandering aimlessly. Eventually they found %themselves% in the company of sellswords, where %their% strong arms and hammer accustomed hands drew great interest. | Feeling %their% years wear away, %name% was overcome by restlessness, and they decided to set out as a mercenary, where %their% strong arms could be of different use. | After many years %name% was nearly killed by greenskin raiders, escaping only by blind chance. Thoroughly shaken, %name% quit %their% job at the village, determined to learn all they could of warfare and battlecraft so that greenskins would never menace them again.}" es="{Casi todos los pueblos tienen su propio herrero, | El herrero local siempre es una persona importante en la aldea, | La clave del éxito de cualquier pueblo está en la destreza de su herrero,} {y %name% tenía que reparar herramientas de todo tipo y el equipo de la milicia local. | vital para el mantenimiento tanto de la espada como del arado. | pues toda la aldea depende de él para herramientas de todo tipo, desde herraduras hasta hachas.} {%name%, que aprendió de su padre, era %art% herrer%o% de %townname%. | Consciente de ello, %name% entró de aprendiz en %randomtown% y, una vez dominado el oficio, se estableció como herrer%o% de %townname%. | Hij%o% de uno de esos herreros, %name% se vio obligad%o% a ejercer el oficio por un padre demasiado entusiasta, aunque a %el% le importaba poco. | Formad%o% a toda prisa durante una incursión de pieles verdes, %name% acabó estableciéndose como herrer%o% en %townname%. | %name% era precisamente herrer%o%.} {Por desgracia, la pareja de %name% murió en un accidente absurdo. Incapaz de seguir en %townname%, %name% vendió todo lo que tenía y se marchó a vagar sin rumbo. Con el tiempo acabó entre mercenarios, donde sus brazos fuertes y sus manos hechas al martillo despertaron gran interés. | Al sentir el paso de los años, %name% se vio dominad%o% por la inquietud y decidió hacerse mercenari%o%, donde sus fuertes brazos tendrían otro uso. | Tras muchos años, unos saqueadores pieles verdes estuvieron a punto de matar a %name%, que escapó por pura suerte. Profundamente afectad%o%, %name% dejó su trabajo en la aldea, decidid%o% a aprender todo lo posible sobre la guerra y el arte del combate para que los pieles verdes no volvieran a amenazar%lo% jamás.}"
     {
         en = "{Most every town has a resident blacksmith, | The local blacksmith is always an important person in the village, | Key to the success of any town is the skills of its resident blacksmith,} {%name% needed to repair tools of every kind and the equipment of the local militia. | Vital to the maintenance of sword and plow alike. | relied upon by the whole village for tools of every sort, from horseshoes to axes.} {%name%, learning from %their% father, was the resident blacksmith of %townname%. | Understanding this, %name% took up an apprenticeship in %randomtown% and, once having mastered the craft, settled down as the blacksmith of %townname%. | The son of one such blacksmith, %name% was forced into the profession by %their% overzealous father, though %they% cared little for it. | Hastily trained during a greenskin incursion, %name% eventually settled down as one such blacksmith, in %townname%. | %name% was one such blacksmith.} {Unfortunately, %name%'s %partner% was killed in a freak accident. Unable to remain in %townname% any longer, %name% sold all they had and left, wandering aimlessly. Eventually they found %themselves% in the company of sellswords, where %their% strong arms and hammer accustomed hands drew great interest. | Feeling %their% years wear away, %name% was overcome by restlessness, and they decided to set out as a mercenary, where %their% strong arms could be of different use. | After many years %name% was nearly killed by greenskin raiders, escaping only by blind chance. Thoroughly shaken, %name% quit %their% job at the village, determined to learn all they could of warfare and battlecraft so that greenskins would never menace them again.}"
-        es = ""
+        es = "{Casi todos los pueblos tienen su propio herrero, | El herrero local siempre es una persona importante en la aldea, | La clave del éxito de cualquier pueblo está en la destreza de su herrero,} {y %name% tenía que reparar herramientas de todo tipo y el equipo de la milicia local. | vital para el mantenimiento tanto de la espada como del arado. | pues toda la aldea depende de él para herramientas de todo tipo, desde herraduras hasta hachas.} {%name%, que aprendió de su padre, era %art% herrer%o% de %townname%. | Consciente de ello, %name% entró de aprendiz en %randomtown% y, una vez dominado el oficio, se estableció como herrer%o% de %townname%. | Hij%o% de uno de esos herreros, %name% se vio obligad%o% a ejercer el oficio por un padre demasiado entusiasta, aunque a %el% le importaba poco. | Formad%o% a toda prisa durante una incursión de pieles verdes, %name% acabó estableciéndose como herrer%o% en %townname%. | %name% era precisamente herrer%o%.} {Por desgracia, %name% perdió a su %pareja% en un accidente absurdo. Incapaz de seguir en %townname%, %name% vendió todo lo que tenía y se marchó a vagar sin rumbo. Con el tiempo acabó entre mercenarios, donde sus brazos fuertes y sus manos hechas al martillo despertaron gran interés. | Al sentir el paso de los años, %name% se vio dominad%o% por la inquietud y decidió hacerse mercenari%o%, donde sus fuertes brazos tendrían otro uso. | Tras muchos años, unos saqueadores pieles verdes estuvieron a punto de matar a %name%, que escapó por pura suerte. Profundamente afectad%o%, %name% dejó su trabajo en la aldea, decidid%o% a aprender todo lo posible sobre la guerra y el arte del combate para que los pieles verdes no volvieran a amenazar%lo% jamás.}"
     }
     // context: legend_blacksmith_background.onBuildDescription
     {
@@ -98165,10 +98152,9 @@ local pairs = [
         es = "Hábil combatiente nómada del sur que prefiere la velocidad y el alcance a la fuerza bruta."
     }
     // context: legend_bladedancer_background.create.m.GoodEnding
-    // antes: en="%name% found themselves in the possession of more crowns they their family had accumulated across six generations. Despite this, the bladedancer returned to the desert and used their wealth to train the next generation of bladedancers as their tutor did before them." es="%name% se encontró con más coronas de las que su familia había acumulado en seis generaciones. Aun así, volvió al desierto y empleó su fortuna en formar a la siguiente generación de danzantes de espadas, como antes había hecho su maestro."
     {
         en = "%name% found %themselves% in the possession of more crowns than %their% family had accumulated across six generations. Despite this, the bladedancer returned to the desert and used %their% wealth to train the next generation of bladedancers as %their% tutor did before %them%."
-        es = ""
+        es = "%name% se encontró con más coronas de las que su familia había acumulado en seis generaciones. Aun así, volvió al desierto y empleó su fortuna en formar a la siguiente generación de danzantes de espadas, como antes había hecho su maestro."
     }
     // context: legend_bladedancer_background.create.m.GoodEnding
     {
@@ -98176,10 +98162,9 @@ local pairs = [
         es = "%name% se encontró con más coronas de las que su familia había acumulado en seis generaciones. Aun así, volvió al desierto y empleó su fortuna en formar a la siguiente generación de danzantes de espadas, como antes había hecho su maestro."
     }
     // context: legend_bladedancer_background.create.m.BadEnding
-    // antes: en="The pride and glory went to the head of %name% after you left. Last you heard they broke from the company and travelled alone challenging champions in crownling companies to single combat. You never heard from them ever again." es="El orgullo y la gloria se le subieron a la cabeza a %name% después de que te marcharas. Lo último que supiste es que dejó la compañía y viajó en solitario, desafiando a combate singular a los campeones de las compañías de cuentacoronas. Nunca más volviste a saber de %name%."
     {
         en = "The pride and glory went to the head of %name% after you left. Last you heard %they% broke from the company and traveled alone challenging champions in crownling companies to single combat. You never heard from %them% ever again."
-        es = ""
+        es = "El orgullo y la gloria se le subieron a la cabeza a %name% después de que te marcharas. Lo último que supiste es que dejó la compañía y viajó en solitario, desafiando a combate singular a los campeones de las compañías de cuentacoronas. Nunca más volviste a saber de %name%."
     }
     // context: legend_bladedancer_background.create.m.BadEnding
     {
@@ -98285,7 +98270,7 @@ local pairs = [
     // context: legend_commander_necro_background.create.m.BackgroundDescription
     {
         en = "Years of practical training and close calls have shaped %name% into a cold, dark figure capable of calling colder and darker followers to serve %them%."
-        es = ""
+        es = "Años de práctica y de salvarse por los pelos han convertido a %name% en una figura fría y oscura, capaz de llamar a su servicio a seguidores aún más fríos y oscuros."
     }
     // context: legend_commander_necro_background.create.m.GoodEnding
     {
@@ -98360,7 +98345,7 @@ local pairs = [
     // context: legend_commander_necro_background.onBuildDescription
     {
         en = "Clothed in the un-reality of your life's work, manipulating the undead is a second nature. With nothing to fear, manipulating people was not much more difficult. Despite the pacts you have made and the enemies bested along the way, you feel age catching up to you. How long has it been — how much longer is there to go?"
-        es = ""
+        es = "Con la irrealidad de la obra de tu vida como vestimenta, manipular a los no muertos es para ti una segunda naturaleza. Sin nada que temer, manipular a la gente no fue mucho más difícil. Pese a los pactos que has sellado y a los enemigos que has vencido por el camino, sientes que la edad te alcanza. ¿Cuánto tiempo ha pasado? ¿Cuánto queda aún?"
     }
     // FILE: scripts\skills\backgrounds\legend_commander_noble_background.nut
     // context: legend_commander_noble_background.create.m.BackgroundDescription
@@ -98371,24 +98356,24 @@ local pairs = [
     // context: legend_commander_noble_background.create.m.GoodEnding
     {
         en = "Adventurousness never leaves the soul of a %person% like %name%. {Instead of returning to the armed services, %they% left the %companyname% and headed east in search of rare beasts. Word has it %they% returned to town with the head of what looked like a giant lizard, but you don't believe such fantastical tripe. | %They% departed the %companyname% and ventured west, sailing across the oceans to unseen lands. There's no telling where %they% is these days, but you've little doubt that %they%'ll be coming back with stories to tell. | %They% retired from the %companyname% and, instead of returning to %their% noble family, headed south. Word has it %they% fought in a great noble civil war, killed an orc warlord, climbed the highest mountain in the land, and is currently writing an epic about %their% travels. | The noble%person% left the %companyname% and, preferring the life of adventure to noble boredom, %they% headed north. Word has it that %they're% currently marching a troop of explorers to the furthest reaches of the world.}"
-        es = ""
+        es = "El espíritu aventurero nunca abandona el alma de %un% %hombre% como %name%. {En lugar de volver al servicio de las armas, dejó %companyname% y se dirigió al este en busca de bestias raras. Se dice que regresó a la ciudad con la cabeza de lo que parecía un lagarto gigante, pero no te crees semejantes patrañas. | Partió de %companyname% y se aventuró hacia el oeste, surcando los océanos hacia tierras ignotas. No hay forma de saber dónde anda estos días, pero no te cabe duda de que volverá con historias que contar. | Se retiró de %companyname% y, en lugar de volver con su familia noble, se dirigió al sur. Se dice que luchó en una gran guerra civil entre nobles, mató a un señor de la guerra orco, escaló la montaña más alta del país y ahora está escribiendo una epopeya sobre sus viajes. | %Art% noble dejó %companyname% y, prefiriendo la vida de aventuras al tedio de la nobleza, se dirigió al norte. Se dice que ahora guía a una tropa de exploradores hacia los confines del mundo.}"
     }
     // context: legend_commander_noble_background.create.m.BadEnding
     {
         en = "%name% departed the %companyname% and continued %their% adventuring elsewhere. {%They% headed east, hoping to discover the source of the greenskins, but the noble%person% has not been heard from since. | %They% headed north into the snowy wastes. Word has it %they% was seen a week ago, marching south this time, looking rather pale and shuffling moreso than walking. | %They% headed south into brutal marshlands. Word has it that a mysterious flame appeared in the fog and %they% walked toward it. The men who saw this said %they% disappeared into the mist and never returned. | %They% headed west and sailed the open sea. Despite having no experience at sea, %they% saw fit to make %themselves% captain of the boat. They say pieces of %their% ship and dead sailors kept washing ashore for weeks.}"
-        es = ""
+        es = "%name% dejó %companyname% y continuó sus aventuras en otra parte. {Se dirigió al este con la esperanza de descubrir el origen de los pieles verdes, pero no se ha vuelto a saber nada %del% noble desde entonces. | Se dirigió al norte, a los páramos nevados. Se dice que %lo% vieron hace una semana, marchando esta vez hacia el sur, bastante pálid%o% y arrastrando los pies más que caminando. | Se dirigió al sur, hacia unas marismas brutales. Se dice que una llama misteriosa apareció en la niebla y caminó hacia ella. Los hombres que lo vieron dijeron que desapareció en la bruma y nunca regresó. | Se dirigió al oeste y se hizo a la mar abierta. Pese a no tener ninguna experiencia en el mar, tuvo a bien ponerse al mando del barco. Dicen que restos de su barco y marineros muertos siguieron llegando a la orilla durante semanas.}"
     }
     // context: legend_commander_noble_background.onBuildDescription
     {
         // return "{A %viscount% of the realm | As the third in the line of succession | A young and brash noble | A skilled %swordsman%}, %name%\'s life at court {had grown stale for her | was not exciting enough for her with endless studying of court etiquette and family lineage | felt like wasting the best time of her life | was not half as exciting to her as the tales of adventures, battles, fearsome beasts to vanquish and fair maidens to conquer}. {Wearing the family crest proudly | At the encouragement of her brother | To the frustration of her mother | Finally making a decision to change things}, %name% rode out to {prove herself | make a name for herself | earn glory on the battlefield | test her skills in battle} and {live life to its fullest as she imagined it from behind the castle walls | see all the wonders and exotic places of the world | earn her place in the world | be knighted for her valor | become famous and loved in all the known world | become infamous and feared in all the known world}.";
         mode = "pattern"
         en = "{A %viscount% of the realm | As the third in the line of succession | A young and brash noble | A skilled %swordsman%}, %name%'s life at court {had grown stale for her | was not exciting enough for her with endless studying of court etiquette and family lineage | felt like wasting the best time of her life | was not half as exciting to her as the tales of adventures, battles, fearsome beasts to vanquish and fair maidens to conquer}. {Wearing the family crest proudly | At the encouragement of her brother | To the frustration of her mother | Finally making a decision to change things}, %name% rode out to {prove herself | make a name for herself | earn glory on the battlefield | test her skills in battle} and {live life to its fullest as she imagined it from behind the castle walls | see all the wonders and exotic places of the world | earn her place in the world | be knighted for her valor | become famous and loved in all the known world | become infamous and feared in all the known world}."
-        es = ""
+        es = "{Vizcondesa del reino | Tercera en la línea de sucesión | Noble joven e impetuosa | Hábil espadachina}, %name% {se había hartado de la vida en la corte | no encontraba suficiente emoción en la vida cortesana, con su interminable estudio de la etiqueta y los linajes familiares | sentía que en la corte desperdiciaba los mejores años de su vida | no encontraba en la vida cortesana ni la mitad de la emoción de los relatos de aventuras, batallas, bestias temibles que derrotar y bellas doncellas que conquistar}. {Portando con orgullo el blasón familiar | Animada por su hermano | Para frustración de su madre | Decidida por fin a cambiar las cosas}, %name% partió a caballo para {demostrar su valía | hacerse un nombre | ganar gloria en el campo de batalla | poner a prueba su destreza en combate} y {vivir la vida al máximo, tal como la imaginaba tras los muros del castillo | ver todas las maravillas y lugares exóticos del mundo | ganarse un lugar en el mundo | recibir el título de caballero por su valor | volverse famosa y querida en todo el mundo conocido | volverse infame y temida en todo el mundo conocido}."
     }
     // context: legend_commander_noble_background.onBuildDescription
     {
         en = "{A viscount of the realm | As the third in the line of succession | A young and brash noble | A skilled swordsman}, %name%'s life at court {had grown stale for him | was not exciting enough for him with endless studying of court etiquette and family lineage | felt like wasting the best time of his life | was not half as exciting to him as the tales of adventures, battles, fearsome beasts to vanquish and fair maidens to conquer}. {Wearing the family crest proudly | At the encouragement of his brother | To the frustration of his mother | Finally making a decision to change things}, %name% rode out to {prove himself | make a name for himself | earn glory on the battlefield | test his skills in battle} and {live life to its fullest as he imagined it from behind the castle walls | see all the wonders and exotic places of the world | earn his place in the world | be knighted for his valor | become famous and loved in all the known world | become infamous and feared in all the known world}."
-        es = ""
+        es = "{Vizconde del reino | Tercero en la línea de sucesión | Noble joven e impetuoso | Hábil espadachín}, %name% {se había hartado de la vida en la corte | no encontraba suficiente emoción en la vida cortesana, con su interminable estudio de la etiqueta y los linajes familiares | sentía que en la corte desperdiciaba los mejores años de su vida | no encontraba en la vida cortesana ni la mitad de la emoción de los relatos de aventuras, batallas, bestias temibles que derrotar y bellas doncellas que conquistar}. {Portando con orgullo el blasón familiar | Animado por su hermano | Para frustración de su madre | Decidido por fin a cambiar las cosas}, %name% partió a caballo para {demostrar su valía | hacerse un nombre | ganar gloria en el campo de batalla | poner a prueba su destreza en combate} y {vivir la vida al máximo, tal como la imaginaba tras los muros del castillo | ver todas las maravillas y lugares exóticos del mundo | ganarse un lugar en el mundo | recibir el título de caballero por su valor | volverse famoso y querido en todo el mundo conocido | volverse infame y temido en todo el mundo conocido}."
     }
     // FILE: scripts\skills\backgrounds\legend_commander_peddler_background.nut
     // context: legend_commander_peddler_background.create.m.BackgroundDescription
@@ -98399,7 +98384,7 @@ local pairs = [
     // context: legend_commander_peddler_background.onBuildDescription
     {
         en = "{After an exchange gone bad, | Once a proud noble, now | Well read and learned, | In tough times, humanity has a habit of falling to pieces when they need to be together most, hence} %name% now roams the land buying and selling what they can. {More honest than most of their kind | Persistent but kind | Trying to hide from their past | A purveyor of exotic goods | After getting into the business selling {used weapons | wine | trinkets}} {, they prefer to be known as a merchant - not a desperate peddler. Even if an unhealthy lifestyle has caught up with them in the meantime. | , they prefer to be known as someone who is trying their best to get by in an uncaring world | , %name% moves from place to place, possibly for good reasons they'd rather not discuss in the open. Or at all.}"
-        es = ""
+        es = "{Tras un trato que salió mal, | Antaño parte de la orgullosa nobleza, | Con muchas lecturas y estudios a sus espaldas, | En tiempos difíciles, la humanidad suele desmoronarse justo cuando más necesita mantenerse unida; por eso,} %name% recorre ahora estas tierras comprando y vendiendo lo que puede. {Con más honradez que la mayoría de su gremio | Con tanta insistencia como amabilidad | Intentando esconderse de su pasado | Dedicándose a las mercancías exóticas | Desde que se metió en el negocio de vender {armas usadas | vino | baratijas}}{, prefiere que se le tenga por mercader, y no por quien vende de puerta en puerta por pura desesperación. Aunque, entretanto, una vida poco saludable le haya pasado factura. | , prefiere que se le vea como alguien que hace lo que puede por salir adelante en un mundo indiferente. | , %name% va de un lugar a otro, quizá por buenas razones de las que prefiere no hablar abiertamente. O de las que prefiere no hablar en absoluto.}"
     }
     // FILE: scripts\skills\backgrounds\legend_commander_ranger_background.nut
     // context: legend_commander_ranger_background.create.m.BackgroundDescription
@@ -98410,24 +98395,24 @@ local pairs = [
     // context: legend_commander_ranger_background.create.m.GoodEnding
     {
         en = "While the %companyname% continued on with great success, %name% the ranger eventually saw fit to leave it all behind. %They% returned to the forests and fields, hunting deer and small game. %They% rarely showed the grim reality of hunting humans, but you have to imagine %they%'d just rather stop doing it. As far as you know, %they're% doing well for %themselves% these days. %They% purchased a bit of land and helps guide nobles on pricy hunting trips."
-        es = ""
+        es = "Mientras %companyname% seguía cosechando grandes éxitos, %name%, %art% guardabosques, acabó por decidir dejarlo todo atrás. Regresó a los bosques y campos, a cazar ciervos y piezas menores. Rara vez dejaba ver la sombría realidad de cazar humanos, pero te imaginas que, sencillamente, prefería dejar de hacerlo. Hasta donde sabes, hoy en día le va bien. Compró un pedazo de tierra y ayuda a guiar a nobles en costosas partidas de caza."
     }
     // context: legend_commander_ranger_background.create.m.BadEnding
     {
+        // corrige base: «el señor fue empalado en ambas mejillas por un jabalí»: «gored» es herir con los colmillos, no empalar; mejor «un jabalí le atravesó al señor ambas mejillas con los colmillos».
         en = "With the decline of the %companyname% readily obvious, %name% the ranger departed from the company and returned to game hunting. Unfortunately, a hunting trip with a nobleman went awry when the lord was gored through both cheeks by a boar. The hunter, fearing %they%'d be blamed, shot by the nobleman and his guard and fled through the forests on %their% own. %They% has not been seen since."
-        es = ""
+        es = "Con el declive de %companyname% ya evidente, %name%, %art% guardabosques, dejó la compañía y volvió a la caza de animales. Por desgracia, una partida de caza con un noble salió mal cuando un jabalí le atravesó al señor ambas mejillas con los colmillos. Temiendo que le echaran la culpa, pasó como una exhalación junto al noble y su guardia y huyó a solas por los bosques. No se le ha vuelto a ver desde entonces."
     }
     // context: legend_commander_ranger_background.onBuildDescription
     {
         en = "This is your commander, when %they% dies the company ends. {Without %their% father around, %name%'s mother taught %them% how to shoot a bow, and how to feed the rest of %their% family. | Born in the hinterlands of %randomtown%, %name% has spent much of %their% life stalking the beasts amongst the trees. | %name% once took a bet to shoot an apple off a pig's head. %They% missed. With a belly full of bacon, %they% became determined to never miss again - unless it meant more bacon, of course. | Early in %their% life, %name% liked to traipse about the forests. When a rabid fox attacked %them%, %they% learned to take a bow. When a devilish eagle clawed %their% face, %they% learned to shoot it.} {Once employed by local royalty, a disastrous boar hunt ended with a gored baron and all the blame - and blood - on %name%'s hands. | The hunter hid the thought well, but for the longest time %they% wondered what it would be like to hunt the ultimate game: man. | Sadly, a bad game of peasant-roulette forced the deer hunter into seeking other means of income. | Unfortunately, %they% is not nearly as good at cooking deer as %they% is at shooting them. A dinner consisting of undercooked meats poisoned %their% entire family. %their% desperation for a new life is understandable. | After an arduous trip to town to sell meats and leathers, %they% followed the call of mercenary work. | War drove the game out of the forests, and the hunt out of %name%. Now %they% seeks another line of work. | When %their% %partner% fell ill, %they% could not heal her with hunted meat. Needing to earn crowns to pay for treatment, %they% took up the vocation of sellswords - or sellbows, as it were.} {Any outfit could use a deadeye such as this %person%. | Not entirely without faults, %name% is a professional bowman nonetheless. | A quick demonstration is offered: %name% shoots one arrow high into the sky, and with another %they% knocks it out. Impressive. | %name% looks like %they% has something to prove - just make sure %they% does it at range. When first given a sword, %they% grabbed it at the wrong end. Yes, that end. | The hunter wields %their% bow like another limb, and shoots %their% arrows like a preacher does words.}"
-        es = ""
+        es = "Es tu comandante: si muere, la compañía termina. {Sin un padre cerca, la madre de %name% le enseñó a tirar con arco y a alimentar al resto de la familia. | Nacid%o% en los confines de %randomtown%, %name% ha pasado buena parte de su vida acechando a las bestias entre los árboles. | %name% aceptó una vez la apuesta de acertarle a una manzana sobre la cabeza de un cerdo. Falló. Con la panza llena de tocino, se propuso no volver a fallar nunca, salvo que eso significara más tocino, claro. | De joven, a %name% le gustaba vagar por los bosques. Cuando un zorro rabioso %lo% atacó, aprendió a empuñar un arco. Cuando un águila endiablada le arañó la cara, aprendió a dispararle.} {Al servicio de la realeza local, una desastrosa cacería de jabalíes terminó con un barón corneado y toda la culpa, y la sangre, en las manos de %name%. | Lo disimulaba bien, pero durante muchísimo tiempo se preguntó cómo sería cazar la presa definitiva: el hombre. | Por desgracia, una mala partida de 'ruleta campesina' %lo% obligó a dejar la caza de ciervos y buscar otras fuentes de ingresos. | Por desgracia, no se le da ni de lejos tan bien cocinar ciervos como abatirlos. Una cena de carne mal cocinada envenenó a toda su familia. Es comprensible su desesperación por empezar una vida nueva. | Tras un arduo viaje al pueblo para vender carnes y pieles, siguió la llamada del oficio de mercenario. | La guerra ahuyentó las presas de los bosques y le quitó a %name% las ganas de cazar. Ahora busca otro oficio. | Cuando su %pareja% enfermó, no pudo curar su mal con carne de caza. Como necesitaba ganar coronas para pagar el tratamiento, abrazó el oficio de las espadas a sueldo, o más bien de los arcos a sueldo.} {A cualquier grupo le vendría bien alguien con tan buena puntería como %ese% %hombre%. | No del todo libre de defectos, %name% es aun así %un% arquer%o% profesional. | %name% ofrece una rápida demostración: dispara una flecha bien alto hacia el cielo y la derriba con otra. Impresionante. | %name% parece tener algo que demostrar; solo asegúrate de que lo haga a distancia. La primera vez que le dieron una espada, la agarró por el lado equivocado. Sí, por ese lado. | Maneja el arco como si fuera una extremidad más, y dispara sus flechas como un predicador suelta palabras.}"
     }
     // FILE: scripts\skills\backgrounds\legend_companion_melee_background.nut
     // context: legend_companion_melee_background.create.m.BackgroundDescription
-    // antes: en="This one has lost all interest in glory and gold. With nothing else to prove but to themselves." es="Ha perdido todo interés por la gloria y el oro. Ya no tiene nada que demostrarle a nadie más que a su propia persona."
     {
         en = "This one has lost all interest in glory and gold. With nothing else to prove but to %themselves%."
-        es = ""
+        es = "Ha perdido todo interés por la gloria y el oro. Ya no tiene nada que demostrarle a nadie más que a sí mism%o%."
     }
     // context: legend_companion_melee_background.create.m.BackgroundDescription
     {
@@ -98435,10 +98420,9 @@ local pairs = [
         es = "Ha perdido todo interés por la gloria y el oro. Ya no tiene nada que demostrarle a nadie más que a su propia persona."
     }
     // context: legend_companion_melee_background.create.m.GoodEnding
-    // antes: en="After {not much  more time | much more time later | a lifetime adrift | a short while | a few more months} after your retirement, %name% found {interest | their calling with | some hope with | work with} a {preacher | thief | vagabond | wildman | wise woman | crusader | odd trio of kids | haughty nobleman | ranger | people's militia | cultist band | northern raiding party | group of escaped slaves | hunting party of manhunters}, their time with you taught them {everything | most of what | all | a bit of what} they needed to survive in their new employment. They never spoke your name, but {their memory of you never faded | they go on to greater things in your memory}." es="{Poco tiempo después de | Mucho tiempo después de | Tras toda una vida a la deriva desde | Al poco de | Unos meses después de} tu retiro, %name% encontró {interés en | su vocación con | algo de esperanza con | trabajo con} {un predicador | un ladrón | un vagabundo | un salvaje | una curandera | un cruzado | un extraño trío de críos | un noble altivo | un guardabosques | una milicia popular | una banda de cultistas | una partida de saqueadores del norte | un grupo de esclavos fugados | una partida de caza de cazadores de hombres}; el tiempo que pasó contigo le enseñó {todo lo que | casi todo lo que | todo cuanto | algo de lo que} necesitaba para sobrevivir en su nuevo empleo. Nunca pronunció tu nombre, pero {su recuerdo de ti nunca se desvaneció | llegó a hacer cosas más grandes en memoria tuya}."
     {
         en = "After {not much  more time | much more time later | a lifetime adrift | a short while | a few more months} after your retirement, %name% found {interest | %their% calling with | some hope with | work with} a {preacher | thief | vagabond | wildman | wise woman | crusader | odd trio of kids | haughty nobleman | ranger | people's militia | cultist band | northern raiding party | group of escaped slaves | hunting party of manhunters}, %their% time with you taught %them% {everything | most of what | all | a bit of what} %they% needed to survive in %their% new employment. %They% never spoke your name, but {%their% memory of you never faded | %they% go on to greater things in your memory}."
-        es = ""
+        es = "{Poco tiempo después de | Mucho tiempo después de | Tras toda una vida a la deriva desde | Al poco de | Unos meses después de} tu retiro, %name% encontró {interés en | su vocación con | algo de esperanza con | trabajo con} {un predicador | un ladrón | un vagabundo | un salvaje | una curandera | un cruzado | un extraño trío de críos | un noble altivo | un guardabosques | una milicia popular | una banda de cultistas | una partida de saqueadores del norte | un grupo de esclavos fugados | una partida de caza de cazadores de hombres}; el tiempo que pasó contigo le enseñó {todo lo que | casi todo lo que | todo cuanto | algo de lo que} necesitaba para sobrevivir en su nuevo empleo. Nunca pronunció tu nombre, pero {su recuerdo de ti nunca se desvaneció | llegó a hacer cosas más grandes en memoria tuya}."
     }
     // context: legend_companion_melee_background.create.m.GoodEnding
     {
@@ -98446,10 +98430,9 @@ local pairs = [
         es = "{Poco tiempo después de | Mucho tiempo después de | Tras toda una vida a la deriva desde | Al poco de | Unos meses después de} tu retiro, %name% encontró {interés en | su vocación con | algo de esperanza con | trabajo con} {un predicador | un ladrón | un vagabundo | un salvaje | una curandera | un cruzado | un extraño trío de críos | un noble altivo | un guardabosques | una milicia popular | una banda de cultistas | una partida de saqueadores del norte | un grupo de esclavos fugados | una partida de caza de cazadores de hombres}; el tiempo que pasó contigo le enseñó {todo lo que | casi todo lo que | todo cuanto | algo de lo que} necesitaba para sobrevivir en su nuevo empleo. Nunca pronunció tu nombre, pero {su recuerdo de ti nunca se desvaneció | llegó a hacer cosas más grandes en memoria tuya}."
     }
     // context: legend_companion_melee_background.create.m.BadEnding
-    // antes: en="Does it matter what happens to a single man or woman? As skilled as %name% was, they never made their mark with your early departure from %companyname%." es="¿Importa lo que le ocurra a un solo hombre o a una sola mujer? Por mucha destreza que tuviera %name%, nunca llegó a dejar huella tras tu temprana marcha de %companyname%."
     {
         en = "Does it matter what happens to a single %person%? As skilled as %name% was, %they% never made %their% mark with your early departure from %companyname%."
-        es = ""
+        es = "¿Importa lo que le ocurra a %un% sol%o% %hombre%? Por mucha destreza que tuviera %name%, nunca llegó a dejar huella tras tu temprana marcha de %companyname%."
     }
     // context: legend_companion_melee_background.create.m.BadEnding
     {
@@ -98520,13 +98503,12 @@ local pairs = [
     // context: legend_donkey_background.create.m.BackgroundDescription
     {
         en = "Donkeys are generally patient and deliberate in their actions. Can't use weapons, shields, ammunition or armor. The donkey does not seem bothered by these limitations. %They% has a huge appetite and will eat anything. Better bring extra provisions and expect %them% to leave fast if you ever run out of provisions entirely."
-        es = ""
+        es = "Los burros suelen ser pacientes y pausados en lo que hacen. No puede usar armas, escudos, munición ni armadura. %Al% burr%o% no parecen molestarle estas limitaciones. Tiene un apetito enorme y se come cualquier cosa. Más vale llevar provisiones de sobra y contar con que se marchará enseguida si alguna vez te quedas del todo sin provisiones."
     }
     // context: legend_donkey_background.create.m.GoodEnding
-    // antes: en="%name% the donkey retired to a lovely green paddock. They spend their days loafing about and eating carrots fed to them by local children." es="Los días de bestia de carga de %name% terminaron en un precioso prado verde, donde ahora pasa el tiempo holgazaneando y comiendo las zanahorias que le dan los niños del lugar."
     {
         en = "%name% the donkey retired to a lovely green paddock. %They% spent their days loafing about and eating carrots fed to %them% by local children."
-        es = ""
+        es = "Los días de bestia de carga de %name% terminaron en un precioso prado verde, donde pasó el resto de su vida holgazaneando y comiendo las zanahorias que le daban los niños del lugar."
     }
     // context: legend_donkey_background.create.m.GoodEnding
     {
@@ -98556,17 +98538,18 @@ local pairs = [
     // context: legend_donkey_background.getTooltip.ret.push().text
     {
         en = "Cannot use any equipment"
-        es = ""
+        es = "No puede usar ningún equipo"
     }
     // context: legend_donkey_background.getTooltip.ret.push().text
     {
         en = "Eats more than a regular person"
-        es = ""
+        es = "Come más que una persona normal"
     }
     // context: legend_donkey_background.getTooltip.ret.push().text
     {
+        // corrige base: «estará contento» pone en futuro el presente «is content» y fija el masculino; mejor «Por ahora se conforma con estar en la reserva».
         en = "Is content for with being in reserve"
-        es = ""
+        es = "Por ahora se conforma con estar en la reserva"
     }
     // context: legend_donkey_background.getTooltip.ret.push().text
     {
@@ -98660,7 +98643,7 @@ local pairs = [
     // context: legend_foot_soldier_background.onBuildDescription
     {
         en = "%name% is not known to be a big talker, but %they% has every right to be. {%They're% saved the lives of many of the company. | %They% once spared you from an orc's wicked chain. | An assassin would have killed the local noble in a pub were it not for this %person%. | A misfired crossbow nearly took out your eye - hadn't %name%'s shield been there to stop it. | %They% once pushed two men off a cliff using only %their% shield and two strong legs. | %They% learned how to fight from %their% father, a vanguard at the Battle of Many Names. | Sacrificing %their% family's heirloom - an old shield of wood and studded iron - %they% saved the local noble's life. | A %person% of rather consistent heroism, %they% pulled a drunken captain from a pub fire. | Faced with a horde of goblins, %they% used %their% shield and strength to push a hole in their lines, opening the way for the rest of %their% company to kill them all.} With quick whirls and whips of %their% shield, the %person%'s deflected all manner of mortal danger. Although rather quiet, you've found %name%'s place in a shield-wall to be rather indispensable."
-        es = ""
+        es = "%name% no tiene fama de hablar mucho, aunque tendría todo el derecho a presumir. {Ha salvado la vida de muchos en la compañía. | Una vez te libró de la cruel cadena de un orco. | Un asesino habría matado al noble local en una taberna de no ser por %ese% %hombre%. | Una ballesta disparada por error casi te saca un ojo, y lo habría hecho de no ser por el escudo de %name%, que estaba allí para detener el virote. | Una vez empujó a dos hombres por un precipicio usando solo su escudo y sus dos fuertes piernas. | Aprendió a luchar de su padre, que combatió en la vanguardia en la Batalla de los Muchos Nombres. | Sacrificando la reliquia de su familia, un viejo escudo de madera tachonado de hierro, salvó la vida del noble local. | %Hombre% de un heroísmo bastante constante, sacó a un capitán borracho de una taberna en llamas. | Frente a una horda de goblins, usó su escudo y su fuerza para abrir una brecha en sus líneas, despejando el camino para que el resto de su compañía los matara a todos.} Con rápidos giros y golpes de escudo, %ese% %hombre% ha desviado toda clase de peligros mortales. Aunque es bastante callad%o%, te ha parecido que el puesto de %name% en el muro de escudos es prácticamente indispensable."
     }
     // FILE: scripts\skills\backgrounds\legend_gladiator_prizefighter_background.nut
     // context: legend_gladiator_prizefighter_background.create.m.BackgroundDescription
@@ -98686,23 +98669,24 @@ local pairs = [
     }
     // context: legend_guild_master_background.create.m.GoodEnding
     {
+        // corrige base: la 1.0 añade una variante entre llaves (la investigación sobre la 'plata') que el inglés no tiene y que, si sale, se queda sin la última frase; puede ser un guiño a The Witcher, así que conviene confirmarlo antes de quitarla.
         en = "%name% retired from the company and bought the deed to an abandoned castle. There %they% commands a troop of fellow beast slayers who journey the land protecting it from monsters. Last you spoke to %them% %they% had a raven-haired lady friend who did not take kindly to your presence, nor the presence of anyone else for that matter. You're sure %they're% happy."
-        es = ""
+        es = "%name% se retiró de la compañía y compró la escritura de un castillo abandonado. Allí comanda una tropa de compañeros cazadores de bestias que recorren la tierra protegiéndola de los monstruos. La última vez que hablaste con %el%, tenía una amiga de cabello negro azabache que no vio con buenos ojos tu presencia, ni la de nadie más, para ser sinceros. Estás seguro de que es feliz."
     }
     // context: legend_guild_master_background.create.m.BadEnding
     {
         en = "After leaving the %companyname%, %name% retired from beast slaying altogether and last you heard %they% fathered an albino daughter. Unfortunately, rumors spread quickly about the girl having supernatural powers and her mother was executed by fire. The father and child were never caught nor seen again."
-        es = ""
+        es = "Después de dejar %companyname%, %name% se retiró por completo de la caza de bestias y lo último que supiste es que había tenido una hija albina. Por desgracia, enseguida corrió el rumor de que la niña tenía poderes sobrenaturales, y su madre murió ejecutada en la hoguera. Al padre y a la niña nunca los atraparon ni se les volvió a ver."
     }
     // context: legend_guild_master_background.setGender.m.BadEnding
     {
         en = "After leaving the %companyname%, %name% retired from beast slaying altogether and last you heard %they% was mother to an albino daughter. Unfortunately, rumors spread quickly about the girl having supernatural powers and her father was executed by fire. The mother and child were never caught nor seen again."
-        es = ""
+        es = "Después de dejar %companyname%, %name% se retiró por completo de la caza de bestias y lo último que supiste es que había sido madre de una hija albina. Por desgracia, enseguida corrió el rumor de que la niña tenía poderes sobrenaturales, y su padre murió ejecutado en la hoguera. A la madre y a la niña nunca las atraparon ni se las volvió a ver."
     }
     // context: legend_guild_master_background.onBuildDescription
     {
         en = "{Old age has finally caught up with %name% | Once a proficient slayer, %name% has slowly withered to old age. | %name% has a long list of stories to tell, but is old enough to tell them with honesty. | %name%'s reputation precedes them, but %they% are much weaker in person that in the tales you were told as a child.} {Many battles and minor injuries have worn down %name%'s health to the point where %they% were forced into retirement. | %name% kept %their% village safe as a child, but as the expectations of %them% grew, %they% quickly found %themselves% burnt out. | %name% was a pathfinder during the battle of many names, on the eve of a battle a messenger advised a noble not much younger than %them% to not send calvary into the swamp against the greenskins. The noble declined, and the massacre that ensued has haunted %them% ever since. | %Their% last contract involved hunting a beast that stole and slaughtered sheep near %randomtown%, only to find that the wolves were starving refugees who left %them% with a nasty scar. | %name% turned to teaching how to slay monsters, but found %their% students more eager to slay each other. | %name% was a famous slayer, killing all manner of beasts across the realm. However, %they% found %themselves% in the middle of a riot and was run through by a boy with a pitchfork, leaving a gruesome scar on %their% back. | Others may not feel it, but there is something strange in the woods - something far worse than the wolves, giants and spiders %name% is used to. | %They% pledged %themselves% to keep the commonfolk safe and the wilds tame, but time has made %them% realise that %they% have more in common with what %they% kills than what %they% protects. | %name% does not feel %they% has much longer in this world, and wants to pass on as much as %they% can before it's too late. | People are becoming more desperate, irrational even. Those on the fringes of society are always the first to be targeted, which would explain why %name% is seeking the safety of like-minded slayers. | Despite all the trophies %they% has gathered, %name% never had time for a family. Now %their% family are those %they% can fight beside - you can't tell if %they% can see the tragedy in that yet. | All of %their% past students lay dead or missing - and it's something %they% rather you not dredge up in the future.}"
-        es = ""
+        es = "{Por fin la vejez ha alcanzado a %name%. | Antaño diestr%o% en la caza de bestias, %name% se ha ido marchitando con la vejez. | %name% tiene un sinfín de historias que contar, y ya es lo bastante mayor para contarlas con honestidad. | La fama de %name% %lo% precede, pero en persona es mucho más débil que en los cuentos que te contaban en tu infancia.} {Muchas batallas y heridas menores han desgastado la salud de %name% hasta obligar%lo% a retirarse. | %name% mantuvo a salvo su aldea desde niñ%o%, pero a medida que crecían las expectativas puestas en %el%, no tardó en quemarse. | %name% hizo de guía durante la Batalla de los Muchos Nombres. La víspera de la batalla, un mensajero aconsejó a un noble no mucho más joven que %el% que no enviara la caballería al pantano contra los pieles verdes. El noble no le hizo caso, y la masacre que siguió %lo% atormenta desde entonces. | Su último contrato consistió en cazar a una bestia que robaba y masacraba ovejas cerca de %randomtown%, pero resultó que los lobos eran refugiados hambrientos, que le dejaron una cicatriz fea. | %name% se dedicó a enseñar a matar monstruos, pero descubrió que sus alumnos estaban más deseosos de matarse entre ellos. | %name% se hizo famos%o% matando toda clase de bestias por todo el reino. Sin embargo, se vio en medio de una revuelta y un chico %lo% atravesó con una horca, lo que le dejó una cicatriz espantosa en la espalda. | Puede que otros no lo noten, pero hay algo extraño en los bosques, algo mucho peor que los lobos, los gigantes y las arañas a los que está acostumbrad%o% %name%. | Juró mantener a salvo a la gente común y domados los parajes salvajes, pero el tiempo le ha hecho ver que tiene más en común con lo que mata que con lo que protege. | %name% no cree que le quede mucho en este mundo, y quiere transmitir todo lo que pueda antes de que sea demasiado tarde. | La gente está cada vez más desesperada, incluso irracional. Los que viven al margen de la sociedad son siempre los primeros en sufrir los ataques, lo que explicaría por qué %name% busca la seguridad de otros cazadores afines. | Pese a todos los trofeos que ha reunido, %name% nunca tuvo tiempo para formar una familia. Ahora su familia son quienes luchan a su lado; no sabrías decir si ya ve la tragedia que hay en eso. | Todos sus antiguos alumnos están muertos o desaparecidos, y preferiría que no sacaras el tema en el futuro.}"
     }
     // FILE: scripts\skills\backgrounds\legend_herbalist_background.nut
     // context: legend_herbalist_background.create.m.BackgroundDescription
@@ -98835,7 +98819,7 @@ local pairs = [
     // context: legend_house_guard_background.onBuildDescription
     {
         en = "Brooding and at times suicidal, it's no surprise that %name% is frequently found diving into battle with nothing more than a large two-hander. {Clothed in murderous intent, you once saw %them% cleave a man in two - top to bottom. | It is said that %they% once cleaved a warrior orc in two, leaving the trunk of its legs still standing. | The %person% is known to ignore the fragility of %their% own mortality just to end the life of another. | %They% thrives being in the thick of battle where %they% can swing %their% weapons with little regard for safety or accuracy. | Supposedly, %they% once won a jousting tournament, but had to flee after bedding a watching nobleman's wife. | The %person% is not a murderer, but %they% would have made a fine one. | Seemingly unstoppable at times, you are glad to have the %person% on your side. | In a fit of bloodthirsty rage %they% once impaled two goblins on one pike. | A strong brute, you once saw %name% kill someone just on %their% backswing.} %They%'ll use any weapon you give %them%, but %name% has a proclivity towards those that can make calamitous ruin out of a man's body."
-        es = ""
+        es = "Sumid%o% en la melancolía y a veces con tendencias suicidas, no sorprende que a %name% se %lo% encuentre a menudo lanzándose a la batalla con nada más que una gran arma a dos manos. {Revestid%o% de intenciones asesinas, una vez %lo% viste partir a un hombre en dos, de arriba abajo. | Se dice que una vez partió en dos a un guerrero orco, dejando la parte inferior de sus piernas aún de pie. | Se sabe que %ese% %hombre% desdeña la fragilidad de su propia mortalidad solo para poner fin a la vida de otro. | Prospera en lo más reñido de la batalla, donde puede blandir sus armas sin preocuparse mucho por la seguridad o la precisión. | Supuestamente, una vez ganó un torneo de justas, pero tuvo que huir después de acostarse con la esposa de un noble que asistía al torneo. | %Ese% %hombre% no es %un% asesin%o%, pero habría sido %un% asesin%o% excelente. | Aparentemente imparable en ocasiones, te alegra tener a %ese% %hombre% de tu lado. | En un arranque de ira sedienta de sangre, una vez empaló a dos goblins en una sola pica. | Brut%o% y fuerte, una vez viste a %name% matar a alguien con solo echar el arma atrás para tomar impulso.} Usará cualquier arma que le des, pero %name% tiene predilección por aquellas capaces de convertir el cuerpo de un hombre en una ruina calamitosa."
     }
     // FILE: scripts\skills\backgrounds\legend_husk_background.nut
     // context: legend_husk_background.create.m.BackgroundDescription
@@ -98844,10 +98828,9 @@ local pairs = [
         es = "Antaño imbuido de la voluntad de un dios muerto, este ser quedó... impredecible cuando dicho dios se marchó."
     }
     // context: legend_husk_background.onBuildDescription
-    // antes: en="{With a mind torn in half and nowhere else to go, %name% is a mess of gibbering voices and flailing fists at unseen attackers. | %They% clutch and imaginary insects and brush at unseen horrors crawling over %their% skin. | Their face an ever shifting soup of expressions. | Clothed in rags and decayed metal %they% stamp and struggle as if the earth was trying to swallow %them% whole. | Words are carved into %their% hands, face and any other virgin flesh available. | %name% spits and chitters at seemly mundane items as if every one of %them% were made from %their% own flesh. | The only constant in all this madness is a singular phrase, as you approach %them% you recite the words ingrained into your mind...} \"Davkul awaits\" you announce. %name% recomposes %themselves% instantly. \"Davkul awaits us all\" %they% reply, with perfect cadence." es="{Con la mente partida en dos y sin otro lugar adonde ir, %name% es un amasijo de voces farfullantes y puños que golpean a atacantes invisibles. | Agarra insectos imaginarios y se sacude horrores invisibles que le reptan por la piel. | Su rostro es una sopa de expresiones en cambio constante. | Vestid%o% con harapos y metal podrido, patalea y forcejea como si la tierra intentara tragárse%lo% enter%o%. | Tiene palabras talladas en las manos, en la cara y en cualquier otro trozo de carne virgen disponible. | %name% escupe y castañetea ante objetos en apariencia corrientes, como si cada uno estuviera hecho de su propia carne. | Lo único constante en toda esta locura es una frase concreta: al acercarte a %el%, recitas las palabras que llevas grabadas en la mente...} \"Davkul espera\", anuncias. %name% se recompone al instante. \"Davkul nos espera a todos\", responde con una cadencia perfecta."
     {
         en = "{With a mind torn in half and nowhere else to go, %name% is a mess of gibbering voices and flailing fists at unseen attackers. | %They% clutch at imaginary insects and brush at unseen horrors crawling over %their% skin. | Their face an ever shifting soup of expressions. | Clothed in rags and decayed metal %they% stamp and struggle as if the earth was trying to swallow %them% whole. | Words are carved into %their% hands, face and any other virgin flesh available. | %name% spits and chitters at seemly mundane items as if every one of %them% were made from %their% own flesh. | The only constant in all this madness is a singular phrase, as you approach %them% you recite the words ingrained into your mind...} \"Davkul awaits\" you announce. %name% recomposes %themselves% instantly. \"Davkul awaits us all\" %they% reply, with perfect cadence."
-        es = ""
+        es = "{Con la mente partida en dos y sin otro lugar adonde ir, %name% es un amasijo de voces farfullantes y puños que golpean a atacantes invisibles. | Agarra insectos imaginarios y se sacude horrores invisibles que le reptan por la piel. | Su rostro es una sopa de expresiones en cambio constante. | Vestid%o% con harapos y metal podrido, patalea y forcejea como si la tierra intentara tragárse%lo% enter%o%. | Tiene palabras talladas en las manos, en la cara y en cualquier otro trozo de carne virgen disponible. | %name% escupe y castañetea ante objetos en apariencia corrientes, como si cada uno estuviera hecho de su propia carne. | Lo único constante en toda esta locura es una frase concreta: al acercarte a %el%, recitas las palabras que llevas grabadas en la mente...} \"Davkul espera\", anuncias. %name% se recompone al instante. \"Davkul nos espera a todos\", responde con una cadencia perfecta."
     }
     // context: legend_husk_background.onBuildDescription
     {
@@ -98891,10 +98874,9 @@ local pairs = [
         es = "el Adivino"
     }
     // context: legend_illusionist_background.onBuildDescription
-    // antes: en="{ %name% is an expert in deception. |  %name% has an aluring gaze, as if knowing more than is aparent. | %name%'s eyes have glint in any light  | Not much is known about %name%, not for sure. Everything is an indiscernable mix of truths and untruths | Where ever the greatest story is told, %name% makes an appearance. | The brooches on %name%'s cloak seem to swirl and dance like midnight in a jug. | %name%'s true feelings are rarely known, everything is an act, designed to create an appearance of truth | %name%'s way with words is beguiling, you find yourself being drawn into conversation even when you have better things to be doing.} {%name% has lived many lives, depending who you ask | their past i but a mystery to most. | Some say %name% peered deep into the cup of stars and emerged with the ability to shape reality, others just say its all darned lies. | Who can say what is true in the past of one so good at spinning tales? | That history of %name% is subjective, each person you ask tells a different tale with complete honesty in their eyes. None of them agree, | One rumor says she traveled the land as a spellweaver. | Rumors of magic surround the woman, though some incredulous cynics are hardly impressed. | One rumor is that she was a conman, and another is that she's a sorcerer. You're not sure which you prefer. | With rumors of old magics stirring, the woman's magical proclamation just might be true. | Some say she sees the skenes of fate, and weaves new futures.} {You ask %name% a lot of questions, you hear an enthralling set of answers that keep you busy for hours. Despite all that detail you realize you have forgotten her answers. Or did you ask the questions at all? | %name% produces a dove from her sleeve. An old trick that fancies no one - until it turns in the air, returning to her as a crow. | %name% has shown the ability to shoot smoke from her mouth. It's not fire, but it's close, and has people talking in hushed tones. | %name% floats a coin into the air. An amazing display that leaves the woman too tired to attempt it again. | Predictions of the weather are common, but %name% can make weather appear. | %name% asks to read your palms. You decline. Her presence alone is as close as you're willing to go. | %name% suggests that the stars are a roadmap to another world. She seems to know a lot about the heavens above. | %name% suggests that the heavens above are in fact just endless streams of giant hungry eternal beings, continuing on for eons. What a jest! | %name% points to one star in the sky and seems to suggest that is where she came from. You don't ask for a clarification on the matter.}" es="{%name% es una experta en el engaño. | %name% tiene una mirada seductora, como si supiera más de lo que aparenta. | Los ojos de %name% centellean con cualquier luz | No se sabe gran cosa de %name%, al menos no a ciencia cierta. Todo es una mezcla indescifrable de verdades y mentiras | Allí donde se cuenta la mejor historia, %name% hace acto de presencia. | Los broches de la capa de %name% parecen girar y danzar como la medianoche en una jarra. | Rara vez se conocen los verdaderos sentimientos de %name%: todo es una actuación pensada para dar apariencia de verdad | La labia de %name% es embaucadora; acabas enredándote en la conversación aun cuando tienes cosas mejores que hacer.} {%name% ha vivido muchas vidas, según a quién preguntes | su pasado no es más que un misterio para la mayoría. | Hay quien dice que %name% se asomó a lo más hondo de la copa de las estrellas y salió con el don de moldear la realidad; otros dicen sin más que todo son malditas mentiras. | ¿Quién puede saber qué hay de cierto en el pasado de alguien tan diestro en tejer historias? | La historia de %name% es subjetiva: cada persona a la que preguntas cuenta un relato distinto, con total sinceridad en la mirada. Ninguno coincide. | Según un rumor, recorrió estas tierras como tejedora de hechizos. | Rumores de magia rodean a esta mujer, aunque a algunos cínicos incrédulos no les impresionan lo más mínimo. | Hay un rumor que dice que era una estafadora, y otro, que es una hechicera. No sabes cuál prefieres. | Ahora que se habla del despertar de viejas magias, puede que las proclamas mágicas de esta mujer sean ciertas. | Hay quien dice que ve las madejas del destino y teje nuevos futuros.} {Le haces a %name% un montón de preguntas y escuchas una serie de respuestas fascinantes que te entretienen durante horas. Pese a tanto detalle, te das cuenta de que has olvidado sus respuestas. ¿O acaso llegaste a hacerle las preguntas? | %name% saca una paloma de la manga. Un truco viejo que no impresiona a nadie... hasta que la paloma gira en el aire y vuelve a ella convertida en cuervo. | %name% ha demostrado que puede echar humo por la boca. No es fuego, pero casi, y hace que la gente hable de ello en susurros. | %name% hace flotar una moneda en el aire. Una exhibición asombrosa que deja a la mujer demasiado cansada para volver a intentarlo. | Predecir el tiempo es algo común, pero %name% es capaz de invocarlo. | %name% te pide leerte las palmas de las manos. Te niegas. Su sola presencia ya es todo lo cerca que piensas llegar. | %name% sugiere que las estrellas son un mapa de caminos hacia otro mundo. Parece saber mucho de los cielos. | %name% sugiere que los cielos no son en realidad más que ríos interminables de seres gigantescos, hambrientos y eternos que se suceden durante eones. ¡Menuda broma! | %name% señala una estrella del cielo y parece dar a entender que viene de allí. No le pides que te lo aclare.}"
     {
         en = "{ %name% is an expert in deception. |  %name% has an alluring gaze, as if knowing more than is apparent. | %name%'s eyes glint in any light.  | Not much is known about %name%, not for sure. Everything is an indiscernible mix of truths and untruths. | Where ever the greatest story is told, %name% makes an appearance. | The brooches on %name%'s cloak seem to swirl and dance like midnight in a jug. | %name%'s true feelings are rarely known, everything is an act, designed to create an appearance of truth | %name%'s way with words is beguiling, you find yourself being drawn into conversation even when you have better things to be doing.} {Little is known of %their% history. | %Their% past is a mystery to most. | Some say %they% peered deep into the cup of stars and emerged with the ability to shape reality, others just say its all darned lies. | Who can say what is true in the past of one so good at spinning tales? | History of %name% is subjective, each person you ask tells a different tale with complete honesty in their eyes, but none of them align. | One rumor says she traveled the land as a spell weaver. | Rumors of magic surround the %person%, though some incredulous cynics are hardly impressed. | One rumor is that %they% was a conman, and another is that %they're% a sorcerer. You're not sure which you prefer. | With rumors of old magics stirring, the %person%'s magical proclamation just might be true. | Some say %they% sees the scenes of fate and weaves new futures.} {You ask %name% a lot of questions, hearing an enthralling set of answers that seem to be very convincing. But when you think longer on the matter: have you even asked the questions at all? | %name% produces a dove from %their% sleeve. An old trick that no one fancies - until it turns in the air, returning to %them% as a crow. | %name% has shown the ability to shoot smoke from %their% mouth. It's not fire, but it's close, and has people talking in hushed tones. | %name% floats a gold coin into the air. An amazing display that leaves the %person% too tired to attempt it again. | Predictions of the weather are common, but %name% seems to be able to control it. | %name% asks to read your palms. You decline. %Their% presence alone is as close as you're willing to go. | %name% suggests that the stars are a roadmap to another world. %They% seems to know a lot about the heavens above. | %name% suggests that the heavens above are in fact just endless streams of giant hungry eternal beings, continuing on for eons. What a jest! | %name% points to one star in the sky and seems to suggest that is where %they% came from. You don't ask for a clarification on the matter.}"
-        es = ""
+        es = "{%name% es %un% expert%o% en el engaño. | %name% tiene una mirada seductora, como si supiera más de lo que aparenta. | Los ojos de %name% centellean con cualquier luz. | No se sabe gran cosa de %name%, al menos no a ciencia cierta. Todo es una mezcla indescifrable de verdades y mentiras. | Allí donde se cuenta la mejor historia, %name% hace acto de presencia. | Los broches de la capa de %name% parecen girar y danzar como la medianoche en una jarra. | Rara vez se conocen los verdaderos sentimientos de %name%: todo es una actuación pensada para dar apariencia de verdad | La labia de %name% es embaucadora; acabas enredándote en la conversación aun cuando tienes cosas mejores que hacer.} {Poco se sabe de su historia. | Su pasado es un misterio para la mayoría. | Hay quien dice que se asomó a lo más hondo de la copa de las estrellas y salió con el don de moldear la realidad; otros dicen sin más que todo son malditas mentiras. | ¿Quién puede saber qué hay de cierto en el pasado de alguien tan diestro en tejer historias? | La historia de %name% es subjetiva: cada persona a la que preguntas cuenta un relato distinto, con total sinceridad en la mirada, pero ninguno coincide. | Según un rumor, recorrió estas tierras tejiendo hechizos. | Rumores de magia rodean a %ese% %hombre%, aunque a algunos cínicos incrédulos no les impresionan lo más mínimo. | Según un rumor, se dedicaba a estafar; según otro, practica la hechicería. No sabes cuál prefieres. | Ahora que se habla del despertar de viejas magias, puede que las proclamas mágicas de %ese% %hombre% sean ciertas. | Hay quien dice que ve las escenas del destino y teje nuevos futuros.} {Le haces a %name% un montón de preguntas y escuchas una serie de respuestas fascinantes que parecen muy convincentes. Pero, pensándolo mejor, ¿llegaste siquiera a hacerle las preguntas? | %name% saca una paloma de la manga. Un truco viejo que no impresiona a nadie... hasta que la paloma gira en el aire y vuelve a %el% convertida en cuervo. | %name% ha demostrado que puede echar humo por la boca. No es fuego, pero casi, y hace que la gente hable de ello en susurros. | %name% hace flotar una moneda de oro en el aire. Una exhibición asombrosa que deja a %ese% %hombre% demasiado cansad%o% para volver a intentarlo. | Predecir el tiempo es algo común, pero %name% parece capaz de controlarlo. | %name% te pide leerte las palmas de las manos. Te niegas. Su sola presencia ya es todo lo cerca que piensas llegar. | %name% sugiere que las estrellas son un mapa de caminos hacia otro mundo. Parece saber mucho de los cielos. | %name% sugiere que los cielos no son en realidad más que ríos interminables de seres gigantescos, hambrientos y eternos que se suceden durante eones. ¡Menuda broma! | %name% señala una estrella del cielo y parece dar a entender que viene de allí. No le pides que te lo aclare.}"
     }
     // context: legend_illusionist_background.onBuildDescription
     {
@@ -98918,10 +98900,9 @@ local pairs = [
         es = "Los inventores resuelven problemas con agudeza, movidos por una ardiente pasión por el saber."
     }
     // context: legend_inventor_background.create.m.GoodEnding
-    // antes: en="%name% initially did not fit in well with %companyname%, but given time everyone saw their value in setting both weapons and joints back together. They took their small fortune and set up a workshop to call their own, accidently creating a mortar that did not fire up in the air, but rather directly at the enemy." es="Al principio, %name% no encajó bien en %companyname%, pero con el tiempo todos vieron su valía para recomponer tanto armas como articulaciones. Con su pequeña fortuna montó un taller propio, donde creó por accidente un mortero que no disparaba hacia arriba, sino directamente contra el enemigo."
     {
         en = "%name% initially did not fit in well with %companyname%, but given time everyone saw %their% value in setting both weapons and joints back together. %They% took their small fortune and set up a workshop to call %their% own, accidentally creating a mortar that did not fire up in the air, but rather directly at the enemy."
-        es = ""
+        es = "Al principio, %name% no encajó bien en %companyname%, pero con el tiempo todos vieron su valía para recomponer tanto armas como articulaciones. Con su pequeña fortuna montó un taller propio, donde creó por accidente un mortero que no disparaba hacia arriba, sino directamente contra el enemigo."
     }
     // context: legend_inventor_background.create.m.GoodEnding
     {
@@ -98929,10 +98910,9 @@ local pairs = [
         es = "Al principio, %name% no encajó bien en %companyname%, pero con el tiempo todos vieron su valía para recomponer tanto armas como articulaciones. Con su pequeña fortuna montó un taller propio, donde creó por accidente un mortero que no disparaba hacia arriba, sino directamente contra el enemigo."
     }
     // context: legend_inventor_background.create.m.BadEnding
-    // antes: en="%name% was a misfit from the start, their lack of skill on the battlefield held them back compared to their stronger mercenary counterparts. Their journey ironically ended not on the battlefield but instead in their workshop, which stands only as a charred ruin." es="%name% nunca encajó desde el principio: su falta de destreza en el campo de batalla le hacía quedarse atrás frente a mercenarios más fuertes. Irónicamente, su viaje no terminó en el campo de batalla, sino en su taller, del que hoy solo quedan unas ruinas calcinadas."
     {
         en = "%name% was a misfit from the start, %their% lack of skill on the battlefield held %them% back compared to %their% stronger mercenary counterparts. %Their% journey ironically ended not on the battlefield but instead in %their% workshop, which now stands only a charred ruin."
-        es = ""
+        es = "%name% nunca encajó desde el principio: su falta de destreza en el campo de batalla le hacía quedarse atrás frente a mercenarios más fuertes. Irónicamente, su viaje no terminó en el campo de batalla, sino en su taller, del que hoy solo quedan unas ruinas calcinadas."
     }
     // context: legend_inventor_background.create.m.BadEnding
     {
@@ -98945,10 +98925,9 @@ local pairs = [
         es = "[color=%positive%]+20%[/color] Experiencia ganada"
     }
     // context: legend_inventor_background.onBuildDescription
-    // antes: en="{Having spent most of his life in and around %townname%, covered in books, conducting various experiments and creating all sort of contraptions, %name% eventually turned his eyes towards knights, soldiers, sellswords, brigands and others that live and die by the sword. Perhaps his knowledge could be applied to their circumstances? Could he possibly become a great fighter himself? Tempted and intrigued by his own thoughts, he wasted no time setting out to look for a mercenary company that would consider taking him in. What could go wrong?}" es="{Tras pasar la mayor parte de su vida en %townname% y sus alrededores, enterrado en libros, realizando experimentos de todo tipo y creando toda clase de artilugios, %name% acabó por fijarse en caballeros, soldados, mercenarios, bandoleros y demás gente que vive y muere por la espada. ¿Quizá sus conocimientos podrían aplicarse a sus circunstancias? ¿Podría llegar a convertirse él mismo en un gran guerrero? Tentado e intrigado por sus propias ideas, no perdió tiempo en salir a buscar una compañía de mercenarios que estuviera dispuesta a aceptarlo. ¿Qué podía salir mal?}"
     {
         en = "{Having spent most of %their% life in and around %townname%, covered in books, conducting various experiments and creating all sort of contraptions, %name% eventually turned %their% eyes towards knights, soldiers, sellswords, brigands and others that live and die by the sword. Perhaps %their% knowledge could be applied to their circumstances? Could %they% possibly become a great fighter %themselves%? Tempted and intrigued by %their% own thoughts, %they% wasted no time setting out to look for a mercenary company that would consider taking %them% in. What could go wrong?}"
-        es = ""
+        es = "{Tras pasar la mayor parte de su vida en %townname% y sus alrededores, enterrad%o% en libros, realizando experimentos de todo tipo y creando toda clase de artilugios, %name% acabó por fijarse en caballeros, soldados, mercenarios, bandoleros y demás gente que vive y muere por la espada. ¿Quizá sus conocimientos podrían aplicarse a sus circunstancias? ¿Podría llegar a convertirse %el% mism%o% en %un% gran guerrer%o%? Tentad%o% e intrigad%o% por sus propias ideas, no perdió tiempo en salir a buscar una compañía de mercenarios que estuviera dispuesta a aceptar%lo%. ¿Qué podía salir mal?}"
     }
     // context: legend_inventor_background.onBuildDescription
     {
@@ -99644,10 +99623,9 @@ local pairs = [
         es = "el Director"
     }
     // context: legend_puppet_master_background.onBuildDescription
-    // antes: en="{Chronically lazy, %name% was the son of a noble that had little interest in fencing, archery or diplomacy. They instead perferred to watch people move around like little ants from up high and command them as if they were the gilder themselves. | When a political rival ousted their father from power, %name% was forced into exile. | %name% was born a titan of a baby, already outmatching his siblings in strength and size. His natural gifts were never put to much use however. | %name% never had much disipline as a child, they would frequently cause mischief around their father's' estate. They discovered their dark gifts on accident while poking a living corpse trapped in the arches of the watermill, and the rest just fell into place. | %name% never understood why everyone was running around and so angry all the time. To them life is about relaxation and enjoying things, even if that involves having a small army of shuffling corpses to bring you drinks and clear the weeds from the herb garden. | %name% discovered their gifts early into their development. At first it was an accident involving a stray dog, but that experience quickly grew into an art form for %name% until they were exiled for their interests. | %name% was a child without a purpose. Born into nobility they spent their days as a child crushing ants and poking dead animals in the courtyard. Nothing interested %name% until they met an old man performing macabre tricks for the royal court...} {%name% always considered the old master to be their true father. With the death of the master the lowly pupil feels like a dark light has been extinguished from the world. Is it truely worth going on anymore?}" es="{Crónicamente perezoso, %name% era hijo de un noble y tenía poco interés por la esgrima, el tiro con arco o la diplomacia. Prefería observar desde lo alto cómo la gente se movía como hormiguitas y darle órdenes como si fuera el mismísimo Dorado. | Cuando un rival político despojó del poder a su padre, %name% tuvo que partir al exilio. | %name% fue un bebé titánico que ya superaba a sus hermanos en fuerza y tamaño. Sin embargo, nunca se sacó mucho partido de sus dones naturales. | %name% nunca tuvo mucha disciplina en su infancia y a menudo hacía travesuras por la finca de su padre. Descubrió sus oscuros dones por accidente al pinchar a un cadáver viviente atrapado en los arcos del molino de agua, y el resto vino solo. | %name% nunca entendió por qué todo el mundo andaba corriendo de un lado a otro y de tan mal humor todo el tiempo. A su modo de ver, la vida consiste en relajarse y disfrutar de las cosas, aunque eso implique tener un pequeño ejército de cadáveres que arrastran los pies para que te traigan bebidas y quiten las malas hierbas del huerto de hierbas aromáticas. | %name% descubrió sus dones a temprana edad. Al principio fue un accidente con un perro callejero, pero aquella experiencia pronto se convirtió en todo un arte para %name%, hasta que acabó en el exilio por sus aficiones. | %name% tuvo una infancia sin propósito. De cuna noble, pasaba los días aplastando hormigas y pinchando animales muertos en el patio. Nada interesaba a %name% hasta que conoció a un anciano que hacía trucos macabros para la corte real...} {%name% siempre consideró al viejo maestro su verdadero padre. Ahora que el maestro ha muerto, siente que una luz oscura se ha apagado en el mundo. ¿De verdad vale la pena seguir adelante?}"
     {
         en = "{Chronically lazy, %name% was the son of a noble that had little interest in fencing, archery or diplomacy. They instead preferred to watch people move around like little ants from up high and command them as if they were the gilder themselves. | When a political rival ousted their father from power, %name% was forced into exile. | %name% was born a titan of a baby, already outmatching his siblings in strength and size. His natural gifts were never put to much use however. | %name% never had much discipline as a child, they would frequently cause mischief around their father's' estate. They discovered their dark gifts on accident while poking a living corpse trapped in the arches of the watermill, and the rest just fell into place. | %name% never understood why everyone was running around and so angry all the time. To them life is about relaxation and enjoying things, even if that involves having a small army of shuffling corpses to bring you drinks and clear the weeds from the herb garden. | %name% discovered their gifts early into their development. At first it was an accident involving a stray dog, but that experience quickly grew into an art form for %name% until they were exiled for their interests. | %name% was a child without a purpose. Born into nobility they spent their days as a child crushing ants and poking dead animals in the courtyard. Nothing interested %name% until they met an old man performing macabre tricks for the royal court...} {%name% always considered the old master to be their true father. With the death of the master the lowly pupil feels like a dark light has been extinguished from the world. Is it truly worth going on anymore?}"
-        es = ""
+        es = "{Crónicamente perezoso, %name% era hijo de un noble y tenía poco interés por la esgrima, el tiro con arco o la diplomacia. Prefería observar desde lo alto cómo la gente se movía como hormiguitas y darle órdenes como si fuera el mismísimo Dorado. | Cuando un rival político despojó del poder a su padre, %name% tuvo que partir al exilio. | %name% fue un bebé titánico que ya superaba a sus hermanos en fuerza y tamaño. Sin embargo, nunca se sacó mucho partido de sus dones naturales. | %name% nunca tuvo mucha disciplina en su infancia y a menudo hacía travesuras por la finca de su padre. Descubrió sus oscuros dones por accidente al pinchar a un cadáver viviente atrapado en los arcos del molino de agua, y el resto vino solo. | %name% nunca entendió por qué todo el mundo andaba corriendo de un lado a otro y de tan mal humor todo el tiempo. A su modo de ver, la vida consiste en relajarse y disfrutar de las cosas, aunque eso implique tener un pequeño ejército de cadáveres que arrastran los pies para que te traigan bebidas y quiten las malas hierbas del huerto de hierbas aromáticas. | %name% descubrió sus dones a temprana edad. Al principio fue un accidente con un perro callejero, pero aquella experiencia pronto se convirtió en todo un arte para %name%, hasta que acabó en el exilio por sus aficiones. | %name% tuvo una infancia sin propósito. De cuna noble, pasaba los días aplastando hormigas y pinchando animales muertos en el patio. Nada interesaba a %name% hasta que conoció a un anciano que hacía trucos macabros para la corte real...} {%name% siempre consideró al viejo maestro su verdadero padre. Ahora que el maestro ha muerto, siente que una luz oscura se ha apagado en el mundo. ¿De verdad vale la pena seguir adelante?}"
     }
     // context: legend_puppet_master_background.onBuildDescription
     {
@@ -99673,7 +99651,7 @@ local pairs = [
     // context: legend_reanimator_background.create.m.BadEnding
     {
         en = "Seeing their affliction as a permanent problem that wouldn't go away, %name% split from the company shorting after your departure. They took a different approach and looked for cures closer to the grave, allowing a puppet of their own correction to bite them. Upon taking their own life shortly after, %name% did not rise as coherent as they intended - instead as a spectator to their own body's actions. They remained trapped and decaying until a mercenary company cut them down outside of a nameless hamlet."
-        es = ""
+        es = "Al ver su aflicción como un problema permanente que no iba a desaparecer, %name% se separó de la compañía poco después de tu marcha. Probó otro enfoque y buscó la cura más cerca de la tumba: se dejó morder por una marioneta de su propia creación. Cuando se quitó la vida poco después, %name% no se alzó con la lucidez que esperaba, sino que se limitó a contemplar lo que hacía su propio cuerpo. Siguió en esa prisión, pudriéndose, hasta que una compañía de mercenarios le dio muerte a las afueras de una aldea sin nombre."
     }
     // context: legend_reanimator_background.create.m.Titles
     {
@@ -99914,10 +99892,9 @@ local pairs = [
         es = "Los jóvenes aspirantes son estudiantes que aún no han demostrado ser cazadores de brujas competentes."
     }
     // context: legend_youngblood_background.create.m.GoodEnding
-    // antes: en="The time %name% spent in %companyname% was not something they were prepared for - for years they had learnt about the hidden horrors of the world in great detail, but seeing them come off the page and jump at them firsthand was an entirely new experience. Regardless, %they% thrived in their new practical studies and made a name for themselves, eventually retiring to a nameless hamlet of only a dozen people where they would take the occasional small contract to keep their skills sharp." es="%name% no estaba preparad%o% para el tiempo que pasó en %companyname%: durante años había estudiado con todo detalle los horrores ocultos del mundo, pero verlos salir de las páginas y lanzarse sobre %el% en persona fue una experiencia completamente nueva. Aun así, prosperó en sus nuevos estudios prácticos y se labró un nombre, y acabó retirándose a una aldea sin nombre de apenas una docena de habitantes, donde aceptaba algún que otro contrato menor para no perder práctica."
     {
         en = "The time %name% spent in %companyname% was not something %they% was prepared for - for years %they% had learnt about the hidden horrors of the world in great detail, but seeing them come off the page and jump at %them% firsthand was an entirely new experience. Regardless, %they% thrived in %their% new practical studies and made a name for %themselves%, eventually retiring to a nameless hamlet of only a dozen people where %they% would take the occasional small contract to keep %their% skills sharp."
-        es = ""
+        es = "%name% no estaba preparad%o% para el tiempo que pasó en %companyname%: durante años había estudiado con todo detalle los horrores ocultos del mundo, pero verlos salir de las páginas y lanzarse sobre %el% en persona fue una experiencia completamente nueva. Aun así, prosperó en sus nuevos estudios prácticos y se labró un nombre, y acabó retirándose a una aldea sin nombre de apenas una docena de habitantes, donde aceptaba algún que otro contrato menor para no perder práctica."
     }
     // context: legend_youngblood_background.create.m.GoodEnding
     {
@@ -99925,10 +99902,9 @@ local pairs = [
         es = "%name% no estaba preparad%o% para el tiempo que pasó en %companyname%: durante años había estudiado con todo detalle los horrores ocultos del mundo, pero verlos salir de las páginas y lanzarse sobre %el% en persona fue una experiencia completamente nueva. Aun así, prosperó en sus nuevos estudios prácticos y se labró un nombre, y acabó retirándose a una aldea sin nombre de apenas una docena de habitantes, donde aceptaba algún que otro contrato menor para no perder práctica."
     }
     // context: legend_youngblood_background.create.m.BadEnding
-    // antes: en="%name% was a quick learner, but the divergence from theroy to practice posed great difficulty. Although they did not now it, %they% struggled keeping pace with %companyname% and left shortly after you did. On their first night they found shelter from the elements in what they thought was an old cave - only to find out too late that it was a safe haven for hemovores." es="%name% aprendía rápido, pero el salto de la teoría a la práctica le resultó muy difícil. Aunque no lo sabía, le costaba seguir el ritmo de %companyname%, y se marchó poco después que tú. La primera noche se resguardó de la intemperie en lo que creía una vieja cueva, y descubrió demasiado tarde que era un refugio de hemóvoros."
     {
         en = "%name% was a quick learner, but the divergence from theory to practice posed great difficulty. Although %they% did not now it, %they% struggled keeping pace with %companyname% and left shortly after you did. On %their% first night %they% found shelter from the elements in what %they% thought was an old cave - only to find out too late that it was a safe haven for hemovores."
-        es = ""
+        es = "%name% aprendía rápido, pero el salto de la teoría a la práctica le resultó muy difícil. Aunque no lo sabía, le costaba seguir el ritmo de %companyname%, y se marchó poco después que tú. La primera noche se resguardó de la intemperie en lo que creía una vieja cueva, y descubrió demasiado tarde que era un refugio de hemóvoros."
     }
     // context: legend_youngblood_background.create.m.BadEnding
     {
@@ -99956,10 +99932,9 @@ local pairs = [
         es = "[color=%positive%]+10[/color] de Resolución en las pruebas de moral contra efectos de miedo, pánico o control mental, y puede fabricar estacas de madera para usarlas contra los vampiros"
     }
     // context: legend_youngblood_background.onBuildDescription
-    // antes: en="{%name% has always been a strange child, | %name% has had an odd upbringing, | %name% is a curious sort,} {so young but equally unswayed by the advances of either sex. | quiet and calculating, they often react indifferantly to the pulls of glory and gold. | often forgoing the basic needs of most mercenaries almost as a form of penance.} {A few years ago, %they% shadowed two older witchhunters who taught them how to hunt a variety of horrors. | Picked up from %townname% at a young age, %they% had a differant childhood to most. Other children heard about the horrors that would come for them while they sleep, %name% was told how to kill them. | When %randomtown% was sacked by the undead, %name% stood proud and using a sling managed to kill a dozen of the dead by sitting on a rooftop for several nights. | Led into the woods by %their% parents to die, %name% stumbled into an altercation involving a beasthunter and a witch, which started their reputation as a hag slayer. | At a yound age, %they% left home in the middle of the night to live in the woods, shortly after they were picked up by a hunting party of witchhunters who used them as bait for a witch. %name% never felt so alive.} {Unfortunately, %their% tutorship was cut short when an unknown force destroyed the order they had been training under. While not a fully fledged witchhunter, %they% can still become one of the best - given time. | Being suddenly awoken from a hard day of study and training by a raging fire, %name% fled the order's stronghold with a few other students - who were gradually picked off in the wilderness. | %name% was almost killed during the siege on the order's stronghold, narrowly escaping from the burning fire and crumbling towers.'}" es="{%name% siempre ha sido %un% niñ%o% extrañ%o%, | %name% ha tenido una crianza peculiar, | %name% es todo un bicho raro,} {tan joven y, aun así, inmune a los avances de uno y otro sexo. | callad%o% y metódic%o%, suele mostrarse indiferente ante el atractivo de la gloria y el oro. | y a menudo renuncia a las necesidades básicas de casi cualquier mercenario, casi como una forma de penitencia.} {Hace unos años, siguió como una sombra a dos cazadores de brujas veteranos que le enseñaron a cazar toda clase de horrores. | Recogid%o% en %townname% a una edad temprana, tuvo una infancia distinta a la de la mayoría. A otros niños les hablaban de los horrores que vendrían por ellos mientras dormían; a %name% le enseñaron a matarlos. | Cuando los no muertos saquearon %randomtown%, %name% se mantuvo firme y, armad%o% con una honda, logró matar a una docena de muertos desde un tejado en el que pasó varias noches. | Abandonad%o% en el bosque por sus padres para que muriera, %name% se topó con un enfrentamiento entre un cazador de bestias y una bruja, y así empezó su fama de matabrujas. | A una edad temprana, se fue de casa en plena noche para vivir en el bosque; poco después %lo% recogió una partida de cazadores de brujas, que %lo% usó como cebo para una bruja. %name% nunca se había sentido tan viv%o%.} {Por desgracia, su formación se vio interrumpida cuando una fuerza desconocida destruyó la orden con la que se había estado formando. Aunque aún no domina del todo el oficio de cazar brujas, todavía puede llegar a estar entre los mejores, con tiempo. | Despertad%o% de golpe por un fuego voraz tras un duro día de estudio y entrenamiento, %name% huyó de la fortaleza de la orden con unos pocos estudiantes más, que fueron cayendo uno a uno en la naturaleza salvaje. | %name% estuvo a punto de morir durante el asedio a la fortaleza de la orden, y escapó por los pelos del fuego y de las torres que se derrumbaban.}"
     {
         en = "{%name% has always been a strange child, | %name% has had an odd upbringing, | %name% is a curious sort,} {so young but equally unswayed by the advances of either sex. | quiet and calculating, %they% often reacts indifferently to the pulls of glory and gold. | often forgoing the basic needs of most mercenaries almost as a form of penance.} {A few years ago, %they% shadowed two older witchhunters who taught %them% how to hunt a variety of horrors. | Picked up from %townname% at a young age, %they% had a different childhood to most. While other children heard about the horrors that would come for them while they slept, %name% was told how to kill them. | When %randomtown% was sacked by the undead, %name% stood proud and using a sling managed to kill a dozen of the dead, sitting out of their reach on a rooftop for several nights. | Led into the woods by %their% parents to die, %name% stumbled into an altercation involving a beasthunter and a witch, which started %their% reputation as a hag slayer. | At a young age, %they% left home in the middle of the night to live in the woods, shortly after %they% was picked up by a hunting party of witchhunters who used %them% as bait for a witch. %name% never felt so alive.} {Unfortunately, %their% tutorship was cut short when an unknown force destroyed the order %they% had been training under. While not a fully fledged witchhunter, %they% can still become one of the best - given time. | Being suddenly awoken from a hard day of study and training by a raging fire, %name% fled the order's stronghold with a few other students - who were gradually picked off in the wilderness. | %name% was almost killed during the siege on the order's stronghold, narrowly escaping from the burning fire and crumbling towers.'}"
-        es = ""
+        es = "{%name% siempre ha sido %un% niñ%o% extrañ%o%, | %name% ha tenido una crianza peculiar, | %name% es todo un bicho raro,} {tan joven y, aun así, inmune a los avances de uno y otro sexo. | callad%o% y metódic%o%, suele mostrarse indiferente ante el atractivo de la gloria y el oro. | y a menudo renuncia a las necesidades básicas de casi cualquier mercenario, casi como una forma de penitencia.} {Hace unos años, siguió como una sombra a dos cazadores de brujas veteranos que le enseñaron a cazar toda clase de horrores. | Recogid%o% en %townname% a una edad temprana, tuvo una infancia distinta a la de la mayoría. Mientras a otros niños les hablaban de los horrores que vendrían por ellos mientras dormían, a %name% le enseñaron a matarlos. | Cuando los no muertos saquearon %randomtown%, %name% se mantuvo firme y, armad%o% con una honda, logró matar a una docena de muertos desde un tejado, fuera de su alcance, donde pasó varias noches. | Abandonad%o% en el bosque por sus padres para que muriera, %name% se topó con un enfrentamiento entre un cazador de bestias y una bruja, y así empezó su fama de matabrujas. | A una edad temprana, se fue de casa en plena noche para vivir en el bosque; poco después %lo% recogió una partida de cazadores de brujas, que %lo% usó como cebo para una bruja. %name% nunca se había sentido tan viv%o%.} {Por desgracia, su formación se vio interrumpida cuando una fuerza desconocida destruyó la orden con la que se había estado formando. Aunque aún no domina del todo el oficio de cazar brujas, todavía puede llegar a estar entre los mejores, con tiempo. | Despertad%o% de golpe por un fuego voraz tras un duro día de estudio y entrenamiento, %name% huyó de la fortaleza de la orden con unos pocos estudiantes más, que fueron cayendo uno a uno en la naturaleza salvaje. | %name% estuvo a punto de morir durante el asedio a la fortaleza de la orden, y escapó por los pelos del fuego y de las torres que se derrumbaban.}"
     }
     // context: legend_youngblood_background.onBuildDescription
     {
@@ -100015,8 +99990,8 @@ local pairs = [
         //  ? "[color=%positive%]+33%[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("melee_defense") + ", [color=%positive%]+100%[/color] " + ::Legends.Text.inlineIcons("ranged_defense") + ", Not affected by Zones of Control"
         //  : "[color=%negative%]-33%[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons("initiative") + ", [color=%negative%]-1[/color] " + ::Legends.Text.inlineIcons("vision") + ", +33% " + ::Legends.Text.inlineIcons("damage_received") + " from Nightmare");
         mode = "pattern"
-        en = "[color=%positive%]+33%[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%positive%]+100%[/color] <::Legends.Text.inlineIcons(ranged_defense)>, Not affected by Zones of Control"
-        es = ""
+        en = "[color=%positive%]+33%[/color] <i1:str>, [color=%positive%]+10[/color] <i2:str>, [color=%positive%]+100%[/color] <i3:str>, Not affected by Zones of Control"
+        es = "[color=%positive%]+33%[/color] <i1>, [color=%positive%]+10[/color] <i2>, [color=%positive%]+100%[/color] <i3>, no le afectan las Zonas de Control"
     }
     // context: legend_alp_realm_of_shadow_effect.::inherit().getActorHoverTooltip
     {
@@ -100024,15 +99999,14 @@ local pairs = [
         //  ? "[color=%positive%]+33%[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("melee_defense") + ", [color=%positive%]+100%[/color] " + ::Legends.Text.inlineIcons("ranged_defense") + ", Not affected by Zones of Control"
         //  : "[color=%negative%]-33%[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons("initiative") + ", [color=%negative%]-1[/color] " + ::Legends.Text.inlineIcons("vision") + ", +33% " + ::Legends.Text.inlineIcons("damage_received") + " from Nightmare");
         mode = "pattern"
-        en = "[color=%negative%]-33%[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%negative%]-1[/color] <::Legends.Text.inlineIcons(vision)>, +33% <::Legends.Text.inlineIcons(damage_received)> from Nightmare"
-        es = ""
+        en = "[color=%negative%]-33%[/color] <i1:str>, [color=%negative%]-10%[/color] <i2:str>, [color=%negative%]-1[/color] <i3:str>, +33% <i4:str> from Nightmare"
+        es = "[color=%negative%]-33%[/color] <i1>, [color=%negative%]-10%[/color] <i2>, [color=%negative%]-1[/color] <i3>, +33% <i4> de Pesadilla"
     }
     // FILE: scripts\skills\effects\legend_apothecary_mushrooms_effect.nut
     // context: legend_apothecary_mushrooms_effect.create.m.Description
-    // antes: en="I can see infinity! This character is in a mushroom-induced trance and seems to barely be tied to reality. They move gracefully, avoiding attacks and barely feeling pain, but seem hesitant to hurt anything or anyone. The effect will slowly wear off over [color=%negative%]<turns:int>[/color] more turn(s)." es="¡Puedo ver el infinito! Este personaje está en un trance inducido por hongos y apenas parece conectado con la realidad. Se mueve con elegancia, esquivando ataques y sin apenas sentir dolor, pero parece reacio a hacer daño a nada ni a nadie. El efecto se disipará poco a poco a lo largo de [color=%negative%]<turns>[/color] turno(s) más."
     {
         en = "I can see infinity! This character is in a mushroom-induced trance and seems to barely be tied to reality. They move gracefully, avoiding attacks and barely feeling pain, but seem hesitant to hurt anything or anyone."
-        es = ""
+        es = "¡Puedo ver el infinito! Este personaje está en un trance inducido por hongos y apenas parece conectado con la realidad. Se mueve con elegancia, esquivando ataques y sin apenas sentir dolor, pero parece reacio a hacer daño a nada ni a nadie."
     }
     // context: legend_apothecary_mushrooms_effect.getDescription
     {
@@ -100068,8 +100042,8 @@ local pairs = [
     {
         // return "[color=%negative%]-" + (10 * this.m.Stacks) + "%[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt") + ", " + "[color=%positive%]+" + (10 * this.m.Stacks) + "[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", no morale check upon losing HP";
         mode = "pattern"
-        en = "[color=%negative%]-<10*this.m.Stacks>%[/color] Melee <::Legends.Text.inlineIcons(damage_dealt)>, [color=%positive%]+<10*this.m.Stacks>[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, no morale check upon losing HP"
-        es = ""
+        en = "[color=%negative%]-<malus:int>%[/color] Melee <i1:str>, [color=%positive%]+<bonus:int>[/color] <i2:str>, no morale check upon losing HP"
+        es = "[color=%negative%]-<malus>%[/color] <i1> cuerpo a cuerpo, [color=%positive%]+<bonus>[/color] <i2>, sin pruebas de moral al perder Puntos de vida"
     }
     // FILE: scripts\skills\effects\legend_armor_tracking_effect.nut
     // context: legend_armor_tracking_effect.create.m.Description
@@ -100107,14 +100081,14 @@ local pairs = [
     {
         // return ::Legends.Text.inlineIcons(["action_points", "fatigue", "damage_dealt"]) + " of the next AoE swing lowered";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons([action_points, fatigue, damage_dealt])> of the next AoE swing lowered"
-        es = ""
+        en = "<icons:str> of the next AoE swing lowered"
+        es = "<icons> del siguiente golpe de área reducidos"
     }
     // FILE: scripts\skills\effects\legend_baffled_effect.nut
     // context: legend_baffled_effect.create.m.Description
     {
         en = "Confused after receiving a blow."
-        es = ""
+        es = "Sufre confusión tras recibir un golpe."
     }
     // context: legend_baffled_effect.getTooltip.tooltip.extend().text
     {
@@ -100139,12 +100113,7 @@ local pairs = [
         es = "<name> se sacudió el desconcierto gracias a su fisiología antinatural"
     }
     // context: legend_baffled_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-15%[/color] " + ::Legends.Text.inlineIcons(["damage_dealt", "fatigue", "initiative"]);
-        mode = "pattern"
-        en = "[color=%negative%]-15%[/color] <::Legends.Text.inlineIcons([damage_dealt, fatigue, initiative])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-15%[/color] <::Legends.Text.inlineIcons([damage_dealt, fatigue, initiative])>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_baffled_effect.getDescription
     {
         // return "This character is confused. Will wear off in [color=%negative%]" + this.m.TurnsLeft + "[/color] turn(s).";
@@ -100170,36 +100139,35 @@ local pairs = [
     // context: legend_basilisk_drone_potion_effect.create.m.Description
     {
         en = "Mutated depth perception gives %them% a knack for striking skulls. But then when you are wielding a flail, everything suddenly looks like a skull..."
-        es = ""
+        es = "Su percepción de la profundidad, mutada, le da buena mano para golpear cráneos. Claro que, cuando empuñas un mayal, de pronto todo parece un cráneo..."
     }
     // context: legend_basilisk_drone_potion_effect.getTooltip.ret.text
     {
         en = "[color=%positive%]+5%[/color] chance to hit the head"
-        es = ""
+        es = "[color=%positive%]+5%[/color] de probabilidad de impactar en la cabeza"
     }
     // context: legend_basilisk_drone_potion_effect.getTooltip.ret.text
     {
         en = "Deal [color=%positive%]+10%[/color] more damage when hitting the head with any weapon"
-        es = ""
+        es = "Inflige un [color=%positive%]+10%[/color] más de daño al impactar en la cabeza con cualquier arma"
     }
     // context: legend_basilisk_drone_potion_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+5%[/color] " + ::Legends.Text.inlineIcons("chance_to_hit_head") + ", [color=%positive%]+10%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + " on hitting the head";
         mode = "pattern"
-        en = "[color=%positive%]+5%[/color] <::Legends.Text.inlineIcons(chance_to_hit_head)>, [color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(damage_dealt)> on hitting the head"
-        es = ""
+        en = "[color=%positive%]+5%[/color] <i1:str>, [color=%positive%]+10%[/color] <i2:str> on hitting the head"
+        es = "[color=%positive%]+5%[/color] <i1>, [color=%positive%]+10%[/color] <i2> al impactar en la cabeza"
     }
     // FILE: scripts\skills\effects\legend_basilisk_poison_effect.nut
     // context: legend_basilisk_poison_effect.create.m.Description
     {
         en = "%Their% veins are black and bloated, tears swell in their eyes, and %their% breathing is shallow."
-        es = ""
+        es = "Tiene las venas negras e hinchadas, los ojos anegados en lágrimas y la respiración superficial."
     }
     // context: legend_basilisk_poison_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%negative%]-<val:int>[/color] Resolve" es="[color=%negative%]-<val>[/color] de Resolución"
     {
         en = "[color=%negative%]-%_20malus%[/color] Resolve"
-        es = ""
+        es = "[color=%negative%]-%_20malus%[/color] de Resolución"
     }
     // context: legend_basilisk_poison_effect.getTooltip.text
     {
@@ -100209,10 +100177,9 @@ local pairs = [
         es = "[color=%negative%]-<val>[/color] de Resolución"
     }
     // context: legend_basilisk_poison_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%negative%]-<val:int>[/color]% Max Fatigue" es="[color=%negative%]-<val>[/color]% de Fatiga máxima"
     {
         en = "[color=%negative%]-%_20malus%[/color]% Max Fatigue"
-        es = ""
+        es = "[color=%negative%]-%_20malus%[/color]% de Fatiga máxima"
     }
     // context: legend_basilisk_poison_effect.getTooltip.text
     {
@@ -100222,10 +100189,9 @@ local pairs = [
         es = "[color=%negative%]-<val>[/color]% de Fatiga máxima"
     }
     // context: legend_basilisk_poison_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%negative%]-<val:int>[/color] Fatigue Recovery" es="[color=%negative%]-<val>[/color] de recuperación de Fatiga"
     {
         en = "[color=%negative%]-%_3malus%[/color] Fatigue Recovery"
-        es = ""
+        es = "[color=%negative%]-%_3malus%[/color] de recuperación de Fatiga"
     }
     // context: legend_basilisk_poison_effect.getTooltip.text
     {
@@ -100235,10 +100201,9 @@ local pairs = [
         es = "[color=%negative%]-<val>[/color] de recuperación de Fatiga"
     }
     // context: legend_basilisk_poison_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%negative%]-<val:int>[/color]% Initiative" es="[color=%negative%]-<val>[/color]% de Iniciativa"
     {
         en = "[color=%negative%]-%_20malus%[/color]% Initiative"
-        es = ""
+        es = "[color=%negative%]-%_20malus%[/color]% de Iniciativa"
     }
     // context: legend_basilisk_poison_effect.getTooltip.text
     {
@@ -100248,12 +100213,7 @@ local pairs = [
         es = "[color=%negative%]-<val>[/color]% de Iniciativa"
     }
     // context: legend_basilisk_poison_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + (this.m.Stacks * 20) + "[/color] " + ::Legends.Text.inlineIcons("bravery") + ", " + "[color=%negative%]-" + (this.m.Stacks * 20) + "%[/color] " + ::Legends.Text.inlineIcons(["fatigue", "initiative"]) + ", [color=%negative%]-" + (this.m.Stacks * 3) + "[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_down");
-        mode = "pattern"
-        en = "[color=%negative%]-<this.m.Stacks*20>[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%negative%]-<this.m.Stacks*20>%[/color] <::Legends.Text.inlineIcons([fatigue, initiative])>, [color=%negative%]-<this.m.Stacks*3>[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<this.m.Stacks*20>[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%negative%]-<this.m.Stacks*20>%[/color] <::Legends.Text.inlineIcons([fatigue, initiative])>, [color=%negative%]-<this.m.Stacks*3>[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_basilisk_poison_effect.getDescription
     {
         // return "This character has received a venomous bite. Their veins are black and bloated, tears swell in their eyes, and their breathing is shallow. This effect will slowly wear off over [color=%negative%]" + this.m.TurnsLeft + "[/color] more turn(s).";
@@ -100265,14 +100225,14 @@ local pairs = [
     // context: legend_basilisk_sentry_potion_effect.create.m.Description
     {
         en = "Mutated hyperactive organs purge %their% system off any toxins, close wounds and keep %their% head clear."
-        es = ""
+        es = "Sus órganos mutados e hiperactivos purgan su organismo de toda toxina, cierran las heridas y le mantienen la cabeza despejada."
     }
     // context: legend_basilisk_sentry_potion_effect.getActorHoverTooltip
     {
         // return "Reduces duration of negative effects by [color=%negative%]5[/color]" + ::Legends.Text.inlineIcons("turns_left");
         mode = "pattern"
-        en = "Reduces duration of negative effects by [color=%negative%]5[/color]<::Legends.Text.inlineIcons(turns_left)>"
-        es = ""
+        en = "Reduces duration of negative effects by [color=%negative%]5[/color]<icon:str>"
+        es = "Reduce la duración de los efectos negativos en [color=%negative%]5[/color]<icon>"
     }
     // FILE: scripts\skills\effects\legend_beer_buzz_effect.nut
     // context: legend_beer_buzz_effect.getDescription
@@ -100319,10 +100279,9 @@ local pairs = [
         es = "El olor a sangre y muerte sume a este personaje en una furia incontrolable. Una vez desatada, debe alimentarla sin descanso para mantenerla."
     }
     // context: legend_berserker_rage_effect.getTooltip.text
-    // antes: en="[color=%positive%]<stacks:int>%[/color] Damage increase" es="[color=%positive%]<stacks>%[/color] de aumento de daño"
     {
         en = "[color=%positive%]%_stacks%%[/color] Damage increase"
-        es = ""
+        es = "[color=%positive%]%_stacks%%[/color] de aumento de daño"
     }
     // context: legend_berserker_rage_effect.getTooltip.text
     {
@@ -100332,12 +100291,7 @@ local pairs = [
         es = "[color=%positive%]<stacks>%[/color] de aumento de daño"
     }
     // context: legend_berserker_rage_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons(["bravery", "initiative"]) + ", [color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%negative%]-" + ::Math.minf(70, 2 * this.m.Stacks) + "[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([bravery, initiative])>, [color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%negative%]-<::Math.minf(70, 2*this.m.Stacks)>[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([bravery, initiative])>, [color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%negative%]-<::Math.minf(70, 2*this.m.Stacks)>[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_berserker_rage_effect.getTooltip.text
     {
         // text = "[color=%positive%]+" + this.Math.minf(70, 2 * this.m.RageStacks) + "%[/color] Damage Reduction"
@@ -100366,7 +100320,7 @@ local pairs = [
     // context: legend_bone_plating_effect.getActorHoverTooltip
     {
         en = "Completely absorbs the next hit"
-        es = ""
+        es = "Absorbe por completo el siguiente golpe"
     }
     // FILE: scripts\skills\effects\legend_bracing_for_impact_effect.nut
     // context: legend_bracing_for_impact_effect.create.m.Description
@@ -100385,12 +100339,7 @@ local pairs = [
         es = "[color=%positive%]+5[/color] Resolución"
     }
     // context: legend_bracing_for_impact_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons(["ranged_skill", "bravery"]) + ", [color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("ranged_defense");
-        mode = "pattern"
-        en = "[color=%positive%]+5[/color] <::Legends.Text.inlineIcons([ranged_skill, bravery])>, [color=%positive%]+10[/color] <::Legends.Text.inlineIcons(ranged_defense)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+5[/color] <::Legends.Text.inlineIcons([ranged_skill, bravery])>, [color=%positive%]+10[/color] <::Legends.Text.inlineIcons(ranged_defense)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_brothers_in_chains_effect.nut
     // context: legend_brothers_in_chains_effect.create.m.Description
     {
@@ -100426,12 +100375,7 @@ local pairs = [
         es = "[color=%positive%]+<bonus>[/color] de Defensa a distancia"
     }
     // context: legend_brothers_in_chains_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons(["melee_skill", "ranged_skill", "melee_defense", "ranged_defense", "bravery"]);
-        mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill, melee_defense, ranged_defense, bravery])>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill, melee_defense, ranged_defense, bravery])>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_brothers_in_chains_effect.getTooltip.text
     {
         // text = "[color=%positive%]+" + this.m.ResolveBonus + "[/color] Resolve"
@@ -100443,36 +100387,30 @@ local pairs = [
     // context: legend_buckler_defense_effect.create.m.Description
     {
         en = "Fighting with a buckler, this character depends on quick reactions to keep themselves safe of harm."
-        es = ""
+        es = "Al luchar con una rodela, este personaje depende de sus reflejos rápidos para mantenerse a salvo."
     }
     // context: legend_buckler_defense_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+%_bonus%[/color] Melee Defense"
-        es = ""
+        es = "[color=%positive%]+%_bonus%[/color] de Defensa cuerpo a cuerpo"
     }
     // context: legend_buckler_defense_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+%_rangedBonus%[/color] Ranged Defense"
-        es = ""
+        es = "[color=%positive%]+%_rangedBonus%[/color] de Defensa a distancia"
     }
     // context: legend_buckler_defense_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+%_bonus%[/color] Block"
-        es = ""
+        es = "[color=%positive%]+%_bonus%[/color] de Bloqueo"
     }
     // context: legend_buckler_defense_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "block"]) + ", [color=%positive%]+" + ::Math.round(this.getBonus() / 2) + "[/color] " + ::Legends.Text.inlineIcons("ranged_defense");
-        mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] <::Legends.Text.inlineIcons([melee_defense, block])>, [color=%positive%]+<::Math.round(this.getBonus()/2)>[/color] <::Legends.Text.inlineIcons(ranged_defense)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.getBonus()>[/color] <::Legends.Text.inlineIcons([melee_defense, block])>, [color=%positive%]+<::Math.round(this.getBonus()/2)>[/color] <::Legends.Text.inlineIcons(ranged_defense)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_cheered_on_effect.nut
     // context: legend_cheered_on_effect.create.m.Description
-    // antes: en="This character has been encouraged by hearing just the right words, and is ready to give it their all." es="Este personaje se ha animado al oír las palabras justas y está dispuesto a darlo todo."
     {
         en = "Encouraged by hearing just the right words, ready to give it %their% all."
-        es = ""
+        es = "Animad%o% al oír las palabras justas, dispuest%o% a darlo todo."
     }
     // context: legend_cheered_on_effect.create.m.Description
     {
@@ -100480,17 +100418,12 @@ local pairs = [
         es = "Este personaje se ha animado al oír las palabras justas y está dispuesto a darlo todo."
     }
     // context: legend_cheered_on_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+2[/color] " + ::Legends.Text.inlineIcons("action_points");
-        mode = "pattern"
-        en = "[color=%positive%]+2[/color] <::Legends.Text.inlineIcons(action_points)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+2[/color] <::Legends.Text.inlineIcons(action_points)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_choked_effect.nut
     // context: legend_choked_effect.create.m.Description
     {
         en = "Choked out and exhausted."
-        es = ""
+        es = "Este personaje está estrangulado y agotado."
     }
     // context: legend_choked_effect.getTooltip.tooltip.extend().text
     {
@@ -100498,12 +100431,7 @@ local pairs = [
         es = "[color=%negative%]-15[/color] de Fatiga recuperada por turno"
     }
     // context: legend_choked_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-15[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_down");
-        mode = "pattern"
-        en = "[color=%negative%]-15[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-15[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_choked_effect.getDescription
     {
         // return "This character has recently been choked out and is exhausted. They will catch their breath in [color=%negative%]" + this.m.TurnsLeft + "[/color] turn(s).";
@@ -100513,10 +100441,9 @@ local pairs = [
     }
     // FILE: scripts\skills\effects\legend_commanded_effect.nut
     // context: legend_commanded_effect.create.m.Description
-    // antes: en="This character has been commanded by a superior, they will now push themselves to do it." es="Un superior le ha dado una orden a este personaje, que ahora se esforzará al máximo por cumplirla."
     {
         en = "Received commands from a superior, %they% will now push %themselves% to greater heights."
-        es = ""
+        es = "Ha recibido órdenes de un superior y ahora se esforzará por llegar más alto."
     }
     // context: legend_commanded_effect.create.m.Description
     {
@@ -100526,7 +100453,7 @@ local pairs = [
     // context: legend_commanded_effect.getTooltip.text
     {
         en = "[color=%positive%]+4[/color] Action Points"
-        es = ""
+        es = "[color=%positive%]+4[/color] Puntos de acción"
     }
     // context: legend_commanded_effect.getTooltip.text
     {
@@ -100536,43 +100463,33 @@ local pairs = [
     // context: legend_commanded_effect.getTooltip.text
     {
         en = "[color=%positive%]+15[/color] Ranged Skill"
-        es = ""
+        es = "[color=%positive%]+15[/color] de Habilidad a distancia"
     }
     // context: legend_commanded_effect.getTooltip.text
     {
         en = "[color=%positive%]+5[/color] Melee Defense"
-        es = ""
+        es = "[color=%positive%]+5[/color] de Defensa cuerpo a cuerpo"
     }
     // context: legend_commanded_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+4[/color] " + ::Legends.Text.inlineIcons("action_points") + ", [color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("melee_skill") + ", [color=%positive%]+15[/color] " + ::Legends.Text.inlineIcons("ranged_skill") + ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", [color=%positive%]+50[/color] " + ::Legends.Text.inlineIcons("initiative") + ", [color=%negative%]-50%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%positive%]+4[/color] <::Legends.Text.inlineIcons(action_points)>, [color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_skill)>, [color=%positive%]+15[/color] <::Legends.Text.inlineIcons(ranged_skill)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%positive%]+50[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%negative%]-50%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+4[/color] <::Legends.Text.inlineIcons(action_points)>, [color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_skill)>, [color=%positive%]+15[/color] <::Legends.Text.inlineIcons(ranged_skill)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%positive%]+50[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%negative%]-50%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_compromised_armor_effect.nut
     // context: legend_compromised_armor_effect.create.m.Description
     {
         en = "%Their% armor is compromised from a recent strike."
-        es = ""
+        es = "Su armadura ha quedado comprometida por un golpe reciente."
     }
     // context: legend_compromised_armor_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+20%[/color] Direct Damage Received"
-        es = ""
+        es = "[color=%positive%]+20%[/color] de daño directo recibido"
     }
     // context: legend_compromised_armor_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+20%[/color] Armor Damage Received"
-        es = ""
+        es = "[color=%positive%]+20%[/color] de daño a la armadura recibido"
     }
     // context: legend_compromised_armor_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+20%[/color] " + ::Legends.Text.inlineIcons(["damage_received", "armor_damage_received"]);
-        mode = "pattern"
-        en = "[color=%positive%]+20%[/color] <::Legends.Text.inlineIcons([damage_received, armor_damage_received])>"
-        es = ""
-    }
+    // en = "[color=%positive%]+20%[/color] <::Legends.Text.inlineIcons([damage_received, armor_damage_received])>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_compromised_armor_effect.create.m.Description
     {
         en = "This character has their armor compromised from a recent strike. Increase damage ignoring armor by 20%."
@@ -100587,26 +100504,25 @@ local pairs = [
     // context: legend_conqueror_potion_effect.create.m.Description
     {
         en = "Has mutated %their% blood into a thick, blue liquid capable of instantly closing %their% veins upon them being cut. Doesn't necessarily make them more noble, though."
-        es = ""
+        es = "Su sangre ha mutado en un líquido espeso y azul, capaz de cerrarle las venas al instante si se las cortan. Aunque eso no %lo% vuelve necesariamente más noble."
     }
     // context: legend_conqueror_potion_effect.getTooltip.ret.text
     {
         en = "Is immune to bleeding"
-        es = ""
+        es = "Es inmune al sangrado"
     }
     // context: legend_conqueror_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Bleeding";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Bleeding"
-        es = ""
+        en = "<icon:str> to Bleeding"
+        es = "<icon> al sangrado"
     }
     // FILE: scripts\skills\effects\legend_consecrated_effect.nut
     // context: legend_consecrated_effect.create.m.Description
-    // antes: en="This character is being consecrated by holy flames." es="Este personaje está siendo consagrado por llamas sagradas."
     {
         en = "This character is consecrated in the holy flames."
-        es = ""
+        es = "Este personaje está consagrado en las llamas sagradas."
     }
     // context: legend_consecrated_effect.create.m.Description
     {
@@ -100630,9 +100546,10 @@ local pairs = [
     // context: legend_consecrated_effect.getTooltip.ret.push().text
     {
         // text = "Loses immunity to Bleeding, Injuries and Poison." + damageText + turnsText,
+        // damageText = format(" Take %s - %s damage at the end of each turn.", getColorized(DamageMin), getColorized(DamageMax)); turnsText = " Lasts [color=%negative%]" + TurnsLeft + "[/color] more turns." (onRefresh deja TurnsLeft en 1 o más)
         mode = "pattern"
-        en = "Loses immunity to Bleeding, Injuries and Poison.<damageText + turnsText>"
-        es = ""
+        en = "Loses immunity to Bleeding, Injuries and Poison. Take <min:int_tag> - <max:int_tag> damage at the end of each turn. Lasts [color=%negative%]<turns:int>[/color] more turns."
+        es = "Pierde la inmunidad al sangrado, las heridas y el veneno. Recibe <min> - <max> de daño al final de cada turno. Dura [color=%negative%]<turns>[/color] turnos más."
     }
     // context: legend_consecrated_effect.applyDamage.::Tactical.EventLog.log()
     {
@@ -100645,8 +100562,8 @@ local pairs = [
     {
         // return "Takes [color=%negative%]" + this.m.DamageMin + " - " + this.m.DamageMax + "[/color] " + ::Legends.Text.inlineIcons("regular_damage") + "every turn, loses " + ::Legends.Text.inlineIcons("immunity") + " to Bleeding, Injuries and Poison";
         mode = "pattern"
-        en = "Takes [color=%negative%]<this.m.DamageMin> - <this.m.DamageMax>[/color] <::Legends.Text.inlineIcons(regular_damage)>every turn, loses <::Legends.Text.inlineIcons(immunity)> to Bleeding, Injuries and Poison"
-        es = ""
+        en = "Takes [color=%negative%]<min:int> - <max:int>[/color] <i1:str>every turn, loses <i2:str> to Bleeding, Injuries and Poison"
+        es = "Recibe [color=%negative%]<min> - <max>[/color] <i1> cada turno, pierde <i2> al sangrado, las heridas y el veneno"
     }
     // context: legend_consecrated_effect.getTooltip.ret.push().text
     {
@@ -100659,24 +100576,24 @@ local pairs = [
     // context: legend_constrained_effect.create.m.Description
     {
         en = "This character is constrained and has trouble moving!"
-        es = ""
+        es = "¡Este personaje está constreñido y le cuesta moverse!"
     }
     // context: legend_constrained_effect.getTooltip.tooltip.extend().text
     {
         en = "Use [color=%negative%]5[/color] more Fatigue per tile traveled"
-        es = ""
+        es = "Gasta [color=%negative%]5[/color] de Fatiga más por casilla recorrida"
     }
     // context: legend_constrained_effect.getTooltip.tooltip.extend().text
     {
         en = "Use [color=%negative%]2[/color] more Action Points per tile traveled"
-        es = ""
+        es = "Gasta [color=%negative%]2[/color] Puntos de acción más por casilla recorrida"
     }
     // context: legend_constrained_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+2[/color] " + ::Legends.Text.inlineIcons("action_points") + " and [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("fatigue") + " per tile traveled";
         mode = "pattern"
-        en = "[color=%positive%]+2[/color] <::Legends.Text.inlineIcons(action_points)> and [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(fatigue)> per tile traveled"
-        es = ""
+        en = "[color=%positive%]+2[/color] <i1:str> and [color=%positive%]+5[/color] <i2:str> per tile traveled"
+        es = "[color=%positive%]+2[/color] <i1> y [color=%positive%]+5[/color] <i2> por casilla recorrida"
     }
     // context: legend_constrained_effect.getDescription
     {
@@ -100705,14 +100622,14 @@ local pairs = [
     {
         // return "[color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("ranged_skill") + ", [color=%positive%]+5%[/color] Ranged " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons(ranged_skill)>, [color=%positive%]+5%[/color] Ranged <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+10[/color] <i1:str>, [color=%positive%]+5%[/color] Ranged <i2:str>"
+        es = "[color=%positive%]+10[/color] <i1>, [color=%positive%]+5%[/color] <i2> a distancia"
     }
     // FILE: scripts\skills\effects\legend_curse_of_the_mummy_effect.nut
     // context: legend_curse_of_the_mummy_effect.create.m.Description
     {
         en = "Cursed by the death of a mummy."
-        es = ""
+        es = "Este personaje está maldito por la muerte de una momia."
     }
     // en = "<name:str> (x<n:int>)"
     // en base_es
@@ -100720,8 +100637,8 @@ local pairs = [
     {
         // text = "[color=%negative%]+" + this.getBonus() + "%[/color] Damage Received from any source"
         mode = "pattern"
-        en = "[color=%negative%]+<this.getBonus()>%[/color] Damage Received from any source"
-        es = ""
+        en = "[color=%negative%]+<bonus:int>%[/color] Damage Received from any source"
+        es = "[color=%negative%]+<bonus>%[/color] de daño recibido de cualquier fuente"
     }
     // context: legend_curse_of_the_mummy_effect.getTooltip.tooltip.extend().text
     {
@@ -100750,14 +100667,14 @@ local pairs = [
     // context: legend_demon_alp_potion_effect.create.m.Description
     {
         en = "%Their% peripheral vision has mutated, putting %them% in a state of permanent paranoia. Though you cannot be sure if %they% even sleeps anymore."
-        es = ""
+        es = "Su visión periférica ha mutado y %lo% ha sumido en un estado de paranoia permanente. Aunque no puedes estar seguro de que siga durmiendo siquiera."
     }
     // context: legend_demon_alp_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Surrounding";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Surrounding"
-        es = ""
+        en = "<icon:str> to Surrounding"
+        es = "<icon> al cerco"
     }
     // FILE: scripts\skills\effects\legend_demon_hound_aura_effect.nut
     // context: legend_demon_hound_aura_effect.create.m.Description
@@ -100766,10 +100683,9 @@ local pairs = [
         es = "La presencia del Höllenhund ha minado la fuerza de las extremidades de este personaje y lo ralentiza."
     }
     // context: legend_demon_hound_aura_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%negative%]-<penalty:str>%[/color] Initative" es="[color=%negative%]-<penalty>%[/color] de Iniciativa"
     {
         en = "[color=%negative%]-%_penalty%%[/color] Initiative"
-        es = ""
+        es = "[color=%negative%]-%_penalty%%[/color] de Iniciativa"
     }
     // context: legend_demon_hound_aura_effect.getTooltip.text
     {
@@ -100781,33 +100697,23 @@ local pairs = [
     // context: legend_demon_hound_aura_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%negative%]-%_penalty%%[/color] Block"
-        es = ""
+        es = "[color=%negative%]-%_penalty%%[/color] de Bloqueo"
     }
     // context: legend_demon_hound_aura_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + (this.m.Penalty * 100) + "%[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%negative%]-<this.m.Penalty*100>%[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<this.m.Penalty*100>%[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_demon_hound_bite_effect.nut
     // context: legend_demon_hound_bite_effect.create.m.Description
     {
         en = "Bitten and cursed by a Höllenhund."
-        es = ""
+        es = "Ha sufrido la mordedura y la maldición de un Höllenhund."
     }
     // context: legend_demon_hound_bite_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%negative%]-70%[/color] Fatigue Recovery"
-        es = ""
+        es = "[color=%negative%]-70%[/color] de recuperación de Fatiga"
     }
     // context: legend_demon_hound_bite_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-70%[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_down");
-        mode = "pattern"
-        en = "[color=%negative%]-70%[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-70%[/color] <::Legends.Text.inlineIcons(fatigue_recovery_down)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_demon_hound_bite_effect.create.m.Description
     {
         en = "This character has been bitten and cursed by a Höllenhund. Fatigue recovery is reduced."
@@ -100824,25 +100730,20 @@ local pairs = [
     // context: legend_demon_hound_potion_effect.create.m.Description
     {
         en = "%Their% lungs have mutated to work with unnatural efficiency. %They% recovers %their% breath effortlessly, though he does pant a bit when excited."
-        es = ""
+        es = "Sus pulmones han mutado para funcionar con una eficiencia antinatural. Recupera el aliento sin esfuerzo, aunque jadea un poco cuando se emociona."
     }
     // context: legend_demon_hound_potion_effect.getTooltip.ret.text
     {
         en = "[color=%positive%]+3[/color] Fatigue Recovery per turn"
-        es = ""
+        es = "[color=%positive%]+3[/color] de recuperación de Fatiga por turno"
     }
     // context: legend_demon_hound_potion_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+3[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_up");
-        mode = "pattern"
-        en = "[color=%positive%]+3[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+3[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_disintegrating_effect.nut
     // context: legend_disintegrating_effect.create.m.Description
     {
         en = "This character is being disintegrated!"
-        es = ""
+        es = "¡Este personaje se está desintegrando!"
     }
     // context: legend_disintegrating_effect.create.m.KilledString
     {
@@ -100857,12 +100758,7 @@ local pairs = [
         es = "<name> se está desintegrando."
     }
     // context: legend_disintegrating_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]" + this.m.Damage + "[/color] " + ::Legends.Text.inlineIcons("damage_received") + " every turn";
-        mode = "pattern"
-        en = "[color=%negative%]<this.m.Damage>[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"
-        es = ""
-    }
+    // en = "[color=%negative%]<this.m.Damage>[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // lo cubre el patrón "[color=%negative%]<dmg:val>[/color] <icon:str> every turn" de bleeding_effect, que sería el mismo `en`
     // context: legend_disintegrating_effect.getDescription
     {
         // return "This character is being disintegrated! They will lose [color=%negative%]" + this.m.Damage + "[/color] hitpoints each turn for [color=%negative%]" + this.m.TurnsLeft + "[/color] more turn(s).";
@@ -100950,12 +100846,7 @@ local pairs = [
         es = "¡<name> se libera del mordisco de la hiena!"
     }
     // context: legend_enraged_hyena_bite_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-45%[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense", "initiative"]);
-        mode = "pattern"
-        en = "[color=%negative%]-45%[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense, initiative])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-45%[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense, initiative])>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_enraged_hyena_grip_effect.nut
     // context: legend_enraged_hyena_grip_effect.create.m.Description
     {
@@ -100965,7 +100856,7 @@ local pairs = [
     // context: legend_enraged_hyena_grip_effect.getActorHoverTooltip
     {
         en = "Is currently holding an enemy."
-        es = ""
+        es = "Está sujetando a un enemigo."
     }
     // FILE: scripts\skills\effects\legend_evasion_effect.nut
     // context: legend_evasion_effect.create.m.Description
@@ -100989,14 +100880,14 @@ local pairs = [
     // context: legend_fallen_betrayer_potion_effect.create.m.Description
     {
         en = "Mutated tendons lend %their% swings a suffocating, exhausting momentum. Coincidentally, %they% seems to be happier recently."
-        es = ""
+        es = "Sus tendones mutados dan a sus golpes un impulso asfixiante y agotador. Casualmente, últimamente parece más feliz."
     }
     // context: legend_fallen_betrayer_potion_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+50%[/color] " + ::Legends.Text.inlineIcons("fatigue") + " inflicted per successful hit";
         mode = "pattern"
-        en = "[color=%positive%]+50%[/color] <::Legends.Text.inlineIcons(fatigue)> inflicted per successful hit"
-        es = ""
+        en = "[color=%positive%]+50%[/color] <icon:str> inflicted per successful hit"
+        es = "[color=%positive%]+50%[/color] de <icon> infligida por impacto acertado"
     }
     // FILE: scripts\skills\effects\legend_flourish_effect.nut
     // context: legend_flourish_effect.create.m.Description
@@ -101008,15 +100899,15 @@ local pairs = [
     {
         // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(actor) + "\'s " + this.getName() + " completely bypasses " + ::Const.UI.getColorizedEntityName(_targetEntity) + "\'s defenses (Chance: " + chance + ", Rolled: " + r + ")");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)>'s <this.getName()> completely bypasses <::Const.UI.getColorizedEntityName(_targetEntity)>'s defenses (Chance: <chance>, Rolled: <r>)"
-        es = ""
+        en = "<actor:str>'s <skill:str> completely bypasses <target:str>'s defenses (Chance: <chance:int>, Rolled: <roll:int>)"
+        es = "La <skill:t> de <actor> sortea por completo las defensas de <target> (Probabilidad: <chance>, Tirada: <roll>)"
     }
     // context: legend_flourish_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+75%[/color] " + ::Legends.Text.inlineIcons("fatigue") + " cost, [color=%positive%]+1[/color] " + ::Legends.Text.inlineIcons("action_points") + " cost, chance to deal " + ::Legends.Text.inlineIcons("direct_damage");
         mode = "pattern"
-        en = "[color=%positive%]+75%[/color] <::Legends.Text.inlineIcons(fatigue)> cost, [color=%positive%]+1[/color] <::Legends.Text.inlineIcons(action_points)> cost, chance to deal <::Legends.Text.inlineIcons(direct_damage)>"
-        es = ""
+        en = "[color=%positive%]+75%[/color] <i1:str> cost, [color=%positive%]+1[/color] <i2:str> cost, chance to deal <i3:str>"
+        es = "[color=%positive%]+75%[/color] al coste de <i1>, [color=%positive%]+1[/color] al coste de <i2>, probabilidad de infligir <i3>"
     }
     // context: legend_flourish_effect.onBeforeTargetHit.Tactical.EventLog.logEx()
     {
@@ -101029,25 +100920,25 @@ local pairs = [
     // context: legend_forceful_swings_effect.create.m.Description
     {
         en = "Use the power of your hips and core to imbue more force into your swings."
-        es = ""
+        es = "Usa la fuerza de tus caderas y tu tronco para imprimir más potencia a tus tajos."
     }
     // context: legend_forceful_swings_effect.getTooltip.tooltip.push().text
     {
         en = "[color=%positive%]+10%[/color] Area of Effect Damage"
-        es = ""
+        es = "[color=%positive%]+10%[/color] de daño de área"
     }
     // context: legend_forceful_swings_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+10%[/color] Area of Effect " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+10%[/color] Area of Effect <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+10%[/color] Area of Effect <icon:str>"
+        es = "[color=%positive%]+10%[/color] <icon> de área"
     }
     // FILE: scripts\skills\effects\legend_grappled_effect.nut
     // context: legend_grappled_effect.create.m.Description
     {
         en = "Grappled to the ground and exhausted in the clinch."
-        es = ""
+        es = "Este personaje está agarrado contra el suelo y agotado por el forcejeo."
     }
     // context: legend_grappled_effect.getTooltip.tooltip.extend().text
     {
@@ -101060,12 +100951,7 @@ local pairs = [
         es = "[color=%negative%]-30%[/color] Iniciativa"
     }
     // context: legend_grappled_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-12[/color] " + ::Legends.Text.inlineIcons("melee_defense") + ", [color=%negative%]-30%[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%negative%]-12[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%negative%]-30%[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-12[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%negative%]-30%[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_grappled_effect.getDescription
     {
         // return "This character has been grappled to the ground and exhausted in the clinch. They will catch their breath in [color=%negative%]" + this.m.TurnsLeft + "[/color] turn(s).";
@@ -101077,7 +100963,7 @@ local pairs = [
     // context: legend_gravedigging_effect.create.m.Description
     {
         en = "This character gets unnaturally excited about dead bodies."
-        es = ""
+        es = "Este personaje se excita de forma antinatural con los cadáveres."
     }
     // context: legend_gravedigging_effect.getTooltip.text
     // en = "[color=%positive%]+<bonus>[/color] Initiative"  // cubierto por el patrón "[color=%positive%]+<bonus:int>[/color] Initiative"
@@ -101086,12 +100972,7 @@ local pairs = [
     // context: legend_gravedigging_effect.getTooltip.text
     // en = "[color=%positive%]+<bonus>[/color] Resolve"  // cubierto por el patrón "[color=%positive%]+<bonus:int>[/color] Resolve"
     // context: legend_gravedigging_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + this.m.Stacks + "[/color] " + ::Legends.Text.inlineIcons(["regular_damage", "initiative", "bravery"]);
-        mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([regular_damage, initiative, bravery])>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.m.Stacks>[/color] <::Legends.Text.inlineIcons([regular_damage, initiative, bravery])>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_gravedigging_effect.create.m.Description
     {
         en = "This character gets unnaturally excited about dead bodies and will receive bonuses to Initiative, Resolve and Damage for every 2 corpses on the battlefield. Effect will be capped to 5 stacks for Two Handed Maces, which aren't shovels."
@@ -101101,7 +100982,7 @@ local pairs = [
     // context: legend_grazed_effect.create.m.Description
     {
         en = "This character is bleeding slowly from multiple recent deep grazes"
-        es = ""
+        es = "Este personaje sangra lentamente por varias rozaduras profundas recientes"
     }
     // en = "Bled to death"
     // en base_es
@@ -101113,12 +100994,7 @@ local pairs = [
         es = "La herida sangrante de <name> se cerró rápidamente gracias a su fisiología antinatural"
     }
     // context: legend_grazed_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]" + this.m.Damage * _stacks  + "[/color] " + ::Legends.Text.inlineIcons("damage_received") + " every turn";
-        mode = "pattern"
-        en = "[color=%negative%]<this.m.Damage*_stacks>[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"
-        es = ""
-    }
+    // en = "[color=%negative%]<this.m.Damage*_stacks>[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // lo cubre el patrón "[color=%negative%]<dmg:val>[/color] <icon:str> every turn" de bleeding_effect, que sería el mismo `en`
     // context: legend_grazed_effect.getDescription
     {
         // return "This character is bleeding slowly from multiple recent deep grazes and will lose [color=%negative%]" + this.m.Damage + "[/color] hitpoints each turn for [color=%negative%]" + this.m.TurnsLeft + "[/color] more turn(s).";
@@ -101130,54 +101006,54 @@ local pairs = [
     // context: legend_greenwood_schrat_potion_effect.create.m.Description
     {
         en = "Having mutated fibers as hard as an oak, %they% isn't especially bothered by fresh scars, allowing %them% to focus fully on the old wounds instead."
-        es = ""
+        es = "Con unas fibras mutadas duras como el roble, las cicatrices frescas no le molestan especialmente, lo que le permite centrarse por completo en las heridas viejas."
     }
     // context: legend_greenwood_schrat_potion_effect.getTooltip.ret.text
     {
         en = "Is not affected by fresh Injuries"
-        es = ""
+        es = "No le afectan las heridas recientes"
     }
     // context: legend_greenwood_schrat_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to fresh Injuries";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to fresh Injuries"
-        es = ""
+        en = "<icon:str> to fresh Injuries"
+        es = "<icon> a las heridas recientes"
     }
     // FILE: scripts\skills\effects\legend_heartwood_focus_effect.nut
     // context: legend_heartwood_focus_effect.create.m.Description
     {
         en = "Imbibed Greenwood Sap, achieving perfect focus, as if time itself has stood still."
-        es = ""
+        es = "Ha bebido savia del bosque verde y ha alcanzado un enfoque perfecto, como si el tiempo mismo se hubiera detenido."
     }
     // context: legend_heartwood_focus_effect.getTooltip.tooltip.extend().text
     {
         en = "Action Point costs halved"
-        es = ""
+        es = "Costes de Puntos de acción reducidos a la mitad"
     }
     // context: legend_heartwood_focus_effect.getActorHoverTooltip
     {
         // return ::Legends.Text.inlineIcons("action_points") + " costs halved";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(action_points)> costs halved"
-        es = ""
+        en = "<icon:str> costs halved"
+        es = "Costes de <icon> reducidos a la mitad"
     }
     // FILE: scripts\skills\effects\legend_hexe_ichor_effect.nut
     // context: legend_hexe_ichor_effect.create.m.Description
     {
         en = "Having imbibed a concoction of dubious ingredients, this character feels a second wind."
-        es = ""
+        es = "Tras beber un brebaje de ingredientes dudosos, este personaje siente un segundo aliento."
     }
     // FILE: scripts\skills\effects\legend_hexe_leader_potion_effect.nut
     // context: legend_hexe_leader_potion_effect.create.m.Description
     {
         en = "Having mutated %their% nerve system, %they% now possesses the cold, calculating patience of an elder hag."
-        es = ""
+        es = "Con su sistema nervioso mutado, ahora posee la paciencia fría y calculadora de una bruja anciana."
     }
     // context: legend_hexe_leader_potion_effect.getActorHoverTooltip
     {
         en = "Reroll failed morale checks once"
-        es = ""
+        es = "Repite una vez las pruebas de moral fallidas"
     }
     // FILE: scripts\skills\effects\legend_hidden_kobold_effect.nut
     // context: legend_hidden_kobold_effect.create.m.Description
@@ -101215,37 +101091,26 @@ local pairs = [
         es = "¡VAS a resistir! Un líder inspirador ha animado a este personaje a mantener su posición."
     }
     // context: legend_holding_the_line_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", [color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_immobilized_effect.nut
     // context: legend_immobilized_effect.create.m.Description
     {
         en = "Immobilized and can't properly defend %themselves%."
-        es = ""
+        es = "Inmovilizad%o% y sin poder defenderse bien."
     }
     // context: legend_immobilized_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-35%[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense", "initiative"], ", unable to move");
-        mode = "pattern"
-        en = "[color=%negative%]-35%[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense, initiative], , unable to move)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-35%[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense, initiative], , unable to move)>"  // solo cifras e iconos: por un error de Legends, ", unable to move" entra como parámetro _height de inlineIcons y acaba dentro de las etiquetas [leg_img], no como texto visible
     // FILE: scripts\skills\effects\legend_infatuated_effect.nut
     // context: legend_infatuated_effect.create.m.Description
     {
         en = "Charmed and no longer in any control over %their% actions, a puppet with no choice but to obey %their% master."
-        es = ""
+        es = "Encantad%o% y sin control alguno sobre sus actos, una marioneta que no tiene más remedio que obedecer a su amo."
     }
     // FILE: scripts\skills\effects\legend_inspired_effect.nut
     // context: legend_inspired_effect.create.m.Description
-    // antes: en="I can do this for the company! This character has been inspired by hearing just the right words, and is ready to go to their limits and beyond." es="¡Puedo hacerlo por la compañía! Escuchar las palabras justas ha inspirado a este personaje, que está dispuesto a llegar hasta sus límites y más allá."
     {
         en = "Inspired by hearing just the right words, ready to go to their limits and beyond."
-        es = ""
+        es = "Escuchar las palabras justas ha inspirado a este personaje, que está dispuesto a llegar hasta sus límites y más allá."
     }
     // context: legend_inspired_effect.create.m.Description
     {
@@ -101255,21 +101120,15 @@ local pairs = [
     // context: legend_inspired_effect.getTooltip.tooltip.extend().text
     {
         en = "Action Point increased by [color=%positive%]4[/color]"
-        es = ""
+        es = "Puntos de acción aumentados en [color=%positive%]4[/color]"
     }
     // context: legend_inspired_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+4[/color] " + ::Legends.Text.inlineIcons("action_points");
-        mode = "pattern"
-        en = "[color=%positive%]+4[/color] <::Legends.Text.inlineIcons(action_points)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+4[/color] <::Legends.Text.inlineIcons(action_points)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_knockback_prepared_effect.nut
     // context: legend_knockback_prepared_effect.create.m.Description
-    // antes: en="This character is preparing an attack to inflict strong blow that will push the target back and baffle them if it connects." es="Este personaje prepara un ataque para asestar un golpe fuerte que, si conecta, hará retroceder al objetivo y lo desconcertará."
     {
         en = "This character is ready to deal a strong blow that will push the target back and baffle them if it connects."
-        es = ""
+        es = "Este personaje está listo para asestar un golpe fuerte que, si conecta, hará retroceder al objetivo y lo desconcertará."
     }
     // context: legend_knockback_prepared_effect.getDescription
     {
@@ -101282,14 +101141,14 @@ local pairs = [
     {
         // return "The next [color=%positive%]" + this.m.AttacksLeft + "[/color] attack will attempt to knock back the target.";
         mode = "pattern"
-        en = "The next [color=%positive%]<this.m.AttacksLeft>[/color] attack will attempt to knock back the target."
-        es = ""
+        en = "The next [color=%positive%]<n:int>[/color] attack will attempt to knock back the target."
+        es = "Ataques que intentarán hacer retroceder al objetivo: [color=%positive%]<n>[/color]."
     }
     // FILE: scripts\skills\effects\legend_knocked_over_effect.nut
     // context: legend_knocked_over_effect.create.m.Description
     {
         en = "Tackled and knocked over."
-        es = ""
+        es = "Ha recibido una embestida y ha caído al suelo."
     }
     // context: legend_knocked_over_effect.getTooltip.tooltip.extend().text
     {
@@ -101310,20 +101169,15 @@ local pairs = [
     {
         // return _user + " has knocked over " + _victim + " for " + this.getEffectDurationString();
         mode = "pattern"
-        en = "<_user> has knocked over <_victim> for <this.getEffectDurationString()>"
-        es = ""
+        en = "<user:str> has knocked over <victim:str> for <duration:str>"
+        es = "<user> ha derribado a <victim> por <duration:t>"
     }
     // en = "two turns"
     // en base_es
     // en = "one turn"
     // en base_es
     // context: legend_knocked_over_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-50%[/color] " + ::Legends.Text.inlineIcons("melee_defense") + ", [color=%negative%]-70%[/color] " + ::Legends.Text.inlineIcons("initiative") + ", [color=%positive%]+25%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%negative%]-50%[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%negative%]-70%[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%positive%]+25%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-50%[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%negative%]-70%[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%positive%]+25%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_levitating_effect.nut
     // context: legend_levitating_effect.create.m.Description
     {
@@ -101333,37 +101187,37 @@ local pairs = [
     // context: legend_levitating_effect.getTooltip.tooltip.extend().text
     {
         en = "Base movement Action Point costs set to [color=%positive%]1[/color]"
-        es = ""
+        es = "Coste base de movimiento en Puntos de acción fijado en [color=%positive%]1[/color]"
     }
     // context: legend_levitating_effect.getTooltip.tooltip.extend().text
     {
         en = "Base movement Fatigue costs set to [color=%positive%]2[/color]"
-        es = ""
+        es = "Coste base de movimiento en Fatiga fijado en [color=%positive%]2[/color]"
     }
     // context: legend_levitating_effect.getActorHoverTooltip
     {
         // return "Base movement costs set to [color=%positive%]1[/color] " + ::Legends.Text.inlineIcons("action_points") + " and [color=%positive%]2[/color] " + ::Legends.Text.inlineIcons("fatigue") + " per tile traveled";
         mode = "pattern"
-        en = "Base movement costs set to [color=%positive%]1[/color] <::Legends.Text.inlineIcons(action_points)> and [color=%positive%]2[/color] <::Legends.Text.inlineIcons(fatigue)> per tile traveled"
-        es = ""
+        en = "Base movement costs set to [color=%positive%]1[/color] <i1:str> and [color=%positive%]2[/color] <i2:str> per tile traveled"
+        es = "Coste base de movimiento fijado en [color=%positive%]1[/color] <i1> y [color=%positive%]2[/color] <i2> por casilla recorrida"
     }
     // FILE: scripts\skills\effects\legend_lightning_reflexes_effect.nut
     // context: legend_lightning_reflexes_effect.create.m.Description
     {
         en = "Rely on your reflexes to only ever get grazed in combat with slower opponents."
-        es = ""
+        es = "Confía en tus reflejos para que los oponentes más lentos solo consigan rozarte en combate."
     }
     // context: legend_lightning_reflexes_effect.getTooltip.tooltip.push().text
     {
         en = "Gain hit point damage reduction proportional to the difference between your current Initiative and your attacker's, up to 80% for 100 initiative."
-        es = ""
+        es = "Obtienes una reducción del daño a los Puntos de vida proporcional a la diferencia entre tu Iniciativa actual y la de tu atacante, hasta un 80% con 100 de Iniciativa."
     }
     // context: legend_lightning_reflexes_effect.getActorHoverTooltip
     {
         // return "Receive [color=%positive%]" + bonus + "%[/color] less damage through superior Initiative";
         mode = "pattern"
-        en = "Receive [color=%positive%]<bonus>%[/color] less damage through superior Initiative"
-        es = ""
+        en = "Receive [color=%positive%]<bonus:int>%[/color] less damage through superior Initiative"
+        es = "Recibe un [color=%positive%]<bonus>%[/color] menos de daño gracias a su mayor Iniciativa"
     }
     // FILE: scripts\skills\effects\legend_liquor_burn_effect.nut
     // context: legend_liquor_burn_effect.getDescription
@@ -101420,32 +101274,22 @@ local pairs = [
         es = "[color=%positive%]+20[/color] Iniciativa"
     }
     // context: legend_lurking_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+3[/color] " + ::Legends.Text.inlineIcons("action_points") + ", [color=%positive%]+30%[/color] " + ::Legends.Text.inlineIcons("ranged_defense") + ", [color=%positive%]+20[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%positive%]+3[/color] <::Legends.Text.inlineIcons(action_points)>, [color=%positive%]+30%[/color] <::Legends.Text.inlineIcons(ranged_defense)>, [color=%positive%]+20[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+3[/color] <::Legends.Text.inlineIcons(action_points)>, [color=%positive%]+30%[/color] <::Legends.Text.inlineIcons(ranged_defense)>, [color=%positive%]+20[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_marked_effect.nut
     // context: legend_marked_effect.create.m.Description
     {
         en = "Marked for death by a skilled opponent."
-        es = ""
+        es = "Este personaje está marcado para morir por un oponente hábil."
     }
     // context: legend_marked_effect.getTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]+" + ::Math.round(this.getBonus() * 100) + "%[/color] Damage Received from all sources"
         mode = "pattern"
-        en = "[color=%positive%]+<::Math.round(this.getBonus()*100)>%[/color] Damage Received from all sources"
-        es = ""
+        en = "[color=%positive%]+<bonus:int>%[/color] Damage Received from all sources"
+        es = "[color=%positive%]+<bonus>%[/color] de daño recibido de todas las fuentes"
     }
     // context: legend_marked_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-10[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]) + ", [color=%positive%]+" + ::Math.round(this.getBonus() * 100) + "%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%negative%]-10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%positive%]+<::Math.round(this.getBonus()*100)>%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>, [color=%positive%]+<::Math.round(this.getBonus()*100)>%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_marked_effect.create.m.Description
     {
         en = "This character has gotten the attention of nearby opponents and is more likely to be attacked over other potential targets."
@@ -101455,15 +101299,10 @@ local pairs = [
     // context: legend_martial_march_effect.getTooltip.tooltip.extend().text
     {
         en = "Action Point increased by [color=%positive%]1[/color]"
-        es = ""
+        es = "Puntos de acción aumentados en [color=%positive%]1[/color]"
     }
     // context: legend_martial_march_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+1[/color] " + ::Legends.Text.inlineIcons("action_points");
-        mode = "pattern"
-        en = "[color=%positive%]+1[/color] <::Legends.Text.inlineIcons(action_points)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+1[/color] <::Legends.Text.inlineIcons(action_points)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_mead_warmth_effect.nut
     // context: legend_mead_warmth_effect.getDescription
     {
@@ -101525,47 +101364,46 @@ local pairs = [
     // context: legend_necrosavant_lord_potion_effect.create.m.Description
     {
         en = "%Their% tendons have mutated to spring loose under duress, making %them% unnaturally agile. Also makes %them% quite a dancer."
-        es = ""
+        es = "Sus tendones han mutado para soltarse como un resorte bajo presión, lo que %lo% vuelve antinaturalmente ágil. Además, baila de maravilla."
     }
     // context: legend_necrosavant_lord_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Zone of Control if " + ::Legends.Text.inlineIcons("health") + " < [color=%positive%]50%[/color]";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Zone of Control if <::Legends.Text.inlineIcons(health)> < [color=%positive%]50%[/color]"
-        es = ""
+        en = "<i1:str> to Zone of Control if <i2:str> < [color=%positive%]50%[/color]"
+        es = "<i1> a la Zona de Control si <i2> < [color=%positive%]50%[/color]"
     }
     // FILE: scripts\skills\effects\legend_orc_behemoth_potion_effect.nut
     // context: legend_orc_behemoth_potion_effect.create.m.Description
     {
         en = "Mutated arteries carry massive spikes of energy straight to %their% limbs without taxing %their% lungs. Afraid this one might have become an adrenaline junkie."
-        es = ""
+        es = "Sus arterias mutadas llevan descargas enormes de energía directamente a sus extremidades sin castigar sus pulmones. Mucho me temo que se ha vuelto adict%o% a la adrenalina."
     }
     // context: legend_orc_behemoth_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("fatigue") + " cost of Adrenaline reduced by [color=%positive%]60%[/color]";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(fatigue)> cost of Adrenaline reduced by [color=%positive%]60%[/color]"
-        es = ""
+        en = "<icon:str> cost of Adrenaline reduced by [color=%positive%]60%[/color]"
+        es = "Coste de <icon> de Adrenalina reducido en un [color=%positive%]60%[/color]"
     }
     // FILE: scripts\skills\effects\legend_orc_elite_potion_effect.nut
     // context: legend_orc_elite_potion_effect.create.m.Description
     {
         en = "Having mutated dense musculature along %their% back and shoulders, heavy steel feels remarkably light on %their% frame."
-        es = ""
+        es = "Con una musculatura densa y mutada en la espalda y los hombros, el acero pesado le resulta notablemente ligero."
     }
     // context: legend_orc_elite_potion_effect.getActorHoverTooltip
     {
         // return "Reduces " + ::Legends.Text.inlineIcons(["fatigue", "initiative"]) + " of your equipped head, armor and weapons by [color=%positive%]20%[/color]";
         mode = "pattern"
-        en = "Reduces <::Legends.Text.inlineIcons([fatigue, initiative])> of your equipped head, armor and weapons by [color=%positive%]20%[/color]"
-        es = ""
+        en = "Reduces <icons:str> of your equipped head, armor and weapons by [color=%positive%]20%[/color]"
+        es = "Reduce en un [color=%positive%]20%[/color] la penalización de <icons> del casco, la armadura y las armas que llevas equipados"
     }
     // FILE: scripts\skills\effects\legend_parried_effect.nut
     // context: legend_parried_effect.create.m.Description
-    // antes: en="This character has overextended and is now vulnerable to attack." es="Este personaje se ha sobreextendido y ahora es vulnerable a los ataques."
     {
         en = "Overextended and vulnerable to attack."
-        es = ""
+        es = "Se ha sobreextendido y es vulnerable a los ataques."
     }
     // context: legend_parried_effect.create.m.Description
     {
@@ -101573,23 +101411,17 @@ local pairs = [
         es = "Este personaje se ha sobreextendido y ahora es vulnerable a los ataques."
     }
     // context: legend_parried_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-10[/color] " + ::Legends.Text.inlineIcons(["melee_defense", "ranged_defense"]);
-        mode = "pattern"
-        en = "[color=%negative%]-10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-10[/color] <::Legends.Text.inlineIcons([melee_defense, ranged_defense])>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_patient_hunter_effect.nut
     // context: legend_patient_hunter_effect.create.m.Description
     {
         en = "Has gathered %their% strength after carefully weighing %their% options."
-        es = ""
+        es = "Ha reunido fuerzas tras sopesar con cuidado sus opciones."
     }
     // context: legend_patient_hunter_effect.getTooltip.ret.text
-    // antes: en="[color=%positive%]+<ap:int>[/color] Action Points until the end of your turn" es="[color=%positive%]+<ap>[/color] Puntos de acción hasta el final de tu turno"
     {
         en = "[color=%positive%]+%_bonus%[/color] Action Points until the end of your turn"
-        es = ""
+        es = "[color=%positive%]+%_bonus%[/color] Puntos de acción hasta el final de tu turno"
     }
     // context: legend_patient_hunter_effect.getTooltip.ret.text
     {
@@ -101619,22 +101451,17 @@ local pairs = [
         es = "[color=%positive%]+<bonus>%[/color] Ganancia de experiencia"
     }
     // context: legend_peaceful_reassured_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + (peaceful * 3) + "[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%positive%]+" + peaceful + "%[/color] " + ::Legends.Text.inlineIcons("xp_received");
-        mode = "pattern"
-        en = "[color=%positive%]+<peaceful*3>[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+<peaceful>%[/color] <::Legends.Text.inlineIcons(xp_received)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<peaceful*3>[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+<peaceful>%[/color] <::Legends.Text.inlineIcons(xp_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_perfect_focus_effect.nut
     // context: legend_perfect_focus_effect.create.m.Description
     {
         en = "Has achieved perfect focus, as if time itself has stood still."
-        es = ""
+        es = "Ha alcanzado un enfoque perfecto, como si el tiempo mismo se hubiera detenido."
     }
     // context: legend_perfect_focus_effect.getTooltip.tooltip.extend().text
     {
         en = "Action Points increased by [color=%positive%]3[/color] (stacks)"
-        es = ""
+        es = "Puntos de acción aumentados en [color=%positive%]3[/color] (acumulable)"
     }
     // context: legend_perfect_focus_effect.create.m.Description
     {
@@ -101643,10 +101470,9 @@ local pairs = [
     }
     // FILE: scripts\skills\effects\legend_prayer_of_faith_effect.nut
     // context: legend_prayer_of_faith_effect.create.m.Description
-    // antes: en="This character is being protected by a holy chant." es="Este personaje está protegido por un cántico sagrado."
     {
         en = "This character is being protected by a stern proclamation of faith."
-        es = ""
+        es = "Este personaje está protegido por una firme proclamación de fe."
     }
     // context: legend_prayer_of_faith_effect.create.m.Description
     {
@@ -101657,8 +101483,8 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + this.getBonus() + "[/color] Melee Defense "
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] Melee Defense "
-        es = ""
+        en = "[color=%positive%]+<bonus:int>[/color] Melee Defense "
+        es = "[color=%positive%]+<bonus>[/color] de Defensa cuerpo a cuerpo "
     }
     // context: legend_prayer_of_faith_effect.getTooltip.tooltip.extend().text
     {
@@ -101678,21 +101504,21 @@ local pairs = [
     // context: legend_prayer_of_hope_effect.create.m.Description
     {
         en = "Blessed and infused with hope."
-        es = ""
+        es = "Ha recibido una bendición y rebosa esperanza."
     }
     // context: legend_prayer_of_hope_effect.getTooltip.tooltip.extend().text
     {
         // text = "This character will be healed [color=%positive%]" + this.m.Heal + "[/color] HP at the end of their turn"
         mode = "pattern"
-        en = "This character will be healed [color=%positive%]<this.m.Heal>[/color] HP at the end of their turn"
-        es = ""
+        en = "This character will be healed [color=%positive%]<heal:val>[/color] HP at the end of their turn"
+        es = "Este personaje recuperará [color=%positive%]<heal>[/color] Puntos de vida al final de su turno"
     }
     // context: legend_prayer_of_hope_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return "[color=%positive%]" + this.m.Heal + "[/color] " + ::Legends.Text.inlineIcons("health") + " healed at the end of the turn";
         mode = "pattern"
-        en = "[color=%positive%]<this.m.Heal>[/color] <::Legends.Text.inlineIcons(health)> healed at the end of the turn"
-        es = ""
+        en = "[color=%positive%]<heal:val>[/color] <icon:str> healed at the end of the turn"
+        es = "Recupera [color=%positive%]<heal>[/color] <icon> al final del turno"
     }
     // FILE: scripts\skills\effects\legend_prepare_bullet_effect.nut
     // context: legend_prepare_bullet_effect.create.m.Description
@@ -101728,8 +101554,8 @@ local pairs = [
     {
         // return "[color=%positive%]+" + bonus + "[/color] " + ::Legends.Text.inlineIcons("regular_damage") + ", [color=%positive%]+" + bonus + "%[/color] " + ::Legends.Text.inlineIcons("direct_damage") + ", [color=%positive%]+1%[/color] Sling Stone range";
         mode = "pattern"
-        en = "[color=%positive%]+<bonus>[/color] <::Legends.Text.inlineIcons(regular_damage)>, [color=%positive%]+<bonus>%[/color] <::Legends.Text.inlineIcons(direct_damage)>, [color=%positive%]+1%[/color] Sling Stone range"
-        es = ""
+        en = "[color=%positive%]+<b1:val>[/color] <i1:str>, [color=%positive%]+<b2:str>%[/color] <i2:str>, [color=%positive%]+1%[/color] Sling Stone range"
+        es = "[color=%positive%]+<b1>[/color] <i1>, [color=%positive%]+<b2>%[/color] <i2>, [color=%positive%]+1%[/color] de alcance de Lanzar piedra"
     }
     // FILE: scripts\skills\effects\legend_pushing_forward_effect.nut
     // context: legend_pushing_forward_effect.create.m.Description
@@ -101738,29 +101564,23 @@ local pairs = [
         es = "Este personaje ha recibido instrucciones claras de avanzar y se coordina en consecuencia."
     }
     // context: legend_pushing_forward_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("melee_skill") + ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("bravery") + ", [color=%positive%]+3[/color] " + ::Legends.Text.inlineIcons("melee_defense");
-        mode = "pattern"
-        en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_skill)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+3[/color] <::Legends.Text.inlineIcons(melee_defense)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_skill)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+3[/color] <::Legends.Text.inlineIcons(melee_defense)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_raging_hyena_potion_effect.nut
     // context: legend_raging_hyena_potion_effect.create.m.Description
     {
         en = "Mutated muscles allow %them% to carry looser attire without much bother. Seems to have developed an unexpected interest in mirrors, too."
-        es = ""
+        es = "Sus músculos mutados le permiten llevar prendas más holgadas sin mucha molestia. Además, parece haber desarrollado un inesperado interés por los espejos."
     }
     // context: legend_raging_hyena_potion_effect.getActorHoverTooltip
     {
         en = "Tabards, cloaks and helmet vanity layers weigh nothing"
-        es = ""
+        es = "Los tabardos, las capas y los adornos de yelmo no pesan nada"
     }
     // FILE: scripts\skills\effects\legend_ram_hammer_effect.nut
     // context: legend_ram_hammer_effect.create.m.Description
-    // antes: en="This character is being bolstered by the Ram Hammer upon successful hits. If an attack misses, the benefits are lost." es="Este personaje se ve reforzado por el Martillo del carnero con cada impacto acertado. Si un ataque falla, los beneficios se pierden."
     {
         en = "This character is being bolstered by the Ram Hammer upon successful consecutive hits."
-        es = ""
+        es = "Este personaje se ve reforzado por el Martillo del carnero con cada impacto consecutivo acertado."
     }
     // context: legend_ram_hammer_effect.getDescription
     {
@@ -101768,12 +101588,11 @@ local pairs = [
         es = "Este personaje se ve reforzado por el Martillo del carnero con cada impacto acertado. Si un ataque falla, los beneficios se pierden."
     }
     // context: legend_ram_hammer_effect.getTooltip.text
-    // antes: en="Grants[color=%positive%]Disarm immunity[/color] when equipped." es="Otorga [color=%positive%]inmunidad al desarme[/color] mientras está equipado."
     {
         // text = "Grants[color=%positive%]+" + (50 * this.m.Stacks) + "%[/color] Damage."
         mode = "pattern"
-        en = "Grants[color=%positive%]+<50*this.m.Stacks>%[/color] Damage."
-        es = ""
+        en = "Grants[color=%positive%]+<pct:int>%[/color] Damage."
+        es = "Otorga [color=%positive%]+<pct>%[/color] de daño."
     }
     // context: legend_ram_hammer_effect.getTooltip.text
     {
@@ -101794,38 +101613,38 @@ local pairs = [
     // context: legend_redback_poison_coat_effect.create.m.Description
     {
         en = "This character is using a weapon coated with concentrated redback poison."
-        es = ""
+        es = "Este personaje usa un arma impregnada de veneno de lomo rojo concentrado."
     }
     // context: legend_redback_poison_coat_effect.getTooltip.tooltip.extend().text
     {
         // text = "Next [color=%positive%]" + this.m.AttacksLeft + "[/color] dealing at least " + ::Const.Combat.PoisonEffectMinDamage + " to Health apply Redback Poison"
         mode = "pattern"
-        en = "Next [color=%positive%]<this.m.AttacksLeft>[/color] dealing at least <::Const.Combat.PoisonEffectMinDamage> to Health apply Redback Poison"
-        es = ""
+        en = "Next [color=%positive%]<n:int>[/color] dealing at least <min:int> to Health apply Redback Poison"
+        es = "Los siguientes [color=%positive%]<n>[/color] ataques que inflijan al menos <min> de daño a los Puntos de vida aplican Veneno de lomo rojo"
     }
     // context: legend_redback_poison_coat_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+" + this.m.AttacksLeft + "[/color] " + " next attacks apply Redback Poison";
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.AttacksLeft>[/color]  next attacks apply Redback Poison"
-        es = ""
+        en = "[color=%positive%]+<n:int>[/color]  next attacks apply Redback Poison"
+        es = "Los próximos [color=%positive%]<n>[/color] ataques aplican Veneno de lomo rojo"
     }
     // FILE: scripts\skills\effects\legend_redback_potion_effect.nut
     // context: legend_redback_potion_effect.create.m.Description
     {
         en = "Having mutated tiny, venom-secreting pores along %their% wrists, a foul toxin coats every weapon %they% grips. Has to be reminded to wash %their% hands before dinner though."
-        es = ""
+        es = "Le han salido por mutación diminutos poros en las muñecas que segregan veneno, y una toxina repugnante impregna cada arma que empuña. Eso sí, hay que recordarle que se lave las manos antes de cenar."
     }
     // context: legend_redback_potion_effect.getActorHoverTooltip
     {
         en = "Attacks apply Redback Poison"
-        es = ""
+        es = "Los ataques aplican Veneno de lomo rojo"
     }
     // FILE: scripts\skills\effects\legend_redback_spider_poison_effect.nut
     // context: legend_redback_spider_poison_effect.create.m.Description
     {
         en = "A vicious poison is running through %their% veins. It takes hold a little more every turn: first it leaves %them% Baffled, then Dazed, and finally Stunned."
-        es = ""
+        es = "Un veneno atroz le corre por las venas. Cada turno se adueña un poco más de su cuerpo: primero %lo% deja Desconcertad%o%, luego Atontad%o% y, por último, Aturdid%o%."
     }
     // context: legend_redback_spider_poison_effect.create.m.KilledString
     {
@@ -101835,19 +101654,19 @@ local pairs = [
     // context: legend_redback_spider_poison_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%negative%]%_damage%[/color] Hitpoints Damage Received every turn"
-        es = ""
+        es = "Recibe [color=%negative%]%_damage%[/color] de daño a los Puntos de vida cada turno"
     }
     // context: legend_redback_spider_poison_effect.getTooltip.tooltip.extend().text
     {
         // text = "Will leave this character [color=%status%]%_stage%[/color] at the start of their next turn",
         mode = "pattern"
         en = "Will leave this character [color=%status%]%_stage%[/color] at the start of their next turn"
-        es = ""
+        es = "Dejará a este personaje [color=%status%]%_stage%[/color] al comienzo de su próximo turno"
     }
     // context: legend_redback_spider_poison_effect.getTooltip.tooltip.extend().text
     {
         en = "Wears off in [color=%negative%]%_turnsLeft%[/color] turn(s)"
-        es = ""
+        es = "El efecto desaparece en [color=%negative%]%_turnsLeft%[/color] turno(s)"
     }
     // context: legend_redback_spider_poison_effect.getStage.stages.Name
     {
@@ -101857,8 +101676,9 @@ local pairs = [
     // context: legend_redback_spider_poison_effect.onTurnStart.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " is " + stage.Name.tolower() + " by redback poison");
+        // DUDA: <stage> llega en inglés y en minúscula ("baffled", "dazed", "stunned", de stage.Name.tolower()) y en castellano concordaría con el género del afectado; un <stage:t> necesitaría pares en minúscula para esas tres formas, que hoy no existen. Propuesta si se crean: "<name> queda <stage:t> por el veneno de lomo rojo".
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)> is <stage.Name.tolower()> by redback poison"
+        en = "<name:str> is <stage:word> by redback poison"
         es = ""
     }
     // context: legend_redback_spider_poison_effect.getDescription
@@ -101870,10 +101690,9 @@ local pairs = [
     }
     // FILE: scripts\skills\effects\legend_return_favor_effect.nut
     // context: legend_return_favor_effect.create.m.Description
-    // antes: en="This character has assumed a defensive stance seeking to incapacitate anyone attacking." es="Este personaje ha adoptado una postura defensiva con la que busca incapacitar a quien lo ataque."
     {
         en = "Has assumed a defensive stance seeking to incapacitate any attackers."
-        es = ""
+        es = "Ha adoptado una postura defensiva con la que busca incapacitar a cualquier atacante."
     }
     // context: legend_return_favor_effect.create.m.Description
     {
@@ -101884,8 +101703,8 @@ local pairs = [
     {
         // return "[color=%positive%]" + effect + "%[/color] chance to apply [color=%effect%]Stunned[/color], else will apply [color=%effect%]Dazed[/color] an opponent missing a melee attack";
         mode = "pattern"
-        en = "[color=%positive%]<effect>%[/color] chance to apply [color=%effect%]Stunned[/color], else will apply [color=%effect%]Dazed[/color] an opponent missing a melee attack"
-        es = ""
+        en = "[color=%positive%]<pct:int>%[/color] chance to apply [color=%effect%]Stunned[/color], else will apply [color=%effect%]Dazed[/color] an opponent missing a melee attack"
+        es = "[color=%positive%]<pct>%[/color] de probabilidad de dejar [color=%effect%]Aturdido[/color] (si no, [color=%effect%]Atontado[/color]) al oponente que falle un ataque cuerpo a cuerpo"
     }
     // context: legend_return_favor_effect.getTooltip.text
     {
@@ -101903,43 +101722,38 @@ local pairs = [
     // context: legend_rock_unhold_potion_effect.create.m.Description
     {
         en = "Having mutated craggy calluses across %their% skin, %their% body reinforces whatever armor is strapped over it. Seems to be better at enduring jokes recently, too."
-        es = ""
+        es = "Por la mutación le han salido callosidades rocosas por toda la piel, y su cuerpo refuerza cualquier armadura que lleve ceñida encima. Últimamente, además, parece encajar mejor las bromas."
     }
     // context: legend_rock_unhold_potion_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+15%[/color] total Body armor"
-        es = ""
+        es = "[color=%positive%]+15%[/color] de armadura corporal total"
     }
     // context: legend_rock_unhold_potion_effect.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+15%[/color] total Head armor"
-        es = ""
+        es = "[color=%positive%]+15%[/color] de armadura de cabeza total"
     }
     // context: legend_rock_unhold_potion_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+15%[/color] total " + ::Legends.Text.inlineIcons(["armor_body", "armor_head"]);
         mode = "pattern"
-        en = "[color=%positive%]+15%[/color] total <::Legends.Text.inlineIcons([armor_body, armor_head])>"
-        es = ""
+        en = "[color=%positive%]+15%[/color] total <icons:str>"
+        es = "[color=%positive%]+15%[/color] <icons> en total"
     }
     // FILE: scripts\skills\effects\legend_safeguarded_effect.nut
     // context: legend_safeguarded_effect.create.m.Description
     {
         en = "This character is covered by an ally's shield."
-        es = ""
+        es = "Este personaje está cubierto por el escudo de un aliado."
     }
     // context: legend_safeguarded_effect.getTooltip.tooltip.extend().text
     {
         en = "Gain [color=%positive%]%_block%[/color] Block"
-        es = ""
+        es = "Obtiene [color=%positive%]%_block%[/color] de Bloqueo"
     }
     // context: legend_safeguarded_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + this.m.Block + "%[/color] " + ::Legends.Text.inlineIcons("block");
-        mode = "pattern"
-        en = "[color=%positive%]+<this.m.Block>%[/color] <::Legends.Text.inlineIcons(block)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.m.Block>%[/color] <::Legends.Text.inlineIcons(block)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_safeguarded_effect.create.m.Description
     {
         en = "This character is being safeguarded."
@@ -101968,10 +101782,9 @@ local pairs = [
     }
     // FILE: scripts\skills\effects\legend_safeguarding_effect.nut
     // context: legend_safeguarding_effect.create.m.Description
-    // antes: en="This character is neglecting their own defense to safeguard another." es="Este personaje descuida su propia defensa para proteger a otro."
     {
         en = "This character neglects their own defense while safeguarding an ally."
-        es = ""
+        es = "Este personaje descuida su propia defensa mientras protege a un aliado."
     }
     // context: legend_safeguarding_effect.create.m.Description
     {
@@ -101981,15 +101794,10 @@ local pairs = [
     // context: legend_safeguarding_effect.getTooltip.tooltip.extend().text
     {
         en = "Block is reduced to [color=%negative%]0[/color]"
-        es = ""
+        es = "El Bloqueo se reduce a [color=%negative%]0[/color]"
     }
     // context: legend_safeguarding_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]0[/color] " + ::Legends.Text.inlineIcons("block");
-        mode = "pattern"
-        en = "[color=%negative%]0[/color] <::Legends.Text.inlineIcons(block)>"
-        es = ""
-    }
+    // en = "[color=%negative%]0[/color] <::Legends.Text.inlineIcons(block)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_safeguarding_effect.create.m.KilledString
     {
         en = "Died while safeguarding another"
@@ -102009,10 +101817,9 @@ local pairs = [
         es = "Este personaje está siendo purificado por la luz sagrada."
     }
     // context: legend_sanctified_effect.getTooltip.ret.push().text
-    // antes: en="Immune to injuries, bleeding, poison and morale checks from taking damage.<turns:str>" es="Inmune a heridas, sangrado, veneno y pruebas de moral por recibir daño.<turns:t>"
     {
         en = "Immune to Bleeding, Injuries, Poison and Morale checks from taking Damage."
-        es = ""
+        es = "Inmune al Sangrado, las Heridas, el Veneno y las pruebas de moral por recibir daño."
     }
     // context: legend_sanctified_effect.getTooltip.ret.push().text
     {
@@ -102025,15 +101832,14 @@ local pairs = [
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Bleeding, Injuries, Poison and Morale checks on " + ::Legends.Text.inlineIcons("damage_received");
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Bleeding, Injuries, Poison and Morale checks on <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
+        en = "<imm:str> to Bleeding, Injuries, Poison and Morale checks on <recv:str>"
+        es = "<imm> al Sangrado, las Heridas, el Veneno y las pruebas de moral al recibir <recv>"
     }
     // FILE: scripts\skills\effects\legend_second_wind_effect.nut
     // context: legend_second_wind_effect.create.m.Description
-    // antes: en="This character has had a second wind and may not have another this combat." es="Este personaje ha recobrado el aliento y no puede volver a hacerlo en este combate."
     {
         en = "Has had a second wind and may not have another this combat."
-        es = ""
+        es = "Ha recobrado el aliento y no puede volver a hacerlo en este combate."
     }
     // context: legend_second_wind_effect.getDescription
     {
@@ -102044,14 +101850,13 @@ local pairs = [
     {
         // text = "Duration: " + this.m.Counter + " turns"
         mode = "pattern"
-        en = "Duration: <this.m.Counter> turns"
-        es = ""
+        en = "Duration: <turns:int> turns"
+        es = "Duración: <turns> turnos"
     }
     // context: legend_second_wind_effect.getTooltip.tooltip.extend().text
-    // antes: en="[color=%positive%]+5[/color] Fatigue Recovery per turn for [color=%positive%]<turns:int>[/color] more turns" es="[color=%positive%]+5[/color] de recuperación de Fatiga por turno durante [color=%positive%]<turns>[/color] turnos más"
     {
         en = "[color=%positive%]+5[/color] Fatigue Recovery per turn."
-        es = ""
+        es = "[color=%positive%]+5[/color] de recuperación de Fatiga por turno."
     }
     // context: legend_second_wind_effect.getTooltip.ret.push().text
     {
@@ -102061,38 +101866,33 @@ local pairs = [
         es = "[color=%positive%]+5[/color] de recuperación de Fatiga por turno durante [color=%positive%]<turns>[/color] turnos más"
     }
     // context: legend_second_wind_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_up");
-        mode = "pattern"
-        en = "[color=%positive%]+5[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+5[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_skin_ghoul_blood_effect.nut
     // context: legend_skin_ghoul_blood_effect.create.m.Description
     {
         en = "Having consumed the blood of a skin ghoul, %their% flesh is knitting together internally."
-        es = ""
+        es = "Tras beber la sangre de un necrófago desollado, su carne se está soldando por dentro."
     }
     // context: legend_skin_ghoul_blood_effect.getTooltip.tooltip.extend().text
     {
         // text = "Heal up to [color=%positive%]" + this.getBonus() + "[/color] every turn"
         mode = "pattern"
-        en = "Heal up to [color=%positive%]<this.getBonus()>[/color] every turn"
-        es = ""
+        en = "Heal up to [color=%positive%]<hp:int>[/color] every turn"
+        es = "Recupera hasta [color=%positive%]<hp>[/color] cada turno"
     }
     // context: legend_skin_ghoul_blood_effect.onTurnStart.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + "'s' Skin Ghoul blood circulates, healing " + healthAdded + " hitpoints");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(actor)>'s' Skin Ghoul blood circulates, healing <healthAdded> hitpoints"
-        es = ""
+        en = "<name:str>'s' Skin Ghoul blood circulates, healing <hp:int> hitpoints"
+        es = "La sangre de Necrófago desollado circula por las venas de <name> y le cura <hp> Puntos de vida"
     }
     // context: legend_skin_ghoul_blood_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("health_recovery") + " every turn";
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] <::Legends.Text.inlineIcons(health_recovery)> every turn"
-        es = ""
+        en = "[color=%positive%]+<hp:int>[/color] <icon:str> every turn"
+        es = "[color=%positive%]+<hp>[/color] <icon> cada turno"
     }
     // context: legend_skin_ghoul_blood_effect.getDescription
     {
@@ -102105,72 +101905,67 @@ local pairs = [
     // context: legend_skin_ghoul_potion_effect.create.m.Description
     {
         en = "Mutated instincts guide every swing toward soft spots and weak joints with slightly disturbing enthusiasm."
-        es = ""
+        es = "Unos instintos mutados guían cada golpe hacia los puntos blandos y las articulaciones débiles con un entusiasmo algo inquietante."
     }
     // context: legend_skin_ghoul_potion_effect.getTooltip.ret.text
     {
         en = "Lowers the threshold to inflict injuries by [color=%negative%]40%[/color] for both melee and ranged attacks"
-        es = ""
+        es = "Reduce en un [color=%negative%]40%[/color] el umbral para infligir heridas, tanto con ataques cuerpo a cuerpo como a distancia"
     }
     // context: legend_skin_ghoul_potion_effect.getActorHoverTooltip
     {
         en = "[color=%negative%]-40%[/color] threshold to inflict Injuries"
-        es = ""
+        es = "[color=%negative%]-40%[/color] de umbral para infligir Heridas"
     }
     // FILE: scripts\skills\effects\legend_song_of_life_effect.nut
     // context: legend_song_of_life_effect.create.m.Description
     {
         en = "Has been rejuvenated."
-        es = ""
+        es = "Ha recuperado la vitalidad."
     }
     // context: legend_song_of_life_effect.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]-50%[/color] less Health recovered from subsequent [color=%effect%]Song of Life[/color]"
-        es = ""
+        es = "[color=%negative%]-50%[/color] menos de Puntos de vida recuperados con cada [color=%effect%]Canción de vida[/color] posterior"
     }
     // context: legend_song_of_life_effect.onRefresh.::isKindOf()
-    {
-        // if (::isKindOf(actor, "player") && actor.getHitpoints() < actor.getCombatStartHP()) {
-        mode = "pattern"
-        en = "<::isKindOf(actor, , , player)&&actor.getHitpoints()<actor.getCombatStartHP()>"
-        es = ""
-    }
+    // en = "<::isKindOf(actor, , , player)&&actor.getHitpoints()<actor.getCombatStartHP()>"  // condición de código mal leída por el extractor; no es texto
     // context: legend_song_of_life_effect.getActorHoverTooltip
     {
         // return "[color=%negative%]-50%[/color] " + ::Legends.Text.inlineIcons("health") + " recovered from [color=%effect%]Song of Life[/color]";
         mode = "pattern"
-        en = "[color=%negative%]-50%[/color] <::Legends.Text.inlineIcons(health)> recovered from [color=%effect%]Song of Life[/color]"
-        es = ""
+        en = "[color=%negative%]-50%[/color] <icon:str> recovered from [color=%effect%]Song of Life[/color]"
+        es = "[color=%negative%]-50%[/color] <icon> recuperados con [color=%effect%]Canción de vida[/color]"
     }
     // FILE: scripts\skills\effects\legend_stollwurm_potion_effect.nut
     // context: legend_stollwurm_potion_effect.create.m.Description
     {
         en = "%They%'ve mutated shock-absorbing cartilage inside %their% cranium. It helps keep %their% head clear, amortizing even the heaviest blows, even if they leave him a little hard of hearing."
-        es = ""
+        es = "Por la mutación le ha crecido dentro del cráneo un cartílago que absorbe los impactos. Le ayuda a mantener la cabeza despejada y amortigua hasta los golpes más fuertes, aunque %lo% dejen algo dur%o% de oído."
     }
     // context: legend_stollwurm_potion_effect.getTooltip.tooltip.extend().text
     {
         en = "Immune to Stun"
-        es = ""
+        es = "Inmune al Aturdimiento"
     }
     // context: legend_stollwurm_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Stun";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Stun"
-        es = ""
+        en = "<imm:str> to Stun"
+        es = "<imm> al aturdimiento"
     }
     // FILE: scripts\skills\effects\legend_stollwurm_vigor_effect.nut
     // context: legend_stollwurm_vigor_effect.create.m.Description
     {
         en = "Drinking the essence of a Stollwurm has made this character indomitable."
-        es = ""
+        es = "Beber la esencia de un Stollwurm ha vuelto indomable a este personaje."
     }
     // FILE: scripts\skills\effects\legend_stupefied_effect.nut
     // context: legend_stupefied_effect.create.m.Description
     {
         en = "Stupefied, left confused and gasping for air."
-        es = ""
+        es = "Pasmado, confundido y sin aliento."
     }
     // context: legend_stupefied_effect.getTooltip.tooltip.extend().text
     {
@@ -102183,18 +101978,12 @@ local pairs = [
         es = "[color=%negative%]-50%[/color] de Fatiga máxima"
     }
     // context: legend_stupefied_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-50%[/color] " + ::Legends.Text.inlineIcons(["damage_dealt", "fatigue", "initiative"]);
-        mode = "pattern"
-        en = "[color=%negative%]-50%[/color] <::Legends.Text.inlineIcons([damage_dealt, fatigue, initiative])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-50%[/color] <::Legends.Text.inlineIcons([damage_dealt, fatigue, initiative])>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_summoned_bear_effect.nut
     // context: legend_summoned_bear_effect.create.m.Description
-    // antes: en="This character has summoned a bear, and may not summon another this combat." es="Este personaje ha invocado un oso y no puede invocar otro en este combate."
     {
         en = "Summoned a bear, and may not summon another this combat."
-        es = ""
+        es = "Ha invocado un oso y no puede invocar otro en este combate."
     }
     // context: legend_summoned_bear_effect.getDescription
     {
@@ -102204,14 +101993,13 @@ local pairs = [
     // context: legend_summoned_bear_effect.getActorHoverTooltip
     {
         en = "Already summoned a bear"
-        es = ""
+        es = "Ya ha invocado un oso"
     }
     // FILE: scripts\skills\effects\legend_summoned_falcon_effect.nut
     // context: legend_summoned_falcon_effect.create.m.Description
-    // antes: en="This character has summoned a falcon, and may not summon another this combat." es="Este personaje ha invocado un halcón y no puede invocar otro en este combate."
     {
         en = "Summoned a falcon, and may not summon another this combat."
-        es = ""
+        es = "Ha invocado un halcón y no puede invocar otro en este combate."
     }
     // context: legend_summoned_falcon_effect.getDescription
     {
@@ -102221,14 +102009,13 @@ local pairs = [
     // context: legend_summoned_falcon_effect.getActorHoverTooltip
     {
         en = "Already summoned a falcon"
-        es = ""
+        es = "Ya ha invocado un halcón"
     }
     // FILE: scripts\skills\effects\legend_summoned_hound_effect.nut
     // context: legend_summoned_hound_effect.create.m.Description
-    // antes: en="This character has summoned a hound, and may not summon another this combat." es="Este personaje ha invocado un sabueso y no puede invocar otro en este combate."
     {
         en = "Summoned a hound, and may not summon another this combat."
-        es = ""
+        es = "Ha invocado un sabueso y no puede invocar otro en este combate."
     }
     // context: legend_summoned_hound_effect.getDescription
     {
@@ -102238,14 +102025,13 @@ local pairs = [
     // context: legend_summoned_hound_effect.getActorHoverTooltip
     {
         en = "Already summoned a hound"
-        es = ""
+        es = "Ya ha invocado un sabueso"
     }
     // FILE: scripts\skills\effects\legend_summoned_sighthound_effect.nut
     // context: legend_summoned_sighthound_effect.create.m.Description
-    // antes: en="This character has summoned a sighthound, and may not summon another this combat." es="Este personaje ha invocado un lebrel y no puede invocar otro en este combate."
     {
         en = "Summoned a sighthound, and may not summon another this combat."
-        es = ""
+        es = "Ha invocado un lebrel y no puede invocar otro en este combate."
     }
     // context: legend_summoned_sighthound_effect.getDescription
     {
@@ -102255,14 +102041,13 @@ local pairs = [
     // context: legend_summoned_sighthound_effect.getActorHoverTooltip
     {
         en = "Already summoned a sighthound"
-        es = ""
+        es = "Ya ha invocado un lebrel"
     }
     // FILE: scripts\skills\effects\legend_summoned_wolf_effect.nut
     // context: legend_summoned_wolf_effect.create.m.Description
-    // antes: en="This character has summoned a wolf, and may not summon another this combat." es="Este personaje ha invocado un lobo y no puede invocar otro en este combate."
     {
         en = "Summoned a wolf, and may not summon another this combat."
-        es = ""
+        es = "Ha invocado un lobo y no puede invocar otro en este combate."
     }
     // context: legend_summoned_wolf_effect.getDescription
     {
@@ -102272,34 +102057,33 @@ local pairs = [
     // context: legend_summoned_wolf_effect.getActorHoverTooltip
     {
         en = "Already summoned a wolf"
-        es = ""
+        es = "Ya ha invocado un lobo"
     }
     // FILE: scripts\skills\effects\legend_taste_the_pain_effect.nut
     // context: legend_taste_the_pain_effect.create.m.Description
     {
         en = "This character is invigorated by pain."
-        es = ""
+        es = "El dolor revitaliza a este personaje."
     }
     // context: legend_taste_the_pain_effect.getTooltip.tooltip.push().text
     {
         // text = "Gain [color=%positive%]" + (4 * this.m.Stacks) + "[/color] Resolve."
         mode = "pattern"
-        en = "Gain [color=%positive%]<4*this.m.Stacks>[/color] Resolve."
-        es = ""
+        en = "Gain [color=%positive%]<res:int>[/color] Resolve."
+        es = "Obtiene [color=%positive%]<res>[/color] de Resolución."
     }
     // context: legend_taste_the_pain_effect.getActorHoverTooltip
     {
         // return "[color=%positive%]+4[/color] " + ::Legends.Text.inlineIcons("bravery") + "when receiving Damage instead of triggering a Morale Check";
         mode = "pattern"
-        en = "[color=%positive%]+4[/color] <::Legends.Text.inlineIcons(bravery)>when receiving Damage instead of triggering a Morale Check"
-        es = ""
+        en = "[color=%positive%]+4[/color] <icon:str>when receiving Damage instead of triggering a Morale Check"
+        es = "[color=%positive%]+4[/color] <icon> al recibir daño, en lugar de provocar una Prueba de moral"
     }
     // FILE: scripts\skills\effects\legend_threw_sand_effect.nut
     // context: legend_threw_sand_effect.create.m.Description
-    // antes: en="This character has thrown sand from their pockets and can't do so again this battle." es="Este personaje ha lanzado la arena de sus bolsillos y no puede volver a hacerlo en esta batalla."
     {
         en = "Thrown sand from %their% pockets and can't do so again this battle."
-        es = ""
+        es = "Ha lanzado la arena de sus bolsillos y no puede volver a hacerlo en esta batalla."
     }
     // context: legend_threw_sand_effect.getDescription
     {
@@ -102309,13 +102093,13 @@ local pairs = [
     // context: legend_threw_sand_effect.getActorHoverTooltip
     {
         en = "Already thrown sand"
-        es = ""
+        es = "Ya ha lanzado arena"
     }
     // FILE: scripts\skills\effects\legend_vala_chant_disharmony_effect.nut
     // context: legend_vala_chant_disharmony_effect.create.m.Description
     {
         en = "In disharmony with oneself."
-        es = ""
+        es = "En disonancia interior."
     }
     // context: legend_vala_chant_disharmony_effect.getTooltip.text
     {
@@ -102325,25 +102109,19 @@ local pairs = [
         es = "[color=%negative%]-<bonus>%[/color] de Iniciativa"
     }
     // context: legend_vala_chant_disharmony_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + this.m.Bonus + "%[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%negative%]-<this.m.Bonus>%[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<this.m.Bonus>%[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_vala_chant_fury_effect.nut
     // context: legend_vala_chant_fury_effect.create.m.Description
     {
         en = "Brimming with unnatural fury."
-        es = ""
+        es = "Rebosa una furia antinatural."
     }
     // context: legend_vala_chant_fury_effect.getTooltip.text
-    // antes: en="[color=%positive%]+<damage:str>%[/color] damage inflicted" es="[color=%positive%]+<damage>%[/color] de daño infligido"
     {
         // text = "[color=%positive%]+" + this.m.Damage + "%[/color] Damage dealt"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Damage>%[/color] Damage dealt"
-        es = ""
+        en = "[color=%positive%]+<dmg:int>%[/color] Damage dealt"
+        es = "[color=%positive%]+<dmg>%[/color] de daño infligido"
     }
     // context: legend_vala_chant_fury_effect.getTooltip.text
     {
@@ -102353,12 +102131,11 @@ local pairs = [
         es = "[color=%positive%]+<damage>%[/color] de daño infligido"
     }
     // context: legend_vala_chant_fury_effect.getTooltip.text
-    // antes: en="[color=%positive%]<chance:str>%[/color] chance to retaliate against an attacker that hits you in melee range, for [color=%positive%]<damage:str>%[/color] damage" es="[color=%positive%]<chance>%[/color] de probabilidad de contraatacar a quien te golpee cuerpo a cuerpo, causando un [color=%positive%]<damage>%[/color] de daño"
     {
         // text = "[color=%positive%]" + this.m.RiposteChance + "%[/color] chance to retaliate on getting hit in melee, for [color=%positive%]" + this.m.RiposteDamage + "%[/color] Damage"
         mode = "pattern"
-        en = "[color=%positive%]<this.m.RiposteChance>%[/color] chance to retaliate on getting hit in melee, for [color=%positive%]<this.m.RiposteDamage>%[/color] Damage"
-        es = ""
+        en = "[color=%positive%]<chance:int>%[/color] chance to retaliate on getting hit in melee, for [color=%positive%]<dmg:int>%[/color] Damage"
+        es = "[color=%positive%]<chance>%[/color] de probabilidad de contraatacar al recibir un golpe cuerpo a cuerpo, causando un [color=%positive%]<dmg>%[/color] de daño"
     }
     // context: legend_vala_chant_fury_effect.getTooltip.text
     {
@@ -102371,8 +102148,8 @@ local pairs = [
     {
         // return "[color=%positive%]+" + this.m.Damage + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%positive%]" + this.m.RiposteChance + "%[/color] chance to retaliate against adjacent attackers for [color=%negative%]" + this.m.RiposteDamage + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Damage>%[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%positive%]<this.m.RiposteChance>%[/color] chance to retaliate against adjacent attackers for [color=%negative%]<this.m.RiposteDamage>%[/color] <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+<dmg:int>%[/color] <i1:str>, [color=%positive%]<chance:int>%[/color] chance to retaliate against adjacent attackers for [color=%negative%]<rdmg:int>%[/color] <i2:str>"
+        es = "[color=%positive%]+<dmg>%[/color] <i1>, [color=%positive%]<chance>%[/color] de probabilidad de contraatacar a los atacantes adyacentes con un [color=%negative%]<rdmg>%[/color] de <i2>"
     }
     // context: legend_vala_chant_fury_effect.create.m.Description
     {
@@ -102383,7 +102160,7 @@ local pairs = [
     // context: legend_vala_chant_senses_effect.create.m.Description
     {
         en = "The senses are tingling."
-        es = ""
+        es = "Tiene los sentidos a flor de piel."
     }
     // context: legend_vala_chant_senses_effect.getTooltip.text
     {
@@ -102405,7 +102182,7 @@ local pairs = [
     // context: legend_vala_currently_chanting_effect.create.m.Description
     {
         en = "Vala is currently chanting"
-        es = ""
+        es = "La Vala está cantando"
     }
     // FILE: scripts\skills\effects\legend_vala_in_trance_effect.nut
     // context: legend_vala_in_trance_effect.getTooltip.text
@@ -102425,41 +102202,31 @@ local pairs = [
     {
         // text = "[color=%negative%]-" + this.m.Stacks * 10 + "%[/color] Health"
         mode = "pattern"
-        en = "[color=%negative%]-<this.m.Stacks*10>%[/color] Health"
-        es = ""
+        en = "[color=%negative%]-<pct:int>%[/color] Health"
+        es = "[color=%negative%]-<pct>%[/color] de Puntos de vida"
     }
     // context: legend_vala_threads_effect.getTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]+" + this.m.Stacks * 10 + "%[/color] increased Damage received"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Stacks*10>%[/color] increased Damage received"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] increased Damage received"
+        es = "[color=%positive%]+<pct>%[/color] más de daño recibido"
     }
     // context: legend_vala_threads_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + this.m.Stacks * 10 + "%[/color] " + ::Legends.Text.inlineIcons("health") + " [color=%positive%]+" + this.m.Stacks * 10 + "%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%negative%]-<this.m.Stacks*10>%[/color] <::Legends.Text.inlineIcons(health)> [color=%positive%]+<this.m.Stacks*10>%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<this.m.Stacks*10>%[/color] <::Legends.Text.inlineIcons(health)> [color=%positive%]+<this.m.Stacks*10>%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects\legend_vengeance_effect.nut
     // context: legend_vengeance_effect.create.m.Description
     {
         en = "Having just received a blow, this character is determined to fight even harder!"
-        es = ""
+        es = "¡Tras encajar un golpe, este personaje está decidido a luchar con más ahínco todavía!"
     }
     // context: legend_vengeance_effect.getTooltip.tooltip.push().text
     {
         en = "[color=%positive%]20%[/color] increased Damage Dealt"
-        es = ""
+        es = "[color=%positive%]20%[/color] más de daño infligido"
     }
     // context: legend_vengeance_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+20%[/color] " + ::Legends.Text.inlineIcons("damage_dealt");
-        mode = "pattern"
-        en = "[color=%positive%]+20%[/color] <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+20%[/color] <::Legends.Text.inlineIcons(damage_dealt)>"  // solo cifras e iconos: no hay texto que traducir
     // context: legend_vengeance_effect.getDescription
     {
         // return "Having just received a blow, this character is determined to fight even harder! The next [color=%positive%]" + this.m.Stacks + "[/color] attacks will inflict [color=%positive%]20%[/color] more damage.";
@@ -102479,32 +102246,32 @@ local pairs = [
     // context: legend_war_chant_effect.create.m.Description
     {
         en = "Has been warmed up to fight."
-        es = ""
+        es = "Ha entrado en calor para luchar."
     }
     // context: legend_war_chant_effect.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]-50%[/color] less Fatigue recovered from subsequent [color=%effect%]War Chants[/color]"
-        es = ""
+        es = "[color=%negative%]-50%[/color] menos de Fatiga recuperada con cada [color=%effect%]Canto de guerra[/color] posterior"
     }
     // context: legend_war_chant_effect.getActorHoverTooltip
     {
         // return "[color=%negative%]-50%[/color] [color=%effect%]War Chant[/color] " + ::Legends.Text.inlineIcons("fatigue") + " recovered";
         mode = "pattern"
-        en = "[color=%negative%]-50%[/color] [color=%effect%]War Chant[/color] <::Legends.Text.inlineIcons(fatigue)> recovered"
-        es = ""
+        en = "[color=%negative%]-50%[/color] [color=%effect%]War Chant[/color] <icon:str> recovered"
+        es = "[color=%negative%]-50%[/color] <icon> recuperada con [color=%effect%]Canto de guerra[/color]"
     }
     // FILE: scripts\skills\effects\legend_white_direwolf_potion_effect.nut
     // context: legend_white_direwolf_potion_effect.create.m.Description
     {
         en = "Mutated wolf-like eyes allow to anticipate every strike strike coming %their% way and never get overwhelmed."
-        es = ""
+        es = "Unos ojos mutados, como de lobo, le permiten anticipar cada golpe que le llega y no verse nunca abrumad%o%."
     }
     // context: legend_white_direwolf_potion_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Overwhelm";
         mode = "pattern"
-        en = "<::Legends.Text.inlineIcons(immunity)> to Overwhelm"
-        es = ""
+        en = "<imm:str> to Overwhelm"
+        es = "<imm> a Abrumar"
     }
     // FILE: scripts\skills\effects\legend_wine_tipsy_effect.nut
     // context: legend_wine_tipsy_effect.getDescription
@@ -102546,10 +102313,9 @@ local pairs = [
     }
     // FILE: scripts\skills\effects\legend_zombie_poison_effect.nut
     // context: legend_zombie_poison_effect.create.m.Description
-    // antes: en="This character has zombie infection running through their veins. Their vision is blurred, their speech is slurred, and it takes a great deal of effort for them to move in a coordinated fashion. The effect will slowly get worse over [color=%negative%]<turns:int>[/color] more turn(s)." es="Este personaje tiene la infección zombi corriendo por las venas. Tiene la vista nublada, arrastra las palabras y le cuesta un gran esfuerzo moverse de forma coordinada. El efecto empeorará poco a poco durante [color=%negative%]<turns>[/color] turno(s) más."
     {
         en = "Zombie infection is running through %their% veins. %Their% vision is blurred, %their% speech is slurred, and it takes a great deal of effort for them to move in a coordinated fashion. The effect slowly gets worse."
-        es = ""
+        es = "La infección zombi le corre por las venas. Tiene la vista nublada, arrastra las palabras y le cuesta un gran esfuerzo moverse de forma coordinada. El efecto empeora poco a poco."
     }
     // context: legend_zombie_poison_effect.getDescription
     {
@@ -102565,12 +102331,7 @@ local pairs = [
     // context: legend_zombie_poison_effect.getTooltip.tooltip.extend().text
     // en = "[color=%negative%]-<10*bonus>[/color] Initiative"  // cubierto por el patrón "[color=%negative%]-<malus:int>[/color] Initiative"
     // context: legend_zombie_poison_effect.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%negative%]-" + bonus + "[/color] " + ::Legends.Text.inlineIcons(["action_points", "vision"]) + ", [color=%negative%]-" + (bonus * 10) + "[/color] " + ::Legends.Text.inlineIcons("initiative");
-        mode = "pattern"
-        en = "[color=%negative%]-<bonus>[/color] <::Legends.Text.inlineIcons([action_points, vision])>, [color=%negative%]-<bonus*10>[/color] <::Legends.Text.inlineIcons(initiative)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-<bonus>[/color] <::Legends.Text.inlineIcons([action_points, vision])>, [color=%negative%]-<bonus*10>[/color] <::Legends.Text.inlineIcons(initiative)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects_world\legend_headache_effect.nut
     // context: legend_headache_effect.create.m.Description
     {
@@ -102603,12 +102364,7 @@ local pairs = [
         es = "[color=%negative%]-15%[/color] de Defensa a distancia"
     }
     // context: legend_headache_effect.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-15%[/color] " + ::Legends.Text.inlineIcons(["melee_skill", "ranged_skill", "melee_defense", "ranged_defense", "initiative", "bravery"]);
-        mode = "pattern"
-        en = "[color=%negative%]-15%[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill, melee_defense, ranged_defense, initiative, bravery])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-15%[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill, melee_defense, ranged_defense, initiative, bravery])>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\effects_world\legend_irritable_effect.nut
     // context: legend_irritable_effect.create.m.Description
     {
@@ -102649,12 +102405,7 @@ local pairs = [
         es = "[color=%positive%]+5%[/color] de Habilidad a distancia"
     }
     // context: legend_well_tended_effect.getActorHoverTooltip
-    {
-        // return "[color=%positive%]+5%[/color] " + ::Legends.Text.inlineIcons(["health", "melee_skill", "ranged_skill"]) + ", [color=%positive%]+3%[/color] " + ::Legends.Text.inlineIcons("fatigue") + ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("bravery");
-        mode = "pattern"
-        en = "[color=%positive%]+5%[/color] <::Legends.Text.inlineIcons([health, melee_skill, ranged_skill])>, [color=%positive%]+3%[/color] <::Legends.Text.inlineIcons(fatigue)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+5%[/color] <::Legends.Text.inlineIcons([health, melee_skill, ranged_skill])>, [color=%positive%]+3%[/color] <::Legends.Text.inlineIcons(fatigue)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(bravery)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\injury_permanent\legend_burned_injury.nut
     // context: legend_burned_injury.create.m.Name
     {
@@ -102680,8 +102431,8 @@ local pairs = [
     {
         // return "[color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons(["melee_skill", "ranged_skill", "melee_defense", "ranged_defense"]) + ", [color=%negative%]-1[/color] " + ::Legends.Text.inlineIcons("vision") + ", [color=%negative%]-10[/color] " + ::Legends.Text.inlineIcons("bravery") + " of surrounding enemies";
         mode = "pattern"
-        en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons([melee_skill, ranged_skill, melee_defense, ranged_defense])>, [color=%negative%]-1[/color] <::Legends.Text.inlineIcons(vision)>, [color=%negative%]-10[/color] <::Legends.Text.inlineIcons(bravery)> of surrounding enemies"
-        es = ""
+        en = "[color=%negative%]-10%[/color] <i1:str>, [color=%negative%]-1[/color] <i2:str>, [color=%negative%]-10[/color] <i3:str> of surrounding enemies"
+        es = "[color=%negative%]-10%[/color] <i1>, [color=%negative%]-1[/color] <i2>, [color=%negative%]-10[/color] <i3> de los enemigos circundantes"
     }
     // FILE: scripts\skills\injury_permanent\legend_infected_injury.nut
     // context: legend_infected_injury.create.m.Name
@@ -102741,12 +102492,7 @@ local pairs = [
         es = "Tiene un [color=%positive%]75%[/color] de probabilidad de sobrevivir si cae en combate y no muere por un golpe fatal"
     }
     // context: legend_scarred_injury.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons(["health", "fatigue"]);
-        mode = "pattern"
-        en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons([health, fatigue])>"
-        es = ""
-    }
+    // en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons([health, fatigue])>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\perks\perk_legend_ambidextrous.nut
     // context: perk_legend_ambidextrous.getTooltip.ret.text
     {
@@ -102754,10 +102500,9 @@ local pairs = [
         es = "Fluido"
     }
     // context: perk_legend_ambidextrous.getTooltip.ret.text
-    // antes: en="Fluid like water!\n\nThis character will follow up main hand attacks with an attack from their off hand, if possible." es="¡Fluido como el agua!\n\nSi es posible, este personaje encadenará un ataque con la mano secundaria a cada ataque con la mano principal."
     {
         en = "Fluid like water!\n\nThis character will follow up any attack with a punch from their off hand!"
-        es = ""
+        es = "¡Fluido como el agua!\n\n¡Este personaje encadenará un puñetazo con la mano secundaria a cualquier ataque!"
     }
     // context: perk_legend_ambidextrous.getTooltip.ret.text
     {
@@ -102767,7 +102512,7 @@ local pairs = [
     // context: perk_legend_ambidextrous.getTooltip.ret.text
     {
         en = "Will follow up any attack with a punch from their off hand"
-        es = ""
+        es = "Encadenará un puñetazo con la mano secundaria a cualquier ataque"
     }
     // context: perk_legend_ambidextrous.getTooltip.ret.extend().text
     {
@@ -102777,15 +102522,10 @@ local pairs = [
     // context: perk_legend_ambidextrous.getActorHoverTooltip.result
     {
         en = "Follows up attacks with off-hand"
-        es = ""
+        es = "Encadena ataques con la mano secundaria"
     }
     // context: perk_legend_ambidextrous.getActorHoverTooltip
-    {
-        // result += ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("melee_skill") + "[color=%positive%]+10[/color] " + ::Legends.Text.inlineIcons("melee_defense");
-        mode = "pattern"
-        en = ", [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(melee_skill)>[color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_defense)>"
-        es = ""
-    }
+    // en = ", [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(melee_skill)>[color=%positive%]+10[/color] <::Legends.Text.inlineIcons(melee_defense)>"  // solo cifras e iconos: no hay texto que traducir
     // context: perk_legend_ambidextrous.getTooltip.ret.push().text
     {
         en = "Follow-up attack: [color=%negative%]Disabled[/color]"
@@ -102809,12 +102549,11 @@ local pairs = [
     // context: perk_legend_anchor.getTooltip.text
     // en = "[color=%positive%]+<this.m.Bonuses[this.m.Stacks]>[/color] Ranged Skill"  // cubierto por el patrón "[color=%positive%]+<bonus:int>[/color] Ranged Skill"
     // context: perk_legend_anchor.getTooltip.text
-    // antes: en="[color=%positive%]+<bonus:int>[/color] Melee Skill, Ranged Skill and Melee Defense" es="[color=%positive%]+<bonus>[/color] de Habilidad cuerpo a cuerpo, Habilidad a distancia y Defensa cuerpo a cuerpo"
     {
         // text = "[color=%positive%]+" + (this.m.Bonuses[this.m.Stacks]) + "[/color]Melee Defense"
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.Bonuses[this.m.Stacks]>[/color]Melee Defense"
-        es = ""
+        en = "[color=%positive%]+<bonus:int>[/color]Melee Defense"
+        es = "[color=%positive%]+<bonus>[/color] de Defensa cuerpo a cuerpo"
     }
     // context: perk_legend_anchor.getTooltip.text
     {
@@ -102833,8 +102572,8 @@ local pairs = [
     {
         // text = "[color=%positive%]" + ::Math.round(this.getBonus(_actor) * 100) + "%[/color] Fatigue cost multiplier"
         mode = "pattern"
-        en = "[color=%positive%]<::Math.round(this.getBonus(_actor)*100)>%[/color] Fatigue cost multiplier"
-        es = ""
+        en = "[color=%positive%]<pct:int>%[/color] Fatigue cost multiplier"
+        es = "[color=%positive%]<pct>%[/color] de multiplicador del coste de Fatiga"
     }
     // FILE: scripts\skills\perks\perk_legend_back_to_basics.nut
     // context: perk_legend_back_to_basics.create.m.Description
@@ -102911,17 +102650,16 @@ local pairs = [
     {
         // return "[color=%positive%]+3[/color] " + ::Legends.Text.inlineIcons("melee_defense") + ", [color=%positive%]+5[/color] " + ::Legends.Text.inlineIcons("ranged_defense") + ", less likely to get attacked";
         mode = "pattern"
-        en = "[color=%positive%]+3[/color] <::Legends.Text.inlineIcons(melee_defense)>, [color=%positive%]+5[/color] <::Legends.Text.inlineIcons(ranged_defense)>, less likely to get attacked"
-        es = ""
+        en = "[color=%positive%]+3[/color] <i1:str>, [color=%positive%]+5[/color] <i2:str>, less likely to get attacked"
+        es = "[color=%positive%]+3[/color] <i1>, [color=%positive%]+5[/color] <i2>, menos probabilidad de recibir ataques"
     }
     // FILE: scripts\skills\perks\perk_legend_bloodbath.nut
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
-    // antes: en="Gain an additional [color=%positive%]+<count:int>%[/color] Melee Skill" es="Obtiene un [color=%positive%]+<count>%[/color] adicional de Habilidad cuerpo a cuerpo"
     {
         // text = "Gain an additional [color=%positive%]+" + count + "[/color] Melee Skill"
         mode = "pattern"
-        en = "Gain an additional [color=%positive%]+<count>[/color] Melee Skill"
-        es = ""
+        en = "Gain an additional [color=%positive%]+<count:int>[/color] Melee Skill"
+        es = "Obtiene un [color=%positive%]+<count>[/color] adicional de Habilidad cuerpo a cuerpo"
     }
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
     {
@@ -102931,12 +102669,11 @@ local pairs = [
         es = "Obtiene un [color=%positive%]+<count>%[/color] adicional de Habilidad cuerpo a cuerpo"
     }
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
-    // antes: en="Gain an additional [color=%positive%]+<count:int>%[/color] Ranged Skill" es="Obtiene un [color=%positive%]+<count>%[/color] adicional de Habilidad a distancia"
     {
         // text = "Gain an additional [color=%positive%]+" + count + "[/color] Ranged Skill"
         mode = "pattern"
-        en = "Gain an additional [color=%positive%]+<count>[/color] Ranged Skill"
-        es = ""
+        en = "Gain an additional [color=%positive%]+<count:int>[/color] Ranged Skill"
+        es = "Obtiene un [color=%positive%]+<count>[/color] adicional de Habilidad a distancia"
     }
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
     {
@@ -102946,12 +102683,11 @@ local pairs = [
         es = "Obtiene un [color=%positive%]+<count>%[/color] adicional de Habilidad a distancia"
     }
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
-    // antes: en="[color=%positive%]+<count:int>%[/color] Fatigue Recovery per turn" es="[color=%positive%]+<count>%[/color] de recuperación de Fatiga por turno"
     {
         // text = "Gain an additional [color=%positive%]+" + count + "[/color] Resolve"
         mode = "pattern"
-        en = "Gain an additional [color=%positive%]+<count>[/color] Resolve"
-        es = ""
+        en = "Gain an additional [color=%positive%]+<count:int>[/color] Resolve"
+        es = "Obtiene un [color=%positive%]+<count>[/color] adicional de Resolución"
     }
     // context: perk_legend_bloodbath.getTooltip.tooltip.extend().text
     {
@@ -102964,40 +102700,35 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + ::Math.min(count, 5) + "[/color] Fatigue Recovery per turn"
         mode = "pattern"
-        en = "[color=%positive%]+<::Math.min(count, 5)>[/color] Fatigue Recovery per turn"
-        es = ""
+        en = "[color=%positive%]+<rec:int>[/color] Fatigue Recovery per turn"
+        es = "[color=%positive%]+<rec>[/color] de recuperación de Fatiga por turno"
     }
     // context: perk_legend_bloodbath.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return "[color=%positive%]+" + bonus + "[/color] " + ::Legends.Text.inlineIcons("melee_skill") + ::Legends.Text.inlineIcons("ranged_skill") + ::Legends.Text.inlineIcons("bravery") + ", [color=%positive%]+" + ::Math.min(5, bonus) + "[/color] " + ::Legends.Text.inlineIcons("fatigue_recovery_up");
-        mode = "pattern"
-        en = "[color=%positive%]+<bonus>[/color] <::Legends.Text.inlineIcons(melee_skill) + ::Legends.Text.inlineIcons(ranged_skill) + ::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+<::Math.min(5, bonus)>[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<bonus>[/color] <::Legends.Text.inlineIcons(melee_skill) + ::Legends.Text.inlineIcons(ranged_skill) + ::Legends.Text.inlineIcons(bravery)>, [color=%positive%]+<::Math.min(5, bonus)>[/color] <::Legends.Text.inlineIcons(fatigue_recovery_up)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\perks\perk_legend_clarity.nut
     // context: perk_legend_clarity.create.m.Description
     {
         en = "A well honed mind can perceive more in each moment, making time appear slower in key instants of need."
-        es = ""
+        es = "Una mente bien afilada percibe más en cada instante, y hace que el tiempo parezca ralentizarse en los momentos clave."
     }
     // context: perk_legend_clarity.getTooltip.tooltip.extend().text
     {
         en = "[color=%positive%]+10%[/color] of any damage ignores armor"
-        es = ""
+        es = "Un [color=%positive%]+10%[/color] de cualquier daño ignora la armadura"
     }
     // context: perk_legend_clarity.getTooltip.tooltip.extend().text
     {
         // text = "Immune to being [color=%status%]Dazed[/color] or [color=%status%]Taunted[/color]"
         mode = "pattern"
         en = "Immune to being [color=%status%]Dazed[/color] or [color=%status%]Taunted[/color]"
-        es = ""
+        es = "Inmune a quedar [color=%status%]Atontado[/color] o [color=%status%]Provocado[/color]"
     }
     // context: perk_legend_clarity.getActorHoverTooltip
     {
         // return "[color=%positive%]+10%[/color] " + ::Legends.Text.inlineIcons("direct_damage") + ", immune to Daze and Taunt";
         mode = "pattern"
-        en = "[color=%positive%]+10%[/color] <::Legends.Text.inlineIcons(direct_damage)>, immune to Daze and Taunt"
-        es = ""
+        en = "[color=%positive%]+10%[/color] <icon:str>, immune to Daze and Taunt"
+        es = "[color=%positive%]+10%[/color] <icon>, inmune al atontamiento y la provocación"
     }
     // FILE: scripts\skills\perks\perk_legend_feint.nut
     // context: perk_legend_feint.onTargetMissed.::Tactical.EventLog.log()
@@ -103019,56 +102750,51 @@ local pairs = [
     // context: perk_legend_heightened_reflexes.create.m.Description
     {
         en = "Everyone makes mistakes if you are quick enough."
-        es = ""
+        es = "Todo el mundo comete errores si eres lo bastante rápido."
     }
     // context: perk_legend_heightened_reflexes.getDynamicTooltip.text
-    {
-        // text = "[color=%positive%]+" + (this.getBonus(_actor) * 100) + "%[/color] Damage dealt"
-        mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus(_actor)*100>%[/color] Damage dealt"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.getBonus(_actor)*100>%[/color] Damage dealt"  // cubierto por el patrón "[color=%positive%]+<dmg:int>%[/color] Damage dealt" de legend_vala_chant_fury_effect, que sería el mismo `en`
     // FILE: scripts\skills\perks\perk_legend_himshaw.nut
     // context: perk_legend_himshaw.getDynamicTooltip.tooltip.text
     {
         // text = "[color=%positive%]" + this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Head), 0.1) + "[/color] Head Armor repaired at the start of the next day"
         mode = "pattern"
-        en = "[color=%positive%]<this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Head), 0.1)>[/color] Head Armor repaired at the start of the next day"
-        es = ""
+        en = "[color=%positive%]<arm:int>[/color] Head Armor repaired at the start of the next day"
+        es = "[color=%positive%]<arm>[/color] de armadura de cabeza reparada al comienzo del día siguiente"
     }
     // context: perk_legend_himshaw.getDynamicTooltip.tooltip.text
     {
         // text = "[color=%positive%]" + this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Body), 0.1) + "[/color] Body Armor repaired at the start of the next day"
         mode = "pattern"
-        en = "[color=%positive%]<this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Body), 0.1)>[/color] Body Armor repaired at the start of the next day"
-        es = ""
+        en = "[color=%positive%]<arm:int>[/color] Body Armor repaired at the start of the next day"
+        es = "[color=%positive%]<arm>[/color] de armadura corporal reparada al comienzo del día siguiente"
     }
     // context: perk_legend_himshaw.getDynamicTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]" + this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Head), 0.2) + "[/color] Head Armor repaired at the end of combat"
         mode = "pattern"
-        en = "[color=%positive%]<this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Head), 0.2)>[/color] Head Armor repaired at the end of combat"
-        es = ""
+        en = "[color=%positive%]<arm:int>[/color] Head Armor repaired at the end of combat"
+        es = "[color=%positive%]<arm>[/color] de armadura de cabeza reparada al final del combate"
     }
     // context: perk_legend_himshaw.getDynamicTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]" + this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Body), 0.2) + "[/color] Body Armor repaired at the end of combat"
         mode = "pattern"
-        en = "[color=%positive%]<this.getBonus(_actor.getItems().getItemAtSlot(::Const.ItemSlot.Body), 0.2)>[/color] Body Armor repaired at the end of combat"
-        es = ""
+        en = "[color=%positive%]<arm:int>[/color] Body Armor repaired at the end of combat"
+        es = "[color=%positive%]<arm>[/color] de armadura corporal reparada al final del combate"
     }
     // context: perk_legend_himshaw.getDynamicTooltip.tooltip.push().text
     {
         en = "Already repaired after combat today"
-        es = ""
+        es = "Hoy ya ha reparado tras un combate"
     }
     // FILE: scripts\skills\perks\perk_legend_immovable_object.nut
     // context: perk_legend_immovable_object.getDynamicTooltip.tooltip.text
     {
         // text = "Current Weight: [color=%positive%]" + bonus * 10 + "[/color]"
         mode = "pattern"
-        en = "Current Weight: [color=%positive%]<bonus*10>[/color]"
-        es = ""
+        en = "Current Weight: [color=%positive%]<w:val>[/color]"
+        es = "Peso actual: [color=%positive%]<w>[/color]"
     }
     // context: perk_legend_immovable_object.getDynamicTooltip.tooltip.text
     // en = "[color=%positive%]+<::Math.floor(bonus)>[/color] Resolve"  // cubierto por el patrón "[color=%positive%]+<stacks:int>[/color] Resolve"
@@ -103076,18 +102802,18 @@ local pairs = [
     {
         // text = "[color=%positive%]" + ::Math.round(100 * ((1.0 - 0.01 * bonus))) + "%[/color] Direct Damage received"
         mode = "pattern"
-        en = "[color=%positive%]<::Math.round(100*1.0-0.01*bonus)>%[/color] Direct Damage received"
-        es = ""
+        en = "[color=%positive%]<pct:int>%[/color] Direct Damage received"
+        es = "[color=%positive%]<pct>%[/color] de daño directo recibido"
     }
     // context: perk_legend_immovable_object.getDynamicTooltip.tooltip.push().text
     {
         en = "Incoming Stuns are reduced to Dazes"
-        es = ""
+        es = "Los aturdimientos que recibe se reducen a atontamientos"
     }
     // context: perk_legend_immovable_object.getDynamicTooltip.tooltip.push().text
     {
         en = "Immune to knockback and grab"
-        es = ""
+        es = "Inmune al retroceso y al agarre"
     }
     // FILE: scripts\skills\perks\perk_legend_in_the_zone.nut
     // context: perk_legend_in_the_zone.create.m.Description
@@ -103110,10 +102836,9 @@ local pairs = [
         es = "+[color=%positive%]<bonus>%[/color] Daño cuerpo a cuerpo"
     }
     // context: perk_legend_in_the_zone.getTooltip.tooltip.push().text
-    // antes: en="The Melee Damage bonus will be [color=%negative%]halved[/color] when not engaged in melee" es="La bonificación de daño cuerpo a cuerpo se [color=%negative%]reducirá a la mitad[/color] fuera del combate cuerpo a cuerpo"
     {
         en = "The Melee Damage bonus will be [color=%positive%]doubled[/color] when engaged in melee"
-        es = ""
+        es = "La bonificación de daño cuerpo a cuerpo se [color=%positive%]duplicará[/color] en combate cuerpo a cuerpo"
     }
     // context: perk_legend_in_the_zone.getTooltip.tooltip.push().text
     {
@@ -103124,15 +102849,15 @@ local pairs = [
     {
         // return "[color=%positive%]+" + this.getBonus() + "[/color] " + ::Legends.Text.inlineIcons("melee_skill") + "[color=%positive%]+" + this.getBonus() * 2 + "[/color] Melee " + ::Legends.Text.inlineIcons("damage_dealt");
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] <::Legends.Text.inlineIcons(melee_skill)>[color=%positive%]+<this.getBonus()*2>[/color] Melee <::Legends.Text.inlineIcons(damage_dealt)>"
-        es = ""
+        en = "[color=%positive%]+<a:val>[/color] <i1:str>[color=%positive%]+<b:val>[/color] Melee <i2:str>"
+        es = "[color=%positive%]+<a>[/color] <i1>[color=%positive%]+<b>[/color] <i2> cuerpo a cuerpo"
     }
     // context: perk_legend_in_the_zone.getActorHoverTooltip
     {
         // return "[color=%positive%]+" + this.getBonus() + "[/color] Melee " + ::Legends.Text.inlineIcons(["damage_dealt", "melee_skill"]);
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] Melee <::Legends.Text.inlineIcons([damage_dealt, melee_skill])>"
-        es = ""
+        en = "[color=%positive%]+<a:val>[/color] Melee <icons:str>"
+        es = "[color=%positive%]+<a>[/color] <icons> cuerpo a cuerpo"
     }
     // context: perk_legend_in_the_zone.getTooltip.tooltip.push().text
     {
@@ -103141,10 +102866,7 @@ local pairs = [
     }
     // FILE: scripts\skills\perks\perk_legend_keen_eyesight.nut
     // context: perk_legend_keen_eyesight.setBonus.positiveVision.::MSU.isIn()
-    {
-        en = "Upgrades"
-        es = ""
-    }
+    // en = "Upgrades"  // nombre del campo m.Upgrades del casco que comprueba ::MSU.isIn; no se muestra
     // context: perk_legend_keen_eyesight.getDynamicTooltip.tooltip.extend().text
     // en = "[color=%positive%]+<this.m.MeleeSkillBonus>[/color] Melee Skill"  // cubierto por el patrón "[color=%positive%]+<bonus:int>[/color] Melee Skill"
     // context: perk_legend_keen_eyesight.getDynamicTooltip.tooltip.extend().text
@@ -103178,8 +102900,8 @@ local pairs = [
     {
         // result += ", " + ::Legends.Text.inlineIcons("immunity") + " to fresh Injuries and morale checks on " + ::Legends.Text.inlineIcons("damage_received");
         mode = "pattern"
-        en = ", <::Legends.Text.inlineIcons(immunity)> to fresh Injuries and morale checks on <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
+        en = ", <imm:str> to fresh Injuries and morale checks on <recv:str>"
+        es = ", <imm> a nuevas Heridas y a pruebas de moral al recibir <recv>"
     }
     // FILE: scripts\skills\perks\perk_legend_lithe.nut
     // context: perk_legend_lithe.create.m.Description
@@ -103202,10 +102924,9 @@ local pairs = [
         es = "Solo recibe el [color=%positive%]<pct>%[/color] del daño a los Puntos de vida causado por ataques"
     }
     // context: perk_legend_lithe.getDynamicTooltip.tooltip.push().text
-    // antes: en="This character is not wearing any body armor and hence receives no bonus damage reduction" es="Este personaje no lleva armadura corporal y, por tanto, no recibe la reducción de daño adicional"
     {
         en = "[color=%negative]This character is not wearing any body armor and hence receives no bonus damage reduction[/color]"
-        es = ""
+        es = "[color=%negative]Este personaje no lleva armadura corporal y, por tanto, no recibe la reducción de daño adicional[/color]"
     }
     // context: perk_legend_lithe.getTooltip.tooltip.push().text
     {
@@ -103231,25 +102952,19 @@ local pairs = [
         es = "[color=%positive%]+10%[/color] de reducción de daño al usar un escudo"
     }
     // context: perk_legend_mastery_shields.getActorHoverTooltip
-    {
-        // return "[color=%negative%]-10%[/color] " + ::Legends.Text.inlineIcons("damage_received");
-        mode = "pattern"
-        en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(damage_received)>"
-        es = ""
-    }
+    // en = "[color=%negative%]-10%[/color] <::Legends.Text.inlineIcons(damage_received)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\perks\perk_legend_mind_over_body.nut
     // context: perk_legend_mind_over_body.create.m.Description
     {
         en = "Push your body beyond what is humanly possible through your sheer force of will."
-        es = ""
+        es = "Lleva tu cuerpo más allá de lo humanamente posible con la pura fuerza de tu voluntad."
     }
     // context: perk_legend_mind_over_body.getDynamicTooltip.tooltip.push().text
-    // antes: en="All your fatigue costs are reduced by [color=%positive%]<reduction:int>%[/color]" es="Todos tus costes de Fatiga se reducen un [color=%positive%]<reduction>%[/color]"
     {
         // text = "Fatigue costs reduced by [color=%positive%]-" + reduction + "%[/color]"
         mode = "pattern"
-        en = "Fatigue costs reduced by [color=%positive%]-<reduction>%[/color]"
-        es = ""
+        en = "Fatigue costs reduced by [color=%positive%]-<reduction:int>%[/color]"
+        es = "Costes de Fatiga reducidos en [color=%positive%]-<reduction>%[/color]"
     }
     // context: perk_legend_mind_over_body.getTooltip.tooltip.push().text
     {
@@ -103259,10 +102974,9 @@ local pairs = [
         es = "Todos tus costes de Fatiga se reducen un [color=%positive%]<reduction>%[/color]"
     }
     // context: perk_legend_mind_over_body.getDynamicTooltip.tooltip.push().text
-    // antes: en="This character does not have enough resolve to benefit from Mind Over Body." es="Este personaje no tiene suficiente Resolución para beneficiarse de Mente sobre cuerpo."
     {
         en = "This character does not have enough Resolve to benefit from Mind Over Body."
-        es = ""
+        es = "Este personaje no tiene suficiente Resolución para beneficiarse de Mente sobre cuerpo."
     }
     // context: perk_legend_mind_over_body.getTooltip.tooltip.push().text
     {
@@ -103273,22 +102987,21 @@ local pairs = [
     {
         // return (bonus > 1 ? "[color=%negative%]-" + ::Math.round((1 - 1 / ::Math.pow(bonus, 0.5)) * 100) + "%[/color] " + ::Legends.Text.inlineIcons("fatigue") + " costs" : null);
         mode = "pattern"
-        en = "[color=%negative%]-<::Math.round(1-1/::Math.pow(bonus, 0.5)*100)>%[/color] <::Legends.Text.inlineIcons(fatigue)> costs"
-        es = ""
+        en = "[color=%negative%]-<pct:int>%[/color] <icon:str> costs"
+        es = "[color=%negative%]-<pct>%[/color] en los costes de <icon>"
     }
     // FILE: scripts\skills\perks\perk_legend_muscularity.nut
     // context: perk_legend_muscularity.create.m.Description
     {
         en = "Pull your full weight into every blow!"
-        es = ""
+        es = "¡Pon todo tu peso en cada golpe!"
     }
     // context: perk_legend_muscularity.getDynamicTooltip.text
-    // antes: en="[color=%positive%]<bonus:int>%[/color] Damage based on current Hitpoints and Fatigue" es="[color=%positive%]<bonus>%[/color] Daño según los Puntos de vida y la Fatiga actuales"
     {
         // text = "[color=%positive%]+" + ::Math.round(this.getBonus(_actor) * 100) + "%[/color] Damage (based on current Hitpoints and Fatigue)"
         mode = "pattern"
-        en = "[color=%positive%]+<::Math.round(this.getBonus(_actor)*100)>%[/color] Damage (based on current Hitpoints and Fatigue)"
-        es = ""
+        en = "[color=%positive%]+<bonus:int>%[/color] Damage (based on current Hitpoints and Fatigue)"
+        es = "[color=%positive%]+<bonus>%[/color] de daño (según los Puntos de vida y la Fatiga actuales)"
     }
     // context: perk_legend_muscularity.getUnactivatedPerkTooltipHints.text
     {
@@ -103301,7 +103014,7 @@ local pairs = [
     // context: perk_legend_near_death_experience.create.m.Description
     {
         en = "Your often and close experience with near death has left you robust and resilient."
-        es = ""
+        es = "Tus frecuentes roces con la muerte te han vuelto fuerte y resistente."
     }
     // context: perk_legend_near_death_experience.getTooltip.tooltip.push().text
     // en = "Only receive [color=%positive%]<100-this.m.Bonus*5>%[/color] of any damage to hitpoints from attacks"  // cubierto por el patrón "Only receive [color=%positive%]<fm:int>%[/color] of any damage to hitpoints from attacks"
@@ -103309,40 +103022,37 @@ local pairs = [
     // context: perk_legend_night_raider.getTooltip.ret.push().text
     {
         en = "[color=%negative%]%penalty%[/color] Resolve to adjacent enemies"
-        es = ""
+        es = "[color=%negative%]%penalty%[/color] de Resolución a los enemigos adyacentes"
     }
     // context: perk_legend_night_raider.getTooltip.ret.push().param
-    {
-        en = "penalty"
-        es = ""
-    }
+    // en = "penalty"  // nombre del parámetro %penalty% de la plantilla del tooltip; no se muestra
     // context: perk_legend_night_raider.getTooltip.ret.push().text
     {
         en = "Gain [color=%positive%]%modifier%%[/color] Melee Skill"
-        es = ""
+        es = "Obtiene un [color=%positive%]%modifier%%[/color] de Habilidad cuerpo a cuerpo"
     }
     // context: perk_legend_night_raider.getTooltip.ret.push().text
     {
         en = "Gain [color=%positive%]%modifier%%[/color] Ranged Skill"
-        es = ""
+        es = "Obtiene un [color=%positive%]%modifier%%[/color] de Habilidad a distancia"
     }
     // context: perk_legend_night_raider.getDescription
     {
         en = "Gain tactical advantages at night."
-        es = ""
+        es = "Obtiene superioridad táctica de noche."
     }
     // context: perk_legend_night_raider.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
         // return "[color=%positive%]+" + (this.m.MeleeSkillMult * 100 - 100) + "%[/color] " + ::Legends.Text.inlineIcons("melee_skill") + ::Legends.Text.inlineIcons("ranged_skill") + ", [color=%negative%]-" + this.m.ThreatModifier + "[/color] " + ::Legends.Text.inlineIcons("bravery") + " of adjacent enemies";
         mode = "pattern"
-        en = "[color=%positive%]+<this.m.MeleeSkillMult*100-100>%[/color] <::Legends.Text.inlineIcons(melee_skill) + ::Legends.Text.inlineIcons(ranged_skill)>, [color=%negative%]-<this.m.ThreatModifier>[/color] <::Legends.Text.inlineIcons(bravery)> of adjacent enemies"
-        es = ""
+        en = "[color=%positive%]+<pct:str>%[/color] <i1:str>, [color=%negative%]-<res:int>[/color] <i2:str> of adjacent enemies"
+        es = "[color=%positive%]+<pct>%[/color] <i1>, [color=%negative%]-<res>[/color] <i2> de los enemigos adyacentes"
     }
     // FILE: scripts\skills\perks\perk_legend_onslaught.nut
     // context: perk_legend_onslaught.create.m.Description
     {
         en = "The only real power comes behind a heavy blade."
-        es = ""
+        es = "El único poder real está detrás de una hoja pesada."
     }
     // context: perk_legend_onslaught.onTargetHit.::Tactical.EventLog.log()
     {
@@ -103355,15 +103065,15 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + this.getBonus(_actor) + "%" + "[/color] Melee Damage dealt"
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus(_actor)>%[/color] Melee Damage dealt"
-        es = ""
+        en = "[color=%positive%]+<pct:str>%[/color] Melee Damage dealt"
+        es = "[color=%positive%]+<pct>%[/color] de daño cuerpo a cuerpo infligido"
     }
     // context: perk_legend_onslaught.getActorHoverTooltip
     {
         // return "[color=%positive%]+" + ::Math.round(this.getBonus()) + "%[/color] " + ::Legends.Text.inlineIcons("damage_dealt") + ", [color=%positive%]50%[/color] to Baffle enemies on hit";
         mode = "pattern"
-        en = "[color=%positive%]+<::Math.round(this.getBonus())>%[/color] <::Legends.Text.inlineIcons(damage_dealt)>, [color=%positive%]50%[/color] to Baffle enemies on hit"
-        es = ""
+        en = "[color=%positive%]+<pct:int>%[/color] <icon:str>, [color=%positive%]50%[/color] to Baffle enemies on hit"
+        es = "[color=%positive%]+<pct>%[/color] <icon>, [color=%positive%]50%[/color] de probabilidad de dejar Desconcertados a los enemigos al impactar"
     }
     // context: perk_legend_onslaught.getTooltip.tooltip.push().text
     {
@@ -103402,8 +103112,8 @@ local pairs = [
     {
         // return "[color=%positive%]+" + (this.getDamageBonus() * 100) + "%[/color] Maximum " + ::Legends.Text.inlineIcons("regular_damage") + ", [color=%positive%]+" + this.getResolveBonus() + "[/color] " + ::Legends.Text.inlineIcons("bravery");
         mode = "pattern"
-        en = "[color=%positive%]+<this.getDamageBonus()*100>%[/color] Maximum <::Legends.Text.inlineIcons(regular_damage)>, [color=%positive%]+<this.getResolveBonus()>[/color] <::Legends.Text.inlineIcons(bravery)>"
-        es = ""
+        en = "[color=%positive%]+<pct:str>%[/color] Maximum <i1:str>, [color=%positive%]+<res:val>[/color] <i2:str>"
+        es = "[color=%positive%]+<pct>%[/color] de <i1> máximo, [color=%positive%]+<res>[/color] <i2>"
     }
     // FILE: scripts\skills\perks\perk_legend_perfect_fit.nut
     // context: perk_legend_perfect_fit.create.m.Description
@@ -103434,8 +103144,8 @@ local pairs = [
     {
         // return (bonus > 0 ? ("[color=%positive%]+" + this.getInitiativeBonus(bonus) + "[/color] " + ::Legends.Text.inlineIcons("initiative") + ", [color=%negative%]-" + this.getFatCostReductionBonus(bonus) + "%[/color] " + ::Legends.Text.inlineIcons("fatigue") + " cost of skills") : null);
         mode = "pattern"
-        en = "[color=%positive%]+<this.getInitiativeBonus(bonus)>[/color] <::Legends.Text.inlineIcons(initiative)>, [color=%negative%]-<this.getFatCostReductionBonus(bonus)>%[/color] <::Legends.Text.inlineIcons(fatigue)> cost of skills"
-        es = ""
+        en = "[color=%positive%]+<ini:int>[/color] <i1:str>, [color=%negative%]-<pct:int>%[/color] <i2:str> cost of skills"
+        es = "[color=%positive%]+<ini>[/color] <i1>, [color=%negative%]-<pct>%[/color] en el coste de <i2> de las habilidades"
     }
     // FILE: scripts\skills\perks\perk_legend_point_blank.nut
     // context: perk_legend_point_blank.create.m.Description
@@ -103449,12 +103159,11 @@ local pairs = [
         es = "Te permite usar armas arrojadizas en cuerpo a cuerpo"
     }
     // context: perk_legend_point_blank.getTooltip.tooltip.extend().text
-    // antes: en="Increases your damage done by [color=%positive%]<bonus:int>%[/color] for ranged weapon attacks at a range of 4 tiles or less" es="Aumenta en un [color=%positive%]<bonus>%[/color] el daño que infliges con ataques a distancia a 4 casillas o menos"
     {
         // text = "Ranged weapon Damage dealt increased by [color=%positive%]" + bonus + "%[/color] at a range of 4 tiles or less"
         mode = "pattern"
-        en = "Ranged weapon Damage dealt increased by [color=%positive%]<bonus>%[/color] at a range of 4 tiles or less"
-        es = ""
+        en = "Ranged weapon Damage dealt increased by [color=%positive%]<bonus:int>%[/color] at a range of 4 tiles or less"
+        es = "El daño infligido con armas a distancia aumenta en un [color=%positive%]<bonus>%[/color] a 4 casillas o menos"
     }
     // context: perk_legend_point_blank.getTooltip.tooltip.extend().text
     {
@@ -103468,15 +103177,15 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + this.getBonus(::Const.Attributes.Hitpoints, _actor) + "[/color] Health"
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus(::Const.Attributes.Hitpoints, _actor)>[/color] Health"
-        es = ""
+        en = "[color=%positive%]+<hp:int>[/color] Health"
+        es = "[color=%positive%]+<hp>[/color] de Puntos de vida"
     }
     // context: perk_legend_promised_potential.getDynamicTooltip.text
     {
         // text = "[color=%positive%]+" + this.getBonus(::Const.Attributes.Fatigue, _actor) + "[/color] Fatigue"
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus(::Const.Attributes.Fatigue, _actor)>[/color] Fatigue"
-        es = ""
+        en = "[color=%positive%]+<fat:int>[/color] Fatigue"
+        es = "[color=%positive%]+<fat>[/color] de Fatiga"
     }
     // context: perk_legend_promised_potential.getDynamicTooltip.text
     // en = "[color=%positive%]+<this.getBonus(::Const.Attributes.Bravery, _actor)>[/color] Resolve"  // cubierto por el patrón "[color=%positive%]+<stacks:int>[/color] Resolve"
@@ -103499,47 +103208,47 @@ local pairs = [
     // context: perk_legend_rebound.create.m.Description
     {
         en = "The Gods' work does not care for exhaustion."
-        es = ""
+        es = "La obra de los dioses no entiende de cansancio."
     }
     // context: perk_legend_rebound.getTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]+" + this.getBonus() + "[/color] Fatigue regenerated every turn"
         mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()>[/color] Fatigue regenerated every turn"
-        es = ""
+        en = "[color=%positive%]+<fat:int>[/color] Fatigue regenerated every turn"
+        es = "[color=%positive%]+<fat>[/color] de Fatiga recuperada cada turno"
     }
     // FILE: scripts\skills\perks\perk_legend_recuperation.nut
     // context: perk_legend_recuperation.getDynamicTooltip.text
     {
         // text = "[color=%positive%]" + this.getBonus(_actor) + "[/color] healed at the end of combat"
         mode = "pattern"
-        en = "[color=%positive%]<this.getBonus(_actor)>[/color] healed at the end of combat"
-        es = ""
+        en = "[color=%positive%]<hp:int>[/color] healed at the end of combat"
+        es = "[color=%positive%]<hp>[/color] de curación al final del combate"
     }
     // FILE: scripts\skills\perks\perk_legend_return_favor.nut
     // context: perk_legend_return_favor.onCounterFire.::Tactical.EventLog.logEx()
     {
         // ::Tactical.EventLog.logEx(::Const.UI.getColorizedEntityName(_info.User) + " has dodged the attack and is performing a counter attack.");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_info.User)> has dodged the attack and is performing a counter attack."
-        es = ""
+        en = "<name:str> has dodged the attack and is performing a counter attack."
+        es = "<name> ha esquivado el ataque y realiza un contraataque."
     }
     // context: perk_legend_return_favor.getDynamicTooltip.text
     {
         en = "[color=%positive%]%_rdef%%[/color] to return fire on being missed with a ranged attack"
-        es = ""
+        es = "[color=%positive%]%_rdef%%[/color] de probabilidad de devolver el disparo si le fallan un ataque a distancia"
     }
     // context: perk_legend_return_favor.getDynamicTooltip.text
     {
         en = "This character's Ranged Defense is too low to offer any benefit"
-        es = ""
+        es = "La Defensa a distancia de este personaje es demasiado baja para ofrecer algún beneficio"
     }
     // context: perk_legend_return_favor.getActorHoverTooltip
     {
         // return (rDef > 0 ? ("[color=%positive%]" + rDef + "%[/color] to return fire on being missed with a ranged attack") : null);
         mode = "pattern"
-        en = "[color=%positive%]<rDef>%[/color] to return fire on being missed with a ranged attack"
-        es = ""
+        en = "[color=%positive%]<rdef:int>%[/color] to return fire on being missed with a ranged attack"
+        es = "[color=%positive%]<rdef>%[/color] de probabilidad de devolver el disparo si le fallan un ataque a distancia"
     }
     // FILE: scripts\skills\perks\perk_legend_shields_up.nut
     // context: perk_legend_shields_up.onCombatStarted.::Tactical.EventLog.log()
@@ -103606,19 +103315,9 @@ local pairs = [
     }
     // FILE: scripts\skills\perks\perk_legend_specialist_poacher.nut
     // context: perk_legend_specialist_poacher.onAnySkillUsed.::Legends.Text.isPatternInText()
-    {
-        // if (::Legends.Text.isPatternInText("Piercing", ammo.getName()))
-        mode = "pattern"
-        en = "<::Legends.Text.isPatternInText(Piercing, ammo.getName())>"
-        es = ""
-    }
+    // en = "<::Legends.Text.isPatternInText(Piercing, ammo.getName())>"  // condición de código mal leída por el extractor; no es texto
     // context: perk_legend_specialist_poacher.onAnySkillUsed.::Legends.Text.isPatternInText()
-    {
-        // else if (::Legends.Text.isPatternInText("Broad Head", ammo.getName()))
-        mode = "pattern"
-        en = "<::Legends.Text.isPatternInText(Broad Head, ammo.getName())>"
-        es = ""
-    }
+    // en = "<::Legends.Text.isPatternInText(Broad Head, ammo.getName())>"  // condición de código mal leída por el extractor; no es texto
     // FILE: scripts\skills\perks\perk_legend_swagger.nut
     // context: perk_legend_swagger.getDynamicTooltip.ret.extend().text
     {
@@ -103643,36 +103342,26 @@ local pairs = [
     // context: perk_legend_true_believer.create.m.Description
     {
         en = "Dangerous is the man who puts an absolute trust in something he can't see."
-        es = ""
+        es = "Peligroso es el hombre que deposita una confianza absoluta en algo que no puede ver."
     }
     // context: perk_legend_true_believer.getTooltip.tooltip.extend().text
     {
         // text = "[color=%positive%]+" + (bonus * 100) + "%[/color] Resolve"
         mode = "pattern"
-        en = "[color=%positive%]+<bonus*100>%[/color] Resolve"
-        es = ""
+        en = "[color=%positive%]+<pct:str>%[/color] Resolve"
+        es = "[color=%positive%]+<pct>%[/color] de Resolución"
     }
     // context: perk_legend_true_believer.getActorHoverTooltip.::Legends.Text.inlineIcons()
-    {
-        // return (bonus > 0 ? "[color=%positive%]+" + (this.getBonus() * 100) + "%[/color] " + ::Legends.Text.inlineIcons("bravery") : null);
-        mode = "pattern"
-        en = "[color=%positive%]+<this.getBonus()*100>%[/color] <::Legends.Text.inlineIcons(bravery)>"
-        es = ""
-    }
+    // en = "[color=%positive%]+<this.getBonus()*100>%[/color] <::Legends.Text.inlineIcons(bravery)>"  // solo cifras e iconos: no hay texto que traducir
     // FILE: scripts\skills\perks\perk_legend_tumble.nut
     // context: perk_legend_tumble.teleport.::logDebug()
-    {
-        // ::logDebug("perk_legend_tumble: " + _user.getName() + " was still being moved after 20 retries (involuntary: " + (_user.m.CurrentMovementType == ::Const.Tactical.MovementType.Involuntary) + ", travelling: " + ::Tactical.getNavigator().isTravelling(_user) + ")");
-        mode = "pattern"
-        en = "perk_legend_tumble: <_user.getName()> was still being moved after 20 retries (involuntary: <_user.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(_user)>)"
-        es = ""
-    }
+    // en = "perk_legend_tumble: <_user.getName()> was still being moved after 20 retries (involuntary: <_user.m.CurrentMovementType==::Const.Tactical.MovementType.Involuntary>, travelling: <::Tactical.getNavigator().isTravelling(_user)>)"  // mensaje de ::logDebug al log de depuración; no se muestra
     // context: perk_legend_tumble.onTeleportDone.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_entity) + " is repelled!");
         mode = "pattern"
-        en = "<::Const.UI.getColorizedEntityName(_entity)> is repelled!"
-        es = ""
+        en = "<name:str> is repelled!"
+        es = "¡<name> es repelido!"
     }
     // context: perk_legend_tumble.onTeleportDone.::Tactical.EventLog.log()
     {
