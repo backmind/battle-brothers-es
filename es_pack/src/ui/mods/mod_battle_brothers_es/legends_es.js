@@ -623,6 +623,15 @@
 	// (text-align no centra una línea que desborda). Se ensancha la caja y se
 	// centra con margen negativo, (12.8 - ancho) / 2. El salto del encabezado
 	// se hace explícito: en HTML el \n es un espacio.
+	// El día de la barra del mapa. Legends 20 trae su propia copia del módulo, que
+	// gana a la del pack, y onTimeInformation escribe «Day n» en cada cambio de
+	// hora.
+	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
+		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'onTimeInformation', function ()
+		{
+			this.mDayTimeText.html(this.mDayTimeText.html().replace(/^Day /, 'Día '));
+		});
+
 	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'showMessage', function ()
 		{

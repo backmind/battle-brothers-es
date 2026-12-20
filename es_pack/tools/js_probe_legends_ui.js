@@ -138,12 +138,16 @@ const dialogo = () =>
 };
 
 // --- Contexto con los JS de Legends y después legends_es.js ---------------
-const contexto = { $: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' } };
+const contexto = {
+	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
+	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } }
+};
 contexto.window = contexto;
 vm.createContext(contexto);
 const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { filename: _f });
 [
-	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js'
+	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
+	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
@@ -161,6 +165,13 @@ console.log('=== fabricación: los filtros salen con el título traducido ===');
 	m.loadFromData({ Title: 'Otra tienda', TitleEn: 'Other' });
 	comprueba('otra tienda: filtros ocultos', filtros.a.hasClass('display-none'), true);
 	comprueba('otra tienda: título', m.mDialogContainer.findDialogTitle().html(), 'Otra tienda');
+}
+
+console.log('=== barra del mapa: el día ===');
+{
+	const m = nuevo('WorldScreenTopbarDayTimeModule', { mDayTimeText: $('<div/>'), mDayTimeImage: $('<div/>') });
+	m.onTimeInformation(null, { day: 12, time: 'Mediodía', degree: 90 });
+	comprueba('día y hora', m.mDayTimeText.html(), 'Día 12<br/>Mediodía');
 }
 
 console.log('FALLOS: ' + fallos);
