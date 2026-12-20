@@ -146,7 +146,10 @@ no vuelva a pasar inadvertida:
              palabra («ex mendigo» seguido de puntuación o de una palabra
              gramatical; «ex prisionero de guerra» es correcto y no salta); y
              el punto delante de la comilla de cierre, que va detrás («…».).
-             El recuento tiene que ser 0.
+             Y lo demás de la norma de CONTRIBUTING: rayas, guion de inciso
+             entre minúsculas («tu - aparente - reputación»), millar de cuatro
+             cifras con punto («2.000») y cargo con mayúscula en texto
+             corrido («el Visir»). El recuento tiene que ser 0.
 
 Salida: recuento por chequeo y unos pocos ejemplos. Código de salida siempre 0.
 """
@@ -174,6 +177,17 @@ EX_SUELTO_RE = re.compile(
     r"\bex [a-záéíóúüñ]+(?=$|[\s]*[,.;:!?»)]|\s+(?:y|e|o|u|que|se|le|les|lo|la|como|en|a|al|"
     r"con|por|no|ni|sin|es|era|fue)\b)", re.I)
 PUNTO_COMILLA_RE = re.compile(r"(?<![.…])\.[»”’]")
+# Sin rayas en el corpus (la regla de estilo del pack): los incisos van con
+# comas o paréntesis, y un guion entre espacios con minúscula a los dos lados
+# es un inciso. Los rangos (15 - 40) y las etiquetas («Obituario - Mostrar
+# ventajas») llevan cifra o mayúscula y no saltan.
+RAYA_RE = re.compile("[\u2014\u2013]")
+GUION_INCISO_RE = re.compile(r"[a-záéíóúüñ,!?] - [a-záéíóúüñ¡¿(]")
+# Cuatro cifras sin separador («2000»); las de cinco o más quedan con punto.
+MILLAR_RE = re.compile(r"(?<![\d.,])[1-9]\.\d{3}(?![\d.,]\d)")
+# Cargo con mayúscula detrás de una palabra, en un texto que no es un nombre
+# (los nombres de objeto, como «La Capa del Emperador», son cortos).
+CARGO_MAYUSCULA_RE = re.compile(r"(?<=[a-záéíóúüñ] )(?:Visir|Visires|Emperador|Emperatriz|Burgomaestre)\b")
 # Los %token% los sustituye el juego en marcha y tienen que coincidir
 # literalmente con los del ingles. Si el espaniol pierde uno, esa parte del
 # texto se queda sin rellenar; si lo deforma, el jugador ve el marcador crudo.
@@ -729,7 +743,11 @@ def revisar(datos, corpus=CORPUS):
     # ORTOGRAFIA
     for en, es in datos:
         limpio = sin_marcadores(es)
-        for rx in (MONOSILABO_TILDE_RE, PREFIJO_GUION_RE, EX_SUELTO_RE, PUNTO_COMILLA_RE):
+        reglas = [MONOSILABO_TILDE_RE, PREFIJO_GUION_RE, EX_SUELTO_RE, PUNTO_COMILLA_RE,
+                  RAYA_RE, GUION_INCISO_RE, MILLAR_RE]
+        if len(limpio.split()) > 6:
+            reglas.append(CARGO_MAYUSCULA_RE)
+        for rx in reglas:
             m = rx.search(limpio)
             if m:
                 i = m.start()

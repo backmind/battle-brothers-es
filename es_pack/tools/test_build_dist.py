@@ -257,6 +257,25 @@ def test_checks_avisa_de_ortografia_anterior_a_2010():
     assert len(revisar(datos)["ORTOGRAFIA"]) == 4
 
 
+def test_checks_avisa_de_rayas_incisos_millares_y_cargos():
+    from checks import revisar
+    datos = [("A", "Las criaturas \u2014gelatinosas\u2014 salen"),
+             ("B", "Difunde tu - aparente - reputación"),
+             ("C", "Reúne 2.000 coronas"),
+             ("D", "Encuentras al Visir sentado en su trono con sus sirvientes")]
+    assert len(revisar(datos)["ORTOGRAFIA"]) == 4
+
+
+def test_checks_no_avisa_de_rangos_etiquetas_ni_nombres():
+    from checks import revisar
+    datos = [("A", "Inflige 15 - 40 de daño"),
+             ("B", "Obituario - Mostrar ventajas"),
+             ("C", "Reúne 10.000 coronas y 2000 más"),
+             ("D", "La Capa del Emperador"),
+             ("E", "Encuentras al visir sentado en su trono con sus sirvientes")]
+    assert revisar(datos)["ORTOGRAFIA"] == []
+
+
 def test_checks_no_avisa_de_la_ortografia_vigente():
     from checks import revisar
     datos = [("He laughed by the river", "Se rio junto al río"),

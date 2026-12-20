@@ -126,8 +126,12 @@ Y fuera de las comillas:
 
 - Los monosílabos ortográficos no llevan tilde: rio, crio, guion, truhan.
 - El prefijo va unido a una base de una sola palabra y separado de una de varias, nunca con guion: exmendigo, antiguerra, minihombres; ex cazador furtivo, ex prisionero de guerra.
+- Los cargos y títulos van en minúscula: el visir, el emperador, el conde, el rey, también en vocativo («mi emperador»). Conservan la mayúscula las antonomasias que funcionan como nombre propio (el Falso Rey, el Dorado, el Rey Bárbaro, el Rey Gris), los sobrenombres (Hans el Magistrado), los nombres de unidad (Señor de la guerra orco), de objeto (La Capa del Emperador) y de lugar (Puerto del Conde).
+- Los números de cuatro cifras van sin separador: 2000 coronas. Los de cinco o más llevan de momento el punto (10.000), porque no está comprobado cómo se ve en partida el espacio duro que pide la norma.
+- El porcentaje va pegado a la cifra (50%), aunque la norma pide espacio, porque el juego genera muchas cifras pegadas y en una misma pantalla saldrían los dos estilos.
+- Sin rayas. Los incisos van entre comas o entre paréntesis, según lo que pida cada uno, y nunca entre guiones. El guion entre espacios queda para los rangos (15 - 40) y las etiquetas de menú (Obituario - Mostrar ventajas).
 
-`checks.py` avisa de las citas con comillas rectas (COMILLAS) y de lo demás de esta lista (ORTOGRAFIA).
+`checks.py` avisa de las citas con comillas rectas (COMILLAS) y de lo demás de esta lista (ORTOGRAFIA), salvo el porcentaje.
 
 Hay dos excepciones deliberadas que no hay que "corregir": el habla propia de algunos personajes, y unos usos de "usted" que caracterizan a alguien concreto frente al capitán.
 
