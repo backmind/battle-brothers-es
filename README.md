@@ -80,7 +80,7 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 **¿Por qué seis archivos?** Cinco son el andamiaje que comparten muchos mods del juego, y probablemente ya tengas alguno. El sexto es el pack, con el texto y las pantallas que el juego dibuja en JavaScript. Hasta la 4.0.1 estas iban en un segundo archivo; si vienes de ahí, bórralo al actualizar.
 
-**Ha salido una versión del juego y el pack dice otra. ¿Funciona?** Con total probabilidad: lo que la actualización cambie saldrá en inglés y el resto en español. Los badges de arriba comparan la versión verificada con la última publicada, y en cuanto se verifica la nueva se actualizan.
+**Ha salido una versión del juego o de Legends y el pack dice otra. ¿Funciona?** Con total probabilidad: lo que la actualización cambie saldrá en inglés y el resto en español. Los badges de arriba comparan la versión verificada con la última publicada, y en cuanto se verifica la nueva se actualizan. Lo que salga en inglés puedes traducirlo tú en cinco minutos: mira [Colaborar](#colaborar).
 
 ## El corpus en cifras
 
@@ -110,7 +110,9 @@ El detalle está en [KNOWN_ISSUES.md](es_pack/corpus/KNOWN_ISSUES.md).
 
 ## Colaborar
 
-Si ves un texto en inglés, una errata o una traducción mejorable, [abre una incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose) con una captura. No hace falta saber programar ni traer la corrección hecha. Para corregirlo tú, la guía está en [CONTRIBUTING.md](CONTRIBUTING.md), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
+**No esperes al pack.** Cuando sale una versión nueva de Legends o del juego, el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado. Que eso pase al castellano depende de quien juega: si ves una frase en inglés y sabes traducirla, [mándala](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml) y saldrá en la próxima versión. Lleva cinco minutos y solo pide una cuenta de GitHub.
+
+Si ves una errata o una traducción mejorable, [abre una incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose) con una captura. No hace falta saber programar ni traer la corrección hecha. Para traducir un lote entero de frases nuevas desde la web, o para corregir tú el corpus, la guía está en [CONTRIBUTING.md](CONTRIBUTING.md), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
 
 ## Créditos
 
