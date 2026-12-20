@@ -9,79 +9,38 @@ local rosetta = {
 local pairs = [
     // FILE: mod_legends\!!config\!defs_helpers.nut
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "of"
-        es = ""
-    }
+    // en = "of"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «of»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "the"
-        es = ""
-    }
+    // en = "the"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «the»
     // context: ::Legends.DefsHelpers.MinorWords
     {
         en = "and"
         es = "y"
     }
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "in"
-        es = ""
-    }
+    // en = "in"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «in»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "on"
-        es = ""
-    }
+    // en = "on"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «on»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "at"
-        es = ""
-    }
+    // en = "at"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «at»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "to"
-        es = ""
-    }
+    // en = "to"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «to»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "for"
-        es = ""
-    }
+    // en = "for"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «for»
     // context: ::Legends.DefsHelpers.MinorWords
     // en = "a"  // valor de la variable %a few% (un solo caído); el es de la entrada 70 no la usa, y traducir «a» como literal global afectaría a cualquier cadena que sea exactamente «a»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "an"
-        es = ""
-    }
+    // en = "an"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «an»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "with"
-        es = ""
-    }
+    // en = "with"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «with»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "or"
-        es = ""
-    }
+    // en = "or"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «or»
     // context: ::Legends.DefsHelpers.MinorWords
-    {
-        en = "by"
-        es = ""
-    }
+    // en = "by"  // palabra de MinorWords: convertToDisplayName la compara para poner en minúscula palabras al formar nombres desde constantes; nunca se muestra sola, y traducirla como literal global afectaría a cualquier cadena que sea exactamente «by»
     // context: ::Legends.DefsHelpers.convertToSnakeCase.::Legends.DefsHelpers.tokenizeConst(_string).map(@(_str)_str.tolower()).reduce().::format()
-    {
-        // return ::Legends.DefsHelpers.tokenizeConst(_string).map(@(_str) _str.tolower()).reduce(@(p, c) ::format("%s_%s", p, c));
-        mode = "pattern"
-        en = "<p>_<c>"
-        es = ""
-    }
+    // en = "<p>_<c>"  // formato con que convertToSnakeCase une los trozos de una constante en una clave interna (legend_master_of_puppets); no se muestra
     // context: ::Legends.DefsHelpers.convertToDisplayName._strip
-    {
-        en = "Legend"
-        es = ""
-    }
+    // en = "Legend"  // prefijo que convertToDisplayName quita de las constantes (argumento _strip); no se muestra, y traducirlo como literal global afectaría a cualquier cadena que sea exactamente «Legend»
     // context: ::Legends.DefsHelpers.convertToDisplayName.transformedWords.reduce().::format()
     {
         // Con el ajuste ExactEngageNumbers, la tropa sale como cifra + plural
@@ -921,12 +880,7 @@ local pairs = [
     // en = "damage"  // clave del mapa de colores de las plantillas de tooltip (marcador %damage%), no se muestra
     // FILE: mod_legends\!!config\actives_defs.nut
     // context: ::Legends.Actives.defaultDef.ID.::format()
-    {
-        // ID = ::format("actives.%s", snakeCase),
-        mode = "pattern"
-        en = "actives.<snakeCase>"
-        es = ""
-    }
+    // en = "actives.<snakeCase>"  // ID interno de habilidad activa (actives_defs.nut:9); no se muestra
     // en = "Fade"
     // en base_es
     // en = "Use Bandages"
@@ -1998,12 +1952,7 @@ local pairs = [
     }
     // FILE: mod_legends\!!config\backgrounds_defs.nut
     // context: ::Legends.Backgrounds.defaultDef.ID.::format()
-    {
-        // ID = ::format("background.%s", snakeCase),
-        mode = "pattern"
-        en = "background.<snakeCase>"
-        es = ""
-    }
+    // en = "background.<snakeCase>"  // ID interno de trasfondo (backgrounds_defs.nut:13); no se muestra
     // en = "Assassin"
     // en base_es
     // en = "Beggar"
@@ -2777,22 +2726,22 @@ local pairs = [
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "The Third Crone"
-        es = ""
+        es = "La Tercera Bruja"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Baba Yaga"
-        es = ""
+        es = "Baba Yaga"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Walpurgis"
-        es = ""
+        es = "Walpurgis"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Scourge of Sanderson"
-        es = ""
+        es = "Azote de Sanderson"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
@@ -2802,27 +2751,27 @@ local pairs = [
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Morrigan"
-        es = ""
+        es = "Morrigan"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Flemmeth"
-        es = ""
+        es = "Flemmeth"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Morgan Le Fay"
-        es = ""
+        es = "Morgana le Fay"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Tituba"
-        es = ""
+        es = "Tituba"
     }
     // context: ::Const.Strings.HexeChampionNames
     {
         en = "Crowley"
-        es = ""
+        es = "Crowley"
     }
     // context: ::Const.Strings.NobleGreatswordTitles
     {
@@ -4653,7 +4602,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Aadila"
-        es = ""
+        es = "Aadila"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4663,7 +4612,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Aarifa"
-        es = ""
+        es = "Aarifa"
     }
     // en = "Abani"
     // en base_es
@@ -4675,7 +4624,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Abdah"
-        es = ""
+        es = "Abdah"
     }
     // en = "Abdari"
     // en base_es
@@ -4692,17 +4641,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Abida"
-        es = ""
+        es = "Abida"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Adaa"
-        es = ""
+        es = "Adaa"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Adana"
-        es = ""
+        es = "Adana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4717,7 +4666,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Adnana"
-        es = ""
+        es = "Adnana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4732,22 +4681,22 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Agatha"
-        es = ""
+        es = "Agatha"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Agathonike"
-        es = ""
+        es = "Agathonike"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Aghla"
-        es = ""
+        es = "Aghla"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Aharona"
-        es = ""
+        es = "Aharona"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4772,7 +4721,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Akina"
-        es = ""
+        es = "Akina"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4782,7 +4731,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Alama"
-        es = ""
+        es = "Alama"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4812,7 +4761,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Alima"
-        es = ""
+        es = "Alima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4822,7 +4771,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Amatullah"
-        es = ""
+        es = "Amatullah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4849,7 +4798,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Andrea"
-        es = ""
+        es = "Andrea"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4864,7 +4813,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Anthimi"
-        es = ""
+        es = "Anthimi"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4874,7 +4823,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Arsenia"
-        es = ""
+        es = "Arsenia"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4894,7 +4843,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Asima"
-        es = ""
+        es = "Asima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4904,17 +4853,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Asmat"
-        es = ""
+        es = "Asmat"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Asmin"
-        es = ""
+        es = "Asmin"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Ashari"
-        es = ""
+        es = "Ashari"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4929,7 +4878,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Aviana"
-        es = ""
+        es = "Aviana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4939,7 +4888,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Azima"
-        es = ""
+        es = "Azima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4949,7 +4898,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Azize"
-        es = ""
+        es = "Azize"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4959,7 +4908,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Bahira"
-        es = ""
+        es = "Bahira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -4974,12 +4923,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Bashira"
-        es = ""
+        es = "Bashira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Baushra"
-        es = ""
+        es = "Baushra"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5051,12 +5000,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Danyale"
-        es = ""
+        es = "Danyale"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Danyell"
-        es = ""
+        es = "Danyell"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5096,22 +5045,22 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Esra"
-        es = ""
+        es = "Esra"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Esmat"
-        es = ""
+        es = "Esmat"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Fadhila"
-        es = ""
+        es = "Fadhila"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Fadilah"
-        es = ""
+        es = "Fadilah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5126,7 +5075,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Faiza"
-        es = ""
+        es = "Faiza"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5141,7 +5090,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Farhana"
-        es = ""
+        es = "Farhana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5156,7 +5105,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Fathiya"
-        es = ""
+        es = "Fathiya"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5166,14 +5115,14 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Fayza"
-        es = ""
+        es = "Fayza"
     }
     // en = "Firi"
     // en base_es
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Firuzeh"
-        es = ""
+        es = "Firuzeh"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5183,7 +5132,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Galina"
-        es = ""
+        es = "Galina"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5193,17 +5142,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Ghaliba"
-        es = ""
+        es = "Ghaliba"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Ghalibah"
-        es = ""
+        es = "Ghalibah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Ghaziyah"
-        es = ""
+        es = "Ghaziyah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5248,7 +5197,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Hafiza"
-        es = ""
+        es = "Hafiza"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5258,7 +5207,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Hala"
-        es = ""
+        es = "Hala"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5268,12 +5217,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Hamda"
-        es = ""
+        es = "Hamda"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Hana"
-        es = ""
+        es = "Hana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5288,17 +5237,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Harouna"
-        es = ""
+        es = "Harouna"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Haruna"
-        es = ""
+        es = "Haruna"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Hasna"
-        es = ""
+        es = "Hasna"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5308,7 +5257,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Haya"
-        es = ""
+        es = "Haya"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5343,7 +5292,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Husayna"
-        es = ""
+        es = "Husayna"
     }
     // en = "Husni"
     // en base_es
@@ -5365,7 +5314,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Isma"
-        es = ""
+        es = "Isma"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5375,12 +5324,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Izza"
-        es = ""
+        es = "Izza"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Jada"
-        es = ""
+        es = "Jada"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5400,7 +5349,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Jalilah"
-        es = ""
+        es = "Jalilah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5410,7 +5359,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Jannah"
-        es = ""
+        es = "Jannah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5465,17 +5414,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Khaira"
-        es = ""
+        es = "Khaira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Khaleda"
-        es = ""
+        es = "Khaleda"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Khalila"
-        es = ""
+        es = "Khalila"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5520,7 +5469,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Latifa"
-        es = ""
+        es = "Latifa"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5545,7 +5494,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Lubabah"
-        es = ""
+        es = "Lubabah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5565,12 +5514,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mahdiya"
-        es = ""
+        es = "Mahdiya"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mahmudah"
-        es = ""
+        es = "Mahmudah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5605,7 +5554,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mansoureh"
-        es = ""
+        es = "Mansoureh"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5630,7 +5579,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mehr"
-        es = ""
+        es = "Mehr"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5640,12 +5589,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mihr"
-        es = ""
+        es = "Mihr"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Miladi"
-        es = ""
+        es = "Miladi"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5660,17 +5609,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mirzada"
-        es = ""
+        es = "Mirzada"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mubaraka"
-        es = ""
+        es = "Mubaraka"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mubashira"
-        es = ""
+        es = "Mubashira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5680,27 +5629,27 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Muammarah"
-        es = ""
+        es = "Muammarah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Muhsina"
-        es = ""
+        es = "Muhsina"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mukhtarah"
-        es = ""
+        es = "Mukhtarah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mundihira"
-        es = ""
+        es = "Mundihira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Munjahida"
-        es = ""
+        es = "Munjahida"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5715,24 +5664,24 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Murshidaa"
-        es = ""
+        es = "Murshidaa"
     }
     // en = "Musa"
     // en base_es
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Mutaar"
-        es = ""
+        es = "Mutaar"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Muqaddama"
-        es = ""
+        es = "Muqaddama"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Muzaffara"
-        es = ""
+        es = "Muzaffara"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5767,7 +5716,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Najeeba"
-        es = ""
+        es = "Najeeba"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5792,17 +5741,17 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Nasira"
-        es = ""
+        es = "Nasira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Nasra"
-        es = ""
+        es = "Nasra"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Naseeba"
-        es = ""
+        es = "Naseeba"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5857,12 +5806,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Nizima"
-        es = ""
+        es = "Nizima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Noor-Jahan"
-        es = ""
+        es = "Noor-Jahan"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5872,7 +5821,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Nuha"
-        es = ""
+        es = "Nuha"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5907,7 +5856,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Pamina"
-        es = ""
+        es = "Pamina"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5947,7 +5896,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Rafia"
-        es = ""
+        es = "Rafia"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -5992,12 +5941,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Raseel"
-        es = ""
+        es = "Raseel"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Rasika"
-        es = ""
+        es = "Rasika"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6007,12 +5956,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Rashiqa"
-        es = ""
+        es = "Rashiqa"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Rasula"
-        es = ""
+        es = "Rasula"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6037,7 +5986,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Rizwana"
-        es = ""
+        es = "Rizwana"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6057,7 +6006,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Sabaha"
-        es = ""
+        es = "Sabaha"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6074,7 +6023,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Sadiqa"
-        es = ""
+        es = "Sadiqa"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6099,7 +6048,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Sahira"
-        es = ""
+        es = "Sahira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6114,7 +6063,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Salima"
-        es = ""
+        es = "Salima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6134,7 +6083,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Samya"
-        es = ""
+        es = "Samya"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6164,7 +6113,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Shamira"
-        es = ""
+        es = "Shamira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6189,7 +6138,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Sharifa"
-        es = ""
+        es = "Sharifa"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6204,7 +6153,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Shireen"
-        es = ""
+        es = "Shireen"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6229,7 +6178,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Shuaiba"
-        es = ""
+        es = "Shuaiba"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6239,12 +6188,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Shuraida"
-        es = ""
+        es = "Shuraida"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Sia"
-        es = ""
+        es = "Sia"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6259,7 +6208,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Siran"
-        es = ""
+        es = "Siran"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6284,12 +6233,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Suhayla"
-        es = ""
+        es = "Suhayla"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Suleima"
-        es = ""
+        es = "Suleima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6314,7 +6263,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Talibah"
-        es = ""
+        es = "Talibah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6324,7 +6273,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Tamima"
-        es = ""
+        es = "Tamima"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6359,12 +6308,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Tawfiqah"
-        es = ""
+        es = "Tawfiqah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Tawhidah"
-        es = ""
+        es = "Tawhidah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6379,7 +6328,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Theodora"
-        es = ""
+        es = "Theodora"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6404,7 +6353,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Ubayda"
-        es = ""
+        es = "Ubayda"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6424,12 +6373,12 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Uwaisah"
-        es = ""
+        es = "Uwaisah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Waheeda"
-        es = ""
+        es = "Waheeda"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6439,7 +6388,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Wahiba"
-        es = ""
+        es = "Wahiba"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6449,7 +6398,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Walidah"
-        es = ""
+        es = "Walidah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6484,7 +6433,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Yasariye"
-        es = ""
+        es = "Yasariye"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6494,22 +6443,22 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Yasra"
-        es = ""
+        es = "Yasra"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Yasira"
-        es = ""
+        es = "Yasira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Yazidah"
-        es = ""
+        es = "Yazidah"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Yazira"
-        es = ""
+        es = "Yazira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6519,7 +6468,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Zaida"
-        es = ""
+        es = "Zaida"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6529,7 +6478,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Zahira"
-        es = ""
+        es = "Zahira"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -6559,7 +6508,7 @@ local pairs = [
     // context: ::Const.Strings.SouthernNamesFemale
     {
         en = "Zorione"
-        es = ""
+        es = "Zorione"
     }
     // context: ::Const.Strings.SouthernNamesFemale
     {
@@ -7393,45 +7342,17 @@ local pairs = [
     }
     // FILE: mod_legends\!!config\effects_defs.nut
     // context: ::Legends.Effects.defaultDef.ID.::format()
-    {
-        // ID = ::format("%s.%s", _def.Type == "effects_world" ? "effects" : _def.Type, snakeCase),
-        mode = "pattern"
-        en = "effects.<snakeCase>"
-        es = ""
-    }
+    // en = "effects.<snakeCase>"  // identificador interno del efecto (ID), no se muestra
     // context: ::Legends.Effects.defaultDef.ID.::format()
-    {
-        // ID = ::format("%s.%s", _def.Type == "effects_world" ? "effects" : _def.Type, snakeCase),
-        mode = "pattern"
-        en = "<_def.Type>.<snakeCase>"
-        es = ""
-    }
+    // en = "<_def.Type>.<snakeCase>"  // identificador interno del efecto (ID), no se muestra
     // context: ::Legends.Effects.defaultDef.IconMini.::format()
-    {
-        // IconMini = ::format("%s_effect_mini", snakeCase),
-        mode = "pattern"
-        en = "<snakeCase>_effect_mini"
-        es = ""
-    }
+    // en = "<snakeCase>_effect_mini"  // identificador del icono pequeño (IconMini), no se muestra
     // context: ::Legends.Effects.defaultDef.Overlay.::format()
-    {
-        // Overlay = ::format("%s_effect", snakeCase),
-        mode = "pattern"
-        en = "<snakeCase>_effect"
-        es = ""
-    }
+    // en = "<snakeCase>_effect"  // identificador del sprite de superposición (m.Overlay), no se muestra
     // context: ::Legends.Effects.transformDef.defaultDef.Name
-    {
-        // defaultDef.Name <- "Rune Sigil: " + nameTokens[nameTokens.len() - 1];
-        mode = "pattern"
-        en = "Rune Sigil: <nameTokens[nameTokens.len()-1]>"
-        es = ""
-    }
+    // en = "Rune Sigil: <nameTokens[nameTokens.len()-1]>"  // cubierto por los 17 literales "Rune Sigil: X" de scripts\skills\rune_sigils, uno por cada nombre que genera (las tres runas restantes fijan su Name)
     // context: ::Legends.Effects.addEffectDefObjects.def.Type
-    {
-        en = "effects"
-        es = ""
-    }
+    // en = "effects"  // tipo interno del efecto (carpeta de scripts/skills), no se muestra
     // en = "Sprayed with Acid"
     // en base_es
     // en = "Enhanced Eye Rods"
@@ -7449,7 +7370,7 @@ local pairs = [
     // context: ::Legends.Effect.Captain.Name
     {
         en = "Inspired by a nearby Leader"
-        es = ""
+        es = "Inspirado por un Líder cercano"
     }
     // en = "Heightened Reflexes"
     // en base_es
@@ -7800,10 +7721,7 @@ local pairs = [
     // en = "Training Experience"
     // en base_es
     // context: ::Legends.Effect.BagFatigue.Type
-    {
-        en = "special"
-        es = ""
-    }
+    // en = "special"  // tipo interno del efecto (carpeta de scripts/skills), no se muestra
     // en = "Nighttime"
     // en base_es
     // en = "No Ammunition!"
@@ -8205,27 +8123,27 @@ local pairs = [
     // context: ::Const.Strings.StaffNames
     {
         en = "Sybil's Walking Stick"
-        es = ""
+        es = "Bastón de la sibila"
     }
     // context: ::Const.Strings.StaffNames
     {
         en = "Seeress Staff"
-        es = ""
+        es = "Báculo de vidente"
     }
     // context: ::Const.Strings.StaffNames
     {
         en = "Rod of Prophets"
-        es = ""
+        es = "Vara de los profetas"
     }
     // context: ::Const.Strings.StaffNames
     {
         en = "Adorned Staff"
-        es = ""
+        es = "Báculo adornado"
     }
     // context: ::Const.Strings.StaffNames
     {
         en = "Cane of the Clairvoyant"
-        es = ""
+        es = "Cayado del clarividente"
     }
     // en = "Estoc"
     // en base_es
@@ -9850,10 +9768,9 @@ local pairs = [
     }
     // FILE: mod_legends\!!config\perk_strings.nut
     // context: ::Const.Strings.PerkDescription.LegendAlert
-    // antes: en="\nPay close attention at all times, surveying the surroundings and assessing every clue for an insight.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+20%[/color] Initiative.\n" es="\nPresta mucha atención en todo momento, examinando el entorno y analizando cada indicio en busca de una pista.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+20%[/color] de Iniciativa.\n"
     {
         en = "\nDon't get distracted, pay close attention at all times, survey the surroundings and assess every clue.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+20%[/color] Initiative.\n"
-        es = ""
+        es = "\nNo te distraigas: presta mucha atención en todo momento, examina el entorno y analiza cada indicio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+20%[/color] de Iniciativa.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAlert
     {
@@ -9861,12 +9778,11 @@ local pairs = [
         es = "\nPresta mucha atención en todo momento, examinando el entorno y analizando cada indicio en busca de una pista.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+20%[/color] de Iniciativa.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAmbidextrous
-    // antes: en="\nYou're as capable with one hand as the other!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When your offhand is free, follow up attacks with [color=%skill%]Hand to Hand[/color]. Gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.\n\n• If using a Buckler or Mummy Shield, follow up attacks with [color=%skill%]Buckler Bash[/color] instead.\n\n• When dual wielding other weapons, the weight penalty is reduced by [color=%positive%]33%[/color].\n" es="\n¡Eres igual de hábil con una mano que con la otra!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si tu mano secundaria está libre, rematas tus ataques con [color=%skill%]Mano a mano[/color]. Obtienes [color=%positive%]+5[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+10[/color] a la Defensa cuerpo a cuerpo si tienes ambas manos libres.\n\n• Si usas una Rodela o un Escudo de momia, rematas tus ataques con [color=%skill%]Golpe de broquel[/color] en su lugar.\n\n• Al llevar otras armas en ambas manos, la penalización por peso se reduce en un [color=%positive%]33%[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendAmbidextrous <- "\nThere are always two sides to every story.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When your offhand is free, follow up attacks with [color=%skill%]Hand to Hand[/color]. Gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.\n\n• When dual wielding other weapons, the weight penalty is reduced by [color=%positive%]33%[/color].\n";
         mode = "pattern"
         en = "\nThere are always two sides to every story.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When your offhand is free, follow up attacks with [color=%skill%]Hand to Hand[/color]. Gain [color=%positive%]+5[/color] Melee Skill and [color=%positive%]+10[/color] Melee Defense if both hands are free.\n\n• When dual wielding other weapons, the weight penalty is reduced by [color=%positive%]33%[/color].\n"
-        es = ""
+        es = "\nToda historia tiene dos caras.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si tu mano secundaria está libre, rematas tus ataques con [color=%skill%]Mano a mano[/color]. Obtienes [color=%positive%]+5[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+10[/color] a la Defensa cuerpo a cuerpo si tienes ambas manos libres.\n\n• Al llevar otras armas en ambas manos, la penalización por peso se reduce en un [color=%positive%]33%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAmbidextrous
     {
@@ -9876,12 +9792,11 @@ local pairs = [
         es = "\n¡Eres igual de hábil con una mano que con la otra!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si tu mano secundaria está libre, rematas tus ataques con [color=%skill%]Mano a mano[/color]. Obtienes [color=%positive%]+5[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+10[/color] a la Defensa cuerpo a cuerpo si tienes ambas manos libres.\n\n• Si usas una Rodela o un Escudo de momia, rematas tus ataques con [color=%skill%]Golpe de broquel[/color] en su lugar.\n\n• Al llevar otras armas en ambas manos, la penalización por peso se reduce en un [color=%positive%]33%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAnchor
-    // antes: en="\nHold your ground!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking Melee Skill, Ranged Skill and Melee Defense as long as you have not moved during your turn. You will start combat with 1 stack.\n\n• The first stack grants [color=%positive%]5[/color] bonus, and each subsequent stack grants 1 less up to a maximum of [color=%positive%]15[/color] granted at 5 stacks.\n\n• If you were to receive [color=%status%]Stagger[/color] instead remove a stack.\n" es="\n¡Mantente firme!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación acumulable a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Defensa cuerpo a cuerpo mientras no te hayas movido durante tu turno. Empiezas el combate con 1 acumulación.\n\n• La primera acumulación otorga [color=%positive%]5[/color] de bonificación y cada una de las siguientes otorga 1 menos, hasta un máximo de [color=%positive%]15[/color] con 5 acumulaciones.\n\n• Si fueras a quedar [color=%status%]Tambaleante[/color], en su lugar pierdes una acumulación.\n"
     {
         // ::Const.Strings.PerkDescription.LegendAnchor <- "\nDon't let life toss you around.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking Melee Skill, Ranged Skill and Melee Defense as long as you have not moved during your turn. You will start combat with 1 stack.\n\n• The first stack grants [color=%positive%]5[/color] bonus, and each subsequent stack grants 1 less up to a maximum of [color=%positive%]15[/color] granted at 5 stacks.\n\n• If you were to receive [color=%status%]Stagger[/color] instead remove a stack.\n";
         mode = "pattern"
         en = "\nDon't let life toss you around.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking Melee Skill, Ranged Skill and Melee Defense as long as you have not moved during your turn. You will start combat with 1 stack.\n\n• The first stack grants [color=%positive%]5[/color] bonus, and each subsequent stack grants 1 less up to a maximum of [color=%positive%]15[/color] granted at 5 stacks.\n\n• If you were to receive [color=%status%]Stagger[/color] instead remove a stack.\n"
-        es = ""
+        es = "\nNo dejes que la vida te zarandee.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación acumulable a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Defensa cuerpo a cuerpo mientras no te hayas movido durante tu turno. Empiezas el combate con 1 acumulación.\n\n• La primera acumulación otorga [color=%positive%]5[/color] de bonificación y cada una de las siguientes otorga 1 menos, hasta un máximo de [color=%positive%]15[/color] con 5 acumulaciones.\n\n• Si fueras a quedar [color=%status%]Tambaleante[/color], en su lugar pierdes una acumulación.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAnchor
     {
@@ -9891,12 +9806,11 @@ local pairs = [
         es = "\n¡Mantente firme!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación acumulable a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y la Defensa cuerpo a cuerpo mientras no te hayas movido durante tu turno. Empiezas el combate con 1 acumulación.\n\n• La primera acumulación otorga [color=%positive%]5[/color] de bonificación y cada una de las siguientes otorga 1 menos, hasta un máximo de [color=%positive%]15[/color] con 5 acumulaciones.\n\n• Si fueras a quedar [color=%status%]Tambaleante[/color], en su lugar pierdes una acumulación.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAssassinate
-    // antes: en="\n Striking from the shadows allows you to bypass enemy defenses and strike for their undefended weak points.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+20%[/color] maximum and minimum damage while [color=%status%]Hidden[/color] by being within a bush or smoke.\n\n• Assassins who specialize in the art of stealth gain [color=%positive%]+30%[/color] instead.\n\n• Master assassins more deadly in stealth and killing gain [color=%positive%]+50%[/color].\n" es="\n Atacar desde las sombras te permite sortear las defensas enemigas y golpear sus puntos débiles desprotegidos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+20%[/color] de daño máximo y mínimo en estado [color=%status%]Oculto[/color] por estar dentro de un arbusto o del humo.\n\n• Los Asesinos especializados en el arte del sigilo obtienen [color=%positive%]+30%[/color] en su lugar.\n\n• Los maestros asesinos, más letales en el sigilo y en la matanza, obtienen [color=%positive%]+50%[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendAssassinate <- "\nNever take a man face to face if you can kill him from behind.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+20%[/color] damage while [color=%status%]Hidden[/color] within a bush or smoke.\n\n• Specialized Assassins gain [color=%positive%]+30%[/color] instead.\n\n• The deadliest Master assassins gain [color=%positive%]+50%[/color].\n";
         mode = "pattern"
         en = "\nNever take a man face to face if you can kill him from behind.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+20%[/color] damage while [color=%status%]Hidden[/color] within a bush or smoke.\n\n• Specialized Assassins gain [color=%positive%]+30%[/color] instead.\n\n• The deadliest Master assassins gain [color=%positive%]+50%[/color].\n"
-        es = ""
+        es = "\nNunca te enfrentes a un hombre cara a cara si puedes matarlo por la espalda.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+20%[/color] de daño en estado [color=%status%]Oculto[/color] dentro de un arbusto o del humo.\n\n• Los Asesinos especializados obtienen [color=%positive%]+30%[/color] en su lugar.\n\n• Los maestros asesinos, los más letales, obtienen [color=%positive%]+50%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAssassinate
     {
@@ -9906,12 +9820,11 @@ local pairs = [
         es = "\n Atacar desde las sombras te permite sortear las defensas enemigas y golpear sus puntos débiles desprotegidos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+20%[/color] de daño máximo y mínimo en estado [color=%status%]Oculto[/color] por estar dentro de un arbusto o del humo.\n\n• Los Asesinos especializados en el arte del sigilo obtienen [color=%positive%]+30%[/color] en su lugar.\n\n• Los maestros asesinos, más letales en el sigilo y en la matanza, obtienen [color=%positive%]+50%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAssuredConquest
-    // antes: en="\nYour confidence affects your performance.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+10%[/color] Melee Skill, Ranged Skill, Melee Defense, and Ranged Defense when at [color=%status%]Confident[/color] morale.\n\n• These bonuses reduce as your morale state decreases: [color=%positive%]+5%[/color] at [color=%status%]Steady[/color], [color=%negative%]-5%[/color] when [color=%status%]Breaking[/color] and [color=%negative%]-10%[/color] when [color=%status%]Fleeing[/color]. Removes the negative effects of the 'Cocky' trait.\n" es="\nTu confianza influye en tu rendimiento.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo y Defensa a distancia cuando tu moral está en [color=%status%]Confiado[/color].\n\n• Estas bonificaciones se reducen a medida que empeora tu estado de moral: [color=%positive%]+5%[/color] en [color=%status%]Firme[/color], [color=%negative%]-5%[/color] en [color=%status%]Viniéndose abajo[/color] y [color=%negative%]-10%[/color] en [color=%status%]Huyendo[/color]. Elimina los efectos negativos del rasgo 'Engreído'.\n"
     {
         // ::Const.Strings.PerkDescription.LegendAssuredConquest <- "\nHesitation is defeat.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+10%[/color] Melee Skill, Ranged Skill, Melee Defense, and Ranged Defense when at [color=%status%]Confident[/color] morale.\n\n• These bonuses reduce as your morale state decreases: [color=%positive%]+5%[/color] at [color=%status%]Steady[/color], [color=%negative%]-5%[/color] when [color=%status%]Breaking[/color] and [color=%negative%]-10%[/color] when [color=%status%]Fleeing[/color]. Removes the negative effects of the 'Cocky' trait.\n";
         mode = "pattern"
         en = "\nHesitation is defeat.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+10%[/color] Melee Skill, Ranged Skill, Melee Defense, and Ranged Defense when at [color=%status%]Confident[/color] morale.\n\n• These bonuses reduce as your morale state decreases: [color=%positive%]+5%[/color] at [color=%status%]Steady[/color], [color=%negative%]-5%[/color] when [color=%status%]Breaking[/color] and [color=%negative%]-10%[/color] when [color=%status%]Fleeing[/color]. Removes the negative effects of the 'Cocky' trait.\n"
-        es = ""
+        es = "\nDudar es perder.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo y Defensa a distancia cuando tu moral está en [color=%status%]Confiado[/color].\n\n• Estas bonificaciones se reducen a medida que empeora tu estado de moral: [color=%positive%]+5%[/color] en [color=%status%]Firme[/color], [color=%negative%]-5%[/color] en [color=%status%]Viniéndose abajo[/color] y [color=%negative%]-10%[/color] en [color=%status%]Huyendo[/color]. Elimina los efectos negativos del rasgo 'Engreído'.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAssuredConquest
     {
@@ -9921,10 +9834,9 @@ local pairs = [
         es = "\nTu confianza influye en tu rendimiento.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo y Defensa a distancia cuando tu moral está en [color=%status%]Confiado[/color].\n\n• Estas bonificaciones se reducen a medida que empeora tu estado de moral: [color=%positive%]+5%[/color] en [color=%status%]Firme[/color], [color=%negative%]-5%[/color] en [color=%status%]Viniéndose abajo[/color] y [color=%negative%]-10%[/color] en [color=%status%]Huyendo[/color]. Elimina los efectos negativos del rasgo 'Engreído'.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAthlete
-    // antes: en="\nYou're a well-rounded athlete!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills and movement by a percentage equal to [color=%negative%]20%[/color] of your maximum usable Fatigue after gear weight is accounted for.\n" es="\n¡Tienes un físico completo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de Fatiga de todas tus habilidades y del movimiento en un porcentaje igual al [color=%positive%]20%[/color] de tu Fatiga máxima utilizable tras descontar el peso del equipo.\n"
     {
         en = "\nA training a day keeps the exhaustion away.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills and movement by a percentage equal to [color=%negative%]20%[/color] of your maximum usable Fatigue after gear weight is accounted for.\n"
-        es = ""
+        es = "\nUn entrenamiento al día mantiene el agotamiento a raya.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de Fatiga de todas tus habilidades y del movimiento en un porcentaje igual al [color=%negative%]20%[/color] de tu Fatiga máxima utilizable tras descontar el peso del equipo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendAthlete
     {
@@ -9932,10 +9844,9 @@ local pairs = [
         es = "\n¡Tienes un físico completo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de Fatiga de todas tus habilidades y del movimiento en un porcentaje igual al [color=%positive%]20%[/color] de tu Fatiga máxima utilizable tras descontar el peso del equipo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackflip
-    // antes: en="\nExtensive training in circus maneuvers allows you to move out of harm's way with astonishing speed.\n\n[color=%passive%][u]Passive:[/u][/color]\n• If you have taken the [color=%perk%]Footwork[/color] or [color=%perk%]Leap[/color] perk, they gain [color=%positive%]1[/color] range.\n" es="\nUn entrenamiento intensivo en maniobras circenses te permite apartarte del peligro con una rapidez asombrosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si tienes la ventaja [color=%perk%]Juego de pies[/color] o [color=%perk%]Salto[/color], su alcance aumenta en [color=%positive%]1[/color].\n"
     {
         en = "\nThose trained in circus maneuvers can move out of harm's way with astonishing speed.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%perk%]Footwork[/color] and [color=%perk%]Leap[/color] skills, gain [color=%positive%]+1[/color] range.\n"
-        es = ""
+        es = "\nQuienes se han entrenado en maniobras circenses pueden apartarse del peligro con una rapidez asombrosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades [color=%perk%]Juego de pies[/color] y [color=%perk%]Salto[/color] obtienen [color=%positive%]+1[/color] de alcance.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackflip
     {
@@ -9943,12 +9854,11 @@ local pairs = [
         es = "\nUn entrenamiento intensivo en maniobras circenses te permite apartarte del peligro con una rapidez asombrosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si tienes la ventaja [color=%perk%]Juego de pies[/color] o [color=%perk%]Salto[/color], su alcance aumenta en [color=%positive%]1[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackToBasics
-    // antes: en="\nYears of practice lead this character to fall back to their instincts and basic training under extreme stress.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When this character takes damage, they will gain a stacking [color=%positive%]+5[/color] Melee Defense until the start of their next turn.\n\n• If they take damage while [color=%status%]Fleeing[/color], they have a chance to rally. The chance is equal to half their Resolve.\n\n• Also grants [color=%positive%]+10%[/color] training speed in camp.\n" es="\nAños de práctica hacen que este personaje recurra a sus instintos y a su entrenamiento básico bajo un estrés extremo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando este personaje recibe daño, obtiene [color=%positive%]+5[/color] acumulable a la Defensa cuerpo a cuerpo hasta el inicio de su siguiente turno.\n\n• Si recibe daño mientras está [color=%status%]Huyendo[/color], tiene una probabilidad de reagruparse igual a la mitad de su Resolución.\n\n• También otorga [color=%positive%]+10%[/color] de velocidad de entrenamiento en el campamento.\n"
     {
         // ::Const.Strings.PerkDescription.LegendBackToBasics <- "\nWhen there is doubt or uncertainty, trust your instincts and your training.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When this character takes damage, they will gain a stacking [color=%positive%]+5[/color] Melee Defense until the start of their next turn.\n\n• If they take damage while [color=%status%]Fleeing[/color], they have a chance to rally. The chance is equal to half their Resolve.\n\n• Also grants [color=%positive%]+10%[/color] training speed in camp.\n";
         mode = "pattern"
         en = "\nWhen there is doubt or uncertainty, trust your instincts and your training.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When this character takes damage, they will gain a stacking [color=%positive%]+5[/color] Melee Defense until the start of their next turn.\n\n• If they take damage while [color=%status%]Fleeing[/color], they have a chance to rally. The chance is equal to half their Resolve.\n\n• Also grants [color=%positive%]+10%[/color] training speed in camp.\n"
-        es = ""
+        es = "\nAnte la duda o la incertidumbre, confía en tus instintos y en tu entrenamiento.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando este personaje recibe daño, obtiene [color=%positive%]+5[/color] acumulable a la Defensa cuerpo a cuerpo hasta el inicio de su siguiente turno.\n\n• Si recibe daño mientras está [color=%status%]Huyendo[/color], tiene una probabilidad de reagruparse igual a la mitad de su Resolución.\n\n• También otorga [color=%positive%]+10%[/color] de velocidad de entrenamiento en el campamento.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackToBasics
     {
@@ -9958,10 +9868,9 @@ local pairs = [
         es = "\nAños de práctica hacen que este personaje recurra a sus instintos y a su entrenamiento básico bajo un estrés extremo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando este personaje recibe daño, obtiene [color=%positive%]+5[/color] acumulable a la Defensa cuerpo a cuerpo hasta el inicio de su siguiente turno.\n\n• Si recibe daño mientras está [color=%status%]Huyendo[/color], tiene una probabilidad de reagruparse igual a la mitad de su Resolución.\n\n• También otorga [color=%positive%]+10%[/color] de velocidad de entrenamiento en el campamento.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBalance
-    // antes: en="\nBalancing your armor can allow protect against different threats.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+15[/color] Ranged Defense. For every 5 points of armor and helmet weight decrease this bonus by [color=%negative%]1[/color], but gain [color=%positive%]1[/color] Melee Defense up to a maximum of 15.\n" es="\nEquilibrar tu armadura te permite protegerte de distintas amenazas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+15[/color] a la Defensa a distancia. Por cada 5 puntos de peso de armadura y casco, esta bonificación se reduce en [color=%negative%]1[/color], pero obtienes [color=%positive%]1[/color] de Defensa cuerpo a cuerpo, hasta un máximo de 15.\n"
     {
         en = "\nBalance in all things, especially armor.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+15[/color] Ranged Defense. For every 5 points of armor and helmet weight decrease this bonus by [color=%negative%]1[/color], but gain [color=%positive%]1[/color] Melee Defense up to a maximum of 15.\n"
-        es = ""
+        es = "\nEquilibrio en todo, sobre todo en la armadura.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+15[/color] a la Defensa a distancia. Por cada 5 puntos de peso de armadura y casco, esta bonificación se reduce en [color=%negative%]1[/color], pero obtienes [color=%positive%]1[/color] de Defensa cuerpo a cuerpo, hasta un máximo de 15.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBalance
     {
@@ -9971,15 +9880,14 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendBallistics
     {
         en = "\nBe it wind, a moving target or rain - a practiced archer knows just how the projectiles will fly.\n\n[color=%passive%][u]Passive:[/u][/color]\n• An additional [color=%positive%]5%[/color] of damage inflicted with crossbows ignores armor and an additional [color=%positive%]15%[/color] if the target is 3 or less tiles away.\n\n• Gain [color=%positive%]2[/color] Ranged Damage per tile of distance between you and your target.\n\n• Additionally, Handgonnes gain [color=%positive%]+1[/color] range.\n"
-        es = ""
+        es = "\nSea el viento, un blanco en movimiento o la lluvia, un arquero experimentado sabe exactamente cómo volarán los proyectiles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Un [color=%positive%]5%[/color] adicional del daño infligido con ballestas ignora la armadura, y un [color=%positive%]15%[/color] adicional si el objetivo está a 3 casillas o menos.\n\n• Obtienes [color=%positive%]2[/color] de daño a distancia por cada casilla de distancia entre tú y tu objetivo.\n\n• Además, los cañones de mano obtienen [color=%positive%]+1[/color] de alcance.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackswing
-    // antes: en="\nUse your built up inertia to wreak havoc on the second swing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After performing [color=%skill%]Round Swing[/color], [color=%skill%]Swing[/color], [color=%skill%]Thresh[/color], [color=%skill%]Reap[/color], [color=%skill%]Castigate[/color], [color=%skill%]Shatter[/color], [color=%skill%]Harvest[/color] and [color=%skill%]Double Swing[/color] you can perform a followup for [color=%negative%]-50%[/color] Fatigue and Action Points. [color=%skill%]Swing[/color] Damage is reduced by [color=%negative%]-25%[/color] and for the rest of the skills by [color=%negative%]-50%[/color].\n\n• Moving, ending your turn or waiting will all remove this effect.\n" es="\nAprovecha la inercia acumulada para causar estragos con el segundo golpe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras realizar [color=%skill%]Golpe circular[/color], [color=%skill%]Corte amplio[/color], [color=%skill%]Trillar[/color], [color=%skill%]Segar[/color], [color=%skill%]Castigar[/color], [color=%skill%]Destrozar[/color], [color=%skill%]Cosechar[/color] y [color=%skill%]Doble corte amplio[/color], puedes realizar un golpe de seguimiento con un [color=%positive%]-50%[/color] de Fatiga y Puntos de acción. El daño de [color=%skill%]Corte amplio[/color] se reduce en un [color=%negative%]-25%[/color] y el del resto de habilidades en un [color=%negative%]-50%[/color].\n\n• Moverte, terminar tu turno o esperar elimina este efecto.\n"
     {
         // ::Const.Strings.PerkDescription.LegendBackswing <- "\nWhat goes up has to eventually come down.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After performing [color=%skill%]Round Swing[/color], [color=%skill%]Swing[/color], [color=%skill%]Thresh[/color], [color=%skill%]Reap[/color], [color=%skill%]Castigate[/color], [color=%skill%]Shatter[/color], [color=%skill%]Harvest[/color] and [color=%skill%]Double Swing[/color] you can perform a followup for [color=%negative%]-50%[/color] Fatigue and Action Points. [color=%skill%]Swing[/color] Damage is reduced by [color=%negative%]-25%[/color] and for the rest of the skills by [color=%negative%]-50%[/color].\n\n• Moving, ending your turn or waiting will all remove this effect.\n";
         mode = "pattern"
         en = "\nWhat goes up has to eventually come down.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After performing [color=%skill%]Round Swing[/color], [color=%skill%]Swing[/color], [color=%skill%]Thresh[/color], [color=%skill%]Reap[/color], [color=%skill%]Castigate[/color], [color=%skill%]Shatter[/color], [color=%skill%]Harvest[/color] and [color=%skill%]Double Swing[/color] you can perform a followup for [color=%negative%]-50%[/color] Fatigue and Action Points. [color=%skill%]Swing[/color] Damage is reduced by [color=%negative%]-25%[/color] and for the rest of the skills by [color=%negative%]-50%[/color].\n\n• Moving, ending your turn or waiting will all remove this effect.\n"
-        es = ""
+        es = "\nTodo lo que sube tiene que bajar tarde o temprano.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras realizar [color=%skill%]Golpe circular[/color], [color=%skill%]Corte amplio[/color], [color=%skill%]Trillar[/color], [color=%skill%]Segar[/color], [color=%skill%]Castigar[/color], [color=%skill%]Destrozar[/color], [color=%skill%]Cosechar[/color] y [color=%skill%]Doble corte amplio[/color], puedes realizar un golpe de seguimiento con un [color=%negative%]-50%[/color] de coste de Fatiga y de Puntos de acción. El daño de [color=%skill%]Corte amplio[/color] se reduce en un [color=%negative%]-25%[/color] y el del resto de habilidades en un [color=%negative%]-50%[/color].\n\n• Moverte, terminar tu turno o esperar elimina este efecto.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBackswing
     {
@@ -9989,12 +9897,11 @@ local pairs = [
         es = "\nAprovecha la inercia acumulada para causar estragos con el segundo golpe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras realizar [color=%skill%]Golpe circular[/color], [color=%skill%]Corte amplio[/color], [color=%skill%]Trillar[/color], [color=%skill%]Segar[/color], [color=%skill%]Castigar[/color], [color=%skill%]Destrozar[/color], [color=%skill%]Cosechar[/color] y [color=%skill%]Doble corte amplio[/color], puedes realizar un golpe de seguimiento con un [color=%positive%]-50%[/color] de Fatiga y Puntos de acción. El daño de [color=%skill%]Corte amplio[/color] se reduce en un [color=%negative%]-25%[/color] y el del resto de habilidades en un [color=%negative%]-50%[/color].\n\n• Moverte, terminar tu turno o esperar elimina este efecto.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBarrage
-    // antes: en="\nLets hope your enemies like fighting in the shade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Sling Stone[/color] will now [color=%status%]Debilitate[/color] on headshots, [color=%status%]Baffle[/color] on body shots and ignore shield bonuses.\n\n• [color=%skill%]Fire Handgonne[/color] will apply [color=%status%]Shellshocked[/color] on headshots.\n\n• [color=%skill%]Sling Heavy Stone[/color] will stun on headshots.\n\n• [color=%skill%]Shoot Bolt[/color], [color=%skill%]Piercing Bolt[/color] and [color=%skill%]Shoot Stake[/color] headshots reduces the cost of [color=%skill%]Reload Bolt[/color] to [color=%negative%]0[/color] AP and [color=%negative%]10[/color] Fatigue.\n" es="\nEsperemos que a tus enemigos les guste combatir a la sombra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Lanzar piedra[/color] ahora [color=%status%]debilitará[/color] con los disparos a la cabeza, [color=%status%]desconcertará[/color] con los disparos al cuerpo e ignorará las bonificaciones de escudo.\n\n• [color=%skill%]Disparar cañón de mano[/color] aplicará [color=%status%]Conmocionado[/color] con los disparos a la cabeza.\n\n• [color=%skill%]Lanzar piedra pesada[/color] aturdirá con los disparos a la cabeza.\n\n• Los disparos a la cabeza con [color=%skill%]Disparar virote[/color], [color=%skill%]Virote perforante[/color] y [color=%skill%]Disparar estaca[/color] reducen el coste de [color=%skill%]Recargar virote[/color] a [color=%positive%]0[/color] PA y [color=%positive%]10[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendBarrage <- "\nMake them fight in the shade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Sling Stone[/color] will now [color=%status%]Debilitate[/color] on headshots, [color=%status%]Baffle[/color] on body shots and ignore shield bonuses.\n\n• [color=%skill%]Fire Handgonne[/color] will apply [color=%status%]Shellshocked[/color] on headshots.\n\n• [color=%skill%]Sling Heavy Stone[/color] will stun on headshots.\n\n• [color=%skill%]Volley[/color] will fire an additional shot.\n\n• [color=%skill%]Shoot Bolt[/color], [color=%skill%]Piercing Bolt[/color] and [color=%skill%]Shoot Stake[/color] headshots reduces the cost of [color=%skill%]Reload Bolt[/color] to [color=%negative%]0[/color] AP and [color=%negative%]10[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nMake them fight in the shade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Sling Stone[/color] will now [color=%status%]Debilitate[/color] on headshots, [color=%status%]Baffle[/color] on body shots and ignore shield bonuses.\n\n• [color=%skill%]Fire Handgonne[/color] will apply [color=%status%]Shellshocked[/color] on headshots.\n\n• [color=%skill%]Sling Heavy Stone[/color] will stun on headshots.\n\n• [color=%skill%]Volley[/color] will fire an additional shot.\n\n• [color=%skill%]Shoot Bolt[/color], [color=%skill%]Piercing Bolt[/color] and [color=%skill%]Shoot Stake[/color] headshots reduces the cost of [color=%skill%]Reload Bolt[/color] to [color=%negative%]0[/color] AP and [color=%negative%]10[/color] Fatigue.\n"
-        es = ""
+        es = "\nHaz que combatan a la sombra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Lanzar piedra[/color] ahora [color=%status%]debilitará[/color] con los disparos a la cabeza, [color=%status%]desconcertará[/color] con los disparos al cuerpo e ignorará las bonificaciones de escudo.\n\n• [color=%skill%]Disparar cañón de mano[/color] aplicará [color=%status%]Conmocionado[/color] con los disparos a la cabeza.\n\n• [color=%skill%]Lanzar piedra pesada[/color] aturdirá con los disparos a la cabeza.\n\n• [color=%skill%]Descarga[/color] disparará un proyectil adicional.\n\n• Los disparos a la cabeza con [color=%skill%]Disparar virote[/color], [color=%skill%]Virote perforante[/color] y [color=%skill%]Disparar estaca[/color] reducen el coste de [color=%skill%]Recargar virote[/color] a [color=%negative%]0[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBarrage
     {
@@ -10004,10 +9911,9 @@ local pairs = [
         es = "\nEsperemos que a tus enemigos les guste combatir a la sombra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Lanzar piedra[/color] ahora [color=%status%]debilitará[/color] con los disparos a la cabeza, [color=%status%]desconcertará[/color] con los disparos al cuerpo e ignorará las bonificaciones de escudo.\n\n• [color=%skill%]Disparar cañón de mano[/color] aplicará [color=%status%]Conmocionado[/color] con los disparos a la cabeza.\n\n• [color=%skill%]Lanzar piedra pesada[/color] aturdirá con los disparos a la cabeza.\n\n• Los disparos a la cabeza con [color=%skill%]Disparar virote[/color], [color=%skill%]Virote perforante[/color] y [color=%skill%]Disparar estaca[/color] reducen el coste de [color=%skill%]Recargar virote[/color] a [color=%positive%]0[/color] PA y [color=%positive%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBattleheart
-    // antes: en="\nWade into the thick of battle, dodging blades from behind and above, aware of all around you at the heart of the battle.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Being surrounded no longer affects this character's defences at all.\n\n• Upgraded version of [color=%perk%]Underdog[/color], immune to [color=%perk%]Strength In Numbers[/color].\n" es="\nAdéntrate en lo más reñido de la batalla, esquivando hojas por detrás y por arriba, consciente de todo lo que te rodea en el corazón del combate.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La cantidad de enemigos alrededor ya no afecta en absoluto a las defensas de este personaje.\n\n• Versión mejorada de [color=%perk%]Desvalido[/color], inmune a [color=%perk%]La unión hace la fuerza[/color].\n"
     {
         en = "\nSteel your heart and dodge blades from the front, behind and above in the thick of battle.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Being surrounded no longer affects this character's defences at all.\n"
-        es = ""
+        es = "\nTempla tu corazón y esquiva las hojas que llegan de frente, por detrás y por arriba en lo más reñido de la batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La cantidad de enemigos alrededor ya no afecta en absoluto a las defensas de este personaje.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBattleheart
     {
@@ -10015,10 +9921,9 @@ local pairs = [
         es = "\nAdéntrate en lo más reñido de la batalla, esquivando hojas por detrás y por arriba, consciente de todo lo que te rodea en el corazón del combate.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La cantidad de enemigos alrededor ya no afecta en absoluto a las defensas de este personaje.\n\n• Versión mejorada de [color=%perk%]Desvalido[/color], inmune a [color=%perk%]La unión hace la fuerza[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBlendIn
-    // antes: en="\nHold yourself in a way that makes you seem more trouble than its worth, lean into trees, place objects between you and an enemy, and hide behind allies.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Makes enemies [color=%positive%]50%[/color] less likely to attack you instead of an ally.\n\n• Grants [color=%positive%]+5[/color] Ranged Defense and [color=%positive%]+3[/color] Melee Defense.\n" es="\nAdopta una postura que te haga parecer más problemático de lo que vale la pena: apóyate en los árboles, interpón objetos entre tú y el enemigo y escóndete detrás de tus aliados.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]50%[/color] la probabilidad de que los enemigos te ataquen a ti en lugar de a un aliado.\n\n• Otorga [color=%positive%]+5[/color] de Defensa a distancia y [color=%positive%]+3[/color] de Defensa cuerpo a cuerpo.\n"
     {
         en = "\nDo not look much, do not say much and do not seem much - and they will underestimate you.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Makes enemies [color=%positive%]50%[/color] less likely to attack you instead of an ally.\n\n• Grants [color=%positive%]+5[/color] Ranged Defense and [color=%positive%]+3[/color] Melee Defense.\n"
-        es = ""
+        es = "\nNo llames la atención, no hables de más y no aparentes gran cosa, y te subestimarán.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]50%[/color] la probabilidad de que los enemigos te ataquen a ti en lugar de a un aliado.\n\n• Otorga [color=%positive%]+5[/color] de Defensa a distancia y [color=%positive%]+3[/color] de Defensa cuerpo a cuerpo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBlendIn
     {
@@ -10026,12 +9931,11 @@ local pairs = [
         es = "\nAdopta una postura que te haga parecer más problemático de lo que vale la pena: apóyate en los árboles, interpón objetos entre tú y el enemigo y escóndete detrás de tus aliados.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]50%[/color] la probabilidad de que los enemigos te ataquen a ti en lugar de a un aliado.\n\n• Otorga [color=%positive%]+5[/color] de Defensa a distancia y [color=%positive%]+3[/color] de Defensa cuerpo a cuerpo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBloodbath
-    // antes: en="\nTake joy in the suffering of others.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain Melee Skill, Ranged Skill, Fatigue Recovery and Resolve for each character that is [color=%status%]Bleeding[/color] or has a temporary [color=%status%]Injury[/color] on the field. Double the bonus if you're adjacent to bleeding enemies.\n\n• The fatigue recovery bonus cannot exceed 5.\n" es="\nDisfruta con el sufrimiento ajeno.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes Habilidad cuerpo a cuerpo, Habilidad a distancia, recuperación de Fatiga y Resolución por cada personaje en el campo que esté [color=%status%]Sangrando[/color] o tenga una [color=%status%]Herida[/color] temporal. La bonificación se duplica si estás adyacente a enemigos que sangran.\n\n• La bonificación a la recuperación de fatiga no puede superar 5.\n"
     {
         // ::Const.Strings.PerkDescription.LegendBloodbath <- "\nTake joy in the suffering of others.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+1[/color] Melee Skill, Ranged Skill, Fatigue Recovery and Resolve for each enemy that is [color=%status%]Bleeding[/color] or has a temporary [color=%status%]Injury[/color] on the field. If the enemy is adjacent to you, the bonus is [color=%positive%]+2[/color].\n\n• The fatigue recovery bonus cannot exceed 5.\n";
         mode = "pattern"
         en = "\nTake joy in the suffering of others.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+1[/color] Melee Skill, Ranged Skill, Fatigue Recovery and Resolve for each enemy that is [color=%status%]Bleeding[/color] or has a temporary [color=%status%]Injury[/color] on the field. If the enemy is adjacent to you, the bonus is [color=%positive%]+2[/color].\n\n• The fatigue recovery bonus cannot exceed 5.\n"
-        es = ""
+        es = "\nDisfruta con el sufrimiento ajeno.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+1[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, la recuperación de Fatiga y la Resolución por cada enemigo en el campo que esté [color=%status%]Sangrando[/color] o tenga una [color=%status%]Herida[/color] temporal. Si el enemigo está adyacente a ti, la bonificación es de [color=%positive%]+2[/color].\n\n• La bonificación a la recuperación de fatiga no puede superar 5.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBloodbath
     {
@@ -10041,10 +9945,9 @@ local pairs = [
         es = "\nDisfruta con el sufrimiento ajeno.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes Habilidad cuerpo a cuerpo, Habilidad a distancia, recuperación de Fatiga y Resolución por cada personaje en el campo que esté [color=%status%]Sangrando[/color] o tenga una [color=%status%]Herida[/color] temporal. La bonificación se duplica si estás adyacente a enemigos que sangran.\n\n• La bonificación a la recuperación de fatiga no puede superar 5.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBerserkerRage
-    // antes: en="\nGain rage stacks over the course of a battle.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Each stack increases Damage by [color=%positive%]1%[/color], Initiative by [color=%positive%]1[/color], Resolve by [color=%positive%]1[/color] and reduces damage received by [color=%positive%]2%[/color].\n\n• Gain [color=%positive%]1[/color] stack each time you take damage, and [color=%positive%]3[/color] stacks each time you kill.\n\n• Lose [color=%negative%]2[/color] rage stacks per turn.\n\n• Can only accumulate a maximum of 40 stacks and 70% damage reduction.\n" es="\nAcumula furia a lo largo de una batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada acumulación aumenta el daño en un [color=%positive%]1%[/color], la Iniciativa en [color=%positive%]1[/color] y la Resolución en [color=%positive%]1[/color], y reduce el daño recibido en un [color=%positive%]2%[/color].\n\n• Obtienes [color=%positive%]1[/color] acumulación cada vez que recibes daño y [color=%positive%]3[/color] acumulaciones cada vez que matas.\n\n• Pierdes [color=%negative%]2[/color] acumulaciones de furia por turno.\n\n• Solo puedes reunir un máximo de 40 acumulaciones y un 70% de reducción del daño.\n"
     {
         en = "\nHe raged at the world, at his family, at his life. But mostly - he just raged.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Each stack increases Damage by [color=%positive%]1%[/color], Initiative by [color=%positive%]1[/color], Resolve by [color=%positive%]1[/color] and reduces damage received by [color=%positive%]2%[/color].\n\n• Gain [color=%positive%]1[/color] stack each time you take damage, and [color=%positive%]3[/color] stacks each time you kill.\n\n• Lose [color=%negative%]2[/color] rage stacks per turn.\n\n• Can only accumulate a maximum of 40 stacks and 70% damage reduction.\n"
-        es = ""
+        es = "\nRabiaba contra el mundo, contra su familia, contra su vida. Pero, sobre todo, simplemente rabiaba.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada acumulación aumenta el daño en un [color=%positive%]1%[/color], la Iniciativa en [color=%positive%]1[/color] y la Resolución en [color=%positive%]1[/color], y reduce el daño recibido en un [color=%positive%]2%[/color].\n\n• Obtienes [color=%positive%]1[/color] acumulación cada vez que recibes daño y [color=%positive%]3[/color] acumulaciones cada vez que matas.\n\n• Pierdes [color=%negative%]2[/color] acumulaciones de furia por turno.\n\n• Solo puedes reunir un máximo de 40 acumulaciones y un 70% de reducción del daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBerserkerRage
     {
@@ -10052,10 +9955,9 @@ local pairs = [
         es = "\nAcumula furia a lo largo de una batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada acumulación aumenta el daño en un [color=%positive%]1%[/color], la Iniciativa en [color=%positive%]1[/color] y la Resolución en [color=%positive%]1[/color], y reduce el daño recibido en un [color=%positive%]2%[/color].\n\n• Obtienes [color=%positive%]1[/color] acumulación cada vez que recibes daño y [color=%positive%]3[/color] acumulaciones cada vez que matas.\n\n• Pierdes [color=%negative%]2[/color] acumulaciones de furia por turno.\n\n• Solo puedes reunir un máximo de 40 acumulaciones y un 70% de reducción del daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBigGameHunter
-    // antes: en="\nThe bigger they are...\n\n[color=%passive%][u]Passive:[/u][/color]\n• When fighting beasts, gain an additional modifier that deals bonus damage based on the percentage of the target's missing Hitpoints. The more Hitpoints the target has lost, the more bonus damage is dealt, up to the total damage of the attack.\n\n• When not fighting beasts, gain [color=%positive%]+10%[/color] ranged weapon damage but no additional modifier.\n\n• Only works with ranged weapons.\n" es="\nCuanto más grandes son...\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al luchar contra bestias, obtienes un modificador adicional que inflige daño extra según el porcentaje de Puntos de vida que le falten al objetivo. Cuantos más Puntos de vida haya perdido el objetivo, más daño extra se inflige, hasta el daño total del ataque.\n\n• Si no luchas contra bestias, obtienes [color=%positive%]+10%[/color] de daño con armas a distancia, pero no el modificador adicional.\n\n• Solo funciona con armas a distancia.\n"
     {
         en = "\nThe bigger the beast, the greater the folly.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When fighting beasts, gain an additional modifier that deals bonus damage based on the percentage of the target's missing Hitpoints. The more Hitpoints the target has lost, the more bonus damage is dealt, up to the total damage of the attack.\n\n• When not fighting beasts, gain [color=%positive%]+10%[/color] ranged weapon damage but no additional modifier.\n\n• Only works with ranged weapons.\n"
-        es = ""
+        es = "\nCuanto más grande la bestia, mayor la locura.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al luchar contra bestias, obtienes un modificador adicional que inflige daño extra según el porcentaje de Puntos de vida que le falten al objetivo. Cuantos más Puntos de vida haya perdido el objetivo, más daño extra se inflige, hasta el daño total del ataque.\n\n• Si no luchas contra bestias, obtienes [color=%positive%]+10%[/color] de daño con armas a distancia, pero no el modificador adicional.\n\n• Solo funciona con armas a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBigGameHunter
     {
@@ -10063,10 +9965,9 @@ local pairs = [
         es = "\nCuanto más grandes son...\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al luchar contra bestias, obtienes un modificador adicional que inflige daño extra según el porcentaje de Puntos de vida que le falten al objetivo. Cuantos más Puntos de vida haya perdido el objetivo, más daño extra se inflige, hasta el daño total del ataque.\n\n• Si no luchas contra bestias, obtienes [color=%positive%]+10%[/color] de daño con armas a distancia, pero no el modificador adicional.\n\n• Solo funciona con armas a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBloodyHarvest
-    // antes: en="\nThere's wolves, bears, nachzehrers, and you. All beings of vicious slaughter.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%positive%]50%[/color] of the skill's fatigue cost is translated to Damage and Chance to hit. This accounts for any fatigue reduction or increase.\n" es="\nEstán los lobos, los osos, los nachzehrers y tú. Todos seres de matanza despiadada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]50%[/color] del coste de Fatiga de la habilidad se convierte en daño y probabilidad de impactar. Tiene en cuenta cualquier reducción o aumento de Fatiga.\n"
     {
         en = "\nDirewolves, nachzehrers and you. Carnivores alike.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%positive%]50%[/color] of the skill's fatigue cost is translated to an additive multiplier increase to Damage and Hitchance. This accounts for any fatigue reduction or increase.\n"
-        es = ""
+        es = "\nLobos huargo, nachzehrers y tú. Carnívoros todos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]50%[/color] del coste de Fatiga de la habilidad se convierte en un aumento, como multiplicador aditivo, del daño y de la probabilidad de impactar. Tiene en cuenta cualquier reducción o aumento de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBloodyHarvest
     {
@@ -10074,10 +9975,9 @@ local pairs = [
         es = "\nEstán los lobos, los osos, los nachzehrers y tú. Todos seres de matanza despiadada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]50%[/color] del coste de Fatiga de la habilidad se convierte en daño y probabilidad de impactar. Tiene en cuenta cualquier reducción o aumento de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBoneBreaker
-    // antes: en="\nEven if your strikes don't penetrate the opponent's armor, you'll make sure they feel it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases hitpoint damage and always inflict a minimum amount of damage to hitpoints equal to [color=%positive%]10%[/color] of the armor damage done to the target. Attacks that don't deal armor damage or fully penetrate the target's armor will not receive any bonuses, and the bonus damage is subject to damage reductions from the target.\n" es="\nAunque tus golpes no atraviesen la armadura del oponente, te asegurarás de que los sienta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el daño a los Puntos de vida e inflige siempre a los Puntos de vida un daño mínimo igual al [color=%positive%]10%[/color] del daño causado a la armadura del objetivo. Los ataques que no causen daño a la armadura o que atraviesen por completo la armadura del objetivo no reciben ninguna bonificación, y el daño adicional está sujeto a las reducciones de daño del objetivo.\n"
     {
         en = "\nArmored or not, they're going to feel it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases hitpoint damage and always inflict a minimum amount of damage to hitpoints equal to [color=%positive%]10%[/color] of the armor damage done to the target. Attacks that don't deal armor damage or fully penetrate the target's armor will not receive any bonuses, and the bonus damage is subject to damage reductions from the target.\n"
-        es = ""
+        es = "\nCon armadura o sin ella, lo van a sentir.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el daño a los Puntos de vida e inflige siempre a los Puntos de vida un daño mínimo igual al [color=%positive%]10%[/color] del daño causado a la armadura del objetivo. Los ataques que no causen daño a la armadura o que atraviesen por completo la armadura del objetivo no reciben ninguna bonificación, y el daño adicional está sujeto a las reducciones de daño del objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendBoneBreaker
     {
@@ -10085,12 +9985,11 @@ local pairs = [
         es = "\nAunque tus golpes no atraviesen la armadura del oponente, te asegurarás de que los sienta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el daño a los Puntos de vida e inflige siempre a los Puntos de vida un daño mínimo igual al [color=%positive%]10%[/color] del daño causado a la armadura del objetivo. Los ataques que no causen daño a la armadura o que atraviesen por completo la armadura del objetivo no reciben ninguna bonificación, y el daño adicional está sujeto a las reducciones de daño del objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCacophony
-    // antes: en="\nAssault the senses of your target with a flurry of colorful movement and sounds.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Daze[/color] skill which applies the [color=%status%]Stupefied[/color] effect on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• [color=%status%]Stupefied[/color] enemies have their Initiative, Fatigue, and damage reduced by [color=%negative%]-50%[/color].\n\n• If you have the [color=%perk%]Battlefield Control[/color] perk, the chance to hit is [color=%positive%]doubled[/color].\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nAsalta los sentidos de tu objetivo con un torbellino de movimientos y sonidos llamativos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Atontar[/color], que aplica el efecto [color=%status%]Pasmado[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de seis casillas.\n\n• Los enemigos [color=%status%]Pasmados[/color] ven reducidos su Iniciativa, su Fatiga y su daño en un [color=%positive%]-50%[/color].\n\n• Si tienes la ventaja [color=%perk%]Control del campo de batalla[/color], la probabilidad de impactar se [color=%positive%]duplica[/color].\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendCacophony <- "\nIt is impossible to focus in all that wild clamor and noise.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cacophony[/color] skill which applies the [color=%status%]Distracted[/color] effect on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• [color=%status%]Distracted[/color] enemies have their Initiative, Damage and Block reduced by [color=%negative%]35%[/color].\n\n• If you have the [color=%perk%]Manipulative[/color] perk, the chance to hit is [color=%positive%]doubled[/color].\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nIt is impossible to focus in all that wild clamor and noise.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cacophony[/color] skill which applies the [color=%status%]Distracted[/color] effect on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• [color=%status%]Distracted[/color] enemies have their Initiative, Damage and Block reduced by [color=%negative%]35%[/color].\n\n• If you have the [color=%perk%]Manipulative[/color] perk, the chance to hit is [color=%positive%]doubled[/color].\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nEs imposible concentrarse en medio de tanto clamor y tanto estruendo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Cacofonía[/color], que aplica el efecto [color=%status%]Distraído[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de seis casillas.\n\n• Los enemigos en estado [color=%status%]Distraído[/color] ven reducidos su Iniciativa, su daño y su Bloqueo en un [color=%negative%]35%[/color].\n\n• Si tienes la ventaja [color=%perk%]Manipulador[/color], la probabilidad de impactar se [color=%positive%]duplica[/color].\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDaze
     {
@@ -10100,12 +9999,11 @@ local pairs = [
         es = "\nAsalta los sentidos de tu objetivo con un torbellino de movimientos y sonidos llamativos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Atontar[/color], que aplica el efecto [color=%status%]Pasmado[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de seis casillas.\n\n• Los enemigos [color=%status%]Pasmados[/color] ven reducidos su Iniciativa, su Fatiga y su daño en un [color=%positive%]-50%[/color].\n\n• Si tienes la ventaja [color=%perk%]Control del campo de batalla[/color], la probabilidad de impactar se [color=%positive%]duplica[/color].\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCarnage
-    // antes: en="\nEarly bird gets the worm!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]20%[/color] Damage and Lowers the threshold to inflict [color=%status%]Injuries[/color] by [color=%negative%]50%[/color] for both melee and ranged attacks on enemies with full hitpoints.\n" es="\n¡A quien madruga, Dios lo ayuda!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] más de daño y reduces en un [color=%positive%]50%[/color] el umbral para infligir [color=%status%]Heridas[/color], tanto con ataques cuerpo a cuerpo como a distancia, contra enemigos con los Puntos de vida al máximo.\n"
     {
         // ::Const.Strings.PerkDescription.LegendCarnage <- "\nIf it bleeds, it can die.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]15%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy or [color=%status%]Poisoned[/color].\n";
         mode = "pattern"
         en = "\nIf it bleeds, it can die.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]15%[/color] damage when attacking a [color=%status%]Bleeding[/color] enemy or [color=%status%]Poisoned[/color].\n"
-        es = ""
+        es = "\nSi sangra, puede morir.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]15%[/color] de daño al atacar a un enemigo que esté [color=%status%]Sangrando[/color] o [color=%status%]Envenenado[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFirstBlood
     {
@@ -10119,7 +10017,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendChainLightning <- "\nMaybe lightning strikes thrice.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Chain Lightning[/color] skill which strikes a target [color=%positive%]2[/color] to [color=%positive%]5[/color] tiles away, then chains to up to [color=%positive%]3[/color] more enemies next to it on a hit.\n\n• Every strike inflicts the same [color=%damage%]15[/color] - [color=%damage%]40[/color] damage that ignores armor and block, increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]100[/color].\n\n• Chance to hit is based on Resolve, with [color=%positive%]+20%[/color] for every level of height the target is above you and [color=%negative%]-20%[/color] for every level below.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nMaybe lightning strikes thrice.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Chain Lightning[/color] skill which strikes a target [color=%positive%]2[/color] to [color=%positive%]5[/color] tiles away, then chains to up to [color=%positive%]3[/color] more enemies next to it on a hit.\n\n• Every strike inflicts the same [color=%damage%]15[/color] - [color=%damage%]40[/color] damage that ignores armor and block, increased by [color=%positive%]1[/color] for every point of Resolve above [color=%positive%]100[/color].\n\n• Chance to hit is based on Resolve, with [color=%positive%]+20%[/color] for every level of height the target is above you and [color=%negative%]-20%[/color] for every level below.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.\n"
-        es = ""
+        es = "\nQuizá el rayo caiga tres veces en el mismo sitio.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Rayo en cadena[/color], que alcanza a un objetivo a entre [color=%positive%]2[/color] y [color=%positive%]5[/color] casillas de distancia y, si impacta, salta a hasta [color=%positive%]3[/color] enemigos más que estén a su lado.\n\n• Cada impacto inflige el mismo daño de [color=%damage%]15[/color] - [color=%damage%]40[/color], que ignora la armadura y el bloqueo, aumentado en [color=%positive%]1[/color] por cada punto de Resolución por encima de [color=%positive%]100[/color].\n\n• La probabilidad de impactar se basa en la Resolución, con [color=%positive%]+20%[/color] por cada nivel de altura que el objetivo esté por encima de ti y [color=%negative%]-20%[/color] por cada nivel por debajo.\n\n• Requiere un bastón mágico y no se puede usar en combate cuerpo a cuerpo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]50[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendChanneledPower
     {
@@ -10127,12 +10025,11 @@ local pairs = [
         es = "\nAprende a concentrar mejor tu arte para que agote menos tu cuerpo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todas las habilidades que alzan a los muertos acumulan un [color=%positive%]30%[/color] menos de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCheerOn
-    // antes: en="\nUse your way with song to cheer on an ally.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cheer On[/color] skill which Grants [color=%positive%]+2[/color] Action Points to an ally adjacent to you.\n\n• Can only be used with an Instrument or Banner equipped.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUsa tu don para el canto y anima a un aliado.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Animar[/color], que otorga [color=%positive%]+2[/color] Puntos de acción a un aliado adyacente.\n\n• Solo puede usarse con un instrumento o un estandarte equipado.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendCheerOn <- "\nA good word at the right moment can make all the difference.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cheer On[/color] skill which Grants [color=%positive%]+2[/color] Action Points to an ally adjacent to you.\n\n• Can only be used with an Instrument or Banner equipped.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA good word at the right moment can make all the difference.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Cheer On[/color] skill which Grants [color=%positive%]+2[/color] Action Points to an ally adjacent to you.\n\n• Can only be used with an Instrument or Banner equipped.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUna buena palabra en el momento justo puede cambiarlo todo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Animar[/color], que otorga [color=%positive%]+2[/color] Puntos de acción a un aliado adyacente.\n\n• Solo puede usarse con un instrumento o un estandarte equipado.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendCheerOn
     {
@@ -10142,12 +10039,11 @@ local pairs = [
         es = "\nUsa tu don para el canto y anima a un aliado.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Animar[/color], que otorga [color=%positive%]+2[/color] Puntos de acción a un aliado adyacente.\n\n• Solo puede usarse con un instrumento o un estandarte equipado.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendClarity
-    // antes: en="\nA well honed mind can perceive more in each instant, making time appear slower in key instants of need.\n\n[color=%passive%][u]Passive:[/u][/color]\n• An additional [color=%positive%]+10%[/color] of any damage ignores armor.\n\n• Does not work if you are [color=%status%]Dazed[/color], [color=%status%]Drunk[/color], [color=%status%]Hungover[/color], [color=%status%]Taunted[/color], [color=%status%]Staggered[/color], [color=%status%]Horrified[/color], [color=%status%]Concussed[/color] or [color=%status%]Wavering[/color].\n\n• Doubles the armor ignore bonus if under the effect of the following potions: Iron Will, Lionheart, Cat, Second Wind or Hexen Ichor.\n" es="\nUna mente bien afilada percibe más en cada instante, y hace que el tiempo parezca ralentizarse en los momentos clave.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Un [color=%positive%]+10%[/color] adicional de cualquier daño ignora la armadura.\n\n• No funciona bajo los estados [color=%status%]Atontado[/color], [color=%status%]Ebrio[/color], [color=%status%]Con resaca[/color], [color=%status%]Provocado[/color], [color=%status%]Tambaleante[/color], [color=%status%]Horrorizado[/color], [color=%status%]Con conmoción[/color] o [color=%status%]Vacilante[/color].\n\n• Duplica la bonificación de ignorar armadura si estás bajo el efecto de alguna de estas pociones: Voluntad de Hierro, Corazón de León, Gato, Segundo aliento o Icor de Hexen.\n"
     {
         // ::Const.Strings.PerkDescription.LegendClarity <- "\nA well honed mind can perceive more in each moment, making time appear slower in key instants of need.\n\n[color=%passive%][u]Passive:[/u][/color]\n• An additional [color=%positive%]+10%[/color] of any damage ignores armor.\n\n• Grants immunity to being [color=%status%]Dazed[/color] or [color=%status%]Taunted[/color].\n";
         mode = "pattern"
         en = "\nA well honed mind can perceive more in each moment, making time appear slower in key instants of need.\n\n[color=%passive%][u]Passive:[/u][/color]\n• An additional [color=%positive%]+10%[/color] of any damage ignores armor.\n\n• Grants immunity to being [color=%status%]Dazed[/color] or [color=%status%]Taunted[/color].\n"
-        es = ""
+        es = "\nUna mente bien afilada percibe más en cada instante, y hace que el tiempo parezca ralentizarse en los momentos clave.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Un [color=%positive%]+10%[/color] adicional de cualquier daño ignora la armadura.\n\n• Otorga inmunidad a los estados [color=%status%]Atontado[/color] y [color=%status%]Provocado[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendClarity
     {
@@ -10169,12 +10065,11 @@ local pairs = [
         es = "\n'¡Arqueros, AGUANTEN!'\n\n[color=%active%][u]Activo:[/u][/color]\n• Otorga la habilidad [color=%skill%]Descargas coordinadas[/color], que otorga [color=%positive%]+10[/color] de ataque a distancia a todos los aliados a [color=%positive%]4[/color] casillas o menos durante un turno.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDarkflight
-    // antes: en="\nDisapparate from your current location and reappear on the other side of the battlefield\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Darkflight[/color] skill which lets you teleport up to six tiles away.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]40[/color] Fatigue.\n" es="\nDesaparécete de tu ubicación actual y reaparece al otro lado del campo de batalla\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Vuelo oscuro[/color], que te permite teletransportarte hasta a seis casillas de distancia.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendDarkflight <- "\nThe ancients learned to bend even the space itself in their pursuit of power.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Darkflight[/color] skill which lets you teleport up to six tiles away.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]40[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe ancients learned to bend even the space itself in their pursuit of power.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Darkflight[/color] skill which lets you teleport up to six tiles away.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]40[/color] Fatigue.\n"
-        es = ""
+        es = "\nLos antiguos aprendieron a doblegar incluso el propio espacio en su búsqueda de poder.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Vuelo oscuro[/color], que te permite teletransportarte hasta a seis casillas de distancia.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDarkflight
     {
@@ -10191,12 +10086,11 @@ local pairs = [
         es = "\nTus dedos se vuelven espectrales y atraviesan el acero y la carne, desgarrando el alma de tu víctima.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Toque mortal[/color], que usa tu Habilidad cuerpo a cuerpo para impactar.\n\n• El daño escala con la Iniciativa actual e ignora la armadura.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDebilitate
-    // antes: en="\nAnkles, hands, elbows and knees, you've learned how to fight dirty to secure victory.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which can prime your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue. Works on all enemy targets hit.\n" es="\nTobillos, manos, codos y rodillas: has aprendido a pelear sucio para asegurarte la victoria.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%positive%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga. Afecta a todos los objetivos enemigos alcanzados.\n"
     {
         // ::Const.Strings.PerkDescription.LegendDebilitate <- "\nDeath solves all problems, but maiming is the next best thing.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which can prime your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue. Works on all enemy targets hit.\n";
         mode = "pattern"
         en = "\nDeath solves all problems, but maiming is the next best thing.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Debilitate[/color] skill which can prime your next attack to [color=%status%]Cripple[/color] a target for three turns, reducing their ability to inflict damage by [color=%negative%]-25%[/color] and increasing the damage they take by [color=%positive%]+15%[/color].\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]10[/color] Fatigue. Works on all enemy targets hit.\n"
-        es = ""
+        es = "\nLa muerte lo resuelve todo, pero mutilar es lo segundo mejor.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%negative%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga. Afecta a todos los objetivos enemigos alcanzados.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDebilitate
     {
@@ -10206,10 +10100,9 @@ local pairs = [
         es = "\nTobillos, manos, codos y rodillas: has aprendido a pelear sucio para asegurarte la victoria.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Debilitar[/color], que prepara tu siguiente ataque para [color=%status%]Lisiar[/color] a un objetivo durante tres turnos, lo que reduce su capacidad de infligir daño en un [color=%positive%]-25%[/color] y aumenta el daño que recibe en un [color=%positive%]+15%[/color].\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga. Afecta a todos los objetivos enemigos alcanzados.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDedication
-    // antes: en="\nIn Pain we find the truth of ourselves. We have no identity beyond servitude, our glory is agony.\n\n[color=%passive%][u]Passive:[/u][/color]\n• While your face is obscured by a cultist hood, gain [color=%positive%]+15%[/color] of your total Resolve as a bonus to melee and Ranged Defense.\n\n• Also works with cultist leather hood, leather helmet, sack, decayed sack helm, warlock hood or mask of davkul.\n\n• Unlocks a crafting recipe to make cultist hoods and sacks.\n" es="\nEn el Dolor hallamos la verdad de nosotros mismos. No tenemos identidad más allá de la servidumbre; nuestra gloria es la agonía.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mientras una capucha de cultista te cubra el rostro, obtienes el [color=%positive%]+15%[/color] de tu Resolución total como bonificación a la Defensa cuerpo a cuerpo y a distancia.\n\n• También funciona con la capucha de cuero de cultista, el yelmo de cuero, el saco, el yelmo de saco podrido, la capucha de brujo o la máscara de Davkul.\n\n• Desbloquea una receta de fabricación para hacer capuchas y sacos de cultista.\n"
     {
         en = "\nIn pain we find the truth about ourselves. We have no identity beyond servitude, our glory is agony.\n\n[color=%passive%][u]Passive:[/u][/color]\n• While your face is obscured by a cultist hood, gain [color=%positive%]+15%[/color] of your total Resolve as Melee and Ranged Defense.\n\n• Also works with cultist leather hood, leather helmet, sack, decayed sack helm, warlock hood or mask of davkul.\n\n• Unlocks a crafting recipe to make cultist hoods and sacks.\n"
-        es = ""
+        es = "\nEn el dolor hallamos la verdad sobre nosotros mismos. No tenemos identidad más allá de la servidumbre; nuestra gloria es la agonía.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mientras una capucha de cultista te cubra el rostro, obtienes el [color=%positive%]+15%[/color] de tu Resolución total como Defensa cuerpo a cuerpo y Defensa a distancia.\n\n• También funciona con la capucha de cuero de cultista, el yelmo de cuero, el saco, el yelmo de saco podrido, la capucha de brujo o la máscara de Davkul.\n\n• Desbloquea una receta de fabricación para hacer capuchas y sacos de cultista.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecCultHood
     {
@@ -10217,10 +10110,9 @@ local pairs = [
         es = "\nEn el Dolor hallamos la verdad de nosotros mismos. No tenemos identidad más allá de la servidumbre; nuestra gloria es la agonía.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mientras una capucha de cultista te cubra el rostro, obtienes el [color=%positive%]+15%[/color] de tu Resolución total como bonificación a la Defensa cuerpo a cuerpo y a distancia.\n\n• También funciona con la capucha de cuero de cultista, el yelmo de cuero, el saco, el yelmo de saco podrido, la capucha de brujo o la máscara de Davkul.\n\n• Desbloquea una receta de fabricación para hacer capuchas y sacos de cultista.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDeflection
-    // antes: en="\nTwist and thrust with your staff to deflect blows and intercept strikes.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+16[/color] Melee Skill and [color=%positive%]+16[/color] Defense while wielding a staff or a magic staff.\n\n• When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color].\n" es="\nGira y empuja con tu bastón para desviar golpes e interceptar ataques.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+16[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+16[/color] a la Defensa al empuñar un bastón o un bastón mágico.\n\n• Al empuñar fustíbalos, instrumentos musicales y otros bastones híbridos, la bonificación es solo de [color=%positive%]+8[/color].\n"
     {
         en = "\nFor some - a staff is something to lean on, for others - something to trust their lives with.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+16[/color] Melee Skill and [color=%positive%]+16[/color] Defense while wielding a staff or a magic staff.\n\n• A weapon in either hand grants [color=%positive%]+3[/color] Block, Dual Wielding will grant [color=%positive%]+6[/color] Block or [color=%positive%]+8[/color] if it is two-handed against melee attacks.\n\n• When wielding slingstaves, musical instruments and other hybrid staves the bonus is only [color=%positive%]+8[/color].\n"
-        es = ""
+        es = "\nPara algunos, un bastón es algo en lo que apoyarse; para otros, algo a lo que confiar la vida.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+16[/color] a la Habilidad cuerpo a cuerpo y [color=%positive%]+16[/color] a la Defensa al empuñar un bastón o un bastón mágico.\n\n• Un arma en cualquiera de las manos otorga [color=%positive%]+3[/color] de Bloqueo; luchar con dos armas otorga [color=%positive%]+6[/color] de Bloqueo, o [color=%positive%]+8[/color] si es a dos manos, contra ataques cuerpo a cuerpo.\n\n• Al empuñar fustíbalos, instrumentos musicales y otros bastones híbridos, la bonificación es solo de [color=%positive%]+8[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistSelfdefense
     {
@@ -10230,13 +10122,12 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendDogHandling
     {
         en = "\nA well trained animal can feel the master's needs instinctively.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Dogs and wolves you unleash pick their fights more carefully, preferring targets they are more likely to hit.\n\n• They also become wary of charging into enemies using Spearwall.\n"
-        es = ""
+        es = "\nUn animal bien adiestrado intuye por instinto lo que necesita su amo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los perros y lobos que sueltas eligen sus combates con más cuidado y prefieren los objetivos a los que tienen más probabilidad de impactar.\n\n• Además, se cuidan de cargar contra enemigos que usen Muro de lanzas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDogWhisperer
-    // antes: en="\nYou have a way with dogs, the bond you form with them imbues each dog with more confidence and strength, knowing that you are there gives them strength.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants each dog you unleash the perks: [color=%perk%]Colossus[/color], [color=%perk%]Fortified Mind[/color], and [color=%perk%]Underdog[/color].\n" es="\nTienes buena mano con los perros; el vínculo que formas con ellos infunde a cada uno más confianza y fuerza, y saber que estás ahí los fortalece.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga a cada perro que sueltas las ventajas [color=%perk%]Coloso[/color], [color=%perk%]Mentalidad fuerte[/color] y [color=%perk%]Desvalido[/color].\n"
     {
         en = "\nIt's not about what it is, it's about what it can become.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants each dog you unleash the perks: [color=%perk%]Colossus[/color], [color=%perk%]Fortified Mind[/color], and [color=%perk%]Underdog[/color].\n"
-        es = ""
+        es = "\nNo importa lo que es, sino lo que puede llegar a ser.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga a cada perro que sueltas las ventajas [color=%perk%]Coloso[/color], [color=%perk%]Mentalidad fuerte[/color] y [color=%perk%]Desvalido[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDogWhisperer
     {
@@ -10244,12 +10135,11 @@ local pairs = [
         es = "\nTienes buena mano con los perros; el vínculo que formas con ellos infunde a cada uno más confianza y fuerza, y saber que estás ahí los fortalece.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga a cada perro que sueltas las ventajas [color=%perk%]Coloso[/color], [color=%perk%]Mentalidad fuerte[/color] y [color=%perk%]Desvalido[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendDrainingTouch
-    // antes: en="\nSiphon their lifeforce into yourself!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Siphon[/color] skill which allows you to draw from the lifeforce of your victim and transfer up to [color=%positive%]30%[/color] of their Hitpoints to yourself.\n\n• You may not drain more Hitpoints than you are missing nor drain a victim to their death.\n\n• Effectiveness is reduced by [color=%negative%]5%[/color] for each tile away from your target.\n\n• Chance to hit is based on Melee Attack.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]10[/color] Fatigue.\n" es="\n¡Absorbe su fuerza vital!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Absorber[/color], que te permite extraer la fuerza vital de tu víctima y transferirte hasta un [color=%positive%]30%[/color] de sus Puntos de vida.\n\n• No puedes drenar más Puntos de vida de los que te faltan ni drenar a una víctima hasta matarla.\n\n• La eficacia se reduce un [color=%negative%]5%[/color] por cada casilla de distancia a tu objetivo.\n\n• La probabilidad de impactar se basa en el ataque cuerpo a cuerpo.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendDrainingTouch <- "\nHaving tasted the life of others, one quickly realizes that there are benefits of keeping a warm body next to oneself.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Draining Touch[/color] skill which allows you to draw upon the victim's vitality, transferring up to [color=%positive%]30%[/color] of their current Hitpoints to yourself.\n\n• You may not drain more Hitpoints than you are missing nor drain a victim to their death.\n\n• Effectiveness is reduced by [color=%negative%]5%[/color] for each tile away from your target.\n\n• Chance to hit is based on Melee Attack.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]10[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nHaving tasted the life of others, one quickly realizes that there are benefits of keeping a warm body next to oneself.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Draining Touch[/color] skill which allows you to draw upon the victim's vitality, transferring up to [color=%positive%]30%[/color] of their current Hitpoints to yourself.\n\n• You may not drain more Hitpoints than you are missing nor drain a victim to their death.\n\n• Effectiveness is reduced by [color=%negative%]5%[/color] for each tile away from your target.\n\n• Chance to hit is based on Melee Attack.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]10[/color] Fatigue.\n"
-        es = ""
+        es = "\nQuien ha probado la vida ajena enseguida comprende lo útil que es tener siempre un cuerpo caliente cerca.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Toque drenante[/color], que te permite nutrirte de la vitalidad de la víctima y transferirte hasta un [color=%positive%]30%[/color] de sus Puntos de vida actuales.\n\n• No puedes drenar más Puntos de vida de los que te faltan ni drenar a una víctima hasta matarla.\n\n• La eficacia se reduce un [color=%negative%]5%[/color] por cada casilla de distancia a tu objetivo.\n\n• La probabilidad de impactar se basa en el ataque cuerpo a cuerpo.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSiphon
     {
@@ -10276,10 +10166,9 @@ local pairs = [
         es = "\nRíndete al poder oscuro y deja que rezume por tus poros. Con esa energía funesta ya sin freno, puedes proyectar aún más lejos tu arte de despertar a los muertos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en una casilla el alcance de todas las habilidades que alzan a los muertos.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFashionBody
-    // antes: en="\nOrganize the remains before you raise it so that your creation is better suited to the work it is given. Sturdier in both form and function.\n\n[color=%active%][u]Active:[/u][/color]\n• Requires [color=%negative%]20[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.\n\n• Taking this perk adds [color=%positive%]+30[/color] medicine to your stash and increases total medicine by [color=%positive%]+30[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nOrdena los restos antes de alzarlos para que tu creación se adapte mejor a la tarea que se le encomiende. Más resistente tanto en forma como en función.\n\n[color=%active%][u]Activo:[/u][/color]\n• Requiere [color=%negative%]20[/color] Puntos de vida para invocar y [color=%negative%]1[/color] unidad de carroña humana.\n\n• Elegir esta ventaja añade [color=%positive%]+30[/color] de medicina a tu alijo y aumenta la medicina total en [color=%positive%]+30[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         en = "\nOrganize the remains before raising them so that your creation is better suited to the work it is given. Sturdier in both form and function.\n\n[color=%active%][u]Active:[/u][/color]\n• Requires [color=%negative%]20[/color] Hitpoints to summon and [color=%negative%]1[/color] human carrion.\n\n• Taking this perk adds [color=%positive%]+30[/color] medicine to your stash and increases total medicine by [color=%positive%]+30[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nOrdena los restos antes de alzarlos para que tu creación se adapte mejor a la tarea que se le encomiende. Más resistente tanto en forma como en función.\n\n[color=%active%][u]Activo:[/u][/color]\n• Requiere [color=%negative%]20[/color] Puntos de vida para invocar y [color=%negative%]1[/color] unidad de carroña humana.\n\n• Elegir esta ventaja añade [color=%positive%]+30[/color] de medicina a tu alijo y aumenta la medicina total en [color=%positive%]+30[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpawnZombieMed
     {
@@ -10292,12 +10181,11 @@ local pairs = [
         es = "\nEl estilo antes que la sustancia.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los tabardos, las capas y los adornos de yelmo no pesan nada. Esto afecta a [color=%perk%]Ligero[/color] y a [color=%perk%]Grácil[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFeint
-    // antes: en="\nA well placed feint can leave your enemy Vulnerable!\n\n[color=%passive%][u]Passive:[/u][/color]\n• If an attack misses, it costs [color=%negative%]-20%[/color] less Fatigue than normal.\n\n• After missing an attack you leave your opponent [color=%status%]Parried[/color], lowering their defenses by [color=%negative%]10[/color].\n" es="\n¡Un amago bien colocado puede dejar vulnerable a tu enemigo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si un ataque falla, cuesta un [color=%positive%]-20%[/color] menos de Fatiga de lo normal.\n\n• Tras fallar un ataque, dejas a tu oponente [color=%status%]Contrarrestado[/color], lo que reduce sus defensas en [color=%positive%]10[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendFeint <- "\nIt takes patience to win the grand prize.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Missed attacks cost [color=%negative%]-20%[/color] less Fatigue.\n\n• After missing an attack you leave your opponent [color=%status%]Parried[/color], lowering their defenses by [color=%negative%]10[/color].\n";
         mode = "pattern"
         en = "\nIt takes patience to win the grand prize.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Missed attacks cost [color=%negative%]-20%[/color] less Fatigue.\n\n• After missing an attack you leave your opponent [color=%status%]Parried[/color], lowering their defenses by [color=%negative%]10[/color].\n"
-        es = ""
+        es = "\nHace falta paciencia para ganar el gran premio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los ataques fallidos cuestan un [color=%negative%]-20%[/color] menos de Fatiga.\n\n• Tras fallar un ataque, dejas a tu oponente [color=%status%]Contrarrestado[/color], lo que reduce sus defensas en [color=%negative%]10[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFeint
     {
@@ -10307,12 +10195,11 @@ local pairs = [
         es = "\n¡Un amago bien colocado puede dejar vulnerable a tu enemigo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si un ataque falla, cuesta un [color=%positive%]-20%[/color] menos de Fatiga de lo normal.\n\n• Tras fallar un ataque, dejas a tu oponente [color=%status%]Contrarrestado[/color], lo que reduce sus defensas en [color=%positive%]10[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFirefield
-    // antes: en="\nUnleash a raging inferno at the target location that explodes and then sets the ground alight.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Firefield[/color] skill which inflicts [color=%damage%]10[/color] - [color=%damage%]20[/color] damage twice and set the area ablaze.\n\n• Anyone ending their turn inside the burning area will catch fire for two turns and take damage - friend and foe alike. Requires a staff.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]50[/color] Fatigue.\n" es="\nDesata un infierno furioso en el lugar elegido, que explota y luego prende fuego al suelo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Campo de fuego[/color], que inflige [color=%damage%]10[/color] - [color=%damage%]20[/color] de daño dos veces y prende fuego a la zona.\n\n• Quien termine su turno dentro de la zona en llamas arderá durante dos turnos y recibirá daño, sea amigo o enemigo. Requiere un bastón.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]50[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendFirefield <- "\nBurn them out.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Firefield[/color] skill which sets a target tile up to [color=%positive%]6[/color] tiles away and the [color=%positive%]6[/color] tiles around it ablaze, burning anyone inside twice for [color=%damage%]15[/color] - [color=%damage%]30[/color] damage each.\n\n• The fire lasts [color=%positive%]3[/color] rounds, and anyone who ends their turn inside it is burned again, friend and foe alike.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nBurn them out.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Firefield[/color] skill which sets a target tile up to [color=%positive%]6[/color] tiles away and the [color=%positive%]6[/color] tiles around it ablaze, burning anyone inside twice for [color=%damage%]15[/color] - [color=%damage%]30[/color] damage each.\n\n• The fire lasts [color=%positive%]3[/color] rounds, and anyone who ends their turn inside it is burned again, friend and foe alike.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]50[/color] Fatigue.\n"
-        es = ""
+        es = "\nQue ardan.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Campo de fuego[/color], que prende fuego a una casilla objetivo a hasta [color=%positive%]6[/color] casillas de distancia y a las [color=%positive%]6[/color] casillas que la rodean, y quema dos veces a quien esté dentro, con [color=%damage%]15[/color] - [color=%damage%]30[/color] de daño cada vez.\n\n• El fuego dura [color=%positive%]3[/color] rondas, y quien termine su turno dentro vuelve a quemarse, sea amigo o enemigo.\n\n• Requiere un bastón mágico y no se puede usar en combate cuerpo a cuerpo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]50[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFirefield
     {
@@ -10326,7 +10213,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendFirstBlood <- "\nThe early bird gets the worm!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]20%[/color] Damage and Lowers the threshold to inflict [color=%status%]Injuries[/color] by [color=%negative%]50%[/color] for both melee and ranged attacks on enemies with full hitpoints.\n";
         mode = "pattern"
         en = "\nThe early bird gets the worm!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]20%[/color] Damage and Lowers the threshold to inflict [color=%status%]Injuries[/color] by [color=%negative%]50%[/color] for both melee and ranged attacks on enemies with full hitpoints.\n"
-        es = ""
+        es = "\n¡A quien madruga, Dios lo ayuda!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] más de daño y reduces en un [color=%negative%]50%[/color] el umbral para infligir [color=%status%]Heridas[/color], tanto con ataques cuerpo a cuerpo como a distancia, contra enemigos con los Puntos de vida al máximo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFlux
     {
@@ -10336,12 +10223,11 @@ local pairs = [
         es = "\nDomina el encadenamiento de ataques para lograr un efecto devastador.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Tras acertar un golpe, obtienes una bonificación del [color=%positive%]25%[/color] al daño y recuperas [color=%positive%]1-2[/color] de Fatiga con cada golpe posterior.\n\n• Fallar o terminar tu turno elimina el efecto.\n\n• Cuando luchas [color=%status%]Con dos armas[/color] con dagas, la bonificación al daño aumenta al [color=%positive%]35%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFreedomOfMovement
-    // antes: en="\nA skilled mercenary has unimpeded movement regardless of armor.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Evasion[/color] by [color=%negative%]50%[/color].\n\n• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].\n\n• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] and [color=%perk%]Quick Step[/color] to your perk tree.\n" es="\nUn mercenario hábil se mueve sin trabas, lleve la armadura que lleve.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]50%[/color] el coste de Fatiga de [color=%skill%]Trepar[/color], [color=%skill%]Estocada[/color], [color=%skill%]Juego de pies[/color], [color=%skill%]Rotación[/color], [color=%skill%]Salto[/color], [color=%skill%]Paso rápido[/color] y [color=%skill%]Evasión[/color].\n\n• El coste en Puntos de acción de [color=%skill%]Trepar[/color], [color=%skill%]Juego de pies[/color] y [color=%skill%]Rotación[/color] se reduce en [color=%positive%]1[/color], el de [color=%skill%]Salto[/color] en [color=%positive%]3[/color] y el de [color=%skill%]Evasión[/color] en [color=%positive%]2[/color].\n\n• Elegir esta ventaja también añade [color=%perk%]Maniobras tácticas[/color] y [color=%perk%]Paso rápido[/color] a tu árbol de ventajas.\n"
     {
         // ::Const.Strings.PerkDescription.LegendFreedomOfMovement <- "\nStand your ground, but be ready to leave if necessary. \n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color],  [color=%skill%]Evasion[/color] by [color=%negative%]50%[/color].\n\n• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color], [color=%skill%]Great Lunge[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].\n\n• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] to your perk tree.\n\n• When freeing yourself or allies gain a baseline [color=%positive%]99%[/color] chance to succeed in removing rooting effects, such as nets, vines, webs, and ensnarement by some beasts.\n\n• Reduces Fatigue cost of freeing yourself or allies by [color=%negative%]66%[/color] and AP cost by [color=%negative%]1[/color].\n";
         mode = "pattern"
         en = "\nStand your ground, but be ready to leave if necessary. \n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Fatigue cost of [color=%skill%]Climb[/color], [color=%skill%]Lunge[/color], [color=%skill%]Footwork[/color], [color=%skill%]Rotation[/color], [color=%skill%]Leap[/color], [color=%skill%]Quick Step[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color],  [color=%skill%]Evasion[/color] by [color=%negative%]50%[/color].\n\n• The Action Point cost of [color=%skill%]Climb[/color], [color=%skill%]Footwork[/color], [color=%skill%]Strafing Run[/color], [color=%skill%]Into the Fray[/color], [color=%skill%]Great Lunge[/color] and [color=%skill%]Rotation[/color] is reduced by [color=%negative%]1[/color], [color=%skill%]Leap[/color] by [color=%negative%]3[/color] and [color=%skill%]Evasion[/color] by [color=%negative%]2[/color].\n\n• Picking this perk will also add [color=%perk%]Tactical Maneuvers[/color] to your perk tree.\n\n• When freeing yourself or allies gain a baseline [color=%positive%]99%[/color] chance to succeed in removing rooting effects, such as nets, vines, webs, and ensnarement by some beasts.\n\n• Reduces Fatigue cost of freeing yourself or allies by [color=%negative%]66%[/color] and AP cost by [color=%negative%]1[/color].\n"
-        es = ""
+        es = "\nMantente firme, pero prepárate para marcharte si hace falta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]50%[/color] el coste de Fatiga de [color=%skill%]Trepar[/color], [color=%skill%]Estocada[/color], [color=%skill%]Juego de pies[/color], [color=%skill%]Rotación[/color], [color=%skill%]Salto[/color], [color=%skill%]Paso rápido[/color], [color=%skill%]Disparo en carrera[/color], [color=%skill%]A la refriega[/color] y [color=%skill%]Evasión[/color].\n\n• El coste en Puntos de acción de [color=%skill%]Trepar[/color], [color=%skill%]Juego de pies[/color], [color=%skill%]Disparo en carrera[/color], [color=%skill%]A la refriega[/color], [color=%skill%]Gran estocada[/color] y [color=%skill%]Rotación[/color] se reduce en [color=%negative%]1[/color], el de [color=%skill%]Salto[/color] en [color=%negative%]3[/color] y el de [color=%skill%]Evasión[/color] en [color=%negative%]2[/color].\n\n• Elegir esta ventaja también añade [color=%perk%]Maniobras tácticas[/color] a tu árbol de ventajas.\n\n• Al liberarte a ti o a tus aliados, obtienes una probabilidad base del [color=%positive%]99%[/color] de eliminar efectos de inmovilización, como redes, enredaderas, telarañas y las trampas de algunas bestias.\n\n• Reduce en un [color=%negative%]66%[/color] el coste de Fatiga de liberarte a ti o a tus aliados, y en [color=%negative%]1[/color] el coste en PA.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFreedomOfMovement
     {
@@ -10351,12 +10237,11 @@ local pairs = [
         es = "\nUn mercenario hábil se mueve sin trabas, lleve la armadura que lleve.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]50%[/color] el coste de Fatiga de [color=%skill%]Trepar[/color], [color=%skill%]Estocada[/color], [color=%skill%]Juego de pies[/color], [color=%skill%]Rotación[/color], [color=%skill%]Salto[/color], [color=%skill%]Paso rápido[/color] y [color=%skill%]Evasión[/color].\n\n• El coste en Puntos de acción de [color=%skill%]Trepar[/color], [color=%skill%]Juego de pies[/color] y [color=%skill%]Rotación[/color] se reduce en [color=%positive%]1[/color], el de [color=%skill%]Salto[/color] en [color=%positive%]3[/color] y el de [color=%skill%]Evasión[/color] en [color=%positive%]2[/color].\n\n• Elegir esta ventaja también añade [color=%perk%]Maniobras tácticas[/color] y [color=%perk%]Paso rápido[/color] a tu árbol de ventajas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendGrappler
-    // antes: en="\nA time tested tradition of getting your opponent to the ground, disarmed and reeling!\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Grapple[/color] will no longer have a chance to hit malus. Any hit with [color=%skill%]Hand to Hand[/color] has a [color=%positive%]25%[/color] to apply [color=%status%]Grapple[/color].\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Choke[/color] skill when both hands are free.\n\n• [color=%status%]Choked[/color] enemies have their Fatigue Recovery reduced by [color=%negative%]15[/color].\n\n• Damage inflicted is determined by the difference in Fatigue between you and your target.\n\n• Hit chance determined by your target's Fatigue, [color=%negative%]0%[/color] if they are fresh and [color=%positive%]100%[/color] if they are exhausted.\n\n• Hit chance is increased by [color=%positive%]+10%[/color] if your target is [color=%status%]Dazed[/color] or [color=%status%]Parried[/color], [color=%positive%]+25%[/color] if they are [color=%status%]Stunned[/color] or [color=%status%]Netted[/color], and  [color=%positive%]+50%[/color] If they are [color=%status%]Grappled[/color] or [color=%status%]Sleeping[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nUna tradición probada por el tiempo: ¡llevar a tu oponente al suelo, desarmado y tambaleándose!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Agarre[/color] ya no tiene penalización a la probabilidad de impactar. Cualquier impacto con [color=%skill%]Mano a mano[/color] tiene un [color=%positive%]25%[/color] de probabilidad de aplicar [color=%status%]Agarre[/color].\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Estrangular[/color] cuando tienes ambas manos libres.\n\n• Los enemigos en estado [color=%status%]Estrangulado[/color] ven reducida su recuperación de Fatiga en [color=%positive%]15[/color].\n\n• El daño infligido depende de la diferencia de Fatiga entre tú y tu objetivo.\n\n• La probabilidad de impactar depende de la Fatiga del objetivo: [color=%negative%]0%[/color] si está fresco y [color=%positive%]100%[/color] si está exhausto.\n\n• La probabilidad de impactar aumenta en [color=%positive%]+10%[/color] si tu objetivo está [color=%status%]Atontado[/color] o [color=%status%]Contrarrestado[/color], en [color=%positive%]+25%[/color] si está [color=%status%]Aturdido[/color] o [color=%status%]Atrapado en red[/color], y en [color=%positive%]+50%[/color] si está [color=%status%]Agarrado[/color] o [color=%status%]Durmiendo[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendGrappler <- "\nA time tested practice of grabbing your opponent close and personal and toppling them to the ground.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Grapple[/color] will no longer have a chance to hit malus. Any hit with [color=%skill%]Hand to Hand[/color] has a [color=%positive%]25%[/color] to apply [color=%status%]Grapple[/color].\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Choke[/color] skill when both hands are free.\n\n• [color=%status%]Choked[/color] enemies have their Fatigue Recovery reduced by [color=%negative%]15[/color].\n\n• Damage inflicted is determined by the difference in Fatigue between you and your target.\n\n• Hit chance determined by your target's Fatigue, [color=%negative%]0%[/color] if they are fresh and [color=%positive%]100%[/color] if they are exhausted.\n\n• Hit chance is increased by [color=%positive%]+10%[/color] if your target is [color=%status%]Dazed[/color] or [color=%status%]Parried[/color], [color=%positive%]+25%[/color] if they are [color=%status%]Stunned[/color] or [color=%status%]Netted[/color], and  [color=%positive%]+50%[/color] If they are [color=%status%]Grappled[/color] or [color=%status%]Sleeping[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA time tested practice of grabbing your opponent close and personal and toppling them to the ground.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Grapple[/color] will no longer have a chance to hit malus. Any hit with [color=%skill%]Hand to Hand[/color] has a [color=%positive%]25%[/color] to apply [color=%status%]Grapple[/color].\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Choke[/color] skill when both hands are free.\n\n• [color=%status%]Choked[/color] enemies have their Fatigue Recovery reduced by [color=%negative%]15[/color].\n\n• Damage inflicted is determined by the difference in Fatigue between you and your target.\n\n• Hit chance determined by your target's Fatigue, [color=%negative%]0%[/color] if they are fresh and [color=%positive%]100%[/color] if they are exhausted.\n\n• Hit chance is increased by [color=%positive%]+10%[/color] if your target is [color=%status%]Dazed[/color] or [color=%status%]Parried[/color], [color=%positive%]+25%[/color] if they are [color=%status%]Stunned[/color] or [color=%status%]Netted[/color], and  [color=%positive%]+50%[/color] If they are [color=%status%]Grappled[/color] or [color=%status%]Sleeping[/color].\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nUna práctica probada por el tiempo: agarrar a tu oponente cuerpo a cuerpo y tirarlo al suelo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Agarre[/color] ya no tiene penalización a la probabilidad de impactar. Cualquier impacto con [color=%skill%]Mano a mano[/color] tiene un [color=%positive%]25%[/color] de probabilidad de aplicar [color=%status%]Agarre[/color].\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Estrangular[/color] cuando tienes ambas manos libres.\n\n• Los enemigos en estado [color=%status%]Estrangulado[/color] ven reducida su recuperación de Fatiga en [color=%negative%]15[/color].\n\n• El daño infligido depende de la diferencia de Fatiga entre tú y tu objetivo.\n\n• La probabilidad de impactar depende de la Fatiga del objetivo: [color=%negative%]0%[/color] si está fresco y [color=%positive%]100%[/color] si está exhausto.\n\n• La probabilidad de impactar aumenta en [color=%positive%]+10%[/color] si tu objetivo está [color=%status%]Atontado[/color] o [color=%status%]Contrarrestado[/color], en [color=%positive%]+25%[/color] si está [color=%status%]Aturdido[/color] o [color=%status%]Atrapado en red[/color], y en [color=%positive%]+50%[/color] si está [color=%status%]Agarrado[/color] o [color=%status%]Durmiendo[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendGrappler
     {
@@ -10366,12 +10251,11 @@ local pairs = [
         es = "\nUna tradición probada por el tiempo: ¡llevar a tu oponente al suelo, desarmado y tambaleándose!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Agarre[/color] ya no tiene penalización a la probabilidad de impactar. Cualquier impacto con [color=%skill%]Mano a mano[/color] tiene un [color=%positive%]25%[/color] de probabilidad de aplicar [color=%status%]Agarre[/color].\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Estrangular[/color] cuando tienes ambas manos libres.\n\n• Los enemigos en estado [color=%status%]Estrangulado[/color] ven reducida su recuperación de Fatiga en [color=%positive%]15[/color].\n\n• El daño infligido depende de la diferencia de Fatiga entre tú y tu objetivo.\n\n• La probabilidad de impactar depende de la Fatiga del objetivo: [color=%negative%]0%[/color] si está fresco y [color=%positive%]100%[/color] si está exhausto.\n\n• La probabilidad de impactar aumenta en [color=%positive%]+10%[/color] si tu objetivo está [color=%status%]Atontado[/color] o [color=%status%]Contrarrestado[/color], en [color=%positive%]+25%[/color] si está [color=%status%]Aturdido[/color] o [color=%status%]Atrapado en red[/color], y en [color=%positive%]+50%[/color] si está [color=%status%]Agarrado[/color] o [color=%status%]Durmiendo[/color].\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendGruesomeFeast
-    // antes: en="\nTaste of the forbidden flesh.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Gruesome Feast[/color] skill which allows you to devour a recently departed corpse to gain strength and restore your own Hitpoints by [color=%positive%]50[/color].\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]40[/color] Fatigue.\n" es="\nSaborea la carne prohibida.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Festín espantoso[/color], que te permite devorar un cadáver reciente para ganar fuerza y restaurar [color=%positive%]50[/color] de tus propios Puntos de vida.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendGruesomeFeast <- "\nA forbidden taste is always sweet.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Gruesome Feast[/color] skill which allows you to devour a recently departed corpse to gain strength and restore your own Hitpoints by [color=%positive%]50[/color].\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]40[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA forbidden taste is always sweet.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Gruesome Feast[/color] skill which allows you to devour a recently departed corpse to gain strength and restore your own Hitpoints by [color=%positive%]50[/color].\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]40[/color] Fatigue.\n"
-        es = ""
+        es = "\nEl sabor prohibido siempre es dulce.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Festín espantoso[/color], que te permite devorar un cadáver reciente para ganar fuerza y restaurar [color=%positive%]50[/color] de tus propios Puntos de vida.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendGruesomeFeast
     {
@@ -10381,10 +10265,9 @@ local pairs = [
         es = "\nSaborea la carne prohibida.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Festín espantoso[/color], que te permite devorar un cadáver reciente para ganar fuerza y restaurar [color=%positive%]50[/color] de tus propios Puntos de vida.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHairSplitter
-    // antes: en="\nYears of practice throwing things at apples above heads have granted a magnetic attraction to the cranium.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+30%[/color] chance to hit the head.\n" es="\nAños de práctica lanzando cosas a manzanas sobre cabezas te han dado una atracción magnética por el cráneo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+30%[/color] de probabilidad de impactar en la cabeza.\n"
     {
         en = "\nWho would have thought that hitting the head would feel better than hitting the damn apple?\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+30%[/color] chance to hit the head.\n"
-        es = ""
+        es = "\n¿Quién iba a decir que acertar en la cabeza sería más gratificante que acertarle a la maldita manzana?\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+30%[/color] de probabilidad de impactar en la cabeza.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHairSplitter
     {
@@ -10394,13 +10277,12 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendHammerTheGap
     {
         en = "\nOnward unto death! Die like a nail hammered into a coffin.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a stacking [color=%positive%]+5%[/color] to hit as long as you attack the same tile. The bonus is capped at [color=%positive%]10%[/color].\n\n• The bonus only works on attacks that are not AOE.\n"
-        es = ""
+        es = "\n¡Adelante hasta la muerte! Muere como un clavo hundido a martillazos en un ataúd.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]+5%[/color] acumulable a la probabilidad de impactar mientras ataques la misma casilla. La bonificación tiene un máximo del [color=%positive%]10%[/color].\n\n• La bonificación solo funciona con ataques que no son de área.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHeightenedReflexes
-    // antes: en="\nYour heightened senses leads your strikes to vitals.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%positive%]15%[/color] of your current Initiative will be translated into damage done.\n" es="\nTus sentidos agudizados dirigen tus golpes a los puntos vitales.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]15%[/color] de tu Iniciativa actual se convierte en daño infligido.\n"
     {
         en = "\nEveryone makes mistakes if you are quick enough.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%positive%]15%[/color] of your current Initiative will be translated into damage done. The bonus is an additive multiplier.\n"
-        es = ""
+        es = "\nTodos cometen errores si eres lo bastante rápido.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El [color=%positive%]15%[/color] de tu Iniciativa actual se convierte en daño infligido. La bonificación es un multiplicador aditivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHeightenedReflexes
     {
@@ -10420,12 +10302,11 @@ local pairs = [
         es = "\n'¡NO DEJEN QUE ROMPAN LA LÍNEA!'\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Mantener la línea[/color], que te permite ordenar a tus tropas que se mantengan firmes, lo que otorga [color=%positive%]+10[/color] de Defensa cuerpo a cuerpo y reduce el daño recibido en un [color=%positive%]10%[/color] a todos los aliados a cuatro casillas o menos durante un turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHolyFlame
-    // antes: en="\nThe old gods have allowed you to wield their light.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]Poisoned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Consecrated Wichts will lose [color=%status%]Battle Forged[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nLos viejos dioses te han permitido empuñar su luz.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]pruebas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Los Wichts consagrados pierden [color=%status%]Forjado en batalla[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendHolyFlame <- "\n'We are the flame and the darkness fears us!'\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]\ned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Consecrated Wichts will lose [color=%status%]Battle Forged[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\n'We are the flame and the darkness fears us!'\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Holy Flame[/color] skill.\n\n• When activated imbues a tile and its surrounding tiles with the Sanctified Ground effect for two turns.\n\n• Human allies within the area become [color=%status%]Sanctified[/color], gaining immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], [color=%status%]\ned[/color], and [color=%status%]Morale checks[/color] when taking damage.\n\n• Cultists and Undead become [color=%status%]Consecrated[/color], taking [color=%damage%]10[/color] to [color=%damage%]20[/color] damage each turn, and lose any immunity to [color=%status%]Injuries[/color], [color=%status%]Bleeding[/color], and [color=%status%]Poison[/color].\n\n• Consecrated Wichts will lose [color=%status%]Battle Forged[/color].\n\n• Additionally, Undead cannot resurrect in the area while the flame is active.\n\n• Costs [color=%negative%]7[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\n'¡Somos la llama y la oscuridad nos teme!'\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]pruebas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Los Wichts consagrados pierden [color=%status%]Forjado en batalla[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHolyFlame
     {
@@ -10435,10 +10316,9 @@ local pairs = [
         es = "\nLos viejos dioses te han permitido empuñar su luz.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Llama sagrada[/color].\n\n• Al activarla, imbuye una casilla y las casillas que la rodean con el efecto Suelo santificado durante dos turnos.\n\n• Los aliados humanos dentro del área reciben el estado [color=%status%]Santificado[/color] y obtienen inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color], al estado [color=%status%]Envenenado[/color] y a las [color=%status%]pruebas de moral[/color] al recibir daño.\n\n• Los cultistas y los no muertos reciben el estado [color=%status%]Consagrado[/color], sufren de [color=%damage%]10[/color] a [color=%damage%]20[/color] de daño cada turno y pierden cualquier inmunidad a las [color=%status%]Heridas[/color], al [color=%status%]Sangrado[/color] y al [color=%status%]Veneno[/color].\n\n• Los Wichts consagrados pierden [color=%status%]Forjado en batalla[/color].\n\n• Además, los no muertos no pueden resucitar en el área mientras la llama esté activa.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendImmovableObject
-    // antes: en="\nHeavy armor, a trusty shield and your heels dug into the ground and you can weather any storm.\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every 10 points of gear weight from all slots gain [color=%positive%]1[/color] Resolve and [color=%negative%]1%[/color] less damage ignoring armor.\n\n• If you have at least 50 gear weight any attack that would stun you will instead daze you.\n\n• If you have at least 80 gear weight and [color=%perk%]Steel Brow[/color] become immune to knockback and grab.\n" es="\nCon armadura pesada, un escudo de confianza y los talones clavados en el suelo, puedes capear cualquier tormenta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada 10 puntos de peso del equipo en todas las ranuras, obtienes [color=%positive%]1[/color] de Resolución y un [color=%positive%]1%[/color] menos de daño que ignora la armadura.\n\n• Si tienes al menos 50 de peso de equipo, cualquier ataque que fuera a aturdirte te atontará en su lugar.\n\n• Si tienes al menos 80 de peso de equipo y [color=%perk%]Cabeza dura[/color], te vuelves inmune a los empujones y los agarres.\n"
     {
         en = "\nA trusty shield and a set of heavy armor can help weather any storm.\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every 10 points of gear weight from all slots gain [color=%positive%]1[/color] Resolve and [color=%negative%]1%[/color] less damage ignoring armor.\n\n• If you have at least 50 gear weight any attack that would stun you will instead daze you.\n\n• If you have at least 80 gear weight and [color=%perk%]Steel Brow[/color] become immune to knockback and grab.\n"
-        es = ""
+        es = "\nUn escudo de confianza y una armadura pesada te ayudan a capear cualquier tormenta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada 10 puntos de peso del equipo en todas las ranuras, obtienes [color=%positive%]1[/color] de Resolución y un [color=%negative%]1%[/color] menos de daño que ignora la armadura.\n\n• Si tienes al menos 50 de peso de equipo, cualquier ataque que fuera a aturdirte te atontará en su lugar.\n\n• Si tienes al menos 80 de peso de equipo y [color=%perk%]Cabeza dura[/color], te vuelves inmune a los empujones y los agarres.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendImmovableObject
     {
@@ -10453,12 +10333,11 @@ local pairs = [
         es = "\nOrdena a tus aliados atacar a la vez, lo que mejora sus habilidades y su defensa.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]¡A cubierto![/color], que otorga [color=%positive%]+5[/color] de Habilidad a distancia, [color=%positive%]+5[/color] de Resolución y [color=%positive%]+10[/color] de Defensa a distancia a todos los aliados en un radio de cuatro casillas durante un turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInsectSwarm
-    // antes: en="\nUnleash a horde of insects on your enemy!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Insect Swarm[/color] skill which reduces the targets Melee Skill, Melee Defense, Ranged Skill, Ranged Defense and Initiative by [color=%negative%]50%[/color] for three turns.\n\n• Has a range of seven tiles\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\n¡Desata una horda de insectos sobre tu enemigo!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enjambre de insectos[/color], que reduce la Habilidad cuerpo a cuerpo, la Defensa cuerpo a cuerpo, la Habilidad a distancia, la Defensa a distancia y la Iniciativa del objetivo en un [color=%positive%]50%[/color] durante tres turnos.\n\n• Tiene un alcance de siete casillas\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendInsectSwarm <- "\nBring enough of your friends and no meal will be too big to chew on.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Insect Swarm[/color] skill which reduces the targets Melee Skill, Melee Defense, Ranged Skill, Ranged Defense and Initiative by [color=%negative%]50%[/color] for three turns.\n\n• Has a range of seven tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nBring enough of your friends and no meal will be too big to chew on.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Insect Swarm[/color] skill which reduces the targets Melee Skill, Melee Defense, Ranged Skill, Ranged Defense and Initiative by [color=%negative%]50%[/color] for three turns.\n\n• Has a range of seven tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nTrae a suficientes amigos y ningún bocado será demasiado grande para masticarlo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enjambre de insectos[/color], que reduce la Habilidad cuerpo a cuerpo, la Defensa cuerpo a cuerpo, la Habilidad a distancia, la Defensa a distancia y la Iniciativa del objetivo en un [color=%negative%]50%[/color] durante tres turnos.\n\n• Tiene un alcance de siete casillas.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInsects
     {
@@ -10468,12 +10347,11 @@ local pairs = [
         es = "\n¡Desata una horda de insectos sobre tu enemigo!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enjambre de insectos[/color], que reduce la Habilidad cuerpo a cuerpo, la Defensa cuerpo a cuerpo, la Habilidad a distancia, la Defensa a distancia y la Iniciativa del objetivo en un [color=%positive%]50%[/color] durante tres turnos.\n\n• Tiene un alcance de siete casillas\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInspire
-    // antes: en="\nPush your allies beyond their limits!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Inspire[/color] skill which allows you to target any ally within four tiles, and grant them [color=%positive%]4[/color] Action Points.\n\n• Costs [color=%negative%]8[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\n¡Lleva a tus aliados más allá de sus límites!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Inspirar[/color], que te permite elegir a cualquier aliado a cuatro casillas o menos y otorgarle [color=%positive%]4[/color] Puntos de acción.\n\n• Cuesta [color=%negative%]8[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendInspire <- "\n'Fight like your pay depends on it!'\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Inspire[/color] skill which allows you to target any ally within four tiles, and grant them [color=%positive%]4[/color] Action Points.\n\n• Costs [color=%negative%]8[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\n'Fight like your pay depends on it!'\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Inspire[/color] skill which allows you to target any ally within four tiles, and grant them [color=%positive%]4[/color] Action Points.\n\n• Costs [color=%negative%]8[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\n'¡Luchen como si su paga dependiera de ello!'\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Inspirar[/color], que te permite elegir a cualquier aliado a cuatro casillas o menos y otorgarle [color=%positive%]4[/color] Puntos de acción.\n\n• Cuesta [color=%negative%]8[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInspire
     {
@@ -10483,10 +10361,9 @@ local pairs = [
         es = "\n¡Lleva a tus aliados más allá de sus límites!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Inspirar[/color], que te permite elegir a cualquier aliado a cuatro casillas o menos y otorgarle [color=%positive%]4[/color] Puntos de acción.\n\n• Cuesta [color=%negative%]8[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInTheZone
-    // antes: en="\nUse your armor's blend of protection and mobility to punish your foes' mistakes!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking buff that boosts your Melee Skill and Melee Damage by [color=%positive%]0.5%[/color] up to a maximum of [color=%positive%]12.5%[/color].\n\n• You gain [color=%positive%]0.5%[/color] when you dodge a Melee attack and lose [color=%negative%]1%[/color] when you get hit by any attack.\n\n• When engaged in Melee, the Melee Damage bonus is doubled, up to a maximum of [color=%positive%]25%[/color].\n\n• If your Initiative is higher than twice your armor's weight (penalty to Maximum Fatigue), you start the battle with stacks equal to your armor's weight above 15.\n" es="\n¡Aprovecha la mezcla de protección y movilidad de tu armadura para castigar los errores de tus enemigos!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una mejora acumulable que aumenta tu Habilidad cuerpo a cuerpo y tu daño cuerpo a cuerpo en un [color=%positive%]0.5%[/color], hasta un máximo del [color=%positive%]12.5%[/color].\n\n• Ganas un [color=%positive%]0.5%[/color] cada vez que esquivas un ataque cuerpo a cuerpo y pierdes un [color=%negative%]1%[/color] cada vez que te alcanza cualquier ataque.\n\n• Mientras combatas cuerpo a cuerpo, la bonificación de daño cuerpo a cuerpo se duplica, hasta un máximo del [color=%positive%]25%[/color].\n\n• Si tu Iniciativa es mayor que el doble del peso de tu armadura (penalización a la Fatiga máxima), empiezas la batalla con tantas acumulaciones como puntos de peso tenga tu armadura por encima de 15.\n"
     {
         en = "\nAbsolute focus tolerates no distractions.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a stacking buff that boosts your Melee Skill and Melee Damage by [color=%positive%]0.5%[/color] up to a maximum of [color=%positive%]12.5%[/color].\n\n• You gain [color=%positive%]0.5%[/color] when you dodge a Melee attack and lose [color=%negative%]1%[/color] when you get hit by any attack.\n\n• When engaged in Melee, the Melee Damage bonus is doubled, up to a maximum of [color=%positive%]25%[/color].\n\n• If your Initiative is higher than twice your armor's weight (penalty to Maximum Fatigue), you start the battle with stacks equal to your armor's weight above 15.\n"
-        es = ""
+        es = "\nLa concentración absoluta no tolera distracciones.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una mejora acumulable que aumenta tu Habilidad cuerpo a cuerpo y tu daño cuerpo a cuerpo en un [color=%positive%]0.5%[/color], hasta un máximo del [color=%positive%]12.5%[/color].\n\n• Ganas un [color=%positive%]0.5%[/color] cada vez que esquivas un ataque cuerpo a cuerpo y pierdes un [color=%negative%]1%[/color] cada vez que te alcanza cualquier ataque.\n\n• Mientras combatas cuerpo a cuerpo, la bonificación de daño cuerpo a cuerpo se duplica, hasta un máximo del [color=%positive%]25%[/color].\n\n• Si tu Iniciativa es mayor que el doble del peso de tu armadura (penalización a la Fatiga máxima), empiezas la batalla con tantas acumulaciones como puntos de peso tenga tu armadura por encima de 15.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendInTheZone
     {
@@ -10494,10 +10371,9 @@ local pairs = [
         es = "\n¡Aprovecha la mezcla de protección y movilidad de tu armadura para castigar los errores de tus enemigos!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una mejora acumulable que aumenta tu Habilidad cuerpo a cuerpo y tu daño cuerpo a cuerpo en un [color=%positive%]0.5%[/color], hasta un máximo del [color=%positive%]12.5%[/color].\n\n• Ganas un [color=%positive%]0.5%[/color] cada vez que esquivas un ataque cuerpo a cuerpo y pierdes un [color=%negative%]1%[/color] cada vez que te alcanza cualquier ataque.\n\n• Mientras combatas cuerpo a cuerpo, la bonificación de daño cuerpo a cuerpo se duplica, hasta un máximo del [color=%positive%]25%[/color].\n\n• Si tu Iniciativa es mayor que el doble del peso de tu armadura (penalización a la Fatiga máxima), empiezas la batalla con tantas acumulaciones como puntos de peso tenga tu armadura por encima de 15.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendKeenEyesight
-    // antes: en="\nLearn how to use your superb eyesight to notice the smallest movements and predict your opponent's next attack, to hit distant targets and to avoid incoming projectiles.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a [color=%positive%]+3/+5[/color] bonus to Melee/Ranged Skill for each point of vision above 7.\n\n• Gain a [color=%positive%]+3/+4[/color] bonus to Melee/Ranged Defense for each point of vision above 7.\n\n• If your helmet reduces your vision score by at least 3/5 these bonuses are reduced by [color=%negative%]10%/20%[/color].\n\n• For the purposes of this perk, your current vision is calculated as if you had no helmet, only the above penalty applies.\n" es="\nAprende a usar tu vista excepcional para percibir los movimientos más leves y prever el siguiente ataque de tu oponente, alcanzar objetivos lejanos y esquivar los proyectiles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación de [color=%positive%]+3/+5[/color] a la Habilidad cuerpo a cuerpo/Habilidad a distancia por cada punto de visión por encima de 7.\n\n• Obtienes una bonificación de [color=%positive%]+3/+4[/color] a la Defensa cuerpo a cuerpo/Defensa a distancia por cada punto de visión por encima de 7.\n\n• Si tu yelmo reduce tu visión en al menos 3/5, estas bonificaciones se reducen un [color=%negative%]10%/20%[/color].\n\n• A efectos de esta ventaja, tu visión actual se calcula como si no llevaras yelmo; solo se aplica la penalización anterior.\n"
     {
         en = "\nThe more you see, the more you know.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a [color=%positive%]+3/+5[/color] bonus to Melee/Ranged Skill for each point of vision above 7.\n\n• Gain a [color=%positive%]+3/+4[/color] bonus to Melee/Ranged Defense for each point of vision above 7.\n\n• If your helmet reduces your vision score by at least 3/5 these bonuses are reduced by [color=%negative%]10%/20%[/color].\n\n• For the purposes of this perk, your current vision is calculated as if you had no helmet, only the above penalty applies.\n"
-        es = ""
+        es = "\nCuanto más ves, más sabes.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación de [color=%positive%]+3/+5[/color] a la Habilidad cuerpo a cuerpo/Habilidad a distancia por cada punto de visión por encima de 7.\n\n• Obtienes una bonificación de [color=%positive%]+3/+4[/color] a la Defensa cuerpo a cuerpo/Defensa a distancia por cada punto de visión por encima de 7.\n\n• Si tu yelmo reduce tu visión en al menos 3/5, estas bonificaciones se reducen un [color=%negative%]10%/20%[/color].\n\n• A efectos de esta ventaja, tu visión actual se calcula como si no llevaras yelmo; solo se aplica la penalización anterior.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendKeenEyesight
     {
@@ -10505,12 +10381,11 @@ local pairs = [
         es = "\nAprende a usar tu vista excepcional para percibir los movimientos más leves y prever el siguiente ataque de tu oponente, alcanzar objetivos lejanos y esquivar los proyectiles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una bonificación de [color=%positive%]+3/+5[/color] a la Habilidad cuerpo a cuerpo/Habilidad a distancia por cada punto de visión por encima de 7.\n\n• Obtienes una bonificación de [color=%positive%]+3/+4[/color] a la Defensa cuerpo a cuerpo/Defensa a distancia por cada punto de visión por encima de 7.\n\n• Si tu yelmo reduce tu visión en al menos 3/5, estas bonificaciones se reducen un [color=%negative%]10%/20%[/color].\n\n• A efectos de esta ventaja, tu visión actual se calcula como si no llevaras yelmo; solo se aplica la penalización anterior.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLacerate
-    // antes: en="\nLust for blood courses through your veins, each stroke rips and tears with a ferocity unmatched.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to with any weapon.\n\n• The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.\n\n• This effect stacks.\n" es="\nLa sed de sangre corre por tus venas; cada golpe desgarra y despedaza con una ferocidad sin igual.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Provoca un [color=%status%]Sangrado[/color] leve pero duradero en cualquier objetivo al que inflijas daño directo a los Puntos de vida con cualquier arma.\n\n• El [color=%status%]Sangrado[/color] inflige [color=%damage%]2[/color] de daño por turno y dura cinco turnos.\n\n• Este efecto es acumulable.\n"
     {
         // ::Const.Strings.PerkDescription.LegendLacerate <- "\nRip and tear, bite and scratch, with ferocity unmatched.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to any attack.\n\n• The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.\n\n• This effect stacks.\n";
         mode = "pattern"
         en = "\nRip and tear, bite and scratch, with ferocity unmatched.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Cause minor but long-lasting [color=%status%]Bleeding[/color] on any target you deal direct Hitpoints damage to any attack.\n\n• The [color=%status%]Bleed[/color] deals [color=%damage%]2[/color] damage per turn and lasts five turns.\n\n• This effect stacks.\n"
-        es = ""
+        es = "\nDesgarra y despedaza, muerde y araña, con una ferocidad sin igual.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Provoca un [color=%status%]Sangrado[/color] leve pero duradero en cualquier objetivo al que inflijas daño directo a los Puntos de vida con cualquier ataque.\n\n• El [color=%status%]Sangrado[/color] inflige [color=%damage%]2[/color] de daño por turno y dura cinco turnos.\n\n• Este efecto es acumulable.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLacerate
     {
@@ -10520,12 +10395,11 @@ local pairs = [
         es = "\nLa sed de sangre corre por tus venas; cada golpe desgarra y despedaza con una ferocidad sin igual.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Provoca un [color=%status%]Sangrado[/color] leve pero duradero en cualquier objetivo al que inflijas daño directo a los Puntos de vida con cualquier arma.\n\n• El [color=%status%]Sangrado[/color] inflige [color=%damage%]2[/color] de daño por turno y dura cinco turnos.\n\n• Este efecto es acumulable.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLastStand
-    // antes: en="\nWhen pushed to the brink, unleash unmatched resilience and determination.\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every [color=%negative%]2%[/color] of missing Hitpoints below [color=%negative%]66%[/color] total Hitpoints, gain [color=%positive%]1[/color] additional Melee and Ranged Defense.\n\n• When below [color=%negative%]33%[/color] total Hitpoints, this character becomes immune to the effects of fresh [color=%status%]Injuries[/color] and does not lose morale when losing Hitpoints.\n" es="\nCuando te llevan al límite, desatas una resistencia y una determinación sin igual.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada [color=%negative%]2%[/color] de Puntos de vida perdidos por debajo del [color=%negative%]66%[/color] del total de Puntos de vida, obtienes [color=%positive%]1[/color] de Defensa cuerpo a cuerpo y de Defensa a distancia adicional.\n\n• Por debajo del [color=%negative%]33%[/color] del total de Puntos de vida, este personaje se vuelve inmune a los efectos de las [color=%status%]Heridas[/color] recientes y no pierde moral al perder Puntos de vida.\n"
     {
         // ::Const.Strings.PerkDescription.LegendLastStand <- "\n'It's not gonna be me!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every [color=%negative%]2%[/color] of missing Hitpoints below [color=%negative%]66%[/color] total Hitpoints, gain [color=%positive%]1[/color] additional Melee and Ranged Defense.\n\n• When below [color=%negative%]33%[/color] total Hitpoints, this character becomes immune to the effects of fresh [color=%status%]Injuries[/color] and does not lose morale when losing Hitpoints.\n";
         mode = "pattern"
         en = "\n'It's not gonna be me!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• For every [color=%negative%]2%[/color] of missing Hitpoints below [color=%negative%]66%[/color] total Hitpoints, gain [color=%positive%]1[/color] additional Melee and Ranged Defense.\n\n• When below [color=%negative%]33%[/color] total Hitpoints, this character becomes immune to the effects of fresh [color=%status%]Injuries[/color] and does not lose morale when losing Hitpoints.\n"
-        es = ""
+        es = "\n'¡No voy a ser yo!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada [color=%negative%]2%[/color] de Puntos de vida perdidos por debajo del [color=%negative%]66%[/color] del total de Puntos de vida, obtienes [color=%positive%]1[/color] de Defensa cuerpo a cuerpo y de Defensa a distancia adicional.\n\n• Por debajo del [color=%negative%]33%[/color] del total de Puntos de vida, este personaje se vuelve inmune a los efectos de las [color=%status%]Heridas[/color] recientes y no pierde moral al perder Puntos de vida.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLastStand
     {
@@ -10535,12 +10409,11 @@ local pairs = [
         es = "\nCuando te llevan al límite, desatas una resistencia y una determinación sin igual.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Por cada [color=%negative%]2%[/color] de Puntos de vida perdidos por debajo del [color=%negative%]66%[/color] del total de Puntos de vida, obtienes [color=%positive%]1[/color] de Defensa cuerpo a cuerpo y de Defensa a distancia adicional.\n\n• Por debajo del [color=%negative%]33%[/color] del total de Puntos de vida, este personaje se vuelve inmune a los efectos de las [color=%status%]Heridas[/color] recientes y no pierde moral al perder Puntos de vida.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLeap
-    // antes: en="\nUse your athletic skill to leap high and far.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Leap[/color] skill which allows you to quickly cover two tiles distance.\n\n• Fatigue cost is increased by the weight of your armor.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nUsa tus dotes atléticas para saltar alto y lejos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Salto[/color], que te permite recorrer rápidamente una distancia de dos casillas.\n\n• El coste de Fatiga aumenta con el peso de tu armadura.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendLeap <- "\nA small leap for me... is a number of steps for you.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Leap[/color] skill which allows you to quickly cover two tiles distance.\n\n• Fatigue cost is increased by the weight of your armor.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA small leap for me... is a number of steps for you.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Leap[/color] skill which allows you to quickly cover two tiles distance.\n\n• Fatigue cost is increased by the weight of your armor.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nUn pequeño salto para mí... son unos cuantos pasos para ti.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Salto[/color], que te permite recorrer rápidamente una distancia de dos casillas.\n\n• El coste de Fatiga aumenta con el peso de tu armadura.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLeap
     {
@@ -10550,10 +10423,9 @@ local pairs = [
         es = "\nUsa tus dotes atléticas para saltar alto y lejos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Salto[/color], que te permite recorrer rápidamente una distancia de dos casillas.\n\n• El coste de Fatiga aumenta con el peso de tu armadura.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLevitate
-    // antes: en="\nLevitate a person above the ground, making movement across any terrain cost less.\n\n[color=%active%][u]Active:[/u][/color]\n• Movement across any terrain cost [color=%negative%]1[/color] AP and [color=%negative%]2[/color] Fatigue per tile.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nHaz levitar a una persona sobre el suelo, lo que abarata el movimiento por cualquier terreno.\n\n[color=%active%][u]Activo:[/u][/color]\n• Moverse por cualquier terreno cuesta [color=%positive%]1[/color] PA y [color=%positive%]2[/color] de Fatiga por casilla.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         en = "\nIt's a bird!.. it's a plane!.. it's me!\n\n[color=%active%][u]Active:[/u][/color]\n• Movement across any terrain cost [color=%negative%]1[/color] AP and [color=%negative%]2[/color] Fatigue per tile.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\n¡Es un pájaro!... ¡es un avión!... ¡soy yo!\n\n[color=%active%][u]Activo:[/u][/color]\n• Moverse por cualquier terreno cuesta [color=%negative%]1[/color] PA y [color=%negative%]2[/color] de Fatiga por casilla.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLevitate
     {
@@ -10561,10 +10433,9 @@ local pairs = [
         es = "\nHaz levitar a una persona sobre el suelo, lo que abarata el movimiento por cualquier terreno.\n\n[color=%active%][u]Activo:[/u][/color]\n• Moverse por cualquier terreno cuesta [color=%positive%]1[/color] PA y [color=%positive%]2[/color] de Fatiga por casilla.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLithe
-    // antes: en="\nMedium armor provides a sweet spot between movement and protection.\n\n[color=%passive%][u]Passive:[/u][/color]\n• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 25 and 35.\n\n• Outside this range, the bonus drops exponentially.\n\n• As your armor takes damage, the damage mitigation to Armor drops slowly to half its maximum value, but remains unchanged for Hitpoint damage mitigation.\n" es="\nLa armadura media ofrece el punto justo entre movilidad y protección.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todo el daño recibido en tu armadura y tus Puntos de vida se reduce en un [color=%positive%]30%[/color] cuando el peso combinado de la armadura de cabeza y de cuerpo está entre 25 y 35.\n\n• Fuera de ese rango, la bonificación cae de forma exponencial.\n\n• A medida que tu armadura recibe daño, la reducción del daño a la armadura baja poco a poco hasta la mitad de su valor máximo, pero la reducción del daño a los Puntos de vida no cambia.\n"
     {
         en = "\nNever put all your eggs in one basket.\n\n[color=%passive%][u]Passive:[/u][/color]\n• All incoming damage to your Armor and Hitpoints is reduced by [color=%negative%]30%[/color], when the combined weight of head and body armor is between 20 and 40.\n\n• Outside this range, the bonus drops exponentially.\n\n• As your armor takes damage, the damage mitigation to Armor drops slowly to half its maximum value, but remains unchanged for Hitpoint damage mitigation.\n"
-        es = ""
+        es = "\nNunca pongas todos los huevos en la misma cesta.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todo el daño recibido en tu armadura y tus Puntos de vida se reduce en un [color=%negative%]30%[/color] cuando el peso combinado de la armadura de cabeza y de cuerpo está entre 20 y 40.\n\n• Fuera de ese rango, la bonificación cae de forma exponencial.\n\n• A medida que tu armadura recibe daño, la reducción del daño a la armadura baja poco a poco hasta la mitad de su valor máximo, pero la reducción del daño a los Puntos de vida no cambia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLithe
     {
@@ -10572,10 +10443,9 @@ local pairs = [
         es = "\nLa armadura media ofrece el punto justo entre movilidad y protección.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todo el daño recibido en tu armadura y tus Puntos de vida se reduce en un [color=%positive%]30%[/color] cuando el peso combinado de la armadura de cabeza y de cuerpo está entre 25 y 35.\n\n• Fuera de ese rango, la bonificación cae de forma exponencial.\n\n• A medida que tu armadura recibe daño, la reducción del daño a la armadura baja poco a poco hasta la mitad de su valor máximo, pero la reducción del daño a los Puntos de vida no cambia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLionheart
-    // antes: en="\nA lion's heart beats with unyielding strength, facing every challenge with with fearless resolve!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases your resolve by [color=%positive%]10%[/color].\n\n• Being surrounded by enemies no longer affects your morale.\n" es="\n¡Un corazón de león late con una fuerza inquebrantable y afronta cada desafío con una determinación intrépida!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta tu Resolución un [color=%positive%]10%[/color].\n\n• Que te rodeen los enemigos ya no afecta a tu moral.\n"
     {
         en = "\nBetter to face your fears head on than to keep looking over your shoulder.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]10%[/color] Resolve.\n\n• Being surrounded by enemies no longer affects your morale.\n"
-        es = ""
+        es = "\nMás vale afrontar tus miedos de cara que vivir mirando por encima del hombro.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]10%[/color] de Resolución.\n\n• Que te rodeen los enemigos ya no afecta a tu moral.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLionheart
     {
@@ -10583,12 +10453,11 @@ local pairs = [
         es = "\n¡Un corazón de león late con una fuerza inquebrantable y afronta cada desafío con una determinación intrépida!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta tu Resolución un [color=%positive%]10%[/color].\n\n• Que te rodeen los enemigos ya no afecta a tu moral.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLurker
-    // antes: en="\n'I work better alone.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• When neither ally nor enemy is within 2 tiles, gain [color=%positive%]+30%[/color] Ranged Defense, [color=%positive%]+20[/color] Initiative, and [color=%positive%]+3[/color] Action Points.\n\n• If you are under the effects of [color=%status%]Hidden[/color], gain [color=%positive%]+10[/color] Fatigue recovery per turn and [color=%positive%]+20%[/color] Ranged Skill.\n\n• If you are within a smoke cloud, gain [color=%positive%]+2[/color] maximum Action Points.\n" es="\n'Trabajo mejor por mi cuenta.'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando no hay ningún aliado ni enemigo en un radio de 2 casillas, obtienes [color=%positive%]+30%[/color] de Defensa a distancia, [color=%positive%]+20[/color] de Iniciativa y [color=%positive%]+3[/color] Puntos de acción.\n\n• Si estás bajo los efectos de [color=%status%]Oculto[/color], obtienes [color=%positive%]+10[/color] de recuperación de Fatiga por turno y [color=%positive%]+20%[/color] de Habilidad a distancia.\n\n• Si estás dentro de una nube de humo, obtienes [color=%positive%]+2[/color] Puntos de acción máximos.\n"
     {
         // ::Const.Strings.PerkDescription.LegendLurker <- "\nDarkness shields as much as it threatens.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When neither ally nor enemy is within 2 tiles, gain [color=%positive%]+30%[/color] Ranged Defense, [color=%positive%]+20[/color] Initiative, and [color=%positive%]+3[/color] Action Points.\n\n• If you are under the effects of [color=%status%]Hidden[/color], gain [color=%positive%]+10[/color] Fatigue recovery per turn and [color=%positive%]+20%[/color] Ranged Skill.\n\n• If you are within a smoke cloud, gain [color=%positive%]+2[/color] maximum Action Points.\n";
         mode = "pattern"
         en = "\nDarkness shields as much as it threatens.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When neither ally nor enemy is within 2 tiles, gain [color=%positive%]+30%[/color] Ranged Defense, [color=%positive%]+20[/color] Initiative, and [color=%positive%]+3[/color] Action Points.\n\n• If you are under the effects of [color=%status%]Hidden[/color], gain [color=%positive%]+10[/color] Fatigue recovery per turn and [color=%positive%]+20%[/color] Ranged Skill.\n\n• If you are within a smoke cloud, gain [color=%positive%]+2[/color] maximum Action Points.\n"
-        es = ""
+        es = "\nLa oscuridad protege tanto como amenaza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando no hay ningún aliado ni enemigo en un radio de 2 casillas, obtienes [color=%positive%]+30%[/color] de Defensa a distancia, [color=%positive%]+20[/color] de Iniciativa y [color=%positive%]+3[/color] Puntos de acción.\n\n• Si estás bajo los efectos de [color=%status%]Oculto[/color], obtienes [color=%positive%]+10[/color] de recuperación de Fatiga por turno y [color=%positive%]+20%[/color] de Habilidad a distancia.\n\n• Si estás dentro de una nube de humo, obtienes [color=%positive%]+2[/color] Puntos de acción máximos.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLurker
     {
@@ -10602,22 +10471,21 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendMagicMissile <- "\nThe mind is a weapon. Make sure you are armed.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Magic Missile[/color] skill which fires a bolt of solid force at a target up to [color=%positive%]5[/color] tiles away, with [color=%positive%]+20%[/color] chance to hit.\n\n• Inflicts [color=%damage%]15[/color] - [color=%damage%]35[/color] damage, increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]100[/color]. Chance to hit is based on Ranged Skill.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe mind is a weapon. Make sure you are armed.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Magic Missile[/color] skill which fires a bolt of solid force at a target up to [color=%positive%]5[/color] tiles away, with [color=%positive%]+20%[/color] chance to hit.\n\n• Inflicts [color=%damage%]15[/color] - [color=%damage%]35[/color] damage, increased by [color=%positive%]1[/color] for every point of Initiative above [color=%positive%]100[/color]. Chance to hit is based on Ranged Skill.\n\n• Requires a magic staff, and cannot be used while engaged in melee.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nLa mente es un arma. Asegúrate de ir armado.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Proyectil mágico[/color], que dispara un haz de fuerza sólida contra un objetivo a hasta [color=%positive%]5[/color] casillas de distancia, con [color=%positive%]+20%[/color] de probabilidad de impactar.\n\n• Inflige [color=%damage%]15[/color] - [color=%damage%]35[/color] de daño, aumentado en [color=%positive%]1[/color] por cada punto de Iniciativa por encima de [color=%positive%]100[/color]. La probabilidad de impactar se basa en la Habilidad a distancia.\n\n• Requiere un bastón mágico y no se puede usar en combate cuerpo a cuerpo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMagicMissileFocus
     {
         // ::Const.Strings.PerkDescription.LegendMagicMissileFocus <- "\nHone your mind the same way you'd sharpen a trusted weapon.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color].\n\n• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].\n";
         mode = "pattern"
         en = "\nHone your mind the same way you'd sharpen a trusted weapon.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color].\n\n• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].\n"
-        es = ""
+        es = "\nAfila tu mente igual que afilarías un arma de confianza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en [color=%negative%]1[/color] el coste en Puntos de acción de [color=%skill%]Proyectil mágico[/color].\n\n• [color=%skill%]Proyectil mágico[/color] reduce en un [color=%positive%]25%[/color] adicional el daño mitigado por el bloqueo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendManipulative
-    // antes: en="\nWith a trick of the light, captivate your target in such a way that they can't help but approach you.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Entice[/color] skill which pulls your target one tile towards you with a [color=%positive%]100%[/color] chance to [color=%status%]Stagger[/color] on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of nine tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]10[/color] Fatigue.\n" es="\nCon un juego de luces, cautiva a tu objetivo de tal manera que no pueda evitar acercarse a ti.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tentar[/color], que atrae a tu objetivo una casilla hacia ti con un [color=%positive%]100%[/color] de probabilidad de dejarlo [color=%status%]Tambaleante[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de nueve casillas.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendManipulative <- "\nShow an ankle, flash some teeth to entice your enemies or show something so repulsive that your enemy cannot help, but be revolted.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Entice[/color] skill which pulls your target one tile towards you with a [color=%positive%]100%[/color] chance to [color=%status%]Stagger[/color] on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of nine tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]10[/color] Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Revolt[/color] skill which knocks the target back a tile and inflicts [color=%positive%]10[/color] Fatigue.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nShow an ankle, flash some teeth to entice your enemies or show something so repulsive that your enemy cannot help, but be revolted.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Entice[/color] skill which pulls your target one tile towards you with a [color=%positive%]100%[/color] chance to [color=%status%]Stagger[/color] on hit.\n\n• Chance to hit is based on Ranged Skill and has a range of nine tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]10[/color] Fatigue.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Revolt[/color] skill which knocks the target back a tile and inflicts [color=%positive%]10[/color] Fatigue.\n\n• Chance to hit is based on Ranged Skill and has a range of six tiles.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nEnseña un tobillo o una sonrisa para tentar a tus enemigos, o muéstrales algo tan repulsivo que no puedan evitar sentir repugnancia.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tentar[/color], que atrae a tu objetivo una casilla hacia ti con un [color=%positive%]100%[/color] de probabilidad de dejarlo [color=%status%]Tambaleante[/color] al impactar.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de nueve casillas.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]10[/color] de Fatiga.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Repugnar[/color], que hace retroceder al objetivo una casilla y le inflige [color=%positive%]10[/color] de Fatiga.\n\n• La probabilidad de impactar se basa en la Habilidad a distancia y tiene un alcance de seis casillas.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendEntice
     {
@@ -10631,22 +10499,21 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendMasteryMagicMissile <- "\nPlaying one note enough times is what makes one a master.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color] and its Fatigue cost by [color=%negative%]6[/color].\n\n• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].\n";
         mode = "pattern"
         en = "\nPlaying one note enough times is what makes one a master.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Action Point cost of [color=%skill%]Magic Missile[/color] by [color=%negative%]1[/color] and its Fatigue cost by [color=%negative%]6[/color].\n\n• [color=%skill%]Magic Missile[/color] reduces the damage mitigated from block by an additional [color=%positive%]25%[/color].\n"
-        es = ""
+        es = "\nTocar la misma nota las veces suficientes es lo que te convierte en maestro.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en [color=%negative%]1[/color] el coste en Puntos de acción de [color=%skill%]Proyectil mágico[/color] y en [color=%negative%]6[/color] su coste de Fatiga.\n\n• [color=%skill%]Proyectil mágico[/color] reduce en un [color=%positive%]25%[/color] adicional el daño mitigado por el bloqueo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasteryMagicStaff
     {
         // ::Const.Strings.PerkDescription.LegendMasteryMagicStaff <- "\nIt's good to have something to lean on while focusing. Especially when that thing is a catalyst.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Build up [color=%negative%]25%[/color] less Fatigue when using spells and reduce their AP cost by [color=%negative%]1[/color].\n\n• Increases their maximum range by [color=%positive%]1[/color].\n\n• Works with [color=%skill%]Chain Lightning[/color], [color=%skill%]Draining Touch[/color], [color=%skill%]Firefield[/color], [color=%skill%]Insect Swarm[/color], [color=%skill%]Levitate[/color], [color=%skill%]Magic Missile[/color], [color=%skill%]Miasma[/color], [color=%skill%]Paralyze[/color], [color=%skill%]Root[/color], [color=%skill%]Rust[/color], [color=%skill%]Scry[/color], [color=%skill%]Slumber[/color], [color=%skill%]Stupefy[/color], [color=%skill%]Summon Storm[/color], [color=%skill%]Terrifying Visage[/color] and [color=%skill%]Wither[/color].\n";
         mode = "pattern"
         en = "\nIt's good to have something to lean on while focusing. Especially when that thing is a catalyst.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Build up [color=%negative%]25%[/color] less Fatigue when using spells and reduce their AP cost by [color=%negative%]1[/color].\n\n• Increases their maximum range by [color=%positive%]1[/color].\n\n• Works with [color=%skill%]Chain Lightning[/color], [color=%skill%]Draining Touch[/color], [color=%skill%]Firefield[/color], [color=%skill%]Insect Swarm[/color], [color=%skill%]Levitate[/color], [color=%skill%]Magic Missile[/color], [color=%skill%]Miasma[/color], [color=%skill%]Paralyze[/color], [color=%skill%]Root[/color], [color=%skill%]Rust[/color], [color=%skill%]Scry[/color], [color=%skill%]Slumber[/color], [color=%skill%]Stupefy[/color], [color=%skill%]Summon Storm[/color], [color=%skill%]Terrifying Visage[/color] and [color=%skill%]Wither[/color].\n"
-        es = ""
+        es = "\nViene bien tener algo en lo que apoyarse mientras te concentras. Sobre todo si ese algo es un catalizador.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Acumulas un [color=%negative%]25%[/color] menos de Fatiga al usar hechizos y su coste en PA se reduce en [color=%negative%]1[/color].\n\n• Aumenta en [color=%positive%]1[/color] su alcance máximo.\n\n• Funciona con [color=%skill%]Rayo en cadena[/color], [color=%skill%]Toque drenante[/color], [color=%skill%]Campo de fuego[/color], [color=%skill%]Enjambre de insectos[/color], [color=%skill%]Levitar[/color], [color=%skill%]Proyectil mágico[/color], [color=%skill%]Miasma[/color], [color=%skill%]Paralizar[/color], [color=%skill%]Enraizar[/color], [color=%skill%]Oxidar[/color], [color=%skill%]Escrutar[/color], [color=%skill%]Sopor[/color], [color=%skill%]Pasmar[/color], [color=%skill%]Invocar tormenta[/color], [color=%skill%]Rostro aterrador[/color] y [color=%skill%]Marchitar[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasteryMusic
-    // antes: en="\nProperly tuned with the endurance to play it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Revolt[/color] and [color=%skill%]Entice[/color] build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color]. Additionally [color=%skill%]Revolt[/color] will no longer have a penalty to hit chance when used in melee.\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n" es="\nBien afinado y con el aguante para tocarlo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Acumulas un [color=%positive%]25%[/color] menos de Fatiga al usar canciones y su coste en PA se reduce en [color=%positive%]1[/color].\n\n• [color=%skill%]Repugnar[/color] y [color=%skill%]Tentar[/color] acumulan un [color=%positive%]25%[/color] menos de Fatiga al usar canciones y su coste en PA se reduce en [color=%positive%]1[/color]. Además, [color=%skill%]Repugnar[/color] ya no tiene penalización a la probabilidad de impactar cuando se usa cuerpo a cuerpo.\n\n• Aumenta los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color] en [color=%positive%]3[/color] Puntos de vida y [color=%positive%]2[/color] de Fatiga, respectivamente.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMasteryMusic <- "\nLife seems to go on without effort when you're filled with music.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Revolt[/color] and [color=%skill%]Entice[/color] build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color]. Additionally [color=%skill%]Revolt[/color] will no longer have a penalty to hit chance when used in melee.\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n";
         mode = "pattern"
         en = "\nLife seems to go on without effort when you're filled with music.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Revolt[/color] and [color=%skill%]Entice[/color] build up [color=%negative%]25%[/color] less Fatigue when using songs and reduce their AP cost by [color=%negative%]1[/color]. Additionally [color=%skill%]Revolt[/color] will no longer have a penalty to hit chance when used in melee.\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n"
-        es = ""
+        es = "\nLa vida parece fluir sin esfuerzo cuando la música te llena.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Acumulas un [color=%negative%]25%[/color] menos de Fatiga al usar canciones y su coste en PA se reduce en [color=%negative%]1[/color].\n\n• [color=%skill%]Repugnar[/color] y [color=%skill%]Tentar[/color] acumulan un [color=%negative%]25%[/color] menos de Fatiga al usar canciones y su coste en PA se reduce en [color=%negative%]1[/color]. Además, [color=%skill%]Repugnar[/color] ya no tiene penalización a la probabilidad de impactar cuando se usa cuerpo a cuerpo.\n\n• Aumenta los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color] en [color=%positive%]3[/color] Puntos de vida y [color=%positive%]2[/color] de Fatiga, respectivamente.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasteryMusic
     {
@@ -10660,15 +10527,14 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendMasteryNets <- "\nIt's always good to have a safety net.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce Fatigue cost of [color=%skill%]Throw Net[/color] by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].\n\n• Grants[color=%positive%]+10[/color] Melee Defense while holding a net.\n\n• Can now double grip with a net in your offhand and unlocks Hand to Hand abilities that might be locked from holding a net in offhand.\n";
         mode = "pattern"
         en = "\nIt's always good to have a safety net.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce Fatigue cost of [color=%skill%]Throw Net[/color] by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].\n\n• Grants[color=%positive%]+10[/color] Melee Defense while holding a net.\n\n• Can now double grip with a net in your offhand and unlocks Hand to Hand abilities that might be locked from holding a net in offhand.\n"
-        es = ""
+        es = "\nSiempre viene bien tener una red de seguridad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]25%[/color] el coste de Fatiga de [color=%skill%]Lanzar red[/color] y en [color=%negative%]1[/color] su coste en PA.\n\n• Otorga [color=%positive%]+10[/color] de Defensa cuerpo a cuerpo mientras sostienes una red.\n\n• Ahora puedes usar el doble agarre con una red en la mano secundaria, y se desbloquean las habilidades de Mano a mano que llevar una red en la mano secundaria podría bloquear.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasteryShields
-    // antes: en="\nLearn to keep your shield up.\n\n[color=%passive%][u]Passive:[/u][/color]\n• The first two times you end a turn without [color=%skill%]Shieldwall[/color] activated, gain [color=%skill%]Shieldwall[/color].\n\n• Gain [color=%positive%]10%[/color] damage reduction while using a shield.\n" es="\nAprende a mantener el escudo en alto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las dos primeras veces que termines un turno sin [color=%skill%]Muro de escudos[/color] activado, obtienes [color=%skill%]Muro de escudos[/color].\n\n• Obtienes un [color=%positive%]10%[/color] de reducción de daño al usar un escudo.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMasteryShields <- "\nA shield is only as strong as the man behind it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• The first two times you end a turn without [color=%skill%]Shieldwall[/color] activated, gain [color=%skill%]Shieldwall[/color].\n\n• Gain [color=%positive%]10%[/color] damage reduction while using a shield.\n";
         mode = "pattern"
         en = "\nA shield is only as strong as the man behind it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• The first two times you end a turn without [color=%skill%]Shieldwall[/color] activated, gain [color=%skill%]Shieldwall[/color].\n\n• Gain [color=%positive%]10%[/color] damage reduction while using a shield.\n"
-        es = ""
+        es = "\nUn escudo solo es tan fuerte como el hombre que lo sostiene.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las dos primeras veces que termines un turno sin [color=%skill%]Muro de escudos[/color] activado, obtienes [color=%skill%]Muro de escudos[/color].\n\n• Obtienes un [color=%positive%]10%[/color] de reducción de daño al usar un escudo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistShieldSkill
     {
@@ -10678,12 +10544,11 @@ local pairs = [
         es = "\nAprende a mantener el escudo en alto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las dos primeras veces que termines un turno sin [color=%skill%]Muro de escudos[/color] activado, obtienes [color=%skill%]Muro de escudos[/color].\n\n• Obtienes un [color=%positive%]10%[/color] de reducción de daño al usar un escudo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasterySlings
-    // antes: en="\nMaster the difficult angles and timings of slinging rocks from afar.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Sling skills is reduced by [color=%negative%]25%[/color].\n\n• Accuracy with slings and slingshots is increased by [color=%positive%]+10%[/color], accuracy with Staff Slings is increased by [color=%positive%]+5%[/color] and maximum firing range with slings and slingshots is increased by [color=%positive%]+1[/color].\n\n• When using One Handed slings, waiting during your turn or using [color=%skill%]Wind Up[/color] will add the [color=%skill%]Prepare Bullet[/color] effect, which will increase damage by [color=%positive%]10%[/color] of your Initiative and the Range of attacks by [color=%positive%]+1[/color]\n\n• Additionally allows you to launch bombs and flasks with a Staff Sling.\n" es="\nDomina los difíciles ángulos y tiempos de lanzar piedras desde lejos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste de Fatiga de las habilidades de Honda se reduce en un [color=%negative%]25%[/color].\n\n• La precisión con hondas y tirachinas aumenta en [color=%positive%]+10%[/color], la precisión con Fustíbalos aumenta en [color=%positive%]+5%[/color] y el alcance máximo de disparo con hondas y tirachinas aumenta en [color=%positive%]+1[/color].\n\n• Al usar hondas a una mano, esperar durante tu turno o usar [color=%skill%]Tomar impulso[/color] añade el efecto [color=%skill%]Preparar disparo[/color], que aumenta el daño en un [color=%positive%]10%[/color] de tu Iniciativa y el alcance de los ataques en [color=%positive%]+1[/color]\n\n• Además, permite lanzar bombas y frascos con un Fustíbalo.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMasterySlings <- "\nLet him who is skilled cast the first stone.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Sling skills is reduced by [color=%negative%]25%[/color].\n\n• Accuracy with slings and slingshots is increased by [color=%positive%]+10%[/color], accuracy with Staff Slings is increased by [color=%positive%]+5%[/color] and view range and maximum firing range with slings and slingshots is increased by [color=%positive%]+1[/color].\n\n• When using One Handed slings, waiting during your turn or using [color=%skill%]Wind Up[/color] will add the [color=%skill%]Prepare Bullet[/color] effect, which will increase damage by [color=%positive%]10%[/color] of your Initiative and the Range of attacks by [color=%positive%]+1[/color]\n\n• [color=%skill%]Sling Stone[/color] ignores an additional [color=%positive%]25%[/color] of Block value.\n\n• Additionally allows you to launch bombs and flasks with a Staff Sling.\n";
         mode = "pattern"
         en = "\nLet him who is skilled cast the first stone.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Sling skills is reduced by [color=%negative%]25%[/color].\n\n• Accuracy with slings and slingshots is increased by [color=%positive%]+10%[/color], accuracy with Staff Slings is increased by [color=%positive%]+5%[/color] and view range and maximum firing range with slings and slingshots is increased by [color=%positive%]+1[/color].\n\n• When using One Handed slings, waiting during your turn or using [color=%skill%]Wind Up[/color] will add the [color=%skill%]Prepare Bullet[/color] effect, which will increase damage by [color=%positive%]10%[/color] of your Initiative and the Range of attacks by [color=%positive%]+1[/color]\n\n• [color=%skill%]Sling Stone[/color] ignores an additional [color=%positive%]25%[/color] of Block value.\n\n• Additionally allows you to launch bombs and flasks with a Staff Sling.\n"
-        es = ""
+        es = "\nEl que sea diestro, que tire la primera piedra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste de Fatiga de las habilidades de Honda se reduce en un [color=%negative%]25%[/color].\n\n• La precisión con hondas y tirachinas aumenta en [color=%positive%]+10%[/color], la precisión con Fustíbalos aumenta en [color=%positive%]+5%[/color] y el alcance de visión y el alcance máximo de disparo con hondas y tirachinas aumentan en [color=%positive%]+1[/color].\n\n• Al usar hondas a una mano, esperar durante tu turno o usar [color=%skill%]Tomar impulso[/color] añade el efecto [color=%skill%]Preparar disparo[/color], que aumenta el daño en un [color=%positive%]10%[/color] de tu Iniciativa y el alcance de los ataques en [color=%positive%]+1[/color]\n\n• [color=%skill%]Lanzar piedra[/color] ignora un [color=%positive%]25%[/color] adicional del valor de Bloqueo.\n\n• Además, permite lanzar bombas y frascos con un Fustíbalo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasterySlings
     {
@@ -10693,12 +10558,11 @@ local pairs = [
         es = "\nDomina los difíciles ángulos y tiempos de lanzar piedras desde lejos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste de Fatiga de las habilidades de Honda se reduce en un [color=%negative%]25%[/color].\n\n• La precisión con hondas y tirachinas aumenta en [color=%positive%]+10%[/color], la precisión con Fustíbalos aumenta en [color=%positive%]+5%[/color] y el alcance máximo de disparo con hondas y tirachinas aumenta en [color=%positive%]+1[/color].\n\n• Al usar hondas a una mano, esperar durante tu turno o usar [color=%skill%]Tomar impulso[/color] añade el efecto [color=%skill%]Preparar disparo[/color], que aumenta el daño en un [color=%positive%]10%[/color] de tu Iniciativa y el alcance de los ataques en [color=%positive%]+1[/color]\n\n• Además, permite lanzar bombas y frascos con un Fustíbalo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMasteryUnarmed
-    // antes: en="\nMaster the martial arts of unarmed combat.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Fatigue costs of [color=%skill%]Hand to Hand[/color], [color=%skill%]Kick[/color], [color=%skill%]Grapple[/color], [color=%skill%]Choke[/color], and [color=%skill%]Tackle[/color] by [color=%negative%]25%[/color].\n\n• Increases Fatigue inflicted for [color=%skill%]Hand to Hand[/color] by [color=%positive%]5[/color] and reduce AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Kick[/color] has [color=%status%]Daze[/color] chance increased to [color=%positive%]50%[/color] and hit chance increased by [color=%positive%]15%[/color].\n\n• [color=%skill%]Grapple[/color] now has a [color=%positive%]100%[/color] chance to be disarm on hit and hit chance is increased by [color=%positive%]+10%[/color].\n\n• [color=%skill%]Tackle[/color] gains [color=%positive%]+10%[/color] chance to hit.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Tackle[/color] skill which on a hit knocks over your opponent.\n\n• [color=%status%]Knocked Over[/color] enemies have their Melee Defense reduced by [color=%negative%]-50%[/color], their Initiative reduced by [color=%negative%]-70%[/color], and increases damage they take by [color=%positive%]25%[/color].\n\n• Hit chance determined by how Fatigued the target is.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nDomina las artes marciales del combate sin armas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]25%[/color] el coste de Fatiga de [color=%skill%]Mano a mano[/color], [color=%skill%]Patada[/color], [color=%skill%]Agarre[/color], [color=%skill%]Estrangular[/color] y [color=%skill%]Placaje[/color].\n\n• Aumenta en [color=%positive%]5[/color] la Fatiga infligida por [color=%skill%]Mano a mano[/color] y reduce su coste en PA en [color=%positive%]1[/color].\n\n• [color=%skill%]Patada[/color] aumenta al [color=%positive%]50%[/color] su probabilidad de [color=%status%]Atontar[/color] y en un [color=%positive%]15%[/color] su probabilidad de impactar.\n\n• [color=%skill%]Agarre[/color] tiene ahora un [color=%positive%]100%[/color] de probabilidad de desarmar al impactar, y su probabilidad de impactar aumenta en [color=%positive%]+10%[/color].\n\n• [color=%skill%]Placaje[/color] obtiene [color=%positive%]+10%[/color] a la probabilidad de impactar.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Placaje[/color], que al impactar derriba a tu oponente.\n\n• Los enemigos en estado [color=%status%]Derribado[/color] ven reducida su Defensa cuerpo a cuerpo en [color=%positive%]-50%[/color] y su Iniciativa en [color=%positive%]-70%[/color], y reciben un [color=%positive%]25%[/color] más de daño.\n\n• La probabilidad de impactar depende de lo fatigado que esté el objetivo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMasteryUnarmed <- "\nSome train with a weapon, others become one themselves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Fatigue costs of [color=%skill%]Hand to Hand[/color], [color=%skill%]Kick[/color], [color=%skill%]Grapple[/color], [color=%skill%]Choke[/color], and [color=%skill%]Tackle[/color] by [color=%negative%]25%[/color].\n\n• Increases Fatigue inflicted for [color=%skill%]Hand to Hand[/color] by [color=%positive%]5[/color] and reduce AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Kick[/color] has [color=%status%]Daze[/color] chance increased to [color=%positive%]50%[/color] and hit chance increased by [color=%positive%]15%[/color].\n\n• [color=%skill%]Grapple[/color] now has a [color=%positive%]100%[/color] chance to be disarm on hit and hit chance is increased by [color=%positive%]+10%[/color].\n\n• [color=%skill%]Tackle[/color] gains [color=%positive%]+10%[/color] chance to hit.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Tackle[/color] skill which on a hit knocks over your opponent.\n\n• [color=%status%]Knocked Over[/color] enemies have their Melee Defense reduced by [color=%negative%]-50%[/color], their Initiative reduced by [color=%negative%]-70%[/color], and increases damage they take by [color=%positive%]25%[/color].\n\n• Hit chance determined by how Fatigued the target is.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nSome train with a weapon, others become one themselves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the Fatigue costs of [color=%skill%]Hand to Hand[/color], [color=%skill%]Kick[/color], [color=%skill%]Grapple[/color], [color=%skill%]Choke[/color], and [color=%skill%]Tackle[/color] by [color=%negative%]25%[/color].\n\n• Increases Fatigue inflicted for [color=%skill%]Hand to Hand[/color] by [color=%positive%]5[/color] and reduce AP cost by [color=%negative%]1[/color].\n\n• [color=%skill%]Kick[/color] has [color=%status%]Daze[/color] chance increased to [color=%positive%]50%[/color] and hit chance increased by [color=%positive%]15%[/color].\n\n• [color=%skill%]Grapple[/color] now has a [color=%positive%]100%[/color] chance to be disarm on hit and hit chance is increased by [color=%positive%]+10%[/color].\n\n• [color=%skill%]Tackle[/color] gains [color=%positive%]+10%[/color] chance to hit.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Tackle[/color] skill which on a hit knocks over your opponent.\n\n• [color=%status%]Knocked Over[/color] enemies have their Melee Defense reduced by [color=%negative%]-50%[/color], their Initiative reduced by [color=%negative%]-70%[/color], and increases damage they take by [color=%positive%]25%[/color].\n\n• Hit chance determined by how Fatigued the target is.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUnos entrenan con un arma; otros se convierten en una.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]25%[/color] el coste de Fatiga de [color=%skill%]Mano a mano[/color], [color=%skill%]Patada[/color], [color=%skill%]Agarre[/color], [color=%skill%]Estrangular[/color] y [color=%skill%]Placaje[/color].\n\n• Aumenta en [color=%positive%]5[/color] la Fatiga infligida por [color=%skill%]Mano a mano[/color] y reduce su coste en PA en [color=%negative%]1[/color].\n\n• [color=%skill%]Patada[/color] aumenta al [color=%positive%]50%[/color] su probabilidad de [color=%status%]Atontar[/color] y en un [color=%positive%]15%[/color] su probabilidad de impactar.\n\n• [color=%skill%]Agarre[/color] tiene ahora un [color=%positive%]100%[/color] de probabilidad de desarmar al impactar, y su probabilidad de impactar aumenta en [color=%positive%]+10%[/color].\n\n• [color=%skill%]Placaje[/color] obtiene [color=%positive%]+10%[/color] a la probabilidad de impactar.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Placaje[/color], que al impactar derriba a tu oponente.\n\n• Los enemigos en estado [color=%status%]Derribado[/color] ven reducida su Defensa cuerpo a cuerpo en [color=%negative%]-50%[/color] y su Iniciativa en [color=%negative%]-70%[/color], y reciben un [color=%positive%]25%[/color] más de daño.\n\n• La probabilidad de impactar depende de lo fatigado que esté el objetivo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecUnarmed
     {
@@ -10708,12 +10572,11 @@ local pairs = [
         es = "\nDomina las artes marciales del combate sin armas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]25%[/color] el coste de Fatiga de [color=%skill%]Mano a mano[/color], [color=%skill%]Patada[/color], [color=%skill%]Agarre[/color], [color=%skill%]Estrangular[/color] y [color=%skill%]Placaje[/color].\n\n• Aumenta en [color=%positive%]5[/color] la Fatiga infligida por [color=%skill%]Mano a mano[/color] y reduce su coste en PA en [color=%positive%]1[/color].\n\n• [color=%skill%]Patada[/color] aumenta al [color=%positive%]50%[/color] su probabilidad de [color=%status%]Atontar[/color] y en un [color=%positive%]15%[/color] su probabilidad de impactar.\n\n• [color=%skill%]Agarre[/color] tiene ahora un [color=%positive%]100%[/color] de probabilidad de desarmar al impactar, y su probabilidad de impactar aumenta en [color=%positive%]+10%[/color].\n\n• [color=%skill%]Placaje[/color] obtiene [color=%positive%]+10%[/color] a la probabilidad de impactar.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Placaje[/color], que al impactar derriba a tu oponente.\n\n• Los enemigos en estado [color=%status%]Derribado[/color] ven reducida su Defensa cuerpo a cuerpo en [color=%positive%]-50%[/color] y su Iniciativa en [color=%positive%]-70%[/color], y reciben un [color=%positive%]25%[/color] más de daño.\n\n• La probabilidad de impactar depende de lo fatigado que esté el objetivo.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMeistersanger
-    // antes: en="\nYou have stepped up above playing shameful songs, ridiculing nobles and are a musician of some renown, whos fine melodies can whip any company into a battle frenzy.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Martial March[/color] skill which increases AP by [color=%negative%]1[/color] for one turn to all allies within an 8 tile range.\n\n• Costs [color=%negative%]9[/color] AP and [color=%negative%]45[/color] Fatigue.\n" es="\nHas dejado atrás las canciones vergonzosas que ridiculizan a los nobles y te has ganado cierto renombre como intérprete, con melodías refinadas capaces de llevar a cualquier compañía al frenesí de la batalla.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marcha marcial[/color], que aumenta los PA en [color=%positive%]1[/color] durante un turno a todos los aliados en un radio de 8 casillas.\n\n• Cuesta [color=%negative%]9[/color] PA y [color=%negative%]45[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMeistersanger <- "\nYou have stepped up above playing shameful songs, ridiculing nobles and are a musician of some renown, whose fine melodies can whip any company into a battle frenzy.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Martial March[/color] skill which increases AP by [color=%negative%]1[/color] for one turn to all allies within an 8 tile range. The second time it's applied it'll instead attempt to increase their morale them based on your Resolve.\n\n• Costs [color=%negative%]9[/color] AP and [color=%negative%]45[/color] Fatigue.\n\n• [color=%negative%]Requires an instrument equipped to use.[/color]\n";
         mode = "pattern"
         en = "\nYou have stepped up above playing shameful songs, ridiculing nobles and are a musician of some renown, whose fine melodies can whip any company into a battle frenzy.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Martial March[/color] skill which increases AP by [color=%negative%]1[/color] for one turn to all allies within an 8 tile range. The second time it's applied it'll instead attempt to increase their morale them based on your Resolve.\n\n• Costs [color=%negative%]9[/color] AP and [color=%negative%]45[/color] Fatigue.\n\n• [color=%negative%]Requires an instrument equipped to use.[/color]\n"
-        es = ""
+        es = "\nHas dejado atrás las canciones vergonzosas que ridiculizan a los nobles y te has ganado cierto renombre como intérprete, con melodías refinadas capaces de llevar a cualquier compañía al frenesí de la batalla.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marcha marcial[/color], que aumenta los PA en [color=%negative%]1[/color] durante un turno a todos los aliados en un radio de 8 casillas. La segunda vez que se aplica, en su lugar intenta mejorar su moral en función de tu Resolución.\n\n• Cuesta [color=%negative%]9[/color] PA y [color=%negative%]45[/color] de Fatiga.\n\n• [color=%negative%]Requiere tener equipado un instrumento.[/color]\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMeistersanger
     {
@@ -10730,10 +10593,9 @@ local pairs = [
         es = "\nLibera una nube de gases nocivos, dañinos para cualquier ser vivo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Miasma[/color], que apunta a un enemigo e impregna las casillas circundantes de suelo nocivo.\n\n• El suelo nocivo dura cuatro turnos y se activa cuando un enemigo termina su turno en el miasma, infligiendo [color=%damage%]5-10[/color] de daño por turno.\n\n• Cuesta [color=%negative%]8[/color] PA y [color=%negative%]40[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMindOverBody
-    // antes: en="\nPush your body beyond what is humanly possible through your sheer force of will.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain scaling Fatigue reduction on skills and Fatigue cost of getting hit for each point of Resolve over 60.\n\n70 Resolve: [color=%negative%]7%[/color] Fatigue reduction\n80 Resolve: [color=%negative%]10%[/color] Fatigue reduction\n90 Resolve: [color=%negative%]18%[/color] Fatigue reduction\n100 Resolve: [color=%negative%]22%[/color] Fatigue reduction\n120 Resolve: [color=%negative%]29%[/color] Fatigue reduction\n140 Resolve: [color=%negative%]34%[/color] Fatigue reduction\n160 Resolve: [color=%negative%]39%[/color] Fatigue reduction\n" es="\nLleva tu cuerpo más allá de lo humanamente posible con la pura fuerza de tu voluntad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una reducción progresiva de la Fatiga de las habilidades y del coste de Fatiga de recibir golpes por cada punto de Resolución por encima de 60.\n\n70 de Resolución: [color=%positive%]7%[/color] de reducción de Fatiga\n80 de Resolución: [color=%positive%]10%[/color] de reducción de Fatiga\n90 de Resolución: [color=%positive%]18%[/color] de reducción de Fatiga\n100 de Resolución: [color=%positive%]22%[/color] de reducción de Fatiga\n120 de Resolución: [color=%positive%]29%[/color] de reducción de Fatiga\n140 de Resolución: [color=%positive%]34%[/color] de reducción de Fatiga\n160 de Resolución: [color=%positive%]39%[/color] de reducción de Fatiga\n"
     {
         en = "\nPush your body beyond what is humanly possible through the sheer force of will.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain scaling Fatigue cost reduction based on Resolve over 60.\n\n70 Resolve: [color=%negative%]7%[/color] reduction\n80 Resolve: [color=%negative%]10%[/color] reduction\n90 Resolve: [color=%negative%]18%[/color] reduction\n100 Resolve: [color=%negative%]22%[/color] reduction\n120 Resolve: [color=%negative%]29%[/color] reduction\n140 Resolve: [color=%negative%]34%[/color] reduction\n160 Resolve: [color=%negative%]39%[/color] reduction\n"
-        es = ""
+        es = "\nLleva tu cuerpo más allá de lo humanamente posible con la pura fuerza de voluntad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una reducción progresiva del coste de Fatiga en función de la Resolución por encima de 60.\n\n70 de Resolución: [color=%negative%]7%[/color] de reducción\n80 de Resolución: [color=%negative%]10%[/color] de reducción\n90 de Resolución: [color=%negative%]18%[/color] de reducción\n100 de Resolución: [color=%negative%]22%[/color] de reducción\n120 de Resolución: [color=%negative%]29%[/color] de reducción\n140 de Resolución: [color=%negative%]34%[/color] de reducción\n160 de Resolución: [color=%negative%]39%[/color] de reducción\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMindOverBody
     {
@@ -10741,12 +10603,11 @@ local pairs = [
         es = "\nLleva tu cuerpo más allá de lo humanamente posible con la pura fuerza de tu voluntad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes una reducción progresiva de la Fatiga de las habilidades y del coste de Fatiga de recibir golpes por cada punto de Resolución por encima de 60.\n\n70 de Resolución: [color=%positive%]7%[/color] de reducción de Fatiga\n80 de Resolución: [color=%positive%]10%[/color] de reducción de Fatiga\n90 de Resolución: [color=%positive%]18%[/color] de reducción de Fatiga\n100 de Resolución: [color=%positive%]22%[/color] de reducción de Fatiga\n120 de Resolución: [color=%positive%]29%[/color] de reducción de Fatiga\n140 de Resolución: [color=%positive%]34%[/color] de reducción de Fatiga\n160 de Resolución: [color=%positive%]39%[/color] de reducción de Fatiga\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMinnesanger
-    // antes: en="\n'Step outside mine walls, wearing an expensive tunic. Thee sayeth thou art highborn, but I heareth thou art eunich.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Song skills is reduced by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n" es="\n'Sal de mis muros, ataviado con túnica costosa. Dícesme que eres de alta cuna, mas oigo decir que eres eunuco.'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste de Fatiga de las habilidades de canción se reduce en un [color=%positive%]25%[/color] y el coste en PA en [color=%positive%]1[/color].\n\n• Aumenta los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color] en [color=%positive%]3[/color] Puntos de vida y [color=%positive%]2[/color] de Fatiga, respectivamente.\n"
     {
         // ::Const.Strings.PerkDescription.LegendMinnesanger <- "\n'Step outside mine walls, wearing an expensive tunic. Thee sayeth thou art highborn, but I heareth thou art eunuch.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Song skills is reduced by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n";
         mode = "pattern"
         en = "\n'Step outside mine walls, wearing an expensive tunic. Thee sayeth thou art highborn, but I heareth thou art eunuch.'\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue cost for Song skills is reduced by [color=%negative%]25%[/color] and AP cost by [color=%negative%]1[/color].\n\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n"
-        es = ""
+        es = "\n'Sal de mis muros, ataviado con túnica costosa. Dícesme que eres de alta cuna, mas oigo decir que eres eunuco.'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El coste de Fatiga de las habilidades de canción se reduce en un [color=%negative%]25%[/color] y el coste en PA en [color=%negative%]1[/color].\n\n• Aumenta los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color] en [color=%positive%]3[/color] Puntos de vida y [color=%positive%]2[/color] de Fatiga, respectivamente.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMinnesanger
     {
@@ -10761,10 +10622,9 @@ local pairs = [
         es = "\nAlza a un siervo a medio formar a partir de un montón de carne muerta dispar. Aunque carezca de fuerza o integridad corporal, obedecerá.\n\n[color=%active%][u]Activo:[/u][/color]\n• Requiere [color=%negative%]15[/color] Puntos de vida para invocar y [color=%negative%]1[/color] unidad de carroña humana.\n\n• Elegir esta ventaja otorga [color=%positive%]+20[/color] Puntos de vida.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMuscularity
-    // antes: en="\nPut your full weight into every blow!\n\n[color=%passive%][u]Passive:[/u][/color]\n• When using Melee Weapons, Unarmed, Throwing and Bows inflict additional damage, scaling based on [color=%positive%]10%[/color] of your current Hitpoints and [color=%positive%]15%[/color] of your currently available Fatigue (Maximum Fatigue - currently accumulated Fatigue).\n\n• Fatigue calculations are done after gear and values might change in combat.\n" es="\n¡Pon todo tu peso en cada golpe!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al usar armas cuerpo a cuerpo, Sin armas, armas arrojadizas y arcos, infliges daño adicional en función del [color=%positive%]10%[/color] de tus Puntos de vida actuales y del [color=%positive%]15%[/color] de tu Fatiga disponible actual (Fatiga máxima - Fatiga acumulada actual).\n\n• Los cálculos de Fatiga se hacen después de contar el equipo y los valores pueden cambiar en combate.\n"
     {
         en = "\nHit hard, hit fast or don't hit at all.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When using Melee Weapons, Unarmed, Throwing and Bows inflict additional damage, scaling based on [color=%positive%]10%[/color] of your current Hitpoints and [color=%positive%]10%[/color] of your currently available Fatigue (Maximum Fatigue - currently accumulated Fatigue).\n\n• Fatigue calculations are done after gear and values might change in combat. The bonus is an additive multiplier.\n"
-        es = ""
+        es = "\nGolpea fuerte, golpea rápido o no golpees.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al usar armas cuerpo a cuerpo, Sin armas, armas arrojadizas y arcos, infliges daño adicional en función del [color=%positive%]10%[/color] de tus Puntos de vida actuales y del [color=%positive%]10%[/color] de tu Fatiga disponible actual (Fatiga máxima - Fatiga acumulada actual).\n\n• Los cálculos de Fatiga se hacen después de contar el equipo y los valores pueden cambiar en combate. La bonificación es un multiplicador aditivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMuscularity
     {
@@ -10776,15 +10636,14 @@ local pairs = [
         // ::Const.Strings.PerkDescription.LegendNearDeathExperience <- "\nOnce you experience near-death you simply know what to expect.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Confers an experience point bonus based on Hitpoints lost and [color=%status%]Injuries[/color] gained during combat. Gain [color=%positive%]1[/color] XP per Hitpoint and [color=%positive%]10[/color] per [color=%status%]Injuries[/color]. Experience gain is reduced by [color=%negative%]90%[/color] at level 12 and above.\n\n• Hitpoint damage taken is reduced by [color=%negative%]5%[/color] and Resolve is increased by [color=%positive%]3[/color] for each [color=%status%]Injury[/color] you have up to a maximum of [color=%negative%]30%[/color] and [color=%positive%]15[/color] achieved at 6 [color=%status%]Injuries[/color]. Counts both regular and permanent [color=%status%]Injuries[/color].\n";
         mode = "pattern"
         en = "\nOnce you experience near-death you simply know what to expect.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Confers an experience point bonus based on Hitpoints lost and [color=%status%]Injuries[/color] gained during combat. Gain [color=%positive%]1[/color] XP per Hitpoint and [color=%positive%]10[/color] per [color=%status%]Injuries[/color]. Experience gain is reduced by [color=%negative%]90%[/color] at level 12 and above.\n\n• Hitpoint damage taken is reduced by [color=%negative%]5%[/color] and Resolve is increased by [color=%positive%]3[/color] for each [color=%status%]Injury[/color] you have up to a maximum of [color=%negative%]30%[/color] and [color=%positive%]15[/color] achieved at 6 [color=%status%]Injuries[/color]. Counts both regular and permanent [color=%status%]Injuries[/color].\n"
-        es = ""
+        es = "\nCuando has estado a punto de morir, simplemente sabes qué esperar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación de experiencia según los Puntos de vida perdidos y las [color=%status%]Heridas[/color] sufridas durante el combate. Obtienes [color=%positive%]1[/color] de experiencia por cada Punto de vida y [color=%positive%]10[/color] por cada [color=%status%]Herida[/color]. La experiencia obtenida se reduce en un [color=%negative%]90%[/color] a partir del nivel 12.\n\n• El daño recibido en los Puntos de vida se reduce en un [color=%negative%]5%[/color] y la Resolución aumenta en [color=%positive%]3[/color] por cada [color=%status%]Herida[/color] que tengas, hasta un máximo de [color=%negative%]30%[/color] y [color=%positive%]15[/color] con 6 [color=%status%]Heridas[/color]. Cuenta tanto las [color=%status%]Heridas[/color] normales como las permanentes.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNetCasting
-    // antes: en="\nPerfect the art of casting nets.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the throwing range of nets and reinforced nets by [color=%positive%]2[/color] and the throwing range of bombs by [color=%positive%]1[/color].\n\n• Chance based on your Ranged Skill and Ranged Defense to trap additional adjacent targets when throwing a net. The chance decreases with each target you ensnare.\n" es="\nPerfecciona el arte de lanzar redes.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] el alcance de lanzamiento de las redes y las redes reforzadas, y en [color=%positive%]1[/color] el de las bombas.\n\n• Probabilidad, basada en tu Habilidad a distancia y tu Defensa a distancia, de atrapar a objetivos adyacentes adicionales al lanzar una red. La probabilidad disminuye con cada objetivo que atrapas.\n"
     {
         // ::Const.Strings.PerkDescription.LegendNetCasting <- "\nIf wishes were fishes then the catch would be great.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the throwing range of nets and reinforced nets by [color=%positive%]2[/color] and the throwing range of bombs and flasks by [color=%positive%]1[/color].\n\n• Chance based on your Ranged Skill and Ranged Defense to trap additional adjacent targets when using [color=%skill%]Throw Net[/color]. The chance decreases with each target you ensnare.\n";
         mode = "pattern"
         en = "\nIf wishes were fishes then the catch would be great.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the throwing range of nets and reinforced nets by [color=%positive%]2[/color] and the throwing range of bombs and flasks by [color=%positive%]1[/color].\n\n• Chance based on your Ranged Skill and Ranged Defense to trap additional adjacent targets when using [color=%skill%]Throw Net[/color]. The chance decreases with each target you ensnare.\n"
-        es = ""
+        es = "\nSi los deseos fueran peces, la pesca sería abundante.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] el alcance de lanzamiento de las redes y las redes reforzadas, y en [color=%positive%]1[/color] el de las bombas y los frascos.\n\n• Probabilidad, basada en tu Habilidad a distancia y tu Defensa a distancia, de atrapar a objetivos adyacentes adicionales al usar [color=%skill%]Lanzar red[/color]. La probabilidad disminuye con cada objetivo que atrapas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNetCasting
     {
@@ -10792,10 +10651,9 @@ local pairs = [
         es = "\nPerfecciona el arte de lanzar redes.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] el alcance de lanzamiento de las redes y las redes reforzadas, y en [color=%positive%]1[/color] el de las bombas.\n\n• Probabilidad, basada en tu Habilidad a distancia y tu Defensa a distancia, de atrapar a objetivos adyacentes adicionales al lanzar una red. La probabilidad disminuye con cada objetivo que atrapas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNightRaider
-    // antes: en="\nGain enhanced vision and tactical advantages at night.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+1[/color] vision and become unaffected by night time penalties.\n\n• When attacking at night, adjacent enemies will lose [color=%negative%]10[/color] Resolve.\n\n• Gain [color=%positive%]+10%[/color] Melee and Ranged Skill while fighting at night.\n" es="\nObtén una visión mejorada y ventajas tácticas de noche.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+1[/color] de visión y no te afectan las penalizaciones nocturnas.\n\n• Al atacar de noche, los enemigos adyacentes pierden [color=%positive%]10[/color] de Resolución.\n\n• Obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia al combatir de noche.\n"
     {
         en = "\nLife begins at night.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Become unaffected by night time penalties.\n\n• When attacking at night, adjacent enemies will lose [color=%negative%]10[/color] Resolve.\n\n• Gain [color=%positive%]10%[/color] Melee and Ranged Skill while fighting at night.\n\n• Taking this perk also removes the nyctophobia and night blindness traits.\n"
-        es = ""
+        es = "\nLa vida empieza de noche.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• No te afectan las penalizaciones nocturnas.\n\n• Al atacar de noche, los enemigos adyacentes pierden [color=%negative%]10[/color] de Resolución.\n\n• Obtienes un [color=%positive%]10%[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia al combatir de noche.\n\n• Elegir esta ventaja también elimina los rasgos nictofobia y ceguera nocturna.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNightRaider
     {
@@ -10803,12 +10661,11 @@ local pairs = [
         es = "\nObtén una visión mejorada y ventajas tácticas de noche.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+1[/color] de visión y no te afectan las penalizaciones nocturnas.\n\n• Al atacar de noche, los enemigos adyacentes pierden [color=%positive%]10[/color] de Resolución.\n\n• Obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia al combatir de noche.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNightvision
-    // antes: en="\nUse your superior vision and training to spot targets in the gloom, and grant that vision to your allies.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Night Vision[/color] skill which removes nighttime penalties to vision for all allies within four tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nUsa tu vista superior y tu entrenamiento para detectar objetivos en la penumbra, y concede esa visión a tus aliados.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Visión Nocturna[/color], que elimina las penalizaciones nocturnas a la visión de todos los aliados a cuatro casillas o menos.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendNightvision <- "\nThe crow wished everything was black. The owl - that everything was white.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Night Vision[/color] skill which removes nighttime penalties to vision for all allies within four tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe crow wished everything was black. The owl - that everything was white.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Night Vision[/color] skill which removes nighttime penalties to vision for all allies within four tiles.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nEl cuervo deseaba que todo fuera negro; el búho, que todo fuera blanco.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Visión Nocturna[/color], que elimina las penalizaciones nocturnas a la visión de todos los aliados a cuatro casillas o menos.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendNightvision
     {
@@ -10818,12 +10675,11 @@ local pairs = [
         es = "\nUsa tu vista superior y tu entrenamiento para detectar objetivos en la penumbra, y concede esa visión a tus aliados.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Visión Nocturna[/color], que elimina las penalizaciones nocturnas a la visión de todos los aliados a cuatro casillas o menos.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendOnslaught
-    // antes: en="\nDon't slow down!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any weapon, when your Initiative is higher than that of your opponent.\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n• Increase melee damage by [color=%positive%]2%[/color] for every 100 points of armor.\n" es="\n¡No aflojes!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]50%[/color] de probabilidad de aplicar [color=%status%]Desconcertado[/color] con cada impacto de cualquier arma cuando tu Iniciativa es mayor que la de tu oponente.\n\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n\n• Aumenta el daño cuerpo a cuerpo en un [color=%positive%]2%[/color] por cada 100 puntos de armadura.\n"
     {
         // ::Const.Strings.PerkDescription.LegendOnslaught <- "\nThe only real power comes behind a heavy blade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any attack, when your Initiative is higher than that of your opponent.\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n• Increase melee damage by [color=%positive%]2%[/color] for every 100 points of armor.\n";
         mode = "pattern"
         en = "\nThe only real power comes behind a heavy blade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a [color=%positive%]50%[/color] chance to apply [color=%status%]Baffled[/color] on every hit with any attack, when your Initiative is higher than that of your opponent.\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n• Increase melee damage by [color=%positive%]2%[/color] for every 100 points of armor.\n"
-        es = ""
+        es = "\nEl único poder real viene detrás de una hoja pesada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]50%[/color] de probabilidad de aplicar [color=%status%]Desconcertado[/color] con cada impacto de cualquier ataque cuando tu Iniciativa es mayor que la de tu oponente.\n\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%negative%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n\n• Aumenta el daño cuerpo a cuerpo en un [color=%positive%]2%[/color] por cada 100 puntos de armadura.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendOnslaught
     {
@@ -10833,12 +10689,11 @@ local pairs = [
         es = "\n¡No aflojes!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]50%[/color] de probabilidad de aplicar [color=%status%]Desconcertado[/color] con cada impacto de cualquier arma cuando tu Iniciativa es mayor que la de tu oponente.\n\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n\n• Aumenta el daño cuerpo a cuerpo en un [color=%positive%]2%[/color] por cada 100 puntos de armadura.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendOpportunist
-    // antes: en="\nMake the most of the opportunity's presented to you in battle.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When successfully landing a hit on an enemy who is [color=%status%]Bleeding[/color] or [color=%status%]Poisoned[/color], apply [color=%status%]Dazed[/color] to them.\n\n• If you are within a smoke cloud, you will gain [color=%positive%]+10%[/color] Melee Skill and no penalty to Ranged Skill.\n" es="\nAprovecha al máximo las oportunidades que se te presentan en combate.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al impactar a un enemigo con [color=%status%]Sangrado[/color] o en estado [color=%status%]Envenenado[/color], le aplicas el estado [color=%status%]Atontado[/color].\n\n• Si estás dentro de una nube de humo, obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y ninguna penalización a la Habilidad a distancia.\n"
     {
         // ::Const.Strings.PerkDescription.LegendOpportunist <- "\nA turned back deserves a knife.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When successfully landing a hit on an enemy who is [color=%status%]Bleeding[/color] or [color=%status%]Poisoned[/color], apply [color=%status%]Dazed[/color] to them.\n\n• If you are within a smoke cloud, you will gain [color=%positive%]+10%[/color] Melee Skill and no penalty to Ranged Skill.\n";
         mode = "pattern"
         en = "\nA turned back deserves a knife.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When successfully landing a hit on an enemy who is [color=%status%]Bleeding[/color] or [color=%status%]Poisoned[/color], apply [color=%status%]Dazed[/color] to them.\n\n• If you are within a smoke cloud, you will gain [color=%positive%]+10%[/color] Melee Skill and no penalty to Ranged Skill.\n"
-        es = ""
+        es = "\nUna espalda vuelta merece un cuchillo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al impactar a un enemigo con [color=%status%]Sangrado[/color] o en estado [color=%status%]Envenenado[/color], le aplicas el estado [color=%status%]Atontado[/color].\n\n• Si estás dentro de una nube de humo, obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y ninguna penalización a la Habilidad a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendOpportunist
     {
@@ -10848,10 +10703,9 @@ local pairs = [
         es = "\nAprovecha al máximo las oportunidades que se te presentan en combate.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al impactar a un enemigo con [color=%status%]Sangrado[/color] o en estado [color=%status%]Envenenado[/color], le aplicas el estado [color=%status%]Atontado[/color].\n\n• Si estás dentro de una nube de humo, obtienes [color=%positive%]+10%[/color] de Habilidad cuerpo a cuerpo y ninguna penalización a la Habilidad a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPacifist
-    // antes: en="\nFighting is a brutal thuggish pastime, most folk prefer a life without frequent bouts of extreme violence.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+10%[/color] Resolve.\n\n• This character now gains experience from battle while in reserves.\n\n• Additionally, this character does not count towards your party strength when determining game difficulty.\n\n• Become content with being in reserve, and each battle in which they are forced to attack in worsens their mood.\n" es="\nLuchar es un pasatiempo brutal propio de matones; la mayoría de la gente prefiere una vida sin frecuentes arrebatos de violencia extrema.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+10%[/color] de Resolución.\n\n• Este personaje ahora gana experiencia de los combates mientras está en la reserva.\n\n• Además, este personaje no cuenta para la fuerza de tu compañía a la hora de determinar la dificultad de la partida.\n\n• Se conforma con estar en la reserva, y cada combate en el que se le obliga a atacar empeora su ánimo.\n"
     {
         en = "\nNot every lesson learned from battle has to be applied to the lethal side of the trade. After all, most folk prefer a life without frequent bouts of extreme violence.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+10%[/color] Resolve.\n\n• Now passively gains experience from battle while in reserves. Does not draw from fighters XP-pool.\n\n• Additionally, this character does not count towards your party strength when determining game difficulty.\n\n• Become content with being in reserve, and each battle in which they are forced to attack in worsens their mood.\n"
-        es = ""
+        es = "\nNo toda lección aprendida en la batalla tiene que aplicarse al lado letal del oficio. Al fin y al cabo, la mayoría de la gente prefiere una vida sin frecuentes arrebatos de violencia extrema.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+10%[/color] de Resolución.\n\n• Ahora gana experiencia de forma pasiva en los combates mientras está en la reserva, sin restarla de la que reciben los combatientes.\n\n• Además, este personaje no cuenta para la fuerza de tu compañía a la hora de determinar la dificultad de la partida.\n\n• Se conforma con estar en la reserva, y cada combate en el que se le obliga a atacar empeora su ánimo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPacifist
     {
@@ -10859,10 +10713,9 @@ local pairs = [
         es = "\nLuchar es un pasatiempo brutal propio de matones; la mayoría de la gente prefiere una vida sin frecuentes arrebatos de violencia extrema.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+10%[/color] de Resolución.\n\n• Este personaje ahora gana experiencia de los combates mientras está en la reserva.\n\n• Además, este personaje no cuenta para la fuerza de tu compañía a la hora de determinar la dificultad de la partida.\n\n• Se conforma con estar en la reserva, y cada combate en el que se le obliga a atacar empeora su ánimo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPackLeader
-    // antes: en="\nDogs can instinctively identify a pack leader, knowledge of their habits allows you to become the leader of their pack.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the ability to store additional dog items in your bags and use them in battle.\n" es="\nLos perros reconocen por instinto al líder de la manada; conocer sus hábitos te permite convertirte en el líder de su manada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la capacidad de guardar objetos de perro adicionales en tu bolsa y usarlos en combate.\n"
     {
         en = "\nDogs can instinctively identify a leader, a similarity they share with the humans.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the ability to store additional dog items in your bags and use them in battle.\n"
-        es = ""
+        es = "\nLos perros reconocen por instinto a un líder, algo que tienen en común con los humanos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la capacidad de guardar objetos de perro adicionales en tu bolsa y usarlos en combate.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPackleader
     {
@@ -10870,12 +10723,11 @@ local pairs = [
         es = "\nLos perros reconocen por instinto al líder de la manada; conocer sus hábitos te permite convertirte en el líder de su manada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la capacidad de guardar objetos de perro adicionales en tu bolsa y usarlos en combate.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendParalyze
-    // antes: en="\nUnleash a brilliant flash of white light aimed directly at the eyes of your target in an attempt to blind and incapacitate.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%status%]Stun[/color] skill which has a [color=%positive%]100%[/color] chance to [color=%status%]Stun[/color] on hit.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]25[/color] Fatigue.\n" es="\nDesata un destello brillante de luz blanca dirigido directamente a los ojos de tu objetivo para cegarlo e incapacitarlo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%status%]Deslumbrar[/color], que tiene un [color=%positive%]100%[/color] de probabilidad de [color=%status%]aturdir[/color] al impactar.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]25[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendParalyze <- "\nSometimes all it takes is a little pause. Or better yet, a full stop.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%status%]Paralyze[/color] skill which has a [color=%positive%]100%[/color] chance to [color=%status%]Stun[/color] on hit.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]25[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nSometimes all it takes is a little pause. Or better yet, a full stop.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%status%]Paralyze[/color] skill which has a [color=%positive%]100%[/color] chance to [color=%status%]Stun[/color] on hit.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]25[/color] Fatigue.\n"
-        es = ""
+        es = "\nA veces basta con una pequeña pausa. O mejor aún, con un punto final.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%status%]Paralizar[/color], que tiene un [color=%positive%]100%[/color] de probabilidad de [color=%status%]aturdir[/color] al impactar.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]25[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendStun
     {
@@ -10885,10 +10737,9 @@ local pairs = [
         es = "\nDesata un destello brillante de luz blanca dirigido directamente a los ojos de tu objetivo para cegarlo e incapacitarlo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%status%]Deslumbrar[/color], que tiene un [color=%positive%]100%[/color] de probabilidad de [color=%status%]aturdir[/color] al impactar.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]25[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPatientHunter
-    // antes: en="\nCarefully evaluate your enemies and bide your time.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When ending your turn, excess Action Points will be transfered to your next turn with a maximum of 3.\n" es="\nEvalúa con cuidado a tus enemigos y espera tu momento.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al terminar tu turno, los Puntos de acción sobrantes se transfieren a tu siguiente turno, con un máximo de 3.\n"
     {
         en = "\nEvaluate the enemy carefully and bide your time before a strike.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When ending your turn, excess Action Points will be transferred to your next turn with a maximum of 3.\n"
-        es = ""
+        es = "\nEvalúa con cuidado al enemigo y espera tu momento antes de golpear.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al terminar tu turno, los Puntos de acción sobrantes se transfieren a tu siguiente turno, con un máximo de 3.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPatientHunter
     {
@@ -10901,10 +10752,9 @@ local pairs = [
         es = "\nNo todo el mundo está hecho para la guerra; hay quien encuentra la dicha en la contemplación o en ejercer un oficio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]+20[/color] de Resolución y [color=%positive%]+5%[/color] de experiencia obtenida, a cambio de [color=%negative%]-20[/color] de Habilidad cuerpo a cuerpo y Habilidad a distancia.\n\n• Se conforma con estar en la reserva y allí consume media ración.\n\n• En combate, este personaje otorga a sus aliados [color=%positive%]+3[/color] de Resolución y [color=%positive%]+1%[/color] de experiencia obtenida.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPenance
-    // antes: en="\nOnly in suffering can we know truth.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+75%[/color] of your missing Hitpoints as Resolve, while wearing cultist robes, barbarian hide, bone armor or warlock robes.\n\n• Adds [color=%positive%]+5%[/color] maximum damage for every hostile entity adjacent to you.\n\n• Unlocks a crafting recipe to make cultist robes.\n" es="\nSolo en el sufrimiento podemos conocer la verdad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes como Resolución el [color=%positive%]+75%[/color] de los Puntos de vida que te falten mientras lleves túnicas de cultista, pieles de bárbaro, armadura de hueso o túnicas de brujo.\n\n• Añade [color=%positive%]+5%[/color] de daño máximo por cada entidad hostil adyacente a ti.\n\n• Desbloquea una receta de fabricación para hacer túnicas de cultista.\n"
     {
         en = "\nOnly in suffering can we know the truth.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+75%[/color] of your missing Hitpoints as Resolve, while wearing cultist robes, barbarian hide, bone armor or warlock robes.\n\n• Adds [color=%positive%]+5%[/color] maximum damage for every hostile entity adjacent to you.\n\n• Unlocks a crafting recipe to make cultist robes.\n"
-        es = ""
+        es = "\nSolo en el sufrimiento podemos conocer la verdad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes como Resolución el [color=%positive%]+75%[/color] de los Puntos de vida que te falten mientras lleves túnicas de cultista, pieles de bárbaro, armadura de hueso o túnicas de brujo.\n\n• Añade [color=%positive%]+5%[/color] de daño máximo por cada entidad hostil adyacente a ti.\n\n• Desbloquea una receta de fabricación para hacer túnicas de cultista.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecCultArmor
     {
@@ -10912,10 +10762,9 @@ local pairs = [
         es = "\nSolo en el sufrimiento podemos conocer la verdad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes como Resolución el [color=%positive%]+75%[/color] de los Puntos de vida que te falten mientras lleves túnicas de cultista, pieles de bárbaro, armadura de hueso o túnicas de brujo.\n\n• Añade [color=%positive%]+5%[/color] de daño máximo por cada entidad hostil adyacente a ti.\n\n• Desbloquea una receta de fabricación para hacer túnicas de cultista.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPerfectFit
-    // antes: en="\nWell fitting armor lets you strike faster and fight longer.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills and movement by [color=%negative%]15%[/color], and gain [color=%positive%]30%[/color] Initiative.\n\n• The bonus decreases if the combined Weight penalties of your body and head armor exceed half of your maximum Fatigue. Maximum fatigue is influenced by the weight of all your combined gear, not just armor.\n" es="\nUna armadura bien ajustada te permite golpear más rápido y luchar más tiempo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%positive%]15%[/color] el coste de Fatiga de todas tus habilidades y movimientos, y obtienes un [color=%positive%]30%[/color] de Iniciativa.\n\n• La bonificación disminuye si la suma de las penalizaciones de peso de tu armadura de cuerpo y de cabeza supera la mitad de tu Fatiga máxima. La Fatiga máxima depende del peso de todo tu equipo, no solo de la armadura.\n"
     {
         en = "\nNot quite too much and just enough. A farkin' good balance.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduce the Fatigue cost of all your skills and movement by [color=%negative%]15%[/color], and gain [color=%positive%]30%[/color] Initiative.\n\n• The bonus decreases if the combined Weight penalties of your body and head armor exceed half of your maximum Fatigue. Maximum fatigue is influenced by the weight of all your combined gear, not just armor.\n"
-        es = ""
+        es = "\nNi demasiado ni muy poco: lo justo. Un equilibrio condenadamente bueno.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en un [color=%negative%]15%[/color] el coste de Fatiga de todas tus habilidades y movimientos, y obtienes un [color=%positive%]30%[/color] de Iniciativa.\n\n• La bonificación disminuye si la suma de las penalizaciones de peso de tu armadura de cuerpo y de cabeza supera la mitad de tu Fatiga máxima. La Fatiga máxima depende del peso de todo tu equipo, no solo de la armadura.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPerfectFit
     {
@@ -10937,15 +10786,14 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendPoisoner
     {
         en = "\nIntimate familiarity with poisonous substances allows applying just the right amount to the unwitting victims.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Renders the character immune to poison.\n\n• Increases the number of charges applied while coating a weapon in poison by 2.\n"
-        es = ""
+        es = "\nConocer a fondo las sustancias venenosas permite aplicar la cantidad justa a las víctimas desprevenidas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Hace al personaje inmune al veneno.\n\n• Aumenta en 2 el número de cargas que se aplican al untar un arma con veneno.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPossession
-    // antes: en="\nEnter the mind of a thrall and lend your power for one turn.\n\n[color=%active%][u]Active:[/u][/color]\n• Increases thralls combat prowess. Only works on allied undead. Possessing a thrall makes them immune to being [color=%status%]Charmed[/color] for the duration of the possession.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nEntra en la mente de un siervo y préstale tu poder durante un turno.\n\n[color=%active%][u]Activo:[/u][/color]\n• Aumenta la destreza en combate de los siervos. Solo funciona con no muertos aliados. Poseer a un siervo lo vuelve inmune al estado [color=%status%]Encantado[/color] mientras dure la posesión.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendPossession <- "\nEnter the mind of a thrall and lend it your power for one turn.\n\n[color=%active%][u]Active:[/u][/color]\n• Increases thralls combat prowess. Only works on allied undead. Possessing a thrall makes them immune to being [color=%status%]Charmed[/color] for the duration of the possession.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nEnter the mind of a thrall and lend it your power for one turn.\n\n[color=%active%][u]Active:[/u][/color]\n• Increases thralls combat prowess. Only works on allied undead. Possessing a thrall makes them immune to being [color=%status%]Charmed[/color] for the duration of the possession.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nEntra en la mente de un siervo y préstale tu poder durante un turno.\n\n[color=%active%][u]Activo:[/u][/color]\n• Aumenta la destreza en combate de los siervos. Solo funciona con no muertos aliados. Poseer a un siervo lo vuelve inmune al estado [color=%status%]Encantado[/color] mientras dure la posesión.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPossession
     {
@@ -10955,12 +10803,11 @@ local pairs = [
         es = "\nEntra en la mente de un siervo y préstale tu poder durante un turno.\n\n[color=%active%][u]Activo:[/u][/color]\n• Aumenta la destreza en combate de los siervos. Solo funciona con no muertos aliados. Poseer a un siervo lo vuelve inmune al estado [color=%status%]Encantado[/color] mientras dure la posesión.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfFaith
-    // antes: en="\nA prayer of devotion grants strength to your allies and baffles the undead.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Faith[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.\n\n• Adjacent cultists and undead are [color=%status%]Baffled[/color].\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n•  Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUna plegaria de devoción da fuerza a tus aliados y desconcierta a los no muertos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de fe[/color].\n\n• Al activarla, los aliados adyacentes obtienen el [color=%positive%]20%[/color] de tu Resolución actual como bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• Los cultistas y no muertos adyacentes reciben el estado [color=%status%]Desconcertado[/color].\n\n• Los enemigos con el estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] de daño, Fatiga máxima e Iniciativa.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendPrayerOfFaith <- "\nNothing gets the blood going like a stern declaration of faith.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Faith[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.\n\n• Adjacent cultists and undead are [color=%status%]Baffled[/color].\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n•  Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nNothing gets the blood going like a stern declaration of faith.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Faith[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]20%[/color] of your current Resolve as a bonus to Melee and Ranged Defense.\n\n• Adjacent cultists and undead are [color=%status%]Baffled[/color].\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n•  Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nNada enciende la sangre como una severa declaración de fe.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de fe[/color].\n\n• Al activarla, los aliados adyacentes obtienen el [color=%positive%]20%[/color] de tu Resolución actual como bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• Los cultistas y no muertos adyacentes reciben el estado [color=%status%]Desconcertado[/color].\n\n• Los enemigos con el estado [color=%status%]Desconcertado[/color] sufren [color=%negative%]-15%[/color] de daño, Fatiga máxima e Iniciativa.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfFaith
     {
@@ -10970,12 +10817,11 @@ local pairs = [
         es = "\nUna plegaria de devoción da fuerza a tus aliados y desconcierta a los no muertos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de fe[/color].\n\n• Al activarla, los aliados adyacentes obtienen el [color=%positive%]20%[/color] de tu Resolución actual como bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• Los cultistas y no muertos adyacentes reciben el estado [color=%status%]Desconcertado[/color].\n\n• Los enemigos con el estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] de daño, Fatiga máxima e Iniciativa.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfHope
-    // antes: en="\nA prayer of hope and love restores wellbeing to your allies and tears at the undead.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Hope[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]+20%[/color] of your current Resolve as Hitpoints spread out over several turns. Can not heal more than 10 Hitpoints per turn.\n\n• Inflicts a disintegrating ailment on each adjacent undead dealing [color=%damage%]10[/color] damage per turn for two turns.\n\n• Does not work on cultists.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUna plegaria de esperanza y amor devuelve el bienestar a tus aliados y desgarra a los no muertos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de esperanza[/color].\n\n• Al activarla, los aliados adyacentes obtienen como Puntos de vida un [color=%positive%]+20%[/color] de tu Resolución actual, repartidos a lo largo de varios turnos. No puede curar más de 10 Puntos de vida por turno.\n\n• Inflige a cada no muerto adyacente un mal desintegrador que causa [color=%damage%]10[/color] de daño por turno durante dos turnos.\n\n• No funciona contra los cultistas.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendPrayerOfHope <- "\nPray for hope, pray for love, pray for gifts from gods above.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Hope[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]+20%[/color] of your current Resolve as Hitpoints spread out over several turns. Can not heal more than 10 Hitpoints per turn.\n\n• Inflicts a disintegrating ailment on each adjacent undead dealing [color=%damage%]10[/color] damage per turn for two turns.\n\n• Does not work on cultists.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nPray for hope, pray for love, pray for gifts from gods above.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Prayer of Hope[/color] skill.\n\n• When activated adjacent allies gain [color=%positive%]+20%[/color] of your current Resolve as Hitpoints spread out over several turns. Can not heal more than 10 Hitpoints per turn.\n\n• Inflicts a disintegrating ailment on each adjacent undead dealing [color=%damage%]10[/color] damage per turn for two turns.\n\n• Does not work on cultists.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nReza por esperanza, reza por amor, reza por los dones de los dioses de lo alto.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Plegaria de esperanza[/color].\n\n• Al activarla, los aliados adyacentes obtienen como Puntos de vida un [color=%positive%]+20%[/color] de tu Resolución actual, repartidos a lo largo de varios turnos. No puede curar más de 10 Puntos de vida por turno.\n\n• Inflige a cada no muerto adyacente un mal desintegrador que causa [color=%damage%]10[/color] de daño por turno durante dos turnos.\n\n• No funciona contra los cultistas.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPrayerOfLife
     {
@@ -10987,13 +10833,12 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendPrepared
     {
         en = "\nDon't be caught with your pants down.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Crossbows or Firearms in your bags will be loaded at the start of combat.\n\n• Poisons and bombs cost [color=%positive%]0[/color] AP to use on the first turn.\n"
-        es = ""
+        es = "\nQue no te sorprendan con los pantalones bajados.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las ballestas o armas de fuego que lleves en la bolsa estarán cargadas al inicio del combate.\n\n• Los venenos y las bombas cuestan [color=%positive%]0[/color] PA en el primer turno.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPromisedPotential
-    // antes: en="\nA natural talent, realized.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Upon picking up increase every attribute by [color=%positive%]1-6[/color] depending on how many stars each attribute has. Untalented attributes are increased by [color=%positive%]1[/color], while talented are increased by [color=%positive%]2[/color] for every star.\n" es="\nUn don natural, hecho realidad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al elegirlo, aumenta cada atributo en [color=%positive%]1-6[/color] según cuántas estrellas tenga. Los atributos sin estrellas aumentan en [color=%positive%]1[/color], y los que tienen estrellas, en [color=%positive%]2[/color] por cada estrella.\n"
     {
         en = "\nA natural talent, realized.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Upon picking up increase every attribute by [color=%positive%]1-9[/color] depending on how many stars each attribute has. Untalented attributes are increased by [color=%positive%]1[/color], while talented are increased by [color=%positive%]3[/color] for every star.\n"
-        es = ""
+        es = "\nUn don natural, hecho realidad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al elegirlo, aumenta cada atributo en [color=%positive%]1-9[/color] según cuántas estrellas tenga. Los atributos sin talento aumentan en [color=%positive%]1[/color], y los que tienen talento, en [color=%positive%]3[/color] por cada estrella.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPromisedPotential
     {
@@ -11001,12 +10846,11 @@ local pairs = [
         es = "\nUn don natural, hecho realidad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al elegirlo, aumenta cada atributo en [color=%positive%]1-6[/color] según cuántas estrellas tenga. Los atributos sin estrellas aumentan en [color=%positive%]1[/color], y los que tienen estrellas, en [color=%positive%]2[/color] por cada estrella.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPugilist
-    // antes: en="\nThe first rule of...\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increase [color=%skill%]Hand to Hand[/color] damage by [color=%positive%]25%[/color]. [color=%skill%]Kick[/color] can now be used without a free hand and will do [color=%positive%]10-15[/color] Damage.\n" es="\nLa primera regla de...\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en un [color=%positive%]25%[/color] el daño de [color=%skill%]Mano a mano[/color]. [color=%skill%]Patada[/color] ahora se puede usar sin una mano libre e inflige [color=%positive%]10-15[/color] de daño.\n"
     {
         // ::Const.Strings.PerkDescription.LegendPugilist <- "\nThe first rule of...\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increase [color=%skill%]Hand to Hand[/color] damage by [color=%positive%]25%[/color].\n\n• [color=%skill%]Kick[/color] can now be used without a free hand and will do [color=%positive%]10-15[/color] Damage. Additionally each successful attack decreases it's Action Point cost by [color=%negative%]1[/color] until the end of your turn.\n";
         mode = "pattern"
         en = "\nThe first rule of...\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increase [color=%skill%]Hand to Hand[/color] damage by [color=%positive%]25%[/color].\n\n• [color=%skill%]Kick[/color] can now be used without a free hand and will do [color=%positive%]10-15[/color] Damage. Additionally each successful attack decreases it's Action Point cost by [color=%negative%]1[/color] until the end of your turn.\n"
-        es = ""
+        es = "\nLa primera regla de...\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en un [color=%positive%]25%[/color] el daño de [color=%skill%]Mano a mano[/color].\n\n• [color=%skill%]Patada[/color] ahora se puede usar sin una mano libre e inflige [color=%positive%]10-15[/color] de daño. Además, cada ataque con éxito reduce su coste en Puntos de acción en [color=%negative%]1[/color] hasta el final de tu turno.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPugilist
     {
@@ -11028,12 +10872,11 @@ local pairs = [
         es = "\n'¡EMPUJEN AHORA! ¡ACABEN CON ELLOS!'\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea las habilidades [color=%skill%]Empuje adelante[/color] y [color=%skill%]Descargas coordinadas[/color].\n\n• [color=%skill%]Empuje adelante[/color] otorga [color=%positive%]+10[/color] de Habilidad cuerpo a cuerpo, [color=%positive%]+5[/color] de Resolución y [color=%positive%]+3[/color] de Defensa cuerpo a cuerpo a todos los aliados a cuatro casillas o menos durante un turno.\n\n• [color=%skill%]Descargas coordinadas[/color] otorga [color=%positive%]+10[/color] de ataque a distancia y un [color=%positive%]5%[/color] de bonificación al daño a distancia a todos los aliados a [color=%positive%]4[/color] casillas o menos durante un turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPushTheAdvantage
-    // antes: en="\nCarpe juggular!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional [color=%positive%]20%[/color] damage on hits to the head and chance to hit the head against targets that are [color=%status%]Debilitated[/color], [color=%status%]Knocked Over[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage on hits to the head and chance to hit the head against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n" es="\n¡Carpe yugular!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] adicional de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos en estado [color=%status%]Debilitado[/color] o [color=%status%]Derribado[/color], o que sufran cualquier efecto de herida, como un brazo roto.\n\n• También otorga [color=%positive%]+10%[/color] de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos que sufran cualquiera de los siguientes efectos: [color=%status%]Desconcertado[/color], [color=%status%]Atontado[/color], [color=%status%]Distraído[/color], [color=%status%]Agarrado[/color], [color=%status%]Atrapado en red[/color], [color=%status%]Inmovilizado[/color], [color=%status%]Conmocionado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color], [color=%status%]Aturdido[/color], [color=%status%]Vulnerable[/color], [color=%status%]Atrapado en telaraña[/color] o [color=%status%]Marchito[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendPushTheAdvantage <- "\nThe question isn't who is going to let me - it's who is going to stop me.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional [color=%positive%]20%[/color] damage on hits to the head and chance to hit the head against targets that are [color=%status%]Debilitated[/color], [color=%status%]Knocked Over[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage on hits to the head and chance to hit the head against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n";
         mode = "pattern"
         en = "\nThe question isn't who is going to let me - it's who is going to stop me.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional [color=%positive%]20%[/color] damage on hits to the head and chance to hit the head against targets that are [color=%status%]Debilitated[/color], [color=%status%]Knocked Over[/color] or have sustained any injury effects, like a broken arm.\n\n• Also grants [color=%positive%]+10%[/color] damage on hits to the head and chance to hit the head against targets who suffer from any of the following effects: [color=%status%]Baffled[/color], [color=%status%]Dazed[/color], [color=%status%]Distracted[/color], [color=%status%]Grappled[/color], [color=%status%]Netted[/color], [color=%status%]Rooted[/color], [color=%status%]Shellshocked[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color], [color=%status%]Stunned[/color], [color=%status%]Vulnerable[/color], [color=%status%]Webbed[/color], or [color=%status%]Withered[/color].\n"
-        es = ""
+        es = "\nLa cuestión no es quién me lo va a permitir, sino quién me lo va a impedir.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] adicional de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos en estado [color=%status%]Debilitado[/color] o [color=%status%]Derribado[/color], o que sufran cualquier efecto de herida, como un brazo roto.\n\n• También otorga [color=%positive%]+10%[/color] de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos que sufran cualquiera de los siguientes efectos: [color=%status%]Desconcertado[/color], [color=%status%]Atontado[/color], [color=%status%]Distraído[/color], [color=%status%]Agarrado[/color], [color=%status%]Atrapado en red[/color], [color=%status%]Enraizado[/color], [color=%status%]Conmocionado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color], [color=%status%]Aturdido[/color], [color=%status%]Vulnerable[/color], [color=%status%]Atrapado en telaraña[/color] o [color=%status%]Marchito[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendPushTheAdvantage
     {
@@ -11043,12 +10886,11 @@ local pairs = [
         es = "\n¡Carpe yugular!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]20%[/color] adicional de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos en estado [color=%status%]Debilitado[/color] o [color=%status%]Derribado[/color], o que sufran cualquier efecto de herida, como un brazo roto.\n\n• También otorga [color=%positive%]+10%[/color] de daño en los impactos a la cabeza y de probabilidad de impactar en la cabeza contra objetivos que sufran cualquiera de los siguientes efectos: [color=%status%]Desconcertado[/color], [color=%status%]Atontado[/color], [color=%status%]Distraído[/color], [color=%status%]Agarrado[/color], [color=%status%]Atrapado en red[/color], [color=%status%]Inmovilizado[/color], [color=%status%]Conmocionado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color], [color=%status%]Aturdido[/color], [color=%status%]Vulnerable[/color], [color=%status%]Atrapado en telaraña[/color] o [color=%status%]Marchito[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRaiseUndead
-    // antes: en="\nRaise the dead, and turn them into your own personal army.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks [color=%skill%]Conduct Seance[/color] skill which allows you to summon zombies from dead enemies.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nAlza a los muertos y conviértelos en tu propio ejército personal.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Celebrar sesión[/color], que te permite invocar zombis a partir de enemigos muertos.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendRaiseUndead <- "\nWorking with fresh corpses takes much less work than carefully preparing carrion for later use.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks [color=%skill%]Conduct Seance[/color] skill which allows you to summon zombies from dead enemies.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nWorking with fresh corpses takes much less work than carefully preparing carrion for later use.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks [color=%skill%]Conduct Seance[/color] skill which allows you to summon zombies from dead enemies.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nTrabajar con cadáveres frescos cuesta mucho menos que preparar con cuidado la carroña para usarla más tarde.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Celebrar sesión[/color], que te permite invocar zombis a partir de enemigos muertos.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRaiseUndead
     {
@@ -11058,10 +10900,9 @@ local pairs = [
         es = "\nAlza a los muertos y conviértelos en tu propio ejército personal.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Celebrar sesión[/color], que te permite invocar zombis a partir de enemigos muertos.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRebound
-    // antes: en="\nSurpass your limits!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue regeneration is increased by [color=%positive%]10%[/color] of your currently accumulated Fatigue rounded up.\n" es="\n¡Supera tus límites!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La recuperación de Fatiga aumenta en un [color=%positive%]10%[/color] de tu Fatiga acumulada actual, redondeado hacia arriba.\n"
     {
         en = "\nThe Gods' work does not care for exhaustion.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Fatigue regeneration is increased by [color=%positive%]10%[/color] of your currently accumulated Fatigue rounded up.\n"
-        es = ""
+        es = "\nLa obra de los dioses no entiende de agotamiento.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La recuperación de Fatiga aumenta en un [color=%positive%]10%[/color] de tu Fatiga acumulada actual, redondeado hacia arriba.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRebound
     {
@@ -11074,10 +10915,9 @@ local pairs = [
         es = "\nTeje un poco de tu magia entre los despojos de un cadáver para poder aprovechar más recursos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la frecuencia con la que obtienes Carroña humana y Huesos humanos como botín.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRecuperation
-    // antes: en="\nHeal more effectively over time.\n\n[color=%passive%][u]Passive:[/u][/color]\n• At the end of combat recover [color=%positive%]30%[/color] of your missing health and injuries recover [color=%positive%]1[/color] day faster.\n" es="\nTe curas con más eficacia con el paso del tiempo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al final del combate recuperas el [color=%positive%]30%[/color] de la salud perdida y las heridas sanan [color=%positive%]1[/color] día antes.\n"
     {
         en = "\nEvery day is a new beginning.\n\n[color=%passive%][u]Passive:[/u][/color]\n• At the end of combat recover [color=%positive%]30%[/color] of your missing health and injuries recover [color=%positive%]1[/color] day faster.\n"
-        es = ""
+        es = "\nCada día es un nuevo comienzo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al final del combate recuperas el [color=%positive%]30%[/color] de la salud perdida y las heridas sanan [color=%positive%]1[/color] día antes.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRecuperation
     {
@@ -11092,15 +10932,14 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendReturnFavor
     {
         en = "\nStrike back with interest!\n\n[color=%passive%][u]Passive:[/u][/color]\n• If you're armed with a shield and a melee attack is fully blocked, you will strike back with your shield.\n\n• If you're armed with a ranged weapon and a ranged attack misses you, gain a chance to fire back at your attacker. The chance is based on Ranged Defense.\n"
-        es = ""
+        es = "\n¡Devuelve el golpe con intereses!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Si llevas un escudo y bloqueas por completo un ataque cuerpo a cuerpo, devuelves el golpe con tu escudo.\n\n• Si llevas un arma a distancia y un ataque a distancia te falla, tienes una probabilidad de devolver el disparo a tu atacante. La probabilidad se basa en la Defensa a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoots
-    // antes: en="\nSummon roots and vines to entangle your enemies.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Root[/color] skill which allows you to [color=%status%]Root[/color] any enemy within eight tiles.\n\n• [color=%status%]Rooted[/color] enemies have their Melee Defense, Ranged Defense, and Initiative reduced by [color=%negative%]35%[/color].\n\n• If affected by rain AP cost is reduced by [color=%negative%]1[/color] and Fatigue cost is reduced by [color=%negative%]10[/color].\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nInvoca raíces y enredaderas para atrapar a tus enemigos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enraizar[/color], que te permite [color=%status%]Enraizar[/color] a cualquier enemigo en un radio de ocho casillas.\n\n• Los enemigos con el estado [color=%status%]Enraizado[/color] ven reducidas un [color=%positive%]35%[/color] su Defensa cuerpo a cuerpo, su Defensa a distancia y su Iniciativa.\n\n• Bajo los efectos de la lluvia, el coste de PA se reduce en [color=%positive%]1[/color] y el de Fatiga en [color=%positive%]10[/color].\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendRoots <- "\nYou can drive out nature with a pitchfork, but it always comes roaring back again.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Root[/color] skill which allows you to [color=%status%]Root[/color] any enemy within eight tiles.\n\n• [color=%status%]Rooted[/color] enemies have their Melee Defense, Ranged Defense, and Initiative reduced by [color=%negative%]35%[/color].\n\n• If affected by rain AP cost is reduced by [color=%negative%]1[/color] and Fatigue cost is reduced by [color=%negative%]10[/color].\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nYou can drive out nature with a pitchfork, but it always comes roaring back again.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Root[/color] skill which allows you to [color=%status%]Root[/color] any enemy within eight tiles.\n\n• [color=%status%]Rooted[/color] enemies have their Melee Defense, Ranged Defense, and Initiative reduced by [color=%negative%]35%[/color].\n\n• If affected by rain AP cost is reduced by [color=%negative%]1[/color] and Fatigue cost is reduced by [color=%negative%]10[/color].\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nPuedes expulsar a la naturaleza con una horca, pero siempre vuelve con más fuerza.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Enraizar[/color], que te permite [color=%status%]Enraizar[/color] a cualquier enemigo en un radio de ocho casillas.\n\n• Los enemigos con el estado [color=%status%]Enraizado[/color] ven reducidas un [color=%negative%]35%[/color] su Defensa cuerpo a cuerpo, su Defensa a distancia y su Iniciativa.\n\n• Bajo los efectos de la lluvia, el coste de PA se reduce en [color=%negative%]1[/color] y el de Fatiga en [color=%negative%]10[/color].\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendRoots
     {
@@ -11117,12 +10956,11 @@ local pairs = [
         es = "\nCorroe la armadura enemiga con óxido arcano y debilita sus defensas.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Oxidar[/color], que inflige daño a la armadura en función de la Iniciativa actual del lanzador. Además, inflige [color=%damage%]10[/color] de daño a los Puntos de vida, ignorando la armadura.\n\n• La probabilidad de impacto se basa en la Habilidad a distancia y tiene un alcance de tres casillas.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendScry
-    // antes: en="\nUse your extraordinary senses to notice things no one else can.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Scry[/color] skill which reveals everything within twelve tiles.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nUsa tus sentidos extraordinarios para percibir lo que nadie más puede.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Escrutar[/color], que revela todo lo que hay a doce casillas o menos.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendScry <- "\nA raven's eye view.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Scry[/color] skill which reveals everything within twelve tiles.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA raven's eye view.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Scry[/color] skill which reveals everything within twelve tiles.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nA vista de cuervo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Escrutar[/color], que revela todo lo que hay a doce casillas o menos.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendScry
     {
@@ -11132,12 +10970,11 @@ local pairs = [
         es = "\nUsa tus sentidos extraordinarios para percibir lo que nadie más puede.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Escrutar[/color], que revela todo lo que hay a doce casillas o menos.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSecondWind
-    // antes: en="\nEven the fiercest battles can't keep you down.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When falling below [color=%negative%]50%[/color] Hitpoints for the first time in each combat, fully refresh your Fatigue, and grant [color=%positive%]+5[/color] Fatigue Recovery for 3 turns.\n\n• Additionally, remove any [color=%status%]Stun[/color], [color=%status%]Daze[/color], [color=%status%]Stagger[/color], [color=%status%]Baffle[/color], [color=%status%]Charmed[/color] or [color=%status%]Sleeping[/color] status.\n\n• Only occurs once per combat.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Second Wind[/color] skill with the same effects as the passive.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]0[/color] Fatigue. Can only be used once per combat when accumulated fatigue is more than 50% of maximum. If the passive effect activates the active can't be used.\n" es="\nNi las batallas más feroces pueden contigo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La primera vez en cada combate que bajes del [color=%negative%]50%[/color] de los Puntos de vida, recuperas por completo la Fatiga y obtienes [color=%positive%]+5[/color] a la recuperación de Fatiga durante 3 turnos.\n\n• Además, elimina cualquier estado de [color=%status%]Aturdido[/color], [color=%status%]Atontado[/color], [color=%status%]Tambaleante[/color], [color=%status%]Desconcertado[/color], [color=%status%]Encantado[/color] o [color=%status%]Durmiendo[/color].\n\n• Solo ocurre una vez por combate.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Segundo aliento[/color], con los mismos efectos que la pasiva.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]0[/color] de Fatiga. Solo se puede usar una vez por combate, cuando la fatiga acumulada supera el 50% del máximo. Si se activa el efecto pasivo, no se puede usar la activa.\n"
     {
         // ::Const.Strings.PerkDescription.LegendSecondWind <- "\nVictory is reserved for those who are willing to pay its price.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When falling below [color=%negative%]50%[/color] Hitpoints for the first time in each combat, fully refresh your Fatigue, and grant [color=%positive%]+5[/color] Fatigue Recovery for 3 turns.\n\n• Additionally, remove any [color=%status%]Baffled[/color], [color=%status%]Charmed[/color], [color=%status%]Dazed[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color] or [color=%status%]Stunned[/color] status.\n\n• Only occurs once per combat.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Second Wind[/color] skill with the same effects as the passive.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]0[/color] Fatigue. Can only be used once per combat when accumulated fatigue is more than 50% of maximum. If the passive effect activates the active can't be used.\n";
         mode = "pattern"
         en = "\nVictory is reserved for those who are willing to pay its price.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When falling below [color=%negative%]50%[/color] Hitpoints for the first time in each combat, fully refresh your Fatigue, and grant [color=%positive%]+5[/color] Fatigue Recovery for 3 turns.\n\n• Additionally, remove any [color=%status%]Baffled[/color], [color=%status%]Charmed[/color], [color=%status%]Dazed[/color], [color=%status%]Sleeping[/color], [color=%status%]Staggered[/color] or [color=%status%]Stunned[/color] status.\n\n• Only occurs once per combat.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Second Wind[/color] skill with the same effects as the passive.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]0[/color] Fatigue. Can only be used once per combat when accumulated fatigue is more than 50% of maximum. If the passive effect activates the active can't be used.\n"
-        es = ""
+        es = "\nLa victoria está reservada a quienes están dispuestos a pagar su precio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La primera vez en cada combate que bajes del [color=%negative%]50%[/color] de los Puntos de vida, recuperas por completo la Fatiga y obtienes [color=%positive%]+5[/color] a la recuperación de Fatiga durante 3 turnos.\n\n• Además, elimina cualquier estado de [color=%status%]Desconcertado[/color], [color=%status%]Encantado[/color], [color=%status%]Atontado[/color], [color=%status%]Durmiendo[/color], [color=%status%]Tambaleante[/color] o [color=%status%]Aturdido[/color].\n\n• Solo ocurre una vez por combate.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Segundo aliento[/color], con los mismos efectos que la pasiva.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]0[/color] de Fatiga. Solo se puede usar una vez por combate, cuando la fatiga acumulada supera el 50% del máximo. Si se activa el efecto pasivo, no se puede usar la activa.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSecondWind
     {
@@ -11147,12 +10984,11 @@ local pairs = [
         es = "\nNi las batallas más feroces pueden contigo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La primera vez en cada combate que bajes del [color=%negative%]50%[/color] de los Puntos de vida, recuperas por completo la Fatiga y obtienes [color=%positive%]+5[/color] a la recuperación de Fatiga durante 3 turnos.\n\n• Además, elimina cualquier estado de [color=%status%]Aturdido[/color], [color=%status%]Atontado[/color], [color=%status%]Tambaleante[/color], [color=%status%]Desconcertado[/color], [color=%status%]Encantado[/color] o [color=%status%]Durmiendo[/color].\n\n• Solo ocurre una vez por combate.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Segundo aliento[/color], con los mismos efectos que la pasiva.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]0[/color] de Fatiga. Solo se puede usar una vez por combate, cuando la fatiga acumulada supera el 50% del máximo. Si se activa el efecto pasivo, no se puede usar la activa.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendShieldsUp
-    // antes: en="\nDrilling your troops in a shieldwall prepares their reaction time to avoid early deaths on the battlefield.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Taking this perk ensures every mercenary with a shield will use [color=%skill%]shieldwall[/color] before the start of each battle.\n" es="\nAdiestrar a tus tropas en el muro de escudos agiliza sus reflejos y evita muertes tempranas en el campo de batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Con esta ventaja, todo mercenario con escudo usará [color=%skill%]Muro de escudos[/color] antes del comienzo de cada combate.\n"
     {
         // ::Const.Strings.PerkDescription.LegendShieldsUp <- "\nA warrior carries his shield for the sake of the entire line.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Taking this perk ensures every mercenary with a shield will use [color=%skill%]shieldwall[/color] before the start of each battle.\n";
         mode = "pattern"
         en = "\nA warrior carries his shield for the sake of the entire line.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Taking this perk ensures every mercenary with a shield will use [color=%skill%]shieldwall[/color] before the start of each battle.\n"
-        es = ""
+        es = "\nUn guerrero lleva su escudo por el bien de toda la línea.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Con esta ventaja, todo mercenario con escudo usará [color=%skill%]Muro de escudos[/color] antes del comienzo de cada combate.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendShieldsUp
     {
@@ -11172,10 +11008,9 @@ local pairs = [
         es = "\nUn as en la manga.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los objetos arrojadizos equipados que usan munición recuperan 1 de munición cada turno.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSlumber
-    // antes: en="\n[color=%active%][u]Active:[/u][/color]\n• Use soothing vapours to lull an enemy to sleep. The chance of success is determined by the Resolves of the user and target.\n" es="\n[color=%active%][u]Activo:[/u][/color]\n• Usa vapores sedantes para sumir a un enemigo en el sueño. La probabilidad de éxito depende de la Resolución del usuario y del objetivo.\n"
     {
         en = "\nClose your eyes. Sleep.\n\n[color=%active%][u]Active:[/u][/color]\n• Use soothing vapours to lull an enemy to sleep. The chance of success is determined by the Resolves of the user and target.\n"
-        es = ""
+        es = "\nCierra los ojos. Duerme.\n\n[color=%active%][u]Activo:[/u][/color]\n• Usa vapores sedantes para sumir a un enemigo en el sueño. La probabilidad de éxito depende de la Resolución del usuario y del objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMagicSleep
     {
@@ -11183,12 +11018,11 @@ local pairs = [
         es = "\n[color=%active%][u]Activo:[/u][/color]\n• Usa vapores sedantes para sumir a un enemigo en el sueño. La probabilidad de éxito depende de la Resolución del usuario y del objetivo.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSmashingShields
-    // antes: en="\nSome folks take joy in the simple pleasures of destroying shields.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]+50%[/color] damage to shields when using [color=%skill%]Split Shield[/color] or a Throwing Spear.\n• If the shield is destroyed, gain [color=%positive%]4[/color] additional AP and any damage above the max durability of the target's shield will hit the target.\n\n• When [color=%status%]Dual Wielding[/color] axes, [color=%skill%]Split Shield[/color] uses the combined shield damage from both weapons.\n" es="\nHay quien disfruta del sencillo placer de destrozar escudos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]+50%[/color] adicional de daño a los escudos al usar [color=%skill%]Romper escudo[/color] o una Lanza arrojadiza.\n• Si el escudo queda destruido, obtienes [color=%positive%]4[/color] PA adicionales, y cualquier daño que supere la durabilidad máxima del escudo del objetivo alcanza al objetivo.\n\n• Al ir [color=%status%]Con dos armas[/color] con hachas, [color=%skill%]Romper escudo[/color] usa el daño a escudos combinado de ambas armas.\n"
     {
         // ::Const.Strings.PerkDescription.LegendSmashingShields <- "\nSome folks take joy in the simple pleasures like destroying shields.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]+50%[/color] damage to shields when using [color=%skill%]Split Shield[/color] or a Throwing Spear.\n\n• If the shield is destroyed, gain [color=%positive%]4[/color] additional AP and any damage above the max durability of the target's shield will hit the target.";
         mode = "pattern"
         en = "\nSome folks take joy in the simple pleasures like destroying shields.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants an additional [color=%positive%]+50%[/color] damage to shields when using [color=%skill%]Split Shield[/color] or a Throwing Spear.\n\n• If the shield is destroyed, gain [color=%positive%]4[/color] additional AP and any damage above the max durability of the target's shield will hit the target."
-        es = ""
+        es = "\nHay quien disfruta de placeres sencillos, como destrozar escudos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]+50%[/color] adicional de daño a los escudos al usar [color=%skill%]Romper escudo[/color] o una Lanza arrojadiza.\n\n• Si el escudo queda destruido, obtienes [color=%positive%]4[/color] PA adicionales, y cualquier daño que supere la durabilidad máxima del escudo del objetivo alcanza al objetivo."
     }
     // context: ::Const.Strings.PerkDescription.LegendSmashingShields
     {
@@ -11198,12 +11032,11 @@ local pairs = [
         es = "\nHay quien disfruta del sencillo placer de destrozar escudos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga un [color=%positive%]+50%[/color] adicional de daño a los escudos al usar [color=%skill%]Romper escudo[/color] o una Lanza arrojadiza.\n• Si el escudo queda destruido, obtienes [color=%positive%]4[/color] PA adicionales, y cualquier daño que supere la durabilidad máxima del escudo del objetivo alcanza al objetivo.\n\n• Al ir [color=%status%]Con dos armas[/color] con hachas, [color=%skill%]Romper escudo[/color] usa el daño a escudos combinado de ambas armas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSmackdown
-    // antes: en="\nUse your size and strength to dominate the battlefield, combining the best of both worlds in offense and defense.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Effectiveness vs Armor is increased by [color=%positive%]30%[/color] for any weapon used.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wind Up[/color] skill which allows you to knock back and [color=%status%]Baffle[/color] an opponent on your next swing.\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n• When wielding a two-handed weapon, reduces AP cost to [color=%negative%]1[/color]. Works only with melee weapons, unarmed attacks and one handed slings. With one handed slings it will grant the [color=%skill%]Prepare Bullet[/color] effect.\n" es="\nUsa tu tamaño y tu fuerza para dominar el campo de batalla, combinando lo mejor de ambos mundos en ataque y defensa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La eficacia contra armadura aumenta en un [color=%positive%]30%[/color] con cualquier arma.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tomar impulso[/color], que te permite hacer retroceder y [color=%status%]Desconcertar[/color] a un oponente con tu siguiente golpe.\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n• Al empuñar un arma a dos manos, reduce el coste en PA a [color=%positive%]1[/color]. Solo funciona con armas cuerpo a cuerpo, ataques sin armas y hondas a una mano. Con hondas a una mano, otorga el efecto [color=%skill%]Preparar disparo[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendSmackdown <- "\nThere's no need to overthink things when they can be smashed instead.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Effectiveness vs Armor is increased by [color=%positive%]30%[/color] for any weapon used.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wind Up[/color] skill which allows you to knock back and [color=%status%]Baffle[/color] an opponent on your next swing.\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n\n• When wielding a two-handed weapon, reduces AP cost to [color=%negative%]1[/color]. Works only with melee weapons, unarmed attacks and one handed slings. With one handed slings it will grant the [color=%skill%]Prepare Bullet[/color] effect.\n";
         mode = "pattern"
         en = "\nThere's no need to overthink things when they can be smashed instead.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Effectiveness vs Armor is increased by [color=%positive%]30%[/color] for any weapon used.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wind Up[/color] skill which allows you to knock back and [color=%status%]Baffle[/color] an opponent on your next swing.\n\n• [color=%status%]Baffled[/color] enemies suffer [color=%negative%]-15%[/color] Damage, Max Fatigue, and Initiative.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n\n• When wielding a two-handed weapon, reduces AP cost to [color=%negative%]1[/color]. Works only with melee weapons, unarmed attacks and one handed slings. With one handed slings it will grant the [color=%skill%]Prepare Bullet[/color] effect.\n"
-        es = ""
+        es = "\nNo hace falta darle tantas vueltas a las cosas cuando puedes aplastarlas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La eficacia contra armadura aumenta en un [color=%positive%]30%[/color] con cualquier arma.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tomar impulso[/color], que te permite hacer retroceder y [color=%status%]Desconcertar[/color] a un oponente con tu siguiente golpe.\n\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%negative%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n\n• Al empuñar un arma a dos manos, reduce el coste en PA a [color=%negative%]1[/color]. Solo funciona con armas cuerpo a cuerpo, ataques sin armas y hondas a una mano. Con hondas a una mano, otorga el efecto [color=%skill%]Preparar disparo[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSmackdown
     {
@@ -11213,12 +11046,11 @@ local pairs = [
         es = "\nUsa tu tamaño y tu fuerza para dominar el campo de batalla, combinando lo mejor de ambos mundos en ataque y defensa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La eficacia contra armadura aumenta en un [color=%positive%]30%[/color] con cualquier arma.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Tomar impulso[/color], que te permite hacer retroceder y [color=%status%]Desconcertar[/color] a un oponente con tu siguiente golpe.\n• Los enemigos en estado [color=%status%]Desconcertado[/color] sufren [color=%positive%]-15%[/color] al daño, la Fatiga máxima y la Iniciativa.\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n• Al empuñar un arma a dos manos, reduce el coste en PA a [color=%positive%]1[/color]. Solo funciona con armas cuerpo a cuerpo, ataques sin armas y hondas a una mano. Con hondas a una mano, otorga el efecto [color=%skill%]Preparar disparo[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpearwaller
-    // antes: en="\nEndless training in holding the line in a spear wall has made it a second nature.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Spearwall[/color] costs [color=%negative%]-50%[/color] less Fatigue.\n\n• [color=%skill%]Spearwall[/color] AP cost is reduced by [color=%negative%]1[/color].\n\n• [color=%skill%]Spearwall[/color] does [color=%positive%]+25%[/color] damage.\n" es="\nEl entrenamiento incansable para mantener la línea en un muro de lanzas lo ha convertido en algo natural.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Muro de lanzas[/color] cuesta un [color=%positive%]-50%[/color] menos de Fatiga.\n\n• El coste en PA de [color=%skill%]Muro de lanzas[/color] se reduce en [color=%positive%]1[/color].\n\n• [color=%skill%]Muro de lanzas[/color] inflige [color=%positive%]+25%[/color] de daño.\n"
     {
         // ::Const.Strings.PerkDescription.LegendSpearwaller <- "\nHold the line in a spear wall endlessly and it becomes a second nature.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Spearwall[/color] costs [color=%negative%]-50%[/color] less Fatigue.\n\n• [color=%skill%]Spearwall[/color] AP cost is reduced by [color=%negative%]1[/color].\n\n• [color=%skill%]Spearwall[/color] does [color=%positive%]+25%[/color] damage.\n";
         mode = "pattern"
         en = "\nHold the line in a spear wall endlessly and it becomes a second nature.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Spearwall[/color] costs [color=%negative%]-50%[/color] less Fatigue.\n\n• [color=%skill%]Spearwall[/color] AP cost is reduced by [color=%negative%]1[/color].\n\n• [color=%skill%]Spearwall[/color] does [color=%positive%]+25%[/color] damage.\n"
-        es = ""
+        es = "\nMantener la línea en un muro de lanzas una y otra vez acaba por convertirse en una segunda naturaleza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Muro de lanzas[/color] cuesta un [color=%negative%]-50%[/color] menos de Fatiga.\n\n• El coste en PA de [color=%skill%]Muro de lanzas[/color] se reduce en [color=%negative%]1[/color].\n\n• [color=%skill%]Muro de lanzas[/color] inflige [color=%positive%]+25%[/color] de daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecSpearWall
     {
@@ -11265,10 +11097,9 @@ local pairs = [
         es = "\nAntes desenterrabas tumbas; ahora las cavas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar una Pala.\n\n• Al adquirir [color=%perk%]Dominio de la Maza[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Mazas a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n\n• Si usas una Pala, también recibes la habilidad Aturdir.\n\n• Al usar una Maza a dos manos, también recibes el efecto Cavando tumbas, que otorga bonificaciones a la Iniciativa, el daño y la Resolución según la cantidad de cadáveres que haya en el campo de batalla.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistHerbalist
-    // antes: en="\nCall an 'erbalist...But not for me!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]30%[/color] of lowered threshold to inflict injuries as additional damage to hitpoints while using a Sickle.\n\n• When taking [color=%perk%]Sword Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as One Handed Swords, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% by 5% for each level with the maximum bonus gained at level 15.\n" es="\nLlamen a un herbolario... ¡pero no para mí!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y un [color=%positive%]30%[/color] de la reducción del umbral para infligir heridas como daño adicional a los Puntos de vida al usar una Hoz.\n\n• Al adquirir [color=%perk%]Dominio de la Espada[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Espadas a una mano, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n"
     {
         en = "\nCall a 'erbalist...But not for me!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and [color=%positive%]30%[/color] of lowered threshold to inflict injuries as additional damage to hitpoints while using a Sickle.\n\n• When taking [color=%perk%]Sword Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as One Handed Swords, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% by 5% for each level with the maximum bonus gained at level 15.\n"
-        es = ""
+        es = "\nLlamen a un herbolario... ¡pero no para mí!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar y un [color=%positive%]30%[/color] de la reducción del umbral para infligir heridas como daño adicional a los Puntos de vida al usar una Hoz.\n\n• Al adquirir [color=%perk%]Dominio de la Espada[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Espadas a una mano, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistHerbalist
     {
@@ -11298,12 +11129,11 @@ local pairs = [
         es = "\nPartir rocas y partir cráneos no es tan distinto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Martillo a dos manos, un Pico o un Pico militar.\n\n• Al adquirir [color=%perk%]Dominio del Martillo[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Martillos a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n\n• La bonificación se duplica contra Ifrits y Troles de roca.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistMusician
-    // antes: en="\nTaverns have taught you that instruments can be used to make spin tunes, bash heads and block a thrown vegetable.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]3[/color] Hitpoints and [color=%positive%]2[/color] Fatigue, respectively.\n\n• Gain [color=%positive%]+10[/color] Melee Defense when using Musical Instruments.\n" es="\nLas tabernas te han enseñado que los instrumentos sirven para tocar melodías, partir cabezas y parar una verdura lanzada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color] en [color=%positive%]3[/color] Puntos de vida y [color=%positive%]2[/color] de Fatiga, respectivamente.\n\n• Obtienes [color=%positive%]+10[/color] de Defensa cuerpo a cuerpo al usar instrumentos musicales.\n"
     {
         // ::Const.Strings.PerkDescription.LegendSpecialistMusician <- "\nTaverns have taught you that instruments can be used to make spin tunes, bash heads and block a thrown vegetable.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]2[/color].\n\n• Gain [color=%positive%]+10[/color] Melee Defense when using Musical Instruments.\n";
         mode = "pattern"
         en = "\nTaverns have taught you that instruments can be used to make spin tunes, bash heads and block a thrown vegetable.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effects of [color=%skill%]Song of Life[/color] and [color=%skill%]War Chant[/color] by [color=%positive%]2[/color].\n\n• Gain [color=%positive%]+10[/color] Melee Defense when using Musical Instruments.\n"
-        es = ""
+        es = "\nLas tabernas te han enseñado que los instrumentos sirven para tocar melodías, partir cabezas y parar una verdura lanzada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta en [color=%positive%]2[/color] los efectos de [color=%skill%]Canción de vida[/color] y [color=%skill%]Canto de guerra[/color].\n\n• Obtienes [color=%positive%]+10[/color] de Defensa cuerpo a cuerpo al usar instrumentos musicales.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistMusician
     {
@@ -11320,10 +11150,9 @@ local pairs = [
         es = "\nDe la caza menor a las grandes recompensas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Arco torcido o un Arco corto.\n\n• Al usar Flechas antiarmadura obtienes [color=%positive%]+25%[/color] de penetración de armadura.\n\n• Al usar Flechas de punta ancha obtienes un [color=%positive%]10%[/color] de daño adicional y causas un [color=%status%]Sangrado[/color] leve pero duradero a cualquier objetivo al que inflijas daño directo a los Puntos de vida con cualquier arma.\n\n• El [color=%status%]Sangrado[/color] inflige [color=%damage%]2[/color] de daño por turno y dura cinco turnos.\n\n• Al adquirir [color=%perk%]Dominio del Arco[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como Arcos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n\n• La bonificación se duplica contra Lobos y Hienas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistPrisoner
-    // antes: en="\nLife on the streets has shown you how to properly bury a knife in another person.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit while using any Knife.\n\n• When taking [color=%perk%]Dagger Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Daggers, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% by 5% for each level with the maximum bonus gained at level 15.\n\n• You will also receive the Deathblow skill and Daggers that already have Deathblow, like Qatal Daggers, will have a buffed version.\n" es="\nLa vida en las calles te ha enseñado a clavar bien un cuchillo en otra persona.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] de probabilidad de impactar al usar cualquier cuchillo.\n\n• Al elegir [color=%perk%]Dominio de la Daga[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como dagas, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente un 5% por nivel hasta el 100%, con la bonificación máxima en el nivel 15.\n\n• También recibes la habilidad Golpe mortal, y las dagas que ya tienen Golpe mortal, como las dagas Qatal, tendrán una versión mejorada.\n"
     {
         en = "\nLife on the streets has shown you how to properly bury a knife in another person.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain [color=%positive%]+12[/color] chance to hit and an additional [color=%positive%]20%[/color] of damage will ignore armor while using any Knife.\n\n• When taking [color=%perk%]Dagger Mastery[/color] you will also gain [color=%positive%]10%[/color] bonus damage.\n\n• For other weapons classified as Daggers, you can get a scaling percentage of these bonuses, starting from 25% and increasing gradually to 100% by 5% for each level with the maximum bonus gained at level 15.\n"
-        es = ""
+        es = "\nLa vida en las calles te ha enseñado a clavar bien un cuchillo en otra persona.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al usar cualquier cuchillo, obtienes [color=%positive%]+12[/color] de probabilidad de impactar y un [color=%positive%]20%[/color] adicional del daño ignora la armadura.\n\n• Al elegir [color=%perk%]Dominio de la Daga[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con otras armas clasificadas como dagas, puedes obtener un porcentaje escalonado de estas bonificaciones, que empieza en un 25% y aumenta gradualmente un 5% por nivel hasta el 100%, con la bonificación máxima en el nivel 15.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecialistPrisoner
     {
@@ -11363,12 +11192,11 @@ local pairs = [
         es = "\n¡Árbol va!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes [color=%positive%]+12[/color] a la probabilidad de impactar al usar un Hacha de leñador o un Serrucho.\n\n• Al adquirir [color=%perk%]Dominio del Hacha[/color] también obtienes un [color=%positive%]10%[/color] de daño adicional.\n\n• Con armas no especializadas clasificadas como Hachas a dos manos, obtienes un porcentaje progresivo de estas bonificaciones, que empieza en el 25% y aumenta un 5% por nivel hasta llegar al 100% en el nivel 15.\n\n• Permite a este personaje recoger madera mientras está en el campamento.\n\n• La bonificación se duplica contra Schrats.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendStaffSpins
-    // antes: en="\nMaster the movements required to spin your staff in a great flourish that lands with additional force.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Any strike with a staff that would normally [color=%status%]Daze[/color], also [color=%status%]Stuns[/color] and [color=%status%]Staggers[/color].\n" es="\nDomina los movimientos necesarios para girar el bastón en una gran floritura que golpea con más fuerza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cualquier golpe con bastón que normalmente [color=%status%]Atontaría[/color] también [color=%status%]Aturde[/color] y [color=%status%]Hace tambalear[/color].\n"
     {
         // ::Const.Strings.PerkDescription.LegendStaffSpins <- "\nSpin to win.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Any strike with a staff that would normally [color=%status%]Daze[/color], also [color=%status%]Stuns[/color] and [color=%status%]Staggers[/color].\n\n• Attacking with a staff will target a random adjacent target with a follow up attack.\n";
         mode = "pattern"
         en = "\nSpin to win.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Any strike with a staff that would normally [color=%status%]Daze[/color], also [color=%status%]Stuns[/color] and [color=%status%]Staggers[/color].\n\n• Attacking with a staff will target a random adjacent target with a follow up attack.\n"
-        es = ""
+        es = "\nGira para ganar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cualquier golpe con bastón que normalmente [color=%status%]Atontaría[/color] también [color=%status%]Aturde[/color] y [color=%status%]Hace tambalear[/color].\n\n• Atacar con un bastón lanza un ataque de seguimiento contra un objetivo adyacente al azar.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSpecStaffStun
     {
@@ -11393,10 +11221,9 @@ local pairs = [
         es = "\nLos años que has pasado alimentando y cuidando halcones los han convertido en tus amigos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Invoca a un halcón para que te guíe en combate.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSummonFamiliar
-    // antes: en="\nSummon feline familiar to your aide. Don't worry, this particular cat has nine times a million lives.\n\n[color=%active%][u]Active:[/u][/color]\n• Summons a feline familiar to your side in battle.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nInvoca a un familiar felino en tu ayuda. No te preocupes: este gato en concreto tiene siete veces un millón de vidas.\n\n[color=%active%][u]Activo:[/u][/color]\n• Invoca a un familiar felino a tu lado en batalla.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         en = "\nDon't worry, this particular cat has nine times a million lives.\n\n[color=%active%][u]Active:[/u][/color]\n• Summons a feline familiar to your side in battle.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nNo te preocupes: este gato en concreto tiene siete veces un millón de vidas.\n\n[color=%active%][u]Activo:[/u][/color]\n• Invoca a un familiar felino a tu lado en batalla.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSummonCat
     {
@@ -11409,12 +11236,11 @@ local pairs = [
         es = "\nForjar lazos estrechos con los sabuesos te permite llamarlos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Invoca a un sabueso leal a tu lado en combate.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSummonStorm
-    // antes: en="\nControl the elements, calling down the rain.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Summon Storm[/color] skill.\n\n• The first cast brings on light rain, the second cast brings a heavy storm.\n\n• Must have empty hands.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nControla los elementos y haz que caiga la lluvia.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Invocar tormenta[/color].\n\n• El primer lanzamiento trae una lluvia ligera; el segundo, una fuerte tormenta.\n\n• Debes tener las manos vacías.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendSummonStorm <- "\nI'm bringing home the rain.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Summon Storm[/color] skill.\n\n• The first cast brings on light rain, the second cast brings a heavy storm.\n\n• Must have an empty main hand or hold a magic staff.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nI'm bringing home the rain.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Summon Storm[/color] skill.\n\n• The first cast brings on light rain, the second cast brings a heavy storm.\n\n• Must have an empty main hand or hold a magic staff.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]20[/color] Fatigue.\n"
-        es = ""
+        es = "\nTraigo la lluvia a casa.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Invocar tormenta[/color].\n\n• El primer lanzamiento trae una lluvia ligera; el segundo, una fuerte tormenta.\n\n• Debes tener la mano principal vacía o sostener un bastón mágico.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSummonStorm
     {
@@ -11429,12 +11255,11 @@ local pairs = [
         es = "\nCultivar una relación con los lobos te permite llamarlos a tu lado.\n\n[color=%active%][u]Activo:[/u][/color]\n• Invoca a un lobo para que te ayude en combate.\n\n• Cuesta [color=%negative%]7[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendStupefy
-    // antes: en="\n[color=%active%][u]Active:[/u][/color]\n• Assault the senses of your target with a conjured flurry of colorful sparks, whirs, and pops. Such an astonishing display is sure to leave anyone too [color=%status%]Bewildered[/color] to fight effectively.\n\n Does no damage.\n" es="\n[color=%active%][u]Activo:[/u][/color]\n• Asalta los sentidos de tu objetivo con una lluvia conjurada de chispas de colores, zumbidos y chasquidos. Semejante espectáculo dejará a cualquiera demasiado [color=%status%]Perplejo[/color] para luchar con eficacia.\n\n No inflige daño.\n"
     {
         // ::Const.Strings.PerkDescription.LegendStupefy <- "\nDistracted. Drooling. Still, an improvement for some.\n\n[color=%active%][u]Active:[/u][/color]\n• Assault the senses of your target with a conjured flurry of colorful sparks, whirs, and pops. Such an astonishing display is sure to leave anyone too [color=%status%]Bewildered[/color] to fight effectively.\n\n Does no damage.\n";
         mode = "pattern"
         en = "\nDistracted. Drooling. Still, an improvement for some.\n\n[color=%active%][u]Active:[/u][/color]\n• Assault the senses of your target with a conjured flurry of colorful sparks, whirs, and pops. Such an astonishing display is sure to leave anyone too [color=%status%]Bewildered[/color] to fight effectively.\n\n Does no damage.\n"
-        es = ""
+        es = "\nDistraído. Babeando. Aun así, para algunos es una mejora.\n\n[color=%active%][u]Activo:[/u][/color]\n• Asalta los sentidos de tu objetivo con una lluvia conjurada de chispas de colores, zumbidos y chasquidos. Semejante espectáculo dejará a cualquiera demasiado [color=%status%]Perplejo[/color] para luchar con eficacia.\n\n No inflige daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendMagicDaze
     {
@@ -11444,10 +11269,9 @@ local pairs = [
         es = "\n[color=%active%][u]Activo:[/u][/color]\n• Asalta los sentidos de tu objetivo con una lluvia conjurada de chispas de colores, zumbidos y chasquidos. Semejante espectáculo dejará a cualquiera demasiado [color=%status%]Perplejo[/color] para luchar con eficacia.\n\n No inflige daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSwagger
-    // antes: en="\nHaving an expensive, well polished armor seems to deflect blows and turn away arrows. Or at least that's what most mercenaries think.\n\n[color=%passive%][u]Passive:[/u][/color]\n• At the start of combat gain [color=%positive%]0.2%[/color] of your helmet and armor's value as armor condition and half that to the helmet. Will be removed at the end of combat.\n\n• The final armor bonus value will be increased by [color=%positive%]1%[/color] for every point of armor weight (if you have 50 armor weight then you'll receive 50% more armor).\n" es="\nUna armadura cara y bien bruñida parece desviar los golpes y apartar las flechas. O eso cree la mayoría de los mercenarios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al comienzo del combate, obtienes como estado de la armadura el [color=%positive%]0.2%[/color] del valor de tu yelmo y tu armadura, y la mitad de eso en el yelmo. Se retira al final del combate.\n\n• El valor final de la bonificación de armadura aumenta un [color=%positive%]1%[/color] por cada punto de peso de la armadura (si tu armadura pesa 50, recibirás un 50% más de armadura).\n"
     {
         en = "\nHaving an expensive, well-polished armor seems to deflect blows and turn away arrows. Or at least that's what most nobles think.\n\n[color=%passive%][u]Passive:[/u][/color]\n• At the start of combat gain [color=%positive%]0.2%[/color] of your helmet and armor's value as armor condition and half that to the helmet. Will be removed at the end of combat.\n\n• The final armor bonus value will be increased by [color=%positive%]1%[/color] for every point of armor weight (if you have 50 armor weight then you'll receive 50% more armor).\n"
-        es = ""
+        es = "\nUna armadura cara y bien bruñida parece desviar los golpes y apartar las flechas. O eso cree la mayoría de los nobles.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al comienzo del combate, obtienes como estado de la armadura el [color=%positive%]0.2%[/color] del valor de tu yelmo y tu armadura, y la mitad de eso en el yelmo. Se retira al final del combate.\n\n• El valor final de la bonificación de armadura aumenta un [color=%positive%]1%[/color] por cada punto de peso de la armadura (si tu armadura pesa 50, recibirás un 50% más de armadura).\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendSwagger
     {
@@ -11455,12 +11279,11 @@ local pairs = [
         es = "\nUna armadura cara y bien bruñida parece desviar los golpes y apartar las flechas. O eso cree la mayoría de los mercenarios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al comienzo del combate, obtienes como estado de la armadura el [color=%positive%]0.2%[/color] del valor de tu yelmo y tu armadura, y la mitad de eso en el yelmo. Se retira al final del combate.\n\n• El valor final de la bonificación de armadura aumenta un [color=%positive%]1%[/color] por cada punto de peso de la armadura (si tu armadura pesa 50, recibirás un 50% más de armadura).\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTacticalManeuvers
-    // antes: en="\nEvery fight is like a dance, and you have just the right moves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the [color=%skill%]Rotation[/color] skill which allows two characters to switch places while ignoring Zone of Control, as long as neither character is [color=%status%]Stunned[/color], [color=%status%]Rooted[/color] or otherwise disabled.\n\n• Unlocks the [color=%skill%]Footwork[/color] skill which allows you to leave a Zone of Control without triggering free attacks.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]20[/color] Fatigue.\n" es="\nCada combate es como un baile, y tú tienes los pasos justos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Rotación[/color], que permite a dos personajes intercambiar sus posiciones ignorando la Zona de control, siempre que ninguno esté en estado [color=%status%]Aturdido[/color], [color=%status%]Enraizado[/color] o incapacitado de otro modo.\n\n• Desbloquea la habilidad [color=%skill%]Juego de pies[/color], que te permite abandonar una Zona de control sin provocar ataques gratuitos.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendTacticalManeuvers <- "\nEvery fight is like a dance, provided you have the right moves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the [color=%skill%]Rotation[/color] skill which allows two characters to switch places while ignoring Zone of Control, as long as neither character is [color=%status%]Stunned[/color], [color=%status%]Rooted[/color] or otherwise disabled.\n\n• Unlocks the [color=%skill%]Footwork[/color] skill which allows you to leave a Zone of Control without triggering free attacks or quickly moving to an adjacent tile when not in Zone of Control.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]20[/color] Fatigue when in Zone of Control and [color=%negative%]1[/color] AP and [color=%negative%]15[/color] when out of it.\n";
         mode = "pattern"
         en = "\nEvery fight is like a dance, provided you have the right moves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the [color=%skill%]Rotation[/color] skill which allows two characters to switch places while ignoring Zone of Control, as long as neither character is [color=%status%]Stunned[/color], [color=%status%]Rooted[/color] or otherwise disabled.\n\n• Unlocks the [color=%skill%]Footwork[/color] skill which allows you to leave a Zone of Control without triggering free attacks or quickly moving to an adjacent tile when not in Zone of Control.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]20[/color] Fatigue when in Zone of Control and [color=%negative%]1[/color] AP and [color=%negative%]15[/color] when out of it.\n"
-        es = ""
+        es = "\nCada combate es como un baile, siempre que tengas los pasos justos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Rotación[/color], que permite a dos personajes intercambiar sus posiciones ignorando la Zona de control, siempre que ninguno esté en estado [color=%status%]Aturdido[/color], [color=%status%]Enraizado[/color] o incapacitado de otro modo.\n\n• Desbloquea la habilidad [color=%skill%]Juego de pies[/color], que te permite abandonar una Zona de control sin provocar ataques gratuitos, o moverte rápidamente a una casilla adyacente cuando no estás en una Zona de control.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]20[/color] de Fatiga dentro de una Zona de control, y [color=%negative%]1[/color] PA y [color=%negative%]15[/color] fuera de ella.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTacticalManeuvers
     {
@@ -11470,12 +11293,11 @@ local pairs = [
         es = "\nCada combate es como un baile, y tú tienes los pasos justos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Rotación[/color], que permite a dos personajes intercambiar sus posiciones ignorando la Zona de control, siempre que ninguno esté en estado [color=%status%]Aturdido[/color], [color=%status%]Enraizado[/color] o incapacitado de otro modo.\n\n• Desbloquea la habilidad [color=%skill%]Juego de pies[/color], que te permite abandonar una Zona de control sin provocar ataques gratuitos.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]20[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTerrifyingVisage
-    // antes: en="\nBlare out a piercing, unworldly sound that is more than likely to distress anyone unfortunate enough to hear it.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Horrify[/color] skill which has a [color=%positive%]100%[/color] chance to Horrify on hit.\n\n• Horrified enemies are unable to act next turn.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nEmite un sonido penetrante, de otro mundo, que con toda probabilidad angustiará a cualquiera que tenga la desgracia de oírlo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Horrorizar[/color], que tiene un [color=%positive%]100%[/color] de probabilidad de horrorizar al impactar.\n\n• Los enemigos horrorizados no pueden actuar en su siguiente turno.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendTerrifyingVisage <- "\nThe mere sight is enough to send them fleeing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Resolve of adjacent enemies by [color=%negative%]-15[/color].\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Horror[/color] skill which forces the target and the adjacent enemies to take a morale check with a chance to Horrify on hit.\n\n• Horrified enemies are unable to act next turn.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nThe mere sight is enough to send them fleeing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces Resolve of adjacent enemies by [color=%negative%]-15[/color].\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Horror[/color] skill which forces the target and the adjacent enemies to take a morale check with a chance to Horrify on hit.\n\n• Horrified enemies are unable to act next turn.\n\n• Costs [color=%negative%]6[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nSu sola visión basta para que salgan huyendo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce en [color=%negative%]-15[/color] la Resolución de los enemigos adyacentes.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Horror[/color], que obliga al objetivo y a los enemigos adyacentes a hacer una prueba de moral, con una probabilidad de horrorizar al impactar.\n\n• Los enemigos horrorizados no pueden actuar en su siguiente turno.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHorrify
     {
@@ -11485,12 +11307,11 @@ local pairs = [
         es = "\nEmite un sonido penetrante, de otro mundo, que con toda probabilidad angustiará a cualquiera que tenga la desgracia de oírlo.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Horrorizar[/color], que tiene un [color=%positive%]100%[/color] de probabilidad de horrorizar al impactar.\n\n• Los enemigos horrorizados no pueden actuar en su siguiente turno.\n\n• Cuesta [color=%negative%]6[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendThrowSand
-    // antes: en="\nIts hard to fight with sand in your eyes.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Throw Dirt[/color] skill which allows you to throw dirt in the eyes of an enemy to distract them.\n\n• [color=%status%]Distracted[/color] enemies have their Initiative and damage reduced by [color=%negative%]35%[/color].\n\n• Can only be used once per fight.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]5[/color] Fatigue.\n" es="\nCuesta pelear con arena en los ojos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Lanzar tierra[/color], que te permite arrojar tierra a los ojos de un enemigo para distraerlo.\n\n• Los enemigos con el estado [color=%status%]Distraído[/color] ven reducidos su Iniciativa y su daño en un [color=%positive%]35%[/color].\n\n• Solo puede usarse una vez por combate.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]5[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendThrowSand <- "\nIt's hard to fight with a storm of sand in your eyes.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Throw Dirt[/color] skill which allows you to throw dirt in the eyes of an enemy to distract them.\n\n• [color=%status%]Distracted[/color] enemies have their Initiative, damage and Block reduced by [color=%negative%]35%[/color].\n\n• Can only be used once per fight.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]5[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nIt's hard to fight with a storm of sand in your eyes.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Throw Dirt[/color] skill which allows you to throw dirt in the eyes of an enemy to distract them.\n\n• [color=%status%]Distracted[/color] enemies have their Initiative, damage and Block reduced by [color=%negative%]35%[/color].\n\n• Can only be used once per fight.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]5[/color] Fatigue.\n"
-        es = ""
+        es = "\nCuesta pelear con una tormenta de arena en los ojos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Lanzar tierra[/color], que te permite arrojar tierra a los ojos de un enemigo para distraerlo.\n\n• Los enemigos con el estado [color=%status%]Distraído[/color] ven reducidos su Iniciativa, su daño y su Bloqueo en un [color=%negative%]35%[/color].\n\n• Solo puede usarse una vez por combate.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]5[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendThrowSand
     {
@@ -11507,12 +11328,11 @@ local pairs = [
         es = "\nPinchar cosas donde no se debe es una inclinación natural para algunos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Lanzazo[/color], [color=%skill%]Ensartar[/color], [color=%skill%]Espetón[/color], [color=%skill%]Empalar[/color], [color=%skill%]Ruptura[/color], [color=%skill%]Buscacorazones[/color] y [color=%skill%]Golpe de guja[/color] infligen [color=%positive%]+15%[/color] de daño.\n\n• Además, elimina la penalización a la probabilidad de impactar por casilla al lanzar Lanzas y Jabalinas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTrueBeliever
-    // antes: en="\nLesser men may cower and flee, but you are unassuageable in your commitment.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allies [color=%status%]Fleeing[/color] or dying no longer lowers this character's morale.\n\n• This character gains [color=%positive%]+5%[/color] Resolve for every [color=%status%]Fleeing[/color] character on the field, friend or foe.\n\n• Taking this perk also removes the superstitious, insecure, craven, and dastard traits.\n" es="\nLos hombres de menor talla pueden acobardarse y huir, pero tu entrega es inquebrantable.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Que los aliados estén [color=%status%]Huyendo[/color] o mueran ya no reduce la moral de este personaje.\n\n• Este personaje obtiene un [color=%positive%]+5%[/color] de Resolución por cada personaje [color=%status%]Huyendo[/color] en el campo, sea amigo o enemigo.\n\n• Elegir esta ventaja también elimina los rasgos supersticioso, inseguro, cobarde y medroso.\n"
     {
         // ::Const.Strings.PerkDescription.LegendTrueBeliever <- "\nDangerous is the man who puts an absolute trust in something he can't see.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allies [color=%status%]Fleeing[/color] or dying no longer lowers this character's morale.\n\n• This character gains [color=%positive%]+5%[/color] Resolve for every [color=%status%]Fleeing[/color] character on the field, friend or foe.\n\n• Taking this perk also removes the superstitious, insecure, craven, and dastard traits.\n";
         mode = "pattern"
         en = "\nDangerous is the man who puts an absolute trust in something he can't see.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allies [color=%status%]Fleeing[/color] or dying no longer lowers this character's morale.\n\n• This character gains [color=%positive%]+5%[/color] Resolve for every [color=%status%]Fleeing[/color] character on the field, friend or foe.\n\n• Taking this perk also removes the superstitious, insecure, craven, and dastard traits.\n"
-        es = ""
+        es = "\nPeligroso es el hombre que deposita una confianza absoluta en algo que no puede ver.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Que los aliados estén [color=%status%]Huyendo[/color] o mueran ya no reduce la moral de este personaje.\n\n• Este personaje obtiene un [color=%positive%]+5%[/color] de Resolución por cada personaje [color=%status%]Huyendo[/color] en el campo, sea amigo o enemigo.\n\n• Elegir esta ventaja también elimina los rasgos supersticioso, inseguro, cobarde y medroso.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTrueBeliever
     {
@@ -11524,15 +11344,14 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendTumble
     {
         en = "\nSome problems are better dodged than confronted.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When there's space, attempt to dodge to an adjacent tile.\n\n• The attacker will attempt to catch the roll by making an additional attack roll against the opposite defense (Ranged vs Melee, Melee vs Ranged).\n\n• Can't be used while rooted or stunned.\n"
-        es = ""
+        es = "\nAlgunos problemas es mejor esquivarlos que afrontarlos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cuando hay espacio, intentas esquivar hacia una casilla adyacente.\n\n• El atacante intentará atraparte en plena voltereta con una tirada de ataque adicional contra la defensa contraria (Defensa cuerpo a cuerpo ante ataques a distancia, Defensa a distancia ante ataques cuerpo a cuerpo).\n\n• No se puede usar mientras estás enraizado o aturdido.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTwirl
-    // antes: en="\nPractice in physical movement with a partner has given the ability to take the lead and move someone's body in a twirling movement.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Rotation[/color] can now target enemies.\n" es="\nLa práctica de movimientos en pareja te ha dado la capacidad de llevar a tu pareja y hacer girar su cuerpo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Rotación[/color] ahora puede usarse sobre enemigos.\n"
     {
         // ::Const.Strings.PerkDescription.LegendTwirl <- "\nA professional knows how to dance even with the most obstinate of partners.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Rotation[/color] can now target enemies.\n";
         mode = "pattern"
         en = "\nA professional knows how to dance even with the most obstinate of partners.\n\n[color=%passive%][u]Passive:[/u][/color]\n• [color=%skill%]Rotation[/color] can now target enemies.\n"
-        es = ""
+        es = "\nUn profesional sabe bailar incluso con la más obstinada de las parejas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Rotación[/color] ahora puede usarse sobre enemigos.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendTwirl
     {
@@ -11542,10 +11361,9 @@ local pairs = [
         es = "\nLa práctica de movimientos en pareja te ha dado la capacidad de llevar a tu pareja y hacer girar su cuerpo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Rotación[/color] ahora puede usarse sobre enemigos.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendUnburdened
-    // antes: en="\nReal berserkers don't need pants.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain another stack of nimble when wearing no armor and helmet.\n" es="\nLos auténticos berserkers no necesitan pantalones.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes otra acumulación de Ligero cuando no llevas ni armadura ni casco.\n"
     {
         en = "\nTrue berserkers prefer fighting without the burden of armor, relying purely on their sharp instincts.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain another stack of nimble while wearing no armor and helmet.\n"
-        es = ""
+        es = "\nLos auténticos berserkers prefieren luchar sin la carga de la armadura y confían únicamente en su agudo instinto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes otra acumulación de Ligero mientras no llevas ni armadura ni casco.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendUberNimble
     {
@@ -11555,15 +11373,14 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendUnderdog
     {
         en = "\nI'm used to it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional stacking [color=%positive%]+10%[/color] chance to hit on your next attack each time you dodge an attack.\n"
-        es = ""
+        es = "\nYa me acostumbré.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada vez que esquivas un ataque, obtienes un [color=%positive%]+10%[/color] adicional y acumulable a la probabilidad de impactar en tu siguiente ataque.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantDisharmony
-    // antes: en="\nA very disagreeable and cacophonous chant can makes it almost impossible for enemies to focus and concentrate properly.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within 4 tiles of the Vala will be afflicted by a malus to Initiative.\n\n• The debuff to Initiative increases by [color=%negative%]1%[/color] for every 5 points of Resolve the Vala has.\n\n• The reduction weakens by [color=%negative%]25%[/color] per one tile the target is away from the Vala.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUn canto muy desagradable y cacofónico puede hacer casi imposible que los enemigos se concentren como es debido.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Disonancia[/color], que aplica una penalización a la Iniciativa a los enemigos a 4 casillas o menos de la Vala.\n\n• La penalización a la Iniciativa aumenta un [color=%positive%]1%[/color] por cada 5 puntos de Resolución que tenga la Vala.\n\n• La reducción se debilita un [color=%negative%]25%[/color] por cada casilla que separe al objetivo de la Vala.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendValaChantDisharmony <- "\nA very disagreeable and cacophonous chant can make it almost impossible for enemies to focus and concentrate properly.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within four tiles of the Vala with a malus to Initiative equal to [color=%negative%]1%[/color] per every 5 points of Vala's Resolve.\n\n• Adjacent enemies get the full effect, then the malus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA very disagreeable and cacophonous chant can make it almost impossible for enemies to focus and concentrate properly.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Disharmony[/color] chant which afflicts enemies within four tiles of the Vala with a malus to Initiative equal to [color=%negative%]1%[/color] per every 5 points of Vala's Resolve.\n\n• Adjacent enemies get the full effect, then the malus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUn canto muy desagradable y cacofónico puede hacer casi imposible que los enemigos se concentren como es debido.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Disonancia[/color], que aflige a los enemigos a cuatro casillas o menos de la Vala con una penalización a la Iniciativa igual al [color=%negative%]1%[/color] por cada 5 puntos de Resolución de la Vala.\n\n• Los enemigos adyacentes reciben el efecto completo; después, la penalización se reduce un [color=%negative%]25%[/color] por cada casilla de distancia.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantDisharmony
     {
@@ -11573,12 +11390,11 @@ local pairs = [
         es = "\nUn canto muy desagradable y cacofónico puede hacer casi imposible que los enemigos se concentren como es debido.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Disonancia[/color], que aplica una penalización a la Iniciativa a los enemigos a 4 casillas o menos de la Vala.\n\n• La penalización a la Iniciativa aumenta un [color=%positive%]1%[/color] por cada 5 puntos de Resolución que tenga la Vala.\n\n• La reducción se debilita un [color=%negative%]25%[/color] por cada casilla que separe al objetivo de la Vala.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantFury
-    // antes: en="\nA chant that gets the blood boiling, making your allies eager to fight.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a scaling increase in damage based on [color=%positive%]5%[/color] of the Vala's resolve.\n\n• Also grants a chance for allies to retaliate against attackers that hit them in melee range that is equal to [color=%positive%]40%[/color] of the Vala's Resolve.\n\n• Retaliation damage is scales by [color=%positive%]30%[/color] of the Vala's resolve.\n\n• This chants effectiveness is decreased by [color=%negative%]25%[/color] per one tile away from the Vala.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUn canto que hace hervir la sangre y vuelve a tus aliados ansiosos por luchar.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Furia[/color], que otorga a todos los aliados a tres casillas o menos de la Vala, incluida la propia Vala, un aumento escalonado del daño basado en el [color=%positive%]5%[/color] de la Resolución de la Vala.\n\n• También otorga a los aliados una probabilidad de devolver el golpe a los atacantes que los golpeen cuerpo a cuerpo, igual al [color=%positive%]40%[/color] de la Resolución de la Vala.\n\n• El daño de represalia escala con el [color=%positive%]30%[/color] de la Resolución de la Vala.\n\n• La eficacia de este canto disminuye un [color=%negative%]25%[/color] por cada casilla de distancia a la Vala.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendValaChantFury <- "\nA chant that gets the blood boiling, making your allies eager to fight.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, an increase in damage equal to [color=%positive%]5%[/color] of the Vala's Resolve.\n\n• Grants a chance to retaliate against melee attackers equal to [color=%positive%]40%[/color] of the Vala's Resolve for [color=%positive%]30%[/color] of the Vala's Resolve of regular Damage.\n\n• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA chant that gets the blood boiling, making your allies eager to fight.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Fury[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, an increase in damage equal to [color=%positive%]5%[/color] of the Vala's Resolve.\n\n• Grants a chance to retaliate against melee attackers equal to [color=%positive%]40%[/color] of the Vala's Resolve for [color=%positive%]30%[/color] of the Vala's Resolve of regular Damage.\n\n• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUn canto que hace hervir la sangre y vuelve a tus aliados ansiosos por luchar.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Furia[/color], que otorga a todos los aliados a cuatro casillas o menos de la Vala, incluida la propia Vala, un aumento del daño igual al [color=%positive%]5%[/color] de la Resolución de la Vala.\n\n• Otorga una probabilidad de devolver el golpe a los atacantes cuerpo a cuerpo igual al [color=%positive%]40%[/color] de la Resolución de la Vala, con un daño normal igual al [color=%positive%]30%[/color] de la Resolución de la Vala.\n\n• Los aliados adyacentes reciben el efecto completo; después, la bonificación se reduce un [color=%negative%]25%[/color] por cada casilla de distancia.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantFury
     {
@@ -11595,12 +11411,11 @@ local pairs = [
         es = "\nAlcanza el dominio de los cantos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los cantos acumulan un [color=%positive%]25%[/color] menos de Fatiga.\n\n• Los efectos de los cantos [color=%skill%]Sentidos agudizados[/color], [color=%skill%]Disonancia[/color] y [color=%skill%]Furia[/color] aumentan un [color=%positive%]10%[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantSenses
-    // antes: en="\nAn intriguing chant that stimulates the senses.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within three tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.\n\n• The bonus defense is increased by [color=%positive%]1[/color] for every 15 points of Resolve the vala has, as well as every 15 points of avaliable Fatigue the recipient has.\n\n• The bonus is reduced by [color=%negative%]25%[/color] per one tile the target is away from the Vala.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n" es="\nUn canto intrigante que estimula los sentidos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Sentidos agudizados[/color], que otorga a todos los aliados a tres casillas o menos de la Vala, incluida la propia Vala, una bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• La bonificación de defensa aumenta en [color=%positive%]1[/color] por cada 15 puntos de Resolución que tenga la Vala, así como por cada 15 puntos de Fatiga disponible que tenga quien la recibe.\n\n• La bonificación se reduce un [color=%negative%]25%[/color] por cada casilla que separe al objetivo de la Vala.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendValaChantSenses <- "\nAn intriguing chant that stimulates the senses.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.\n\n• Grants [color=%positive%]1[/color] Defense for every 15 points of Resolve the Vala has and every 15 points of available Fatigue the recipient has.\n\n• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nAn intriguing chant that stimulates the senses.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Heightened Senses[/color] chant which grants all allies within four tiles of the Vala, including the Vala herself, a bonus to Melee Defense and Ranged Defense.\n\n• Grants [color=%positive%]1[/color] Defense for every 15 points of Resolve the Vala has and every 15 points of available Fatigue the recipient has.\n\n• Adjacent allies get the full effect, then the bonus is reduced by [color=%negative%]25%[/color] per tile of distance.\n\n• Costs [color=%negative%]3[/color] AP and [color=%negative%]30[/color] Fatigue.\n"
-        es = ""
+        es = "\nUn canto intrigante que estimula los sentidos.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea el canto [color=%skill%]Sentidos agudizados[/color], que otorga a todos los aliados a cuatro casillas o menos de la Vala, incluida la propia Vala, una bonificación a la Defensa cuerpo a cuerpo y a la Defensa a distancia.\n\n• Otorga [color=%positive%]1[/color] de Defensa por cada 15 puntos de Resolución que tenga la Vala y por cada 15 puntos de Fatiga disponible que tenga quien la recibe.\n\n• Los aliados adyacentes reciben el efecto completo; después, la bonificación se reduce un [color=%negative%]25%[/color] por cada casilla de distancia.\n\n• Cuesta [color=%negative%]3[/color] PA y [color=%negative%]30[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaChantSenses
     {
@@ -11620,10 +11435,9 @@ local pairs = [
         es = "\nEl vínculo entre la Vala y su Guardián se ha fortalecido con el paso del tiempo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Un porcentaje del daño a los Puntos de vida que recibe la Vala lo recibe el Guardián en su lugar. El Guardián también obtiene una bonificación escalonada al daño.\n\n•  El daño redirigido empieza en un [color=%positive%]10%[/color] y aumenta un [color=%positive%]1%[/color] por cada 4 puntos de Resolución, hasta un máximo del [color=%positive%]50%[/color].\n\n• Además, el Guardián obtiene el [color=%positive%]5%[/color] de la Resolución de la Vala como bonificación escalonada al daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaThreads
-    // antes: en="\nAs the Vala swings and weaves her staff she spins and twines the threads of fate of those she hits with it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• The Vala needs her staff equipped for this perk to work\n\n• When the Vala hits a target, gain a chance based on Resolve, to apply a stacking debuff that lowers maximum Hitpoints and increases the amount of damage taken.\n\n• Each stack reduces maximum Hitpoints by [color=%negative%]10%[/color] and increases damage taken by [color=%positive%]10%[/color], up to a maximum of 5 stacks.\n" es="\nAl blandir y hacer girar su bastón, la Vala hila y entrelaza los hilos del destino de aquellos a quienes golpea con él.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La Vala necesita tener equipado su bastón para que esta ventaja funcione\n\n• Cuando la Vala golpea a un objetivo, obtiene una probabilidad, basada en la Resolución, de aplicar una penalización acumulable que reduce los Puntos de vida máximos y aumenta el daño recibido.\n\n• Cada acumulación reduce los Puntos de vida máximos en un [color=%positive%]10%[/color] y aumenta el daño recibido en un [color=%positive%]10%[/color], hasta un máximo de 5 acumulaciones.\n"
     {
         en = "\nA-tishoo! A-tishoo! We all fall down.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain a chance equal to your Resolve to apply a stacking debuff on hitting a target, that lowers maximum Hitpoints and increases the amount of damage taken.\n\n• Each stack reduces maximum Hitpoints by [color=%negative%]10%[/color] and increases damage taken by [color=%positive%]10%[/color], up to a maximum of 5 stacks.\n\n• Applies only to hits made with Vala's chosen staff.\n"
-        es = ""
+        es = "\n¡Achís! ¡Achís! ¡Todos al suelo!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al golpear a un objetivo, obtienes una probabilidad igual a tu Resolución de aplicar una penalización acumulable que reduce los Puntos de vida máximos y aumenta el daño recibido.\n\n• Cada acumulación reduce los Puntos de vida máximos en un [color=%negative%]10%[/color] y aumenta el daño recibido en un [color=%positive%]10%[/color], hasta un máximo de 5 acumulaciones.\n\n• Solo se aplica a los golpes dados con el bastón elegido por la Vala.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendValaThreads
     {
@@ -11648,10 +11462,9 @@ local pairs = [
         es = "\nCada individuo tiene un espíritu Guardián que acompaña a su alma desde el nacimiento hasta la muerte.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La Vala tiene una conexión extraordinaria con su Guardián, que le permite manifestarse en una forma semifísica y ayudarla durante la batalla.\n\n• Invoca automáticamente al Guardián al inicio de cada combate. Puede ser derrotado, pero nunca muere.\n\n• Los atributos del Guardián escalan con la Resolución de la Vala.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendVengeance
-    // antes: en="\n'You've done it now!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• After receiving a hit, or a death of a party member or a pet, gain a stack of [color=%effect]Vengeance[/color], which allows you to deal [color=%positive%]20%[/color] extra Damage.\n\n• The damage does not stack and each attack consumes one charge.\n" es="\n'¡Ahora sí que la hiciste!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir un golpe, o al morir un miembro del grupo o una mascota, obtienes una acumulación de [color=%effect]Venganza[/color], que te permite infligir un [color=%positive%]20%[/color] más de daño.\n\n• El daño no se acumula y cada ataque consume una carga.\n"
     {
         en = "\nAn eye for an eye... and then some.\n\n[color=%passive%][u]Passive:[/u][/color]\n• After receiving a hit, or a death of a party member or a pet, gain a stack of [color=%effect]Vengeance[/color], which increases Damage dealt by [color=%positive%]20%[/color].\n\n• The damage does not stack and each attack consumes one charge.\n"
-        es = ""
+        es = "\nOjo por ojo... y algo más.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir un golpe, o al morir un miembro del grupo o una mascota, obtienes una acumulación de [color=%effect]Venganza[/color], que aumenta el daño infligido en un [color=%positive%]20%[/color].\n\n• El daño no se acumula y cada ataque consume una carga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendVengeance
     {
@@ -11659,10 +11472,9 @@ local pairs = [
         es = "\n'¡Ahora sí que la hiciste!'\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir un golpe, o al morir un miembro del grupo o una mascota, obtienes una acumulación de [color=%effect]Venganza[/color], que te permite infligir un [color=%positive%]20%[/color] más de daño.\n\n• El daño no se acumula y cada ataque consume una carga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendVersatile
-    // antes: en="\nOftentimes better than a master of one.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Confers a [color=%positive%]25%[/color] damage bonus to Ranged Damage on next attack when attacking with a Melee Attack and a [color=%positive%]25%[/color] damage bonus to Melee Damage on next attack when attacking with a Ranged Attack. If the attack misses, the effect is lost.\n\n• Gain [color=%positive%]10%[/color] of your base Ranged Skill as Melee Skill and [color=%positive%]10%[/color] of your base Melee Skill as Ranged Skill.\n" es="\nA menudo, mejor que el maestro de una sola cosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al atacar cuerpo a cuerpo, otorga una bonificación de [color=%positive%]25%[/color] al daño a distancia del siguiente ataque, y al atacar a distancia, una bonificación de [color=%positive%]25%[/color] al daño cuerpo a cuerpo del siguiente ataque. Si el ataque falla, el efecto se pierde.\n\n• Obtienes el [color=%positive%]10%[/color] de tu Habilidad a distancia base como Habilidad cuerpo a cuerpo y el [color=%positive%]10%[/color] de tu Habilidad cuerpo a cuerpo base como Habilidad a distancia.\n"
     {
         en = "\nOftentimes better than a master of one.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Confers [color=%positive%]1[/color] stacks of Ranged Damage bonus after hitting an enemy with a Melee Attack and [color=%positive%]1[/color] stacks of Melee Damage bonus after hitting an enemy with a Ranged Attack.\n\n• Each stack will grant [color=%positive%]10%[/color] Damage for the relevant attack, up to a maximum of [color=%positive%]3[/color] Stacks and [color=%positive%]30%[/color] Damage.\n\n• Attacking a target, hit or miss, will reduce the relevant stacks by [color=%negative%]1[/color].\n\n• Passively gain [color=%positive%]10%[/color] of your base Ranged Skill as Melee Skill and [color=%positive%]10%[/color] of your base Melee Skill as Ranged Skill.\n"
-        es = ""
+        es = "\nA menudo, mejor que el maestro de una sola cosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga [color=%positive%]1[/color] acumulación de bonificación al daño a distancia tras impactar a un enemigo con un ataque cuerpo a cuerpo, y [color=%positive%]1[/color] acumulación de bonificación al daño cuerpo a cuerpo tras impactar a un enemigo con un ataque a distancia.\n\n• Cada acumulación otorga un [color=%positive%]10%[/color] de daño al ataque correspondiente, hasta un máximo de [color=%positive%]3[/color] acumulaciones y un [color=%positive%]30%[/color] de daño.\n\n• Atacar a un objetivo, aciertes o falles, reduce en [color=%negative%]1[/color] las acumulaciones correspondientes.\n\n• De forma pasiva, obtienes el [color=%positive%]10%[/color] de tu Habilidad a distancia base como Habilidad cuerpo a cuerpo y el [color=%positive%]10%[/color] de tu Habilidad cuerpo a cuerpo base como Habilidad a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendVersatile
     {
@@ -11679,20 +11491,19 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendWideSwings
     {
         en = "\nBe broad enough and it will stick eventually.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Once per turn upon killing an enemy execute an attack of opportunity on an enemy on an adjacent tile for [color=%damage%]50%[/color] damage.\n"
-        es = ""
+        es = "\nAbarca lo suficiente y tarde o temprano algo dará en el blanco.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Una vez por turno, al matar a un enemigo, realizas un ataque de oportunidad contra un enemigo en una casilla adyacente que inflige un [color=%damage%]50%[/color] del daño.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendWindReader
     {
         en = "\nComplain about the wind, hope for it to change, but most importantly - adjust to it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When being attacked with ranged weapons, gain [color=%positive%]1 + 10% [/color] of your base Ranged Defense as additional Ranged Defense per tile of distance between you and your target.\n\n• Always gain at least [color=%positive%]+10[/color] to Ranged Defense when attacked from range.\n\n• The range penalty to hitchance is reduced by [color=%negative%]-2[/color] per tile for all ranged weapons.\n"
-        es = ""
+        es = "\nQuéjate del viento, espera que cambie, pero sobre todo, adáptate a él.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir ataques con armas a distancia, obtienes [color=%positive%]1 + 10% [/color] de tu Defensa a distancia base como Defensa a distancia adicional por cada casilla de distancia entre tú y tu objetivo.\n\n• Siempre obtienes al menos [color=%positive%]+10[/color] de Defensa a distancia cuando te atacan a distancia.\n\n• La penalización por distancia a la probabilidad de impacto se reduce en [color=%negative%]-2[/color] por casilla para todas las armas a distancia.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendWither
-    // antes: en="\nUnleash a spell that ages with a touch, causing withering decay upon your target\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wither[/color] skill which ages a target for three turns, reducing their Damage, Initiative and Fatigue by [color=%negative%]-30%[/color].\n\n• This effect is reduced by [color=%negative%]10%[/color] each turn.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n" es="\nDesata un hechizo que envejece con solo tocar y marchita a tu objetivo\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marchitar[/color], que envejece a un objetivo durante tres turnos y reduce su daño, su Iniciativa y su Fatiga en un [color=%positive%]-30%[/color].\n\n• Este efecto se reduce un [color=%negative%]10%[/color] cada turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendWither <- "\nA revelation of what is yet to come.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wither[/color] skill which ages a target for three turns, reducing their Damage, Initiative and Fatigue by [color=%negative%]-30%[/color].\n\n• This effect is reduced by [color=%negative%]10%[/color] each turn.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nA revelation of what is yet to come.\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Wither[/color] skill which ages a target for three turns, reducing their Damage, Initiative and Fatigue by [color=%negative%]-30%[/color].\n\n• This effect is reduced by [color=%negative%]10%[/color] each turn.\n\n• Costs [color=%negative%]5[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = ""
+        es = "\nUna revelación de lo que está por venir.\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marchitar[/color], que envejece a un objetivo durante tres turnos y reduce su daño, su Iniciativa y su Fatiga en un [color=%negative%]-30%[/color].\n\n• Este efecto se reduce un [color=%negative%]10%[/color] cada turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendWither
     {
@@ -11702,12 +11513,11 @@ local pairs = [
         es = "\nDesata un hechizo que envejece con solo tocar y marchita a tu objetivo\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Marchitar[/color], que envejece a un objetivo durante tres turnos y reduce su daño, su Iniciativa y su Fatiga en un [color=%positive%]-30%[/color].\n\n• Este efecto se reduce un [color=%negative%]10%[/color] cada turno.\n\n• Cuesta [color=%negative%]5[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendZombieBite
-    // antes: en="\nUnleash an arcing barrage of lightning!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks [color=%skill%]Chain Lightning[/color] skill which inflicts damage to up to 3 enemies, dealing [color=%damage%]15-40[/color] damage which ignores armor.\n\n• Requires a staff.\n\n• Costs [color=%negative%]8[/color] AP and [color=%negative%]50[/color] Fatigue.\n" es="\n¡Desata una descarga de rayos en arco!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Rayo en cadena[/color], que alcanza hasta a 3 enemigos e inflige [color=%damage%]15-40[/color] de daño que ignora la armadura.\n\n• Requiere un bastón.\n\n• Cuesta [color=%negative%]8[/color] PA y [color=%negative%]50[/color] de Fatiga.\n"
     {
         // ::Const.Strings.PerkDescription.LegendZombieBite <- "\nBraaaains!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Zombie Bite[/color] skill.\n\n• Bites the target dealing moderate damage.\n\n• Slain enemies will be revived as Wiedergangers.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]10[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nBraaaains!\n\n[color=%active%][u]Active:[/u][/color]\n• Unlocks the [color=%skill%]Zombie Bite[/color] skill.\n\n• Bites the target dealing moderate damage.\n\n• Slain enemies will be revived as Wiedergangers.\n\n• Costs [color=%negative%]4[/color] AP and [color=%negative%]10[/color] Fatigue.\n"
-        es = ""
+        es = "\n¡Cereeebros!\n\n[color=%active%][u]Activo:[/u][/color]\n• Desbloquea la habilidad [color=%skill%]Mordida de zombi[/color].\n\n• Muerde al objetivo e inflige un daño moderado.\n\n• Los enemigos abatidos se alzarán como Wiedergangers.\n\n• Cuesta [color=%negative%]4[/color] PA y [color=%negative%]10[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendChainLightning
     {
@@ -11792,10 +11602,9 @@ local pairs = [
         es = "\n[color=%passive%][u]Pasivo:[/u][/color]\n• Entrenar las patas para que se eleven más y empujen con más fuerza prepara a los caballos para terrenos abruptos o embarrados. Reduce el coste de movimiento en terreno abrupto.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHorseMovement
-    // antes: en="\n\n\n[color=%passive%][u]Passive:[/u][/color]\nMove like a horse, quickly across flat terrain, but slowly through bogs and mountains.\n" es="\n\n\n[color=%passive%][u]Pasivo:[/u][/color]\nMuévete como un caballo: rápido por terreno llano, pero lento por ciénagas y montañas.\n"
     {
         en = "\n[color=%passive%][u]Passive:[/u][/color]\nMove like a horse, quickly across flat terrain, but slowly through bogs and mountains.\n"
-        es = ""
+        es = "\n[color=%passive%][u]Pasivo:[/u][/color]\nMuévete como un caballo: rápido por terreno llano, pero lento por ciénagas y montañas.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendHorseMovement
     {
@@ -13419,12 +13228,7 @@ local pairs = [
     }
     // FILE: mod_legends\!!config\perks_defs.nut
     // context: ::Legends.Perks.defaultDef.ID.::format()
-    {
-        // ID = ::format("perk.%s", snakeCase),
-        mode = "pattern"
-        en = "perk.<snakeCase>"
-        es = ""
-    }
+    // en = "perk.<snakeCase>"  // id interno de ventaja (::format("perk.%s", snakeCase)), no se muestra
     // en = "Ironside"
     // en base_es
     // context: ::Legends.Perk.Taunt.Name
@@ -13703,456 +13507,451 @@ local pairs = [
     // context: ::Const.Strings.ProfessionDescription.LegendAlchemy
     {
         en = "\nMixing volatile ingredients in the makeshift conditions of a field camp usually ends poorly, unless one knows exactly what one's doing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft bolstering potions and deadly poisons while camping.\n\n• Refill spent throwable flasks and poisons after battle at the cost of ammunition.\n\n• Increases the crafting speed of potions and poisons.\n"
-        es = ""
+        es = "\nMezclar ingredientes volátiles en las condiciones improvisadas de un campamento en plena campaña suele acabar mal, salvo que uno sepa exactamente lo que hace.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica pociones fortalecedoras y venenos mortales mientras acampas.\n\n• Tras la batalla, rellena los frascos arrojadizos y los venenos gastados a costa de munición.\n\n• Aumenta la velocidad de fabricación de pociones y venenos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendAlcoholPreparation
     {
         en = "\nAny camp worth its salt has an alcohol still fashioned out of whatever could be pulled together.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft alcohol while camping.\n\n• Increases the crafting speed of alcohol.\n"
-        es = ""
+        es = "\nTodo campamento que se precie tiene un alambique apañado con lo que se haya podido reunir.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica alcohol mientras acampas.\n\n• Aumenta la velocidad de fabricación de alcohol.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendAmmoScrounger
     {
         en = "\nDigging through corpses to retrieve intact ammunition is just good economic sense.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Recovers a part of all ammunition used during battle.\n"
-        es = ""
+        es = "\nRebuscar entre los cadáveres para recuperar munición intacta es de simple sentido económico.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Recupera parte de toda la munición usada durante la batalla.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendAncientKnowledge
     {
         en = "\nThe ancients were able to channel magic in a very controlled manner.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the minimum quality of crafted runes.\n"
-        es = ""
+        es = "\nLos antiguos sabían canalizar la magia de una forma muy controlada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la calidad mínima de las runas fabricadas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendAmusingOurselvesToDeath
     {
         en = "\nShared japes and strong drink. Anything to keep the company from thinking ahead.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Brothers enjoy themselves more.\n\n• Reduces the chance of desertion by 50%.\n"
-        es = ""
+        es = "\nBromas compartidas y bebida fuerte. Lo que sea para que la compañía no piense en el mañana.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los hermanos se divierten más.\n\n• Reduce un 50% la probabilidad de deserción.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBalladeInTheMaking
     {
         en = "\nA tale of gruesome slaughter sounds almost pleasant to the ear when set to a lute and heavily exaggerated.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the renown gained by the company.\n"
-        es = ""
+        es = "\nEl relato de una matanza espantosa suena casi agradable al oído cuando se le pone música de laúd y se exagera a lo grande.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el renombre que obtiene la compañía.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBandageBales
     {
         en = "\nA heavy pack of clean linen and salves to close the deepest smiles a cleaver can open.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases medicine capacity.\n"
-        es = ""
+        es = "\nUn fardo pesado de lino limpio y ungüentos para cerrar las sonrisas más hondas que puede abrir un cuchillo de carnicero.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la capacidad de medicina.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBigGameHunter
     {
         en = "\nThe greater the task, the bigger the payout. And the weapon one needs to prevail.\n\n[color=%passive%][u]Passive:[/u][/color]\n• More extremely high-threat contracts are offered to the company.\n"
-        es = ""
+        es = "\nCuanto mayor es la tarea, mayor es la paga. Y el arma que hace falta para salir victorioso.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Se ofrecen a la compañía más contratos de amenaza extremadamente alta.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBlackBook
     {
         en = "\nIt pays to keep a ledger filled with debts, transgressions and names of those willing to pay for collecting them.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gather bounties for slaying champions.\n"
-        es = ""
+        es = "\nConviene llevar un libro de cuentas lleno de deudas, faltas y nombres de quienes están dispuestos a pagar por cobrarlas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cobra recompensas por matar campeones.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBountyHunter
     {
         en = "\nThey say its difficult to let go of some of the more refined tastes once one acquires them.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the chance of encountering champions.\n"
-        es = ""
+        es = "\nDicen que cuesta renunciar a ciertos gustos refinados una vez que se adquieren.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la probabilidad de encontrar campeones.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBraggart
     {
         en = "\nIt was ten feet tall, breathed fire and I killed it with a spoon. Obviously.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the number of available recruits.\n"
-        es = ""
+        es = "\nMedía tres metros, escupía fuego y lo maté con una cuchara. Obviamente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el número de reclutas disponibles.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendBreadAndGames
     {
         en = "\nThe thrill of the fight can keep everyone entertained, both those partaking in the fight and those cheering from the stands.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the number of arena fights the company is willing to partake in per day.\n\n• Makes mercenaries in reserve never lose mood from not taking part in battles.\n"
-        es = ""
+        es = "\nLa emoción del combate puede entretener a todos, tanto a quienes toman parte en la lucha como a quienes vitorean desde las gradas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el número de combates de arena al día en los que la compañía está dispuesta a participar.\n\n• Los mercenarios en la reserva nunca empeoran su estado de ánimo por no participar en las batallas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendButcherBarber
     {
         en = "\nThey say that practice makes perfect. It just so happens that this one favours practicing the saw.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Every brother without a permanent injury is guaranteed to survive an otherwise fatal blow.\n\n• Adds a chance to lower the magnitude of permanent injuries.\n"
-        es = ""
+        es = "\nDicen que la práctica hace al maestro. Da la casualidad de que aquí se practica sobre todo con la sierra.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Todo hermano sin una lesión permanente tiene garantizado sobrevivir a un golpe que de otro modo sería mortal.\n\n• Añade una probabilidad de reducir la gravedad de las lesiones permanentes.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCarouser
     {
         en = "\nNothing loosens the tongues like a good drink. And no one drinks like a mercenary.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increase the number of rumours available at taverns.\n\n• Tavern rumours are more likely to contain useful information.\n"
-        es = ""
+        es = "\nNada suelta la lengua como un buen trago. Y nadie bebe como un mercenario.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el número de rumores disponibles en las tabernas.\n\n• Los rumores de taberna tienen más probabilidades de contener información útil.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCartographer
     {
         en = "\nKnowledge is power. Power is money. Selling accurate maps is money, too.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gather bounties for discovering locations.\n\n• Legendary locations pay extra.\n"
-        es = ""
+        es = "\nEl conocimiento es poder. El poder es dinero. Vender mapas precisos también es dinero.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cobra recompensas por descubrir ubicaciones.\n\n• Las ubicaciones legendarias pagan más.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCharlatan
     {
         en = "\nA fool and his gold are easily parted, especially when one doesn't have any qualms about it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft snake oil while camping.\n\n• Increases the crafting speed of snake oil.\n"
-        es = ""
+        es = "\nAl tonto se le separa de su oro con facilidad, sobre todo cuando uno no tiene ningún escrúpulo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica aceite de serpiente mientras acampas.\n\n• Aumenta la velocidad de fabricación del aceite de serpiente.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendConvincingProposals
     {
         en = "\nA mercenary who knows how to count can be a tremendous asset. One that unfortunately also counts his pay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the Haggling skill, improving prices and rewards from trade contracts.\n\n• Haggling skill begins falling off at higher total rates.\n\n• Increases the daily pay rate by [color=%negative%]+25%[/color].\n"
-        es = ""
+        es = "\nUn mercenario que sabe contar puede ser un activo enorme. Uno que, por desgracia, también cuenta su paga.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la habilidad de Regateo, lo que mejora los precios y las recompensas de los contratos comerciales.\n\n• La habilidad de Regateo empieza a rendir menos a partir de tasas totales más altas.\n\n• Aumenta la paga diaria en un [color=%negative%]+25%[/color].\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCooking
     {
         en = "\nTaking gristle, bone, and whatever else the dog dragged in, and confidently calling it a stew.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which meals are prepared.\n"
-        es = ""
+        es = "\nTomar cartílago, hueso y lo que sea que haya traído a rastras el perro, y llamarlo estofado con toda confianza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se preparan las comidas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCrafting
     {
         en = "\nWeave and spin, smith and seam, hammer and cut. The art of crafting.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which items are crafted.\n"
-        es = ""
+        es = "\nTejer e hilar, forjar y coser, martillar y cortar. El arte de la fabricación.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se fabrican los objetos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendCutToTheChase
     {
         en = "\nTime is money, and pleasantries can cost the company a drink.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Receiving a location rumour reveals it on the map.\n\n• Reveals the most expensive items in the rumoured location.\n"
-        es = ""
+        es = "\nEl tiempo es oro, y las cortesías pueden costarle una copa a la compañía.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Recibir un rumor sobre una ubicación la revela en el mapa.\n\n• Revela los objetos más caros de la ubicación del rumor.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendDiplomacy
     {
         en = "\nKnowing when to bow, when to keep silent and when to laugh heartily can go a long way.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases relation gains.\n\n• Good relations decay slower.\n\n• Bad relations recover faster.\n"
-        es = ""
+        es = "\nSaber cuándo hacer una reverencia, cuándo callar y cuándo reír con ganas puede llevarte muy lejos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las relaciones mejoran más.\n\n• Las buenas relaciones se deterioran más despacio.\n\n• Las malas relaciones se recuperan más rápido.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendDogBreeder
     {
         en = "\nA loyal hound asks for nothing but a fair meal and will gladly give its life in return.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Breed dogs while camping.\n\n• Increases the dog breeding speed.\n\n• Animals unleashed in battle have [color=%positive%]+20%[/color] Hitpoints.\n\n• An unleashed animal that is downed without being decapitated, disemboweled or smashed has a chance to survive the battle.\n"
-        es = ""
+        es = "\nUn sabueso leal no pide más que una comida decente y a cambio dará la vida con gusto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cría perros mientras acampas.\n\n• Aumenta la velocidad de cría de perros.\n\n• Los animales liberados en batalla tienen un [color=%positive%]+20%[/color] de Puntos de vida.\n\n• Un animal liberado que cae sin ser decapitado, destripado ni aplastado tiene una probabilidad de sobrevivir a la batalla.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendDrillSergeant
     {
         en = "\nMove it, you maggots!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants extra experience to mercenaries below the veteran level.\n"
-        es = ""
+        es = "\n¡Muévanse, gusanos!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga experiencia adicional a los mercenarios por debajo del nivel de veterano.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendEfficientPacking
     {
         en = "\nA place for everything, and everything forcefully crammed into its rightful place.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants additional stash space.\n"
-        es = ""
+        es = "\nUn sitio para cada cosa, y cada cosa embutida a la fuerza en su sitio.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga espacio adicional en el alijo.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendEnchantersAssistant
     {
         en = "\nThe art of inscribing runes requires the right tools for the right material.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the rune creation speed.\n"
-        es = ""
+        es = "\nEl arte de inscribir runas exige las herramientas adecuadas para el material adecuado.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad de creación de runas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendEyeForTalent
     {
         en = "\nHaving the ability to pick out a natural-born killer from a lineup of starving peasants is a useful gift.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants insight about the talents of potential recruits.\n"
-        es = ""
+        es = "\nSaber distinguir a un asesino nato en una fila de campesinos famélicos es un don útil.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Ofrece información sobre los talentos de los posibles reclutas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyBeast
     {
         en = "\nEnforce your position at the top of the food chain.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill and maximum damage while fighting Beasts. This bonus increases with every Beast kill made by this character.\n\n• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following legendary Beasts: Redback Spiders, Rock Unholds, Skin Ghouls, Stollwurms and White Direwolves.\n"
-        es = ""
+        es = "\nReafirma tu lugar en la cima de la cadena alimentaria.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Bestias. La bonificación aumenta con cada Bestia que mate este personaje.\n\n• Con un 10% o más, aumenta la probabilidad de recibir contratos legendarios extremadamente difíciles para cazar a las siguientes Bestias legendarias: Arañas de lomo rojo, Troles de roca, Necrófagos desollados, Stollwurms y Lobos huargo blancos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyCivilization
     {
         en = "\nAnd you call that 'civilization'? Farkin', stinkin' people.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill and maximum damage while fighting law-abiding citizens. This bonus increases with every Lawful kill made by this character.  \n\n• Increases the likelihood of encountering Lawful champions.\n\n• [color=%positive%]5%[/color] chance to get any items from slain enemies, that otherwise might not be available to loot. Stacks with itself and effects of a similar nature.\n"
-        es = ""
+        es = "\n¿Y a eso le llaman 'civilización'? Puñetera gente apestosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra ciudadanos respetuosos de la ley. La bonificación aumenta con cada enemigo Legal que mate este personaje.\n\n• Aumenta la probabilidad de encontrar campeones Legales.\n\n• [color=%positive%]5%[/color] de probabilidad de obtener de los enemigos abatidos cualquier objeto que de otro modo no se podría saquear. Se acumula consigo mismo y con efectos de naturaleza similar.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyGreenskin
     {
         en = "\nLumbering orcs and crafty goblins - a tide that could drown humanity if not for their constant feuds.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill, maximum damage while fighting Greenskins. This bonus increases with every Greenskin kill made by this character.\n\n• Increases the likelihood of encountering Greenskin champions.\n"
-        es = ""
+        es = "\nOrcos pesados y goblins astutos: una marea que podría ahogar a la humanidad si no fuera por sus constantes rencillas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra Pieles verdes. La bonificación aumenta con cada Piel verde que mate este personaje.\n\n• Aumenta la probabilidad de encontrar campeones de los Pieles verdes.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyOccult
     {
         en = "\nA skeptical mind sees through the tricks of the occult, exposing what can be slashed with steel.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill, maximum damage and Resolve while fighting the Occult. This bonus increases with every Occult kill made by this character.\n\n• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to hunt the following Occult leaders: Demon Alps, Greenwood Schrats and Hexe Coven Leaders.\n"
-        es = ""
+        es = "\nUna mente escéptica ve a través de los trucos del Ocultismo y deja al descubierto lo que el acero puede tajar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, el daño máximo y la Resolución al luchar contra el Ocultismo. La bonificación aumenta con cada criatura del Ocultismo que mate este personaje.\n\n• Con un 10% o más, aumenta la probabilidad de recibir contratos legendarios extremadamente difíciles para cazar a los siguientes líderes del Ocultismo: Alps demoníacos, Schrats del bosque verde y Líderes del aquelarre de Hexen.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyOutlaw
     {
         en = "\nThe uncivilized are a plague to be uprooted.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill and maximum damage while fighting outlaws and criminals. This bonus increases with every Outlaw kill made by this character.\n\n• Increases the likelihood of encountering Outlaw champions.\n\n• At 10% or more increases the likelihood of receiving extremely difficult legendary contracts to stop a brigand army from taking over a settlement and to escort an important barbarian prisoner.\n"
-        es = ""
+        es = "\nLos incivilizados son una plaga que hay que arrancar de raíz.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra forajidos y criminales. La bonificación aumenta con cada Forajido que mate este personaje.\n\n• Aumenta la probabilidad de encontrar campeones Forajidos.\n\n• Con un 10% o más, aumenta la probabilidad de recibir contratos legendarios extremadamente difíciles para impedir que un ejército de bandidos se apodere de un asentamiento y para escoltar a un importante prisionero bárbaro.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemySwordmaster
     {
         en = "\nFor every famous swordmaster there is a throng of those who have fallen adding to that fame.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill and maximum damage while fighting elite melee combatants. This bonus increases with every Swordmaster kill made by this character.\n\n• Increases the likelihood of encountering Swordmaster champions.\n\n• Unlocks a very difficult recurring encounter in which a Swordmaster champion challenges a brother to single combat.\n"
-        es = ""
+        es = "\nPor cada maestro espadachín famoso hay una multitud de caídos que han engrosado esa fama.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra combatientes cuerpo a cuerpo de élite. La bonificación aumenta con cada Maestro espadachín que mate este personaje.\n\n• Aumenta la probabilidad de encontrar campeones Maestros espadachines.\n\n• Desbloquea un encuentro recurrente muy difícil en el que un campeón Maestro espadachín desafía a un hermano a un combate singular.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFavouredEnemyUndead
     {
         en = "\nAmong there ruins of the old world, horrors lay sleepless in their graves.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants bonuses to Melee Skill, Ranged Skill, maximum damage and Resolve while fighting the Undead. This bonus increases with every Undead kill made by this character.\n\n• Increases the likelihood of encountering Undead champions.\n"
-        es = ""
+        es = "\nEntre las ruinas del viejo mundo, los horrores yacen insomnes en sus tumbas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga bonificaciones a la Habilidad cuerpo a cuerpo, la Habilidad a distancia, el daño máximo y la Resolución al luchar contra los No muertos. La bonificación aumenta con cada No muerto que mate este personaje.\n\n• Aumenta la probabilidad de encontrar campeones No muertos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFerretItOut
     {
         en = "\nNobody buries their valuables deep enough to hide them from a truly motivated looter.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a chance to find additional loot.\n"
-        es = ""
+        es = "\nNadie entierra sus objetos de valor lo bastante hondo como para ocultarlos de un saqueador realmente motivado.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una probabilidad de encontrar botín adicional.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFieldSurgery
     {
         en = "\nSew up the holes, saw off the rot, and pour boiling wine over whatever is left.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Injuries take one less day to heal.\n\n• Increases the chance of a brother surviving with a permanent injury when struck down.\n"
-        es = ""
+        es = "\nCose los agujeros, sierra lo podrido y vierte vino hirviendo sobre lo que quede.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las heridas tardan un día menos en curarse.\n\n• Aumenta la probabilidad de que un hermano abatido sobreviva con una lesión permanente.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFletching
     {
         en = "\nReplenish what was used before they come again. And again. And again.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which ammunition is created.\n"
-        es = ""
+        es = "\nRepón lo gastado antes de que vuelvan a venir. Y otra vez. Y otra más.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se crea munición.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFoodPreservation
     {
         en = "\nSalt, smoke, and careful packing ensure the food doesn't spoil prematurely.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Makes all provisions last longer.\n"
-        es = ""
+        es = "\nLa sal, el humo y un embalaje cuidadoso evitan que la comida se eche a perder antes de tiempo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Hace que todas las provisiones duren más.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendForaging
     {
         en = "\nWhen striding into the unknown wilderness, one needs to be able to tend for oneself.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effectiveness of Foraging while Gathering.\n"
-        es = ""
+        es = "\nAl adentrarse en tierras salvajes desconocidas, uno tiene que saber valerse por sí mismo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la eficacia del Forrajeo durante la Recolección.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendFriendsInRightPlaces
     {
         en = "\nThe best wares are always kept in the back room, reserved for the very best clientele.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the amount of trade goods available for sale by in towns.\n"
-        es = ""
+        es = "\nLa mejor mercancía siempre se guarda en la trastienda, reservada para la mejor clientela.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la cantidad de mercancías a la venta en las ciudades.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendGathering
     {
         en = "\nKnowledge of the landscape and vegetation provides a wealth of opportunities for those willing to take advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Improves the speed at which supplies are gathered.\n"
-        es = ""
+        es = "\nConocer el paisaje y la vegetación brinda multitud de oportunidades a quien esté dispuesto a aprovecharlas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mejora la velocidad a la que se recolectan suministros.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendGreasedPalms
     {
         en = "\nA few extra coins slipped to a caravan guard can expose exactly which wagons are worth raiding.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reveals the most expensive items in a caravan.\n"
-        es = ""
+        es = "\nUnas monedas de más deslizadas a un guardia de caravana pueden revelar exactamente qué carros vale la pena asaltar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Revela los objetos más caros de una caravana.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHammerThemOut
     {
         en = "\nA shrewd mercenary learns to patch the holes in their gear swiftly whenever opportunity presents itself.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases repair speed.\n"
-        es = ""
+        es = "\nUn mercenario astuto aprende a remendar rápido los agujeros de su equipo siempre que se presenta la ocasión.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad de reparación.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHealing
     {
         en = "\nWhen armor gives out, it is flesh that needs tending as much as the steel.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which wounds are healed.\n"
-        es = ""
+        es = "\nCuando la armadura cede, es la carne la que necesita tantos cuidados como el acero.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se curan las heridas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHerbcraft
     {
         en = "\nThe woods can be a source of valuable materials, provided one knows the difference between healing leaves and deadly nightshade.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Create herbal remedies while camping.\n\n• Increases the herbal remedy crafting speed.\n"
-        es = ""
+        es = "\nEl bosque puede ser una fuente de materiales valiosos, siempre que uno sepa distinguir las hojas curativas de la belladona mortal.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Prepara remedios de hierbas mientras acampas.\n\n• Aumenta la velocidad de preparación de remedios de hierbas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHighwayman
     {
         en = "\nYour money or your life. Or both, more likely.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Show the position of some caravans outside the sight radius.\n"
-        es = ""
+        es = "\nLa bolsa o la vida. O, más probablemente, las dos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Muestra la posición de algunas caravanas fuera del radio de visión.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHippology
     {
         en = "\nA good donkey is worth more than a bad mercenary, and it usually smells better, too.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the Hitpoints and carrying capacity of donkeys.\n"
-        es = ""
+        es = "\nUn buen burro vale más que un mal mercenario, y además suele oler mejor.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta los Puntos de vida y la capacidad de carga de los burros.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendHunting
     {
         en = "\nIn many cases the art of hunting can be described as killing it before it kills you.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effectiveness of Hunting while Gathering.\n"
-        es = ""
+        es = "\nMuchas veces, el arte de la caza se resume en matarlo antes de que te mate.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la eficacia de la Caza durante la Recolección.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendInterpretation
     {
         en = "\nWords have hidden meanings, and every silken lie hides a single thread of truth.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Decipher the meaning of ancient texts.\n\n• Write scrolls while camping.\n\n• Increases the scroll writing speed.\n"
-        es = ""
+        es = "\nLas palabras tienen significados ocultos, y toda mentira sedosa esconde un único hilo de verdad.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Descifra el significado de textos antiguos.\n\n• Escribe pergaminos mientras acampas.\n\n• Aumenta la velocidad de escritura de pergaminos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendLayOfTheLand
     {
         en = "\nRumours of a fabled treasure are only rumours until one learns to connect the dots the right way.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the chance of gathering information to be drawn on maps after camp fights.\n"
-        es = ""
+        es = "\nLos rumores sobre un tesoro legendario no son más que rumores hasta que uno aprende a atar cabos como es debido.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la probabilidad de reunir información para trazar mapas tras los combates en campamentos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendLeatherworking
     {
         en = "\nSkin, the most flexible and durable material known to man.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft leather equipment while camping.\n\n• Increases the crafting speed of leather equipment.\n"
-        es = ""
+        es = "\nLa piel, el material más flexible y duradero que conoce el hombre.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica equipo de cuero mientras acampas.\n\n• Aumenta la velocidad de fabricación del equipo de cuero.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendLookout
     {
         en = "\nLearn to find your enemies before they find you.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the sight radius on the world map.\n\n• Provides detailed information about footprints.\n"
-        es = ""
+        es = "\nAprende a encontrar a tus enemigos antes de que te encuentren a ti.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta el radio de visión en el mapa mundial.\n\n• Ofrece información detallada sobre las huellas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendMaterialist
     {
         en = "\nA careful hand can pick apart carrion and recover what yet may be worth precious coins.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Recover all broken equipment worn by your men on death.\n\n• Equipment looted from enemies can be recovered in slightly better condition.\n"
-        es = ""
+        es = "\nUna mano cuidadosa puede despiezar la carroña y recuperar lo que aún pueda valer unas preciadas monedas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Recupera todo el equipo roto que llevaban tus hombres al morir.\n\n• El equipo saqueado a los enemigos puede recuperarse en un estado algo mejor.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendMealPreparation
     {
         en = "\nNothing like a warm meal after a good deal of killing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Cook tasty food while camping.\n\n• Increases the cooking speed.\n"
-        es = ""
+        es = "\nNada como una comida caliente después de una buena matanza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cocina comida sabrosa mientras acampas.\n\n• Aumenta la velocidad de cocina.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendMetalworking
     {
         en = "\nA quality armor can save one's life. Even if that life isn't worth the cost of said armor.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft metal equipment while camping.\n\n• Increases the crafting speed of metal equipment.\n"
-        es = ""
+        es = "\nUna armadura de calidad puede salvarle la vida a uno. Aunque esa vida no valga lo que cuesta dicha armadura.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica equipo de metal mientras acampas.\n\n• Aumenta la velocidad de fabricación del equipo de metal.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendMining
     {
         en = "\nThe earth itself carries a wealth of valuables. Rock and stone, ores and gems.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allows the company to mine veins while Gathering.\n\n• Increases the effectiveness of Mining while Gathering.\n"
-        es = ""
+        es = "\nLa propia tierra encierra una riqueza de objetos de valor. Roca y piedra, menas y gemas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Permite a la compañía explotar vetas durante la Recolección.\n\n• Aumenta la eficacia de la Minería durante la Recolección.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendNegotiator
     {
         en = "\nGetting paid more for doing less is what one calls a successful negotiation.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Improves the effects of negotiation.\n\n• Negotiation has a smaller effect on relations.\n"
-        es = ""
+        es = "\nCobrar más por hacer menos es lo que se llama una negociación exitosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Mejora los efectos de la negociación.\n\n• La negociación afecta menos a las relaciones.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendNetRepair
     {
         en = "\nBetter be ready for the time when they just won't kindly come along.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reduces the cost of repairing nets.\n"
-        es = ""
+        es = "\nMás vale estar preparado para cuando no quieran venir por las buenas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de reparar redes.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendOffBookDeal
     {
         en = "\nThere is no such thing as 'not for sale' provided one names the right price.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Merchants gain extra stock at a premium price.\n"
-        es = ""
+        es = "\nNo existe eso de 'no está en venta' si uno pone el precio justo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Los mercaderes reciben existencias adicionales a un precio elevado.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendOnTheGrapevine
     {
         en = "\nIt is amazing what one can hear about a place without ever setting foot there. Such is the strength of gossip.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Reveal contracts and situations in nearby settlements.\n\n• Reveal prices in nearby settlements.\n"
-        es = ""
+        es = "\nEs asombroso lo que uno puede oír sobre un lugar sin haber puesto nunca el pie allí. Tal es el poder del chisme.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Revela los contratos y las situaciones de los asentamientos cercanos.\n\n• Revela los precios de los asentamientos cercanos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendPaymaster
     {
         en = "\nShifting numbers, negotiating pay terms and usury are all valid ways of driving down mercenary pay.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Lowers the wages in the company.\n\n• Prevents mercenaries from demanding more pay.\n"
-        es = ""
+        es = "\nMaquillar las cuentas, negociar las condiciones de pago y la usura son formas válidas de rebajar la paga de los mercenarios.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce los salarios de la compañía.\n\n• Impide que los mercenarios exijan más paga.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendPersonalSeal
     {
         en = "\nA mark of a craftsman can make steel famous without a hand wielding it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Crafting equipment increases renown slightly.\n"
-        es = ""
+        es = "\nLa marca de un artesano puede hacer famoso al acero sin que ninguna mano lo empuñe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabricar equipo aumenta ligeramente el renombre.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendPetardry
     {
         en = "\nOne can get used to everything. There comes a time when even explosions become mundane.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft bombs and grenades while camping.\n\n• Refill spent bombs after battle at the cost of ammunition.\n\n• Increases the crafting speed of bombs and grenades.\n"
-        es = ""
+        es = "\nUno puede acostumbrarse a todo. Llega un momento en que hasta las explosiones se vuelven rutina.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica bombas y granadas mientras acampas.\n\n• Tras la batalla, rellena las bombas gastadas a costa de munición.\n\n• Aumenta la velocidad de fabricación de bombas y granadas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendProsthetics
     {
         en = "\nWhen you leave a part of yourself on a battlefield, a well-crafted prosthetic is the next best thing.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft prosthetics while camping.\n\n• Increases the crafting speed of prosthetics.\n"
-        es = ""
+        es = "\nCuando dejas una parte de ti en un campo de batalla, una prótesis bien hecha es lo más parecido a recuperarla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica prótesis mientras acampas.\n\n• Aumenta la velocidad de fabricación de prótesis.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendRationing
     {
         en = "\nDiscipline is what keeps the larder from emptying too soon.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Lowers the food consumption rate in the company.\n"
-        es = ""
+        es = "\nLa disciplina es lo que impide que la despensa se vacíe demasiado pronto.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el consumo de comida de la compañía.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendRepairing
     {
         en = "\nDented and damaged steel is no good at softening blows. Nor it is at dealing them.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which items are repaired.\n"
-        es = ""
+        es = "\nEl acero abollado y dañado no sirve para amortiguar golpes. Ni para darlos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se reparan los objetos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendReserveBundles
     {
         en = "\nFor when they simply don't stop coming.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases ammunition capacity.\n"
-        es = ""
+        es = "\nPara cuando, sencillamente, no dejan de llegar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la capacidad de munición.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendScholar
     {
         en = "\nBroadening one's perspective by reading at times gives better results than practice.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Education allows to understand certain things better.\n\n• Gains [color=%positive%]20%[/color] more profession experience.\n\n• Gains an extra profession point upon reaching profession level [color=%positive%]5[/color].\n"
-        es = ""
+        es = "\nAmpliar las miras leyendo a veces da mejores resultados que la práctica.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• La educación permite entender mejor ciertas cosas.\n\n• Obtiene un [color=%positive%]20%[/color] más de experiencia de profesión.\n\n• Obtiene un punto de profesión adicional al alcanzar el nivel de profesión [color=%positive%]5[/color].\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendScrapEfficiency
     {
         en = "\nBroken blades, split shields, and rusted mail. Since it's now ours we might as well make use of it.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Salvaging needs less durability for every tool it makes.\n"
-        es = ""
+        es = "\nHojas rotas, escudos partidos y mallas oxidadas. Ya que ahora es nuestro, más vale sacarle provecho.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• El desguace necesita menos durabilidad por cada herramienta que produce.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendScrapping
     {
         en = "\nThe new quickly becomes the old, but even then it has its uses.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which items are scrapped.\n"
-        es = ""
+        es = "\nLo nuevo se vuelve viejo enseguida, pero aun así tiene sus usos.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se desguazan los objetos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendScouting
     {
         en = "\nSharp wits, keen eyes and acute ears. Three hallmarks of a mercenary who doesn't lie down to die.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed at which area is scouted.\n"
-        es = ""
+        es = "\nIngenio vivo, vista aguda y oído fino. Tres señas de un mercenario que no se echa a morir.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad a la que se explora la zona.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendShadyDeals
     {
         en = "\nThe most valuable goods often change hands in dark alleys, far away from the ruling class' gaze.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Unlocks the black market in towns.\n\n• Lowers the prices at the black markets.\n"
-        es = ""
+        es = "\nLas mercancías más valiosas suelen cambiar de manos en callejones oscuros, lejos de la mirada de la clase gobernante.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Desbloquea el mercado negro en las ciudades.\n\n• Reduce los precios en los mercados negros.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSilverTongued
     {
         en = "\nConvincing a farmhand to die for a fraction of the original price is the hallmark of a great recruiter.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Lowers the cost of hiring and trying out potential recruits.\n"
-        es = ""
+        es = "\nConvencer a un jornalero de que muera por una fracción del precio original es el sello de un gran reclutador.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Reduce el coste de contratar y poner a prueba a los posibles reclutas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSizeThemUp
     {
         en = "\nIt takes more than a quick glance to measure a man's worth - and his fatal weaknesses.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Get more accurate information on the attributes of potential recruits.\n"
-        es = ""
+        es = "\nHace falta algo más que un vistazo para medir lo que vale un hombre, y sus debilidades fatales.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes información más precisa sobre los atributos de los posibles reclutas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSkillfulStacking
     {
         en = "\nBy creating neat stacks and tying gear down well ensure not a single inch goes to waste.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants additional stash space.\n"
-        es = ""
+        es = "\nApilando el equipo con orden y atándolo bien te aseguras de no desperdiciar ni un centímetro.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga espacio adicional en el alijo.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSkinning
     {
         en = "\nKilling the beast is only half the work and a proper payday requires a careful hand.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a chance to loot extra monster trophies.\n"
-        es = ""
+        es = "\nMatar a la bestia es solo la mitad del trabajo, y una buena paga exige una mano cuidadosa.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una probabilidad de saquear trofeos de monstruo adicionales.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSpareParts
     {
         en = "\nA snapped spear shaft today is a surprisingly effective tent peg tomorrow.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases tool efficiency.\n"
-        es = ""
+        es = "\nEl astil de lanza partido de hoy es la estaca de tienda sorprendentemente eficaz de mañana.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la eficiencia de las herramientas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendSpotTheTells
     {
         en = "\nA twitching eye, a sweating brow or a reddened ear - every liar reveals themselves eventually.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Get more accurate information on the traits of potential recruits.\n"
-        es = ""
+        es = "\nUn ojo que tiembla, una frente sudorosa o una oreja enrojecida: todo mentiroso acaba delatándose.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes información más precisa sobre los rasgos de los posibles reclutas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendTailoring
     {
         en = "\nIt is the beautifully stitched cloak that distinguishes a feared professional from just another ragged killer.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft cloth equipment while camping.\n\n• Increases the crafting speed of light equipment.\n"
-        es = ""
+        es = "\nEs la capa de costuras primorosas lo que distingue a un profesional temido de un asesino harapiento cualquiera.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica equipo de tela mientras acampas.\n\n• Aumenta la velocidad de fabricación del equipo ligero.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendThrifty
     {
         en = "\nWhy use it all when a small part will do? Wealth is built one coin at a time.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants a chance to save ingredients while crafting.\n"
-        es = ""
+        es = "\n¿Por qué gastarlo todo si basta con una parte? La riqueza se construye moneda a moneda.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una probabilidad de ahorrar ingredientes al fabricar.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendToolsDrawers
     {
         en = "\nA place for the right hammer for every nail.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases tool capacity.\n"
-        es = ""
+        es = "\nUn sitio para el martillo justo de cada clavo.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la capacidad de herramientas.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendTradesman
     {
         en = "\nTurning a tidy profit can do wonders for one's reputation.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Selling trade goods increases renown slightly.\n"
-        es = ""
+        es = "\nSacar un buen beneficio puede hacer maravillas por la reputación de uno.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Vender mercancías aumenta ligeramente el renombre.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendTrailblazer
     {
         en = "\nAn experienced foot carves its own path instead of following winding roads.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases speed on difficult terrain.\n\n• Prevents sickness and accidents due to terrain.\n"
-        es = ""
+        es = "\nUn pie experimentado se abre su propio camino en lugar de seguir carreteras sinuosas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad en terreno difícil.\n\n• Evita enfermedades y accidentes debidos al terreno.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendTraining
     {
         en = "\nMy sword is my best friend. It is my life. I must master it as I must master my life.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the effectiveness of training in camp.\n"
-        es = ""
+        es = "\nMi espada es mi mejor amiga. Es mi vida. Debo dominarla como debo dominar mi vida.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la eficacia del entrenamiento en el campamento.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendTrophyCarving
     {
         en = "\nSome trophies can be more than just a grisly remnant of a past kill.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft trophies while camping.\n\n• Increases the crafting speed of trophies.\n"
-        es = ""
+        es = "\nAlgunos trofeos pueden ser algo más que el macabro resto de una muerte pasada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica trofeos mientras acampas.\n\n• Aumenta la velocidad de fabricación de trofeos.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendVulture
     {
         en = "\nThe dead have no use for their boots, and pride alone doesn't keep one's feet warm.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Recover tools and supplies for every armor destroyed during battle.\n"
-        es = ""
+        es = "\nLos muertos no necesitan sus botas, y el orgullo por sí solo no le calienta los pies a nadie.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Recupera herramientas y suministros por cada armadura destruida durante la batalla.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendWheelMaintenance
     {
         en = "\nThere is a sickness in the ancient, pitted cobbles of the old imperial roads and one must prepare to traverse them.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Increases the speed on the world map.\n"
-        es = ""
+        es = "\nHay una enfermedad en los adoquines antiguos y picados de las viejas calzadas imperiales, y hay que prepararse para recorrerlas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Aumenta la velocidad en el mapa mundial.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendWhipThemIntoShape
     {
         en = "\nThere is no quicker school of war than on the battlefield.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Kills made by veterans grant experience to non-veterans.\n\n• Veterans are level 12 and above.\n"
-        es = ""
+        es = "\nNo hay escuela de guerra más rápida que el campo de batalla.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las muertes que causan los veteranos otorgan experiencia a quienes no lo son.\n\n• Los veteranos son los de nivel 12 o superior.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendWoodcutting
     {
         en = "\nWhile any fool can wield an axe, there are certain intricacies to the art of cutting wood.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Allows the company to cut down trees while Gathering.\n\n• Increases the effectiveness of Woodcutting while Gathering.\n"
-        es = ""
+        es = "\nCualquier necio puede blandir un hacha, pero el arte de cortar madera tiene sus sutilezas.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Permite a la compañía talar árboles durante la Recolección.\n\n• Aumenta la eficacia de la Tala durante la Recolección.\n"
     }
     // context: ::Const.Strings.ProfessionDescription.LegendWoodworking
     {
         en = "\nWood bends, splinters, and breaks, but the right hands can shape them into a bulwark against death.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft wooden equipment while camping.\n\n• Increases the crafting speed of wooden equipment.\n"
-        es = ""
+        es = "\nLa madera se dobla, se astilla y se rompe, pero las manos adecuadas pueden convertirla en un baluarte contra la muerte.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Fabrica equipo de madera mientras acampas.\n\n• Aumenta la velocidad de fabricación del equipo de madera.\n"
     }
     // FILE: mod_legends\!!config\professions_defs.nut
     // context: ::Legends.Professions.defaultDef.ID.::format()
-    {
-        // ID = ::format("profession.%s", snakeCase),
-        mode = "pattern"
-        en = "profession.<snakeCase>"
-        es = ""
-    }
+    // en = "profession.<snakeCase>"  // id interno de profesión (::format("profession.%s", snakeCase)), no se muestra
     // context: ::Legends.Profession.LegendEnchantersAssistant.Name
     {
         en = "Enchanter's Assistant"
@@ -14200,43 +13999,17 @@ local pairs = [
     }
     // FILE: mod_legends\!!config\trait_defs.nut
     // context: ::Legends.Traits.defaultDef.type
-    {
-        en = "trait"
-        es = ""
-    }
+    // en = "trait"  // tipo interno de la def de rasgo: forma el ID y la ruta del script, no se muestra
     // context: ::Legends.Traits.defaultDef.tokens.find()
-    {
-        // if (tokens.find("Racial") == 0) {
-        mode = "pattern"
-        en = "<tokens.find(Racial)==0>"
-        es = ""
-    }
+    // en = "<tokens.find(Racial)==0>"  // condición de código (busca el token "Racial" en el nombre de la constante), no se muestra
     // context: ::Legends.Traits.defaultDef.type
-    {
-        en = "racial"
-        es = ""
-    }
+    // en = "racial"  // tipo interno de la def de rasgo: forma el ID y la ruta del script, no se muestra
     // context: ::Legends.Traits.defaultDef.ID.::format()
-    {
-        // ID = ::format("%s.%s", type, snakeCase),
-        mode = "pattern"
-        en = "<type>.<snakeCase>"
-        es = ""
-    }
+    // en = "<type>.<snakeCase>"  // id interno de rasgo (::format("%s.%s", type, snakeCase)), no se muestra
     // context: ::Legends.Traits.defaultDef.Script.::format()
-    {
-        // Script = ::format("scripts/skills/%s/%s_%s", (type == "trait" ? "traits" : type), snakeCase, type),
-        mode = "pattern"
-        en = "scripts/skills/traits/<snakeCase>_<type>"
-        es = ""
-    }
+    // en = "scripts/skills/traits/<snakeCase>_<type>"  // ruta de script, no se muestra
     // context: ::Legends.Traits.defaultDef.Script.::format()
-    {
-        // Script = ::format("scripts/skills/%s/%s_%s", (type == "trait" ? "traits" : type), snakeCase, type),
-        mode = "pattern"
-        en = "scripts/skills/<type>/<snakeCase>_<type>"
-        es = ""
-    }
+    // en = "scripts/skills/<type>/<snakeCase>_<type>"  // ruta de script, no se muestra
     // en = "Fear of Beasts"
     // en base_es
     // en = "Fear of Greenskins"
@@ -19060,15 +18833,9 @@ local pairs = [
     // en = "Count"
     // en base_es
     // context: ::Const.Contracts.Negotiation.askForAdvanceHeadPayment.::Const.Contracts.Negotiation.switchPaymentType()
-    {
-        en = "Advance"
-        es = ""
-    }
+    // en = "Advance"  // clave interna de _contract.m.Payment (switchPaymentType), no se muestra
     // context: ::Const.Contracts.Negotiation.askForCompletionHeadPayment.::Const.Contracts.Negotiation.switchPaymentType()
-    {
-        en = "Completion"
-        es = ""
-    }
+    // en = "Completion"  // clave interna de _contract.m.Payment (switchPaymentType), no se muestra
     // FILE: mod_legends\afterHooks\perk_to_perk_groups_mapping.nut
     // context: ::Legends.Perks.PerkGroupCategoriesOrder
     {
@@ -19109,12 +18876,7 @@ local pairs = [
     // context: ::Legends.updatePerkGroupTooltips.ap
     // en = "perk group[/color]"  // trozo de la línea de grupos de perk_tooltips.nut; nunca llega solo: la traducen las reglas de la suma de abajo
     // context: ::Legends.updatePerkGroupTooltips
-    {
-        // mid += array[array.len() - 2] + " or ";
-        mode = "pattern"
-        en = "<array[array.len()-2]> or "
-        es = ""
-    }
+    // en = "<array[array.len()-2]> or "  // trozo de la línea de grupos de perk_tooltips.nut; nunca llega solo: la traducen las reglas de la suma
     // context: ::Legends.updatePerkGroupTooltips.ap
     // en = "perk groups[/color]"  // trozo de la línea de grupos de perk_tooltips.nut; nunca llega solo: la traducen las reglas de la suma de abajo
     // context: ::Legends.updatePerkGroupTooltips.strArray[strArray.len()-1]
@@ -19509,33 +19271,16 @@ local pairs = [
     // en = "Default"
     // en base_es
     // context: ap
-    {
-        en = "profession tree[/color]"
-        es = ""
-    }
+    // en = "profession tree[/color]"  // trozo de la línea de árboles de profession_tooltips.nut (desc + "\n" + pre + mid + ap); nunca llega solo a la interfaz
     // context: 
-    {
-        // mid += treeNames[treeNames.len() - 2] + " or ";
-        mode = "pattern"
-        en = "<treeNames[treeNames.len()-2]> or "
-        es = ""
-    }
+    // en = "<treeNames[treeNames.len()-2]> or "  // trozo de la línea de árboles de profession_tooltips.nut; nunca llega solo a la interfaz
     // context: ap
-    {
-        en = "profession trees[/color]"
-        es = ""
-    }
+    // en = "profession trees[/color]"  // trozo de la línea de árboles de profession_tooltips.nut (desc + "\n" + pre + mid + ap); nunca llega solo a la interfaz
     // FILE: mod_legends\afterHooks\update_spawnlist.nut
     // context: ignoredKeys
-    {
-        en = "Troops"
-        es = ""
-    }
+    // en = "Troops"  // clave de ::Const.World.Spawn que el código salta (ignoredKeys), no se muestra
     // context: ignoredKeys
-    {
-        en = "Unit"
-        es = ""
-    }
+    // en = "Unit"  // clave de ::Const.World.Spawn que el código salta (ignoredKeys), no se muestra
     // FILE: mod_legends\compat.nut
     // context: text.::format()
     {
@@ -19646,12 +19391,12 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends pause options instead"
-        es = ""
+        es = "Usa en su lugar las opciones de pausa de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends inventory management options instead"
-        es = ""
+        es = "Usa en su lugar las opciones de gestión del inventario de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
@@ -19661,12 +19406,12 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Legends shows crafting uses on item tooltips itself now, see the Tooltips settings."
-        es = ""
+        es = "Legends ya muestra por sí mismo los usos de fabricación en la información de los objetos; consulta los ajustes de Tooltips."
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends perk/profession planning instead"
-        es = ""
+        es = "Usa en su lugar la planificación de ventajas y profesiones de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
@@ -19681,7 +19426,7 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends potential options instead"
-        es = ""
+        es = "Usa en su lugar las opciones de potencial de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
@@ -19689,10 +19434,7 @@ local pairs = [
         es = "PTR está muerto, jua jua"
     }
     // context: ::Legends.Compat.HardIncompat.add()
-    {
-        en = "quicker"
-        es = ""
-    }
+    // en = "quicker"  // id del mod incompatible (primer argumento de HardIncompat.add), no se traduce
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "quirks"
@@ -19706,18 +19448,17 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends settlement situations instead"
-        es = ""
+        es = "Usa en su lugar las situaciones de asentamiento de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends inbuilt option instead"
-        es = ""
+        es = "Usa en su lugar la opción integrada de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
-    // antes: en="The equivalent of Breditor, if you are using bbforge do not report bug reports to the Legends Mod Team" es="Es el equivalente de Breditor; si usas bbforge, no envíes informes de errores al equipo del Mod Legends"
     {
         en = "The ai slop equivalent of Breditor, if you are using bbforge do not report bug reports to the Legends Mod Team"
-        es = ""
+        es = "Es el equivalente de Breditor hecho con bazofia de IA; si usas bbforge, no envíes informes de errores al equipo del Mod Legends"
     }
     // context: ::Legends.Compat.SoftIncompat.add()
     {
@@ -19727,22 +19468,22 @@ local pairs = [
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends built in save options instead"
-        es = ""
+        es = "Usa en su lugar las opciones de guardado integradas de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Legends professions instead"
-        es = ""
+        es = "Usa en su lugar las profesiones de Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "Use Accessory Companions instead: https://github.com/Battle-Brothers-Legends/AC-Legends"
-        es = ""
+        es = "Usa en su lugar Accessory Companions: https://github.com/Battle-Brothers-Legends/AC-Legends"
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
         en = "slop"
-        es = ""
+        es = "bazofia"
     }
     // context: ::Legends.Compat.SoftIncompat.add()
     {
@@ -19762,7 +19503,7 @@ local pairs = [
     // context: ::Legends.Compat.SoftIncompat.add()
     {
         en = "does not have tower shields and also ai slop"
-        es = ""
+        es = "no tiene escudos de torre y además es bazofia de IA"
     }
     // context: ::Legends.Compat.IncompatButPatched.add()
     {
@@ -19888,12 +19629,12 @@ local pairs = [
     // context: ::Legends.Compat.IncompatNotRegistered.add()
     {
         en = "Breditor 5.0.0 (mod_breditor_legends)"
-        es = ""
+        es = "Breditor 5.0.0 (mod_breditor_legends)"
     }
     // context: ::Legends.Compat.IncompatNotRegistered.add()
     {
         en = "Only use the Breditor version from the Breditor Containment Chamber on the Legends Discord server (#submod_files)."
-        es = ""
+        es = "Usa solo la versión de Breditor del Breditor Containment Chamber, en el servidor de Discord de Legends (#submod_files)."
     }
     // context: ::Legends.Compat.HardIncompat.add()
     {
@@ -19951,22 +19692,14 @@ local pairs = [
     // en = "Heart"
     // FILE: mod_legends\config\blueprint_defs.nut
     // context: ::Legends.Blueprints.defaultDef.ID.::format()
-    {
-        // ID = ::format("blueprint.%s", snakeCase),
-        mode = "pattern"
-        en = "blueprint.<snakeCase>"
-        es = ""
-    }
+    // en = "blueprint.<snakeCase>"  // id interno de receta (::format("blueprint.%s", snakeCase)), no se muestra
     // context: ::Legends.Blueprints.defaultDef.BlueprintType
     {
         en = "Crafting"
         es = "Fabricación"
     }
     // context: ::Legends.Blueprint.LegendBeer.BlueprintType
-    {
-        en = "Cooking"
-        es = ""
-    }
+    // en = "Cooking"  // tipo interno de receta (BlueprintType): crafting_manager lo compara y blueprint_defs forma con él la ruta del script, no se muestra
     // context: ::Legends.Blueprint.LegendRsaEndurance.BlueprintType
     {
         en = "Enchanting"
@@ -20029,29 +19762,13 @@ local pairs = [
         es = "Pierdes [color=%s]%d[/color] coronas"
     }
     // context: ::Legends.EventList.MoralGain
-    {
-        // MoralGain = "The company\'s moral reputation increases %s",
-        mode = "pattern"
-        en = "The company's moral reputation increases %s"
-        es = ""
-    }
+    // en = "The company's moral reputation increases %s"  // cadena de formato de changeMoralReputation; nunca llega así: las tres frases completas (con «slightly», «» y «greatly») ya están en el corpus como literales
     // context: ::Legends.EventList.MoralLose
-    {
-        // MoralLose = "The company\'s moral reputation decreases %s",
-        mode = "pattern"
-        en = "The company's moral reputation decreases %s"
-        es = ""
-    }
+    // en = "The company's moral reputation decreases %s"  // cadena de formato de changeMoralReputation; nunca llega así: las tres frases completas ya están en el corpus como literales
     // context: ::Legends.EventList.MoralAmount
-    {
-        en = "slightly"
-        es = ""
-    }
+    // en = "slightly"  // trozo que ::format mete en MoralGain/MoralLose; nunca llega solo, y como literal global afectaría a cualquier cadena que sea exactamente «slightly»
     // context: ::Legends.EventList.MoralAmount
-    {
-        en = "greatly"
-        es = ""
-    }
+    // en = "greatly"  // trozo que ::format mete en MoralGain/MoralLose; nunca llega solo, y como literal global afectaría a cualquier cadena que sea exactamente «greatly»
     // context: ::Legends.EventList.Amount
     {
         en = "a small amount"
@@ -20099,12 +19816,7 @@ local pairs = [
         es = "Obtienes "
     }
     // context: ::Legends.EventList.addItems.::MSU.isKindOf()
-    {
-        // if (::MSU.isKindOf(entry.item, "weapon") || ::MSU.isKindOf(entry.item, "legend_armor") || ::MSU.isKindOf(entry.item, "legend_helmet")) {
-        mode = "pattern"
-        en = "<::MSU.isKindOf(entry.item, , , weapon)||::MSU.isKindOf(entry.item, , , legend_armor)||::MSU.isKindOf(entry.item, , , legend_helmet)>"
-        es = ""
-    }
+    // en = "<::MSU.isKindOf(entry.item, , , weapon)||::MSU.isKindOf(entry.item, , , legend_armor)||::MSU.isKindOf(entry.item, , , legend_helmet)>"  // condición de código (isKindOf con ids de clase), no se muestra
     // context: ::Legends.EventList.addItems.list.push().text.::format()
     {
         // text = (entry.count > 1 ? ::format("%dx ", entry.count) : "") + entry.item.getName()
@@ -20159,7 +19871,7 @@ local pairs = [
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.Professions"]
     {
         en = "The professions the character had upon meeting their fate."
-        es = ""
+        es = "Las profesiones que tenía el personaje al encontrarse con su destino."
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.HP"]
     {
@@ -20206,12 +19918,12 @@ local pairs = [
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.obituaryskills"]
     {
         en = "Switch Displayed Skill Type"
-        es = ""
+        es = "Cambiar tipo de habilidad mostrada"
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.obituaryskills"]
     {
         en = "Change the skills shown next to a brother entry."
-        es = ""
+        es = "Cambia las habilidades que se muestran junto a la entrada de cada hermano."
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.swapstats"]
     {
@@ -20219,10 +19931,9 @@ local pairs = [
         es = "Cambiar orden de atributos"
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.swapstats"]
-    // antes: en="Swaps the position of first 4 stats (hp, fatigue, initiative, bravery) with the last 4 (attack / defense).\nHotkey: <key:str>" es="Intercambia la posición de los 4 primeros atributos (vida, fatiga, iniciativa, resolución) con la de los 4 últimos (ataque / defensa).\nAtajo: <key>"
     {
         en = "Swaps the position of first 4 stats (hp, resolve, fatigue, initiative) with the last 4 (attack / defense)."
-        es = ""
+        es = "Intercambia la posición de los 4 primeros atributos (vida, resolución, fatiga, iniciativa) con la de los 4 últimos (ataque / defensa)."
     }
     // context: ::Legends.Obituary.Tooltip["world-screen.obituary.swapstats"]
     {
@@ -21227,46 +20938,19 @@ local pairs = [
     }
     // FILE: mod_legends\config\runes.nut
     // context: ::Legends.Runes.getTooltip.ret.extend()
-    {
-        // ["bonus" + (i + 1), _item.getRuneBonus1()]
-        mode = "pattern"
-        en = "bonus<i + 1>"
-        es = ""
-    }
+    // en = "bonus<i + 1>"  // nombre de los marcadores %bonus1% y %bonus2% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.getRuneTooltip.ret.extend()
-    {
-        // ["min" + (i + 1), minValue],
-        mode = "pattern"
-        en = "min<i + 1>"
-        es = ""
-    }
+    // en = "min<i + 1>"  // nombre de los marcadores %min1% y %min2% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.getRuneTooltip.ret.extend()
-    {
-        // ["max" + (i + 1), maxValue]
-        mode = "pattern"
-        en = "max<i + 1>"
-        es = ""
-    }
+    // en = "max<i + 1>"  // nombre de los marcadores %max1% y %max2% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.applyCompareHints._tooltipList.push().param
-    {
-        en = "bonus1Diff"
-        es = ""
-    }
+    // en = "bonus1Diff"  // clave del marcador %bonus1Diff% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.applyCompareHints._tooltipList.push().param
-    {
-        en = "new"
-        es = ""
-    }
+    // en = "new"  // clave del marcador %new% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.applyCompareHints._tooltipList.push().param
-    {
-        en = "old"
-        es = ""
-    }
+    // en = "old"  // clave del marcador %old% que sustituye ::Legends.tooltip(), no se muestra
     // context: ::Legends.Runes.applyCompareHints._tooltipList.push().param
-    {
-        en = "bonus2Diff"
-        es = ""
-    }
+    // en = "bonus2Diff"  // clave del marcador %bonus2Diff% que sustituye ::Legends.tooltip(), no se muestra
     // FILE: mod_legends\config\runes_armor.nut
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().Name
     {
@@ -21284,10 +20968,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Resistencia:\n[color=%positive%]+%bonus1%[/color] de recuperación de Fatiga por turno.\n[color=%positive%]%bonus2%%[/color] de reducción del coste de Fatiga de todas tus habilidades.\n	"
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Endurance:\n[color=%positive%]+0[/color] to [color=%positive%]+%max1%[/color] Fatigue recovery per turn.\n[color=%negative%]3%[/color] to [color=%positive%]%max2%%[/color] reduced Fatigue cost of all your skills.\n	" es="\nEste objeto posee el poder del sello rúnico de Resistencia:\n[color=%positive%]+0[/color] a [color=%positive%]+%max1%[/color] de recuperación de Fatiga por turno.\n[color=%positive%]3%[/color] a [color=%positive%]%max2%%[/color] de reducción del coste de Fatiga de todas tus habilidades.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Endurance:\n[color=%positive%]+%min1%[/color] to [color=%positive%]+%max1%[/color] Fatigue recovery per turn.\n[color=%negative%]%min2%%[/color] to [color=%positive%]%max2%%[/color] reduced Fatigue cost of all your skills.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Resistencia:\n[color=%positive%]+%min1%[/color] a [color=%positive%]+%max1%[/color] de recuperación de Fatiga por turno.\n[color=%negative%]%min2%%[/color] a [color=%positive%]%max2%%[/color] de reducción del coste de Fatiga de todas tus habilidades.\n	"
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().RuneTooltip
     {
@@ -21297,17 +20980,17 @@ local pairs = [
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().ShortTooltip
     {
         en = "\n[color=%positive%]+%bonus1%[/color] Fatigue recovery per turn\n[color=%negative%]%bonus2%%[/color] reduced Fatigue cost for skills\n	"
-        es = ""
+        es = "\n[color=%positive%]+%bonus1%[/color] de recuperación de Fatiga por turno\n[color=%negative%]%bonus2%%[/color] de reducción del coste de Fatiga de las habilidades\n	"
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().CompareTooltip
     {
         en = "%bonus1Diff% Fatigue recovery (%new% vs %old%)"
-        es = ""
+        es = "%bonus1Diff% de recuperación de Fatiga (%new% frente a %old%)"
     }
     // context: ::Legends.Rune.LegendRsaEndurance.::Legends.Runes.add().CompareTooltip
     {
         en = "%bonus2Diff%% reduced Fatigue cost (%new% vs %old%)"
-        es = ""
+        es = "%bonus2Diff%% de reducción del coste de Fatiga (%new% frente a %old%)"
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().Name
     {
@@ -21320,10 +21003,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Seguridad:\n[color=%positive%]+%bonus1%%[/color] de Puntos de vida.\n[color=%positive%]-%bonus2%%[/color] de daño recibido.\n	"
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Safety:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] Hitpoints.\n[color=%negative%]-3%[/color] to [color=%positive%]-%max2%%[/color] Damage received.\n	" es="\nEste objeto posee el poder del sello rúnico de Seguridad:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de Puntos de vida.\n[color=%positive%]-3%[/color] a [color=%positive%]-%max2%%[/color] de daño recibido.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Safety:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] Hitpoints.\n[color=%negative%]-%min2%%[/color] to [color=%positive%]-%max2%%[/color] Damage received.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Seguridad:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de Puntos de vida.\n[color=%negative%]-%min2%%[/color] a [color=%positive%]-%max2%%[/color] de daño recibido.\n	"
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().RuneTooltip
     {
@@ -21333,17 +21015,17 @@ local pairs = [
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().ShortTooltip
     {
         en = "\n[color=%positive%]+%bonus1%%[/color] Hitpoints\n[color=%negative%]-%bonus2%%[/color] Damage received\n	"
-        es = ""
+        es = "\n[color=%positive%]+%bonus1%%[/color] de Puntos de vida\n[color=%negative%]-%bonus2%%[/color] de daño recibido\n	"
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().CompareTooltip
     {
         en = "%bonus1Diff%% Hitpoints (%new% vs %old%)"
-        es = ""
+        es = "%bonus1Diff%% de Puntos de vida (%new% frente a %old%)"
     }
     // context: ::Legends.Rune.LegendRsaSafety.::Legends.Runes.add().CompareTooltip
     {
         en = "%bonus2Diff%% Damage received (%new% vs %old%)"
-        es = ""
+        es = "%bonus2Diff%% de daño recibido (%new% frente a %old%)"
     }
     // context: ::Legends.Rune.LegendRsaResilience.::Legends.Runes.add().Name
     {
@@ -21351,10 +21033,9 @@ local pairs = [
         es = "Sello rúnico de armadura: Resiliencia"
     }
     // context: ::Legends.Rune.LegendRsaResilience.::Legends.Runes.add().Tooltip
-    // antes: en="\n[color=%negative%]This rune is not supposed to drop, if you see this, post bug report.[/color]\n\nThis item has the power of the rune sigil of Resilience:\n[color=%positive%]Immune[/color] to stuns, knockbacks and grabs.\n	" es="\n[color=%negative%]Esta runa no debería aparecer como botín; si la ves, envía un informe de error.[/color]\n\nEste objeto posee el poder del sello rúnico de Resiliencia:\n[color=%positive%]Inmune[/color] a aturdimientos, empujones y agarres.\n	"
     {
         en = "\n[color=%negative%]This rune is not supposed to drop, if you see this, post bug report.[/color]\n\nThis item has the power of the rune sigil of Resilience:\n[color=%positive%]Immune[/color] to stun, knockback and grab.\n	"
-        es = ""
+        es = "\n[color=%negative%]Esta runa no debería aparecer como botín; si la ves, envía un informe de error.[/color]\n\nEste objeto posee el poder del sello rúnico de Resiliencia:\n[color=%positive%]Inmune[/color] al aturdimiento, los empujones y los agarres.\n	"
     }
     // context: ::Legends.Rune.LegendRsaResilience.::Legends.Runes.add().Tooltip
     {
@@ -21378,10 +21059,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Claridad:\n[color=%positive%]+%bonus1%[/color] de Visión.\n[color=%positive%]+%bonus2%%[/color] de experiencia obtenida.\n	"
     }
     // context: ::Legends.Rune.LegendRshClarity.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Clarity:\n[color=%positive%]+0[/color] to [color=%positive%]+%max1%[/color] Vision.\n[color=%positive%]+3%[/color] to [color=%positive%]+%max2%%[/color] Experience gain.\n	" es="\nEste objeto posee el poder del sello rúnico de Claridad:\n[color=%positive%]+0[/color] a [color=%positive%]+%max1%[/color] de Visión.\n[color=%positive%]+3%[/color] a [color=%positive%]+%max2%%[/color] de experiencia obtenida.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Clarity:\n[color=%positive%]+%min1%[/color] to [color=%positive%]+%max1%[/color] Vision.\n[color=%positive%]+%min2%%[/color] to [color=%positive%]+%max2%%[/color] Experience gain.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Claridad:\n[color=%positive%]+%min1%[/color] a [color=%positive%]+%max1%[/color] de Visión.\n[color=%positive%]+%min2%%[/color] a [color=%positive%]+%max2%%[/color] de experiencia obtenida.\n	"
     }
     // context: ::Legends.Rune.LegendRshClarity.::Legends.Runes.add().RuneTooltip
     {
@@ -21399,10 +21079,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Valentía:\n[color=%positive%]+%bonus1%%[/color] de Resolución.\n[color=%positive%]+%bonus2%[/color] de Resolución en todas las pruebas de moral.\n	"
     }
     // context: ::Legends.Rune.LegendRshBravery.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Bravery:\n[color=%positive%]+0[/color] to [color=%positive%]+%max1%%[/color] Resolve.\n[color=%positive%]+1[/color] to [color=%positive%]+%max2%[/color] Resolve at all morale checks.\n	" es="\nEste objeto posee el poder del sello rúnico de Valentía:\n[color=%positive%]+0[/color] a [color=%positive%]+%max1%%[/color] de Resolución.\n[color=%positive%]+1[/color] a [color=%positive%]+%max2%[/color] de Resolución en todas las pruebas de moral.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Bravery:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] Resolve.\n[color=%positive%]+%min2%[/color] to [color=%positive%]+%max2%[/color] Resolve at all morale checks.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Valentía:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de Resolución.\n[color=%positive%]+%min2%[/color] a [color=%positive%]+%max2%[/color] de Resolución en todas las pruebas de moral.\n	"
     }
     // context: ::Legends.Rune.LegendRshBravery.::Legends.Runes.add().RuneTooltip
     {
@@ -21420,10 +21099,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Suerte:\n[color=%positive%]+%bonus1%%[/color] de probabilidad de que cualquier atacante necesite dos tiradas de ataque con éxito para acertar.\n	"
     }
     // context: ::Legends.Rune.LegendRshLuck.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Luck:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] chance to have any attacker require two successful attack rolls in order to hit.\n	" es="\nEste objeto posee el poder del sello rúnico de Suerte:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de probabilidad de que cualquier atacante necesite dos tiradas de ataque con éxito para acertar.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Luck:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] chance to have any attacker require two successful attack rolls in order to hit.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Suerte:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de probabilidad de que cualquier atacante necesite dos tiradas de ataque con éxito para acertar.\n	"
     }
     // context: ::Legends.Rune.LegendRshLuck.::Legends.Runes.add().RuneTooltip
     {
@@ -21441,10 +21119,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Paciencia:\n[color=%positive%]+%bonus1%%[/color] de Iniciativa.\n[color=%positive%]+%bonus2%%[/color] de probabilidad de acierto en el siguiente ataque tras esperar un turno.\n	"
     }
     // context: ::Legends.Rune.LegendRshPatience.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Patience:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] Initiative.\n[color=%positive%]+3%[/color] to [color=%positive%]+%max2%%[/color] Hit chance to next attack after you wait a turn.\n	" es="\nEste objeto posee el poder del sello rúnico de Paciencia:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de Iniciativa.\n[color=%positive%]+3%[/color] a [color=%positive%]+%max2%%[/color] de probabilidad de acierto en el siguiente ataque tras esperar un turno.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Patience:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] Initiative.\n[color=%positive%]+%min2%%[/color] to [color=%positive%]+%max2%%[/color] Hit chance to next attack after you wait a turn.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Paciencia:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de Iniciativa.\n[color=%positive%]+%min2%%[/color] a [color=%positive%]+%max2%%[/color] de probabilidad de acierto en el siguiente ataque tras esperar un turno.\n	"
     }
     // context: ::Legends.Rune.LegendRshPatience.::Legends.Runes.add().RuneTooltip
     {
@@ -21468,10 +21145,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Defensa:\n[color=%positive%]+%bonus1%%[/color] de Defensa cuerpo a cuerpo.\n[color=%positive%]+%bonus2%%[/color] de Defensa a distancia.\n	"
     }
     // context: ::Legends.Rune.LegendRssDefense.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Defense:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] to Melee defense.\n[color=%positive%]+3%[/color] to [color=%positive%]+%max2%%[/color] to Ranged defense.\n	" es="\nEste objeto posee el poder del sello rúnico de Defensa:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de Defensa cuerpo a cuerpo.\n[color=%positive%]+3%[/color] a [color=%positive%]+%max2%%[/color] de Defensa a distancia.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Defense:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] to Melee defense.\n[color=%positive%]+%min2%%[/color] to [color=%positive%]+%max2%%[/color] to Ranged defense.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Defensa:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de Defensa cuerpo a cuerpo.\n[color=%positive%]+%min2%%[/color] a [color=%positive%]+%max2%%[/color] de Defensa a distancia.\n	"
     }
     // context: ::Legends.Rune.LegendRssDefense.::Legends.Runes.add().RuneTooltip
     {
@@ -21489,10 +21165,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Resplandor:\n[color=%positive%]-%bonus1%%[/color] a la Habilidad cuerpo a cuerpo de todos los enemigos adyacentes.\n[color=%positive%]-%bonus2%%[/color] a la Defensa cuerpo a cuerpo de todos los enemigos adyacentes.\n	"
     }
     // context: ::Legends.Rune.LegendRssRadiance.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Radiance:\n[color=%negative%]-3%[/color] to [color=%negative%]-%max1%%[/color] to all adjacent enemies' Melee skill.\n[color=%negative%]-3%[/color] to [color=%negative%]-%max2%%[/color] to all adjacent enemies' Melee defense.\n	" es="\nEste objeto posee el poder del sello rúnico de Resplandor:\n[color=%positive%]-3%[/color] a [color=%positive%]-%max1%%[/color] a la Habilidad cuerpo a cuerpo de todos los enemigos adyacentes.\n[color=%positive%]-3%[/color] a [color=%positive%]-%max2%%[/color] a la Defensa cuerpo a cuerpo de todos los enemigos adyacentes.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Radiance:\n[color=%negative%]-%min1%%[/color] to [color=%negative%]-%max1%%[/color] to all adjacent enemies' Melee skill.\n[color=%negative%]-%min2%%[/color] to [color=%negative%]-%max2%%[/color] to all adjacent enemies' Melee defense.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Resplandor:\n[color=%negative%]-%min1%%[/color] a [color=%negative%]-%max1%%[/color] a la Habilidad cuerpo a cuerpo de todos los enemigos adyacentes.\n[color=%negative%]-%min2%%[/color] a [color=%negative%]-%max2%%[/color] a la Defensa cuerpo a cuerpo de todos los enemigos adyacentes.\n	"
     }
     // context: ::Legends.Rune.LegendRssRadiance.::Legends.Runes.add().RuneTooltip
     {
@@ -21531,10 +21206,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Poder:\n[color=%positive%]+%bonus1%%[/color] de daño infligido en los ataques con esta arma.\n[color=%positive%]+%bonus2%[/color] de daño máximo en los ataques con esta arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswPower.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Power:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] Damage inflicted on attacks with this weapon.\n[color=%positive%]+3[/color] to [color=%positive%]+%max2%[/color] Max damage on attacks with this weapon.\n	" es="\nEste objeto posee el poder del sello rúnico de Poder:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de daño infligido en los ataques con esta arma.\n[color=%positive%]+3[/color] a [color=%positive%]+%max2%[/color] de daño máximo en los ataques con esta arma.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Power:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] Damage inflicted on attacks with this weapon.\n[color=%positive%]+%min2%[/color] to [color=%positive%]+%max2%[/color] Max damage on attacks with this weapon.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Poder:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de daño infligido en los ataques con esta arma.\n[color=%positive%]+%min2%[/color] a [color=%positive%]+%max2%[/color] de daño máximo en los ataques con esta arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswPower.::Legends.Runes.add().RuneTooltip
     {
@@ -21552,10 +21226,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Precisión:\n[color=%positive%]+%bonus1%%[/color] de Habilidad cuerpo a cuerpo en los ataques con esta arma.\n[color=%positive%]+%bonus2%%[/color] de Habilidad a distancia en los ataques con esta arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswAccuracy.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Accuracy:\n[color=%positive%]+3%[/color] to [color=%positive%]+%max1%%[/color] Melee skill on attacks with the weapon.\n[color=%positive%]+3%[/color] to [color=%positive%]+%max2%%[/color] Ranged skill on attacks with the weapon.\n	" es="\nEste objeto posee el poder del sello rúnico de Precisión:\n[color=%positive%]+3%[/color] a [color=%positive%]+%max1%%[/color] de Habilidad cuerpo a cuerpo en los ataques con el arma.\n[color=%positive%]+3%[/color] a [color=%positive%]+%max2%%[/color] de Habilidad a distancia en los ataques con el arma.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Accuracy:\n[color=%positive%]+%min1%%[/color] to [color=%positive%]+%max1%%[/color] Melee skill on attacks with the weapon.\n[color=%positive%]+%min2%%[/color] to [color=%positive%]+%max2%%[/color] Ranged skill on attacks with the weapon.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Precisión:\n[color=%positive%]+%min1%%[/color] a [color=%positive%]+%max1%%[/color] de Habilidad cuerpo a cuerpo en los ataques con el arma.\n[color=%positive%]+%min2%%[/color] a [color=%positive%]+%max2%%[/color] de Habilidad a distancia en los ataques con el arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswAccuracy.::Legends.Runes.add().RuneTooltip
     {
@@ -21573,10 +21246,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Alimentación:\nEl [color=%positive%]%bonus1%%[/color] del daño infligido a los Puntos de vida recupera Fatiga en los ataques con esta arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswFeeding.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Feeding:\n[color=%positive%]2%[/color] to [color=%positive%]%max1%%[/color] of inflicted health damage recovers fatigue on attacks with this weapon.\n	" es="\nEste objeto posee el poder del sello rúnico de Alimentación:\nDel [color=%positive%]2%[/color] al [color=%positive%]%max1%%[/color] del daño infligido a los Puntos de vida recupera Fatiga en los ataques con esta arma.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Feeding:\n[color=%positive%]%min1%%[/color] to [color=%positive%]%max1%%[/color] of inflicted health damage recovers fatigue on attacks with this weapon.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Alimentación:\nDel [color=%positive%]%min1%%[/color] al [color=%positive%]%max1%%[/color] del daño infligido a los Puntos de vida recupera Fatiga en los ataques con esta arma.\n	"
     }
     // context: ::Legends.Rune.LegendRswFeeding.::Legends.Runes.add().RuneTooltip
     {
@@ -21594,10 +21266,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Veneno:\nLos ataques con esta arma aplican [color=%positive%]%bonus1%[/color] turno(s) de veneno, con una potencia de [color=%damage%]%bonus2%[/color]. Reduce los Puntos de acción y la Iniciativa.\n	"
     }
     // context: ::Legends.Rune.LegendRswPoison.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Poison:\n[color=%positive%]1 to %max1%[/color] turn(s) of poison applied on attacks with this weapon, with a strength of [color=%damage%]3 to %max2%[/color]. Lowers action points and initiative.\n	" es="\nEste objeto posee el poder del sello rúnico de Veneno:\nLos ataques con esta arma aplican [color=%positive%]1 a %max1%[/color] turno(s) de veneno, con una potencia de [color=%damage%]3 a %max2%[/color]. Reduce los Puntos de acción y la Iniciativa.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Poison:\n[color=%positive%]%min1% to %max1%[/color] turn(s) of poison applied on attacks with this weapon, with a strength of [color=%damage%]%min2% to %max2%[/color]. Lowers action points and initiative.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Veneno:\nLos ataques con esta arma aplican [color=%positive%]%min1% a %max1%[/color] turno(s) de veneno, con una potencia de [color=%damage%]%min2% a %max2%[/color]. Reduce los Puntos de acción y la Iniciativa.\n	"
     }
     // context: ::Legends.Rune.LegendRswPoison.::Legends.Runes.add().RuneTooltip
     {
@@ -21615,10 +21286,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Sangrado:\n[color=%damage%]%bonus1%[/color] de daño por sangrado cada turno durante [color=%positive%]%bonus2%[/color] turno(s).\n	"
     }
     // context: ::Legends.Rune.LegendRswBleeding.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Bleeding:\n[color=%damage%]3 to %max1%[/color] bleed damage every turn for [color=%positive%]1 to %max2%[/color] turn(s).\n	" es="\nEste objeto posee el poder del sello rúnico de Sangrado:\n[color=%damage%]3 a %max1%[/color] de daño por sangrado cada turno durante [color=%positive%]1 a %max2%[/color] turno(s).\n	"
     {
         en = "\nThis item has the power of the rune sigil of Bleeding:\n[color=%damage%]%min1% to %max1%[/color] bleed damage every turn for [color=%positive%]%min2% to %max2%[/color] turn(s).\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Sangrado:\n[color=%damage%]%min1% a %max1%[/color] de daño por sangrado cada turno durante [color=%positive%]%min2% a %max2%[/color] turno(s).\n	"
     }
     // context: ::Legends.Rune.LegendRswBleeding.::Legends.Runes.add().RuneTooltip
     {
@@ -21636,10 +21306,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Irrompible:\nRestaura de [color=%positive%]%bonus1%[/color] a [color=%positive%]%bonus2%[/color] de durabilidad por cada enemigo abatido.\n	"
     }
     // context: ::Legends.Rune.LegendRswUnbreaking.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Unbreaking:\n[color=%positive%]1-%max1%[/color] to [color=%positive%]3-%max2%[/color] durability restored on every kill.\n	" es="\nEste objeto posee el poder del sello rúnico de Irrompible:\nRestaura de [color=%positive%]1-%max1%[/color] a [color=%positive%]3-%max2%[/color] de durabilidad por cada enemigo abatido.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Unbreaking:\n[color=%positive%]%min1%-%max1%[/color] to [color=%positive%]%min2%-%max2%[/color] durability restored on every kill.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Irrompible:\nRestaura de [color=%positive%]%min1%-%max1%[/color] a [color=%positive%]%min2%-%max2%[/color] de durabilidad por cada enemigo abatido.\n	"
     }
     // context: ::Legends.Rune.LegendRswUnbreaking.::Legends.Runes.add().RuneTooltip
     {
@@ -21657,10 +21326,9 @@ local pairs = [
         es = "\nEste objeto posee el poder del sello rúnico de Llameante:\nAl impactar, prende fuego a la casilla y causa [color=%damage%]%bonus1%[/color] de daño durante [color=%positive%]%bonus2%[/color] turno(s) a quien esté en ella.\n	"
     }
     // context: ::Legends.Rune.LegendRswBlazing.::Legends.Runes.add().RuneTooltip
-    // antes: en="\nThis item has the power of the rune sigil of Blazing:\nOn hit sets tile on fire causing [color=%damage%]3[/color] to [color=%damage%]%max1%[/color] Damage for [color=%positive%]%max2%[/color] turn(s) to anyone standing on it.\n	" es="\nEste objeto posee el poder del sello rúnico de Llameante:\nAl impactar, prende fuego a la casilla y causa de [color=%damage%]3[/color] a [color=%damage%]%max1%[/color] de daño durante [color=%positive%]%max2%[/color] turno(s) a quien esté en ella.\n	"
     {
         en = "\nThis item has the power of the rune sigil of Blazing:\nOn hit sets tile on fire causing [color=%damage%]%min1%[/color] to [color=%damage%]%max1%[/color] Damage for [color=%positive%]%min2% to %max2%[/color] turn(s) to anyone standing on it.\n	"
-        es = ""
+        es = "\nEste objeto posee el poder del sello rúnico de Llameante:\nAl impactar, prende fuego a la casilla y causa de [color=%damage%]%min1%[/color] a [color=%damage%]%max1%[/color] de daño durante [color=%positive%]%min2% a %max2%[/color] turno(s) a quien esté en ella.\n	"
     }
     // context: ::Legends.Rune.LegendRswBlazing.::Legends.Runes.add().RuneTooltip
     {
@@ -21965,7 +21633,7 @@ local pairs = [
     // context: ::Legends.FavoriteEnemy.Types.Greenskin
     {
         en = "Greenskin"
-        es = ""
+        es = "Pieles verdes"
     }
     // context: ::Legends.FavoriteEnemy.Types.Occult
     {
@@ -22034,25 +21702,13 @@ local pairs = [
     // context: ::Const.LegendMod.Pronouns
     // en = "offspring"  // nombre del token %offspring%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.Pronouns
-    {
-        en = "Partner"
-        es = ""
-    }
+    // en = "Partner"  // nombre del token %Partner%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.Pronouns
-    {
-        en = "partner"
-        es = ""
-    }
+    // en = "partner"  // nombre del token %partner%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.Pronouns
-    {
-        en = "Viscount"
-        es = ""
-    }
+    // en = "Viscount"  // nombre del token %Viscount%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.Pronouns
-    {
-        en = "viscount"
-        es = ""
-    }
+    // en = "viscount"  // nombre del token %viscount%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.PronounTable.they
     // en = "he"  // valor que extendVarsWithPronouns mete como variable de evento (::Const.LegendMod.PronounTable) en textos ingleses; nunca se muestra solo y los textos en español usan los tokens castellanos del pack
     // context: ::Const.LegendMod.PronounTable.they
@@ -22097,20 +21753,11 @@ local pairs = [
     // context: ::Const.LegendMod.PronounTable.offspring
     // en = "daughter"  // valor que extendVarsWithPronouns mete como variable de evento (::Const.LegendMod.PronounTable) en textos ingleses; nunca se muestra solo y los textos en español usan los tokens castellanos del pack
     // context: ::Const.LegendMod.PronounTable.partner
-    {
-        en = "wife"
-        es = ""
-    }
+    // en = "wife"  // valor que extendVarsWithPronouns mete como variable de evento (::Const.LegendMod.PronounTable) en textos ingleses; nunca se muestra solo y los textos en español usan los tokens castellanos del pack
     // context: ::Const.LegendMod.PronounTable.partner
-    {
-        en = "husband"
-        es = ""
-    }
+    // en = "husband"  // valor que extendVarsWithPronouns mete como variable de evento (::Const.LegendMod.PronounTable) en textos ingleses; nunca se muestra solo y los textos en español usan los tokens castellanos del pack
     // context: ::Const.LegendMod.PronounTable.viscount
-    {
-        en = "viscountess"
-        es = ""
-    }
+    // en = "viscountess"  // valor que extendVarsWithPronouns mete como variable de evento (::Const.LegendMod.PronounTable) en textos ingleses; nunca se muestra solo y los textos en español usan los tokens castellanos del pack
     // context: ::Const.LegendMod.ToBeVerbPronouns
     // en = "they are"  // nombre del token %they are%: traducirlo rompe la sustitución
     // context: ::Const.LegendMod.ToBeVerbPronouns
@@ -22162,27 +21809,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ambitious].Description
     {
         en = "This house constantly seeks greater influence, usually at the expense of everyone else."
-        es = ""
+        es = "Esta casa busca sin descanso más influencia, por lo general a costa de todos los demás."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ambitious].Mottos
     {
         en = "Fortune favors the bold"
-        es = ""
+        es = "La fortuna favorece a los audaces"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ambitious].Mottos
     {
         en = "Born to surpass all"
-        es = ""
+        es = "Nacidos para superarlos a todos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ambitious].Mottos
     {
         en = "Greatness demands sacrifice"
-        es = ""
+        es = "La grandeza exige sacrificio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ambitious].Mottos
     {
         en = "Rise beyond those before you"
-        es = ""
+        es = "Elévate más allá de quienes te precedieron"
     }
     // en = "The world does not suffice"
     // en base_es
@@ -22202,24 +21849,24 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Description
     {
         en = "This house believes itself superior to all others."
-        es = ""
+        es = "Esta casa se cree superior a todas las demás."
     }
     // en = "Noble in anger"
     // en base_es
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Mottos
     {
         en = "Witness true nobility"
-        es = ""
+        es = "Contempla la verdadera nobleza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Mottos
     {
         en = "Behold perfection"
-        es = ""
+        es = "He aquí la perfección"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Arrogant].Mottos
     {
         en = "By rose, lance and majesty"
-        es = ""
+        es = "Por la rosa, la lanza y la majestad"
     }
     // en = "The eagle catches not flies"
     // en base_es
@@ -22237,37 +21884,37 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Description
     {
         en = "This house glorifies violence and the power of public executions."
-        es = ""
+        es = "Esta casa glorifica la violencia y el poder de las ejecuciones públicas."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "Let the fields run red"
-        es = ""
+        es = "Que los campos se tiñan de rojo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "Steel drinks deepest"
-        es = ""
+        es = "El acero bebe más hondo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "Mercy is weakness"
-        es = ""
+        es = "La piedad es debilidad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "Blood writes our history"
-        es = ""
+        es = "La sangre escribe nuestra historia"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "Blood for blood"
-        es = ""
+        es = "Sangre por sangre"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
         en = "No quarter"
-        es = ""
+        es = "Sin cuartel"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bloodthirsty].Mottos
     {
@@ -22289,59 +21936,59 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Description
     {
         en = "Everything this house does is stifled by protocol and process."
-        es = ""
+        es = "Todo lo que hace esta casa queda ahogado por el protocolo y los trámites."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Mottos
     {
         en = "Order is law eternal"
-        es = ""
+        es = "El orden es ley eterna"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Mottos
     {
         en = "Rules define the realm"
-        es = ""
+        es = "Las normas definen el reino"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Mottos
     {
         en = "The seal is sovereign"
-        es = ""
+        es = "El sello es soberano"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Mottos
     {
         en = "Ink binds stronger than steel"
-        es = ""
+        es = "La tinta ata más fuerte que el acero"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Bureaucratic].Mottos
     {
         en = "Everything in its place and a place for every thing"
-        es = ""
+        es = "Cada cosa en su lugar y un lugar para cada cosa"
     }
     // en = "Gauge and measure"
     // en base_es
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Chivalrous].Description
     {
         en = "This house upholds knightly ideals. They always honor their agreements."
-        es = ""
+        es = "Esta casa defiende los ideales caballerescos. Siempre hace honor a sus acuerdos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Chivalrous].Mottos
     {
         en = "Shield the innocent"
-        es = ""
+        es = "Protege a los inocentes"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Chivalrous].Mottos
     {
         en = "Courage without cruelty"
-        es = ""
+        es = "Valor sin crueldad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Chivalrous].Mottos
     {
         en = "Deeds prove thy noble heart"
-        es = ""
+        es = "Los hechos prueban tu noble corazón"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Chivalrous].Mottos
     {
         en = "Honor in every action"
-        es = ""
+        es = "Honor en cada acto"
     }
     // en = "Boldly and rightly"
     // en base_es
@@ -22359,27 +22006,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Description
     {
         en = "This house lusts for ancient relics and are willing to pay to acquire them."
-        es = ""
+        es = "Esta casa ansía las reliquias antiguas y está dispuesta a pagar por conseguirlas."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Mottos
     {
         en = "Influence rests in lost ages"
-        es = ""
+        es = "La influencia reposa en las eras perdidas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Mottos
     {
         en = "Beauty belongs to us"
-        es = ""
+        es = "La belleza nos pertenece"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Mottos
     {
         en = "We take what history forgets"
-        es = ""
+        es = "Tomamos lo que la historia olvida"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Mottos
     {
         en = "Power lies in forgotten things"
-        es = ""
+        es = "El poder reside en las cosas olvidadas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Collector].Mottos
     {
@@ -22436,27 +22083,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Description
     {
         en = "This house is open towards other customs and peoples."
-        es = ""
+        es = "Esta casa está abierta a otras costumbres y a otros pueblos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Mottos
     {
         en = "The world is our court"
-        es = ""
+        es = "El mundo es nuestra corte"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Mottos
     {
         en = "Born of many realms"
-        es = ""
+        es = "Nacidos de muchos reinos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Mottos
     {
         en = "Respect opens every gate"
-        es = ""
+        es = "El respeto abre todas las puertas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Mottos
     {
         en = "We learn before we judge"
-        es = ""
+        es = "Aprendemos antes de juzgar"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cosmopolitan].Mottos
     {
@@ -22477,27 +22124,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Description
     {
         en = "Members of this house face danger without hesitation."
-        es = ""
+        es = "Los miembros de esta casa afrontan el peligro sin vacilar."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Mottos
     {
         en = "We do not falter"
-        es = ""
+        es = "No flaqueamos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Mottos
     {
         en = "Steel hearts never break"
-        es = ""
+        es = "Los corazones de acero nunca se quiebran"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Mottos
     {
         en = "Stand and be counted"
-        es = ""
+        es = "Da un paso al frente"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Courageous].Mottos
     {
         en = "Fear has no hold"
-        es = ""
+        es = "El miedo no nos domina"
     }
     // en = "Nothing resists valour and arms"
     // en base_es
@@ -22510,27 +22157,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Description
     {
         en = "This house has a dreadful reputation for delivering inhumane fates of their enemies."
-        es = ""
+        es = "Esta casa tiene una fama espantosa por infligir destinos inhumanos a sus enemigos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Mottos
     {
         en = "Pain reveals truth"
-        es = ""
+        es = "El dolor revela la verdad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Mottos
     {
         en = "There is no gentle end"
-        es = ""
+        es = "No hay final apacible"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Mottos
     {
         en = "The strong deserve fear"
-        es = ""
+        es = "Los fuertes merecen ser temidos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Mottos
     {
         en = "We break what resists"
-        es = ""
+        es = "Quebramos lo que resiste"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cruel].Mottos
     {
@@ -22542,24 +22189,24 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Description
     {
         en = "This house defends their faith with sword and zeal."
-        es = ""
+        es = "Esta casa defiende su fe con espada y fervor."
     }
     // en = "Zeal and honour"
     // en base_es
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Mottos
     {
         en = "Faith is thy blade"
-        es = ""
+        es = "La fe es tu espada"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Mottos
     {
         en = "The righteous do not tire"
-        es = ""
+        es = "Los justos no se cansan"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Mottos
     {
         en = "God wills it"
-        es = ""
+        es = "Dios lo quiere"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Mottos
     {
@@ -22578,7 +22225,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Crusader].Mottos
     {
         en = "We are the flame"
-        es = ""
+        es = "Somos la llama"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Name
     {
@@ -22588,27 +22235,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Description
     {
         en = "This house is commonly known as a patron of arts, music, and literature."
-        es = ""
+        es = "Esta casa es conocida como mecenas de las artes, la música y la literatura."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Mottos
     {
         en = "Art outlives all kingdoms"
-        es = ""
+        es = "El arte sobrevive a todos los reinos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Mottos
     {
         en = "Poetry in every deed"
-        es = ""
+        es = "Poesía en cada gesta"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Mottos
     {
         en = "Beauty guides our hand"
-        es = ""
+        es = "La belleza guía nuestra mano"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cultured].Mottos
     {
         en = "Elegance above all things"
-        es = ""
+        es = "La elegancia ante todo"
     }
     // en = "He lives twice who lives well"
     // en base_es
@@ -22622,27 +22269,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Description
     {
         en = "This house is said to be plagued by misfortune, with every success followed by a calamity."
-        es = ""
+        es = "Se dice que a esta casa la persigue la desgracia y que a cada éxito le sigue una calamidad."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Mottos
     {
         en = "Fate cannot break us"
-        es = ""
+        es = "El destino no puede quebrarnos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Mottos
     {
         en = "The gods turned away"
-        es = ""
+        es = "Los dioses nos dieron la espalda"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Mottos
     {
         en = "Born under dark omen"
-        es = ""
+        es = "Nacidos bajo un oscuro presagio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Mottos
     {
         en = "We rise despite all"
-        es = ""
+        es = "Nos alzamos pese a todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Cursed].Mottos
     {
@@ -22659,27 +22306,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Description
     {
         en = "This house is considered morally lost in excess and luxury."
-        es = ""
+        es = "A esta casa se la tiene por moralmente perdida entre excesos y lujos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Mottos
     {
         en = "Wine and steel alike"
-        es = ""
+        es = "Vino y acero por igual"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Mottos
     {
         en = "The world serves us"
-        es = ""
+        es = "El mundo nos sirve"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Mottos
     {
         en = "Pleasure is our duty"
-        es = ""
+        es = "El placer es nuestro deber"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Decadent].Mottos
     {
         en = "Desire governs all deeds"
-        es = ""
+        es = "El deseo gobierna todos los actos"
     }
     // en = "Always thirsty"
     // en base_es
@@ -22696,27 +22343,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Description
     {
         en = "Ruin has come to this family."
-        es = ""
+        es = "La ruina ha caído sobre esta familia."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Mottos
     {
         en = "Nothing left but will"
-        es = ""
+        es = "Solo nos queda la voluntad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Mottos
     {
         en = "Hunger is our tutor"
-        es = ""
+        es = "El hambre es nuestra maestra"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Mottos
     {
         en = "Even ruin cannot end us"
-        es = ""
+        es = "Ni la ruina puede acabar con nosotros"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Destitute].Mottos
     {
         en = "Still we do not fall"
-        es = ""
+        es = "Aun así, no caemos"
     }
     // en = "Learn to endure what must be borne"
     // en base_es
@@ -22730,27 +22377,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Description
     {
         en = "This house is skilled at forging alliances and negotiation."
-        es = ""
+        es = "Esta casa es hábil para forjar alianzas y negociar."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Mottos
     {
         en = "Words before war"
-        es = ""
+        es = "Palabras antes que guerra"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Mottos
     {
         en = "The pen commands armies"
-        es = ""
+        es = "La pluma comanda ejércitos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Mottos
     {
         en = "Ink prevents bloodshed"
-        es = ""
+        es = "La tinta evita el derramamiento de sangre"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Diplomatic].Mottos
     {
         en = "The pen is mightier"
-        es = ""
+        es = "La pluma puede más"
     }
     // en = "Firmly in act and gently in manner"
     // en base_es
@@ -22764,27 +22411,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Description
     {
         en = "This house avoids foreign entanglements and distrusts outsiders."
-        es = ""
+        es = "Esta casa evita los enredos con extranjeros y desconfía de los forasteros."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Mottos
     {
         en = "Faith in none"
-        es = ""
+        es = "Fe en nadie"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Mottos
     {
         en = "Trust no foreign hand"
-        es = ""
+        es = "No confíes en mano extranjera"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Mottos
     {
         en = "Doubt before you believe"
-        es = ""
+        es = "Duda antes de creer"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Mottos
     {
         en = "Claims are not truth alone"
-        es = ""
+        es = "Decirlo no lo hace verdad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Distrustful].Mottos
     {
@@ -22809,27 +22456,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Description
     {
         en = "This house is known for rewarding allies and subjects with an open hand."
-        es = ""
+        es = "Esta casa es conocida por recompensar con la mano abierta a sus aliados y súbditos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Mottos
     {
         en = "Open hand, open heart"
-        es = ""
+        es = "Mano abierta, corazón abierto"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Mottos
     {
         en = "We give without fear"
-        es = ""
+        es = "Damos sin temor"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Mottos
     {
         en = "Wealth serves the realm"
-        es = ""
+        es = "La riqueza sirve al reino"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Generous].Mottos
     {
         en = "Gold flows where needed"
-        es = ""
+        es = "El oro fluye adonde hace falta"
     }
     // en = "The brave always show mercy"
     // en base_es
@@ -22840,37 +22487,37 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Description
     {
         en = "This house hoards wealth and power, cheats and extorts others."
-        es = ""
+        es = "Esta casa acapara riqueza y poder, y engaña y extorsiona a los demás."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "We take by any means"
-        es = ""
+        es = "Tomamos por cualquier medio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "Nothing escapes our grasp"
-        es = ""
+        es = "Nada escapa a nuestras garras"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "Every man has a price"
-        es = ""
+        es = "Todo hombre tiene un precio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "All wealth flows to us"
-        es = ""
+        es = "Toda riqueza fluye hacia nosotros"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "Gold is power"
-        es = ""
+        es = "El oro es poder"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
         en = "Everything has a price"
-        es = ""
+        es = "Todo tiene un precio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Greedy].Mottos
     {
@@ -22892,32 +22539,32 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Description
     {
         en = "This house is declining due to an obsession with blood purity."
-        es = ""
+        es = "Esta casa decae por su obsesión con la pureza de sangre."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Mottos
     {
         en = "Old blood never weakens"
-        es = ""
+        es = "La sangre antigua nunca se debilita"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Mottos
     {
         en = "Our line remains pure"
-        es = ""
+        es = "Nuestro linaje sigue puro"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Mottos
     {
         en = "Lineage above all else"
-        es = ""
+        es = "El linaje por encima de todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Mottos
     {
         en = "Tradition in our veins"
-        es = ""
+        es = "La tradición en nuestras venas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Inbred].Mottos
     {
         en = "He dies not whose blood survives"
-        es = ""
+        es = "No muere aquel cuya sangre sobrevive"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Name
     {
@@ -22927,27 +22574,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Description
     {
         en = "This house builds wealth through discipline and labor."
-        es = ""
+        es = "Esta casa construye su riqueza con disciplina y trabajo."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Mottos
     {
         en = "Work forges greatness"
-        es = ""
+        es = "El trabajo forja la grandeza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Mottos
     {
         en = "Hands shape destiny"
-        es = ""
+        es = "Las manos labran el destino"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Mottos
     {
         en = "Toil is virtue"
-        es = ""
+        es = "El esfuerzo es virtud"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Industrious].Mottos
     {
         en = "Never Cease"
-        es = ""
+        es = "Nunca cesar"
     }
     // en = "Plenty is caused by dilligence"
     // en base_es
@@ -22958,27 +22605,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Loyal].Description
     {
         en = "This house will stand by allies through hardship."
-        es = ""
+        es = "Esta casa permanece junto a sus aliados en la adversidad."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Loyal].Mottos
     {
         en = "Faith kept in fire"
-        es = ""
+        es = "Fe guardada en el fuego"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Loyal].Mottos
     {
         en = "We hold when others falter"
-        es = ""
+        es = "Resistimos cuando otros flaquean"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Loyal].Mottos
     {
         en = "Endure together, fall together"
-        es = ""
+        es = "Resistir juntos, caer juntos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Loyal].Mottos
     {
         en = "Hardship tests, we remain"
-        es = ""
+        es = "La adversidad prueba, nosotros perduramos"
     }
     // en = "One heart, one way"
     // en base_es
@@ -22994,7 +22641,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Description
     {
         en = "This house is popular among the common-folk and gentry alike."
-        es = ""
+        es = "Esta casa es popular tanto entre el pueblo llano como entre la pequeña nobleza."
     }
     // en = "A friend to a friend"
     // en base_es
@@ -23007,17 +22654,17 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Mottos
     {
         en = "For the people"
-        es = ""
+        es = "Por el pueblo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Mottos
     {
         en = "Strength in unity"
-        es = ""
+        es = "En la unión está la fuerza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.ManOfThePeople].Mottos
     {
         en = "Together we stand"
-        es = ""
+        es = "Unidos resistimos"
     }
     // en = "Friendship without deceit"
     // en base_es
@@ -23039,12 +22686,12 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Description
     {
         en = "This house is known to repeatedly raid and plunder their neighbors."
-        es = ""
+        es = "Esta casa es conocida por asaltar y saquear una y otra vez a sus vecinos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Mottos
     {
         en = "We do not cease"
-        es = ""
+        es = "No cesamos"
     }
     // en = "Unconquered"
     // en base_es
@@ -23053,12 +22700,12 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Mottos
     {
         en = "Take what you want"
-        es = ""
+        es = "Toma lo que quieras"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Marauder].Mottos
     {
         en = "Pillage and burn"
-        es = ""
+        es = "Saquea y quema"
     }
     // en = "We trample it under our feet"
     // en base_es
@@ -23083,42 +22730,42 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Description
     {
         en = "This house values martial excellence and traditions. Service is seen as a duty."
-        es = ""
+        es = "Esta casa valora la excelencia y las tradiciones marciales. El servicio se considera un deber."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "Honor through service"
-        es = ""
+        es = "Honor en el servicio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "The sword defines us"
-        es = ""
+        es = "La espada nos define"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "Excellence is our duty"
-        es = ""
+        es = "La excelencia es nuestro deber"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "Steel shapes destiny"
-        es = ""
+        es = "El acero forja el destino"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "War is our trade"
-        es = ""
+        es = "La guerra es nuestro oficio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "Victory through steel"
-        es = ""
+        es = "Victoria por el acero"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Martial].Mottos
     {
         en = "Strength in arms"
-        es = ""
+        es = "Fuerza en las armas"
     }
     // en = "And we also have hurled our javelins"
     // en base_es
@@ -23130,32 +22777,32 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Description
     {
         en = "This house is focused on commerce and trade."
-        es = ""
+        es = "Esta casa se centra en el comercio y los negocios."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Mottos
     {
         en = "Coin binds all things"
-        es = ""
+        es = "La moneda lo une todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Mottos
     {
         en = "Trade is true power"
-        es = ""
+        es = "El comercio es el verdadero poder"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Mottos
     {
         en = "Profit guide thy hand"
-        es = ""
+        es = "Que la ganancia guíe tu mano"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Mottos
     {
         en = "Commerce is conquest"
-        es = ""
+        es = "Comerciar es conquistar"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mercantile].Mottos
     {
         en = "Hoard and prosper"
-        es = ""
+        es = "Acumula y prospera"
     }
     // en = "I gain by hazard"
     // en base_es
@@ -23167,32 +22814,32 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Description
     {
         en = "This house prefers clemency over cruelty."
-        es = ""
+        es = "Esta casa prefiere la clemencia a la crueldad."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Mottos
     {
         en = "Mercy over vengeance always"
-        es = ""
+        es = "Piedad antes que venganza, siempre"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Mottos
     {
         en = "Justice tempered with grace"
-        es = ""
+        es = "Justicia templada con gracia"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Mottos
     {
         en = "Clemency, thy strength true"
-        es = ""
+        es = "Clemencia, tu verdadera fuerza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Mottos
     {
         en = "Compassion rule thy blade"
-        es = ""
+        es = "Que la compasión gobierne tu espada"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Merciful].Mottos
     {
         en = "The shepherd sacrifices to save the flock"
-        es = ""
+        es = "El pastor se sacrifica para salvar al rebaño"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Name
     {
@@ -23202,22 +22849,22 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Description
     {
         en = "This house is guided by omens, dreams, and prophecies."
-        es = ""
+        es = "Esta casa se guía por presagios, sueños y profecías."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Mottos
     {
         en = "Prophecy walks among us"
-        es = ""
+        es = "La profecía camina entre nosotros"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Mottos
     {
         en = "Destiny is all"
-        es = ""
+        es = "El destino lo es todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Mystical].Mottos
     {
         en = "Beyond reason lies truth"
-        es = ""
+        es = "Más allá de la razón yace la verdad"
     }
     // en = "Remember that thou must die"
     // en base_es
@@ -23235,27 +22882,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Description
     {
         en = "This house distrusts everyone. Especially mercenaries."
-        es = ""
+        es = "Esta casa desconfía de todos. Sobre todo de los mercenarios."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
         en = "We watch all things"
-        es = ""
+        es = "Lo vigilamos todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
         en = "Trust only thyself"
-        es = ""
+        es = "Confía solo en ti mismo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
         en = "Every gift hides a knife"
-        es = ""
+        es = "Todo regalo oculta un cuchillo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
         en = "Trust none and endure"
-        es = ""
+        es = "No confíes en nadie y perdura"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
@@ -23270,7 +22917,7 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Paranoid].Mottos
     {
         en = "Security through oversight"
-        es = ""
+        es = "La seguridad está en la vigilancia"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Name
     {
@@ -23280,27 +22927,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Description
     {
         en = "This house is careful and restrained with its resources, even as the populace starves."
-        es = ""
+        es = "Esta casa es cuidadosa y comedida con sus recursos, aunque el pueblo se muera de hambre."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Mottos
     {
         en = "Frugality is strength"
-        es = ""
+        es = "La frugalidad es fuerza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Mottos
     {
         en = "Excess leads to ruin"
-        es = ""
+        es = "El exceso lleva a la ruina"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Mottos
     {
         en = "Careful hands build empires"
-        es = ""
+        es = "Las manos prudentes construyen imperios"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Parsimonious].Mottos
     {
         en = "Every coin must serve"
-        es = ""
+        es = "Cada moneda debe servir"
     }
     // en = "Wealth to him who knows how to use it"
     // en base_es
@@ -23314,27 +22961,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Description
     {
         en = "This house is seen as a kind and benevolent ruler."
-        es = ""
+        es = "A esta casa se la tiene por un gobernante bondadoso y benévolo."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Mottos
     {
         en = "Swords rest in silence"
-        es = ""
+        es = "Las espadas descansan en silencio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Mottos
     {
         en = "Peace nurtures all we sow"
-        es = ""
+        es = "La paz nutre cuanto sembramos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Mottos
     {
         en = "Peace prospers all"
-        es = ""
+        es = "La paz hace prosperar a todos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Peaceful].Mottos
     {
         en = "Quiet rule brings full harvests"
-        es = ""
+        es = "Un gobierno sereno trae cosechas abundantes"
     }
     // en = "Safe on the waves"
     // en base_es
@@ -23348,27 +22995,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Description
     {
         en = "This house is seen as devout and observant."
-        es = ""
+        es = "A esta casa se la tiene por devota y observante."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Mottos
     {
         en = "Humble before gods"
-        es = ""
+        es = "Humildes ante los dioses"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Mottos
     {
         en = "Sin is always answered"
-        es = ""
+        es = "El pecado siempre recibe respuesta"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Mottos
     {
         en = "Gods grace thy day"
-        es = ""
+        es = "Que los dioses bendigan tu día"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pious].Mottos
     {
         en = "Let faith be your shield"
-        es = ""
+        es = "Que la fe sea tu escudo"
     }
     // en = "Victory is in truth"
     // en base_es
@@ -23382,27 +23029,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pragmatic].Description
     {
         en = "This house solves problems efficiently with whatever tools are available."
-        es = ""
+        es = "Esta casa resuelve los problemas con eficacia, con cualquier herramienta que tenga a mano."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pragmatic].Mottos
     {
         en = "We adapt or fall"
-        es = ""
+        es = "Nos adaptamos o caemos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pragmatic].Mottos
     {
         en = "We choose what succeeds"
-        es = ""
+        es = "Elegimos lo que funciona"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pragmatic].Mottos
     {
         en = "We bend, never break"
-        es = ""
+        es = "Nos doblamos, nunca nos rompemos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Pragmatic].Mottos
     {
         en = "Means serve the outcome"
-        es = ""
+        es = "Los medios sirven al fin"
     }
     // en = "Separate the honest from the useful"
     // en base_es
@@ -23418,27 +23065,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Description
     {
         en = "This house is exceptionally wealthy and stable."
-        es = ""
+        es = "Esta casa es excepcionalmente rica y estable."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Mottos
     {
         en = "Fortune favors our house"
-        es = ""
+        es = "La fortuna favorece a nuestra casa"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Mottos
     {
         en = "Gold flows where we stand"
-        es = ""
+        es = "El oro fluye donde pisamos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Mottos
     {
         en = "Riches follow our rule"
-        es = ""
+        es = "La riqueza sigue a nuestro gobierno"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Prosperous].Mottos
     {
         en = "We prosper without end"
-        es = ""
+        es = "Prosperamos sin fin"
     }
     // en = "Our harvest will also arrive"
     // en base_es
@@ -23455,27 +23102,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Description
     {
         en = "This house will coldly expend coin and human lives to secure their goals."
-        es = ""
+        es = "Esta casa gasta con frialdad monedas y vidas humanas para lograr sus objetivos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Mottos
     {
         en = "Victory is worth all costs"
-        es = ""
+        es = "La victoria vale cualquier precio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Mottos
     {
         en = "We finish every threat"
-        es = ""
+        es = "Acabamos con toda amenaza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Mottos
     {
         en = "No mercy, no hesitation"
-        es = ""
+        es = "Sin piedad, sin vacilación"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Mottos
     {
         en = "We pay in blood and coin"
-        es = ""
+        es = "Pagamos con sangre y con monedas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Ruthless].Mottos
     {
@@ -23500,32 +23147,32 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Description
     {
         en = "This house is well-known for devious tactics and treachery."
-        es = ""
+        es = "Esta casa es bien conocida por sus tácticas taimadas y sus traiciones."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Mottos
     {
         en = "Nothing is as it seems"
-        es = ""
+        es = "Nada es lo que parece"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Mottos
     {
         en = "Power is taken quietly"
-        es = ""
+        es = "El poder se toma en silencio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Mottos
     {
         en = "Every man a pawn"
-        es = ""
+        es = "Cada hombre, un peón"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Mottos
     {
         en = "Plans within plans unfold"
-        es = ""
+        es = "Se despliegan planes dentro de planes"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Schemer].Mottos
     {
         en = "Words are weapons"
-        es = ""
+        es = "Las palabras son armas"
     }
     // en = "A knife in the dark"
     // en base_es
@@ -23554,27 +23201,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Description
     {
         en = "This house is driven by research and knowledge."
-        es = ""
+        es = "A esta casa la mueven la investigación y el conocimiento."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Mottos
     {
         en = "Ignorance leads to ruin"
-        es = ""
+        es = "La ignorancia lleva a la ruina"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Mottos
     {
         en = "Knowledge is true power"
-        es = ""
+        es = "El conocimiento es el verdadero poder"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Mottos
     {
         en = "Wisdom outlives all swords"
-        es = ""
+        es = "La sabiduría sobrevive a todas las espadas"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Mottos
     {
         en = "The mind governs all"
-        es = ""
+        es = "La mente lo gobierna todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Scholarly].Mottos
     {
@@ -23591,42 +23238,42 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Description
     {
         en = "This popular house enforces the rule of law in a manner seen as mostly fair and just."
-        es = ""
+        es = "Esta casa, querida por el pueblo, hace cumplir la ley de un modo que se tiene, en general, por justo y equitativo."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "To serve the realm"
-        es = ""
+        es = "Servir al reino"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "Evil meets us in the field"
-        es = ""
+        es = "El mal nos encuentra en el campo de batalla"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "For the realm and her people"
-        es = ""
+        es = "Por el reino y su pueblo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "Justice rides with us"
-        es = ""
+        es = "La justicia cabalga con nosotros"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "Justice above all"
-        es = ""
+        es = "La justicia ante todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "Law and order"
-        es = ""
+        es = "Ley y orden"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Sheriff].Mottos
     {
         en = "Protect the innocent"
-        es = ""
+        es = "Proteger a los inocentes"
     }
     // en = "This hand is hostile to tyrants"
     // en base_es
@@ -23638,27 +23285,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Description
     {
         en = "Fallen from ancient glory, this house is holds bitter grudges, does not forget insults and does not forgive."
-        es = ""
+        es = "Caída de su antigua gloria, esta casa guarda rencores amargos, no olvida los insultos y no perdona."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Mottos
     {
         en = "Every slight repaid in kind"
-        es = ""
+        es = "Cada afrenta, pagada con la misma moneda"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Mottos
     {
         en = "Grudges outlive all kingdoms"
-        es = ""
+        es = "Los rencores sobreviven a todos los reinos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Mottos
     {
         en = "Time does not dull hatred"
-        es = ""
+        es = "El tiempo no mitiga el odio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Spiteful].Mottos
     {
         en = "We endure through vengeance"
-        es = ""
+        es = "Perduramos gracias a la venganza"
     }
     // en = "I despise"
     // en base_es
@@ -23667,22 +23314,22 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stern].Description
     {
         en = "This joyless house is known for its rigid and unforgiving application of law."
-        es = ""
+        es = "Esta casa adusta es conocida por aplicar la ley de forma rígida e implacable."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stern].Mottos
     {
         en = "Order through firm hand"
-        es = ""
+        es = "Orden con mano firme"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stern].Mottos
     {
         en = "Severity ensures survival"
-        es = ""
+        es = "La severidad asegura la supervivencia"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stern].Mottos
     {
         en = "The law is absolute"
-        es = ""
+        es = "La ley es absoluta"
     }
     // en = "Obey"
     // en base_es
@@ -23708,27 +23355,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Description
     {
         en = "This house is known for being excellent administrators of land and resources."
-        es = ""
+        es = "Esta casa es conocida por administrar de forma excelente sus tierras y sus recursos."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Mottos
     {
         en = "Stability is built daily"
-        es = ""
+        es = "La estabilidad se construye cada día"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Mottos
     {
         en = "We keep all in balance"
-        es = ""
+        es = "Mantenemos todo en equilibrio"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Mottos
     {
         en = "Duty is quiet upkeep"
-        es = ""
+        es = "El deber es un cuidado silencioso"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Mottos
     {
         en = "Care preserves all things"
-        es = ""
+        es = "El cuidado lo preserva todo"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Stewardly].Mottos
     {
@@ -23748,27 +23395,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Description
     {
         en = "This house values the old ways. Its members are resistant to change."
-        es = ""
+        es = "Esta casa valora las viejas costumbres. Sus miembros se resisten al cambio."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Mottos
     {
         en = "The old ways endure"
-        es = ""
+        es = "Las viejas costumbres perduran"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Mottos
     {
         en = "We preserve what was"
-        es = ""
+        es = "Preservamos lo que fue"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Mottos
     {
         en = "Old truths never fade"
-        es = ""
+        es = "Las viejas verdades nunca se desvanecen"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Traditionalist].Mottos
     {
         en = "The past defines us"
-        es = ""
+        es = "El pasado nos define"
     }
     // en = "An oak in aged strength"
     // en base_es
@@ -23780,42 +23427,42 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Description
     {
         en = "This house exploits peasants and vassals harshly, ruling with an iron fist."
-        es = ""
+        es = "Esta casa explota con dureza a campesinos y vasallos y gobierna con puño de hierro."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "All kneel or break"
-        es = ""
+        es = "Todos se arrodillan o se quiebran"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "Rule without mercy"
-        es = ""
+        es = "Gobernar sin piedad"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "Power is our birthright"
-        es = ""
+        es = "El poder es nuestro por derecho de nacimiento"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "All shall submit"
-        es = ""
+        es = "Todos se someterán"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "Might makes right"
-        es = ""
+        es = "La fuerza hace el derecho"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "Fear is the best teacher"
-        es = ""
+        es = "El miedo es el mejor maestro"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Tyrant].Mottos
     {
         en = "Bow before us"
-        es = ""
+        es = "Inclínense ante nosotros"
     }
     // en = "The wrath of the lion is noble"
     // en base_es
@@ -23832,27 +23479,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Description
     {
         en = "This house is in slow decline, plagued by political infighting or madness."
-        es = ""
+        es = "Esta casa está en lenta decadencia, asolada por las luchas políticas internas o por la locura."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Mottos
     {
         en = "We endure through chaos"
-        es = ""
+        es = "Perduramos a través del caos"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Mottos
     {
         en = "Change is our nature"
-        es = ""
+        es = "El cambio es nuestra naturaleza"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Mottos
     {
         en = "Strength always turns inward"
-        es = ""
+        es = "La fuerza siempre se vuelve hacia dentro"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Unstable].Mottos
     {
         en = "The house consumes itself"
-        es = ""
+        es = "La casa se devora a sí misma"
     }
     // en = "Nothing in life is permanent"
     // en base_es
@@ -23866,27 +23513,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Description
     {
         en = "This house is rarely caught unprepared."
-        es = ""
+        es = "A esta casa rara vez la toman desprevenida."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Mottos
     {
         en = "Vigilance guards all lands"
-        es = ""
+        es = "La vigilancia protege todas las tierras"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Mottos
     {
         en = "We stand ready always"
-        es = ""
+        es = "Siempre estamos preparados"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Mottos
     {
         en = "The watch never fails"
-        es = ""
+        es = "La guardia nunca falla"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Vigilant].Mottos
     {
         en = "No threat passes unseen"
-        es = ""
+        es = "Ninguna amenaza pasa inadvertida"
     }
     // en = "Always watchful"
     // en base_es
@@ -23902,27 +23549,27 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Description
     {
         en = "This house sees opportunities others may miss."
-        es = ""
+        es = "Esta casa ve oportunidades que a otros se les escapan."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Mottos
     {
         en = "The future is ours"
-        es = ""
+        es = "El futuro es nuestro"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Mottos
     {
         en = "We shape tomorrow today"
-        es = ""
+        es = "Hoy forjamos el mañana"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Mottos
     {
         en = "Open minds seize fortune"
-        es = ""
+        es = "Las mentes abiertas aprovechan la fortuna"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Mottos
     {
         en = "Destiny bends to vision"
-        es = ""
+        es = "El destino se doblega ante la visión"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Visionary].Mottos
     {
@@ -23957,19 +23604,19 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Warmonger].Description
     {
         en = "This house has shown repeated desires towards aggressive territorial expansion."
-        es = ""
+        es = "Esta casa ha mostrado una y otra vez su afán de expansión territorial agresiva."
     }
     // en = "Through arrows and enemies"
     // en base_es
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Warmonger].Mottos
     {
         en = "Glory is won by the sword"
-        es = ""
+        es = "La gloria se gana con la espada"
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Warmonger].Mottos
     {
         en = "Seize the glory"
-        es = ""
+        es = "Conquista la gloria"
     }
     // en = "Peace is obtained by war"
     // en base_es
@@ -23983,19 +23630,19 @@ local pairs = [
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Wise].Description
     {
         en = "This house makes careful long-term decisions and rarely acts impulsively."
-        es = ""
+        es = "Esta casa toma decisiones meditadas a largo plazo y rara vez actúa por impulso."
     }
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Wise].Mottos
     {
         en = "Knowledge tempers all power"
-        es = ""
+        es = "El conocimiento templa todo poder"
     }
     // en = "Dare to be wise"
     // en base_es
     // context: ::Const.FactionNobleTraitConfig.[::Const.FactionTrait.Wise].Mottos
     {
         en = "Wisdom outlives ambition"
-        es = ""
+        es = "La sabiduría sobrevive a la ambición"
     }
     // en = "Let us be viewed by our actions"
     // en base_es
@@ -25317,20 +24964,11 @@ local pairs = [
     // en base_es
     // FILE: mod_legends\helper\inventory\items.nut
     // context: ::Legends.Items.isWarhoundAllowedIntoBags.(_item,_entity)()._item.getID().find()
-    {
-        // ::Legends.Items.isWarhoundAllowedIntoBags <- @(_item, _entity)((_item.getID().find("wardog") == null && _item.getID().find("warhound") == null) || ::Legends.Perks.has(_entity, ::Legends.Perk.LegendPackLeader));
-        mode = "pattern"
-        en = "<_item.getID().find(wardog)==null&&_item.getID().find(warhound)==null||::Legends.Perks.has(_entity, , , ::Legends.Perk.LegendPackLeader)>"
-        es = ""
-    }
+    // en = "<_item.getID().find(wardog)==null&&_item.getID().find(warhound)==null||::Legends.Perks.has(_entity, , , ::Legends.Perk.LegendPackLeader)>"  // condición de código que busca "wardog" y "warhound" en el ID del objeto; no se muestra
     // context: ::Legends.Items.logArmor.clothText
     // en = "\"cloth/<split(_armor.getID(), .)[2]>\", <_armor.getVariant()>"  // salida de depuración que vuelca la definición de una armadura al log; no se muestra
     // context: ::Legends.Items.logArmor.upgText.push()
-    {
-        // upgText.push(upgrade[0] == null ? "\"\"" : "\"chain/" + split(upgrade[0], ".")[2] + "\", " + _armor.getUpgradeVariant(0));
-        en = "\"\""
-        es = ""
-    }
+    // en = "\"\""  // comillas vacías que logArmor escribe en el log de depuración; no se muestra
     // context: ::Legends.Items.logArmor.upgText.push()
     // en = "\"chain/<split(upgrade[0], .)[2]>\", <_armor.getUpgradeVariant(0)>"  // salida de depuración al log; no se muestra
     // context: ::Legends.Items.logArmor.upgText.push()
@@ -25357,7 +24995,7 @@ local pairs = [
     // context: ::Legends.Items.Effects.ItemEffectDefs.DirectDamage.getTooltipData.Text
     {
         en = "%modifierPercent% damage ignoring armor"
-        es = ""
+        es = "%modifierPercent% de daño que ignora la armadura"
     }
     // en = "Armor"
     // en base_es
@@ -25366,178 +25004,126 @@ local pairs = [
     // context: ::Legends.Items.Effects.ItemEffectDefs.ArmorDamageMult.getTooltipData.armorType
     {
         en = "Helmet Armor"
-        es = ""
+        es = "Armadura del casco"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.ArmorDamageMult.getTooltipData.Text
     {
         en = "%modifierPercent% damage taken to %armorType%"
-        es = ""
+        es = "%modifierPercent% de daño recibido en %armorType%"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.FatigueMult.getTooltipData.armorType
     {
         en = "Helmets"
-        es = ""
+        es = "Cascos"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.FatigueMult.getTooltipData.Text
     {
         en = "%modifierPercent%%optionalModifierText% Fatigue Weight Penalty of %armorType%"
-        es = ""
+        es = "%modifierPercent%%optionalModifierText% a la penalización de Fatiga por peso de %armorType%"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.Resolve.getTooltipData.Text
     {
         en = "%resolveMod% Resolve"
-        es = ""
+        es = "%resolveMod% de Resolución"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.ResolveMult.getTooltipData.Text
     {
         en = "%resolveModPercent% Resolve"
-        es = ""
+        es = "%resolveModPercent% de Resolución"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.Initiative.getTooltipData.Text
     {
         en = "%initMod% Initiative"
-        es = ""
+        es = "%initMod% de Iniciativa"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.Threat.getTooltipData.Text
     {
         en = "%modifier% to the Resolve of any opponent engaged in melee"
-        es = ""
+        es = "%modifier% a la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo"
     }
     // context: ::Legends.Items.Effects.ItemEffectDefs.Threat.getTooltipData.Param
-    {
-        en = "modifier"
-        es = ""
-    }
+    // en = "modifier"  // nombre del parámetro que ::Legends.tooltip sustituye en %modifier%; no se muestra
     // context: ::Legends.Items.Effects.applyCompareHints._tooltipList.push().text
     {
         en = "%compareText% (%after% vs %before%)"
-        es = ""
+        es = "%compareText% (%after% frente a %before%)"
     }
     // context: ::Legends.Items.Effects.applyCompareHints._tooltipList.push().param
-    {
-        en = "after"
-        es = ""
-    }
+    // en = "after"  // nombre del parámetro que ::Legends.tooltip sustituye en %after%; no se muestra
     // context: ::Legends.Items.Effects.applyCompareHints._tooltipList.push().param
-    {
-        en = "before"
-        es = ""
-    }
+    // en = "before"  // nombre del parámetro que ::Legends.tooltip sustituye en %before%; no se muestra
     // FILE: mod_legends\helper\inventory\items_named.nut
     // en = "weapon"
     // context: ::Legends.Items.Named.HighlightNamedRoll.ConditionMax.isRightTooltip.Text
     {
         // this.Text = " [color=%positiveLighter%]["+::Math.round(bVal * range[0] * 0.01) + " to " + ::Math.round(bVal * range[1] * 0.01)+"][/color]";
+        // Trozo que se pega detrás del texto del tooltip; sirve a una regla de la suma que lo capture con :t.
         mode = "pattern"
-        en = " [color=%positiveLighter%][<::Math.round(bVal*range[0]*0.01)> to <::Math.round(bVal*range[1]*0.01)>][/color]"
-        es = ""
+        en = " [color=%positiveLighter%][<min:int> to <max:int>][/color]"
+        es = " [color=%positiveLighter%][<min> a <max>][/color]"
     }
     // context: ::Legends.Items.Named.HighlightNamedRoll.RegularDamageMax.isRightTooltip.Text.::Legends.Items.Named.wrapTooltip()
     {
         // this.Text = ::Legends.Items.Named.wrapTooltip(::Math.round(bMin * range[0] * 0.01) + "-" + ::Math.round(bMin * range[1] * 0.01) + " to " + ::Math.round(bMax * range[0] * 0.01) + "-" + ::Math.round(bMax * range[1] * 0.01));
+        // El patrón lleva el envoltorio de wrapTooltip ("\n[color=%positive%][" ... "][/color]"), que es lo que se pega detrás del tooltip.
         mode = "pattern"
-        en = "<::Math.round(bMin*range[0]*0.01)>-<::Math.round(bMin*range[1]*0.01)> to <::Math.round(bMax*range[0]*0.01)>-<::Math.round(bMax*range[1]*0.01)>"
-        es = ""
+        en = "\n[color=%positive%][<min1:int>-<max1:int> to <min2:int>-<max2:int>][/color]"
+        es = "\n[color=%positive%][<min1>-<max1> a <min2>-<max2>][/color]"
     }
     // context: ::Legends.Items.Named.HighlightNamedRoll.ShieldDamage.isRightTooltip.Text.::Legends.Items.Named.wrapTooltip()
     {
         // this.Text = ::Legends.Items.Named.wrapTooltip(::Math.round(bVal * range[0] * 0.01) + " to " + ::Math.round(bVal * range[1] * 0.01));
+        // El patrón lleva el envoltorio de wrapTooltip; cubre también FatigueOnSkillUse, getRangeOfSpecialEffect sin %, StaminaModifier y Vision.
         mode = "pattern"
-        en = "<::Math.round(bVal*range[0]*0.01)> to <::Math.round(bVal*range[1]*0.01)>"
-        es = ""
+        en = "\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "\n[color=%positive%][<min> a <max>][/color]"
     }
     // context: ::Legends.Items.Named.HighlightNamedRoll.FatigueOnSkillUse.isRightTooltip.Text.::Legends.Items.Named.wrapTooltip()
-    {
-        // this.Text = ::Legends.Items.Named.wrapTooltip((bVal - range[0]) + " to " + (bVal - range[1]));
-        mode = "pattern"
-        en = "<bVal-range[0]> to <bVal-range[1]>"
-        es = ""
-    }
+    // en = "<bVal-range[0]> to <bVal-range[1]>"  // mismo texto mostrado que el de ShieldDamage: lo cubre el patrón "\n[color=%positive%][<min:int> to <max:int>][/color]"
     // context: ::Legends.Items.Named.HighlightNamedRoll.FatigueOnSkillUse.isRightTooltip._tooltip.text.find()
     // en = "<_tooltip.text.find(skills build up)!=null>"  // condición de código que busca texto en un tooltip; no se muestra
     // context: ::Legends.Items.Named.getRangeOfSpecialEffect.::Legends.Items.Named.wrapTooltip()
     {
         // return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + (_includePercent ? "%" : "") : "";
+        // Caso _includePercent: wrapTooltip deja el segundo % fuera de los corchetes.
         mode = "pattern"
-        en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + % +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1])>%"
-        es = ""
+        en = "\n[color=%positive%][<min:int>% to <max:int>][/color]%"
+        es = "\n[color=%positive%][<min>% a <max>][/color]%"
     }
     // context: ::Legends.Items.Named.getRangeOfSpecialEffect.::Legends.Items.Named.wrapTooltip()
-    {
-        // return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + (_includePercent ? "%" : "") : "";
-        mode = "pattern"
-        en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + % +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + >"
-        es = ""
-    }
+    // en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + % +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + >"  // combinación del extractor que el juego no produce (con % dentro va siempre otro % detrás)
     // context: ::Legends.Items.Named.getRangeOfSpecialEffect.::Legends.Items.Named.wrapTooltip()
-    {
-        // return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + (_includePercent ? "%" : "") : "";
-        mode = "pattern"
-        en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] +  +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1])>%"
-        es = ""
-    }
+    // en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] +  +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1])>%"  // combinación del extractor que el juego no produce (sin % dentro no va % detrás)
     // context: ::Legends.Items.Named.getRangeOfSpecialEffect.::Legends.Items.Named.wrapTooltip()
-    {
-        // return ::Legends.Mod.ModSettings.getSetting("ShowPotentialOnItems").getValue() ? ::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] + (_includePercent ? "%" : "") + " to " + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + (_includePercent ? "%" : "") : "";
-        mode = "pattern"
-        en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] +  +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + >"
-        es = ""
-    }
+    // en = "<::Legends.Items.Named.wrapTooltip(_item.m.EffectBounds[_item.m.PossibleEffectIdx][0] +  +  to  + _item.m.EffectBounds[_item.m.PossibleEffectIdx][1]) + >"  // mismo texto mostrado que el de ShieldDamage: lo cubre el patrón "\n[color=%positive%][<min:int> to <max:int>][/color]"
     // context: ::Legends.Items.Named.ShowArmorPotential
     {
         // tooltip.text += " [" + _item.m.Potential.Condition.min + " to " + _item.m.Potential.Condition.max + "]";
         mode = "pattern"
-        en = " [<_item.m.Potential.Condition.min> to <_item.m.Potential.Condition.max>]"
-        es = ""
+        en = " [<min:int> to <max:int>]"
+        es = " [<min> a <max>]"
     }
     // context: ::Legends.Items.Named.ShowArmorPotential.tooltip.text.find()
-    {
-        // } else if (tooltip.id == 5 && tooltip.icon == "ui/icons/fatigue.png" && tooltip.text.find("Fatigue Weight Penalty:") != null) {
-        mode = "pattern"
-        en = "<tooltip.text.find(Fatigue Weight Penalty:)!=null>"
-        es = ""
-    }
+    // en = "<tooltip.text.find(Fatigue Weight Penalty:)!=null>"  // condición de código que busca texto en un tooltip; no se muestra
     // context: ::Legends.Items.Named.ShowArmorPotential.::Legends.Items.Named.wrapTooltip()
-    {
-        // tooltip.text += ::Legends.Items.Named.wrapTooltip(_item.m.Potential.StaminaModifier.min * -1 + " to " + _item.m.Potential.StaminaModifier.max * -1);
-        mode = "pattern"
-        en = "<_item.m.Potential.StaminaModifier.min*-1> to <_item.m.Potential.StaminaModifier.max*-1>"
-        es = ""
-    }
+    // en = "<_item.m.Potential.StaminaModifier.min*-1> to <_item.m.Potential.StaminaModifier.max*-1>"  // mismo texto mostrado que el de ShieldDamage: lo cubre el patrón "\n[color=%positive%][<min:int> to <max:int>][/color]"
     // context: ::Legends.Items.Named.ShowArmorPotential.::Legends.Items.Named.wrapTooltip()
-    {
-        // tooltip.text += ::Legends.Items.Named.wrapTooltip(_item.m.Potential.Vision.min * -1 + " to " + _item.m.Potential.Vision.max * -1);
-        mode = "pattern"
-        en = "<_item.m.Potential.Vision.min*-1> to <_item.m.Potential.Vision.max*-1>"
-        es = ""
-    }
+    // en = "<_item.m.Potential.Vision.min*-1> to <_item.m.Potential.Vision.max*-1>"  // mismo texto mostrado que el de ShieldDamage: lo cubre el patrón "\n[color=%positive%][<min:int> to <max:int>][/color]"
     // context: ::Legends.Items.Named.ShowArmorPotential.::Legends.Items.Named.wrapTooltip()
     {
         // tooltip.text += ::Legends.Items.Named.wrapTooltip(_item.m.Potential.DirectDamageModifier.max * -1 + "% to " + _item.m.Potential.DirectDamageModifier.min * -1 + "%");
+        // Sin el envoltorio de wrapTooltip: el % final de la pista no deja añadirlo. Cubre también BraveryMult.
         mode = "pattern"
-        en = "<_item.m.Potential.DirectDamageModifier.max*-1>% to <_item.m.Potential.DirectDamageModifier.min*-1>%"
-        es = ""
+        en = "<min:int>% to <max:int>%"
+        es = "<min>% a <max>%"
     }
     // context: ::Legends.Items.Named.ShowArmorPotential.tooltip.text.find()
-    {
-        // else if (tooltip.id == 15 && tooltip.icon == "ui/icons/bravery.png" && tooltip.text.find("Resolve") != null && "BraveryMult" in _item.m.Potential) {
-        mode = "pattern"
-        en = "<tooltip.text.find(Resolve)!=null&&>BraveryMult<in_item.m.Potential>"
-        es = ""
-    }
+    // en = "<tooltip.text.find(Resolve)!=null&&>BraveryMult<in_item.m.Potential>"  // condición de código que busca texto en un tooltip y una clave de tabla; no se muestra
     // context: ::Legends.Items.Named.ShowArmorPotential.::Legends.Items.Named.wrapTooltip()
-    {
-        // tooltip.text += ::Legends.Items.Named.wrapTooltip((_item.m.Potential.BraveryMult.min - 100) + "% to " + (_item.m.Potential.BraveryMult.max - 100) + "%");
-        mode = "pattern"
-        en = "<_item.m.Potential.BraveryMult.min-100>% to <_item.m.Potential.BraveryMult.max-100>%"
-        es = ""
-    }
+    // en = "<_item.m.Potential.BraveryMult.min-100>% to <_item.m.Potential.BraveryMult.max-100>%"  // mismo texto mostrado que el de DirectDamageModifier: lo cubre el patrón "<min:int>% to <max:int>%"
     // FILE: mod_legends\helper\inventory\items_relics.nut
     // context: ::Legends.Items.Relics.IdentifiedFlag
-    {
-        en = "Item Identified"
-        es = ""
-    }
+    // en = "Item Identified"  // nombre de la bandera que witchhut_enter_event pone en el objeto y que se consulta con getFlags().has(); no se muestra
     // context: ::Legends.Items.Relics.UnidentifiedTooltip.text
     {
         en = "You aren't sure what it does. You've heard of an ancient Witch living in a hut in the forest and an Oracle somewhere in the south who might know more about this"
@@ -25545,70 +25131,37 @@ local pairs = [
     }
     // FILE: mod_legends\helper\jimmys_tooltips.nut
     // context: getExpectedArmorDamage.::MSU.isKindOf()
-    {
-        // if (_skill == null || !::MSU.isKindOf(_skill, "skill") || !_skill.isAttack()) {
-        mode = "pattern"
-        en = "<!::MSU.isKindOf(_skill, , , skill)||!_skill.isAttack()>"
-        es = ""
-    }
+    // en = "<!::MSU.isKindOf(_skill, , , skill)||!_skill.isAttack()>"  // condición de código; no se muestra
     // context: getPlural
-    {
-        // return (!items ? "" : items.len() > 1 ? "s" : "");
-        mode = "pattern"
-        en = "<!>s"
-        es = ""
-    }
+    // en = "<!>s"  // sufijo de plural que se pega a "Item"; nunca llega solo: lo cubre el patrón "Item<pl:str> on the ground"
     // context: pushSection.::logDebug()
-    {
-        // ::logDebug("Error: Tooltip with a null name in tooltips. (id + " + item.getID() + ", description: " + item.getDescription() + ")");
-        mode = "pattern"
-        en = "Error: Tooltip with a null name in tooltips. (id + <item.getID()>, description: <item.getDescription()>)"
-        es = ""
-    }
+    // en = "Error: Tooltip with a null name in tooltips. (id + <item.getID()>, description: <item.getDescription()>)"  // mensaje de logDebug; no se muestra
     // context: pushSection
-    {
-        // text += (" [color=%negative%]" + "x" + stacks[name] + "[/color]");
-        mode = "pattern"
-        en = " [color=%negative%]x<stacks[name]>[/color]"
-        es = ""
-    }
+    // en = " [color=%negative%]x<stacks[name]>[/color]"  // contador de acumulaciones que se pega detrás del nombre del efecto; nunca llega solo: lo cubre el patrón "<text:str> [color=%negative%]x<stacks:int>[/color]"
     // context: pushSection
-    {
-        // text += (" [color=%negative%]" + "x" + item.m.Stacks + "[/color]");
-        mode = "pattern"
-        en = " [color=%negative%]x<item.m.Stacks>[/color]"
-        es = ""
-    }
+    // en = " [color=%negative%]x<item.m.Stacks>[/color]"  // contador de acumulaciones que se pega detrás del nombre del efecto; nunca llega solo: lo cubre el patrón "<text:str> [color=%negative%]x<stacks:int>[/color]"
     // context: pushSection
     {
         // itemRow.text += " Ammo: " + (::isKindOf(_entity, "player") ? (item.getAmmo() + " / " + item.getAmmoMax() + " " + ::Legends.Text.inlineIcons("ammo")) : "infinite");
+        // Trozo que se pega detrás del nombre del objeto; sirve a una regla de la suma que lo capture con :t.
         mode = "pattern"
-        en = " Ammo: <item.getAmmo()> / <item.getAmmoMax()> <::Legends.Text.inlineIcons(ammo)>"
-        es = ""
+        en = " Ammo: <ammo:int> / <ammo_max:int> <icon:str>"
+        es = " Munición: <ammo> / <ammo_max> <icon>"
     }
     // context: pushSection
-    {
-        // itemRow.text += " Ammo: " + (::isKindOf(_entity, "player") ? (item.getAmmo() + " / " + item.getAmmoMax() + " " + ::Legends.Text.inlineIcons("ammo")) : "infinite");
-        en = " Ammo: infinite"
-        es = ""
-    }
+    // en = " Ammo: infinite"  // trozo que se pega detrás del nombre del objeto; nunca llega solo: lo cubre el patrón "<text:str> Ammo: infinite"
     // context: isOwnBro.::MSU.isKindOf()
-    {
-        // return _entity.isPlayerControlled() && ::MSU.isKindOf(_entity, "player") && !_entity.isGuest();
-        mode = "pattern"
-        en = "<::MSU.isKindOf(_entity, , , player)&&!_entity.isGuest()>"
-        es = ""
-    }
+    // en = "<::MSU.isKindOf(_entity, , , player)&&!_entity.isGuest()>"  // condición de código; no se muestra
     // en = "progressbar"
     // context: addStatusEffects.pushSection()
     {
         en = "Status effects"
-        es = ""
+        es = "Efectos de estado"
     }
     // context: addImmunities._tooltip.push().addTitle()
     {
         en = "Immunities"
-        es = ""
+        es = "Inmunidades"
     }
     // context: addPerks.pushSection()
     {
@@ -25616,12 +25169,7 @@ local pairs = [
         es = "Ventajas utilizables"
     }
     // context: addItems.getItemTooltip.::Legends.Text.inlineIcons()
-    {
-        // text += _item.getAmmo() + " / " + _item.getAmmoMax() + " " + ::Legends.Text.inlineIcons("ammo") + " ";
-        mode = "pattern"
-        en = "<_item.getAmmo()> / <_item.getAmmoMax()> <::Legends.Text.inlineIcons(ammo)> "
-        es = ""
-    }
+    // en = "<_item.getAmmo()> / <_item.getAmmoMax()> <::Legends.Text.inlineIcons(ammo)> "  // trozo de la línea del objeto (nombre, munición, estado); nunca llega solo y no tiene texto que traducir
     // context: addItems.getItemTooltip._tooltip.push().addTitle()
     {
         en = "Equipped Items:"
@@ -25640,8 +25188,8 @@ local pairs = [
     {
         // pushSection(_tooltip, _entity, _shownPerks, itemsOnGround, "Item" + getPlural(itemsOnGround) + " on the ground", 700, 0, "ui/items/", true);
         mode = "pattern"
-        en = "Item<getPlural(itemsOnGround)> on the ground"
-        es = ""
+        en = "Item<pl:str> on the ground"
+        es = "Objeto<pl> en el suelo"
     }
     // context: addStats._tooltip.push().text
     {
@@ -25696,8 +25244,8 @@ local pairs = [
     {
         // text = "[color=%positive%]" + _entity.getBlock() + "[/color] Block"
         mode = "pattern"
-        en = "[color=%positive%]<_entity.getBlock()>[/color] Block"
-        es = ""
+        en = "[color=%positive%]<block:val>[/color] Block"
+        es = "[color=%positive%]<block>[/color] de Bloqueo"
     }
     // en = "bottom"
     // context: ::Legends.JimmysTooltips.modTacticalTooltip._tooltip.push().text
@@ -25713,8 +25261,8 @@ local pairs = [
     {
         // text = "Press \"" + ::MSU.System.Keybinds.KeybindsByMod[::Legends.ID].rawget("updateTooltip").getKeyCombinations() + "\" key to show the " + (::Tactical.Entities.getFlags().get("JimmysTooltips_ShowExpandedDescriptions") ? "default tooltip" : "expanded effect descriptions")
         mode = "pattern"
-        en = "Press \"<::MSU.System.Keybinds.KeybindsByMod[::Legends.ID].rawget(updateTooltip).getKeyCombinations()>\" key to show the expanded effect descriptions"
-        es = ""
+        en = "Press \"<key:str>\" key to show the expanded effect descriptions"
+        es = "Pulsa la tecla \"<key>\" para mostrar las descripciones ampliadas de los efectos"
     }
     // FILE: mod_legends\helper\maps.nut
     // context: ::Legends.Maps.markVisited.::World.Flags.add()
@@ -25727,19 +25275,9 @@ local pairs = [
     // context: ::Legends.Actives.grant.container.::Legends.Actives.getContainer()
     // en = "on grant"  // etiqueta interna para mensajes de error de getContainer, no se muestra
     // context: ::Legends.Actives.grant.skill.::isKindOf()
-    {
-        // local skill = ::isKindOf(_target, "item") || !container.hasSkill(skillDef.ID) ? ::new(skillDef.Script) : container.getSkillByID(skillDef.ID);
-        mode = "pattern"
-        en = "<::isKindOf(_target, , , item)||!::new(skillDef.Script)>"
-        es = ""
-    }
+    // en = "<::isKindOf(_target, , , item)||!::new(skillDef.Script)>"  // condición de código; no se muestra
     // context: ::Legends.Actives.grant.skill.::isKindOf()
-    {
-        // local skill = ::isKindOf(_target, "item") || !container.hasSkill(skillDef.ID) ? ::new(skillDef.Script) : container.getSkillByID(skillDef.ID);
-        mode = "pattern"
-        en = "<::isKindOf(_target, , , item)||!container.getSkillByID(skillDef.ID)>"
-        es = ""
-    }
+    // en = "<::isKindOf(_target, , , item)||!container.getSkillByID(skillDef.ID)>"  // condición de código; no se muestra
     // context: ::Legends.Actives.get.container.::Legends.Actives.getContainer()
     // en = "on get"  // etiqueta interna para mensajes de error de getContainer, no se muestra
     // context: ::Legends.Actives.has.::Legends.Actives.getContainer()
@@ -25748,12 +25286,7 @@ local pairs = [
     // en = "on remove"  // etiqueta interna para mensajes de error de getContainer, no se muestra
     // FILE: mod_legends\helper\skills\backgrounds.nut
     // context: ::Legends.Backgrounds.getContainer.::MSU.isKindOf()
-    {
-        // if (::MSU.isKindOf(_target, "actor") || ::MSU.isKindOf(_target, "player")) {
-        mode = "pattern"
-        en = "<::MSU.isKindOf(_target, , , actor)||::MSU.isKindOf(_target, , , player)>"
-        es = ""
-    }
+    // en = "<::MSU.isKindOf(_target, , , actor)||::MSU.isKindOf(_target, , , player)>"  // condición de código; no se muestra
     // FILE: mod_legends\helper\skills\effects.nut
     // context: ::Legends.Effects.grant.skill.::isKindOf()
     {
@@ -46177,27 +45710,27 @@ local pairs = [
     // context: ::Const.World.LocationNames.VillageWestern.extend()
     {
         en = "Wolkensang"
-        es = ""
+        es = "Cantanubes"
     }
     // context: ::Const.World.LocationNames.VillageWestern.extend()
     {
         en = "Morgenfels"
-        es = ""
+        es = "Peña del Alba"
     }
     // context: ::Const.World.LocationNames.VillageWestern.extend()
     {
         en = "Feenquelle"
-        es = ""
+        es = "Fuente de las Hadas"
     }
     // context: ::Const.World.LocationNames.VillageWestern.extend()
     {
         en = "Fafner"
-        es = ""
+        es = "Fafner"
     }
     // context: ::Const.World.LocationNames.VillageWestern.extend()
     {
         en = "Falkenhorst"
-        es = ""
+        es = "Nido del Halcón"
     }
     // en = "Altdorf"
     // en base_es
@@ -46261,299 +45794,299 @@ local pairs = [
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Zauberdorf"
-        es = ""
+        es = "Aldea Encantada"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Zwergenburg"
-        es = ""
+        es = "Burgo de los Enanos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Donnerstadt"
-        es = ""
+        es = "Villatrueno"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Eichenheim"
-        es = ""
+        es = "Villarroble"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Rabenspitz"
-        es = ""
+        es = "Pico del Cuervo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Falkenruh"
-        es = ""
+        es = "Reposo del Halcón"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Sagenstein"
-        es = ""
+        es = "Peña de las Leyendas"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Zwergenhold"
-        es = ""
+        es = "Morada de los Enanos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Elfenstadt"
-        es = ""
+        es = "Villa de los Elfos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Runentor"
-        es = ""
+        es = "Puerta de las Runas"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Wolkendom"
-        es = ""
+        es = "Catedral de las Nubes"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Silberfluss"
-        es = ""
+        es = "Río de Plata"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Hexenkreis"
-        es = ""
+        es = "Corro de las Brujas"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Eiswacht"
-        es = ""
+        es = "Atalaya del Hielo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Sturmheim"
-        es = ""
+        es = "Villatormenta"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Götterturm"
-        es = ""
+        es = "Torre Divina"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Drachenhafen"
-        es = ""
+        es = "Puerto del Dragón"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Frieren"
-        es = ""
+        es = "Frieren"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Nebelsteg"
-        es = ""
+        es = "Puente de la Niebla"
     }
     // en = "Himmelstadt"
     // en base_es
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Sonnenwacht"
-        es = ""
+        es = "Atalaya del Sol"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Eichenherz"
-        es = ""
+        es = "Corazón de Encina"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Geisterstadt"
-        es = ""
+        es = "Villa Fantasma"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Wolkensee"
-        es = ""
+        es = "Lago de las Nubes"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Feuerberg"
-        es = ""
+        es = "Monte del Fuego"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Elfenwarte"
-        es = ""
+        es = "Atalaya de los Elfos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Frostheim"
-        es = ""
+        es = "Villaescarcha"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Rabenstadt"
-        es = ""
+        es = "Villacuervos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Feuerschmiede"
-        es = ""
+        es = "Fragua Ardiente"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Steinkreuz"
-        es = ""
+        es = "Cruz de Piedra"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Falkenhorde"
-        es = ""
+        es = "Horda de Halcones"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Sonnensturm"
-        es = ""
+        es = "Tormenta del Sol"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Nebelschloss"
-        es = ""
+        es = "Alcázar de la Niebla"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Rabenwacht"
-        es = ""
+        es = "Atalaya del Cuervo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Felsenheim"
-        es = ""
+        es = "Casas de la Peña"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Sturmfels"
-        es = ""
+        es = "Peña de la Tormenta"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Falkenhof"
-        es = ""
+        es = "Granja del Halcón"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Drachenfurt"
-        es = ""
+        es = "Vado del Dragón"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Goldbach"
-        es = ""
+        es = "Arroyo del Oro"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Rosenheim"
-        es = ""
+        es = "Rosenheim"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Wolkenruhe"
-        es = ""
+        es = "Reposo de las Nubes"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Silberquelle"
-        es = ""
+        es = "Fuente de Plata"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Nebelgrund"
-        es = ""
+        es = "Hoya de la Niebla"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Traumstadt"
-        es = ""
+        es = "Villasueño"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Feuerstein"
-        es = ""
+        es = "Pedernal"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Rabenschatten"
-        es = ""
+        es = "Sombra del Cuervo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Goldfels"
-        es = ""
+        es = "Peña Dorada"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Teufelswarte"
-        es = ""
+        es = "Atalaya del Diablo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Bachstadt"
-        es = ""
+        es = "Villa del Arroyo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Lindental"
-        es = ""
+        es = "Valdetilos"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Kristallstadt"
-        es = ""
+        es = "Villacristal"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Ahornstadt"
-        es = ""
+        es = "Villa del Arce"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Klingenstadt"
-        es = ""
+        es = "Villa de las Espadas"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Steinadler"
-        es = ""
+        es = "Águila de Piedra"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Schatzstadt"
-        es = ""
+        es = "Villa del Tesoro"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Kieselstein"
-        es = ""
+        es = "Guijarral"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Schmiedetal"
-        es = ""
+        es = "Valdeherreros"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Felsgrund"
-        es = ""
+        es = "Peñahonda"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Wolfschlucht"
-        es = ""
+        es = "Barranco del Lobo"
     }
     // context: ::Const.World.LocationNames.CityWestern.extend()
     {
         en = "Himmelsruhe"
-        es = ""
+        es = "Reposo del Cielo"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
@@ -46573,47 +46106,47 @@ local pairs = [
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Atonement Tower"
-        es = ""
+        es = "Torre de la Expiación"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Black Watch"
-        es = ""
+        es = "Guardia Negra"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Dawnguard Lookout"
-        es = ""
+        es = "Vigía de la Guardia del Alba"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "The Watch"
-        es = ""
+        es = "La Guardia"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Warden's Keep"
-        es = ""
+        es = "Torreón del Alcaide"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Watchman's Eyrie"
-        es = ""
+        es = "Aguilera del Vigilante"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Watchman's Regret"
-        es = ""
+        es = "Pesar del Vigilante"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Watchman's Haunt"
-        es = ""
+        es = "Guarida del Vigilante"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Defender's Roost"
-        es = ""
+        es = "Nido del Defensor"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
@@ -46623,102 +46156,102 @@ local pairs = [
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Rampart Sentinel"
-        es = ""
+        es = "Centinela de la Muralla"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Watchful Bastion"
-        es = ""
+        es = "Bastión Vigilante"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Nobby's Tower"
-        es = ""
+        es = "Torre de Nobby"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Shieldmaiden Tower"
-        es = ""
+        es = "Torre de la Doncella Escudera"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Justice Pillar"
-        es = ""
+        es = "Pilar de la Justicia"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Tithing Tower"
-        es = ""
+        es = "Torre del Diezmo"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "The Old Sentry"
-        es = ""
+        es = "El Viejo Centinela"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "The Creaking Vigil"
-        es = ""
+        es = "La Vigilia Crujiente"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Goldcloak Lookout"
-        es = ""
+        es = "Vigía de las Capas Doradas"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Silverblood Sentry"
-        es = ""
+        es = "Centinela Sangre de Plata"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Bronze Bell Tower"
-        es = ""
+        es = "Campanario de Bronce"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Firewatch Tower"
-        es = ""
+        es = "Torre de la Guardia del Fuego"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Greenskin Lookout"
-        es = ""
+        es = "Vigía de los Pieles Verdes"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Paladin Watch"
-        es = ""
+        es = "Atalaya del Paladín"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Burnt Tower"
-        es = ""
+        es = "Torre Quemada"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Lavender Tower"
-        es = ""
+        es = "Torre de Lavanda"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Haunted Lookout"
-        es = ""
+        es = "Vigía Embrujada"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Hangman's Watch"
-        es = ""
+        es = "Atalaya del Verdugo"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "Grim Lookout"
-        es = ""
+        es = "Vigía Sombría"
     }
     // context: ::Const.World.LocationNames.GuardTower.extend()
     {
         en = "The Old Watchtower"
-        es = ""
+        es = "La vieja torre de vigilancia"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
@@ -46760,302 +46293,303 @@ local pairs = [
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Drachenstein Castle"
-        es = ""
+        es = "Castillo de Peñadragón"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Falkenschild Keep"
-        es = ""
+        es = "Torreón Escudo del Halcón"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Nebelstein Keep"
-        es = ""
+        es = "Torreón de Peñaniebla"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Silberfeste Citadel"
-        es = ""
+        es = "Ciudadela de Plata"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Wolkenspitz Castle"
-        es = ""
+        es = "Castillo de Piconubes"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Rabenfels Keep"
-        es = ""
+        es = "Torreón de Peñacuervo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Runenherz Bastion"
-        es = ""
+        es = "Bastión Corazón de Runas"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Runenfeste Keep"
-        es = ""
+        es = "Torreón de las Runas"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Eichenwacht Castle"
-        es = ""
+        es = "Castillo de la Atalaya del Roble"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Geisterhalle Keep"
-        es = ""
+        es = "Torreón de la Sala Espectral"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Bergkron Citadel"
-        es = ""
+        es = "Ciudadela de la Corona del Monte"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Kristallturm Keep"
-        es = ""
+        es = "Torreón de Cristal"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Wolkenzahn Citadel"
-        es = ""
+        es = "Ciudadela Diente de Nubes"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Frostklippe Bastion"
-        es = ""
+        es = "Bastión del Risco Helado"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Mondlicht"
-        es = ""
+        es = "Castillo Luz de Luna"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Segensstein Keep"
-        es = ""
+        es = "Torreón de la Peña Bendita"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Hoffnungs"
-        es = ""
+        es = "Castillo de la Esperanza"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Sternen Castle"
-        es = ""
+        es = "Castillo de las Estrellas"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Gotteshof Castle"
-        es = ""
+        es = "Castillo de la Corte Divina"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Himmelshafen Keep"
-        es = ""
+        es = "Torreón del Puerto del Cielo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Engelstal Castle"
-        es = ""
+        es = "Castillo de Valdeángeles"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Geistertal Keep"
-        es = ""
+        es = "Torreón del Valle Fantasma"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Steinwall Castle"
-        es = ""
+        es = "Castillo del Muro de Piedra"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Eisenbach Keep"
-        es = ""
+        es = "Torreón del Arroyo de Hierro"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Steinbrücke Keep"
-        es = ""
+        es = "Torreón del Puente de Piedra"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Wolfsfluch"
-        es = ""
+        es = "Castillo de la Maldición del Lobo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Hexenfluch Citadel"
-        es = ""
+        es = "Ciudadela de la Maldición de la Bruja"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Sturmfaust Bastion"
-        es = ""
+        es = "Bastión Puño de Tormenta"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Blut Keep"
-        es = ""
+        es = "Torreón de Sangre"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
+        // DUDA: «Rot» es «rojo» en alemán (va junto a Blut Keep y otros nombres alemanes), pero el lector inglés lee «rot», podredumbre. «Torreón Rojo» o «Torreón de la Podredumbre».
         en = "Rot Keep"
         es = ""
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Eisenblut Keep"
-        es = ""
+        es = "Torreón Sangre de Hierro"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Morgenwache"
-        es = ""
+        es = "Castillo de la Atalaya del Alba"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Goldspire Bastion"
-        es = ""
+        es = "Bastión de la Aguja Dorada"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Sonnen Castle"
-        es = ""
+        es = "Castillo de los Soles"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Hirschberg Keep"
-        es = ""
+        es = "Torreón del Monte del Ciervo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Sturmwacht Keep"
-        es = ""
+        es = "Torreón de la Guardia de la Tormenta"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Dunkelmoor Castle"
-        es = ""
+        es = "Castillo de la Ciénaga Oscura"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Grim"
-        es = ""
+        es = "Castillo Sombrío"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Leichenfeld"
-        es = ""
+        es = "Castillo del Campo de Cadáveres"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Finsterwalde Keep"
-        es = ""
+        es = "Torreón del Bosque Tenebroso"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Amber Bastion"
-        es = ""
+        es = "Bastión de Ámbar"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Seelengrab Citadel"
-        es = ""
+        es = "Ciudadela de la Tumba de Almas"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Fluchbrücke Keep"
-        es = ""
+        es = "Torreón del Puente Maldito"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Blutgrube Bastion"
-        es = ""
+        es = "Bastión del Foso de Sangre"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Grabfeld"
-        es = ""
+        es = "Castillo del Campo de Tumbas"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Kristallsee Keep"
-        es = ""
+        es = "Torreón del Lago de Cristal"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Geisternebel Keep"
-        es = ""
+        es = "Torreón de la Niebla Espectral"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Sturmruine Keep"
-        es = ""
+        es = "Torreón Ruina de Tormenta"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Trübsalstein Castle"
-        es = ""
+        es = "Castillo de la Peña del Pesar"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Blutstein Keep"
-        es = ""
+        es = "Torreón de la Piedra de Sangre"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Darkwater Citadel"
-        es = ""
+        es = "Ciudadela de Aguaoscura"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Phönix Castle"
-        es = ""
+        es = "Castillo del Fénix"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Ehrengarde Bastion"
-        es = ""
+        es = "Bastión de la Guardia de Honor"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Tugend Castle"
-        es = ""
+        es = "Castillo de la Virtud"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Ehren Castle"
-        es = ""
+        es = "Castillo del Honor"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Schand"
-        es = ""
+        es = "Castillo de la Infamia"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Hangman's Keep"
-        es = ""
+        es = "Torreón del Verdugo"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Castle Finster"
-        es = ""
+        es = "Castillo de Finster"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Verdammniss Bastion"
-        es = ""
+        es = "Bastión de Verdammniss"
     }
     // context: ::Const.World.LocationNames.Castle.extend()
     {
         en = "Drachenflügel Keep"
-        es = ""
+        es = "Torreón de Drachenflügel"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
@@ -47080,57 +46614,57 @@ local pairs = [
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Bloodmaw Camp"
-        es = ""
+        es = "Campamento Fauces de Sangre"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Skullcrush Encampment"
-        es = ""
+        es = "Campamento Aplastacráneos"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Gorehide Camp"
-        es = ""
+        es = "Campamento Pellejo Sangriento"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Broken Axe Camp"
-        es = ""
+        es = "Campamento del Hacha Rota"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Savage Pike"
-        es = ""
+        es = "Pica Salvaje"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Bonepile"
-        es = ""
+        es = "Pila de Huesos"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Doomscar"
-        es = ""
+        es = "Cicatriz de la Perdición"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Redtusk Warcamp"
-        es = ""
+        es = "Campamento de guerra Colmillo Rojo"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Warlord's Maw"
-        es = ""
+        es = "Fauces del Señor de la Guerra"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Ashfang Pit"
-        es = ""
+        es = "Foso Colmillo de Ceniza"
     }
     // context: ::Const.World.LocationNames.OrcCamp.extend()
     {
         en = "Grimhorn Warcamp"
-        es = ""
+        es = "Campamento de guerra Cuerno Siniestro"
     }
     // context: ::Const.World.LocationNames.GoblinBase.extend()
     {
@@ -47140,22 +46674,22 @@ local pairs = [
     // context: ::Const.World.LocationNames.GoblinBase.extend()
     {
         en = "Darkmaw Nest"
-        es = ""
+        es = "Nido Fauces Oscuras"
     }
     // context: ::Const.World.LocationNames.GoblinBase.extend()
     {
         en = "Dreadclaw Encampment"
-        es = ""
+        es = "Campamento Garra del Pavor"
     }
     // context: ::Const.World.LocationNames.GoblinBase.extend()
     {
         en = "Blighted Warrens"
-        es = ""
+        es = "Madrigueras Apestadas"
     }
     // context: ::Const.World.LocationNames.GoblinBase.extend()
     {
         en = "Blackscar Tangle"
-        es = ""
+        es = "Maraña Cicatriz Negra"
     }
     // context: ::Const.World.LocationNames.VampireCoven.extend()
     {
@@ -47165,7 +46699,7 @@ local pairs = [
     // context: ::Const.World.LocationNames.VampireCoven.extend()
     {
         en = "Castle Sangfroid"
-        es = ""
+        es = "Castillo de Sangfroid"
     }
     // FILE: mod_legends\hooks\contracts\contract.nut
     // context: contract.o.getPaymentItems.list.push().text.::format()
@@ -47248,7 +46782,7 @@ local pairs = [
     // context: arena_contract.o.createScreens.s.Options.push().Text
     {
         en = "I'll pass on this fight. (Uses up one of today's arena attempts)"
-        es = ""
+        es = "Paso de esta pelea. (Gasta uno de los intentos de arena de hoy)"
     }
     // en = "I'll have to think it over."
     // en base_es
@@ -47663,10 +47197,9 @@ local pairs = [
     // en = "The Battle"
     // en base_es
     // context: decisive_battle_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
-    // antes: en="[img]gfx/ui/events/event_45.png[/img]{%employer% welcomes you inside. %They're_employer% wearing armor, though %their_employer% commanders seem to be trying to talk %them_employer% out of doing any actual fighting. The %person_employer% welcomes you warmly nonetheless and quickly explains what %they_employer% needs from you.%SPEECH_ON%We are about to conclude this silly war. My largest forces are organizing %direction% from here. I need you to go there and meet with %commander%. %They_commander% will explain %their_commander% uses for you. If you manage to help us swing the tides, then you will be paid handsomely, sellsword.%SPEECH_OFF% | You walk into %employer%'s room to see %them_employer% feeding a %feudfamily% banner to some dogs. The mongrels tear at it with practiced viciousness. %employer% looks up at you.%SPEECH_ON%Ah, sellsword. Glad that you are finally here. I need you to go visit %commander% %direction% of here. We are beginning the final stages of this damned war and I believe men such as yourself can help quicken its end. I can't tell you what to expect other than that these wars usually end most spectacularly. Your pay, too, will be spectacular.%SPEECH_OFF% | You walk into %employer%'s room to find %them_employer% surrounded by %their_employer% generals. They're looking down at a map where a great number of opposing tokens are facing off. The %noble_employer% looks at you.%SPEECH_ON%Ah, sellsword. I need you to go here.%SPEECH_OFF%%They_employer% drops a stick on the map.%SPEECH_ON%And meet with %commander%. We are preparing to end this war once and for all and your help will be most crucial.%SPEECH_OFF%You nod, but linger. The %person_employer% raises %their_employer% eyebrows then a finger.%SPEECH_ON%Oh yes, your help will be paid for! Make no mistake about that.%SPEECH_OFF% | You cannot enter %employer%'s room. Instead, one of %their_employer% commanders meets you outside with a map and a contract. He explains that a great battle is coming and that your help is needed. If you choose to accept, you'll go to %commander% %direction% of here and there await further instruction. | A guard outside %employer%'s room stops you from going in. He stares at the sigil you have of the %companyname% then speaks to you directly.%SPEECH_ON%I'm supposed to give you this.%SPEECH_OFF%He slaps a scroll into your chest. The instructions state that a war-ending battle is coming and, if you so choose to help, you are to report to %commander% at %their_commander% camp for further instruction. You ask if you are to barter with the guard or with %employer%. The guard swallows hard and a bead of sweat runs down his cheek.%SPEECH_ON%If you must haggle, you are to try and haggle with me.%SPEECH_OFF% | %employer% greets you and takes you outside to %their_employer% personal houndmaster. The dogs sit obediently as %they_employer% walks down their line. %They_employer% takes a hand across the tops of their heads, an easy, commandeering pet.%SPEECH_ON%%commander% is leading my men %direction% of here and %they_commander% has reported to me that a large battle may be on the horizon.%SPEECH_OFF%The %noble_employer% stops and turns to you.%SPEECH_ON%%They_commander% thinks this could end the war with %feudfamily%. So I want you to go there and help out, anything to put an end to this horrid conflict.%SPEECH_OFF% | You meet with %employer% in a room full of generals. %Their_employer% commanders stare at you suspiciously, but the %person_employer% invites you to a corner to talk personally.%SPEECH_ON%Don't mind them. Quickly now, I have an army being led by %commander% just %direction% of here. I need you to go and meet %them_commander% for further instructions. My commanders believe a final battle may be soon upon us and we need all the help we can get. If this fight does indeed end this war, you'll be rewarded accordingly.%SPEECH_OFF% | A guard lets you into %employer%'s room and there you find the %person_employer% surrounded by squabbling generals. They yell over one another, knocking over war tokens on a map, and making a mess of the arrangement that is battle planning. %employer% stands up and meets with you personally.%SPEECH_ON%Don't mind the noise. The men are on edge because it's quite possible that we are at the cusp of ending this damned war with %feudfamily%. %commander% and most of my army is resting %direction% of here. %They_commander% has called for as many reinforcements as %They_commander% can get, including mercenaries. If you go there and help put an end to this shite we call war, then you will be most rewarded, sellsword.%SPEECH_OFF% | %employer% takes you outside to some pig pens. There you find the swine chomping on a corpse. Nearby, a few goats munch a banner of %feudfamily%. %employer% turns to you with a grin.%SPEECH_ON%A spy, you understand how these things are. Anyway, %commander% has reported to me that %They_commander% believes a final battle with %feudfamily% may be at hand. %They_commander% has asked for all the help %they_commander% can get and I plan on sending it. If you go there, meet with %them_commander%, and do as %they_commander% asks, you will be rewarded most handsomely.%SPEECH_OFF% | You meet with one of %employer%'s guards who takes you to the %person_employer% personally. %They're_employer% roosted in a small room that must be a sort of cubby away from the annoyances of the world. A candle flickers as %they_employer% flips through a book. %They_employer% speaks without looking at you.%SPEECH_ON%Hello, sellsword. My field commander, %commander%, has sent me a little bird that the armies of %feudfamily% may be coming together. %They_commander% believes we have a chance at ending this war once and for all.%SPEECH_OFF%The %noble_employer% licks %their_employer% thumb and slowly turns a page. %They_employer% continues.%SPEECH_ON%I want you to go and join %them_commander%. Naturally, your pay will accommodate what you have to offer, which I suspect is quite a lot.%SPEECH_OFF% | One of %employer%'s guards takes you to the top of a tower where you find the %noble_employer% himself. %They_employer% looks to you.%SPEECH_ON%Nice view, no?%SPEECH_OFF%You glance around. The land stretches and people become small mites bounding across it. A little donkey-pulled cart rattles its way beneath the tower, entering %townname% for business. You shrug. %employer% nods.%SPEECH_ON%I figured you for one to enjoy sights such as these, but I suppose a man of business wouldn't have such thoughts on his mind when business is at hand. And, dear sellsword, business is at hand. One of my commanders has reported that the armies of %feudfamily% are coming together. %They_commander% thinks that it's possible we can end this war with them in a big, final battle. Understand?%SPEECH_OFF%You nod. %They_employer% continues.%SPEECH_ON%If this goes according to plan, you'll be paid according to your services. I don't know if you have ever helped end a war before, sellsword, but many men would pay a king's ransom for such services.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_45.png[/img]{%employer% te invita a pasar. Lleva armadura, aunque sus comandantes parecen intentar disuadir%lo_employer% de entrar en combate. Aun así, %art_employer% %hombre_employer% te recibe con calidez y te explica rápidamente lo que necesita de ti.%SPEECH_ON%Estamos a punto de terminar esta guerra absurda. Mis fuerzas principales se están organizando al %direction% de aquí. Necesito que vayas allí y te reúnas con %commander%. Te explicará para qué te necesita. Si logras ayudarnos a cambiar las tornas, se te pagará generosamente, mercenario.%SPEECH_OFF% | Entras en la habitación de %employer% y %lo_employer% ves dándoles de comer a unos perros una bandera de %feudfamily%. Los chuchos la desgarran con una saña experta. %employer% levanta la vista hacia ti.%SPEECH_ON%Ah, mercenario. Me alegra que por fin estés aquí. Necesito que vayas a ver a %commander% al %direction% de aquí. Estamos entrando en la etapa final de esta maldita guerra y creo que hombres como tú pueden ayudar a acelerar su fin. No puedo decirte qué esperar, salvo que estas guerras suelen terminar de la forma más espectacular. Tu paga también será espectacular.%SPEECH_OFF% | Entras en la habitación de %employer% y %lo_employer% encuentras rodead%o_employer% de sus generales. Observan un mapa en el que un gran número de fichas enemigas se enfrentan. %Art_employer% noble te mira.%SPEECH_ON%Ah, mercenario. Necesito que vayas aquí.%SPEECH_OFF%Deja caer un palo sobre el mapa.%SPEECH_ON%Y que te reúnas con %commander%. Nos estamos preparando para acabar con esta guerra de una vez por todas, y tu ayuda será de lo más crucial.%SPEECH_OFF%Asientes, pero no te vas. %Art_employer% %hombre_employer% levanta las cejas y luego un dedo.%SPEECH_ON%¡Ah, sí, tu ayuda se pagará! Que no te quepa duda.%SPEECH_OFF% | No puedes entrar en la habitación de %employer%. En su lugar, uno de sus comandantes te recibe fuera con un mapa y un contrato. Te explica que se avecina una gran batalla y que se necesita tu ayuda. Si decides aceptar, irás a ver a %commander% al %direction% de aquí y allí esperarás nuevas instrucciones. | Un guardia apostado ante la habitación de %employer% te impide entrar. Mira fijamente el emblema de %companyname% que llevas y luego te habla directamente.%SPEECH_ON%Se supone que tengo que darte esto.%SPEECH_OFF%Te estampa un pergamino contra el pecho. Las instrucciones dicen que se avecina una batalla que pondrá fin a la guerra y que, si decides ayudar, debes presentarte ante %commander% en su campamento para recibir nuevas instrucciones. Preguntas si tienes que negociar con el guardia o con %employer%. El guardia traga saliva con dificultad y una gota de sudor le resbala por la mejilla.%SPEECH_ON%Si tienes que regatear, intenta regatear conmigo.%SPEECH_OFF% | %employer% te saluda y te lleva fuera a ver a su maestro de sabuesos personal. Los perros se sientan obedientes mientras recorre la fila. Les pasa la mano por la cabeza, una caricia fácil y autoritaria.%SPEECH_ON%%commander% dirige a mis hombres al %direction% de aquí y me ha informado de que podría avecinarse una gran batalla.%SPEECH_OFF%%Art_employer% noble se detiene y se vuelve hacia ti.%SPEECH_ON%Cree que esto podría poner fin a la guerra con %feudfamily%. Así que quiero que vayas allí y ayudes en lo que sea con tal de acabar con este horrible conflicto.%SPEECH_OFF% | Te reúnes con %employer% en una habitación llena de generales. Sus comandantes te miran con recelo, pero %art_employer% %hombre_employer% te invita a un rincón para hablar en privado.%SPEECH_ON%No les hagas caso. Rápido, tengo un ejército dirigido por %commander% justo al %direction% de aquí. Necesito que vayas a reunirte con %el_commander% para recibir nuevas instrucciones. Mis comandantes creen que la batalla final podría estar al caer y necesitamos toda la ayuda que podamos conseguir. Si esta pelea pone fin de verdad a la guerra, se te recompensará como corresponde.%SPEECH_OFF% | Un guardia te deja entrar en la habitación de %employer% y allí encuentras %al_employer% %hombre_employer% rodead%o_employer% de generales que discuten. Se gritan unos a otros, derriban fichas de guerra del mapa y convierten en un caos lo que debería ser la planificación de una batalla. %employer% se pone en pie y te atiende en persona.%SPEECH_ON%No hagas caso del ruido. Los hombres tienen los nervios de punta porque es muy posible que estemos a punto de acabar con esta maldita guerra contra %feudfamily%. %commander% y la mayor parte de mi ejército descansan al %direction% de aquí. Ha pedido todos los refuerzos que pueda conseguir, mercenarios incluidos. Si vas allí y ayudas a acabar con esta mierda que llamamos guerra, se te recompensará con creces, mercenario.%SPEECH_OFF% | %employer% te lleva fuera, a unas pocilgas. Allí encuentras a los cerdos devorando un cadáver. Cerca, unas cabras mastican una bandera de %feudfamily%. %employer% se vuelve hacia ti con una sonrisa.%SPEECH_ON%Un espía; ya sabes cómo son estas cosas. En fin, %commander% me ha informado de que cree que la batalla final con %feudfamily% podría estar cerca. Ha pedido toda la ayuda que pueda conseguir y pienso enviársela. Si vas allí, te reúnes con %el_commander% y haces lo que te pida, se te recompensará con creces.%SPEECH_OFF% | Te reúnes con uno de los guardias de %employer%, que te lleva ante %art_employer% %hombre_employer% en persona. Está instalad%o_employer% en un cuartito que debe de ser una especie de refugio lejos de las molestias del mundo. Una vela parpadea mientras hojea un libro. Habla sin mirarte.%SPEECH_ON%Hola, mercenario. Mi comandante de campo, %commander%, me ha enviado un pajarito con la noticia de que los ejércitos de %feudfamily% podrían estar agrupándose. Cree que tenemos la oportunidad de acabar con esta guerra de una vez por todas.%SPEECH_OFF%%Art_employer% noble se lame el pulgar y pasa despacio una página. Continúa.%SPEECH_ON%Quiero que vayas y te unas a %el_commander%. Naturalmente, tu paga estará a la altura de lo que tengas que ofrecer, que sospecho que es mucho.%SPEECH_OFF% | Uno de los guardias de %employer% te lleva a lo alto de una torre, donde encuentras %al_employer% noble en persona. Te mira.%SPEECH_ON%Bonitas vistas, ¿no?%SPEECH_OFF%Miras a tu alrededor. La tierra se extiende y la gente se convierte en motitas que corretean por ella. Un carrito tirado por un burro pasa traqueteando bajo la torre y entra en %townname% para hacer negocios. Te encoges de hombros. %employer% asiente.%SPEECH_ON%Te tenía por alguien que disfruta de vistas como esta, pero supongo que un hombre de negocios no tiene esas cosas en la cabeza cuando hay negocios que atender. Y, querido mercenario, hay negocios que atender. Uno de mis comandantes me ha informado de que los ejércitos de %feudfamily% se están agrupando. Cree que es posible acabar la guerra contra ellos en una gran batalla final. ¿Entiendes?%SPEECH_OFF%Asientes. Continúa.%SPEECH_ON%Si esto sale según lo previsto, se te pagará conforme a tus servicios. No sé si alguna vez has ayudado a acabar con una guerra, mercenario, pero muchos hombres pagarían el rescate de un rey por servicios así.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_45.png[/img]{%employer% welcomes you inside. %They're_employer% wearing armor, though %their_employer% commanders seem to be trying to talk %them_employer% out of doing any actual fighting. The %person_employer% welcomes you warmly nonetheless and quickly explains what %they_employer% needs from you.%SPEECH_ON%We are about to conclude this silly war. My largest forces are organizing %direction% from here. I need you to go there and meet with %commander%. %They_commander% will explain %their_commander% uses for you. If you manage to help us swing the tides, then you will be paid handsomely, sellsword.%SPEECH_OFF% | You walk into %employer%'s room to see %them_employer% feeding a %feudfamily% banner to some dogs. The mongrels tear at it with practiced viciousness. %employer% looks up at you.%SPEECH_ON%Ah, sellsword. Glad that you are finally here. I need you to go visit %commander% %direction% of here. We are beginning the final stages of this damned war and I believe men such as yourself can help quicken its end. I can't tell you what to expect other than that these wars usually end most spectacularly. Your pay, too, will be spectacular.%SPEECH_OFF% | You walk into %employer%'s room to find %them_employer% surrounded by %their_employer% generals. They're looking down at a map where a great number of opposing tokens are facing off. The %noble_employer% looks at you.%SPEECH_ON%Ah, sellsword. I need you to go here.%SPEECH_OFF%%They_employer% drops a stick on the map.%SPEECH_ON%And meet with %commander%. We are preparing to end this war once and for all and your help will be most crucial.%SPEECH_OFF%You nod, but linger. The %person_employer% raises %their_employer% eyebrows then a finger.%SPEECH_ON%Oh yes, your help will be paid for! Make no mistake about that.%SPEECH_OFF% | You cannot enter %employer%'s room. Instead, one of %their_employer% commanders meets you outside with a map and a contract. He explains that a great battle is coming and that your help is needed. If you choose to accept, you'll go to %commander% %direction% of here and there await further instruction. | A guard outside %employer%'s room stops you from going in. He stares at the sigil you have of the %companyname% then speaks to you directly.%SPEECH_ON%I'm supposed to give you this.%SPEECH_OFF%He slaps a scroll into your chest. The instructions state that a war-ending battle is coming and, if you so choose to help, you are to report to %commander% at %their_commander% camp for further instruction. You ask if you are to haggle with the guard or with %employer%. The guard swallows hard and a bead of sweat runs down his cheek.%SPEECH_ON%If you must haggle, you are to try and haggle with me.%SPEECH_OFF% | %employer% greets you and takes you outside to %their_employer% personal houndmaster. The dogs sit obediently as %they_employer% walks down their line. %They_employer% takes a hand across the tops of their heads, an easy, commandeering pet.%SPEECH_ON%%commander% is leading my men %direction% of here and %they_commander% has reported to me that a large battle may be on the horizon.%SPEECH_OFF%The %noble_employer% stops and turns to you.%SPEECH_ON%%They_commander% thinks this could end the war with %feudfamily%. So I want you to go there and help out, anything to put an end to this horrid conflict.%SPEECH_OFF% | You meet with %employer% in a room full of generals. %Their_employer% commanders stare at you suspiciously, but the %person_employer% invites you to a corner to talk personally.%SPEECH_ON%Don't mind them. Quickly now, I have an army being led by %commander% just %direction% of here. I need you to go and meet %them_commander% for further instructions. My commanders believe a final battle may be soon upon us and we need all the help we can get. If this fight does indeed end this war, you'll be rewarded accordingly.%SPEECH_OFF% | A guard lets you into %employer%'s room and there you find the %person_employer% surrounded by squabbling generals. They yell over one another, knocking over war tokens on a map, and making a mess of the arrangement that is battle planning. %employer% stands up and meets with you personally.%SPEECH_ON%Don't mind the noise. The men are on edge because it's quite possible that we are at the cusp of ending this damned war with %feudfamily%. %commander% and most of my army is resting %direction% of here. %They_commander% has called for as many reinforcements as %They_commander% can get, including mercenaries. If you go there and help put an end to this shite we call war, then you will be most rewarded, sellsword.%SPEECH_OFF% | %employer% takes you outside to some pig pens. There you find the swine chomping on a corpse. Nearby, a few goats munch a banner of %feudfamily%. %employer% turns to you with a grin.%SPEECH_ON%A spy, you understand how these things are. Anyway, %commander% has reported to me that %They_commander% believes a final battle with %feudfamily% may be at hand. %They_commander% has asked for all the help %they_commander% can get and I plan on sending it. If you go there, meet with %them_commander%, and do as %they_commander% asks, you will be rewarded most handsomely.%SPEECH_OFF% | You meet with one of %employer%'s guards who takes you to the %person_employer% personally. %They're_employer% roosted in a small room that must be a sort of cubby away from the annoyances of the world. A candle flickers as %they_employer% flips through a book. %They_employer% speaks without looking at you.%SPEECH_ON%Hello, sellsword. My field commander, %commander%, has sent me a little bird that the armies of %feudfamily% may be coming together. %They_commander% believes we have a chance at ending this war once and for all.%SPEECH_OFF%The %noble_employer% licks %their_employer% thumb and slowly turns a page. %They_employer% continues.%SPEECH_ON%I want you to go and join %them_commander%. Naturally, your pay will accommodate what you have to offer, which I suspect is quite a lot.%SPEECH_OFF% | One of %employer%'s guards takes you to the top of a tower where you find the %noble_employer% himself. %They_employer% looks to you.%SPEECH_ON%Nice view, no?%SPEECH_OFF%You glance around. The land stretches and people become small mites bounding across it. A little donkey-pulled cart rattles its way beneath the tower, entering %townname% for business. You shrug. %employer% nods.%SPEECH_ON%I figured you for one to enjoy sights such as these, but I suppose a man of business wouldn't have such thoughts on his mind when business is at hand. And, dear sellsword, business is at hand. One of my commanders has reported that the armies of %feudfamily% are coming together. %They_commander% thinks that it's possible we can end this war with them in a big, final battle. Understand?%SPEECH_OFF%You nod. %They_employer% continues.%SPEECH_ON%If this goes according to plan, you'll be paid according to your services. I don't know if you have ever helped end a war before, sellsword, but many men would pay a king's ransom for such services.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_45.png[/img]{%employer% te invita a pasar. Lleva armadura, aunque sus comandantes parecen intentar disuadir%lo_employer% de entrar en combate. Aun así, %art_employer% %hombre_employer% te recibe con calidez y te explica rápidamente lo que necesita de ti.%SPEECH_ON%Estamos a punto de terminar esta guerra absurda. Mis fuerzas principales se están organizando al %direction% de aquí. Necesito que vayas allí y te reúnas con %commander%. Te explicará para qué te necesita. Si logras ayudarnos a cambiar las tornas, se te pagará generosamente, mercenario.%SPEECH_OFF% | Entras en la habitación de %employer% y %lo_employer% ves dándoles de comer a unos perros una bandera de %feudfamily%. Los chuchos la desgarran con una saña experta. %employer% levanta la vista hacia ti.%SPEECH_ON%Ah, mercenario. Me alegra que por fin estés aquí. Necesito que vayas a ver a %commander% al %direction% de aquí. Estamos entrando en la etapa final de esta maldita guerra y creo que hombres como tú pueden ayudar a acelerar su fin. No puedo decirte qué esperar, salvo que estas guerras suelen terminar de la forma más espectacular. Tu paga también será espectacular.%SPEECH_OFF% | Entras en la habitación de %employer% y %lo_employer% encuentras rodead%o_employer% de sus generales. Observan un mapa en el que un gran número de fichas enemigas se enfrentan. %Art_employer% noble te mira.%SPEECH_ON%Ah, mercenario. Necesito que vayas aquí.%SPEECH_OFF%Deja caer un palo sobre el mapa.%SPEECH_ON%Y que te reúnas con %commander%. Nos estamos preparando para acabar con esta guerra de una vez por todas, y tu ayuda será de lo más crucial.%SPEECH_OFF%Asientes, pero no te vas. %Art_employer% %hombre_employer% levanta las cejas y luego un dedo.%SPEECH_ON%¡Ah, sí, tu ayuda se pagará! Que no te quepa duda.%SPEECH_OFF% | No puedes entrar en la habitación de %employer%. En su lugar, uno de sus comandantes te recibe fuera con un mapa y un contrato. Te explica que se avecina una gran batalla y que se necesita tu ayuda. Si decides aceptar, irás a ver a %commander% al %direction% de aquí y allí esperarás nuevas instrucciones. | Un guardia apostado ante la habitación de %employer% te impide entrar. Mira fijamente el emblema de %companyname% que llevas y luego te habla directamente.%SPEECH_ON%Se supone que tengo que darte esto.%SPEECH_OFF%Te estampa un pergamino contra el pecho. Las instrucciones dicen que se avecina una batalla que pondrá fin a la guerra y que, si decides ayudar, debes presentarte ante %commander% en su campamento para recibir nuevas instrucciones. Preguntas si tienes que regatear con el guardia o con %employer%. El guardia traga saliva con dificultad y una gota de sudor le resbala por la mejilla.%SPEECH_ON%Si tienes que regatear, intenta regatear conmigo.%SPEECH_OFF% | %employer% te saluda y te lleva fuera a ver a su maestro de sabuesos personal. Los perros se sientan obedientes mientras recorre la fila. Les pasa la mano por la cabeza, una caricia fácil y autoritaria.%SPEECH_ON%%commander% dirige a mis hombres al %direction% de aquí y me ha informado de que podría avecinarse una gran batalla.%SPEECH_OFF%%Art_employer% noble se detiene y se vuelve hacia ti.%SPEECH_ON%Cree que esto podría poner fin a la guerra con %feudfamily%. Así que quiero que vayas allí y ayudes en lo que sea con tal de acabar con este horrible conflicto.%SPEECH_OFF% | Te reúnes con %employer% en una habitación llena de generales. Sus comandantes te miran con recelo, pero %art_employer% %hombre_employer% te invita a un rincón para hablar en privado.%SPEECH_ON%No les hagas caso. Rápido, tengo un ejército dirigido por %commander% justo al %direction% de aquí. Necesito que vayas a reunirte con %el_commander% para recibir nuevas instrucciones. Mis comandantes creen que la batalla final podría estar al caer y necesitamos toda la ayuda que podamos conseguir. Si esta pelea pone fin de verdad a la guerra, se te recompensará como corresponde.%SPEECH_OFF% | Un guardia te deja entrar en la habitación de %employer% y allí encuentras %al_employer% %hombre_employer% rodead%o_employer% de generales que discuten. Se gritan unos a otros, derriban fichas de guerra del mapa y convierten en un caos lo que debería ser la planificación de una batalla. %employer% se pone en pie y te atiende en persona.%SPEECH_ON%No hagas caso del ruido. Los hombres tienen los nervios de punta porque es muy posible que estemos a punto de acabar con esta maldita guerra contra %feudfamily%. %commander% y la mayor parte de mi ejército descansan al %direction% de aquí. Ha pedido todos los refuerzos que pueda conseguir, mercenarios incluidos. Si vas allí y ayudas a acabar con esta mierda que llamamos guerra, se te recompensará con creces, mercenario.%SPEECH_OFF% | %employer% te lleva fuera, a unas pocilgas. Allí encuentras a los cerdos devorando un cadáver. Cerca, unas cabras mastican una bandera de %feudfamily%. %employer% se vuelve hacia ti con una sonrisa.%SPEECH_ON%Un espía; ya sabes cómo son estas cosas. En fin, %commander% me ha informado de que cree que la batalla final con %feudfamily% podría estar cerca. Ha pedido toda la ayuda que pueda conseguir y pienso enviársela. Si vas allí, te reúnes con %el_commander% y haces lo que te pida, se te recompensará con creces.%SPEECH_OFF% | Te reúnes con uno de los guardias de %employer%, que te lleva ante %art_employer% %hombre_employer% en persona. Está instalad%o_employer% en un cuartito que debe de ser una especie de refugio lejos de las molestias del mundo. Una vela parpadea mientras hojea un libro. Habla sin mirarte.%SPEECH_ON%Hola, mercenario. Mi comandante de campo, %commander%, me ha enviado un pajarito con la noticia de que los ejércitos de %feudfamily% podrían estar agrupándose. Cree que tenemos la oportunidad de acabar con esta guerra de una vez por todas.%SPEECH_OFF%%Art_employer% noble se lame el pulgar y pasa despacio una página. Continúa.%SPEECH_ON%Quiero que vayas y te unas a %el_commander%. Naturalmente, tu paga estará a la altura de lo que tengas que ofrecer, que sospecho que es mucho.%SPEECH_OFF% | Uno de los guardias de %employer% te lleva a lo alto de una torre, donde encuentras %al_employer% noble en persona. Te mira.%SPEECH_ON%Bonitas vistas, ¿no?%SPEECH_OFF%Miras a tu alrededor. La tierra se extiende y la gente se convierte en motitas que corretean por ella. Un carrito tirado por un burro pasa traqueteando bajo la torre y entra en %townname% para hacer negocios. Te encoges de hombros. %employer% asiente.%SPEECH_ON%Te tenía por alguien que disfruta de vistas como esta, pero supongo que un hombre de negocios no tiene esas cosas en la cabeza cuando hay negocios que atender. Y, querido mercenario, hay negocios que atender. Uno de mis comandantes me ha informado de que los ejércitos de %feudfamily% se están agrupando. Cree que es posible acabar la guerra contra ellos en una gran batalla final. ¿Entiendes?%SPEECH_OFF%Asientes. Continúa.%SPEECH_ON%Si esto sale según lo previsto, se te pagará conforme a tus servicios. No sé si alguna vez has ayudado a acabar con una guerra, mercenario, pero muchos hombres pagarían el rescate de un rey por servicios así.%SPEECH_OFF%}"
     }
     // context: decisive_battle_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
@@ -47722,10 +47255,9 @@ local pairs = [
         es = "[img]gfx/ui/events/event_60.png[/img]{Los granjeros y sus espadas a sueldo han caído. Uno de los peones de granja, que se arrastra hacia atrás a patadas con las tripas fuera, suplica piedad mientras te acercas a rematarlo. Niegas con la cabeza.%SPEECH_ON%Ya estás acabado, chico. Esto de aquí es clemencia.%SPEECH_OFF%La hoja se desliza con facilidad por su garganta. Gorgotea, pero todo termina muy rápido. Ordenas a los hombres que recojan los víveres y se preparen para volver con %commander%. | Los granjeros y la emboscada que contrataron han caído hasta el último hombre. Ordenas a los hombres que reúnan los víveres. %commander% y sus hombres deberían alegrarse de verte volver. | Hay sangre en parte de la comida, pero un poco de agua la quitará sin problema. Los hombres de %commander% agradecerán tu trabajo aquí. | %randombrother% levanta a un granjero que se hacía el muerto y le raja la garganta. El hombre gorgotea y se retuerce hasta zafarse de quien lo sujeta. Se va dando tumbos hasta uno de los carros, escupiendo sangre sobre toda la comida. Gritas.%SPEECH_ON%¡Maldita sea, sáquenlo de ahí!%SPEECH_OFF%Despachan rápidamente al granjero, pero ese cargamento está sin duda arruinado. Niegas con la cabeza.%SPEECH_ON%Échenles una manta encima a esos. Quizá nadie se dé cuenta.%SPEECH_OFF% | Conseguir la comida ha costado algo más de trabajo del que esperabas, pero ya la tienes toda en tus manos. Cedes la propiedad de las tierras a un pobre peón de granja que lleva sacos de lana por zapatos.%SPEECH_ON%No olvides lo que le pasó aquí a tu amo, porque te puede pasar a ti también, tan seguro como que existe la mierda, ¿entendido?%SPEECH_OFF%El chico asiente rápidamente. Ordenas a %companyname% que se prepare para volver con %commander%.}"
     }
     // context: decisive_battle_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
-    // antes: en="[img]gfx/ui/events/event_55.png[/img]{The farmers greet you warmly.%SPEECH_ON%Lemme guess, %commander% sent y'all?%SPEECH_OFF%You nod. The farmer spits and nods back.%SPEECH_ON%Well alright. You'll have no trouble here. Men, help them get on the road.%SPEECH_OFF%Farmhands come out to help your men take the foodstuffs and prepare the journey home to %commander%. | You meet the leader of the farmers. He shakes your hand.%SPEECH_ON%%commander%'s little bird told me %they_commander%'d sent mercenaries, but your outfit looks a step above any company I've ever seen. My boys'll help you load the carts so you can be on your way.%SPEECH_OFF% | The farmers begin loading the carts as you near. Their leader steps forward.%SPEECH_ON%I ain't happy about doing this, but I'm happier here in these fields than sitting in some war camp waitin' to die in a war I don't care about. My men will help you load the carts so you can be on yer way. When you see %commander%, put in a good for me, would ya? I'd like to keep farming.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_55.png[/img]{Los granjeros te reciben con calidez.%SPEECH_ON%Déjame adivinar, ¿los mandó %commander%?%SPEECH_OFF%Asientes. El granjero escupe y asiente a su vez.%SPEECH_ON%Pues muy bien. Aquí no tendrán problemas. Muchachos, ayúdenlos a ponerse en camino.%SPEECH_OFF%Los peones de granja salen a ayudar a tus hombres a llevarse los víveres y a preparar el viaje de vuelta con %commander%. | Te reúnes con el líder de los granjeros. Te estrecha la mano.%SPEECH_ON%El pajarito de %commander% me dijo que había enviado mercenarios, pero tu grupo parece estar un escalón por encima de cualquier compañía que haya visto. Mis muchachos te ayudarán a cargar los carros para que puedas seguir tu camino.%SPEECH_OFF% | Los granjeros empiezan a cargar los carros cuando te acercas. Su líder da un paso adelante.%SPEECH_ON%No me hace gracia hacer esto, pero estoy más a gusto aquí en estos campos que sentado en un campamento de guerra esperando a morir en una guerra que me trae sin cuidado. Mis hombres te ayudarán a cargar los carros para que puedas seguir tu camino. Cuando veas a %commander%, habla bien de mí, ¿quieres? Me gustaría seguir cultivando la tierra.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_55.png[/img]{The farmers greet you warmly.%SPEECH_ON%Lemme guess, %commander% sent y'all?%SPEECH_OFF%You nod. The farmer spits and nods back.%SPEECH_ON%Well alright. You'll have no trouble here. Men, help them get on the road.%SPEECH_OFF%Farmhands come out to help your men take the foodstuffs and prepare the journey home to %commander%. | You meet the leader of the farmers. He shakes your hand.%SPEECH_ON%%commander%'s little bird told me %they_commander%'d sent mercenaries, but your outfit looks a step above any company I've ever seen. My boys'll help you load the carts so you can be on your way.%SPEECH_OFF% | The farmers begin loading the carts as you near. Their leader steps forward.%SPEECH_ON%I ain't happy about doing this, but I'm happier here in these fields than sitting in some war camp waitin' to die in a war I don't care about. My men will help you load the carts so you can be on yer way. When you see %commander%, put in a good word for me, would ya? I'd like to keep farming.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_55.png[/img]{Los granjeros te reciben con calidez.%SPEECH_ON%Déjame adivinar, ¿los mandó %commander%?%SPEECH_OFF%Asientes. El granjero escupe y asiente a su vez.%SPEECH_ON%Pues muy bien. Aquí no tendrán problemas. Muchachos, ayúdenlos a ponerse en camino.%SPEECH_OFF%Los peones de granja salen a ayudar a tus hombres a llevarse los víveres y a preparar el viaje de vuelta con %commander%. | Te reúnes con el líder de los granjeros. Te estrecha la mano.%SPEECH_ON%El pajarito de %commander% me dijo que había enviado mercenarios, pero tu grupo parece estar un escalón por encima de cualquier compañía que haya visto. Mis muchachos te ayudarán a cargar los carros para que puedas seguir tu camino.%SPEECH_OFF% | Los granjeros empiezan a cargar los carros cuando te acercas. Su líder da un paso adelante.%SPEECH_ON%No me hace gracia hacer esto, pero estoy más a gusto aquí en estos campos que sentado en un campamento de guerra esperando a morir en una guerra que me trae sin cuidado. Mis hombres te ayudarán a cargar los carros para que puedas seguir tu camino. Cuando veas a %commander%, habla bien de mí, ¿quieres? Me gustaría seguir cultivando la tierra.%SPEECH_OFF%}"
     }
     // context: decisive_battle_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
@@ -47920,24 +47452,35 @@ local pairs = [
     {
         // text = "You gain [color=%positiveEvent%]+" + amount + "[/color] Tools and Supplies."
         mode = "pattern"
-        en = "You gain [color=%positiveEvent%]+<amount>[/color] Tools and Supplies."
-        es = ""
+        en = "You gain [color=%positiveEvent%]+<amount:int>[/color] Tools and Supplies."
+        es = "Obtienes [color=%positiveEvent%]+<amount>[/color] Herramientas y suministros."
     }
     // context: defend_holy_site_southern_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
+        // corrige base: «el último de los soldados ... en su rostro» por «los últimos soldados ... en sus rostros» (el inglés es plural: "the last of the soldiers ... their faces") y recupera "grimly"
+        // corrige base: «%SPEECH_OFF%dice %randombrother%, regresando de una rápida mirada» empezaba en minúscula tras el bocadillo; ahora «Lo dice %randombrother%, que vuelve de echar un rápido vistazo»
+        // corrige base: «un pedazo de intestino» por «un trozo de víscera» ("a piece of organ", el inglés no dice intestino)
+        // corrige base: «La diversión está aquí, deberías lucir bien para ella» era calco; ahora «La diversión ya está aquí; tienes que estar presentable para recibirla»
         en = "[img]gfx/ui/events/event_90.png[/img]{You finish off the last of the soldiers, the look of surprise still grimly shaped across their faces.%SPEECH_ON%Captain, got the rest coming.%SPEECH_OFF%%randombrother% says, returning from a quick gaze of the horizon. Nodding, you order the men to get ready. This time, the northerners are making an approach in good formation, though it briefly waivers at the sight of you and the dead littered about your feet. Their banner rises into the sky and the northerners are revivified, charging forth with anger and energy. You look down at %randombrother% and brush a piece of organ off %their_randombrother% shoulder. When %they_randombrother% looks back you simply smile.%SPEECH_ON%The fun's here, you should look nice for it.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_90.png[/img]{Rematas a los últimos soldados, que aún tienen la expresión de sorpresa grabada en sus rostros de forma macabra.%SPEECH_ON%Capitán, ya vienen los demás.%SPEECH_OFF%Lo dice %randombrother%, que vuelve de echar un rápido vistazo al horizonte. Asientes y ordenas a los hombres que se preparen. Esta vez, los norteños se acercan en buena formación, aunque vacilan un instante al verte a ti y a los muertos esparcidos a tus pies. Su estandarte se alza hacia el cielo y los norteños recobran el vigor y cargan con rabia y energía. Bajas la mirada hacia %randombrother% y le quitas del hombro un trozo de víscera. Cuando te devuelve la mirada, te limitas a sonreír.%SPEECH_ON%La diversión ya está aquí; tienes que estar presentable para recibirla.%SPEECH_OFF%}"
     }
     // context: defend_holy_site_southern_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
+        // corrige base: «mantener la posición» por «guarnecer las defensas» ("man the defenses")
+        // corrige base: «o se encontrará a sí mismo perdiendo algo» era calco y perdía la amenaza; ahora «que se muerda la lengua o será %el_randombrother% quien pierda algo»
         en = "[img]gfx/ui/events/%illustration%.png[/img]{You figure it's best to man the defenses. It might let an opportunity slip, but it is in part the safest of all available options.%SPEECH_ON%Shoulda went out. We missed something there on that one, captain.%SPEECH_OFF%Looking over you find %randombrother% shrugging. You tell %them_randombrother% to mind %their_randombrother% tongue, or %they_randombrother%'ll be missing something %themselves_randombrother%.}"
-        es = ""
+        es = "[img]gfx/ui/events/%illustration%.png[/img]{Decides que lo mejor es guarnecer las defensas. Quizá se escape alguna oportunidad, pero en parte es la más segura de todas las opciones disponibles.%SPEECH_ON%Deberíamos haber salido. Ahí se nos escapó algo, capitán.%SPEECH_OFF%Al volverte, ves a %randombrother% encogiéndose de hombros. Le dices que se muerda la lengua o será %el_randombrother% quien pierda algo.}"
     }
     // en = "Success"
     // context: defend_holy_site_southern_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
+        // corrige base: «templo» por «priorato» ("priory", como en el resto del corpus)
+        // corrige base: «desea agradecerte tu trabajo» añadía «tu trabajo»; ahora «desea darte las gracias»
+        // corrige base: «camino Dorado» con mayúscula; el resto del corpus escribe «camino dorado»
+        // corrige base: «Las intrigas rara vez ocurren» por «Las traiciones rara vez se cometen» ("Betrayals")
+        // corrige base: «un modesto guerrero» por «un modesto mercenario» ("sellsword", vocabulario fijado) y «proteger» por «salvar» ("spare")
         en = "[img]gfx/ui/events/event_04.png[/img]{%employer% is found in a small priory far from %their_employer% palace. It is an unusual place to find %them_employer%, and there's but a small crowd of impoverished followers at %their_employer% feet, listening as %they_employer% speaks. The Vizier glances at you, and then, mid-talk, nods at someone else. A moment later, a bearded man with two swords approaches. He looks you up and down, then moves aside to reveal two servants carrying a chest.%SPEECH_ON%The Vizier wishes to thank you Crownling. And may you forever travel the Gilded path.%SPEECH_OFF%Of course, you're ushered right back out the moment the money is transferred. Not so much as a nod or wave comes from the Vizier as the doors close behind you. | You are led down a long hall and are brought to an empty room. For a moment, you wonder if you are meant to be betrayed here. Betrayals rarely come in places where a mess would be unwanted. While you stare at the clean stone flooring, %employer% enters from the opposite side. %They_employer% stands many feet away and the room echoes %their_employer% voice.%SPEECH_ON%It is said that you fought well, and that the northerners proved themselves shrill dogs in battle. I imagine this latter statement is an untruth meant to induce my personal happiness. But I am a thinker and a realist. I imagine you found the enemy's determination to be quite formidable, just as they would ours. You will be rewarded our agreed price, Crownling.%SPEECH_OFF%A group of men suddenly file into the room behind the Vizier and, again, you wonder if they are meant there for another purpose entirely. Much to your relief, they carry with them purses of coin. When you look back toward the door, %employer% is gone and a moment later %their_employer% servants are gone as well. | %employer% welcomes you into a room with %themselves_employer% and a few select religious figures. Each of these modest priors comes and briefly bows before you. The Vizier does not partake, but %they_employer% does snap %their_employer% fingers and %their_employer% servants lug over a large chest of crowns. Finally, the religious men now turn to the Vizier and in a similar procession bow before %them_employer%. They also kiss %their_employer% feet and a ring, things not on the docket for yourself. %employer% speaks.%SPEECH_ON%My path has been ever gilded, Crownling. For the Gilder to bestow upon me such knowledge that you, a modest sellsword many would overlook, should be the one I hire to spare %holysite%. I am blessed. Truly.%SPEECH_OFF%You take the gold and go, and the last thing you see are the frocked men going back around for seconds.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Encuentras a %employer% en un pequeño priorato, lejos de su palacio. Es un lugar inusual para encontrar%lo_employer%, y a sus pies solo hay un puñado de seguidores empobrecidos que escuchan lo que dice. El Visir te mira y luego, a mitad de discurso, le hace un gesto con la cabeza a otra persona. Un momento después, se acerca un hombre barbudo con dos espadas. Te mira de arriba abajo y luego se aparta para dejar ver a dos sirvientes que cargan un cofre.%SPEECH_ON%El Visir desea darte las gracias, Cuentacoronas. Y que siempre recorras el camino dorado.%SPEECH_OFF%Por supuesto, te acompañan a la salida en cuanto se entrega el dinero. El Visir no te dedica ni un gesto ni un saludo mientras las puertas se cierran a tu espalda. | Te conducen por un largo pasillo hasta una sala vacía. Por un momento, te preguntas si te han traído aquí para traicionarte. Las traiciones rara vez se cometen en sitios que nadie quiere ensuciar. Mientras miras el limpio suelo de piedra, %employer% entra por el lado opuesto. Se queda a muchos pies de distancia y la sala devuelve el eco de su voz.%SPEECH_ON%Se dice que luchaste bien y que los norteños resultaron ser perros chillones en la batalla. Imagino que esto último es una falsedad destinada a procurarme felicidad. Pero soy una persona reflexiva y realista. Imagino que la determinación del enemigo te pareció formidable, igual que a ellos les parecería la nuestra. Se te pagará el precio acordado, Cuentacoronas.%SPEECH_OFF%De repente, un grupo de hombres entra en fila en la sala detrás del Visir y, otra vez, te preguntas si están ahí con un propósito muy distinto. Para tu alivio, traen bolsas de monedas. Cuando vuelves a mirar hacia la puerta, %employer% ya no está, y un momento después sus sirvientes también se han ido. | %employer% te recibe en una sala donde está con unas cuantas figuras religiosas escogidas. Cada uno de estos modestos priores se acerca y se inclina brevemente ante ti. El Visir no participa, pero chasquea los dedos y sus sirvientes arrastran hasta ti un gran cofre de coronas. Por último, los religiosos se vuelven hacia el Visir y, en una procesión parecida, se inclinan ante %el_employer%. También le besan los pies y un anillo, cosas que no figuraban en tu programa. %employer% habla.%SPEECH_ON%Mi camino siempre ha sido dorado, Cuentacoronas. Que el Dorado me haya concedido saber que tú, un modesto mercenario al que muchos pasarían por alto, eras a quien debía contratar para salvar %holysite%. Estoy bendecid%o_employer%. De verdad.%SPEECH_OFF%Tomas el oro y te vas, y lo último que ves es a los hombres de hábito dando otra vuelta para repetir.}"
     }
     // FILE: mod_legends\hooks\contracts\contracts\defend_settlement_bandits_contract.nut
     // context: defend_settlement_bandits_contract.o.create.m.DescriptionTemplates
@@ -48298,10 +47841,9 @@ local pairs = [
     // en = "Delivered some cargo"
     // en base_es
     // context: deliver_item_contract.o.createScreens.s.Text
-    // antes: en="[img]gfx/ui/events/event_163.png[/img]{%SPEECH_START%Ah, the Crownling.%SPEECH_OFF%The voice comes from a nearby alley. Usually that means you're about to have some coin lifted off ya, but instead find a man offering you gold.%SPEECH_ON%I am %recipient%, and that package belongs to me. Send %employer% my regards, or don't, I don't care.%SPEECH_OFF%The %person_recipient% steals away and is gone just as soon as %they_recipient% came. | %recipient% is a squat %person_recipient% and %they_recipient% carries the Vizier's emblem and signage as though it were as heavy as the crate you just brought him.%SPEECH_ON%I've given the Vizier much, and what does he use to repay me? A Crownling's sweat. May the Gilder blink when gazing upon that man's future.%SPEECH_OFF%You say nothing to this, in part because you wonder if it is a 'test' to see if you'll agree with him and turn yourself out to be an enemy of the ever majestic Vizier. The %person_recipient% stares at you for a moment, then shrugs and continues.%SPEECH_ON%I have your payment here. The coin is all accounted for, though I will not take offense if you wish to count it yourself. Ah, I see you already are. Good. See? It's all there. Now run along little Crownling.%SPEECH_OFF% | You find %recipient% holding court over a small throng of children. %They_recipient% quickly singles you and teaches them a lesson about keeping to their studies lest they end up like you. After the kids are dismissed, the %person_recipient% comes over with a satchel of crowns.%SPEECH_ON%My men told me you had arrived and that the material was still in good standing. Here is your motley payment, Crownling.%SPEECH_OFF% | You enter %recipient%'s home where the package is finally dropped off and whisked away by servants. Staring at you from a comfortable looking chair, %recipient% asks if your journey went well. You state that idle talk does not fill your pockets and then inquire about your pay. The %person_recipient% raises an eyebrow.%SPEECH_ON%Ah, have I offended the Crownling with my kind, civilized sensibilities? How dare I. Well then, your pay is in the corner and it is in full as agreed upon.%SPEECH_OFF% | %recipient% is pontificating about the nature of birds to a mirror. When %they_recipient% sees you in the reflection, %they_recipient% turns around and speaks as though nothing unusual had been going on at all.%SPEECH_ON%A Crownling. Of course the Vizier sends a Crownling. I like to imagine you did not dare profane the materials of the crate with your eyes, but I can't even trust such professionalism out of your sort. But you can expect it of me: your payment is in the corner, and in full.%SPEECH_OFF%}" es="[img]gfx/ui/events/event_163.png[/img]{%SPEECH_START%Ah, el Cuentacoronas.%SPEECH_OFF%La voz viene de un callejón cercano. Normalmente eso significa que están a punto de aligerarte de unas cuantas monedas, pero en cambio encuentras a alguien que te ofrece oro.%SPEECH_ON%Soy %recipient%, y ese paquete me pertenece. Dale mis saludos a %employer%, o no, me da igual.%SPEECH_OFF%%Art_recipient% %hombre_recipient% se escabulle y desaparece tan rápido como llegó. | %recipient% es %un_recipient% %hombre_recipient% rechonch%o_recipient% que lleva el emblema y las insignias del Visir como si pesaran tanto como la caja que acabas de traerle.%SPEECH_ON%Le he dado mucho al Visir, ¿y con qué me paga? Con el sudor de un Cuentacoronas. Que el Dorado parpadee al contemplar el futuro de ese hombre.%SPEECH_OFF%No dices nada, en parte porque te preguntas si es una 'prueba' para ver si le das la razón y te declaras en contra del siempre majestuoso Visir. %Art_recipient% %hombre_recipient% te mira fijamente un momento, luego se encoge de hombros y continúa.%SPEECH_ON%Aquí tengo tu pago. Están todas las monedas, aunque no me ofenderé si quieres contarlas. Ah, veo que ya lo estás haciendo. Bien. ¿Ves? Está todo. Ahora vete, pequeño Cuentacoronas.%SPEECH_OFF% | Encuentras a %recipient% presidiendo un pequeño grupo de niños. Enseguida te señala y les da una lección sobre no descuidar los estudios si no quieren acabar como tú. Cuando despide a los niños, %art_recipient% %hombre_recipient% se acerca con una bolsa de coronas.%SPEECH_ON%Mis hombres me dijeron que habías llegado y que el material seguía en buen estado. Aquí tienes tu pago variopinto, Cuentacoronas.%SPEECH_OFF% | Entras en la casa de %recipient%, donde por fin dejas el paquete y los sirvientes se lo llevan en un abrir y cerrar de ojos. Mirándote desde una silla de aspecto cómodo, %recipient% te pregunta si el viaje fue bien. Le dices que la charla ociosa no llena los bolsillos y luego preguntas por tu paga. %Art_recipient% %hombre_recipient% levanta una ceja.%SPEECH_ON%Ah, ¿he ofendido al Cuentacoronas con mi sensibilidad amable y civilizada? Cómo me atrevo. Bien, entonces, tu paga está en el rincón, completa, como se acordó.%SPEECH_OFF% | %recipient% está pontificando ante un espejo sobre la naturaleza de las aves. Cuando te ve en el reflejo, se da la vuelta y habla como si no hubiera pasado nada raro.%SPEECH_ON%Un Cuentacoronas. Claro que el Visir envía a un Cuentacoronas. Me gusta imaginar que no te atreviste a profanar con tus ojos los materiales de la caja, pero ni de esa profesionalidad puedo fiarme con los de tu calaña. Lo que sí puedes esperar de mí: tu paga está en el rincón, y completa.%SPEECH_OFF%}"
     {
         en = "[img]gfx/ui/events/event_163.png[/img]{%SPEECH_START%Ah, the Crownling.%SPEECH_OFF%The voice comes from a nearby alley. Usually that means you're about to have some coin lifted off ya, but instead find a man offering you gold.%SPEECH_ON%I am %recipient%, and that package belongs to me. Send %employer% my regards, or don't, I don't care.%SPEECH_OFF%The %person_recipient% steals away and is gone just as soon as %they_recipient% came. | %recipient% is a squat %person_recipient% and %they_recipient% carries the Vizier's emblem and signage as though it were as heavy as the crate you just brought %them_recipient%.%SPEECH_ON%I've given the Vizier much, and what does he use to repay me? A Crownling's sweat. May the Gilder blink when gazing upon that man's future.%SPEECH_OFF%You say nothing to this, in part because you wonder if it is a 'test' to see if you'll agree with %them_recipient% and turn yourself out to be an enemy of the ever majestic Vizier. The %person_recipient% stares at you for a moment, then shrugs and continues.%SPEECH_ON%I have your payment here. The coin is all accounted for, though I will not take offense if you wish to count it yourself. Ah, I see you already are. Good. See? It's all there. Now run along little Crownling.%SPEECH_OFF% | You find %recipient% holding court over a small throng of children. %They_recipient% quickly singles you and teaches them a lesson about keeping to their studies lest they end up like you. After the kids are dismissed, the %person_recipient% comes over with a satchel of crowns.%SPEECH_ON%My men told me you had arrived and that the material was still in good standing. Here is your motley payment, Crownling.%SPEECH_OFF% | You enter %recipient%'s home where the package is finally dropped off and whisked away by servants. Staring at you from a comfortable looking chair, %recipient% asks if your journey went well. You state that idle talk does not fill your pockets and then inquire about your pay. The %person_recipient% raises an eyebrow.%SPEECH_ON%Ah, have I offended the Crownling with my kind, civilized sensibilities? How dare I. Well then, your pay is in the corner and it is in full as agreed upon.%SPEECH_OFF% | %recipient% is pontificating about the nature of birds to a mirror. When %they_recipient% sees you in the reflection, %they_recipient% turns around and speaks as though nothing unusual had been going on at all.%SPEECH_ON%A Crownling. Of course the Vizier sends a Crownling. I like to imagine you did not dare profane the materials of the crate with your eyes, but I can't even trust such professionalism out of your sort. But you can expect it of me: your payment is in the corner, and in full.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_163.png[/img]{%SPEECH_START%Ah, el Cuentacoronas.%SPEECH_OFF%La voz viene de un callejón cercano. Normalmente eso significa que están a punto de aligerarte de unas cuantas monedas, pero en cambio encuentras a alguien que te ofrece oro.%SPEECH_ON%Soy %recipient%, y ese paquete me pertenece. Dale mis saludos a %employer%, o no, me da igual.%SPEECH_OFF%%Art_recipient% %hombre_recipient% se escabulle y desaparece tan rápido como llegó. | %recipient% es %un_recipient% %hombre_recipient% rechonch%o_recipient% que lleva el emblema y las insignias del Visir como si pesaran tanto como la caja que acabas de traerle.%SPEECH_ON%Le he dado mucho al Visir, ¿y con qué me paga? Con el sudor de un Cuentacoronas. Que el Dorado parpadee al contemplar el futuro de ese hombre.%SPEECH_OFF%No dices nada, en parte porque te preguntas si es una 'prueba' para ver si le das la razón y te declaras en contra del siempre majestuoso Visir. %Art_recipient% %hombre_recipient% te mira fijamente un momento, luego se encoge de hombros y continúa.%SPEECH_ON%Aquí tengo tu pago. Están todas las monedas, aunque no me ofenderé si quieres contarlas. Ah, veo que ya lo estás haciendo. Bien. ¿Ves? Está todo. Ahora vete, pequeño Cuentacoronas.%SPEECH_OFF% | Encuentras a %recipient% presidiendo un pequeño grupo de niños. Enseguida te señala y les da una lección sobre no descuidar los estudios si no quieren acabar como tú. Cuando despide a los niños, %art_recipient% %hombre_recipient% se acerca con una bolsa de coronas.%SPEECH_ON%Mis hombres me dijeron que habías llegado y que el material seguía en buen estado. Aquí tienes tu pago variopinto, Cuentacoronas.%SPEECH_OFF% | Entras en la casa de %recipient%, donde por fin dejas el paquete y los sirvientes se lo llevan en un abrir y cerrar de ojos. Mirándote desde una silla de aspecto cómodo, %recipient% te pregunta si el viaje fue bien. Le dices que la charla ociosa no llena los bolsillos y luego preguntas por tu paga. %Art_recipient% %hombre_recipient% levanta una ceja.%SPEECH_ON%Ah, ¿he ofendido al Cuentacoronas con mi sensibilidad amable y civilizada? Cómo me atrevo. Bien, entonces, tu paga está en el rincón, completa, como se acordó.%SPEECH_OFF% | %recipient% está pontificando ante un espejo sobre la naturaleza de las aves. Cuando te ve en el reflejo, se da la vuelta y habla como si no hubiera pasado nada raro.%SPEECH_ON%Un Cuentacoronas. Claro que el Visir envía a un Cuentacoronas. Me gusta imaginar que no te atreviste a profanar con tus ojos los materiales de la caja, pero ni de esa profesionalidad puedo fiarme con los de tu calaña. Lo que sí puedes esperar de mí: tu paga está en el rincón, y completa.%SPEECH_OFF%}"
     }
     // context: deliver_item_contract.o.createScreens.s.Text
     {
@@ -48740,8 +48282,16 @@ local pairs = [
     }
     // context: drive_away_nomads_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
+        // corrige base: «las habitaciones de %employer%. Está tan decorada» no concordaba; ahora «la habitación»; «aún así» por «aun así»
+        // corrige base: «mis palomitas» por «mis bellezas» ("my attractions", las mujeres del harén)
+        // corrige base: «Levanta la mano cuando ve que te acercas» añadía lo que el inglés no dice
+        // corrige base: «crecerás en visión pero disminuirás en perspectiva» era calco opaco del juego de palabras; ahora «crecerás a mis ojos pero menguarás en mi estima»
+        // corrige base: «Está alimentándose de frutas mientras es atendido por hermosas mujeres» rebajaba "his lower half is submerged in a sea of flesh, a harem of caretakers"
+        // corrige base: la nota omitía "To Crownlings who are interested" y calcaba «Deben ser tratados»; ahora «A los Cuentacoronas interesados ... Hay que ocuparse de ellos»
+        // corrige base: «%employer% suspira al entrar en su habitación» hacía entrar al Visir; quien entra eres tú
+        // corrige base: «demasiado encorvado ... mientras es atendido por hermosas mujeres» no traducía "belabored" ni el harén que mulle los cojines
         en = "[img]gfx/ui/events/event_163.png[/img]{There are no horns, no confetti, no cheers, but there's still yet a certain level of pomp when you enter %employer%'s room. It is so decorated with golds and silvers, intricate jewelries made by genuine craftsmen, and a harem of nothing but the most attractive women, that one can't help but be spurred to do whatever is asked if only to have a chance to partake in the seemingly day-to-day festivities. %employer% sits upon a pile of cushions.%SPEECH_ON%Ah, Crownling. I've been expecting you. Please, come no closer, you will scare my attractions. I have a simple task for you. Nomads have been plundering my caravans, hereat, I am with fewer coins in my coffers. I'm sure you understand what it is like to be deprived of in any manner, yes? Ah, you seem so dumb. So blank. So, well, involved with what you do. I need those nomads killed, and I'm willing to pay %reward% crowns to have it done. Does this language please whatever resides between those ears?%SPEECH_OFF% | %employer% is partly sitting on a throne of silken cushions, and partly on the bodies of a harem of attractive women. %They_employer% puts %their_employer% hand up.%SPEECH_ON%If you step further, Crownling, then you will grow in sight but diminish in view, understand? A smart man knows his place. I have a simple task for your swordhand. Nomads outside %townname% have taken to thievery and thuggery. For a handsome handsel, I need you to annihilate these men who have made my life uncomfortable.%SPEECH_OFF% | You find %employer% feeding a bird in a cage. The bird is a collage of colors some of which you're not sure you have even seen before. Suspecting your presence, or perhaps smelling it, %employer% turns with a hint of disgust.%SPEECH_ON%You are scaring my bird, Crownling, so I will make this brief for her sake. There are nomads roaming the peripheral of my lands and I need them destroyed. I'm sure a man of your, eh, station, would be willing to undertake such a simple, easy task?%SPEECH_OFF% | You enter %employer%'s room. %They're_employer% feeding on fruits and %their_employer% lower half is submerged in a sea of flesh, a harem of caretakers who are noisily at work. Standing idly for far too long, you open your mouth but the %person_employer% throws a hand up. %They_employer% points at one of %their_employer% servants and snaps %their_employer% fingers. The servant skirts across the marble floor on sandals with silken soles. He presents to you a piece of paper. It reads:%SPEECH_ON%To Crownlings who are interested, nomads have taken to disturbing the peace around %townname%. They are to be dealt with posthaste for a reward of %reward% crowns. Uninterested parties are to leave immediately.%SPEECH_OFF%The servant looks at you for an answer. | %employer% sighs as you enter %their_employer% room.%SPEECH_ON%Ah, a Crownling, I'd almost forgotten I had requested your sort to come ruin my day.%SPEECH_OFF%You stare at the Vizier as %they_employer% is far too belabored to extricate %themselves_employer% from a sea of cushions and the harem of women who are there to fluff each and every one.%SPEECH_ON%Well, I suppose I shall sully an hour if only to get this matter settled. Nomads are ravaging my caravans, as they are wont to do, and hereat my markets are deprived of certain goods which I wish to have. I offer %reward% crowns to find and destroy these sand ridden mites.%SPEECH_OFF%}"
-        es = ""
+        es = "[img]gfx/ui/events/event_163.png[/img]{No hay cuernos, ni confeti, ni vítores, pero aun así hay cierta pompa cuando entras en la habitación de %employer%. Está tan decorada con oro y plata, con joyas intrincadas hechas por auténticos artesanos y con un harén compuesto exclusivamente por las mujeres más atractivas, que uno no puede evitar sentirse impulsado a hacer lo que se le pida aunque solo sea por tener la oportunidad de participar en las festividades, al parecer diarias. %employer% descansa sobre un montón de cojines.%SPEECH_ON%Ah, Cuentacoronas. Te estaba esperando. Por favor, no te acerques más, asustarás a mis bellezas. Tengo una tarea sencilla para ti. Los nómadas han estado saqueando mis caravanas, lo cual ha menguado mis arcas. Estoy seguro de que comprendes lo que es verse privado de algo, del modo que sea, ¿verdad? Ah, pareces tan torpe. Tan vacío. Tan, bueno, metido en lo que haces. Necesito que mates a esos nómadas y estoy dispuesto a pagar %reward% coronas por ello. ¿Este lenguaje complace a lo que reside entre esas orejas?%SPEECH_OFF% | %employer% está sentad%o_employer% en parte en un trono de cojines de seda y en parte sobre los cuerpos de un harén de mujeres atractivas. Levanta la mano.%SPEECH_ON%Si das un paso más, Cuentacoronas, crecerás a mis ojos pero menguarás en mi estima, ¿entiendes? Un hombre inteligente sabe cuál es su lugar. Tengo una tarea sencilla para tu mano de la espada. Los nómadas de las afueras de %townname% se han dedicado al robo y la violencia. Por una generosa recompensa, necesito que aniquiles a estos hombres que han convertido mi vida en un incordio.%SPEECH_OFF% | Encuentras a %employer% alimentando a un pájaro en una jaula. El pájaro es un mosaico de colores, algunos de los cuales no estás seguro de haber visto nunca. Al intuir tu presencia, o tal vez al olerla, %employer% se gira con un ligero gesto de asco.%SPEECH_ON%Estás asustando a mi pájaro, Cuentacoronas, así que seré breve por su bien. Hay nómadas que merodean por los confines de mis tierras y necesito que sean destruidos. Estoy seguro de que un hombre de tu, eh, categoría estaría dispuesto a realizar una tarea tan sencilla y fácil, ¿no es así?%SPEECH_OFF% | Entras en la habitación de %employer%. Se atiborra de fruta y tiene la mitad inferior del cuerpo sumergida en un mar de carne, un harén de cuidadoras que trabajan ruidosamente. Tras quedarte de pie demasiado rato sin hacer nada, abres la boca, pero %art_employer% %hombre_employer% levanta una mano. Señala a uno de sus sirvientes y chasquea los dedos. El sirviente se desliza por el suelo de mármol con sandalias de suela de seda. Te entrega un trozo de papel. Dice:%SPEECH_ON%A los Cuentacoronas interesados: unos nómadas se han dedicado a perturbar la paz en los alrededores de %townname%. Hay que ocuparse de ellos sin demora a cambio de una recompensa de %reward% coronas. Las partes no interesadas deben marcharse de inmediato.%SPEECH_OFF%El sirviente te mira esperando una respuesta. | %employer% suspira cuando entras en su habitación.%SPEECH_ON%Ah, un Cuentacoronas, casi había olvidado que mandé llamar a uno de tu calaña para que viniera a arruinarme el día.%SPEECH_OFF%Miras al Visir, demasiado agobiad%o_employer% para desenredarse de un mar de cojines y del harén de mujeres que están allí para mullir todos y cada uno de ellos.%SPEECH_ON%Bueno, supongo que malgastaré una hora aunque solo sea para zanjar este asunto. Los nómadas están asolando mis caravanas, como suelen hacer, y por ello mis mercados se ven privados de ciertos bienes que deseo tener. Ofrezco %reward% coronas por encontrar y destruir a estos malditos gusanos del desierto.%SPEECH_OFF%}"
     }
     // context: drive_away_nomads_contract.o.createScreens.::Legends.Screens.hook()
     // en = "Treasure1"
@@ -48749,13 +48299,17 @@ local pairs = [
     // context: drive_away_nomads_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
         en = "[img]gfx/ui/events/event_54.png[/img]{The nomads are surprisingly stationary and surprisingly many, but it appears there's a reason for that: you find the sand dwellers huddled around a hole in the ground. They've constructed pullies around it and are working feverishly to drag up whatever it is they've found in the desert. Based upon the grin of the man overseeing the operation, it is no doubt a trove of treasure.\n\nYou could attack now, and face more opposition, or you could wait until they're done and have left with whatever they're digging up.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_54.png[/img]{Los nómadas están sorprendentemente acampados y son sorprendentemente numerosos, pero parece que hay una razón para ello: encuentras a los habitantes del desierto reunidos alrededor de un agujero en el suelo. Han construido poleas alrededor de él y están trabajando febrilmente para sacar lo que sea que hayan encontrado en el desierto. Basándote en la sonrisa del hombre que supervisa la operación, sin duda es un tesoro.\n\nPodrías atacar ahora y enfrentar una mayor oposición, o podrías esperar hasta que hayan terminado y se hayan ido con lo que están desenterrando.}"
     }
     // en = "Treasure2"
     // context: drive_away_nomads_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
+        // corrige base: «baja la punta de su arma hacia la puerta» por «cruza el filo de un arma de asta ante la puerta» ("lowers the business end of a polearm across the door")
+        // corrige base: «No debes empeorar su estado de ánimo ... Antes de empeorar el mío» rebajaba "poison"; ahora «envenenarle el humor ... Antes de que envenenes el mío»
+        // corrige base: «La miras mientras se acerca rápidamente» por «Miras hacia allí y ya la tienes demasiado cerca» ("she's already far too close")
+        // corrige base: «Te acerca una bolsa y te la entrega» por «Saca una bolsa y te la entrega» ("She produces a satchel")
         en = "[img]gfx/ui/events/event_04.png[/img]{A servant heads you off from meeting %employer%. He hands you a scroll as well as a satchel. Despite having already handed you the paper, the servant puts his hands behind his back and looks at the ceiling as he recites.%SPEECH_ON%The Crownling is rewarded %reward_completion% crowns as per prior arrangements. Having taken his reward, he is dismissed from the property posthaste.%SPEECH_OFF%The servant looks down at you and nods.%SPEECH_ON%Leave.%SPEECH_OFF%He says. | You try to enter %employer%'s room but a large, scarred guard lowers the business end of a polearm across the door.%SPEECH_ON%No visitors.%SPEECH_OFF%You state that you have business with the Vizier. The guard shakes his head. A servant comes up behind you and puts a satchel in your arms and then departs just as fast. The guard returns the polearm to his side.%SPEECH_ON%Your trivialities with the Vizier concluded when you first departed %their_employer% presence. You are not to poison %their_employer% mood any further. Leave. Now. Before you poison mine.%SPEECH_OFF% | As you approach %employer%'s room, a woman claps from across the lobby. You look over and she's already far too close. Four birds perch upon her shoulders and they sway with her every step.%SPEECH_ON%Crownling.%SPEECH_OFF%She produces a satchel and hands it over.%SPEECH_ON%%employer% need not smell you once more, this far into %their_employer% home is sufficient. Count it if you wish to insult us, leave if you wish to please us.%SPEECH_OFF%She turns on her heels and walks away, her otherworldly dress flowing side to side. One of the birds rotates on her shoulder and squawks at you.}"
-        es = ""
+        es = "[img]gfx/ui/events/event_04.png[/img]{Un sirviente te impide encontrarte con %employer%. Te entrega un pergamino y una bolsa. A pesar de haberte entregado ya el papel, el sirviente se lleva las manos a la espalda y mira al techo mientras recita.%SPEECH_ON%Se le recompensa al Cuentacoronas con %reward_completion% coronas según los arreglos previos. Habiendo recibido su recompensa, se le despedirá de la propiedad inmediatamente.%SPEECH_OFF%El sirviente te mira y asiente.%SPEECH_ON%Vete.%SPEECH_OFF%Dice. | Intentas entrar en la habitación de %employer%, pero un guardia corpulento y cubierto de cicatrices cruza el filo de un arma de asta ante la puerta.%SPEECH_ON%No se admiten visitas.%SPEECH_OFF%Afirmas que tienes asuntos con el Visir. El guardia niega con la cabeza. Un sirviente se acerca por detrás, te pone una bolsa en las manos y luego se va tan rápido como vino. El guardia vuelve a llevarse el arma al costado.%SPEECH_ON%Tus trivialidades con el Visir concluyeron cuando saliste de su presencia. No vas a envenenarle más el humor. Vete. Ahora. Antes de que envenenes el mío.%SPEECH_OFF% | Mientras te acercas a la habitación de %employer%, una mujer aplaude desde el otro lado del vestíbulo. Miras hacia allí y ya la tienes demasiado cerca. Cuatro pájaros se posan en sus hombros y se balancean con cada uno de sus pasos.%SPEECH_ON%Cuentacoronas.%SPEECH_OFF%Saca una bolsa y te la entrega.%SPEECH_ON%%employer% no necesita volver a olerte; con haber llegado hasta aquí dentro de su hogar es suficiente. Cuéntalo si quieres insultarnos, vete si quieres complacernos.%SPEECH_OFF%Da media vuelta y se aleja, con su vestido de otro mundo ondeando de un lado a otro. Uno de los pájaros gira sobre su hombro y te grazna.}"
     }
     // FILE: mod_legends\hooks\contracts\contracts\escort_caravan_contract.nut
     // context: escort_caravan_contract.o.onHomeSet.m.DescriptionTemplates
@@ -48809,10 +48363,9 @@ local pairs = [
         es = "La vida entre los mercaderes del desierto es una danza de comercio y regateo, donde cada parada es una oportunidad de ganancia y de peligro."
     }
     // context: escort_caravan_contract.o.onHomeSet.m.DescriptionTemplates
-    // antes: en="Accompanied by a formidable escort, this wealthy merchant/'s travels will be safeguarded." es="Con una escolta formidable, los viajes de este rico mercader estarán a salvo."
     {
         en = "Accompanied by a formidable escort, this wealthy merchant's travels will be safeguarded."
-        es = ""
+        es = "Con una escolta formidable, los viajes de este rico mercader estarán a salvo."
     }
     // context: escort_caravan_contract.o.onHomeSet.m.DescriptionTemplates
     {
@@ -48972,10 +48525,9 @@ local pairs = [
         es = "Por protección y para poder negarlo todo, los mercenarios a sueldo son una opción muy popular para las misiones diplomáticas secretas."
     }
     // context: escort_envoy_contract.o.create.m.DescriptionTemplates
-    // antes: en="Ensure an envoy/'s safety on a perilous journey into enemy lands. For an outrageous fee of course." es="Garantiza la seguridad de un enviado en un peligroso viaje por tierras enemigas. A cambio de una tarifa escandalosa, por supuesto."
     {
         en = "Ensure an envoy's safety on a perilous journey into enemy lands. For an outrageous fee of course."
-        es = ""
+        es = "Garantiza la seguridad de un enviado en un peligroso viaje por tierras enemigas. A cambio de una tarifa escandalosa, por supuesto."
     }
     // context: escort_envoy_contract.o.create.m.DescriptionTemplates
     {
