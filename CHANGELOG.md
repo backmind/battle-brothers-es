@@ -4,6 +4,16 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
+## [5.1.1] - 2026-12-20
+
+**Arreglo para Rosetta 0.6.0.** Con la versión 0.6.0 de Rosetta el pack no llegaba a activarse y el juego salía entero en inglés. Esta versión funciona con Rosetta 0.6.0 y con las anteriores desde la 0.5.0. Gracias a AlphaESP, que encontró la causa y la explicó en Nexus.
+
+### Arreglos
+
+- **El juego vuelve a salir en castellano con Rosetta 0.6.0.** El pack ordenaba las traducciones antes de que Rosetta las hubiera cargado, y se detenía con un error en el registro del juego («the index 'es' does not exist»).
+- **Los objetos que comparten nombre en inglés vuelven a distinguirse.** Con Rosetta 0.6.0, la armadura ligera de trol perdía el «ligera», y lo mismo les pasaba a otros 27 nombres.
+- **La causa de muerte del obituario, entera en castellano.** Con Rosetta 0.6.0, los caídos nuevos salían como «Asaltado by un bandido».
+
 ## [5.1.0] - 2026-10-27
 
 **El mapa, en castellano.** Hasta ahora el mapa del mundo se quedaba a medias: las regiones salían en inglés y los pueblos con sus nombres alemanes. En esta versión las regiones tienen su rótulo en castellano, los pueblos se llaman como sonarían en un mapa antiguo de nuestra lengua y cada guiño de la traducción original está en la tierra que le corresponde. Para verlo entero, empieza una campaña nueva.
@@ -127,6 +137,7 @@ Primera versión publicada. Verificada contra Battle Brothers 1.5.2.3 con todas 
 - **La pantalla de ajustes de MSU en español**, con una página propia del pack: versión, estado de verificación, créditos y enlaces.
 - **Seis pasadas de verificación en partida**, con el registro del juego revisado en cada una.
 
+[5.1.1]: https://github.com/backmind/battle-brothers-es/releases/tag/5.1.1
 [5.1.0]: https://github.com/backmind/battle-brothers-es/releases/tag/5.1.0
 [5.0.0]: https://github.com/backmind/battle-brothers-es/releases/tag/5.0.0
 [4.0.1]: https://github.com/backmind/battle-brothers-es/releases/tag/4.0.1

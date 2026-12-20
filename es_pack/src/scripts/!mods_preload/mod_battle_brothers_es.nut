@@ -9,7 +9,7 @@ if (!("Rosetta" in getroottable())) return;
 local def = {
     ID = "mod_battle_brothers_es"
     Name = "Battle Brothers en Español"
-    Version = "5.1.0"
+    Version = "5.1.1"
     // Contra qué build del juego se verificó y qué parte de sus textos cubre,
     // medida con es_pack/tools/measure_coverage.py. Los tests exigen que
     // coincidan con build_dist.py.
@@ -97,11 +97,23 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         ::Rosetta.maps.es.rules[clave] = libres;
     }
 };
-::BattleBrothersEs.ordenaReglas();
 
+// Ordenar y activar el castellano va en una cola, no aquí. Desde Rosetta 0.6.0,
+// add() deja pendientes los pares de un mod que Modern Hooks aún no ha
+// registrado y los carga en su cola (addPending, bucket First); "vanilla" lo
+// registra mod_modern_hooks.nut, que corre después de este preload, así que
+// aquí ::Rosetta.maps.es todavía no existe. La 5.1.0 llamaba a ordenaReglas()
+// en este punto: el preload abortaba y el juego salía entero en inglés. Esta
+// cola va en First, tras la de Rosetta, y por tanto antes de la de Legends y
+// de cualquier otra en Normal. Con Rosetta 0.5.x los pares ya están cargados
+// y da igual.
+//
 // El juego instalado esta en ingles, asi que la autodeteccion de idioma
 // de Rosetta (que mira strings ya traducidas) no aplica: activamos es.
-::Rosetta.activate("es");
+mod.queue(">mod_rosetta", function () {
+    ::BattleBrothersEs.ordenaReglas();
+    ::Rosetta.activate("es");
+}, ::Hooks.QueueBucket.First);
 
 // Memoria de translate() durante una traducción, contra el cuelgue de las
 // reglas golosas con :t.

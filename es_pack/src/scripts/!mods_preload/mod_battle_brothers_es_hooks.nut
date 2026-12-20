@@ -36,7 +36,7 @@ local SONDA_CASO3 = false;
 local def = {
     ID = "mod_battle_brothers_es_hooks"
     Name = "Battle Brothers en Español (hooks)"
-    Version = "5.1.0"
+    Version = "5.1.1"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
@@ -1040,8 +1040,22 @@ mod.queue(">mod_rosetta", function () {
     // matador ("Devoured by a Nachzehrer" tiene su propio par). Si no, se parte
     // por el ÚLTIMO " by " y se traduce la cabeza; si la cabeza no tiene par no
     // se toca nada, que es mejor que coser media frase.
+    //
+    // Desde Rosetta 0.6.0 (818eff5) getKilledString pasa por Rosetta, así que
+    // las muertes nuevas se guardan con el verbo ya en castellano y el «by» del
+    // juego en inglés: "Asaltado by un bandido". Esa cabeza no tiene par
+    // inglés, pero es el valor de uno nuestro, y entonces basta con cambiar el
+    // conector. El conjunto de valores se arma una vez, al abrir la pantalla.
     mod.hook("scripts/ui/screens/world/world_obituary_screen", function (q) {
         local POR = " by ";
+        local traducidos = null;
+        local esTraduccion = function (_s) {
+            if (traducidos == null) {
+                traducidos = {};
+                foreach (en, es in ::Rosetta.maps.es.strs) traducidos[es] <- true;
+            }
+            return _s in traducidos;
+        };
         local trCausa = function (_s) {
             if (typeof _s != "string" || _s == "") return _s;
             local t = _(_s);
@@ -1056,7 +1070,7 @@ mod.queue(">mod_rosetta", function () {
             if (corte == null) return _s;
             local verbo = _s.slice(0, corte), matador = _s.slice(corte + POR.len());
             local tv = _(verbo);
-            if (tv == verbo) return _s;
+            if (tv == verbo && !esTraduccion(verbo)) return _s;
             // El matador ya viene en castellano en las partidas jugadas con el
             // pack; se pasa igualmente por si el caído es de antes de ponerlo.
             return tv + " por " + _(matador);

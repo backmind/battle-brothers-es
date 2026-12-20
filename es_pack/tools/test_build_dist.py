@@ -1891,6 +1891,76 @@ def test_una_regla_golosa_no_tapa_a_otra_mas_concreta(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
+    """En el juego, "vanilla" se registra después del preload del pack, y desde
+    Rosetta 0.6.0 los pares de un mod sin registrar esperan a la cola de
+    Rosetta. La 5.1.0 leía ::Rosetta.maps.es en el preload, que abortaba antes
+    de activar el castellano: todo en inglés. Corre sq_probe_preload.nut con el
+    preload real y los pares del zip en un data/ mínimo. Sin intérprete
+    Squirrel o sin stdlib, se salta."""
+    import os
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import CORPUS, IDS, REPO, SRC, emit, es_golosa, literalizar
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    datos = tmp_path / "data"
+    preload = datos / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut"
+    preload.parent.mkdir(parents=True)
+    shutil.copy(SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut", preload)
+    pack = datos / "mod_battle_brothers_es"
+    pack.mkdir()
+    dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
+    emit(pack / "base_es.nut", [literalizar(b) for b in dist])
+    shutil.copy(IDS, pack / "ids_es.nut")
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), SONDA_DATOS=str(datos))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_preload.nut")],
+                       capture_output=True, env=env, timeout=300)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp_path):
+    """La causa de muerte se guarda como verbo + " by " + matador. Hasta Rosetta
+    0.5.x el verbo llegaba en inglés; desde la 0.6.0 llega ya traducido
+    ("Asaltado by un bandido") y el caso 38 la dejaba con el «by». Corre
+    sq_probe_obituario.nut con los pares del base y el fichero de hooks. Sin
+    intérprete Squirrel o sin stdlib, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import CORPUS, REPO, SRC, emit, es_golosa, literalizar
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    base = tmp_path / "base_es.nut"
+    dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
+    emit(base, [literalizar(b) for b in dist])
+    hooks = SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es_hooks.nut"
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=str(base), SONDA_HOOKS=str(hooks))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_obituario.nut")],
+                       capture_output=True, env=env, timeout=300)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
     """Desde la 5.0.0 hay un solo zip: los .js de src/ui van dentro del zip
     del pack, con las mismas rutas que llevaba el addon suelto, y no hay más
