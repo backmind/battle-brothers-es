@@ -91,6 +91,176 @@ def test_extraer_se_niega_con_traducciones(tmp_path, monkeypatch):
     assert corpus.read_bytes() == FIXTURE.encode("utf-8")
 
 
+CABECERA = '''if (!("Rosetta" in getroottable())) return;
+
+local rosetta = {
+    mod = {id = "mod_legends", version = "%s"}
+    author = "..."
+    lang = "es"
+}
+local pairs = [
+'''
+COLA = ''']
+::Rosetta.add(rosetta, pairs);
+'''
+LARGO_VIEJO = "The old knight raises his sword and swears to defend the village until dawn."
+LARGO_NUEVO = "The old knight raises her sword and swears to defend the hamlet until dawn."
+
+# Corpus traducido sobre la versión vieja: un par igual con su comentario
+# suelto, una pista ya convertida en patrón, otra cuyo código cambiará, un
+# marcado interno, un texto que cambiará, un par que desaparece de la fuente,
+# otro que ahora traduce el base y uno de un fichero que ya no existe.
+VIEJO = CABECERA % "19.4.22" + '''    // FILE: scripts\\a.nut
+    // Comentario del pack que acompaña al par.
+    // context: a.create.m.Name
+    {
+        en = "Hand Axe"
+        es = "Hacha de mano"
+    }
+    {
+        // this.m.Text = "Travel to " + this.m.Dest;
+        mode = "pattern"
+        en = "Travel to <dest:str>"
+        es = "Viaja a <dest>"
+    }
+    {
+        // return "Lasts " + this.Math.max(1, this.m.Turns) + " turns";
+        mode = "pattern"
+        en = "Lasts <n:int> turns"
+        es = "Dura <n> turnos"
+    }
+    // en = "Nest1"  // identificador de pantalla
+    {
+        en = "%s"
+        es = "%s"
+    }
+    {
+        en = "Horse Kick"
+        es = "Coz de caballo"
+    }
+    {
+        en = "Ahora en el base"
+        es = "Ya no hace falta"
+    }
+    // FILE: scripts\\borrado.nut
+    {
+        en = "Gone with its file"
+        es = "Se fue con su fichero"
+    }
+''' % (LARGO_VIEJO, "El viejo caballero alza su espada y jura defender la aldea hasta el alba.") + COLA
+
+# Extracción cruda de la versión nueva, ya cribada.
+NUEVO = CABECERA % "20.0.9" + '''    // FILE: scripts\\a.nut
+    // context: a.create.m.Name
+    {
+        en = "Hand Axe"
+        es = ""
+    }
+    {
+        // this.m.Text = "Travel to " + this.m.Dest;
+        en = "Travel to <this.m.Dest>"
+        es = ""
+    }
+    {
+        // return "Lasts " + ::Math.max(1, this.m.Turns) + " turns";
+        en = "Lasts <::Math.max(1, this.m.Turns)> turns"
+        es = ""
+    }
+    {
+        en = "Nest1"
+        es = ""
+    }
+    {
+        en = "%s"
+        es = ""
+    }
+    {
+        en = "Brand new line"
+        es = ""
+    }
+    // en = "Ahora en el base"
+    // en base_es
+    // FILE: scripts\\nuevo.nut
+    {
+        en = "New file text"
+        es = ""
+    }
+''' % LARGO_NUEVO + COLA
+
+
+def test_sobre_corpus_conserva_lo_traducido_y_marca_lo_cambiado():
+    texto, cuenta = lotes.sobre_corpus(NUEVO, VIEJO, {"Ahora en el base"})
+    b = {x.en: x for x in bloques(texto)}
+    # Igual por `en`, con el comentario suelto que lo acompañaba.
+    assert b["Hand Axe"].es == "Hacha de mano"
+    assert "    // Comentario del pack que acompaña al par.\n" in texto
+    # Pista con el mismo código: vale el patrón del corpus.
+    assert b["Travel to <dest:str>"].es == "Viaja a <dest>"
+    # Pista cuyo código cambió (this.Math -> ::Math) pero no su texto.
+    assert b["Lasts <n:int> turns"].es == "Dura <n> turnos"
+    assert "Lasts <::Math.max(1, this.m.Turns)> turns" not in b
+    # Marcado interno: sigue marcado, no vuelve como pendiente.
+    assert '    // en = "Nest1"  // identificador de pantalla\n' in texto and "Nest1" not in b
+    # Texto cambiado: pendiente, con la versión vieja delante del par.
+    assert b[LARGO_NUEVO].es == "" and LARGO_VIEJO not in b
+    assert b[LARGO_NUEVO].antes == "    // antes: en=%s es=%s" % (
+        lotes.literal(LARGO_VIEJO), lotes.literal("El viejo caballero alza su espada y jura defender la aldea hasta el alba."))
+    assert b["Brand new line"].es == "" and b["Brand new line"].antes is None
+    # Desaparecido de la fuente: se conserva en su fichero (Legends 20 genera
+    # nombres en ejecución que ya no están como literal).
+    assert b["Horse Kick"].es == "Coz de caballo" and b["Horse Kick"].file == "scripts\\a.nut"
+    assert b["Gone with its file"].file == "scripts\\borrado.nut"
+    # Lo que ahora traduce el base sale del corpus.
+    assert "Ya no hace falta" not in texto
+    assert b["New file text"].file == "scripts\\nuevo.nut"
+    assert duplicados(texto) == []
+    assert texto.startswith(CABECERA % "20.0.9") and texto.endswith(COLA)
+    assert cuenta == {"iguales": 1, "pistas": 2, "marcados": 1, "cambiados": 1, "nuevos": 2,
+                      "conservados": 2, "fuera_por_base": 1}
+
+
+def test_sobre_corpus_marca_la_pista_que_ya_cubre_un_patron():
+    # Dos pistas nuevas con el mismo texto y otros huecos: la primera toma el
+    # patrón y la segunda ya la cubre ese patrón en partida. Traducirla daría
+    # el mismo `en` de patrón dos veces, así que sale marcada.
+    nuevo = NUEVO.replace('''    {
+        en = "Brand new line"''', '''    {
+        // return "Lasts " + this.m.Other + " turns";
+        en = "Lasts <this.m.Other> turns"
+        es = ""
+    }
+    {
+        en = "Brand new line"''')
+    texto, cuenta = lotes.sobre_corpus(nuevo, VIEJO, set())
+    b = {x.en: x for x in bloques(texto)}
+    assert "Lasts <this.m.Other> turns" not in b
+    assert ('    // en = "Lasts <this.m.Other> turns"  // cubierto por el patrón "Lasts <n:int> turns"\n'
+            in texto)
+    assert cuenta["cubiertos"] == 1 and b["Lasts <n:int> turns"].es == "Dura <n> turnos"
+    assert duplicados(texto) == []
+
+
+def test_fusionar_quita_la_pista_antes(tmp_path, monkeypatch):
+    texto, _ = lotes.sobre_corpus(NUEVO, VIEJO, set())
+    corpus = tmp_path / "mod_legends_es.nut"
+    corpus.write_bytes(texto.encode("utf-8"))
+    monkeypatch.setattr(lotes, "CORPUS_LEGENDS", corpus)
+    b = [x for x in bloques(texto) if x.en == LARGO_NUEVO][0]
+    lote = lotes.render_lote(1, "20.0.9", [b], [], {})
+    assert b.antes + "\n" + b.texto in lote
+    lotes_dir = tmp_path / "lotes"
+    lotes_dir.mkdir()
+    monkeypatch.setattr(lotes, "LOTES", lotes_dir)
+    monkeypatch.setattr(lotes, "ens_base", lambda: set())
+    (lotes_dir / "0001.orig.nut").write_bytes(lote.encode("utf-8"))
+    hecho = lote.replace('        es = ""', '        es = "El viejo caballero alza su espada y jura defender la aldea hasta el alba."')
+    (lotes_dir / "0001.nut").write_bytes(hecho.encode("utf-8"))
+    assert lotes.fusionar(1) == 0
+    final = corpus.read_text(encoding="utf-8")
+    assert "// antes:" not in final
+    assert {x.en: x.es for x in bloques(final)}[LARGO_NUEVO].startswith("El viejo caballero")
+
+
 def _zip(path, ficheros):
     import hashlib
     import zipfile

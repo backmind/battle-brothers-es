@@ -14,6 +14,10 @@ corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
             `en` como clave, así que un `en` repetido entre corpus sobra en el
             mejor caso y, en el peor, pisa al del base. Se niega si el corpus
             ya tiene traducciones.
+  extraer --diferencia  igual, sobre el corpus ya traducido de la versión
+            anterior (sobre_corpus): conserva lo traducido, pone `// antes:`
+            con el par viejo delante de cada texto retocado y deja pendiente
+            solo lo nuevo. Para subir de versión del mod.
   glosario-base     términos de base_es.nut -> es_pack/legends/glosario_base.tsv
   terminos          términos de Legends sin traducir -> glosario_legends.tsv
   aplicar-glosario  rellena en el corpus los pares que son un término traducido
@@ -62,6 +66,8 @@ FILE_RE = re.compile(r"^\s*// FILE: (.+)$")
 CONTEXT_RE = re.compile(r"^\s*// context: (.+)$")
 EN_LINEA_RE = re.compile(r'^\s*en = ("(?:[^"\\]|\\.)*")\s*$', re.M)
 CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_", version = "\.\.\."\}')
+# Fuera del bloque, como `// base:`: dentro, get_field leería su en= como el del par.
+ANTES = "    // antes: "
 
 
 @dataclass
@@ -73,6 +79,7 @@ class Bloque:
     en: str | None
     es: str | None
     contexto: str | None = None  # la línea `// context:` del extractor, si la hay
+    antes: str | None = None  # la línea `// antes:` de extraer --diferencia, si la hay
 
 
 def bloques(texto):
@@ -82,21 +89,23 @@ def bloques(texto):
     que es exactamente "    {" y cierra con la siguiente "    }".
     """
     lineas = texto.split("\n")
-    res, file, inicio, contexto = [], "?", None, None
+    res, file, inicio, contexto, antes = [], "?", None, None, None
     for i, linea in enumerate(lineas):
         if inicio is None:
             m = FILE_RE.match(linea)
             c = CONTEXT_RE.match(linea)
             if m:
-                file, contexto = m.group(1).strip(), None
+                file, contexto, antes = m.group(1).strip(), None, None
             elif c:
                 contexto = c.group(1).strip()
+            elif linea.startswith(ANTES):
+                antes = linea
             elif linea == "    {":
                 inicio = i
         elif linea == "    }":
             t = "\n".join(lineas[inicio:i + 1])
-            res.append(Bloque(file, inicio, i, t, get_field(t, "en"), get_field(t, "es"), contexto))
-            inicio, contexto = None, None
+            res.append(Bloque(file, inicio, i, t, get_field(t, "en"), get_field(t, "es"), contexto, antes))
+            inicio, contexto, antes = None, None, None
     return res
 
 
@@ -391,6 +400,8 @@ def render_lote(n, etiqueta, lote, glosario, indice):
         pista = pista_base(b.en, indice)
         if pista:
             lineas.append("    // base: en=%s es=%s" % (literal(pista[0]), literal(pista[1])))
+        if b.antes:
+            lineas.append(b.antes)
         lineas.append(b.texto)
     return "\n".join(lineas) + "\n"
 
@@ -618,7 +629,9 @@ def fusionar(n):
             errores.append("%s: no está pendiente en el corpus (¿ya fusionado?)" % o.en[:50])
             continue
         sustituto = nv.linea if isinstance(nv, Ignorado) else nv.texto.replace("\r\n", "\n")
-        cambios.append((destino.inicio, destino.fin, sustituto.split("\n")))
+        # La pista `// antes:` ya ha servido: sale del corpus con el par traducido.
+        inicio = destino.inicio - 1 if lineas[destino.inicio - 1].startswith(ANTES) else destino.inicio
+        cambios.append((inicio, destino.fin, sustituto.split("\n")))
     for inicio, fin, nuevas in sorted(cambios, reverse=True):
         lineas[inicio:fin + 1] = nuevas
     resultado = "\n".join(lineas)
@@ -792,8 +805,214 @@ def unir(textos):
     return "\n".join(lineas[:cierre] + nuevas + lineas[cierre:])
 
 
-def extraer(forzar):
-    if CORPUS_LEGENDS.exists() and not forzar:
+@dataclass
+class Pieza:
+    """Un par del corpus viejo (bloque o marcado `// en = ...`) con los
+    comentarios sueltos que lo preceden, para llevarlo entero a la extracción nueva."""
+    file: str
+    previas: list
+    lineas: list
+    contexto: str | None
+    en: str | None
+    es: str | None
+    marca: bool
+    internos: frozenset  # comentarios dentro del bloque (el código del extractor entre ellos)
+
+
+def piezas(texto):
+    lineas = texto.split("\n")
+    i, fin = lineas.index("local pairs = [") + 1, len(lineas) - 1 - lineas[::-1].index("]")
+    res, file, contexto, sueltos = [], "?", None, []
+    while i < fin:
+        linea = lineas[i]
+        m, c, marca = FILE_RE.match(linea), CONTEXT_RE.match(linea), IGNORADO_RE.match(linea)
+        if m:
+            file, contexto = m.group(1).strip(), None
+        elif c:
+            contexto = c.group(1).strip()
+        elif linea.startswith(ANTES):
+            pass  # se recalcula
+        elif linea == "    {":
+            j = lineas.index("    }", i)
+            t = "\n".join(lineas[i:j + 1])
+            internos = frozenset(x for x in lineas[i + 1:j] if x.startswith("        //"))
+            res.append(Pieza(file, sueltos, lineas[i:j + 1], contexto, get_field(t, "en"), get_field(t, "es"),
+                             False, internos))
+            sueltos, contexto, i = [], None, j
+        elif marca:
+            propias = [linea]
+            # El motivo puede ir en la línea siguiente (`// en base_es`), salvo
+            # que esa línea sea el comentario suelto de un bloque que viene detrás.
+            sig = lineas[i + 1] if i + 1 < fin else ""
+            if (sig.startswith("    // ") and not (FILE_RE.match(sig) or CONTEXT_RE.match(sig)
+                                                    or IGNORADO_RE.match(sig) or sig.startswith(ANTES))
+                    and (i + 2 >= fin or lineas[i + 2] != "    {")):
+                propias.append(sig)
+                i += 1
+            res.append(Pieza(file, sueltos, propias, contexto, get_field("en = " + marca.group(1), "en"), None,
+                             True, frozenset()))
+            sueltos, contexto = [], None
+        elif linea.strip():
+            sueltos.append(linea)
+        i += 1
+    return res
+
+
+def _norma(en):
+    """El texto con cada hueco (pista, captura o %s) reducido a <>."""
+    return HUECO_RE.sub("<>", en)
+
+
+def sobre_corpus(nuevo, viejo, base):
+    """La extracción nueva (ya cribada) con lo traducido del corpus viejo.
+
+    Cada par nuevo toma, por este orden, el par viejo con su mismo `en`, el
+    que trae el mismo código del extractor (una pista ya convertida en patrón)
+    o el patrón cuyo texto solo difiere en los huecos (cambió el código de la
+    pista, no el texto). Lo que queda pendiente y se parece a un par viejo de
+    su fichero o contexto lleva delante `// antes:` con ese par, que sale del
+    corpus. Los pares viejos sin pareja se conservan al final de su fichero:
+    Legends 20 genera en ejecución nombres que ya no están como literal.
+    Fuera quedan los que ahora traduce el base, los pendientes y los marcados
+    que la fuente ya no tiene. Devuelve el texto y un Counter con las cuentas.
+    """
+    viejas = piezas(viejo)
+    cuenta = Counter()
+    usadas = set()  # índices de piezas ya repartidas
+    por_en, por_codigo, por_norma = {}, {}, {}
+    for k, p in enumerate(viejas):
+        if p.en is None:
+            continue
+        por_en.setdefault(p.en, k)
+        if not p.marca:
+            for c in p.internos:
+                por_codigo.setdefault(c, []).append(k)
+            por_norma.setdefault(_norma(p.en), []).append(k)
+
+    nuevos = bloques(nuevo)
+    elegida = {}  # inicio del bloque nuevo -> índice de pieza
+    for b in nuevos:
+        k = por_en.get(b.en)
+        if k is not None and k not in usadas:
+            elegida[b.inicio] = k
+            usadas.add(k)
+            cuenta["marcados" if viejas[k].marca else "iguales"] += 1
+
+    def una(candidatas, b):
+        libres = [k for k in candidatas if k not in usadas]
+        mismas = [k for k in libres if _norma(viejas[k].en) == _norma(b.en)]
+        del_file = [k for k in mismas if viejas[k].file == b.file]
+        if len(libres) == 1:
+            return libres[0]
+        return (del_file or mismas or [None])[0]
+
+    for b in nuevos:
+        if b.inicio in elegida:
+            continue
+        codigo = [x for x in b.texto.split("\n")[1:-1] if x.startswith("        //")]
+        k = una(por_codigo.get(codigo[0], []), b) if codigo else None
+        if k is None and _norma(b.en) != b.en:
+            libres = [k for k in por_norma.get(_norma(b.en), []) if k not in usadas]
+            k = next((k for k in libres if viejas[k].file == b.file), libres[0] if len(libres) == 1 else None)
+        if k is not None:
+            elegida[b.inicio] = k
+            usadas.add(k)
+            cuenta["pistas"] += 1
+
+    # Una pista pendiente con el mismo texto que un patrón del corpus ya la
+    # cubre en partida; traducirla repetiría el `en` del patrón.
+    patrones = {}
+    for k, p in enumerate(viejas):
+        if not p.marca and p.es and p.en not in base and _norma(p.en) != p.en:
+            patrones.setdefault(_norma(p.en), k)
+    cubiertas, protegidas = {}, set()
+    for b in nuevos:
+        k = patrones.get(_norma(b.en)) if _norma(b.en) != b.en else None
+        if b.inicio not in elegida and k is not None:
+            cubiertas[b.inicio] = "    // en = %s  // cubierto por el patrón %s" % (literal(b.en), literal(viejas[k].en))
+            protegidas.add(k)
+            cuenta["cubiertos"] += 1
+
+    # Pendientes: ¿retocan un texto viejo largo de su fichero o contexto?
+    antes = {}
+    for b in nuevos:
+        if b.inicio in elegida or b.inicio in cubiertas:
+            continue
+        mejor, r_mejor = None, 0.6
+        if len(b.en) > 20:
+            for k, p in enumerate(viejas):
+                if (k in usadas or k in protegidas or p.marca or not p.es or len(p.en) <= 20
+                        or (p.file != b.file and (p.contexto is None or p.contexto != b.contexto))):
+                    continue
+                sm = difflib.SequenceMatcher(None, b.en, p.en, autojunk=False)
+                if sm.real_quick_ratio() < r_mejor or sm.quick_ratio() < r_mejor:
+                    continue
+                r = sm.ratio()
+                if r > r_mejor:
+                    mejor, r_mejor = k, r
+        if mejor is None:
+            cuenta["nuevos"] += 1
+        else:
+            usadas.add(mejor)
+            antes[b.inicio] = "%sen=%s es=%s" % (ANTES, literal(viejas[mejor].en), literal(viejas[mejor].es))
+            cuenta["cambiados"] += 1
+
+    def conservadas(file):
+        res = []
+        for k, p in enumerate(viejas):
+            if k in usadas or p.file != file:
+                continue
+            usadas.add(k)
+            if p.marca:
+                cuenta["marcados_fuera"] += 1
+            elif p.en in base:
+                cuenta["fuera_por_base"] += 1
+            elif not p.es:
+                cuenta["pendientes_fuera"] += 1
+            else:
+                cuenta["conservados"] += 1
+                res += p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas
+        return res
+
+    lineas = nuevo.split("\n")
+    ini, fin = lineas.index("local pairs = [") + 1, len(lineas) - 1 - lineas[::-1].index("]")
+    por_inicio = {b.inicio: b for b in nuevos}
+    salida, file, i = lineas[:ini], None, ini
+    while i < fin:
+        linea = lineas[i]
+        m = FILE_RE.match(linea)
+        if m:
+            if file is not None:
+                salida += conservadas(file)
+            file = m.group(1).strip()
+            salida.append(linea)
+        elif i in por_inicio:
+            b = por_inicio[i]
+            if i in elegida:
+                p = viejas[elegida[i]]
+                salida += p.previas + p.lineas
+            elif i in cubiertas:
+                salida.append(cubiertas[i])
+            else:
+                salida += ([antes[i]] if i in antes else []) + b.texto.split("\n")
+            i = b.fin
+        else:
+            salida.append(linea)
+        i += 1
+    if file is not None:
+        salida += conservadas(file)
+    # Ficheros que la fuente nueva ya no tiene, en el orden del corpus viejo.
+    for f in dict.fromkeys(p.file for k, p in enumerate(viejas) if k not in usadas):
+        resto = conservadas(f)
+        if resto:
+            salida += ["    // FILE: " + f] + resto
+    return "\n".join(salida + lineas[fin:]), cuenta
+
+
+def extraer(forzar, diferencia=False):
+    if diferencia and not CORPUS_LEGENDS.exists():
+        sys.exit("--diferencia necesita el corpus traducido en %s" % CORPUS_LEGENDS)
+    if CORPUS_LEGENDS.exists() and not forzar and not diferencia:
         hechos = [b for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")) if b.es]
         if hechos:
             sys.exit("%s ya tiene %d pares traducidos; re-extraer los perdería (--forzar para hacerlo igualmente)"
@@ -849,6 +1068,13 @@ def extraer(forzar):
         de_legends = {b.en: b.es for b in bloques(CORPUS_LEGENDS_FIJO.read_text(encoding="utf-8")) if b.es}
         texto, n = rellenar(texto, de_legends)
         print("prerrellenados con el corpus de Legends: %d" % n)
+    if diferencia:
+        texto, cuenta = sobre_corpus(texto, CORPUS_LEGENDS.read_bytes().decode("utf-8"), ens_base())
+        dups = duplicados(texto)
+        if dups:
+            print("\n".join(dups[:20]))
+            sys.exit("%d `en` repetidos al llevar el corpus viejo; no se escribe nada" % len(dups))
+        print("sobre el corpus viejo: %s" % ", ".join("%s %d" % kv for kv in sorted(cuenta.items())))
     resto = bloques(texto)
     escribir(CORPUS_LEGENDS, texto)
     print("pares totales: %d" % total)
@@ -863,7 +1089,7 @@ def main(argv=None):
         usar_mod(argv[1])
         argv = argv[2:]
     if argv[:1] == ["extraer"]:
-        extraer(forzar="--forzar" in argv)
+        extraer(forzar="--forzar" in argv, diferencia="--diferencia" in argv)
     elif argv[:1] == ["partir"]:
         partir()
     elif argv[:1] == ["fusionar"] and len(argv) == 2:
