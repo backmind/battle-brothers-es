@@ -26,7 +26,8 @@ Las reglas que no se pueden romper, los textos con variables y el estilo están 
 - Los términos del glosario de la cabecera se usan tal cual, sin sinónimos. Si un término aparece como `(pendiente)`, deja una duda.
 - En textos de interfaz (botones, nombres, etiquetas), longitud parecida a la del inglés: el hueco es el mismo.
 - Respeta el registro del personaje que habla. La voz del corpus es americana (tuteo y "ustedes", nunca "vosotros") y se conserva la crudeza del original sin rebajarla.
-- Los nombres de pila y los topónimos inventados (Ottmar, Wiesendorf, Urug Wargash) se dejan como están. Lo que tiene significado transparente en inglés se traduce: epítetos ("the Pious", "el Piadoso"), lugares descriptivos ("Dark Vault", "Cripta oscura"), nombres de objetos ("Warblade", "Cuchilla de guerra").
+- Los nombres de pila y los topónimos opacos (Ottmar, Kravlund, Urug Wargash) se dejan como están, igual que los de Warhammer que trae Legends (Altdorf, Drakenhof). Lo que tiene significado transparente en inglés se traduce: epítetos ("the Pious", "el Piadoso"), lugares descriptivos ("Dark Vault", "Cripta oscura"), nombres de objetos ("Warblade", "Cuchilla de guerra"). Los topónimos alemanes con sentido también, como los pueblos del base (Finsterwalde, «Bosque Tenebroso»; Rot Keep, «Torreón Rojo»); el criterio completo está en `es_pack/corpus/VACIOS.md`.
+- Ortografía académica vigente y comillas «», con “” dentro de una cita y ‘’ en un tercer nivel; nunca comillas rectas para citar, aunque el inglés las use. Detalle en «Estilo» de CONTRIBUTING.
 
 ## Vocabulario de mecánica
 

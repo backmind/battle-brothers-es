@@ -89,7 +89,7 @@ Hay además líneas sueltas con la forma `// en = "..."`, sin bloque. Marcan cad
 
 **Las llaves y las barras de variante también.** Los textos con `{una cosa | otra cosa}` dejan que el juego elija entre alternativas. El `es` tiene que tener el mismo número de llaves y de barras que el `en`, y **cada barra va con un espacio a cada lado**, como en el inglés: el juego solo parte las variantes por ` | `, y sin el espacio enseña las alternativas enteras con las barras a la vista.
 
-**Las secuencias `\x7b`, `\x7d` y `\x22`** son llaves y comillas codificadas. Déjalas como están; el build las convierte al empaquetar.
+**Las secuencias `\x7b`, `\x7d` y `\x22`** son llaves y comillas codificadas. Déjalas como están; el build las convierte al empaquetar. La excepción es una `\x22` del `es` que abre o cierra una cita: esa va con «», como cuenta «Estilo».
 
 ## Los textos con variables
 
@@ -114,6 +114,15 @@ El texto va en **español neutro**. En la práctica:
 - Tuteo para el singular y "ustedes" para el plural. Nada de "vosotros" ni de voseo.
 - Sin léxico marcado regionalmente.
 - Un término, una traducción. Si dudas de cómo se llama algo, busca en el archivo cómo está traducido en otros sitios y sigue ese criterio.
+
+La norma es la ortografía académica vigente: la *Ortografía de la lengua española* de 2010 y lo que la RAE haya actualizado después. En las comillas, en concreto:
+
+- Las citas, los nombres que se mencionan y las palabras dichas con ironía van entre comillas angulares: Dijo «hoy no», la habilidad «Muro de escudos», su «Dorado».
+- Dentro de una cita en «», las inglesas “”; y en un tercer nivel, las simples ‘’: «Me dijo: “Grita ‘¡fuego!’ y corre”».
+- Nunca comillas rectas (`'...'` o `\x22...\x22`) para citar en el `es`, aunque el inglés las use. El apóstrofo que forma parte de un nombre o de una palabra (Barad' Dur, pa') no es una comilla y se queda.
+- El punto va detrás de la comilla de cierre: «Hoy no».
+
+`checks.py` avisa de las citas con comillas rectas (COMILLAS).
 
 Hay dos excepciones deliberadas que no hay que "corregir": el habla propia de algunos personajes, y unos usos de "usted" que caracterizan a alguien concreto frente al capitán.
 

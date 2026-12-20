@@ -231,6 +231,23 @@ def test_checks_no_avisa_de_puntuacion_correcta():
     assert revisar(datos)["PUNTUACION"] == []
 
 
+def test_checks_avisa_de_cita_con_comillas_rectas():
+    from checks import revisar
+    datos = [("He said 'no'", "Dijo 'no' y se fue"),
+             ('Read "this"', 'Lee "esto".'),
+             ("%SPEECH_ON%'Me'", "%SPEECH_ON%'Yo' no voy")]
+    assert len(revisar(datos)["COMILLAS"]) == 3
+
+
+def test_checks_no_avisa_de_apostrofos_ni_de_comillas_espanolas():
+    from checks import revisar
+    datos = [("He said 'no'", "Dijo «no», y luego “sí”"),
+             ("Barad' Dur", "Barad' Dur"),
+             ("Off to town", "¿Van pa' %settlement%? No se molesten, 'tá bien"),
+             ("<pre>Ruthless<mid>; font-size: 16px;'>Now", "<pre>Despiadado<mid>; font-size: 16px;'>Actual")]
+    assert revisar(datos)["COMILLAS"] == []
+
+
 def test_checks_participio_con_token_de_genero_no_es_vosotros():
     from checks import revisar
     datos = [("Plant the banner", "Plantar el estandarte"),

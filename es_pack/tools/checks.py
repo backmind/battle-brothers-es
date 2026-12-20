@@ -133,6 +133,13 @@ no vuelva a pasar inadvertida:
              llaves y no lo que cada rama abre y cierra. Se evalúan todas las
              ramas, con anidamiento, y el orden dentro de cada una. El
              recuento tiene que ser 0.
+  COMILLAS   cita entre comillas rectas, simples o dobles. La norma del pack
+             (CONTRIBUTING, «Estilo») es «» y, dentro de una cita, “” y luego
+             ‘’. Se busca la pareja completa, una comilla que abre tras un
+             espacio o un signo de apertura y otra igual que cierra antes de
+             un espacio o una puntuación, así que el apóstrofo de un nombre
+             (Barad' Dur) o de una elisión (pa') no cuenta. El recuento tiene
+             que ser 0.
 
 Salida: recuento por chequeo y unos pocos ejemplos. Código de salida siempre 0.
 """
@@ -149,6 +156,7 @@ from build_dist import CORPUS, get_field, load_blocks  # noqa: E402
 EJEMPLOS = 4
 
 IMG_RE = re.compile(r"\[img\]([^\[]+)\[/img\]")
+CITA_RECTA_RE = re.compile(r"""(?:^|(?<=[\s(¡¿{|]))(['"])[^\s'"][^'"\n]{0,400}?(?<=\S)\1(?=$|[\s.,;:!?)}|…])""")
 # Los %token% los sustituye el juego en marcha y tienen que coincidir
 # literalmente con los del ingles. Si el espaniol pierde uno, esa parte del
 # texto se queda sin rellenar; si lo deforma, el jugador ve el marcador crudo.
@@ -692,6 +700,13 @@ def revisar(datos, corpus=CORPUS):
                 avisos["DUP_ES"].append("%r comparte es con %r" % (listado[0][:40], otro[:40]))
                 break
 
+    # COMILLAS: los marcadores fuera, para que %SPEECH_ON% o [/img] pegados a
+    # la comilla cuenten como un borde y el interior de <...> no se mire.
+    for en, es in datos:
+        m = CITA_RECTA_RE.search(sin_marcadores(es))
+        if m:
+            avisos["COMILLAS"].append("%s en: %s" % (m.group(0)[:30], es[:50]))
+
     # PUNTUACION
     for en, es in datos:
         if es.count("?") > es.count("¿") or es.count("!") > es.count("¡"):
@@ -792,7 +807,8 @@ def main(argv=None):
     print("pares con traduccion revisados: %d" % len(datos))
     total = 0
     for nombre in ("IMG", "VARIANTES", "TOKENS", "RECORTE", "DUP_ES", "DUP_VECINO",
-                   "PUNTUACION", "TILDES", "REGISTRO", "CONTROL", "ANCHO", "ETIQUETAS"):
+                   "PUNTUACION", "TILDES", "REGISTRO", "CONTROL", "ANCHO", "ETIQUETAS",
+                   "COMILLAS"):
         items = avisos.get(nombre, [])
         total += len(items)
         print("\n%-11s %d" % (nombre, len(items)))
