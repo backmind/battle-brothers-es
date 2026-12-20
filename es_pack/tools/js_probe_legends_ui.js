@@ -149,8 +149,12 @@ const dialogo = () =>
 const contexto = {
 	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
 	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
-	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } }
+	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } },
+	// La pantalla del menú, que Legends no trae en JS: setLMOTD guarda lo que recibe.
+	MainMenuScreen: function () {}
 };
+contexto.MainMenuScreen.prototype.setMOTD = function (_d) { this.motd = _d; };
+contexto.MainMenuScreen.prototype.setLMOTD = function (_d) { this.lmotd = _d; };
 contexto.window = contexto;
 vm.createContext(contexto);
 const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { filename: _f });
@@ -246,6 +250,17 @@ console.log('=== campamento: configuración de la recolección ===');
 	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
 	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
 	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
+}
+
+console.log('=== menú: aviso de DLC que faltan ===');
+{
+	// El texto que monta mod_legends/hooks/ui/screens/menu/main_menu_screen.nut
+	// en la 20 (sin DLC) y en la 19.
+	const m = new contexto.MainMenuScreen();
+	m.setLMOTD("You are missing critical files!\nLegends extensively uses features and assets from all official DLCs. We would not be able to offer this mod's experience without all the awesome work from Overhype.\nMissing 'Beasts and Exploration' DLC\nMissing 'Warriors of the North' DLC\nMissing 'Blazing Deserts' DLC");
+	comprueba('Legends 20', m.lmotd, "¡Te faltan archivos esenciales!\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.\nFalta el DLC 'Beasts and Exploration'\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
+	m.setLMOTD("You are missing critical files!\nMissing 'Warriors of the North' DLC'\nMissing 'Blazing Deserts' DLC'");
+	comprueba('Legends 19', m.lmotd, "¡Te faltan archivos esenciales!\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
 }
 
 console.log('FALLOS: ' + fallos);

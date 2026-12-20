@@ -144,13 +144,20 @@
 	// El aviso de DLC que faltan (setLMOTD) lo monta Squirrel concatenando trozos,
 	// así que llega como una sola cadena que Rosetta no reconoce: se traduce por
 	// trozos. Los apóstrofos sobrantes son los que escribe Legends.
+	// Las claves de Legends 19 van antes que las de la 20: «...North' DLC» (20)
+	// es el principio de «...North' DLC'» (19), y aplicada antes dejaría suelto
+	// el apóstrofo de la 19.
 	var lmotd = {
 		'You are missing critical files!': '¡Te faltan archivos esenciales!',
 		'\nLegends extensively uses features and assets from all official DLC. We would not be able to offer this mod experience without all the awesome work from Overhype.':
 			'\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.',
+		'\nLegends extensively uses features and assets from all official DLCs. We would not be able to offer this mod\'s experience without all the awesome work from Overhype.':
+			'\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.',
 		'\nMissing \'Beasts and Exploration\' DLC': '\nFalta el DLC \'Beasts and Exploration\'',
 		'\nMissing \'Warriors of the North\' DLC\'': '\nFalta el DLC \'Warriors of the North\'',
-		'\nMissing \'Blazing Deserts\' DLC\'': '\nFalta el DLC \'Blazing Deserts\''
+		'\nMissing \'Blazing Deserts\' DLC\'': '\nFalta el DLC \'Blazing Deserts\'',
+		'\nMissing \'Warriors of the North\' DLC': '\nFalta el DLC \'Warriors of the North\'',
+		'\nMissing \'Blazing Deserts\' DLC': '\nFalta el DLC \'Blazing Deserts\''
 	};
 	var traduceLMOTD = function (_texto)
 	{
