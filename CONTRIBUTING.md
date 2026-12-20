@@ -122,7 +122,12 @@ La norma es la ortografía académica vigente: la *Ortografía de la lengua espa
 - Nunca comillas rectas (`'...'` o `\x22...\x22`) para citar en el `es`, aunque el inglés las use. El apóstrofo que forma parte de un nombre o de una palabra (Barad' Dur, pa') no es una comilla y se queda.
 - El punto va detrás de la comilla de cierre: «Hoy no».
 
-`checks.py` avisa de las citas con comillas rectas (COMILLAS).
+Y fuera de las comillas:
+
+- Los monosílabos ortográficos no llevan tilde: rio, crio, guion, truhan.
+- El prefijo va unido a una base de una sola palabra y separado de una de varias, nunca con guion: exmendigo, antiguerra, minihombres; ex cazador furtivo, ex prisionero de guerra.
+
+`checks.py` avisa de las citas con comillas rectas (COMILLAS) y de lo demás de esta lista (ORTOGRAFIA).
 
 Hay dos excepciones deliberadas que no hay que "corregir": el habla propia de algunos personajes, y unos usos de "usted" que caracterizan a alguien concreto frente al capitán.
 

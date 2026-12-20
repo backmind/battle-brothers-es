@@ -140,6 +140,13 @@ no vuelva a pasar inadvertida:
              un espacio o una puntuación, así que el apóstrofo de un nombre
              (Barad' Dur) o de una elisión (pa') no cuenta. El recuento tiene
              que ser 0.
+  ORTOGRAFIA lo que la ortografía académica de 2010 escribe de otra manera:
+             monosílabos con tilde («rió», «crió», «guión», «truhán»); prefijo
+             con guion («ex-asesino») o separado de una base de una sola
+             palabra («ex mendigo» seguido de puntuación o de una palabra
+             gramatical; «ex prisionero de guerra» es correcto y no salta); y
+             el punto delante de la comilla de cierre, que va detrás («…».).
+             El recuento tiene que ser 0.
 
 Salida: recuento por chequeo y unos pocos ejemplos. Código de salida siempre 0.
 """
@@ -157,6 +164,16 @@ EJEMPLOS = 4
 
 IMG_RE = re.compile(r"\[img\]([^\[]+)\[/img\]")
 CITA_RECTA_RE = re.compile(r"""(?:^|(?<=[\s(¡¿{|]))(['"])[^\s'"][^'"\n]{0,400}?(?<=\S)\1(?=$|[\s.,;:!?)}|…])""")
+# ORTOGRAFIA: ver la cabecera. \b ya entiende las vocales con tilde en str.
+MONOSILABO_TILDE_RE = re.compile(
+    r"\b(?:rió|crió|frió|lió|guió|fió|pió|guión|truhán|huí|fié|lié|rié|crié|guié)\b", re.I)
+PREFIJO_GUION_RE = re.compile(
+    r"\b(?:ex|anti|pre|post|mini|super|vice|semi|sub|ultra|archi|hiper|mega|pseudo|seudo)-"
+    r"[a-záéíóúüñ]", re.I)
+EX_SUELTO_RE = re.compile(
+    r"\bex [a-záéíóúüñ]+(?=$|[\s]*[,.;:!?»)]|\s+(?:y|e|o|u|que|se|le|les|lo|la|como|en|a|al|"
+    r"con|por|no|ni|sin|es|era|fue)\b)", re.I)
+PUNTO_COMILLA_RE = re.compile(r"(?<![.…])\.[»”’]")
 # Los %token% los sustituye el juego en marcha y tienen que coincidir
 # literalmente con los del ingles. Si el espaniol pierde uno, esa parte del
 # texto se queda sin rellenar; si lo deforma, el jugador ve el marcador crudo.
@@ -288,7 +305,9 @@ PROTEGIDAS = {"asesino", "disparo", "perdida", "perdidas", "ultimo", "publico",
               "sabia", "sabias", "continua", "continuas",
               # "canon" es palabra, y ademas sostiene un chiste: el ladron pide
               # que su ejecucion "no sea canon", que es 'cañón' escrito con una-
-              "canon"}
+              "canon",
+              # pretéritos de reír y criar, sin tilde desde 2010; no son «río»
+              "rio", "crio"}
 
 # La subordinada delata al subjuntivo. "dondequiera que los encontraran" es
 # correcto sin tilde; "los encontraran maniana" seria futuro y la llevaria. Sin
@@ -707,6 +726,17 @@ def revisar(datos, corpus=CORPUS):
         if m:
             avisos["COMILLAS"].append("%s en: %s" % (m.group(0)[:30], es[:50]))
 
+    # ORTOGRAFIA
+    for en, es in datos:
+        limpio = sin_marcadores(es)
+        for rx in (MONOSILABO_TILDE_RE, PREFIJO_GUION_RE, EX_SUELTO_RE, PUNTO_COMILLA_RE):
+            m = rx.search(limpio)
+            if m:
+                i = m.start()
+                avisos["ORTOGRAFIA"].append("%r en: ...%s..."
+                                            % (m.group(0), limpio[max(0, i - 30):i + 20]))
+                break
+
     # PUNTUACION
     for en, es in datos:
         if es.count("?") > es.count("¿") or es.count("!") > es.count("¡"):
@@ -808,7 +838,7 @@ def main(argv=None):
     total = 0
     for nombre in ("IMG", "VARIANTES", "TOKENS", "RECORTE", "DUP_ES", "DUP_VECINO",
                    "PUNTUACION", "TILDES", "REGISTRO", "CONTROL", "ANCHO", "ETIQUETAS",
-                   "COMILLAS"):
+                   "COMILLAS", "ORTOGRAFIA"):
         items = avisos.get(nombre, [])
         total += len(items)
         print("\n%-11s %d" % (nombre, len(items)))

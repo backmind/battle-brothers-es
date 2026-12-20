@@ -248,6 +248,26 @@ def test_checks_no_avisa_de_apostrofos_ni_de_comillas_espanolas():
     assert revisar(datos)["COMILLAS"] == []
 
 
+def test_checks_avisa_de_ortografia_anterior_a_2010():
+    from checks import revisar
+    datos = [("He laughed", "Se rió de él"),
+             ("The ex-hunter", "El ex-cazador"),
+             ("The former beggar left", "El ex mendigo se fue"),
+             ("'Go.'", "«Vete.»")]
+    assert len(revisar(datos)["ORTOGRAFIA"]) == 4
+
+
+def test_checks_no_avisa_de_la_ortografia_vigente():
+    from checks import revisar
+    datos = [("He laughed by the river", "Se rio junto al río"),
+             ("A former prisoner of war", "Un ex prisionero de guerra y un exmendigo"),
+             ("'Go...'", "«Vete...» y «ya»."),
+             ("Extra pay", "Un extra por eso")]
+    avisos = revisar(datos)
+    assert avisos["ORTOGRAFIA"] == []
+    assert avisos["TILDES"] == []
+
+
 def test_checks_participio_con_token_de_genero_no_es_vosotros():
     from checks import revisar
     datos = [("Plant the banner", "Plantar el estandarte"),
