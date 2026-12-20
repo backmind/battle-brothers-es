@@ -438,13 +438,14 @@ def partir():
 # Tokens de pronombre inglés de Legends (z_legends_language.nut): "%their%"
 # es "su" sin token, así que el español puede omitirlos.
 PRONOMBRE_EN_RE = re.compile(
-    r"^%(?:they|them|their|theirs|themselves|person|people|swordsman|noble|sibling|sib|child|offspring)"
-    r"(_\w+)?%$", re.I)
+    r"^%(?:they|them|their|theirs|themselves|person|people|swordsman|noble|sibling|sib|child|offspring"
+    r"|partner|viscount)(_\w+)?%$", re.I)
 # Claves castellanas que el pack añade a PronounTable (neutro = masculino):
 # o/a, él/ella, lo/la, un/una, hombre/mujer, el/la (art), del/de la, al/a la,
-# ese/esa. Sin "%El%": Legends pone la
-# mayúscula byte a byte y no sabe con la "é".
-TOKEN_ES_RE = re.compile(r"^%(?:o|el|lo|Lo|un|Un|hombre|Hombre|art|Art|del|Del|al|Al|ese|Ese)(_\w+)?%$")
+# ese/esa, y para Legends 20 pareja (esposa/esposo) y vizconde/vizcondesa.
+# Sin "%El%": Legends pone la mayúscula byte a byte y no sabe con la "é".
+TOKEN_ES_RE = re.compile(r"^%(?:o|el|lo|Lo|un|Un|hombre|Hombre|art|Art|del|Del|al|Al|ese|Ese"
+                         r"|pareja|Pareja|vizconde|Vizconde)(_\w+)?%$")
 
 
 def token_es_valido(token, en_tokens):

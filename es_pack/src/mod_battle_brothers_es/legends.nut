@@ -41,9 +41,14 @@ foreach (clave, formas in {
     del = ["del", "del", "de la"]
     al = ["al", "al", "a la"]
     ese = ["ese", "ese", "esa"]
+    // Legends 20: %partner% es la pareja del personaje (el hombre tiene esposa)
+    // y %viscount%, el título. En Legends 19 sobran, pero no estorban.
+    pareja = ["pareja", "esposa", "esposo"]
+    vizconde = ["vizconde", "vizconde", "vizcondesa"]
 }) L.PronounTable[clave] <- formas;
 L.Pronouns.extend(["o", "el", "lo", "Lo", "un", "Un", "hombre", "Hombre",
-                   "art", "Art", "del", "Del", "al", "Al", "ese", "Ese"]);
+                   "art", "Art", "del", "Del", "al", "Al", "ese", "Ese",
+                   "pareja", "Pareja", "vizconde", "Vizconde"]);
 
 // Títulos tras el nombre («el Valiente»): el corpus los traduce en masculino y
 // aquí pasan a femenino si el personaje es mujer, con la tabla que build_dist

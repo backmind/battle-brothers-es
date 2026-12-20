@@ -846,6 +846,20 @@ def test_rechaza_token_de_genero_sin_pronombre_en_el_ingles(entorno):
     assert lotes.problemas_formales("%name% attacks.", "%name% ataca, furios%o%.", "") != []
 
 
+def test_pareja_y_vizconde_sustituyen_a_partner_y_viscount():
+    def problemas(en, es):
+        par = "    {\n        en = %s\n        es = %s\n    }" % (lotes.literal(en), lotes.literal(es))
+        return lotes.problemas_formales(en, es, par)
+
+    # Legends 20: "%their% %partner% died" es "su %pareja% murió".
+    assert problemas("%their% %partner% died.", "su %pareja% murió.") == []
+    assert problemas("A %viscount% of the realm.", "%Un% %vizconde% del reino.") == []
+    assert problemas("%their_bro% %partner_bro% left.", "%Pareja_bro% se fue.") == []
+    # Con el sufijo de otro personaje, o sin pronombre en el inglés, no.
+    assert problemas("%their_bro% %partner_bro% left.", "%pareja% se fue.") == ["sobran tokens ['%pareja%']"]
+    assert problemas("%name% left.", "%name% dejó a su %pareja%.") == ["sobran tokens ['%pareja%']"]
+
+
 def test_acepta_tokens_de_articulo(entorno):
     corpus, editar = entorno
     editar(_swing("%name% lanza un tajo a %art% enemigo, %ese% furios%o%, con {un hacha de mano | un hacha}."))

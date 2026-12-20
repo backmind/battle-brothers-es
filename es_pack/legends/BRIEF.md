@@ -86,6 +86,10 @@ Omite los tokens ingleses que en castellano no hacen falta ("%their% sword" es "
 | `%del%`, `%Del%` | del | de la | `las manos %del% erudit%o%` |
 | `%al%`, `%Al%` | al | a la | `mira %al% erudit%o%` |
 | `%ese%`, `%Ese%` | ese | esa | `%ese% %hombre%` |
+| `%pareja%`, `%Pareja%` | esposa | esposo | «%their% %partner% died»: `su %pareja% murió` |
+| `%vizconde%`, `%Vizconde%` | vizconde | vizcondesa | «A %viscount% of the realm»: `%Un% %vizconde% del reino` |
+
+`%pareja%` es la pareja del personaje, así que va al revés que los demás: el hombre tiene esposa. Sin género, el juego pone «pareja». Sustituyen a `%partner%` y `%viscount%` del inglés.
 
 Solo valen si el inglés del par lleva un token de pronombre del mismo personaje: si el inglés usa `%their_bro%`, el castellano usa `%o_bro%`; si usa `%their%`, `%o%`. No hay `%El%`: el juego no sabe poner en mayúscula la «é», y en castellano el sujeto casi siempre se omite. La fusión rechaza cualquier otro token que no esté en el inglés.
 

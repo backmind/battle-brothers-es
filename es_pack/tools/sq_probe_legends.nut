@@ -52,6 +52,14 @@ local esperado = {
     Del = ["Del", "Del", "De la"], al = ["al", "al", "a la"], Al = ["Al", "Al", "A la"],
     ese = ["ese", "ese", "esa"], Ese = ["Ese", "Ese", "Esa"], they = ["they", "he", "she"]
 };
+// Legends 20 trae %partner% (la pareja del personaje: el hombre tiene esposa) y
+// %viscount%; el pack añade sus equivalentes castellanos.
+if ("partner" in ::Const.LegendMod.PronounTable) {
+    esperado.pareja <- ["pareja", "esposa", "esposo"];
+    esperado.Pareja <- ["Pareja", "Esposa", "Esposo"];
+    esperado.vizconde <- ["vizconde", "vizconde", "vizcondesa"];
+    esperado.Vizconde <- ["Vizconde", "Vizconde", "Vizcondesa"];
+}
 foreach (genero in [-1, 0, 1]) {
     local vars = [];
     ::Const.LegendMod.extendVarsWithPronouns(vars, genero, "bro");
