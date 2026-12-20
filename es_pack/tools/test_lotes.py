@@ -274,6 +274,115 @@ def test_sobre_corpus_la_pista_antes_no_se_lleva_el_par_viejo():
     assert cuenta["cambiados"] == 2 and cuenta["conservados"] == 2
 
 
+def _fuente_con_scripts(raiz):
+    """Fuente de Legends mínima: un script por cada caso de nombre de def."""
+    ficheros = {
+        "mod_legends/scripts/skills/actives/legend_full_draw_skill.nut":
+            "this.m.x = ::Legends.Actives.onCreate(this, ::Legends.Active.LegendFullDraw);\n",
+        "mod_legends/scripts/skills/perks/perk_legend_hold_the_line.nut":
+            "::Legends.Perks.onCreate(this, ::Legends.Perk.LegendHoldTheLine);\n",
+        "mod_legends/scripts/skills/actives/legend_hold_the_line_skill.nut":
+            "::Legends.Actives.onCreate(this, ::Legends.Active.LegendHoldTheLine);\n",
+        "mod_legends/scripts/skills/effects/legend_named_block_effect.nut":
+            "::Legends.Effects.onCreate(this, ::Legends.Effect.LegendNamedBlock);\nthis.m.IsHidden = true;\n",
+        "scripts/skills/backgrounds/legend_muladi_background.nut":
+            "::Legends.Backgrounds.onCreate(this, ::Legends.Background.LegendMuladi);\nthis.m.Name = \"Muladí\";\n",
+        "mod_legends/hooks/skills/traits/teamplayer_trait.nut": "// sin onCreate\n",
+        "mod_legends/hooks/skills/backgrounds/crucified_background.nut":
+            "::Legends.Backgrounds.onCreate(this, ::Legends.Background.Crucified);\n",
+        "mod_legends/scripts/skills/professions/profession_legend_tailoring.nut":
+            "::Legends.Professions.onCreate(this, ::Legends.Profession.LegendTailoring);\n",
+    }
+    for ruta, texto in ficheros.items():
+        (raiz / ruta).parent.mkdir(parents=True, exist_ok=True)
+        (raiz / ruta).write_bytes(texto.encode("utf-8"))
+
+
+DEFS = [
+    ("actives_defs.nut", "LegendFullDraw", "Full Draw", "scripts/skills/actives/legend_full_draw_skill"),
+    ("actives_defs.nut", "Adrenaline", "Adrenaline", "scripts/skills/actives/adrenaline_skill"),
+    ("actives_defs.nut", "LegendHoldTheLine", "Hold the Line", "scripts/skills/actives/legend_hold_the_line_skill"),
+    ("effects_defs.nut", "LegendNamedBlock", "Named Block", "scripts/skills/effects/legend_named_block_effect"),
+    ("perks_defs.nut", "LegendHoldTheLine", "Hold the Line", "scripts/skills/perks/perk_legend_hold_the_line"),
+    ("perks_defs.nut", "Captain", "::Const.Strings.PerkName.Captain", "scripts/skills/perks/perk_captain"),
+    ("backgrounds_defs.nut", "LegendMuladi", "Muladi", "scripts/skills/backgrounds/legend_muladi_background"),
+    ("backgrounds_defs.nut", "Crucified", "Crucified", "scripts/skills/backgrounds/crucified_background"),
+    ("professions_defs.nut", "LegendTailoring", "Tailoring", "scripts/skills/professions/profession_legend_tailoring"),
+    ("trait_defs.nut", "Teamplayer", "Teamplayer", "scripts/skills/traits/teamplayer_trait"),
+    ("trait_defs.nut", "Spartan", "Spartan", "scripts/skills/traits/spartan_trait"),
+]
+
+
+def test_nombres_lleva_al_corpus_los_nombres_de_los_defs_sin_par(tmp_path, monkeypatch):
+    fuente = tmp_path / "fuente"
+    _fuente_con_scripts(fuente)
+    base = tmp_path / "base_es.nut"
+    base.write_bytes((CABECERA % "1.5" + '''    {
+        en = "Adrenaline"
+        es = "Adrenalina"
+    }
+''' + COLA).encode("utf-8"))
+    corpus = tmp_path / "mod_legends_es.nut"
+    corpus.write_bytes((CABECERA % "20.0.9" + '''    // FILE: scripts\\a.nut
+    {
+        en = "Hold the line"
+        es = "Mantener la línea"
+    }
+    {
+        en = "tailoring"
+        es = "sastrería"
+    }
+    // en = "Spartan"  // ya marcado
+''' + COLA).encode("utf-8"))
+    monkeypatch.setattr(lotes, "CORPUS", base)
+    monkeypatch.setattr(lotes, "CORPUS_LEGENDS", corpus)
+    monkeypatch.setattr(lotes, "FUENTE", fuente)
+    monkeypatch.setattr(lotes, "defs_legends", lambda _fuente: DEFS)
+    cuenta = lotes.nombres()
+    texto = corpus.read_text(encoding="utf-8")
+    b = {x.en: x for x in bloques(texto)}
+    # Sale en partida y no tiene par: pendiente, con su fichero de defs.
+    assert b["Full Draw"].es == "" and b["Full Draw"].file == "mod_legends\\!!config\\actives_defs.nut"
+    assert b["Full Draw"].contexto == "actives_defs.LegendFullDraw.Name"
+    # Solo cambia la grafía de un par traducido: toma su traducción, una vez
+    # aunque lo generen dos defs.
+    assert b["Hold the Line"].es == "Mantener la línea"
+    # La grafía cambia en la inicial: no vale la traducción de en medio de frase.
+    assert b["Tailoring"].es == ""
+    # Lo pone un enganche de Legends con onCreate sobre un script del juego base.
+    assert b["Crucified"].es == ""
+    # No sale en partida: marcado con su motivo.
+    assert '    // en = "Named Block"  // oculto (m.IsHidden)\n' in texto
+    assert '    // en = "Muladi"  // el script pone su propio m.Name\n' in texto
+    assert '    // en = "Teamplayer"  // el nombre lo pone el script del juego base\n' in texto
+    # Ya en un corpus (par, marcado o en el base) o texto de ::Const.Strings: fuera.
+    for en in ("Adrenaline", "Spartan", "::Const.Strings.PerkName.Captain"):
+        assert texto.count(en) <= 1 and en not in b
+    assert duplicados(texto) == [] and texto.endswith(COLA)
+    assert cuenta == {"pendientes": 3, "con la traducción de otra grafía": 1, "marcados": 3}
+    # Otra vez: no añade nada.
+    assert lotes.nombres() == {}
+    assert corpus.read_text(encoding="utf-8") == texto
+
+
+def test_la_sonda_de_defs_lee_los_nombres_reales_de_legends():
+    from check_syntax import localiza_interprete
+
+    if localiza_interprete() is None:
+        pytest.skip("sin intérprete Squirrel disponible")
+    if not (lotes.FUENTE / "mod_legends" / "!!config" / "!defs_helpers.nut").is_file():
+        pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    defs = lotes.defs_legends(lotes.FUENTE)
+    nombres = {(f, c): n for f, c, n, _ in defs}
+    assert len(defs) > 1000
+    # convertToDisplayName: palabras menores en minúscula salvo la primera.
+    assert nombres[("actives_defs.nut", "LegendHoldTheLine")] == "Hold the Line"
+    # Las runas no siguen la regla general.
+    assert nombres[("effects_defs.nut", "LegendRswPoison")] == "Rune Sigil: Poison"
+    # Los trasfondos y oficios van sangrados con espacios, no con tabuladores.
+    assert nombres[("professions_defs.nut", "LegendAlcoholPreparation")] == "Alcohol Preparation"
+
+
 def test_fusionar_quita_la_pista_antes(tmp_path, monkeypatch):
     texto, _ = lotes.sobre_corpus(NUEVO, VIEJO, set())
     corpus = tmp_path / "mod_legends_es.nut"

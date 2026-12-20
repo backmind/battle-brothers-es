@@ -16,8 +16,13 @@ corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
             ya tiene traducciones.
   extraer --diferencia  igual, sobre el corpus ya traducido de la versión
             anterior (sobre_corpus): conserva lo traducido, pone `// antes:`
-            con el par viejo delante de cada texto retocado y deja pendiente
-            solo lo nuevo. Para subir de versión del mod.
+            con el par viejo delante de cada texto retocado (el par viejo
+            sigue detrás) y deja pendiente solo lo nuevo. Para subir de
+            versión del mod; después, nombres.
+  nombres           Legends 20: lleva al corpus los nombres que monta al cargar
+            desde la constante de cada def (habilidades, efectos, ventajas,
+            trasfondos, oficios y rasgos) y que no están en ningún corpus;
+            los lee de los defs reales con sq.exe (sq_defs_legends.nut).
   glosario-base     términos de base_es.nut -> es_pack/legends/glosario_base.tsv
   terminos          términos de Legends sin traducir -> glosario_legends.tsv
   aplicar-glosario  rellena en el corpus los pares que son un término traducido
@@ -1016,6 +1021,103 @@ def sobre_corpus(nuevo, viejo, base):
     return "\n".join(salida + lineas[fin:]), cuenta
 
 
+SONDA_DEFS = REPO / "es_pack" / "tools" / "sq_defs_legends.nut"
+DE_CONST_STRINGS = "::Const.Strings."
+
+
+def defs_legends(fuente):
+    """(fichero, constante, nombre, script) de cada def de Legends 20, con los
+    defs reales cargados en sq.exe: los nombres que Legends monta al cargar no
+    están como literal y el extractor no los ve."""
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        sys.exit("nombres necesita un intérprete Squirrel (SQ_BIN)")
+    r = subprocess.run([str(sq), str(SONDA_DEFS)], capture_output=True,
+                       env={**os.environ, "LEGENDS_DIR": str(fuente)})
+    salida = (r.stdout + r.stderr).decode("utf-8", "replace").replace("\r\n", "\n")
+    # sq.exe sale con 0 aunque el script falle: vale solo si llegó al final.
+    if "\nFIN\n" not in "\n" + salida:
+        sys.exit("la sonda de defs no llegó al final:\n" + salida[-3000:])
+    return [tuple(l.split("\t")) for l in salida.split("\n") if l.count("\t") == 3]
+
+
+def por_que_no_se_ve(fuente, script):
+    """None si el nombre del def sale en partida con ese script; si no, el motivo."""
+    propio = next((p for p in (fuente / "mod_legends" / (script + ".nut"), fuente / (script + ".nut"))
+                   if p.exists()), None)
+    if propio is None:
+        # Script del juego base: el nombre del def solo cuenta si un enganche
+        # de Legends llama a onCreate.
+        enganche = fuente / "mod_legends" / "hooks" / (script.removeprefix("scripts/") + ".nut")
+        if enganche.exists() and "onCreate(" in enganche.read_text(encoding="utf-8", errors="replace"):
+            return None
+        return "el nombre lo pone el script del juego base"
+    texto = propio.read_text(encoding="utf-8", errors="replace")
+    if "onCreate(" not in texto:
+        return "el script no toma el nombre del def"
+    if re.search(r"this\.m\.IsHidden\s*=\s*true", texto):
+        return "oculto (m.IsHidden)"
+    if re.search(r"this\.m\.Name\s*=", texto):
+        return "el script pone su propio m.Name"
+    return None
+
+
+def nombres():
+    """Lleva al corpus de Legends los nombres de sus defs que no están en
+    ningún corpus: pendientes los que salen en partida y marcados, con su
+    motivo, los que no. Si solo cambia la grafía de un par traducido («Hold
+    the Line» frente a «Hold the line»), toma su traducción. Devuelve las
+    cuentas; una segunda pasada no añade nada."""
+    defs = defs_legends(FUENTE)
+    vistos, con_es = set(), {}
+    for path in (CORPUS, CORPUS_LEGENDS):
+        texto = path.read_text(encoding="utf-8")
+        for b in bloques(texto):
+            vistos.add(b.en)
+            if b.es:
+                con_es.setdefault(b.en.casefold(), (b.en, b.es))
+        vistos |= {ast.literal_eval(m.group(1)) for m in map(IGNORADO_RE.match, texto.split("\n")) if m}
+
+    por_nombre = {}
+    for fichero, const, nombre, script in defs:
+        if nombre and not nombre.startswith(DE_CONST_STRINGS) and nombre not in vistos:
+            por_nombre.setdefault(nombre, []).append((fichero, const, script))
+    secciones, cuenta = {}, Counter()
+    for nombre, usos in por_nombre.items():
+        motivos = [por_que_no_se_ve(FUENTE, script) for _, _, script in usos]
+        if all(motivos):
+            secciones.setdefault(usos[0][0], []).append("    // en = %s  // %s" % (literal(nombre), motivos[0]))
+            cuenta["marcados"] += 1
+            continue
+        fichero, const, _ = usos[motivos.index(None)]
+        otra = con_es.get(nombre.casefold())
+        # La traducción de otra grafía vale si la inicial coincide: la de
+        # "tailoring" va en minúscula, en medio de una frase.
+        es = otra[1] if otra and otra[0][:1] == nombre[:1] else ""
+        cuenta["con la traducción de otra grafía" if es else "pendientes"] += 1
+        secciones.setdefault(fichero, []).extend([
+            "    // context: %s.%s.Name" % (fichero.removesuffix(".nut"), const),
+            "    {", "        en = %s" % literal(nombre), "        es = %s" % literal(es), "    }"])
+    if not secciones:
+        return {}
+
+    nuevas = []
+    for fichero, lineas in secciones.items():
+        nuevas += ["    // FILE: mod_legends\\!!config\\" + fichero,
+                   "    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres)."]
+        nuevas += lineas
+    lineas = CORPUS_LEGENDS.read_text(encoding="utf-8").split("\n")
+    fin = len(lineas) - 1 - lineas[::-1].index("]")
+    texto = "\n".join(lineas[:fin] + nuevas + lineas[fin:])
+    dups = duplicados(texto)
+    if dups:
+        sys.exit("%d `en` repetidos; no se escribe nada:\n%s" % (len(dups), "\n".join(dups[:20])))
+    escribir(CORPUS_LEGENDS, texto)
+    return dict(cuenta)
+
+
 def extraer(forzar, diferencia=False):
     if diferencia and not CORPUS_LEGENDS.exists():
         sys.exit("--diferencia necesita el corpus traducido en %s" % CORPUS_LEGENDS)
@@ -1097,6 +1199,10 @@ def main(argv=None):
         argv = argv[2:]
     if argv[:1] == ["extraer"]:
         extraer(forzar="--forzar" in argv, diferencia="--diferencia" in argv)
+    elif argv[:1] == ["nombres"]:
+        cuenta = nombres()
+        print("nombres de los defs: %s" % (", ".join("%s %d" % kv for kv in sorted(cuenta.items()))
+                                           or "nada que añadir"))
     elif argv[:1] == ["partir"]:
         partir()
     elif argv[:1] == ["fusionar"] and len(argv) == 2:
