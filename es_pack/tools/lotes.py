@@ -85,7 +85,9 @@ SIN_COMMIT = "<sin fijar>"
 FILE_RE = re.compile(r"^\s*// FILE: (.+)$")
 CONTEXT_RE = re.compile(r"^\s*// context: (.+)$")
 EN_LINEA_RE = re.compile(r'^\s*en = ("(?:[^"\\]|\\.)*")\s*$', re.M)
-CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_", version = "\.\.\."\}')
+# Con -r la cabecera sale del corpus de referencia (id "mod_"; "mod_..." sin
+# él, desde Rosetta 0.6.0) y la versión es la de -v.
+CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_(?:\.\.\.)?", version = "[^"]*"\}')
 # Fuera del bloque, como `// base:`: dentro, get_field leería su en= como el del par.
 ANTES = "    // antes: "
 
@@ -1139,6 +1141,27 @@ def nombres():
     return dict(cuenta)
 
 
+def extraer_carpeta(carpeta, fuente):
+    """Pasa el extractor de Rosetta por una carpeta de la fuente y devuelve el corpus.
+
+    La versión va explícita con -v, la etiqueta de fuente.toml. Sin ella, el
+    extractor toma el primer mods_registerMod de los preloads, y en Legends 20
+    es el de mod_hooks (21.1, en !!redirect.nut): una versión de otro mod, y
+    flotante, que al compararla con la «...» de la cabecera de base_es.nut
+    hacía float("...") y paraba la extracción.
+    """
+    with tempfile.TemporaryDirectory() as tmp:
+        copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
+        salida = subprocess.run(
+            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS),
+             "-v", fuente["etiqueta"]],
+            cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
+    sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
+    if salida.returncode:
+        sys.exit("el extractor terminó con código %d" % salida.returncode)
+    return salida.stdout.decode("utf-8").replace("\r\n", "\n")
+
+
 def extraer(forzar, diferencia=False):
     if diferencia and not CORPUS_LEGENDS.exists():
         sys.exit("--diferencia necesita el corpus traducido en %s" % CORPUS_LEGENDS)
@@ -1165,17 +1188,7 @@ def extraer(forzar, diferencia=False):
 
     # Se extrae desde dentro de la copia con "." para que los // FILE: queden
     # relativos (scripts\...), como en base_es.nut, y no con la ruta local.
-    textos = []
-    for carpeta in carpetas:
-        with tempfile.TemporaryDirectory() as tmp:
-            copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
-            salida = subprocess.run(
-                [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
-                cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
-        sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
-        if salida.returncode:
-            sys.exit("el extractor terminó con código %d" % salida.returncode)
-        textos.append(salida.stdout.decode("utf-8").replace("\r\n", "\n"))
+    textos = [extraer_carpeta(carpeta, fuente) for carpeta in carpetas]
     texto = unir(textos)
     del_principal = {b.en for b in bloques(textos[0])}
     for i, t in enumerate(textos[1:], start=2):

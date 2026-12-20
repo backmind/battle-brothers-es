@@ -91,6 +91,20 @@ def test_extraer_se_niega_con_traducciones(tmp_path, monkeypatch):
     assert corpus.read_bytes() == FIXTURE.encode("utf-8")
 
 
+def test_extraer_carpeta_usa_la_etiqueta_y_no_la_version_de_otro_mod(tmp_path):
+    # Legends 20 registra mod_hooks con versión flotante en su primer preload;
+    # sin -v, el extractor la tomaba por la de la fuente y paraba al compararla
+    # con la «...» de la cabecera de base_es.nut.
+    preload = tmp_path / "scripts" / "!mods_preload"
+    preload.mkdir(parents=True)
+    (preload / "!!redirect.nut").write_text(
+        '::mods_registerMod("mod_hooks", 21.1, "Modding Hooks");\n', encoding="utf-8")
+    (tmp_path / "scripts" / "zz_prueba.nut").write_text(
+        'this.m.Name = "Zorblax the Unlikely Test Sword";\n', encoding="utf-8")
+    texto = lotes.extraer_carpeta(tmp_path, {"rutas": ["scripts"], "etiqueta": "20.0.9"})
+    assert "Zorblax the Unlikely Test Sword" in texto
+
+
 CABECERA = '''if (!("Rosetta" in getroottable())) return;
 
 local rosetta = {
