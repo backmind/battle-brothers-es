@@ -208,13 +208,23 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
             if (k in r && typeof r[k] == "string" && r[k] != "") r[k] = ::Rosetta._(r[k]);
         return r;
     })
+    // Legends 20 suma las profesiones: su árbol (professionTree, copias de
+    // ProfessionDefObjects que el diálogo de desbloqueo pinta con Name y
+    // Tooltip) y las velocidades de cada tienda del campamento (CampWorkSpeeds,
+    // con el Name de ::Legends.Professions.Exp.Stations). convertProfessionsToUIData
+    // y convertProfessionToUIData no se tocan: el JS no pinta lo que devuelven.
+    local copia = function (_p, _campos) {
+        local c = clone _p;
+        foreach (k in _campos) if (k in c && typeof c[k] == "string") c[k] = ::Rosetta._(c[k]);
+        return c;
+    }
     local arbol = function (r) {
         if ("perkTree" in r && typeof r.perkTree == "array")
-            r.perkTree = r.perkTree.map(@(fila) fila.map(function (p) {
-                local c = clone p;
-                if ("Name" in c && typeof c.Name == "string") c.Name = ::Rosetta._(c.Name);
-                return c;
-            }));
+            r.perkTree = r.perkTree.map(@(fila) fila.map(@(p) copia(p, ["Name"])));
+        if ("professionTree" in r && typeof r.professionTree == "array")
+            r.professionTree = r.professionTree.map(@(fila) fila.map(@(p) copia(p, ["Name", "Tooltip"])));
+        if ("CampWorkSpeeds" in r && typeof r.CampWorkSpeeds == "array")
+            foreach (s in r.CampWorkSpeeds) if ("Name" in s && typeof s.Name == "string") s.Name = ::Rosetta._(s.Name);
         return r;
     }
     envuelveSq(o, "convertEntityToUIData", @(ficha) function (_entity, _activeEntity) { return arbol(ficha.call(this, _entity, _activeEntity)); })
@@ -268,7 +278,10 @@ local traducirTooltip = function (orig) {
     }
 }
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function (o) {
-    foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData"]) envuelveSq(o, f, traducirTooltip);
+    // onQueryUIProfessionTooltipData es de Legends 20 y Rosetta no la conoce:
+    // el título es el Name inglés de la profesión.
+    foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData", "onQueryUIProfessionTooltipData"])
+        envuelveSq(o, f, traducirTooltip);
     // En las habilidades, solo la rama de Legends para cambiar de objeto de la
     // bolsa («Switch to ...»); las demás ya llegan traducidas.
     envuelveSq(o, "onQuerySkillTooltipData", @(skill) function (_entityId, _skillId) {

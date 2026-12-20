@@ -512,10 +512,14 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
 {
     // El árbol de ventajas es compartido: el enganche tiene que devolver copias.
     local arbol = [[{ID = "perk.a", Name = "Pathfinder"}, {ID = "perk.b", Name = "Relentless"}]];
+    // Legends 20: el árbol de profesiones y las velocidades del campamento.
+    local alcohol = "\nAny camp worth its salt has an alcohol still fashioned out of whatever could be pulled together.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft alcohol while camping.\n\n• Increases the crafting speed of alcohol.\n";
+    local profesiones = [[{ID = "profession.legend_alcohol_preparation", Name = "Alcohol Preparation", Tooltip = alcohol}]];
     local o = {addStatsToUIData = function (_e, _t) { _t.moraleLabel <- "Steady"; },
         convertCampaignStorageToUIData = @(_m) {dayName = _m[0], legendsVersion = _m[1]},
-        convertEntityToUIData = @(_e, _a) {perkTree = arbol},
-        convertEntityHireInformationToUIData = @(_e) {perkTree = arbol}};
+        convertEntityToUIData = @(_e, _a) {perkTree = arbol, professionTree = profesiones,
+            CampWorkSpeeds = [{Name = "Salvaging", Speed = 100}, {Name = "Repairing", Speed = 90}]},
+        convertEntityHireInformationToUIData = @(_e) {perkTree = arbol, professionTree = profesiones}};
     enganches["ui/global/data_helper"](o);
     local t = {};
     o.addStatsToUIData(null, t);
@@ -535,15 +539,26 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
                   ::Rosetta.translate("Pathfinder") + ", " + ::Rosetta.translate("Relentless"));
     comprueba("árbol de ventajas: nombre traducido", ::Rosetta.translate("Pathfinder") != "Pathfinder", true);
     comprueba("árbol de ventajas: el original no cambia", arbol[0][0].Name, "Pathfinder");
+    foreach (fn, r in [o.convertEntityToUIData(null, null), o.convertEntityHireInformationToUIData(null)]) {
+        local donde = ["ficha", "contratación"][fn];
+        comprueba("profesión: nombre (" + donde + ")", r.professionTree[0][0].Name, "Preparación de alcohol");
+        comprueba("profesión: descripción traducida (" + donde + ")", r.professionTree[0][0].Tooltip.find("Any camp") == null
+            && r.professionTree[0][0].Tooltip == ::Rosetta._(alcohol), true);
+    }
+    comprueba("profesión: el original no cambia", profesiones[0][0].Name, "Alcohol Preparation");
+    local velocidades = o.convertEntityToUIData(null, null).CampWorkSpeeds;
+    comprueba("velocidades del campamento", velocidades[0].Name + ", " + velocidades[1].Name, "Desguace, Reparación");
     local renombre = [{id = 1, type = "title", text = "Insufficient Renown"}];
     local cambio = [{id = 1, type = "title", text = "Switch to Wooden Shield"},
         {id = 2, type = "description", text = "Quickly switch to another item from your bag"},
         {id = 3, type = "text", text = "Costs [b][color=%positive%] 4[/color][/b] AP to switch"}];
     local te = {onQueryUIElementTooltipData = @(_e, _id, _o) clone renombre, onQueryFollowerTooltipData = @(_f) clone renombre,
+        onQueryUIProfessionTooltipData = @(_e, _p) [{id = 1, type = "title", text = "Alcohol Preparation"}],
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
+    comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
     comprueba("cambio de objeto de la bolsa", Str.join(" | ", te.onQuerySkillTooltipData(1, "objeto").map(@(f) f.text)),
         "Cambiar a Wooden Shield | Cambia rápidamente a otro objeto de tu bolsa | Cambiar cuesta [b][color=%positive%] 4[/color][/b] PA");
     comprueba("tooltip de habilidad, sin tocar", te.onQuerySkillTooltipData(1, "skill")[0].text, "Insufficient Renown");
