@@ -1,7 +1,7 @@
 // Textos de MSU que van escritos en su JS y no pasan por Rosetta: la cabecera
-// y los botones de la pantalla de ajustes, y el botón "Mod Options" de los
-// menús. No sustituye ningún fichero de MSU: envuelve sus métodos y cambia
-// los textos después.
+// y los botones de la pantalla de ajustes, el botón "Mod Options" de los
+// menús y las ventanas de avisos de MSU y de Modern Hooks. No sustituye
+// ningún fichero de MSU: envuelve sus métodos y cambia los textos después.
 //
 // Si una versión nueva de MSU renombra algo de lo que se toca aquí, el
 // envoltorio no se instala o su retoque falla en silencio: MSU sigue
@@ -156,5 +156,100 @@
 			try { return addModOptionsButton.apply(this, arguments); }
 			finally { $.fn.createTextButton = createTextButton; }
 		};
+	}
+
+	// Las dos ventanas de avisos: la de MSU (popup.js), con la que salen los
+	// avisos de mods y las actualizaciones, y la de errores de Modern Hooks
+	// (fps_module.js). Rosetta exige MSU, así que este fichero siempre carga.
+	// Las dos pueden estar ya dibujadas cuando llega (los JS tardíos cargan
+	// después de que MSU y MH registren sus pantallas): además de envolver lo
+	// que reescribe sus textos, se retoca la que haya.
+	var rotulosAviso = {
+		'Info Popup': 'Aviso',
+		'Mod Error': 'Error de mod',
+		'Fatal Mod Error': 'Error fatal de mod',
+		'Ok': 'Aceptar',
+		'Quit Game': 'Salir del juego'
+	};
+	var traduceRotulo = function (_e)
+	{
+		if (!_e || _e.length === 0) return;
+		var t = _e.text();
+		if (Object.prototype.hasOwnProperty.call(rotulosAviso, t)) _e.text(rotulosAviso[t]);
+	};
+	var pantallaRegistrada = function (_nombre)
+	{
+		try { return Screens[_nombre]; } catch (e) { return undefined; }
+	};
+
+	// MSU: el título fijo, el botón que setForceQuit reescribe («Quit Game» u
+	// «Ok»), el recuento del recuadro pequeño y, en cada actualización que monta
+	// msu_connection.js, «(Update Available)» y el texto que alterna al pulsar.
+	var notasParche = {
+		'Click to hide patch notes': 'Haz clic para ocultar las notas del parche',
+		'Click to show patch notes': 'Haz clic para ver las notas del parche'
+	};
+	var traduceActualizacion = function (_c)
+	{
+		if (!_c || typeof _c.find !== 'function') return;
+		_c.find('.msu-mod-version-info').each(function ()
+		{
+			var e = $(this);
+			e.html(e.html().replace(/ \(Update Available\)$/, ' (actualización disponible)'));
+		});
+		// MSU reescribe el texto en su propio clic; este va enlazado después.
+		var notas = function ()
+		{
+			_c.find('div').each(function ()
+			{
+				var e = $(this), t = e.text();
+				if (Object.prototype.hasOwnProperty.call(notasParche, t)) e.text(notasParche[t]);
+			});
+		};
+		notas();
+		_c.click(notas);
+	};
+	var recuento = function (_t)
+	{
+		return String(_t)
+			.replace(/^(\d+) mods? checked/, function (_m, _n) { return _n + (_n === '1' ? ' mod comprobado' : ' mods comprobados'); })
+			.replace(/<br>(\d+) updates?$/, function (_m, _n) { return '<br>' + _n + (_n === '1' ? ' actualización' : ' actualizaciones'); });
+	};
+	if (typeof MSUPopup !== 'undefined')
+	{
+		var retocaMSU = function (_p)
+		{
+			if (!_p || !_p.mContainer) return;
+			traduceRotulo(_p.mTitle);
+			if (_p.mOkButton) traduceRotulo(_p.mOkButton.findButtonText());
+		};
+		envuelve(MSUPopup.prototype, 'createDIV', function () { retocaMSU(this); });
+		envuelve(MSUPopup.prototype, 'setForceQuit', function () { retocaMSU(this); });
+		envuelve(MSUPopup.prototype, 'addListContent', function (_c) { traduceActualizacion(_c); });
+		if (typeof MSUPopup.prototype.setSmallContainerInfo === 'function')
+		{
+			var infoPequena = MSUPopup.prototype.setSmallContainerInfo;
+			MSUPopup.prototype.setSmallContainerInfo = function (_t)
+			{
+				return infoPequena.call(this, recuento(_t));
+			};
+		}
+		try { retocaMSU(pantallaRegistrada('MSUPopup')); } catch (e) {}
+	}
+
+	// Modern Hooks: «Mod Error» o «Fatal Mod Error» y el botón, que forceQuit
+	// cambia entre «Ok» y «Quit Game». Los mensajes son los del error, técnicos,
+	// y se quedan como llegan.
+	if (typeof ModernHooksConnection !== 'undefined')
+	{
+		var retocaMH = function (_mh)
+		{
+			if (!_mh || !_mh.mContainer) return;
+			traduceRotulo(_mh.mTitle);
+			if (_mh.mFooterContainer) traduceRotulo(_mh.mFooterContainer.find('.ok-button').findButtonText());
+		};
+		envuelve(ModernHooksConnection.prototype, 'createDIV', function () { retocaMH(this); });
+		envuelve(ModernHooksConnection.prototype, 'forceQuit', function () { retocaMH(this); });
+		try { retocaMH(pantallaRegistrada('ModernHooksConnection')); } catch (e) {}
 	}
 })();

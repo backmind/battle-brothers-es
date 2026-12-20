@@ -5,9 +5,8 @@
 //
 // Carga los ficheros de Legends del zip (como el juego, antes que el pack: el
 // pack registra su JS con registerLateJS) y después legends_es.js, en un
-// contexto con un jQuery mínimo: elementos con clases, html, hijos y data, y
-// lo justo de los controles del juego (botones de texto y de pestaña). Llama a
-// los métodos reales de Legends sobre un objeto con los miembros que usan.
+// contexto con el jQuery mínimo de js_mini_jquery.js. Llama a los métodos
+// reales de Legends sobre un objeto con los miembros que usan.
 //
 // Uso (lo lanza test_build_dist.py): node js_probe_legends_ui.js <carpeta ui de Legends> <legends_es.js>
 // Al final imprime "FALLOS: <n>".
@@ -15,135 +14,10 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { $, dialogo, comprobador } = require('./js_mini_jquery.js');
 
 const [dirUi, legendsEs] = process.argv.slice(2);
-let fallos = 0;
-const comprueba = (titulo, obtenido, esperado) => {
-	const ok = obtenido === esperado;
-	if (!ok) fallos++;
-	console.log((ok ? '  ok     ' : '  FALLO  ') + titulo + (ok ? '' : `\n           obtenido: ${JSON.stringify(obtenido)}\n           esperado: ${JSON.stringify(esperado)}`));
-};
-
-// --- jQuery mínimo -------------------------------------------------------
-function Nodo(_tag, _clases, _html)
-{
-	this.tag = _tag;
-	this.clases = new Set(_clases);
-	this.interior = _html || '';
-	this.hijos = [];
-	this.datos = {};
-	this.estilo = {};
-}
-const sinEtiquetas = (_h) => _h.replace(/<[^>]*>/g, '');
-const casaSimple = (_n, _s) =>
-{
-	if (_s === '*') return true;
-	const m = /^([a-z]*)((?:\.[\w-]+)*)$/.exec(_s);
-	if (!m) return false;
-	if (m[1] && m[1] !== _n.tag) return false;
-	return m[2].split('.').filter(Boolean).every((c) => _n.clases.has(c));
-};
-const descendientes = (_n) => _n.hijos.reduce((a, h) => a.concat([h], descendientes(h)), []);
-const busca = (_raices, _selector) =>
-{
-	const res = [];
-	_selector.split(',').map((s) => s.trim().split(/\s+/)).forEach((partes) =>
-	{
-		let actual = _raices;
-		partes.forEach((p) => { actual = [].concat(...actual.map((r) => descendientes(r).filter((n) => casaSimple(n, p)))); });
-		actual.forEach((n) => { if (!res.includes(n)) res.push(n); });
-	});
-	return res;
-};
-
-function J(_nodos) { this.nodos = _nodos; this.length = _nodos.length; }
-const $ = function (_x)
-{
-	if (_x instanceof J) return _x;
-	if (_x instanceof Nodo) return new J([_x]);
-	if (typeof _x === 'string')
-	{
-		const m = /^\s*<(\w+)([^>]*?)(?:\/>|>([\s\S]*)<\/\1>)\s*$/.exec(_x);
-		if (m)
-		{
-			const clase = /class="([^"]*)"/.exec(m[2]);
-			return new J([new Nodo(m[1], clase ? clase[1].split(/\s+/).filter(Boolean) : [], m[3])]);
-		}
-	}
-	return new J([]);
-};
-$.fn = J.prototype;
-$.extend = Object.assign;
-const primero = (_j) => _j.nodos[0];
-J.prototype.html = function (_v)
-{
-	if (_v === undefined) return primero(this) ? primero(this).interior : undefined;
-	this.nodos.forEach((n) => { n.interior = String(_v); n.hijos = []; });
-	return this;
-};
-J.prototype.text = function (_v)
-{
-	if (_v === undefined) return primero(this) ? sinEtiquetas(primero(this).interior) : '';
-	return this.html(String(_v));
-};
-J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...$(_x).nodos); return this; };
-J.prototype.find = function (_s) { return new J(busca(this.nodos, _s)); };
-J.prototype.children = function () { return new J(primero(this) ? primero(this).hijos.slice() : []); };
-J.prototype.each = function (_f) { this.nodos.forEach((n, i) => _f.call(n, i, n)); return this; };
-J.prototype.filter = function (_f) { return new J(this.nodos.filter((n, i) => _f.call(n, i, n))); };
-J.prototype.last = function () { return new J(this.nodos.slice(-1)); };
-J.prototype.eq = function (_i) { return new J(this.nodos.slice(_i, _i + 1)); };
-J.prototype.addClass = function (_c) { this.nodos.forEach((n) => _c.split(/\s+/).forEach((c) => n.clases.add(c))); return this; };
-J.prototype.removeClass = function (_c) { this.nodos.forEach((n) => _c.split(/\s+/).forEach((c) => n.clases.delete(c))); return this; };
-J.prototype.hasClass = function (_c) { return this.nodos.some((n) => n.clases.has(_c)); };
-J.prototype.css = function (_k, _v)
-{
-	if (typeof _k === 'string' && _v === undefined) return primero(this) ? primero(this).estilo[_k] : undefined;
-	this.nodos.forEach((n) => { if (typeof _k === 'object') Object.assign(n.estilo, _k); else n.estilo[_k] = _v; });
-	return this;
-};
-J.prototype.data = function (_k, _v)
-{
-	if (_v === undefined) return primero(this) ? primero(this).datos[_k] : undefined;
-	this.nodos.forEach((n) => { n.datos[_k] = _v; });
-	return this;
-};
-J.prototype.hide = function () { return this.addClass('display-none'); };
-J.prototype.show = function () { return this.removeClass('display-none'); };
-J.prototype.bindTooltip = function () { return this; };
-J.prototype.unbindTooltip = function () { return this; };
-J.prototype.enableButton = function () { return this; };
-// Controles del juego: un botón es un nodo con un .label dentro; el callback
-// recibe el botón, como en controls/button.js.
-const creaBoton = function (_texto, _callback)
-{
-	const boton = $('<div class="ui-control button"/>');
-	boton.append($('<div class="label"/>').html(_texto));
-	boton.data('callback', _callback);
-	this.append(boton);
-	return boton;
-};
-J.prototype.createTextButton = creaBoton;
-J.prototype.createTabTextButton = creaBoton;
-J.prototype.findButtonText = function () { return this.find('.label'); };
-J.prototype.changeButtonText = function (_t) { this.findButtonText().html(_t); return this; };
-J.prototype.click = function () { const cb = this.data('callback'); if (cb) cb(this); return this; };
-J.prototype.createPopupDialog = function (_titulo)
-{
-	const d = $('<div class="popup"/>');
-	d.append($('<div class="title"/>').html(_titulo));
-	d.addPopupDialogOkButton = () => d;
-	d.addPopupDialogContent = (_c) => { d.append(_c); return d; };
-	return d;
-};
-const dialogo = () =>
-{
-	const d = $('<div class="dialog"/>');
-	d.append($('<div class="title"/>')).append($('<div class="subtitle"/>'));
-	d.findDialogTitle = () => d.find('.title');
-	d.findDialogSubTitle = () => d.find('.subtitle');
-	return d;
-};
+const { comprueba, fallos } = comprobador();
 
 // --- Contexto con los JS de Legends y después legends_es.js ---------------
 const contexto = {
@@ -239,9 +113,9 @@ console.log('=== campamento: configuración de la recolección ===');
 		notifyBackendPopupButtonPressed: (_id, _f) => pulsados.push(_id + ' ' + _f)
 	});
 	m.showGathererPopupDialog({ Buttons: ['Foraging', 'Mining'], States: { Foraging: true, Mining: false } });
-	const dialogo = m.mPopupDialog;
-	const botones = dialogo.find('.button');
-	comprueba('título', dialogo.find('.title').html(), 'Configuración');
+	const ventana = m.mPopupDialog;
+	const botones = ventana.find('.button');
+	comprueba('título', ventana.find('.title').html(), 'Configuración');
 	comprueba('forrajeo activado', botones.eq(0).find('.label').text(), 'Forrajeo: sí');
 	comprueba('minería desactivada', botones.eq(1).find('.label').text(), 'Minería: no');
 	botones.eq(1).click();
@@ -263,4 +137,4 @@ console.log('=== menú: aviso de DLC que faltan ===');
 	comprueba('Legends 19', m.lmotd, "¡Te faltan archivos esenciales!\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
 }
 
-console.log('FALLOS: ' + fallos);
+console.log('FALLOS: ' + fallos());

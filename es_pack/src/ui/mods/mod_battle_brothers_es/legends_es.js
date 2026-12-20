@@ -805,20 +805,6 @@
 		envuelve(CharacterScreenInventoryListModule.prototype, 'show', filtroArmadura);
 	}
 
-	// Aviso de error de mods (MSU/Legends): título y botón a pelo. «Quit Game»
-	// lo escribe el evento force-quit dentro de showRawText, cuando el error es fatal.
-	if (typeof MSUPopup !== 'undefined')
-	{
-		envuelve(MSUPopup.prototype, 'createDIV', function ()
-		{
-			retoca(this.mContainer, '*', { 'Mod Error': 'Error de mod', 'Ok': 'Aceptar' });
-		});
-		envuelve(MSUPopup.prototype, 'showRawText', function ()
-		{
-			retoca(this.mFooterContainer, '.label', { 'Quit Game': 'Salir del juego' });
-		});
-	}
-
 	// Partidas de otra versión o sin el DLC en cargar y guardar: el rótulo va como
 	// literal al día de la lista, tanto en los .js de Legends como en los del pack.
 	if (typeof $.fn.assignListCampaignDayName === 'function')

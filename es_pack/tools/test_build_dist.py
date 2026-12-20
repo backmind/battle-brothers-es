@@ -1624,6 +1624,45 @@ def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
+    """Corre js_probe_popups.js con node sobre popup.js y msu_connection.js de
+    MSU y fps_module.js de Modern Hooks (de sus zips en DATA_DIR) y msu_es.js:
+    la ventana de avisos de MSU (título, botón, recuento y actualizaciones) y la
+    de errores de MH salen en castellano, estén dibujadas antes o después de
+    cargar msu_es.js. Necesita node y los dos zips; sin ellos, se salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    data = Path(_valor_env("DATA_DIR") or ".")
+    piezas = {
+        "popup.js": (data / "mod_msu.zip", "ui/mods/msu/popup.js"),
+        "msu_connection.js": (data / "mod_msu.zip", "ui/mods/msu/msu_connection.js"),
+        "fps_module.js": (data / "mod_modern_hooks.zip", "ui/screens/root/modules/fps_module.js"),
+    }
+    rutas = []
+    for nombre, (zip_, dentro) in piezas.items():
+        if not zip_.is_file():
+            pytest.skip("sin %s en DATA_DIR" % zip_.name)
+        destino = tmp_path / nombre
+        with zipfile.ZipFile(zip_) as z:
+            destino.write_bytes(z.read(dentro))
+        rutas.append(str(destino))
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_popups.js"), *rutas,
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "msu_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
     """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
     zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
