@@ -6627,7 +6627,7 @@ local pairs = [
     }
     {
         en = "Warden"
-        es = "Guardia"
+        es = "Guardián"
     }
     {
         en = "Carapace"
@@ -13966,7 +13966,7 @@ local pairs = [
         // FastAdaption = "Adapt to your opponent\'s moves! Gain an additional stacking [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] chance to hit with each attack that misses an opponent. Bonus is reset upon landing a hit.",
         mode = "pattern"
         en = "Adapt to your opponent's moves! Gain an additional stacking <v:val_tag> chance to hit with each attack that misses an opponent. Bonus is reset upon landing a hit."
-        es = "¡Adáptate a los movimientos de tu oponente! Obtén un <v> acumulable de probabilidad adicional de golpear con cada ataque que falle contra un oponente. El bono se reinicia al acertar un golpe."
+        es = "¡Adáptate a los movimientos de tu oponente! Obtén un <v> acumulable de probabilidad adicional de acertar con cada ataque que falle contra un oponente. El bono se reinicia al acertar un golpe."
     }
     {
         // Weaponmaster = "All attacks cost [color=" + this.Const.UI.Color.NegativeValue + "]-20%[/color] Fatigue to use and weapon condition degrades only half as fast. Dance gracefully with your weapon and make every hit count. ",
@@ -14034,13 +14034,13 @@ local pairs = [
         // Bullseye = "Nailed it! The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=" + this.Const.UI.Color.NegativeValue + "]75%[/color] to [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] for ranged weapons.",
         mode = "pattern"
         en = "Nailed it! The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from <v:val_tag> to <v2:val_tag> for ranged weapons."
-        es = "¡En el blanco! La penalización a la probabilidad de golpear al disparar a un objetivo del que no tienes línea de visión clara se reduce de <v> a solo <v2> para armas a distancia."
+        es = "¡En el blanco! La penalización a la probabilidad de acertar al disparar a un objetivo del que no tienes línea de visión clara se reduce de <v> a solo <v2> para armas a distancia."
     }
     {
         // Ballistics = "The range penalty to hitchance is reduced by [color=" + this.Const.UI.Color.NegativeValue + "]-1[/color] per tile.",
         mode = "pattern"
         en = "The range penalty to hitchance is reduced by <v:int_tag> per tile."
-        es = "La penalización a la probabilidad de golpear por la distancia se reduce en <v> por casilla."
+        es = "La penalización a la probabilidad de acertar por la distancia se reduce en <v> por casilla."
     }
     {
         // Berserk = "RAAARGH! Once per turn, upon killing an enemy, [color=" + this.Const.UI.Color.PositiveValue + "]4[/color] Action Points are immediately regained. Characters can not regain more than their maximum Action Points and no more than 4 for a single attack.",
@@ -14100,7 +14100,7 @@ local pairs = [
         // ShieldExpert = "Learn to better deflect hits to the side instead of blocking them head on.\n\nThe shield defense bonus is increased by [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color]. This also applies to the additional defense bonus of the Shieldwall skill.\n\nShield damage received is reduced by [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] to a minimum of 1.\n\nThe \'Knock Back\' skill gains [color=" + this.Const.UI.Color.PositiveValue + "]+15%[/color] chance to hit.",
         mode = "pattern"
         en = "Learn to better deflect hits to the side instead of blocking them head on.\n\nThe shield defense bonus is increased by <v:val_tag>. This also applies to the additional defense bonus of the Shieldwall skill.\n\nShield damage received is reduced by <v2:val_tag> to a minimum of 1.\n\nThe 'Knock Back' skill gains <v3:val_tag> chance to hit."
-        es = "Con tu escudo, o sobre él. Aprende a desviar mejor los golpes hacia un lado en lugar de bloquearlos de frente.\n\nEl bono de defensa con escudo se incrementa en <v>. Esto también se aplica al bono adicional de defensa de la habilidad «Muro de Escudos».\n\nEl daño recibido por el escudo se reduce en <v2>, como mínimo de 1.\n\nLa habilidad «Golpe de escudo» gana un <v3> de probabilidad de golpear."
+        es = "Con tu escudo, o sobre él. Aprende a desviar mejor los golpes hacia un lado en lugar de bloquearlos de frente.\n\nEl bono de defensa con escudo se incrementa en <v>. Esto también se aplica al bono adicional de defensa de la habilidad «Muro de Escudos».\n\nEl daño recibido por el escudo se reduce en <v2>, como mínimo de 1.\n\nLa habilidad «Golpe de escudo» gana un <v3> de probabilidad de acertar."
     }
     {
         en = "Once per battle, upon receiving a killing blow, survive instead with a few hitpoints left and have all damage over time effects (e.g. bleeding, poisoned) cured. The next hit is likely to kill you for good, of course, but improved defensive stats until your next turn help you to survive until then."
@@ -14169,7 +14169,7 @@ local pairs = [
         // Backstabber = "Honor doesn\'t win you fights, stabbing the enemy where it hurts does. The bonus to hitchance in melee is doubled to [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] for each ally surrounding and distracting your target.",
         mode = "pattern"
         en = "Honor doesn't win you fights, stabbing the enemy where it hurts does. The bonus to hitchance in melee is doubled to <v:val_tag> for each ally surrounding and distracting your target."
-        es = "El honor no gana peleas, apuñalar al enemigo donde duele sí. El bono a la probabilidad de golpear en el combate cuerpo a cuerpo se duplica a <v> por cada aliado que rodee y distraiga a tu objetivo."
+        es = "El honor no gana peleas, apuñalar al enemigo donde duele sí. El bono a la probabilidad de acertar en el combate cuerpo a cuerpo se duplica a <v> por cada aliado que rodee y distraiga a tu objetivo."
     }
     {
         // LoneWolf = "I work best alone. With no ally within 3 tiles of distance, gain a [color=" + this.Const.UI.Color.PositiveValue + "]15%[/color] bonus to Melee Skill, Ranged Skill, Melee Defense, Ranged Defense, and Resolve.",
@@ -14211,7 +14211,7 @@ local pairs = [
         // SpecAxe = "Master combat with axes and destroying shields. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nSplit Shield damage to shields is increased by [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color] when used with axes.\n\nRound Swing gains [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.\n\nThe Longaxe no longer has a penalty for attacking targets directly adjacent.",
         mode = "pattern"
         en = "Master combat with axes and destroying shields. Skills build up <v:val_tag> less Fatigue.\n\nSplit Shield damage to shields is increased by <v2:val_tag> when used with axes.\n\nRound Swing gains <v3:val_tag> chance to hit.\n\nThe Longaxe no longer has a penalty for attacking targets directly adjacent."
-        es = "Domina el combate con hachas y destruye escudos. Las habilidades acumulan <v> menos de Fatiga.\n\nEl daño a los escudos con la habilidad «Romper escudo» se incrementa en <v2> al usar hachas.\n\nLa habilidad «Golpe circular» obtiene un <v3> de probabilidad de golpear.\n\nEl Hachalarga ya no tiene una penalización por atacar a objetivos directamente adyacentes.\n\n«¿Dices que luchar con un hacha es como talar árboles? Bueno, sí. Con un poco más de sangre y vísceras, pero sí.»"
+        es = "Domina el combate con hachas y destruye escudos. Las habilidades acumulan <v> menos de Fatiga.\n\nEl daño a los escudos con la habilidad «Romper escudo» se incrementa en <v2> al usar hachas.\n\nLa habilidad «Golpe circular» obtiene un <v3> de probabilidad de acertar.\n\nEl Hachalarga ya no tiene una penalización por atacar a objetivos directamente adyacentes.\n\n«¿Dices que luchar con un hacha es como talar árboles? Bueno, sí. Con un poco más de sangre y vísceras, pero sí.»"
     }
     {
         // SpecCleaver = "Master cleavers to inflict gruesome wounds. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nBleeding damage inflicted by cleavers and whips is doubled to [color=" + this.Const.UI.Color.PositiveValue + "]10[/color] and [color=" + this.Const.UI.Color.PositiveValue + "]20[/color] per turn, respectively.\n\nDisarm only has half the penalty to hit.",
@@ -14229,7 +14229,7 @@ local pairs = [
         // SpecSword = "Master the art of swordfighting and using your opponent\'s mistakes to your advantage. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nRiposte no longer has a penalty to hitchance.\n\nGash has a [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] lower threshold to inflict injuries.\n\nSplit and Swing no longer have a penalty to hitchance and gain [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.",
         mode = "pattern"
         en = "Master the art of swordfighting and using your opponent's mistakes to your advantage. Skills build up <v:val_tag> less Fatigue.\n\nRiposte no longer has a penalty to hitchance.\n\nGash has a <v2:val_tag> lower threshold to inflict injuries.\n\nSplit and Swing no longer have a penalty to hitchance and gain <v3:val_tag> chance to hit."
-        es = "Domina el arte de la esgrima y aprovecha los errores de tu oponente a tu favor. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Contraataque» ya no tiene penalización en la probabilidad de golpear.\n\n«Tajo debilitante» tiene un umbral un <v2> más bajo para infligir lesiones.\n\n«Dividir» y «Corte amplio» ya no tienen penalización en la probabilidad de golpear y ganan <v3> de probabilidad de acertar.\n\n«Una espada es tan buena como el guerrero que la empuñe.»"
+        es = "Domina el arte de la esgrima y aprovecha los errores de tu oponente a tu favor. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Contraataque» ya no tiene penalización en la probabilidad de acertar.\n\n«Tajo debilitante» tiene un umbral un <v2> más bajo para infligir lesiones.\n\n«Dividir» y «Corte amplio» ya no tienen penalización en la probabilidad de acertar y ganan <v3> de probabilidad de acertar.\n\n«Una espada es tan buena como el guerrero que la empuñe.»"
     }
     {
         // SpecSpear = "Master fighting with spears and keeping the enemy at bay. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nSpearwall is no longer disabled once an opponent manages to overcome it. Instead, Spearwall can still be used and continues to give free attacks on any further opponent attempting to enter the Zone of Control.\n\nThe Spetum and Warfork no longer have a penalty for attacking targets directly adjacent.",
@@ -14247,7 +14247,7 @@ local pairs = [
         // SpecHammer = "Master hammers and fighting against heavily armored opponents. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nDestroy Armor and Demolish Armor inflict [color=" + this.Const.UI.Color.PositiveValue + "]33%[/color] more damage against armor.\n\nShatter gains [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.\n\nThe Polehammer no longer has a penalty for attacking targets directly adjacent.",
         mode = "pattern"
         en = "Master hammers and fighting against heavily armored opponents. Skills build up <v:val_tag> less Fatigue.\n\nDestroy Armor and Demolish Armor inflict <v2:val_tag> more damage against armor.\n\nShatter gains <v3:val_tag> chance to hit.\n\nThe Polehammer no longer has a penalty for attacking targets directly adjacent."
-        es = "Domina los martillos y lucha contra oponentes fuertemente blindados. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Destruir armadura» y «Demoler armadura» infligen un <v2> más de daño contra la armadura.\n\n«Destrozar» obtiene <v3> de probabilidad de golpear.\n\nEl Martillo enastado ya no tiene una penalización al atacar a objetivos directamente adyacentes."
+        es = "Domina los martillos y lucha contra oponentes fuertemente blindados. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Destruir armadura» y «Demoler armadura» infligen un <v2> más de daño contra la armadura.\n\n«Destrozar» obtiene <v3> de probabilidad de acertar.\n\nEl Martillo enastado ya no tiene una penalización al atacar a objetivos directamente adyacentes."
     }
     {
         // SpecMace = "Master maces to beat your opponents into submission, armored or not. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nKnock Out, Knock Over and Strike Down have a [color=" + this.Const.UI.Color.PositiveValue + "]100%[/color] chance to stun the target if not immune.\n\nThe Polemace no longer has a penalty for attacking targets directly adjacent.",
@@ -14259,7 +14259,7 @@ local pairs = [
         // SpecFlail = "Master flails and circumvent your opponent\'s shield. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nLash and Hail ignore the defense bonus of shields.\n\nPound ignores an additional [color=" + this.Const.UI.Color.PositiveValue + "]+10%[/color] of armor on head hits.\n\nThresh gains [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit."
         mode = "pattern"
         en = "Master flails and circumvent your opponent's shield. Skills build up <v:val_tag> less Fatigue.\n\nLash and Hail ignore the defense bonus of shields.\n\nPound ignores an additional <v2:val_tag> of armor on head hits.\n\nThresh gains <v3:val_tag> chance to hit."
-        es = "Domina los mayales y burla el escudo de tu oponente. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Flagelar» y «Hostigar» ignoran el bono de defensa de los escudos.\n\n«Machacar» ignora un <v2> adicional de la armadura en los golpes a la cabeza.\n\n«Trillar» obtiene <v3> de probabilidad de golpear.\n\n«Ese escudito no te salvará.»"
+        es = "Domina los mayales y burla el escudo de tu oponente. Las habilidades acumulan un <v> menos de Fatiga.\n\n«Flagelar» y «Hostigar» ignoran el bono de defensa de los escudos.\n\n«Machacar» ignora un <v2> adicional de la armadura en los golpes a la cabeza.\n\n«Trillar» obtiene <v3> de probabilidad de acertar.\n\n«Ese escudito no te salvará.»"
     }
     {
         en = "Click to focus party"
@@ -14785,7 +14785,7 @@ local pairs = [
     }
     {
         en = "A 95% chance to hit is also a 5% chance to miss."
-        es = "Un 95% de probabilidad de golpear también es un 5% de probabilidad de fallar."
+        es = "Un 95% de probabilidad de acertar también es un 5% de probabilidad de fallar."
     }
     {
         en = "The 'Lone Wolf' perk is not affected by nearby dogs or allies that are not part of your company."
@@ -58175,7 +58175,7 @@ local pairs = [
         // text = "Gain an additional [color=" + this.Const.UI.Color.PositiveValue + "]+3%[/color] chance to hit in melee for every ally adjacent to your target"
         mode = "pattern"
         en = "Gain an additional <v:val_tag> chance to hit in melee for every ally adjacent to your target"
-        es = "Obtiene una probabilidad adicional de <v> de golpear cuerpo a cuerpo por cada aliado adyacente a tu objetivo."
+        es = "Obtiene una probabilidad adicional de <v> de acertar cuerpo a cuerpo por cada aliado adyacente a tu objetivo."
     }
     // FILE: scripts\items\misc\anatomist\skeleton_warrior_potion_item.nut
     {
@@ -59407,7 +59407,7 @@ local pairs = [
         // text = "Has a [color=" + this.Const.UI.Color.DamageValue + "]33%[/color] chance to hit bystanders at the same or lower height level as well."
         mode = "pattern"
         en = "Has a <v:val_tag> chance to hit bystanders at the same or lower height level as well."
-        es = "Tiene una probabilidad del <v> de golpear a adyacentes en el mismo nivel de altura o en uno inferior también"
+        es = "Tiene una probabilidad del <v> de acertar a adyacentes en el mismo nivel de altura o en uno inferior también"
     }
     // FILE: scripts\items\tools\player_banner.nut
     {
@@ -70386,7 +70386,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.PositiveValue + "]+15%[/color] chance to hit when wielding a two-handed or double-gripped melee weapon"
         mode = "pattern"
         en = "<v:val_tag> chance to hit when wielding a two-handed or double-gripped melee weapon"
-        es = "<v> de probabilidades de golpear al empuñar un arma cuerpo a cuerpo a dos manos o con doble empuñadura"
+        es = "<v> de probabilidades de acertar al empuñar un arma cuerpo a cuerpo a dos manos o con doble empuñadura"
     }
     {
         en = "All kills are fatalities (if the weapon allows)."
@@ -71895,7 +71895,7 @@ local pairs = [
     }
     {
         en = "Determines the base probability of hitting a target with a melee attack, such as with swords and spears. Can be increased as the character gains experience."
-        es = "Determina la probabilidad base de alcanzar un objetivo con un ataque cuerpo a cuerpo, como con espadas y lanzas. Se puede aumentar a medida que el personaje gana experiencia."
+        es = "Determina la probabilidad base de acertar a un objetivo con un ataque cuerpo a cuerpo, como con espadas y lanzas. Se puede aumentar a medida que el personaje gana experiencia."
     }
     {
         en = "Ranged Skill"
@@ -71903,7 +71903,7 @@ local pairs = [
     }
     {
         en = "Determines the base probability of hitting a target with a ranged attack, such as with bows and crossbows. Can be increased as the character gains experience."
-        es = "Determina la probabilidad base de alcanzar un objetivo con un ataque a distancia, como arcos, ballestas y jabalinas. Se puede aumentar a medida que el personaje gana experiencia."
+        es = "Determina la probabilidad base de acertar a un objetivo con un ataque a distancia, como arcos, ballestas y jabalinas. Se puede aumentar a medida que el personaje gana experiencia."
     }
     {
         en = "Melee Defense"

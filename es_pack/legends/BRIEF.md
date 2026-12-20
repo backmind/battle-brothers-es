@@ -60,6 +60,10 @@ Lo que la 1.0 fijó y el glosario automático no recoge, porque el juego lo escr
 | perk tree | árbol de ventajas |
 | talent (estrellas de atributo) | talento |
 | skill | habilidad |
+| hit chance, chance to hit | probabilidad de acertar ("una probabilidad adicional de 10% de acertar"); en el aviso de combate, "prob. de acertar" |
+| Knockback | empujones ("inmune a los empujones y a los agarres"); el verbo *knock back* es "hacer retroceder" |
+| Warden (el espíritu de la Vala) | Guardián |
+| Lance | Lanzón como arma suelta; en los compuestos, "lanza" (Lanza de fuego, Lanza de justa decorativa) |
 
 **"perk" es "ventaja"**, nunca "habilidad", "talento", "pericia" ni "beneficio": "habilidad" es "skill" y "talento" son las estrellas de atributo, como en la 1.0 ("estrellas de talento", "Sin talento"). En Legends los tres conviven en el mismo tooltip.
 

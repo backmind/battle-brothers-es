@@ -123,6 +123,8 @@ Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son de
 | Hoberfeste / Feldfeste | Windsor / Warwick | castillos ingleses reales |
 | Finsterwall | Fuerte Greenkeep | nombre compuesto autónomo |
 | Oswald / Skarbrand / Warshout | Reginhard / Ragnarr / el Espadachín Negro | sustituciones del traductor |
+| The Third Crone (Legends) | La Tercera Anciana | la diosa triple (Doncella, Madre y Anciana), como los demás HexeChampionNames; «Bruja» perdía el guiño |
+| Big Cocks (Legends, arena) | Pollas gordas | el doble sentido del inglés: en España llega el chiste, y en América se lee literal, «gallinas jóvenes» |
 
 ## Aditivos (sabor añadido a la prosa)
 
