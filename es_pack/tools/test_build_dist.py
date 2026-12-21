@@ -1366,6 +1366,9 @@ def test_feminizar_titulos():
         "el Martillo": "la Martillo",
         "el Buitre Dorado": "la Buitre Dorado",  # tras una invariable, se corta
         "el Águila": "el Águila",              # a tónica: no cambia
+        "El Lobo Solitario": "La Loba Solitaria",  # «The X» de las listas
+        "El Titán": "La Titán",
+        "El Águila": "El Águila",
     }
     for masc, fem in casos.items():
         assert feminizar(masc) == fem, masc
@@ -1376,7 +1379,9 @@ def test_feminizar_titulos():
 def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     """Cada excepción tiene que corresponder a un título que existe: si el
     corpus cambia y deja de usarla, sobra; y la tabla no recoge pares que no
-    sean «the X» → «el X»."""
+    sean «the X» → «el X» o «The X» → «El X». Los 27 títulos de caballero
+    errante que Legends toma de LadyTitles entran en masculino y salen en
+    femenino (duda 4 de la revisión de listas)."""
     from build_dist import corpus_del_pack
     from titulos import EXCEPCIONES, INVARIABLES, tabla
 
@@ -1385,7 +1390,12 @@ def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     t = tabla(pares)
     assert t["el Valiente"] == "la Valiente"
     assert t["el Penitente"] == "la Penitente"
-    assert all(m.startswith("el ") and f.startswith("la ") for m, f in t.items())
+    assert t["El Centinela"] == "La Centinela"
+    assert t["El Misericordioso"] == "La Misericordiosa"
+    assert t["El Unicornio"] == "La Unicornio"
+    assert all((m.startswith("el ") and f.startswith("la ")) or (m.startswith("El ") and f.startswith("La "))
+               for m, f in t.items())
+    assert not any("." in m for m in t)  # las frases que empiezan por «El» no entran
     palabras = {p for m in t for p in m.split(" ")}
     assert set(EXCEPCIONES) - palabras == set()
     assert INVARIABLES <= {es for _, es in pares}

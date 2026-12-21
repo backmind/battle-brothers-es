@@ -2937,27 +2937,27 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Sentinel"
-        es = "la Centinela"
+        es = "El Centinela"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Courageous"
-        es = "la Valerosa"
+        es = "El Valeroso"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Chaotic"
-        es = "la Caótica"
+        es = "El Caótico"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Brutal"
-        es = "la Brutal"
+        es = "El Brutal"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Courteous"
-        es = "la Cortés"
+        es = "El Cortés"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -2967,44 +2967,44 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Heroic"
-        es = "la Heroica"
+        es = "El Heroico"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Protector"
-        es = "la Protectora"
+        es = "El Protector"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Brave"
-        es = "la Valiente"
+        es = "El Valiente"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Titan"
-        es = "la Titán"
+        es = "El Titán"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Loyal"
-        es = "la Leal"
+        es = "El Leal"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Merciful"
-        es = "la Misericordiosa"
+        es = "El Misericordioso"
     }
     // en = "The Butcher"
     // en base_es
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Horrific"
-        es = "la Espantosa"
+        es = "El Espantoso"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Invincible"
-        es = "la Invencible"
+        es = "El Invencible"
     }
     // en = "The Slayer"
     // en base_es
@@ -3036,27 +3036,27 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Humble"
-        es = "la Humilde"
+        es = "El Humilde"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Dreamer"
-        es = "la Soñadora"
+        es = "El Soñador"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Trusted"
-        es = "la Fiel"
+        es = "El Fiel"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Mighty"
-        es = "la Poderosa"
+        es = "El Poderoso"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Strange"
-        es = "la Extraña"
+        es = "El Extraño"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -3066,49 +3066,49 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Prodigy"
-        es = "la Prodigiosa"
+        es = "El Prodigioso"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Enigma"
-        es = "la Enigmática"
+        es = "El Enigmático"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Divine"
-        es = "la Divina"
+        es = "El Divino"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Black"
-        es = "la Negra"
+        es = "El Negro"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Blue"
-        es = "la Azul"
+        es = "El Azul"
     }
     // en = "The Red"
     // en base_es
     // context: ::Const.Strings.LadyTitles
     {
         en = "The White"
-        es = "la Blanca"
+        es = "El Blanco"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Grey"
-        es = "la Gris"
+        es = "El Gris"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Cold"
-        es = "la Fría"
+        es = "El Frío"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Warm"
-        es = "la Cálida"
+        es = "El Cálido"
     }
     // context: ::Const.Strings.LadyTitles
     {

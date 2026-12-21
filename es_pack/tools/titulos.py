@@ -46,6 +46,10 @@ EXCEPCIONES = {
     "Diablo": "Diablesa",
     "Grandote": "Grandota",
     "Gigante": "Giganta",
+    # «titana» y «unicornia» no se usan: el femenino de los dos es el mismo
+    # sustantivo con «la» («la Titán», como el corpus decía antes de la duda 4).
+    "Titán": "Titán",
+    "Unicornio": "Unicornio",
     # Comparativos, invariables.
     "Mayor": "Mayor",
     "Menor": "Menor",
@@ -115,8 +119,12 @@ EXCEPCIONES = {
 # empezar por a tónica («el Águila», «el Hacha»), que vale igual para ella.
 INVARIABLES = {"el Águila", "el Hacha"}
 
-TITULO_RE = re.compile(r"^el [A-ZÁÉÍÓÚÑ]")
+# «el X» es el título tras el nombre («the Brave»); «El X», el de las listas
+# cuyo inglés va con mayúscula («The Sentinel», HedgeKnightTitles), que el
+# trasfondo del caballero errante también pone tras el nombre.
+TITULO_RE = re.compile(r"^[eE]l [A-ZÁÉÍÓÚÑ]")
 _FINALES = (("or", "ora"), ("ón", "ona"), ("án", "ana"), ("ín", "ina"), ("o", "a"))
+_FRASE_RE = re.compile(r"[.,;:!?«»()]")
 
 
 def feminizar_palabra(palabra):
@@ -129,10 +137,11 @@ def feminizar_palabra(palabra):
 
 
 def feminizar(titulo):
-    """«el Viejo Lobo» → «la Vieja Loba». None si no es un título en «el X»."""
+    """«el Viejo Lobo» → «la Vieja Loba», «El Lobo» → «La Loba». None si no es
+    un título en «el X» o «El X»."""
     if not TITULO_RE.match(titulo):
         return None
-    if titulo in INVARIABLES:
+    if "el" + titulo[2:] in INVARIABLES:
         return titulo
     palabras = titulo.split(" ")[1:]
     for i, p in enumerate(palabras):
@@ -141,14 +150,19 @@ def feminizar(titulo):
         palabras[i] = feminizar_palabra(p)
         if EXCEPCIONES.get(p) == p:
             break  # lo que sigue concuerda con la palabra invariable
-    return " ".join(["la"] + palabras)
+    return " ".join(["la" if titulo[0] == "e" else "La"] + palabras)
 
 
 def tabla(pares):
-    """{título masculino: femenino} de los pares (en, es) «the X» → «el X»."""
+    """{título masculino: femenino} de los pares (en, es) «the X» o «The X»
+    → «el X» o «El X». Con «The» empiezan también frases y topónimos: solo
+    entran los que tienen forma de título (hasta cinco palabras, sin
+    puntuación de frase)."""
     res = {}
     for en, es in pares:
-        if en and es and en.startswith("the ") and "%" not in en:
+        if en and es and en.startswith("The ") and (len(es.split(" ")) > 5 or _FRASE_RE.search(es)):
+            continue
+        if en and es and en.startswith(("the ", "The ")) and "%" not in en:
             fem = feminizar(es)
             if fem is not None and fem != es:
                 res[es] = fem
