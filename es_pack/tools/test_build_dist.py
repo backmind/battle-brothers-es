@@ -2310,3 +2310,46 @@ def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
         ui = sorted(n for n in z.namelist() if n.startswith("ui/"))
     assert ui == sorted(arco for _, arco in ficheros())
     assert "ui/mods/mod_battle_brothers_es/legends_es.js" in ui
+
+
+# Const.Strings.ShipNames: los 43 del juego base (scripts/config/strings.nut) y
+# los 20 que Legends añade al redefinir la lista (mod_legends/hooks/config/strings.nut).
+BARCOS_BASE = (
+    "Summer Daze", "Merry Mist", "Howl of the Sea", "Coral Secret", "Sandy Bay",
+    "Lady of the Sea", "Solitaire", "Brunhild", "Mathilda", "Comet", "Tetrarch",
+    "Lofjord", "Autumn Wind", "Poundmaker", "Brakel", "Seven Stars", "Dark Omen",
+    "Concord", "Albatros", "Golden Horse", "Sea Nymph", "Twisted Fate",
+    "King's Bounty", "Bald Monk", "Golden Sun", "Vanity", "Brazen", "Tiger's Claw",
+    "Sycamore", "Noble Runner", "Bleak Moon", "Clansman", "Whale's Voyage",
+    "Quickmatch", "Blackfly", "Ejnar Erikson", "Lindwurm", "Supreme", "Griffon",
+    "Axford", "Bertha", "Seagull", "Belzebub",
+)
+BARCOS_LEGENDS = (
+    "Wanderlust", "Kelvin", "The Aldenham", "Dauntless", "The Upright",
+    "Admiral Adam", "Seaskipper", "Indomitable", "Loyal Express", "Madam Alberta",
+    "Tancred", "Mimic", "Prosperity", "Waukin", "Final Saga", "Gilded Oars",
+    "Cheerful Sturgeon", "Mistpiercer", "Pequod", "Oceanroad",
+)
+
+
+def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
+    """El juego mete el nombre en «un barco llamado '%shipname%'», y el inglés
+    no lleva artículo: el «El» de navío que se añadía sobraba. Solo lo lleva
+    el que en inglés empieza por «The». Tampoco queda un «'s» inglés, que
+    además casa con la regla del posesivo cuando un tooltip ya traducido
+    vuelve a pasar por el traductor («El King's Bounty» salía «Recompensa de
+    El King»). Todos los nombres de la lista tienen par."""
+    from build_dist import CORPUS
+
+    pares = {}
+    for ruta in (CORPUS, CORPUS.parent / "mod_legends_es.nut"):
+        for b in load_blocks(ruta):
+            if classify(b) == "dist":
+                pares.setdefault(get_field(b, "en"), get_field(b, "es"))
+    assert len(BARCOS_BASE) == 43 and len(BARCOS_LEGENDS) == 20
+    sin_par = [en for en in BARCOS_BASE + BARCOS_LEGENDS if en not in pares]
+    assert sin_par == []
+    malos = [(en, pares[en]) for en in BARCOS_BASE + BARCOS_LEGENDS
+             if (pares[en].startswith("El ") and not en.startswith("The "))
+             or "'s" in pares[en]]
+    assert malos == []

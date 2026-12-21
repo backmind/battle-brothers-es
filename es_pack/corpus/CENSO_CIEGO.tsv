@@ -590,22 +590,22 @@ strings.nut	241	ok	Conscripts	Conscriptos
 strings.nut	242	reparado	Gunners	Cañoneros	minúscula en el rótulo (el singular es Hiena); aplicado: Hienas
 strings.nut	243	ok	Officers	Oficiales	
 strings.nut	247	ok	Mortars	Morteros	
-strings.nut	296	ok	Merry Mist	Viento Negro	
+strings.nut	296	reparado	Merry Mist	Viento Negro	aplicado: Bruma Alegre, decisión del propietario 21/12 sobre los nombres de barco
 strings.nut	301	ok	Solitaire	Solitaria	
 strings.nut	302	ok	Tetrarch	Tetrarca	
-strings.nut	305	ok	Poundmaker	El Hacedor de Coronas	
-strings.nut	306	ok	Brakel	Perra del Mar	
-strings.nut	314	ok	King's Bounty	El King's Bounty	
-strings.nut	319	ok	Sycamore	El Sycamore	
-strings.nut	320	ok	Noble Runner	El Nautilus	El de navío: los barcos llevan artículo masculino por convención naval, como El Luna Sombría; no corregir
-strings.nut	323	ok	Whale's Voyage	El Viaje de la Ballena	convención naval del artículo, ver Tiger's Claw
-strings.nut	324	ok	Quickmatch	El Partidarápida	
-strings.nut	325	ok	Blackfly	El Moscanegra	
-strings.nut	327	ok	Supreme	El Supremo	
-strings.nut	328	ok	Griffon	El Grifo	
-strings.nut	329	ok	Axford	El Axford	
+strings.nut	305	reparado	Poundmaker	El Hacedor de Coronas	aplicado: Poundmaker, decisión del propietario 21/12 sobre los nombres de barco
+strings.nut	306	reparado	Brakel	Perra del Mar	aplicado: Brakel, decisión del propietario 21/12 sobre los nombres de barco
+strings.nut	314	reparado	King's Bounty	El King's Bounty	aplicado: Recompensa del Rey, decisión del propietario 21/12; con el «'s» casaba con la regla del posesivo al retraducirse
+strings.nut	319	reparado	Sycamore	El Sycamore	aplicado: Sicomoro, decisión del propietario 21/12 sobre los nombres de barco
+strings.nut	320	reparado	Noble Runner	El Nautilus	aplicado: Noble Corredor, decisión del propietario 21/12. Se retira el «El» de navío de toda la lista: el juego dice «un barco llamado '%shipname%'» y el inglés no lleva artículo
+strings.nut	323	reparado	Whale's Voyage	El Viaje de la Ballena	aplicado: Viaje de la Ballena, sin el «El» de navío (decisión del propietario 21/12)
+strings.nut	324	reparado	Quickmatch	El Partidarápida	aplicado: Mecha Rápida, decisión del propietario 21/12 sobre los nombres de barco
+strings.nut	325	reparado	Blackfly	El Moscanegra	aplicado: Moscanegra, sin el «El» de navío (decisión del propietario 21/12)
+strings.nut	327	reparado	Supreme	El Supremo	aplicado: Supremo, sin el «El» de navío (decisión del propietario 21/12)
+strings.nut	328	reparado	Griffon	El Grifo	aplicado: Grifo, sin el «El» de navío (decisión del propietario 21/12)
+strings.nut	329	reparado	Axford	El Axford	aplicado: Axford, sin el «El» de navío (decisión del propietario 21/12)
 strings.nut	330	ok	Seagull	Gaviota	
-strings.nut	331	ok	Belzebub	Furia	
+strings.nut	331	reparado	Belzebub	Furia	aplicado: Belcebú, decisión del propietario 21/12 sobre los nombres de barco
 strings.nut	348	ok	Walther's Fellowship	La compañía de Walther	
 strings.nut	349	ok	Grudgebringers	Los Rencorosos	guiño a los Segundos Hijos
 strings.nut	367	ok	Bronzeheads	Cabezas de Bronce	

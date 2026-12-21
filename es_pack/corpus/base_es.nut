@@ -10846,7 +10846,7 @@ local pairs = [
     }
     {
         en = "Merry Mist"
-        es = "Viento Negro"
+        es = "Bruma Alegre"
     }
     {
         en = "Howl of the Sea"
@@ -10882,11 +10882,11 @@ local pairs = [
     }
     {
         en = "Poundmaker"
-        es = "El Hacedor de Coronas"
+        es = "Poundmaker"
     }
     {
         en = "Brakel"
-        es = "Perra del Mar"
+        es = "Brakel"
     }
     {
         en = "Seven Stars"
@@ -10898,7 +10898,7 @@ local pairs = [
     }
     {
         en = "Concord"
-        es = "Concord"
+        es = "Concordia"
     }
     {
         en = "Albatros"
@@ -10914,19 +10914,19 @@ local pairs = [
     }
     {
         en = "Twisted Fate"
-        es = "Twisted Fate"
+        es = "Destino Torcido"
     }
     {
         en = "King's Bounty"
-        es = "El King's Bounty"
+        es = "Recompensa del Rey"
     }
     {
         en = "Bald Monk"
-        es = "El Monje Calvo"
+        es = "Monje Calvo"
     }
     {
         en = "Golden Sun"
-        es = "El Sol Dorado"
+        es = "Sol Dorado"
     }
     {
         en = "Vanity"
@@ -10934,35 +10934,35 @@ local pairs = [
     }
     {
         en = "Tiger's Claw"
-        es = "El Garra del Tigre"
+        es = "Garra del Tigre"
     }
     {
         en = "Sycamore"
-        es = "El Sycamore"
+        es = "Sicomoro"
     }
     {
         en = "Noble Runner"
-        es = "El Nautilus"
+        es = "Noble Corredor"
     }
     {
         en = "Bleak Moon"
-        es = "El Luna Sombría"
+        es = "Luna Sombría"
     }
     {
         en = "Clansman"
-        es = "El Hombre del Clan"
+        es = "Hombre del Clan"
     }
     {
         en = "Whale's Voyage"
-        es = "El Viaje de la Ballena"
+        es = "Viaje de la Ballena"
     }
     {
         en = "Quickmatch"
-        es = "El Partidarápida"
+        es = "Mecha Rápida"
     }
     {
         en = "Blackfly"
-        es = "El Moscanegra"
+        es = "Moscanegra"
     }
     {
         en = "Ejnar Erikson"
@@ -10970,15 +10970,15 @@ local pairs = [
     }
     {
         en = "Supreme"
-        es = "El Supremo"
+        es = "Supremo"
     }
     {
         en = "Griffon"
-        es = "El Grifo"
+        es = "Grifo"
     }
     {
         en = "Axford"
-        es = "El Axford"
+        es = "Axford"
     }
     {
         en = "Seagull"
@@ -10986,7 +10986,7 @@ local pairs = [
     }
     {
         en = "Belzebub"
-        es = "Furia"
+        es = "Belcebú"
     }
     {
         en = "Iron Ravens"
