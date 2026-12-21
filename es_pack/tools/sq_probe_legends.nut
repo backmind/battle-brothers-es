@@ -26,7 +26,10 @@ local enganche = function (_src, _f) {
     if (!(_src in ::probe.hooks)) ::probe.hooks[_src] <- [];
     ::probe.hooks[_src].push(_f);
 };
-::Hooks <- {getMod = @(_id) {hookTree = enganche, hook = enganche}};
+// La versión de Legends, como la compara MH (aquí, un entero por tramo).
+local version = @(_v) split(_v, ".").reduce(@(a, b) a.tointeger() * 1000 + b.tointeger());
+::Hooks <- {getMod = @(_id) {hookTree = enganche, hook = enganche, getVersion = @() version("20.0.9")},
+            SQClass = {ModVersion = version}};
 ::mods_hookNewObject <- @(_src, _f) null;
 ::mods_hookNewObjectOnce <- @(_src, _f) null;
 ::mods_hookBaseClass <- @(_src, _f) null;
@@ -122,5 +125,12 @@ if ("queryLoad" in qk) {
     comprueba("Title de la cocina", datos.Title, "Cocina");
 }
 else comprueba("queryLoad de la cocina enganchado", "no", "sí");
+
+print("=== clases de Legends 19 que la 20 quitó ===\n");
+// Engancharlas con la 20 deja «was never proceessed for hooks» en el log de MH.
+local CB = "scripts/entity/world/camp/buildings/";
+comprueba("sin enganche a perk_legend_adaptive", "scripts/skills/perks/perk_legend_adaptive" in ::probe.hooks, false);
+comprueba("sin enganche a hunter_building", CB + "hunter_building" in ::probe.hooks, false);
+comprueba("con enganche a gatherer_building", CB + "gatherer_building" in ::probe.hooks, true);
 
 print("FALLOS: " + ::probe.fallos + "\n");

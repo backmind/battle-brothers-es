@@ -23,7 +23,8 @@ local deBase = {};
 ::mods_hookNewObjectOnce <- @(_src, _f) null;
 ::mods_hookExactClass <- @(_src, _f) null;
 local nada = @(_src, _f) null;
-::Hooks <- {getMod = @(_id) {hook = nada, hookTree = nada, rawHook = nada}};
+::Hooks <- {getMod = @(_id) {hook = nada, hookTree = nada, rawHook = nada, getVersion = @() 20000009},
+            SQClass = {ModVersion = @(_v) split(_v, ".").reduce(@(a, b) a.tointeger() * 1000 + b.tointeger())}};
 ::Const <- {LegendMod = {PronounTable = {}, Pronouns = [],
                          Language = {arrayToText = @(_a, _s = "and", _h = false) ""}}};
 ::BattleBrothersEs <- {TitulosFemeninos = {}};

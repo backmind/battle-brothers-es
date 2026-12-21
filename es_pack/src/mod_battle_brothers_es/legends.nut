@@ -457,8 +457,14 @@ L.Language.arrayToText = function (_arr, _finalSeparator = "and", _highlight = f
 // («A, B, or C»). El corpus solo tiene reglas de 2 y 3 grupos, y con la lista
 // de rasgos son hasta 13; se rehace la línea con arrayToText y los nombres de
 // grupo propios. Con un solo grupo siguen valiendo las reglas del corpus.
+// Legends 20 quitó la ventaja (y el campamento de caza, más abajo): con la 20,
+// engancharlas deja en el log de Modern Hooks «The BB class ... was never
+// proceessed for hooks». Solo se enganchan con la 19. MH guarda la versión
+// como ModVersion si es semver ("20.0.9"); si no lo fuera, se trata como la 20.
+local legends19 = false;
+try { legends19 = ::Hooks.getMod("mod_legends").getVersion() < ::Hooks.SQClass.ModVersion("20.0.0"); } catch (e) {}
 local ADAPTATIVO = "Activating this Perk will randomly grant one of the following Perk Groups:\n[color=#0b0084]";
-mod.hookTree("scripts/skills/perks/perk_legend_adaptive", function (q) {
+if (legends19) mod.hookTree("scripts/skills/perks/perk_legend_adaptive", function (q) {
     q.getUnactivatedPerkTooltipHints = @(__original) function (_actor = null) {
         local ret = __original(_actor);
         foreach (h in ret) {
@@ -509,7 +515,7 @@ local trHTML = function (_s) {
 }
 // Legends 20 quitó el campamento de caza y pasó sus líneas (bioma, nivel de
 // caza, presas) al edificio de recolección.
-foreach (edificio in ["hunter_building", "gatherer_building"])
+foreach (edificio in (legends19 ? ["hunter_building", "gatherer_building"] : ["gatherer_building"]))
     mod.hook("scripts/entity/world/camp/buildings/" + edificio, function (q) {
         q.getInfo = @(__original) function () { return __original().map(trHTML); }
     })

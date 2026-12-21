@@ -80,7 +80,10 @@ local engancha = function ( _src, _f ) {
     local antes = enganches[_src];
     enganches[_src] = function ( _q ) { antes(_q); _f(_q); };
 };
-::Hooks.getMod <- @(_id) {hookTree = engancha, hook = engancha};
+// Versión 19: así legends.nut engancha también las clases que la 20 quitó
+// (Adaptativo, el campamento de caza) y sus comprobaciones siguen corriendo.
+// Que con la 20 no se enganchan lo mira sq_probe_legends.nut.
+::Hooks.getMod <- @(_id) {hookTree = engancha, hook = engancha, getVersion = @() ::Hooks.SQClass.ModVersion("19.4.22")};
 ::mods_hookNewObject <- engancha;
 ::mods_hookNewObjectOnce <- engancha;
 ::mods_hookBaseClass <- engancha;
