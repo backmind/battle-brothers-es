@@ -3287,7 +3287,7 @@ local pairs = [
     }
     {
         en = "Slaughterborne"
-        es = "Causamatanzas"
+        es = "Nacido de la Matanza"
     }
     {
         en = "the Chosen"
@@ -3315,7 +3315,7 @@ local pairs = [
     }
     {
         en = "the Wolfclaw"
-        es = "Garra de Lobo"
+        es = "la Garra de Lobo"
     }
     {
         en = "the Savage"
@@ -3323,7 +3323,7 @@ local pairs = [
     }
     {
         en = "the Bloodletter"
-        es = "el Carasangrienta"
+        es = "el Sangrador"
     }
     {
         en = "the Crusher"
@@ -3755,7 +3755,7 @@ local pairs = [
     }
     {
         en = "Steelhammer"
-        es = "Martilloacero"
+        es = "Martillo de Acero"
     }
     {
         en = "the Impaler"
@@ -3779,7 +3779,7 @@ local pairs = [
     }
     {
         en = "the Silver Mace"
-        es = "Maza de plata"
+        es = "la Maza de Plata"
     }
     {
         en = "the Desert Prince"
@@ -3811,7 +3811,7 @@ local pairs = [
     }
     {
         en = "the Traders' Bane"
-        es = "Terror de los mercaderes"
+        es = "el Azote de los Mercaderes"
     }
     {
         en = "the Desert Rat"
@@ -3855,7 +3855,7 @@ local pairs = [
     }
     {
         en = "the Sandviper"
-        es = "Víbora del Desierto"
+        es = "la Víbora del Desierto"
     }
     {
         en = "the Pilgrim"
@@ -3907,7 +3907,7 @@ local pairs = [
     }
     {
         en = "The Silver Mace"
-        es = "Maza de Plata"
+        es = "La Maza de Plata"
     }
     {
         en = "The Desert Prince"
@@ -3939,7 +3939,7 @@ local pairs = [
     }
     {
         en = "The Traders' Bane"
-        es = "Azote de mercaderes"
+        es = "El Azote de los Mercaderes"
     }
     {
         en = "The Desert Rat"
@@ -4039,7 +4039,7 @@ local pairs = [
     }
     {
         en = "%randomsouthernname% the Sandviper"
-        es = "%randomsouthernname% Víbora del desierto"
+        es = "%randomsouthernname% la Víbora del Desierto"
     }
     {
         en = "%randomsouthernname% the Exiled"
@@ -4396,7 +4396,7 @@ local pairs = [
     }
     {
         en = "The Fallen Knight"
-        es = "el Caballero caído"
+        es = "El Caballero Caído"
     }
     {
         en = "Mancrusher"
@@ -4408,7 +4408,7 @@ local pairs = [
     }
     {
         en = "The Skulltaker"
-        es = "el Tomador de cráneos"
+        es = "El Tomador de Cráneos"
     }
     {
         en = "The Cleaver"
@@ -4448,7 +4448,7 @@ local pairs = [
     }
     {
         en = "Deadeye"
-        es = "Ojomuerto"
+        es = "Ojo Infalible"
     }
     {
         en = "%randomname% the Sharpshooter"
@@ -4480,7 +4480,7 @@ local pairs = [
     }
     {
         en = "%randomname% the True Shot"
-        es = "%randomname% el Verdadero tiro"
+        es = "%randomname% el Tiro Verdadero"
     }
     {
         en = "The Oathkeeper"
@@ -4492,7 +4492,7 @@ local pairs = [
     }
     {
         en = "Anselm's Hammer"
-        es = "el Valor robado de Anselm"
+        es = "el Martillo de Anselm"
     }
     {
         en = "Anselm's Shield"
@@ -4560,7 +4560,7 @@ local pairs = [
     }
     {
         en = "Hamfisted"
-        es = "Puñojamón"
+        es = "Manazas"
     }
     {
         en = "the Mauler"
@@ -4576,7 +4576,7 @@ local pairs = [
     }
     {
         en = "the Brawler"
-        es = "el Alborotador"
+        es = "el Luchador"
     }
     {
         en = "the Weasel"
@@ -4588,7 +4588,7 @@ local pairs = [
     }
     {
         en = "the Sutler"
-        es = "el Cantinero"
+        es = "el Vivandero"
     }
     {
         en = "the Peddler"
@@ -4664,7 +4664,7 @@ local pairs = [
     }
     {
         en = "Whoreson"
-        es = "el Hijodeperra"
+        es = "el Hideputa"
     }
     {
         en = "the Tarnish"
@@ -4800,7 +4800,7 @@ local pairs = [
     }
     {
         en = "Sir Theo"
-        es = "Sir Jeoffrey"
+        es = "Sir Theo"
     }
     {
         en = "Sir Eswig"
@@ -5160,7 +5160,7 @@ local pairs = [
     }
     {
         en = "The Bull of %randomtown%"
-        es = "el Toro de %randomtown%"
+        es = "El Toro de %randomtown%"
     }
     {
         en = "%randomname% Bloodbeard"
@@ -5180,7 +5180,7 @@ local pairs = [
     }
     {
         en = "The Swine"
-        es = "el Verraco"
+        es = "El Verraco"
     }
     {
         en = "%randomname% the Cruel"
@@ -5208,7 +5208,7 @@ local pairs = [
     }
     {
         en = "The Raiding Lord"
-        es = "el Señor de los bandidos"
+        es = "El Señor de los Saqueadores"
     }
     {
         en = "The Manhunter"
@@ -5228,7 +5228,7 @@ local pairs = [
     }
     {
         en = "The Menace of %randomtown%"
-        es = "la Amenaza de %randomtown%"
+        es = "La Amenaza de %randomtown%"
     }
     {
         en = "%randomname% the Red"
@@ -5284,7 +5284,7 @@ local pairs = [
     }
     {
         en = "The Scourge of %randomtown%"
-        es = "el Azote de %randomtown%"
+        es = "El Azote de %randomtown%"
     }
     {
         en = "%randomname% the Bleak"
@@ -5316,7 +5316,7 @@ local pairs = [
     }
     {
         en = "Baltasar the Toothless"
-        es = "Baltasar el Sin dientes"
+        es = "Baltasar el Desdentado"
     }
     {
         en = "Walter the Spider"
@@ -5336,7 +5336,7 @@ local pairs = [
     }
     {
         en = "Kha-Athlu the All-Ender"
-        es = "Kha-Athlu el Destructor de todo"
+        es = "Kha-Athlu el Fin de Todo"
     }
     {
         en = "Shaggaruth the Unending"
@@ -5356,7 +5356,7 @@ local pairs = [
     }
     {
         en = "Xa-Shutar the Eater of Worlds"
-        es = "Catu-luh el Devorador de mundos"
+        es = "Xa-Shutar el Devorador de Mundos"
     }
     {
         en = "Thohochoth the All-Ender"
@@ -5824,7 +5824,7 @@ local pairs = [
     }
     {
         en = "the Prince of Rot"
-        es = "el Príncipe podrido"
+        es = "el Príncipe de la Podredumbre"
     }
     {
         en = "the Hollow"
@@ -6567,7 +6567,7 @@ local pairs = [
     }
     {
         en = "Board"
-        es = "Fuerte"
+        es = "Tablón"
     }
     {
         en = "Wall"
@@ -6755,7 +6755,7 @@ local pairs = [
     }
     {
         en = "South Star"
-        es = "Estrella"
+        es = "Estrella del Sur"
     }
     {
         en = "Shamshir"
@@ -6787,7 +6787,7 @@ local pairs = [
     }
     {
         en = "Carver"
-        es = "Escultor"
+        es = "Trinchador"
     }
     {
         en = "War Cleaver"
@@ -6835,7 +6835,7 @@ local pairs = [
     }
     {
         en = "Render"
-        es = "Carnicero"
+        es = "Rasgador"
     }
     {
         en = "Whip"
@@ -7001,11 +7001,11 @@ local pairs = [
     }
     {
         en = "Brutality"
-        es = "Brutales"
+        es = "Brutalidad"
     }
     {
         en = "Breachers"
-        es = "Brechadores"
+        es = "Abrebrechas"
     }
     {
         en = "Edges"
@@ -7203,7 +7203,7 @@ local pairs = [
     }
     {
         en = "Thug's Bane"
-        es = "Azote de bandidos"
+        es = "Ruina de los matones"
     }
     {
         en = "Long Reach"
@@ -7287,7 +7287,7 @@ local pairs = [
     }
     {
         en = "Bloodletter"
-        es = "Destilador de Sangre"
+        es = "Sangradora"
     }
     {
         en = "Oathbreaker"
@@ -7633,7 +7633,7 @@ local pairs = [
     }
     {
         en = "Banger"
-        es = "Molienda"
+        es = "Porrazo"
     }
     {
         en = "Clobber"
@@ -7653,7 +7653,7 @@ local pairs = [
     }
     {
         en = "Mallet"
-        es = "Mallete"
+        es = "Maceta"
     }
     {
         en = "Armorbreaker"
@@ -7869,7 +7869,7 @@ local pairs = [
     }
     {
         en = "Stonefist"
-        es = "Puñetazo de Piedra"
+        es = "Puño de Piedra"
     }
     {
         en = "Pummel"
@@ -8615,7 +8615,7 @@ local pairs = [
     }
     {
         en = "Teal"
-        es = "Ánsar"
+        es = "Cerceta"
     }
     {
         en = "Earl"
@@ -8719,7 +8719,7 @@ local pairs = [
     }
     {
         en = "Snarrler"
-        es = "Rechinador"
+        es = "Gruñón"
     }
     {
         en = "Haze"
@@ -11002,7 +11002,7 @@ local pairs = [
     }
     {
         en = "Wolves of Bleak Forest"
-        es = "Lobos de Bosqueturbio"
+        es = "Lobos del Bosque Desolado"
     }
     {
         en = "Black Shields"
@@ -11042,7 +11042,7 @@ local pairs = [
     }
     {
         en = "King's End Company"
-        es = "Hermandad de la Rosa Llameante"
+        es = "Compañía del Fin del Rey"
     }
     {
         en = "Black Company"
@@ -11054,7 +11054,7 @@ local pairs = [
     }
     {
         en = "Walther's Fellowship"
-        es = "La compañía de Walther"
+        es = "Comunidad de Walther"
     }
     {
         en = "Grudgebringers"
@@ -11082,7 +11082,7 @@ local pairs = [
     }
     {
         en = "Unbroken Third"
-        es = "Inquebrantables Tres"
+        es = "Tercio Inquebrantable"
     }
     {
         en = "Dogs of War"
@@ -11098,7 +11098,7 @@ local pairs = [
     }
     {
         en = "Lords of War"
-        es = "Lords de la Guerra"
+        es = "Señores de la Guerra"
     }
     {
         en = "Northern Company"
@@ -11106,7 +11106,7 @@ local pairs = [
     }
     {
         en = "Forsaken Returned"
-        es = "Hermandad Sin Estandartes"
+        es = "Abandonados Retornados"
     }
     {
         en = "White Company"
@@ -11122,7 +11122,7 @@ local pairs = [
     }
     {
         en = "Chosen Few"
-        es = "Compañía Audaz"
+        es = "Los Pocos Elegidos"
     }
     {
         en = "Dead Men"
@@ -11222,7 +11222,7 @@ local pairs = [
     }
     {
         en = "Gota"
-        es = "Lioncaster"
+        es = "Gota"
     }
     {
         en = "Eisenstein"
@@ -11306,7 +11306,7 @@ local pairs = [
     }
     {
         en = "Thurah"
-        es = "Brossard"
+        es = "Thurah"
     }
     {
         en = "Kaltenborn"
@@ -11322,7 +11322,7 @@ local pairs = [
     }
     {
         en = "Harkon"
-        es = "Smallwood"
+        es = "Harkon"
     }
     {
         en = "Osten"
@@ -11370,7 +11370,7 @@ local pairs = [
     }
     {
         en = "City State of"
-        es = "Ciudad estado de"
+        es = "Ciudad Estado de"
     }
     {
         en = "City of"
@@ -11403,7 +11403,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "City State of <name:str>"
-        es = "Ciudad estado de <name>"
+        es = "Ciudad Estado de <name>"
     }
     {
         mode = "pattern"
@@ -12106,7 +12106,7 @@ local pairs = [
     }
     {
         en = "Valeshire"
-        es = "Valle de Valeshire"
+        es = "Comarca del Valle"
     }
     {
         en = "Ridland"
@@ -12162,7 +12162,7 @@ local pairs = [
     }
     {
         en = "Altmark"
-        es = "Altmark"
+        es = "Marca Vieja"
     }
     {
         en = "Neumark"
@@ -13166,7 +13166,7 @@ local pairs = [
     }
     {
         en = "Icehenge"
-        es = "Henge de Hielo"
+        es = "Crómlech de Hielo"
     }
     {
         en = "Frozen Burrows"
@@ -15476,7 +15476,7 @@ local pairs = [
     }
     {
         en = "Lawless Hideout"
-        es = "Escondite sin Ley"
+        es = "Escondite sin ley"
     }
     {
         en = "Brigands' Lair"
@@ -15612,7 +15612,7 @@ local pairs = [
     }
     {
         en = "Pursecutters' Cover"
-        es = "Refugio de los Corta Bolsas"
+        es = "Refugio de los Cortabolsas"
     }
     {
         en = "Highwaymen's Hideout"
@@ -16460,7 +16460,7 @@ local pairs = [
     }
     {
         en = "Nocturnal Hunger's Crypt"
-        es = "Cripta del Hambre Nocturno"
+        es = "Cripta del Hambre Nocturna"
     }
     {
         en = "Coven of the Flying Dead"
@@ -16864,7 +16864,7 @@ local pairs = [
     }
     {
         en = "Old %randomname%'s Hut"
-        es = "Cabaña vieja de %randomname%"
+        es = "Cabaña del viejo %randomname%"
     }
     {
         en = "Forgotten Woodcutter's Home"
@@ -17056,7 +17056,7 @@ local pairs = [
     }
     {
         en = "Browbreakers Camp"
-        es = "Campamento de los Rompe Cejas"
+        es = "Campamento de los Rompecejas"
     }
     {
         en = "Bloodguzzlers' Camp"
@@ -17064,7 +17064,7 @@ local pairs = [
     }
     {
         en = "Rotting Cranks Camp"
-        es = "Campamento de las Manivelas Putrefactas"
+        es = "Campamento de los Cascarrabias Putrefactos"
     }
     {
         en = "Shattered Axes Camp"
@@ -17076,11 +17076,11 @@ local pairs = [
     }
     {
         en = "Mirkwood Marauders Camp"
-        es = "Campamento de los Merodeadores de Mirkwood"
+        es = "Campamento de los Merodeadores del Bosque Negro"
     }
     {
         en = "Bonebreakers Camp"
-        es = "Campamento de los Rompe Huesos"
+        es = "Campamento de los Rompehuesos"
     }
     {
         en = "Meatchoppers Dump"
@@ -17092,7 +17092,7 @@ local pairs = [
     }
     {
         en = "Skullcracker Camp"
-        es = "Campamento de los Rompe Cráneos"
+        es = "Campamento de los Rompecráneos"
     }
     {
         en = "Raging Horde Camp"
@@ -17136,7 +17136,7 @@ local pairs = [
     }
     {
         en = "Wallsmashers' Encampment"
-        es = "Campamento de los Rompe Murallas"
+        es = "Campamento de los Rompemurallas"
     }
     {
         en = "Iron Jaws Den"
@@ -17160,7 +17160,7 @@ local pairs = [
     }
     {
         en = "Headcrusher's Garrison"
-        es = "Guarnición de los Rompe Cabezas"
+        es = "Guarnición del Aplastacabezas"
     }
     {
         en = "Warleader's Encampment"
@@ -17468,7 +17468,7 @@ local pairs = [
     }
     {
         en = "Tilted Tombstones"
-        es = "Lápidas Torcidas"
+        es = "Lápidas torcidas"
     }
     {
         en = "Hidden Graveyard"
@@ -17524,7 +17524,7 @@ local pairs = [
     }
     {
         en = "Crumbling Tombstones"
-        es = "Lápidas Derruidas"
+        es = "Lápidas derruidas"
     }
     {
         en = "Overturned Burial Ground"
@@ -17620,19 +17620,19 @@ local pairs = [
     }
     {
         en = "Long Tusks Den"
-        es = "Guarida de los Kolmilloz Largoz"
+        es = "Guarida de los Colmillos Largos"
     }
     {
         en = "Frenzied Axes Den"
-        es = "Guarida de las Achas Furiozas"
+        es = "Guarida de las Hachas Furiosas"
     }
     {
         en = "Blood Cleaver's Den"
-        es = "Guarida del Kortasangre"
+        es = "Guarida del Cortasangre"
     }
     {
         en = "Jagged Fangs Hideout"
-        es = "Escondite de los Kolmilloz Puntiagudoz"
+        es = "Escondite de los Colmillos Mellados"
     }
     {
         en = "Cave of the Ilskah Ghul"
@@ -17656,7 +17656,7 @@ local pairs = [
     }
     {
         en = "Bonebreaker's Cavern"
-        es = "Caverna de los Rompe Huesos"
+        es = "Caverna del Rompehuesos"
     }
     {
         en = "Cavern of the Boar"
@@ -17680,7 +17680,7 @@ local pairs = [
     }
     {
         en = "Skullsmasher's Grotto"
-        es = "Gruta de los Rompe Calaveraz"
+        es = "Gruta del Rompecalaveras"
     }
     {
         en = "Grotto of the Wild Men"
@@ -17688,7 +17688,7 @@ local pairs = [
     }
     {
         en = "Headchopper's Grotto"
-        es = "Gruta del Kortakabezaz"
+        es = "Gruta del Cortacabezas"
     }
     {
         en = "Cavern of the Green Death"
@@ -54154,7 +54154,7 @@ local pairs = [
     // FILE: scripts\items\ammo\legendary\quiver_of_coated_arrows.nut
     {
         en = "Bloodletter's Reach"
-        es = "Alcance del sangriento"
+        es = "Alcance del sangrador"
     }
     {
         en = "This strange quiver holds mundane arrows and is meant to be used with bows of all kinds. At the bottom is some sort of mechanism that releases a strange material from a hidden reservoir, coating arrowheads and causing them to inflict particularly grievous serrations. Investigation reveals no obvious explanation to the coating's source, or a way to extract it without disassembling the quiver entirely. Is automatically refilled after each battle if you have enough ammunition."
@@ -57773,7 +57773,7 @@ local pairs = [
     // FILE: scripts\items\misc\anatomist\goblin_overseer_potion_item.nut
     {
         en = "Deadeye's Draught"
-        es = "Poción de Ojo Muerto"
+        es = "Poción de Ojo Infalible"
     }
     {
         en = "Equal parts terrifying and annoying, the uncanny marksmanship of upper caste goblins has long been thought unobtainable by ordinary, self-respecting humans. With this wondrous potion, however, the discerning warrior can harness some of that latent skill for himself at minor cosmetic cost!"

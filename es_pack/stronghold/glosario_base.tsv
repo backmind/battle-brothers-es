@@ -1007,7 +1007,7 @@ Bladed Headguard	Casco afilado	objeto	scripts\items\helmets\named\named_metal_no
 Blazing Dome	Yelmo ardiente	objeto	scripts\items\helmets\named\red_and_gold_band_helmet.nut	
 Blazing Mail	Malla ardiente	objeto	scripts\items\armor\named\black_and_gold_armor.nut	
 Bloodgate Brew	Brebaje Puerta de sangre	objeto	scripts\items\misc\anatomist\hyena_potion_item.nut	
-Bloodletter's Reach	Alcance del sangriento	objeto	scripts\items\ammo\legendary\quiver_of_coated_arrows.nut	
+Bloodletter's Reach	Alcance del sangrador	objeto	scripts\items\ammo\legendary\quiver_of_coated_arrows.nut	
 Blotched Gambeson	Gambesón raído	objeto	scripts\items\armor\blotched_gambeson.nut	
 Blue Vial	Vial Azul	objeto	scripts\items\special\spiritual_reward_item.nut	
 Blunt Cleaver	Cuchilla roma	objeto	scripts\items\weapons\barbarians\blunt_cleaver.nut	
@@ -1078,7 +1078,7 @@ Dark Cowl	Capucha oscura	objeto	scripts\items\helmets\dark_cowl.nut
 Dark Rugged Surcoat	Sobrevesta oscura resistente	objeto	scripts\items\armor\ragged_dark_surcoat.nut	
 Dark Thick Tunic	Túnica gruesa oscura	objeto	scripts\items\armor\thick_dark_tunic.nut	
 Dastard's Valor	Valor del Cobarde	objeto	scripts\items\misc\anatomist\ancient_priest_potion_item.nut	
-Deadeye's Draught	Poción de Ojo Muerto	objeto	scripts\items\misc\anatomist\goblin_overseer_potion_item.nut	
+Deadeye's Draught	Poción de Ojo Infalible	objeto	scripts\items\misc\anatomist\goblin_overseer_potion_item.nut	
 Deadman's Drink	Bebida del Hombre Muerto	objeto	scripts\items\misc\anatomist\geist_potion_item.nut	
 Decayed Coat of Plates	Cota de placas deteriorada	objeto	scripts\items\armor\decayed_coat_of_plates.nut	
 Decayed Coat of Scales	Cota de escamas deteriorada	objeto	scripts\items\armor\decayed_coat_of_scales.nut	

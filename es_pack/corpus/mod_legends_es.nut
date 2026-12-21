@@ -2879,7 +2879,7 @@ local pairs = [
     // context: ::Const.Strings.NoblewomanTitles
     {
         en = "Markgräfin"
-        es = "Markgräfin"
+        es = "Margravina"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -2962,7 +2962,7 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Angel"
-        es = "el Ángel"
+        es = "El Ángel"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -3011,12 +3011,12 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Bear"
-        es = "el Oso"
+        es = "El Oso"
     }
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Dragon"
-        es = "el Dragón"
+        es = "El Dragón"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -3026,7 +3026,7 @@ local pairs = [
     // context: ::Const.Strings.LadyTitles
     {
         en = "The Unicorn"
-        es = "el Unicornio"
+        es = "El Unicornio"
     }
     // context: ::Const.Strings.LadyTitles
     {
@@ -6891,7 +6891,7 @@ local pairs = [
     // context: ::Const.Strings.LegendManhunterVeteranTitles
     {
         en = "the Relentless"
-        es = "Sin Tregua"
+        es = "el Implacable"
     }
     // en = "the Hyena"
     // en base_es
@@ -6922,7 +6922,7 @@ local pairs = [
     // context: ::Const.Strings.LegendManhunterVeteranTitles
     {
         en = "the Brute"
-        es = "la Bestia"
+        es = "el Bruto"
     }
     // context: ::Const.Strings.LegendManhunterVeteranTitles
     {
@@ -36158,7 +36158,7 @@ local pairs = [
     // context: ::Const.Strings.HedgeKnightTitles.extend()
     {
         en = "The Jouster"
-        es = "el Justador"
+        es = "El Justador"
     }
     // context: ::Const.Strings.HedgeKnightTitles.extend()
     {
@@ -40037,7 +40037,7 @@ local pairs = [
     // context: ::Const.Strings.MercenaryCompanyNames
     {
         en = "The Bulwark"
-        es = "El Baluarte"
+        es = "El Reducto"
     }
     // context: ::Const.Strings.MercenaryCompanyNames
     {
@@ -42884,7 +42884,7 @@ local pairs = [
     // context: ::Const.Strings.TerrainRegionNames
     {
         en = "Prowlers Woods"
-        es = "Bosque de los Acechadores"
+        es = "Bosque de Merodeadores"
     }
     // en = "Gloomy Woods"
     // en base_es
@@ -43967,7 +43967,7 @@ local pairs = [
     // context: ::Const.Strings.TerrainRegionNames
     {
         en = "Emerald Bassin"
-        es = "Hoya Esmeralda"
+        es = "Cuenca Esmeralda"
     }
     // en = "Pearl of the South"
     // en base_es
