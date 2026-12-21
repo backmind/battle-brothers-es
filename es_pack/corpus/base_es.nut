@@ -5172,11 +5172,11 @@ local pairs = [
     }
     {
         en = "Bloody %randomname%"
-        es = "Sangriento %randomname%"
+        es = "%randomname% el Sangriento"
     }
     {
         en = "Dreaded %randomname%"
-        es = "Temible %randomname%"
+        es = "%randomname% el Temible"
     }
     {
         en = "The Swine"
@@ -5216,7 +5216,7 @@ local pairs = [
     }
     {
         en = "Big %randomname%"
-        es = "Gran %randomname%"
+        es = "%randomname% el Grande"
     }
     {
         en = "%randomname% the Savage"
@@ -5224,7 +5224,7 @@ local pairs = [
     }
     {
         en = "Infamous %randomname%"
-        es = "Infame %randomname%"
+        es = "%randomname% el Infame"
     }
     {
         en = "The Menace of %randomtown%"

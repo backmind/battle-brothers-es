@@ -855,7 +855,7 @@ character_names.nut	572	ok	%randomname% the Slaughterer	%randomname% el Matador
 character_names.nut	578	ok	Barabas Brimstone	Barabas 'Azufre'	
 character_names.nut	582	ok	%randomname% Bloodbeard	%randomname% Barbasangrienta	
 character_names.nut	583	ok	Mead Jar %randomname%	%randomname% Tarro de aguamiel	
-character_names.nut	585	ok	Dreaded %randomname%	Temible %randomname%	
+character_names.nut	585	reparado	Dreaded %randomname%	Temible %randomname%	aplicado: %randomname% el Temible, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	586	reparado	The Swine	el Verraco	aplicado: El Verraco, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	605	ok	%randomname% the Pillager	%randomname% el Pirómano	licencia con lógica de saqueo e incendio (el Pirómano)
 character_names.nut	616	ok	Mickel Copperheart	Mickel Corazón de cobre	
