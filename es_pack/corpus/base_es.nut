@@ -2723,7 +2723,7 @@ local pairs = [
     }
     {
         en = "Oswald"
-        es = "Reginhard"
+        es = "Oswald"
     }
     {
         en = "Rabe"
@@ -3235,7 +3235,7 @@ local pairs = [
     }
     {
         en = "Skarbrand"
-        es = "Ragnarr"
+        es = "Skarbrand"
     }
     {
         en = "Sigbaal"
@@ -3255,7 +3255,7 @@ local pairs = [
     }
     {
         en = "the Pillager"
-        es = "el Asaltante"
+        es = "el Expoliador"
     }
     {
         en = "the Conquerer"
@@ -3299,7 +3299,7 @@ local pairs = [
     }
     {
         en = "Ironside"
-        es = "Brazo de Hierro"
+        es = "Costado de Hierro"
     }
     {
         en = "the Bloodied"
@@ -3331,7 +3331,7 @@ local pairs = [
     }
     {
         en = "the Everlasting"
-        es = "el Inmatable"
+        es = "el Perdurable"
     }
     {
         en = "Jamil"
@@ -4404,7 +4404,7 @@ local pairs = [
     }
     {
         en = "Warshout"
-        es = "el Espadachín Negro"
+        es = "El Espadachín Negro"
     }
     {
         en = "The Skulltaker"
@@ -5256,7 +5256,7 @@ local pairs = [
     }
     {
         en = "%randomname% the Pillager"
-        es = "%randomname% el Pirómano"
+        es = "%randomname% el Expoliador"
     }
     {
         en = "Lars the Lunatic"
@@ -5304,7 +5304,7 @@ local pairs = [
     }
     {
         en = "Casper the Cutpurse"
-        es = "Casper el Monedero"
+        es = "Casper el Cortabolsas"
     }
     {
         en = "Ottel Bleakheart"
@@ -7365,7 +7365,7 @@ local pairs = [
     }
     {
         en = "Tiebreaker"
-        es = "Rompecorreas"
+        es = "Desempate"
     }
     {
         en = "Penetrator"
@@ -7594,7 +7594,7 @@ local pairs = [
     }
     {
         en = "Manslayer"
-        es = "Destino"
+        es = "Matahombres"
     }
     {
         en = "Maul"
@@ -7750,7 +7750,7 @@ local pairs = [
     }
     {
         en = "Pincer"
-        es = "Ropera"
+        es = "Tenaza"
     }
     {
         en = "Gapcloser"
@@ -7758,7 +7758,7 @@ local pairs = [
     }
     {
         en = "Grace"
-        es = "Danza"
+        es = "Gracia"
     }
     {
         en = "Tremor"
@@ -7810,11 +7810,11 @@ local pairs = [
     }
     {
         en = "Shower"
-        es = "Confesor"
+        es = "Chaparrón"
     }
     {
         en = "Brutalizer"
-        es = "Gran Juicio"
+        es = "Brutalizador"
     }
     {
         en = "Warband"
@@ -7850,7 +7850,7 @@ local pairs = [
     }
     {
         en = "Stomper"
-        es = "Zancadillero"
+        es = "Pisoteador"
     }
     {
         en = "Bludgeon"
@@ -7858,11 +7858,11 @@ local pairs = [
     }
     {
         en = "Pillar"
-        es = "Machacagigantes"
+        es = "Pilar"
     }
     {
         en = "Giant's Mace"
-        es = "Maza de trol"
+        es = "Maza de gigante"
     }
     {
         en = "Stonefist"
@@ -7870,7 +7870,7 @@ local pairs = [
     }
     {
         en = "Pummel"
-        es = "Trituratierra"
+        es = "Tunda"
     }
     {
         en = "Warscythe"
@@ -7894,7 +7894,7 @@ local pairs = [
     }
     {
         en = "Powderstick"
-        es = "Aliento de Dragón"
+        es = "Vara de Pólvora"
     }
     {
         en = "Roar"
@@ -8091,7 +8091,7 @@ local pairs = [
     }
     {
         en = "of Slaughter"
-        es = "del Masacrador"
+        es = "de la Masacre"
     }
     {
         en = "of Carnage"
@@ -8256,7 +8256,7 @@ local pairs = [
     }
     {
         en = "Ominous"
-        es = "horripilante"
+        es = "de mal agüero"
     }
     {
         en = "Grisly"
@@ -8546,7 +8546,7 @@ local pairs = [
     }
     {
         en = "Hyde"
-        es = "Doug"
+        es = "Hyde"
     }
     {
         en = "Gruff"
@@ -8586,7 +8586,7 @@ local pairs = [
     }
     {
         en = "Dash"
-        es = "Roko"
+        es = "Centella"
     }
     {
         en = "Drake"
@@ -13361,7 +13361,7 @@ local pairs = [
     }
     {
         en = "Sunpan"
-        es = "Solpan"
+        es = "Cuenca del Sol"
     }
     {
         en = "The Dryweeds"
@@ -29400,7 +29400,7 @@ local pairs = [
     }
     {
         en = "the Councilman"
-        es = "el alcalde"
+        es = "el concejal"
     }
     {
         en = "the Councilor"
@@ -36485,7 +36485,7 @@ local pairs = [
     }
     {
         en = "Finsterwall"
-        es = "Fuerte Greenkeep"
+        es = "Muro Sombrío"
     }
     {
         en = "Dusterschanze"

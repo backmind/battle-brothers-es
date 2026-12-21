@@ -146,7 +146,7 @@ small_coast_fort.nut	6	ok	Weissenwacht	Zarpa Rota
 small_coast_fort.nut	7	ok	Sielburg	Costa Salada	
 small_forest_fort.nut	0	ok	Mooswehr	Aguasmil	
 small_forest_fort.nut	1	ok	Fuchsturm	Fuerte Astilla	
-small_forest_fort.nut	2	ok	Finsterwall	Fuerte Greenkeep	Greenkeep lee como nombre compuesto autónomo coherente con la familia de guiños
+small_forest_fort.nut	2	reparado	Finsterwall	Fuerte Greenkeep	aplicado: Muro Sombrío, revisión de licencias aprobada por el propietario el 22/12
 small_forest_fort.nut	3	ok	Dusterschanze	Nuevo Barril	
 small_forest_fort.nut	4	ok	Eulenturm	Torreón Robleviejo	
 small_forest_fort.nut	5	ok	Schwarzwacht	Bosquealto	
@@ -531,7 +531,7 @@ hunting_alps_contract.nut	5	reparado	nachtmars	alps	misma ventana; aplicado: ter
 have_all_provisions_ambition.nut	17	ok	<ret>\n- Smoked Ham	<ret>\n- Jamón Ahumado	
 have_all_provisions_ambition.nut	20	ok	<ret>\n- Dates	<ret>\n- Dátiles	
 have_all_provisions_ambition.nut	21	ok	<ret>\n- Rice	<ret>\n- Arroz	
-councilman.nut	1	ok	the Councilman	el Alcalde	licencia razonable para un cargo municipal
+councilman.nut	1	reparado	the Councilman	el Alcalde	aplicado: el concejal, revisión de licencias aprobada por el propietario el 22/12
 councilman.nut	2	ok	the Councilor	el Magistrado	repite el valor de the Magistrate (anatomist_background), nombre común de cargo, aceptable
 councilman.nut	3	reparado	the Steward	el Consejero	el Consejero pertenece con más propiedad a the Councilor (vecino 2); Steward sería el Senescal (libre) o el Mayordomo; propuesta el Senescal; clase traducción, lo decide el propietario; aplicado: el Senescal, decisión del propietario 24/08
 player.nut	32	ok	Beheaded	Decapitado	
@@ -747,7 +747,7 @@ strings.nut	899	ok	Scorching Shire	Comarca Abrasadora
 strings.nut	902	ok	Southmark	Marca del Sur	
 strings.nut	903	ok	The Scald	La Quemadura	
 strings.nut	905	ok	Droughtshire	Comarca de la Sequía	
-strings.nut	906	ok	Sunpan	Solpan	cercano a Burnend (Quemadura); el artículo distingue y el original ya es así de próximo
+strings.nut	906	reparado	Sunpan	Solpan	aplicado: Cuenca del Sol, revisión de licencias aprobada por el propietario el 22/12
 strings.nut	907	ok	The Dryweeds	Los Pastos Secos	
 strings.nut	908	ok	Thornvale	Valle de las Espinas	
 strings.nut	913	ok	Razorshrub	Matorral Cortante	
@@ -777,27 +777,27 @@ strings.nut	1024	ok	Gifted	Dotado
 strings.nut	1027	ok	Overwhelm	Abrumar	
 character_names.nut	61	reparado	Henrik	Henry	anglicismo en el pool germano y sin dueño en el corpus (no existe en Henry); en tanda: ¿revertir a Henrik o es guiño?; aplicado: Henrik idéntico, decisión 24/08; el anglicismo rompía el pool germano
 character_names.nut	110	reparado	Theudobald	Teodobald	aplicado: Teobaldo, revisión de las listas de nombres aprobada por el propietario el 21/12
-character_names.nut	143	ok	Oswald	Reginhard	sustitución germana del traductor (no existe en Reginhard); misma clase que Sorrel a Jaskier
+character_names.nut	143	reparado	Oswald	Reginhard	aplicado: Oswald, revisión de licencias aprobada por el propietario el 22/12
 character_names.nut	170	ok	Sorrel	Jaskier	el guiño canónico: Jaskier, no tocar
 character_names.nut	220	ok	Raimund	Raimundo	
 character_names.nut	231	ok	Bertha	Berta	
 character_names.nut	232	ok	Mathilda	Matilda	
-character_names.nut	259	ok	Skarbrand	Ragnarr	sustitución del traductor, guiño a Ragnar; sin dueño en el corpus
-character_names.nut	264	ok	the Pillager	el Asaltante	
+character_names.nut	259	reparado	Skarbrand	Ragnarr	aplicado: Skarbrand, revisión de licencias aprobada por el propietario el 22/12
+character_names.nut	264	reparado	the Pillager	el Asaltante	aplicado: el Expoliador, revisión de licencias aprobada por el propietario el 22/12
 character_names.nut	265	ok	the Conquerer	el Conquistador	repite el Conquistador de The Conqueror con artículo distinto; título común, contextos disjuntos
 character_names.nut	267	ok	the Despoiler	el Saqueador	
 character_names.nut	270	ok	Skullcrusher	Rompecráneos	
 character_names.nut	271	ok	Bonebreaker	Rompehuesos	
 character_names.nut	272	reparado	Slaughterborne	Causamatanzas	aplicado: Nacido de la Matanza, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	274	ok	Battleborn	Nacido en batalla	
-character_names.nut	275	ok	Ironside	Brazo de Hierro	licencia: Brazo de Hierro por Ironside, sin colisión
+character_names.nut	275	reparado	Ironside	Brazo de Hierro	aplicado: Costado de Hierro, revisión de licencias aprobada por el propietario el 22/12; conserva el guiño a Björn Ironside
 character_names.nut	276	ok	the Bloodied	el Sangriento	
 character_names.nut	278	ok	Beastblood	Sangre de Bestia	
 character_names.nut	279	reparado	the Wolfclaw	Garra de Lobo	aplicado: la Garra de Lobo, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	280	ok	the Savage	el Fiero	el Fiero esquiva la colisión con Salvaje (Wildman)
 character_names.nut	281	reparado	the Bloodletter	el Carasangrienta	aplicado: el Sangrador, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	282	ok	the Crusher	el Rompedor	
-character_names.nut	283	ok	the Everlasting	el Inmatable	el Inmatable, voz del traductor, deliberada
+character_names.nut	283	reparado	the Everlasting	el Inmatable	aplicado: el Perdurable, revisión de licencias aprobada por el propietario el 22/12
 character_names.nut	284	reparado	Amira	Altair	aplicado: Amira. Legends lo usa como nombre de mujer; el guiño a Altair (Assassin's Creed) se retira, decisión del propietario del 21/12
 character_names.nut	285	ok	Ibn Sahr	Ibn Laha'ad	guiño Assassin's Creed
 character_names.nut	292	ok	the Brutalizer	el Brutal	
@@ -817,7 +817,7 @@ character_names.nut	444	ok	the Unbeaten	el Invencible
 character_names.nut	447	ok	the Skillful	el Hábil	
 character_names.nut	453	ok	Steelwielder	Portador de acero	
 character_names.nut	459	ok	Mancrusher	Aplastahombres	
-character_names.nut	460	ok	Warshout	el Espadachín Negro	sustitución del traductor consistente: el en Warshout aparece dos veces en el corpus con este mismo valor
+character_names.nut	460	reparado	Warshout	el Espadachín Negro	aplicado: El Espadachín Negro, revisión de licencias aprobada por el propietario el 22/12; guiño a Guts (Berserk), con mayúscula por ser nombre suelto
 character_names.nut	461	reparado	The Skulltaker	el Tomador de cráneos	aplicado: El Tomador de Cráneos, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	464	ok	Sureshot	Tiroseguro	
 character_names.nut	467	ok	%randomname% the Sniper	%randomname% el Francotirador	
@@ -857,9 +857,9 @@ character_names.nut	582	ok	%randomname% Bloodbeard	%randomname% Barbasangrienta
 character_names.nut	583	ok	Mead Jar %randomname%	%randomname% Tarro de aguamiel	
 character_names.nut	585	reparado	Dreaded %randomname%	Temible %randomname%	aplicado: %randomname% el Temible, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	586	reparado	The Swine	el Verraco	aplicado: El Verraco, revisión de las listas de nombres aprobada por el propietario el 21/12
-character_names.nut	605	ok	%randomname% the Pillager	%randomname% el Pirómano	licencia con lógica de saqueo e incendio (el Pirómano)
+character_names.nut	605	reparado	%randomname% the Pillager	%randomname% el Pirómano	aplicado: %randomname% el Expoliador, revisión de licencias aprobada por el propietario el 22/12
 character_names.nut	616	ok	Mickel Copperheart	Mickel Corazón de cobre	
-character_names.nut	617	ok	Casper the Cutpurse	Casper el Monedero	metonimia defendible (el Monedero); el Cortabolsas exacto vive en thief_background sin colisión visible
+character_names.nut	617	reparado	Casper the Cutpurse	Casper el Monedero	aplicado: Casper el Cortabolsas, revisión de licencias aprobada por el propietario el 22/12
 character_names.nut	618	ok	Ottel Bleakheart	Ottel Corazón desolado	
 character_names.nut	619	ok	Joost Crowntaker	Joost Tomacoronas	
 character_names.nut	620	reparado	Baltasar the Toothless	Baltasar el Sin dientes	aplicado: Baltasar el Desdentado, revisión de las listas de nombres aprobada por el propietario el 21/12
@@ -940,7 +940,7 @@ item_names.nut	191	ok	Bolter	Virotera
 item_names.nut	192	ok	Spitter	Escupidora	
 item_names.nut	193	ok	Nailer	Clavadora	
 item_names.nut	194	ok	Thrower	Lanzador	
-item_names.nut	199	ok	Tiebreaker	Rompecorreas	licencia: lee tie como atadura (Rompecorreas); sin dueño ajeno
+item_names.nut	199	reparado	Tiebreaker	Rompecorreas	aplicado: Desempate, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	200	ok	Penetrator	Penetrador	
 item_names.nut	202	ok	Spearthrower	Lanzavenablos	
 item_names.nut	203	ok	Skyfire	Fuego Celeste	
@@ -979,7 +979,7 @@ item_names.nut	252	ok	Smasher	Aplastador
 item_names.nut	253	ok	Crusher	Triturador	
 item_names.nut	254	ok	Club	Estaca de guerra	
 item_names.nut	256	ok	Cudgel	Porra gigante	
-item_names.nut	257	ok	Manslayer	Destino	Destino: sustitución de sabor sin dueño ajeno (no existe en Destiny ni Fate)
+item_names.nut	257	reparado	Manslayer	Destino	aplicado: Matahombres, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	258	ok	Maul	Almádena	
 item_names.nut	259	ok	Mauler	Desmenuzador	
 item_names.nut	260	ok	Domination	Dominación	
@@ -1002,30 +1002,30 @@ item_names.nut	284	ok	Needles	Agujas
 item_names.nut	289	reparado	Barbs	Garfios	barb es lengüeta o púa, garfio es hook; Púas es de Spikes; en tanda: Lengüetas; aplicado: Lengüetas, decisión 24/08; nombra los venablos por sus puntas con lengüeta
 item_names.nut	290	ok	Spines	Espinas dorsales	espeja al singular Spine (Espina dorsal)
 item_names.nut	293	ok	Harpoons	Arpones	
-item_names.nut	295	ok	Pincer	Ropera	Ropera: sabor de esgrima en su familia (Gapcloser, Grace); sin dueño ajeno, no existe en Rapier
+item_names.nut	295	reparado	Pincer	Ropera	aplicado: Tenaza, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	296	ok	Gapcloser	Acortadistancias	
-item_names.nut	297	ok	Grace	Danza	
+item_names.nut	297	reparado	Grace	Danza	aplicado: Gracia, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	298	reparado	Tremor	Temblores	plural para singular; aplicado: Temblor
 item_names.nut	299	ok	Earthshaker	Terremoto	
 item_names.nut	300	ok	Ironbiter	Mordedor de Hierro	
 item_names.nut	301	ok	Gatecrasher	Rompepuertas	
 item_names.nut	302	ok	Thunderer	Tronador	
 item_names.nut	305	ok	Flesh Tearer	Rasgacarne	
-item_names.nut	310	ok	Shower	Confesor	familia litúrgica deliberada del incensario: Coro, Confesor, Gran Juicio
-item_names.nut	311	ok	Brutalizer	Gran Juicio	ver 310
+item_names.nut	310	reparado	Shower	Confesor	aplicado: Chaparrón, revisión de licencias aprobada por el propietario el 22/12
+item_names.nut	311	reparado	Brutalizer	Gran Juicio	aplicado: Brutalizador, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	314	ok	Phalanx	Falange	
 item_names.nut	315	ok	Headcrusher	Machacacabezas	
 item_names.nut	316	ok	Shieldbender	Rompeescudos	
 item_names.nut	317	ok	Skullcracker	Trituracalaveras	
 item_names.nut	318	ok	Bonegrinder	Machacahuesos	
 item_names.nut	319	ok	Skullwarper	Deformacráneos	
-item_names.nut	320	ok	Stomper	Zancadillero	licencia pisotear/zancadilla
+item_names.nut	320	reparado	Stomper	Zancadillero	aplicado: Pisoteador, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	321	ok	Bludgeon	Maza barreteada	barreteada, voz válida: reforzada con barretas
-item_names.nut	322	ok	Pillar	Machacagigantes	licencia de sabor; y Maza de trol en el vecino es coherente con Unhold=Trol
-item_names.nut	325	ok	Pummel	Trituratierra	licencia en la familia sísmica
+item_names.nut	322	reparado	Pillar	Machacagigantes	aplicado: Pilar, revisión de licencias aprobada por el propietario el 22/12
+item_names.nut	325	reparado	Pummel	Trituratierra	aplicado: Tunda, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	326	ok	Warscythe	Guadaña de guerra	
 item_names.nut	327	ok	Sickle	Hoz	
-item_names.nut	331	ok	Powderstick	Aliento de Dragón	Aliento de Dragón: familia de armas de fuego con sabor dracónico deliberado
+item_names.nut	331	reparado	Powderstick	Aliento de Dragón	aplicado: Vara de Pólvora, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	335	ok	Dragontongue	Lengua de Dragón	
 item_names.nut	337	ok	Thunderrod	Vara de Trueno	
 item_names.nut	338	reparado	Firespitter	Tormenta de Verano	Tormenta de Verano no tiene relación con firespitter; en tanda: Escupefuego; aplicado: Escupefuego, decisión 24/08
@@ -1045,7 +1045,7 @@ item_names.nut	363	ok	Chieftain's	del Jefe
 item_names.nut	368	ok	Despoiler's	del saqueador	pareja con el Saqueador (the Despoiler)
 item_names.nut	369	ok	Reaver's	de los saqueadores	plural que esquiva al vecino Despoiler's
 item_names.nut	371	ok	Chilling	de escarcha	valor de TAREA-modificadores, deliberado
-item_names.nut	378	ok	of Slaughter	del Masacrador	licencia persona por abstracto
+item_names.nut	378	reparado	of Slaughter	del Masacrador	aplicado: de la Masacre, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	379	reparado	of Carnage	del Carnicero	del Carnicero es de The Butcher; carnage es carnicería; en tanda: de la Carnicería; aplicado: de la Matanza (elección del propietario sobre de la Carnicería), 24/08; el Carnicero vuelve a ser solo The Butcher
 item_names.nut	381	ok	of Defiance	del Desafío	
 item_names.nut	385	ok	Manhunter's	del Cazador de hombres	
@@ -1061,7 +1061,7 @@ item_names.nut	411	ok	Marvellous	admirable	valor de TAREA-modificadores, deliber
 item_names.nut	417	ok	Malignant	de malignidad	valor de TAREA-modificadores, deliberado
 item_names.nut	418	reparado	Violent	de furia	aplicado: sin par suelto, que es nombre de pila en Legends; «de furia» va dentro del nombre del arma, decisión del propietario del 21/12
 item_names.nut	419	ok	Lethal	letal	valor de TAREA-modificadores
-item_names.nut	420	ok	Ominous	horripilante	licencia dentro del par Ominous/Grisly
+item_names.nut	420	reparado	Ominous	horripilante	aplicado: de mal agüero, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	422	ok	Magnificent	sin par	valor de TAREA-modificadores, deliberado
 item_names.nut	423	ok	Exquisite	sublime	valor de TAREA-modificadores, deliberado
 item_names.nut	439	reparado	Stinging	picante	falso amigo: stinging no es picante de sabor; aplicado: urticante, invariable
@@ -1093,9 +1093,9 @@ item_names.nut	482	ok	Unshakeable	imperturbable
 item_names.nut	484	ok	Callous	sin piedad	valor de TAREA-modificadores, deliberado
 item_names.nut	485	ok	Unbending	inflexible	
 item_names.nut	489	ok	Bane	Ruina	
-item_names.nut	491	ok	Hyde	Doug	sustitución de licencia en el pool de perros
+item_names.nut	491	reparado	Hyde	Doug	aplicado: Hyde, revisión de licencias aprobada por el propietario el 22/12; el inglés ya guiña a Mr. Hyde
 item_names.nut	497	ok	Brazen	Descarado	
-item_names.nut	501	ok	Dash	Roko	sustitución de licencia en el pool de perros
+item_names.nut	501	reparado	Dash	Roko	aplicado: Centella, revisión de licencias aprobada por el propietario el 22/12
 item_names.nut	503	ok	Finch	Pinzón	
 item_names.nut	505	ok	Biter	Mordedor	
 item_names.nut	506	reparado	Teal	Ánsar	aplicado: Cerceta, revisión de las listas de nombres aprobada por el propietario el 21/12

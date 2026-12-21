@@ -120,8 +120,8 @@ Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son de
 | Antlerfold | Bosque de los Cien Acres | Winnie the Pooh |
 | Ibn Sahr | Ibn Laha'ad | Assassin's Creed |
 | Hoberfeste / Feldfeste | Windsor / Warwick | castillos ingleses reales |
-| Finsterwall | Fuerte Greenkeep | nombre compuesto autónomo |
-| Oswald / Skarbrand / Warshout | Reginhard / Ragnarr / el Espadachín Negro | sustituciones del traductor |
+| Warshout | El Espadachín Negro | Guts, de Berserk |
+| Ironside | Costado de Hierro | Björn Ironside, el hijo de Ragnar Lodbrok; el guiño es del inglés, y el castellano toma la forma de su apodo |
 | The Third Crone (Legends) | La Tercera Anciana | la diosa triple (Doncella, Madre y Anciana), como los demás HexeChampionNames; «Bruja» perdía el guiño |
 | Big Cocks (Legends, arena) | Pollas gordas | el doble sentido del inglés: en España llega el chiste, y en América se lee literal, «gallinas jóvenes» |
 
