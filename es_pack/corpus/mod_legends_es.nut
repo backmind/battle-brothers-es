@@ -40736,7 +40736,7 @@ local pairs = [
     // context: ::Const.Strings.NobleHouseNames
     {
         en = "Ottonian"
-        es = "Otónida"
+        es = "Ottonian"
     }
     // context: ::Const.Strings.NobleHouseNames
     {
@@ -40786,7 +40786,7 @@ local pairs = [
     // context: ::Const.Strings.NobleHouseNames
     {
         en = "Salian"
-        es = "Salia"
+        es = "Salian"
     }
     // context: ::Const.Strings.NobleHouseNames
     {
@@ -41333,7 +41333,7 @@ local pairs = [
     // context: ::Const.Strings.NobleHouseNames
     {
         en = "Grey"
-        es = "Grey"
+        es = "Gris"
     }
     // context: ::Const.Strings.NobleHouseNames
     {
@@ -41438,7 +41438,7 @@ local pairs = [
     // context: ::Const.Strings.NobleHouseNames
     {
         en = "Steel"
-        es = "Steel"
+        es = "Acero"
     }
     // context: ::Const.Strings.NobleHouseNames
     {
@@ -85367,7 +85367,7 @@ local pairs = [
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
         en = "Perhaps %they_slave% are to become a blade dancer?"
-        es = "¿Quizá su camino sea el de los Danzadores de la Espada?"
+        es = "¿Quizá su camino sea el de los danzarines de cuchillas?"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.getResult
     // en = "C4"  // id de pantalla que devuelve getResult, no se muestra
@@ -85446,7 +85446,7 @@ local pairs = [
         // Text = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown to be favoring speed and precision over other qualities of a warrior. Their new charge as a blade dancer suits them perfectly.",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_156.png[/img]%slave% has shown to be favoring speed and precision over other qualities of a warrior. Their new charge as a blade dancer suits them perfectly."
-        es = "[img]gfx/ui/events/event_156.png[/img]%slave% ha demostrado que prefiere la velocidad y la precisión a otras cualidades del guerrero. Su nuevo cometido entre los Danzadores de la Espada le va como anillo al dedo."
+        es = "[img]gfx/ui/events/event_156.png[/img]%slave% ha demostrado que prefiere la velocidad y la precisión a otras cualidades del guerrero. Su nuevo cometido entre los danzarines de cuchillas le va como anillo al dedo."
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Options.Text
     {
@@ -85456,14 +85456,14 @@ local pairs = [
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start._event.m.Slave.getBackground().m.RawDescription
     {
         en = "Previously a slave, %name% earned their place in the nomadic tribe as a Bladedancer"
-        es = "%name%, que antes vivía en la esclavitud, se ganó su lugar en la tribu nómada entre los Danzadores de la Espada"
+        es = "%name%, que antes vivía en la esclavitud, se ganó su lugar en la tribu nómada entre los danzarines de cuchillas"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().start.List.push().text
     {
         // text = _event.m.Slave.getName() + " is now paid a wage as a Bladedancer"
         mode = "pattern"
         en = "<name:str> is now paid a wage as a Bladedancer"
-        es = "<name> ahora cobra un salario como Danzador de la Espada"
+        es = "<name> ahora cobra un salario como danzarín de cuchillas"
     }
     // context: legends_nomads_convert_slave_event.create.m.Screens.push().Text
     {
@@ -95065,12 +95065,12 @@ local pairs = [
     // context: legends_nomad_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States will start and remain hostile. Northern Nobles will have a cold relationship with you but will not decline. Other Nomads are friendly to you.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Steppe settlements may contain Nomads displaced from their lands willing to fight for you. Nomads, Muladis, Indebted and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Indebted gain 'Colossus'.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta en el desierto. \n[color=#bcad8c]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado empiezan siendo hostiles y lo seguirán siendo. Los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Los demás nómadas te son amistosos.\n[color=#bcad8c]Vida nómada:[/color] El radio de visión aumenta un 30% en el mapa del mundo. En los asentamientos de la estepa puede haber nómadas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes, endeudados y Danzadores de la Espada cuestan un 25% menos de contratar y mantener.\n[color=#bcad8c]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los Danzadores de la Espada obtienen la ventaja «Esquivar». Los endeudados obtienen «Coloso».[/p]"
+        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta en el desierto. \n[color=#bcad8c]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado empiezan siendo hostiles y lo seguirán siendo. Los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Los demás nómadas te son amistosos.\n[color=#bcad8c]Vida nómada:[/color] El radio de visión aumenta un 30% en el mapa del mundo. En los asentamientos de la estepa puede haber nómadas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes, endeudados y danzarines de cuchillas cuestan un 25% menos de contratar y mantener.\n[color=#bcad8c]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «Esquivar». Los endeudados obtienen «Coloso».[/p]"
     }
     // context: legends_nomad_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript hunted in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States are hostile and will always decline in favour with you while Northern Nobles will have a cold relationship with you but will not decline. The more nomads in your party the stronger this effect will be.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Settlements may contain Nomads and Bladedancers displaced from their lands willing to fight for you. Nomads, Muladis and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Other Nomads are friendly to you.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta perseguidos en el desierto. \n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado son hostiles y su favor hacia ti no dejará de caer, mientras que los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Cuantos más nómadas haya en tu grupo, más fuerte será este efecto.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=%positive%]30%[/color] en el mapa del mundo. En los asentamientos puede haber nómadas y Danzadores de la Espada desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes y Danzadores de la Espada cuestan un [color=%positive%]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los Danzadores de la Espada obtienen la ventaja «Esquivar». Los demás nómadas te son amistosos.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta perseguidos en el desierto. \n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado son hostiles y su favor hacia ti no dejará de caer, mientras que los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Cuantos más nómadas haya en tu grupo, más fuerte será este efecto.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=%positive%]30%[/color] en el mapa del mundo. En los asentamientos puede haber nómadas y danzarines de cuchillas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes y danzarines de cuchillas cuestan un [color=%positive%]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «Esquivar». Los demás nómadas te son amistosos.[/p]"
     }
     // context: legends_nomad_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {

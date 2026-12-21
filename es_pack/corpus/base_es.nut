@@ -2591,7 +2591,7 @@ local pairs = [
     }
     {
         en = "Theudobald"
-        es = "Teodobald"
+        es = "Teobaldo"
     }
     {
         en = "Havard"
@@ -3883,7 +3883,7 @@ local pairs = [
     }
     {
         en = "the Dust Dancer"
-        es = "el Bailarín del polvo"
+        es = "el Danzarín del Polvo"
     }
     {
         en = "the Golden Vulture"
@@ -3999,7 +3999,7 @@ local pairs = [
     }
     {
         en = "The Dust Dancer"
-        es = "El Bailarín del polvo"
+        es = "El Danzarín del Polvo"
     }
     {
         en = "The Golden Vulture"
@@ -4047,7 +4047,7 @@ local pairs = [
     }
     {
         en = "%randomsouthernname% the Blade Dancer"
-        es = "%randomsouthernname% el danzarín de cuchillas"
+        es = "%randomsouthernname% el Danzarín de Cuchillas"
     }
     {
         en = "%randomsouthernname% the Swift"
@@ -4059,7 +4059,7 @@ local pairs = [
     }
     {
         en = "%randomsouthernname% the Dust Dancer"
-        es = "%randomsouthernname% el Bailarín del polvo"
+        es = "%randomsouthernname% el Danzarín del Polvo"
     }
     {
         en = "%randomsouthernname% the Glistening Edge"
@@ -4336,7 +4336,7 @@ local pairs = [
     }
     {
         en = "Bladedancer"
-        es = "Danzador de la Espada"
+        es = "Danzarín de Espadas"
     }
     {
         en = "the Unbeaten"
@@ -6913,7 +6913,7 @@ local pairs = [
     }
     {
         en = "Widowmaker"
-        es = "Viudahacedora"
+        es = "Hacedora de viudas"
     }
     {
         en = "Destroyer"
@@ -17776,7 +17776,7 @@ local pairs = [
     }
     {
         en = "Reavers' Basecamp"
-        es = "Campamento base de Incursores"
+        es = "Campamento base de los Asaltantes"
     }
     {
         en = "Pillagers' Jurts"
@@ -17804,7 +17804,7 @@ local pairs = [
     }
     {
         en = "Reavers' Jurts"
-        es = "Yurtas de los Incursores"
+        es = "Yurtas de los Asaltantes"
     }
     {
         en = "Clansmen's Retreat"

@@ -55,7 +55,7 @@ item_names.nut	84	ok	Reaver	Saqueador
 item_names.nut	85	ok	Harbinger	Presagio	
 item_names.nut	86	reparado	Skullsplitter	Verdugo	aplicado: Partecraneos. Lo sostiene el censo, no el modelo: toda la zona es ciega
 item_names.nut	87	reparado	Deathbringer	Partecráneos	aplicado: Llevamuerte, que es Deathbringer y estaba en el 88
-item_names.nut	88	reparado	Widowmaker	Llevamuerte	aplicado: Viudahacedora, coherente con el plural de 108
+item_names.nut	88	reparado	Widowmaker	Llevamuerte	aplicado: Viudahacedora, coherente con el plural de 108; después aplicado: Hacedora de viudas, revisión de las listas de nombres aprobada por el propietario el 21/12
 item_names.nut	90	ok	Shieldbreaker	Quebrantaescudos	
 item_names.nut	92	ok	Spath	Espata	
 item_names.nut	93	ok	Poleblade	Hoja enastada	
@@ -776,7 +776,7 @@ strings.nut	1022	ok	Rotation	Rotación
 strings.nut	1024	ok	Gifted	Dotado	
 strings.nut	1027	ok	Overwhelm	Abrumar	
 character_names.nut	61	reparado	Henrik	Henry	anglicismo en el pool germano y sin dueño en el corpus (no existe en Henry); en tanda: ¿revertir a Henrik o es guiño?; aplicado: Henrik idéntico, decisión 24/08; el anglicismo rompía el pool germano
-character_names.nut	110	ok	Theudobald	Teodobald	
+character_names.nut	110	reparado	Theudobald	Teodobald	aplicado: Teobaldo, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	143	ok	Oswald	Reginhard	sustitución germana del traductor (no existe en Reginhard); misma clase que Sorrel a Jaskier
 character_names.nut	170	ok	Sorrel	Jaskier	el guiño canónico: Jaskier, no tocar
 character_names.nut	220	ok	Raimund	Raimundo	
@@ -812,7 +812,7 @@ character_names.nut	428	ok	the Bloody	el Sanguinario
 character_names.nut	431	ok	the Younger	el Menor	
 character_names.nut	439	ok	the Fencer	el Esgrimista	
 character_names.nut	441	ok	Quickblade	Hojaveloz	
-character_names.nut	443	reparado	Bladedancer	Danzor de la Espada	Danzor no es palabra; aplicado: Danzador de la Espada
+character_names.nut	443	reparado	Bladedancer	Danzor de la Espada	Danzor no es palabra; aplicado: Danzador de la Espada; después aplicado: Danzarín de Espadas, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	444	ok	the Unbeaten	el Invencible	
 character_names.nut	447	ok	the Skillful	el Hábil	
 character_names.nut	453	ok	Steelwielder	Portador de acero	
@@ -1116,3 +1116,4 @@ item_names.nut	538	ok	Longfang	Colmillo largo
 item_names.nut	539	ok	Chomper	Devorador	
 item_names.nut	540	ok	Redtooth	Diente rojo	
 item_names.nut	542	ok	Stormtail	Cola de tormenta	
+character_names.nut	502	ok	the Hawk	el Azor	decisión del propietario 21/12: se queda «el Azor», porque «the Falcon» ya es «el Halcón» en la misma tabla (índice de la cola de 2026-12-21)
