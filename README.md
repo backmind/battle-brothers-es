@@ -89,13 +89,13 @@ Las cifras del juego base y sus expansiones salen del corpus de este repositorio
 <!-- METRICAS:INICIO (autogenerado por es_pack/tools/update_readme_metrics.py; no editar a mano) -->
 | | |
 |---|---|
-| Pares distribuidos | 16.171 |
-| De ellos, patrones con variables | 1.321 |
+| Pares distribuidos | 16.178 |
+| De ellos, patrones con variables | 1.322 |
 | De ellos, nacidos fuera de la extracción (composición, MSU, QA) | 969 |
 | Pares por id (homógrafos) | 28 |
 | En cuarentena de patrones | 0 |
 | Sin traducir | 0 |
-| Claves internas adjudicadas | 765 |
+| Claves internas adjudicadas | 768 |
 | Módulos de interfaz traducidos | 39 |
 <!-- METRICAS:FIN -->
 

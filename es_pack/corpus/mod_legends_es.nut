@@ -21582,7 +21582,7 @@ local pairs = [
     // context: ::Legends.GatheringLoot.TargetDefs[::Legends.Profession.LegendMining].Slate.Name
     {
         en = "Slate"
-        es = "Slate"
+        es = "Pizarra"
     }
     // en = "Stone"
     // en base_es
@@ -25726,8 +25726,7 @@ local pairs = [
         en = "Gregers"
         es = "Gregers"
     }
-    // en = "Grim"
-    // en base_es
+    // en = "Grim"  // nombre de pila: sin par a propósito (ver base_es)
     // en = "Gunnar"
     // en base_es
     // context: ::Const.Strings.CharacterNames
@@ -26883,8 +26882,7 @@ local pairs = [
         en = "Cobbo"
         es = "Cobbo"
     }
-    // en = "Cord"
-    // en base_es
+    // en = "Cord"  // nombre de pila: sin par a propósito (ver base_es)
     // context: ::Const.Strings.CharacterNames
     {
         en = "Cyprian"
@@ -34683,8 +34681,7 @@ local pairs = [
         en = "Verounica"
         es = "Verounica"
     }
-    // en = "Violent"
-    // en base_es
+    // en = "Violent"  // nombre de pila: sin par a propósito (ver base_es)
     // context: ::Const.Strings.CharacterNamesFemale
     {
         en = "Adele"

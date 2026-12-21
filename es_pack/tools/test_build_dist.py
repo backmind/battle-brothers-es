@@ -2367,31 +2367,13 @@ def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
     assert malos == []
 
 
-def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
-    """Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._, y en Legends 20
-    cada línea de tooltip ya traducida vuelve a pasar por ahí: si un «es» casa
-    con otro par o con una regla, el jugador lee la segunda traducción («El
-    King's Bounty» salía «Recompensa de El King»). Corre
-    sq_probe_doble_pasada.nut con el runtime real, los packs como en el zip y
-    el orden y la memoria del preload: ningún valor literal ni por id del base
-    o de Legends cambia, pasa del tope de llamadas o lanza un error, salvo las
-    excepciones anotadas en la sonda. Sin intérprete Squirrel o sin stdlib, se
-    salta."""
-    import os
-    import subprocess
-
-    import pytest
-
+def _packs_como_en_el_zip(tmp_path):
+    """Los packs del base y de Legends como van al zip, en el orden del preload,
+    y al lado orden.nut y memo.nut, el orden de reglas y la memoria de
+    translate() que el preload lleva dentro."""
     from build_dist import (CORPUS, IDS, REPO, SRC, cabecera, corpus_del_pack, emit,
                             es_golosa, literalizar)
-    from check_syntax import localiza_interprete
 
-    sq = localiza_interprete()
-    if sq is None:
-        pytest.skip("sin interprete Squirrel disponible")
-    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
-    if stdlib is None:
-        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
     base = tmp_path / "base_es.nut"
     dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
     emit(base, [literalizar(b) for b in dist])
@@ -2408,6 +2390,34 @@ def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
         ('if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};\n'
          + orden.group(0)).encode("utf-8"))
     (tmp_path / "memo.nut").write_bytes(memo.group(0).encode("utf-8"))
+    return packs
+
+
+def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
+    """Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._, y en Legends 20
+    cada línea de tooltip ya traducida vuelve a pasar por ahí: si un «es» casa
+    con otro par o con una regla, el jugador lee la segunda traducción («El
+    King's Bounty» salía «Recompensa de El King»). Corre
+    sq_probe_doble_pasada.nut con el runtime real, los packs como en el zip y
+    el orden y la memoria del preload: ningún valor literal ni por id del base
+    o de Legends cambia, pasa del tope de llamadas o lanza un error, salvo las
+    excepciones anotadas en la sonda. Sin intérprete Squirrel o sin stdlib, se
+    salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
                SONDA_PACKS=";".join(str(p) for p in packs),
                SONDA_ORDEN=str(tmp_path / "orden.nut"), SONDA_MEMO=str(tmp_path / "memo.nut"),
@@ -2420,3 +2430,35 @@ def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
     propias = "\n".join(l for l in salida.splitlines() if l.startswith(("  ", "FALLOS")))
     print(propias[-3000:])
     assert "FALLOS: 0" in salida, propias[-6000:] or salida[-6000:]
+
+
+def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
+    """Grim, Violent y Cord son nombres de personaje en Legends y piezas de los
+    nombres de arma. Corre sq_probe_nombres_de_pila.nut con el runtime real y
+    los packs como en el zip: el nombre suelto se queda y «Grim Sword» sale
+    «Espada recta de mal gesto». Sin intérprete Squirrel o sin stdlib, se
+    salta; que no hay par suelto se comprueba siempre."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, corpus_del_pack
+    from check_syntax import localiza_interprete
+
+    sueltos = {get_field(b, "en") for c in corpus_del_pack() for b in load_blocks(c["ruta"])}
+    assert not {"Grim", "Violent", "Cord"} & sueltos
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_nombres_de_pila.nut")],
+                       capture_output=True, env=env, timeout=120)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-3000:]

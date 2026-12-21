@@ -3363,7 +3363,7 @@ local pairs = [
     }
     {
         en = "Amira"
-        es = "Altair"
+        es = "Amira"
     }
     {
         en = "Aslam"
@@ -6993,7 +6993,7 @@ local pairs = [
     }
     {
         en = "Widowmakers"
-        es = "Viudahacedoras"
+        es = "Hacedores de Viudas"
     }
     {
         en = "Torrent"
@@ -7487,10 +7487,7 @@ local pairs = [
         en = "Arrowfall"
         es = "Lluvia de Flechas"
     }
-    {
-        en = "Cord"
-        es = "Cuerda"
-    }
+    // en = "Cord"  // nombre de pila en Legends: sin par suelto; se traduce dentro del nombre del arma, al final de este fichero
     {
         en = "Sinew"
         es = "Nervio"
@@ -7979,10 +7976,7 @@ local pairs = [
         en = "Dire"
         es = "atroz"
     }
-    {
-        en = "Grim"
-        es = "de mal gesto"
-    }
+    // en = "Grim"  // nombre de pila en Legends: sin par suelto; se traduce dentro del nombre del arma, al final de este fichero
     {
         en = "Venerable"
         es = "venerable"
@@ -8117,7 +8111,7 @@ local pairs = [
     }
     {
         en = "Southern"
-        es = "del Sur"
+        es = "del sur"
     }
     {
         en = "Nomad's"
@@ -8255,10 +8249,7 @@ local pairs = [
         en = "Malignant"
         es = "de malignidad"
     }
-    {
-        en = "Violent"
-        es = "de furia"
-    }
+    // en = "Violent"  // nombre de pila en Legends: sin par suelto; se traduce dentro del nombre del arma, al final de este fichero
     {
         en = "Lethal"
         es = "letal"
@@ -11294,7 +11285,7 @@ local pairs = [
     }
     {
         en = "Horn"
-        es = "Aldea del Cuerno"
+        es = "Cuerno"
     }
     {
         en = "Niedergard"
@@ -11330,7 +11321,7 @@ local pairs = [
     }
     {
         en = "Dahab"
-        es = "Calimport"
+        es = "Dahab"
     }
     {
         en = "Kabira"
@@ -73174,6 +73165,51 @@ local pairs = [
         mode = "pattern"
         en = "Axe <suffix:str>"
         es = "Hacha <suffix:t>"
+    }
+    // Grim, Violent y Cord son también nombres de pila en Legends, y un par suelto
+    // traducía al hermano («de mal gesto»). Por eso no tienen par: los dos prefijos van
+    // con cada sustantivo de las plantillas de arriba, y el arco, con su posesivo.
+    // Lo comprueba tools/sq_probe_nombres_de_pila.nut.
+    {
+        en = "Grim Sword"
+        es = "Espada recta de mal gesto"
+    }
+    {
+        en = "Grim Blade"
+        es = "Hoja de mal gesto"
+    }
+    {
+        en = "Grim Axe"
+        es = "Hacha de mal gesto"
+    }
+    {
+        en = "Grim Hammer"
+        es = "Martillo de mal gesto"
+    }
+    {
+        en = "Violent Sword"
+        es = "Espada recta de furia"
+    }
+    {
+        en = "Violent Blade"
+        es = "Hoja de furia"
+    }
+    {
+        en = "Violent Axe"
+        es = "Hacha de furia"
+    }
+    {
+        en = "Violent Hammer"
+        es = "Martillo de furia"
+    }
+    {
+        en = "Violent Bulwark"
+        es = "Reducto de furia"
+    }
+    {
+        mode = "pattern"
+        en = "<bowyer:str>'s Cord"
+        es = "Cuerda de <bowyer>"
     }
     // Títulos nobiliarios compuestos de la pantalla de facciones (QA del 24/08/2026): el nombre propio se inserta tal cual
     {

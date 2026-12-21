@@ -71,7 +71,6 @@ Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son de
 | Kochendorf | Beregost |
 | Goldhoft | Nashkel |
 | Lost Palace | Menzoberranzán |
-| Dahab | Calimport |
 | Kabira | Memnon |
 
 ## The Witcher
@@ -119,7 +118,7 @@ Los nombres de Legends que citan Warhammer (Averheim, Nuln, Drakenhof...) son de
 | Eulenmark | Nottinhem | Robin Hood |
 | Holzburg | Guarida de Ornlu | Dragon Age |
 | Antlerfold | Bosque de los Cien Acres | Winnie the Pooh |
-| Amira / Ibn Sahr | Altair / Ibn Laha'ad | Assassin's Creed |
+| Ibn Sahr | Ibn Laha'ad | Assassin's Creed |
 | Hoberfeste / Feldfeste | Windsor / Warwick | castillos ingleses reales |
 | Finsterwall | Fuerte Greenkeep | nombre compuesto autónomo |
 | Oswald / Skarbrand / Warshout | Reginhard / Ragnarr / el Espadachín Negro | sustituciones del traductor |

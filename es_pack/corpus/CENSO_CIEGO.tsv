@@ -67,7 +67,7 @@ item_names.nut	102	ok	Splitters	Partidores
 item_names.nut	104	ok	Rippers	Desgarradoras	
 item_names.nut	105	ok	Shredders	Destrozadores	
 item_names.nut	107	ok	Harbingers	Presagios	
-item_names.nut	108	ok	Widowmakers	Viudahacedoras	
+item_names.nut	108	reparado	Widowmakers	Viudahacedoras	aplicado: Hacedores de Viudas, como la compañía y el campamento, decisión del propietario del 22/12
 item_names.nut	110	reparado	Brutality	Brutales	aplicado: Brutalidad, revisión de las listas de nombres aprobada por el propietario el 21/12
 item_names.nut	111	reparado	Breachers	Brechadores	aplicado: Abrebrechas, revisión de las listas de nombres aprobada por el propietario el 21/12
 item_names.nut	114	ok	Spike	Pincho	
@@ -798,7 +798,7 @@ character_names.nut	280	ok	the Savage	el Fiero	el Fiero esquiva la colisión con
 character_names.nut	281	reparado	the Bloodletter	el Carasangrienta	aplicado: el Sangrador, revisión de las listas de nombres aprobada por el propietario el 21/12
 character_names.nut	282	ok	the Crusher	el Rompedor	
 character_names.nut	283	ok	the Everlasting	el Inmatable	el Inmatable, voz del traductor, deliberada
-character_names.nut	284	ok	Amira	Altair	guiño a Altair (Assassin's Creed)
+character_names.nut	284	reparado	Amira	Altair	aplicado: Amira. Legends lo usa como nombre de mujer; el guiño a Altair (Assassin's Creed) se retira, decisión del propietario del 21/12
 character_names.nut	285	ok	Ibn Sahr	Ibn Laha'ad	guiño Assassin's Creed
 character_names.nut	292	ok	the Brutalizer	el Brutal	
 character_names.nut	302	ok	the Stallion	el Semental	
@@ -1059,7 +1059,7 @@ item_names.nut	409	ok	Bitter	de hiel	valor de TAREA-modificadores, deliberado
 item_names.nut	410	ok	Infamous	de mala fama	valor de TAREA-modificadores
 item_names.nut	411	ok	Marvellous	admirable	valor de TAREA-modificadores, deliberado
 item_names.nut	417	ok	Malignant	de malignidad	valor de TAREA-modificadores, deliberado
-item_names.nut	418	ok	Violent	de furia	valor de TAREA-modificadores, deliberado
+item_names.nut	418	reparado	Violent	de furia	aplicado: sin par suelto, que es nombre de pila en Legends; «de furia» va dentro del nombre del arma, decisión del propietario del 21/12
 item_names.nut	419	ok	Lethal	letal	valor de TAREA-modificadores
 item_names.nut	420	ok	Ominous	horripilante	licencia dentro del par Ominous/Grisly
 item_names.nut	422	ok	Magnificent	sin par	valor de TAREA-modificadores, deliberado

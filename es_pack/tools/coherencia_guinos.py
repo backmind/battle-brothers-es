@@ -11,7 +11,7 @@ GUINOS = {
     "Sorrel": "Jaskier", "Wargasharak": "Barad-Dur", "Thrak Talun": "Naz' Gul",
     "Vras Ushtar": "Barad' Dur", "Gla-Oth": "Kayran", "Maruk Blot": "Bal Guldur",
     "Dunspike": "Púaoscura", "Antlerfold": "Bosque de los Cien Acres",
-    "Grudgebringers": "Los Rencorosos", "Amira": "Altair", "Ibn Sahr": "Ibn Laha'ad",
+    "Grudgebringers": "Los Rencorosos", "Ibn Sahr": "Ibn Laha'ad",
     "Sir Erkenbrand": "Ser Jaime", "Sir Silvan": "Ser Aegon", "Sir Burkhard": "Ser Dunk",
     "Oswald": "Reginhard", "Skarbrand": "Ragnarr", "Warshout": "Espadachín Negro",
     "Blankenfeste": "Pyke", "Kampfeste": "Desembarco del Caballero",
@@ -40,7 +40,7 @@ GUINOS = {
     "Seeburg": "Luskan", "Tondersted": "Bryn Shander", "Tonder": "Targos",
     "Lydersholm": "Termalaine", "Wolfenfeste": "Mithril Hall", "Tannenfeste": "Luna Plateada",
     "Tannburg": "Evereska", "Westerholz": "Valle de las Sombras", "Saxdorf": "Vado de la Daga",
-    "Kochendorf": "Beregost", "Goldhoft": "Nashkel", "Dahab": "Calimport", "Kabira": "Memnon",
+    "Kochendorf": "Beregost", "Goldhoft": "Nashkel", "Kabira": "Memnon",
     "Seven Hills Castle": "Candlekeep", "Mossy Ruins": "Myth Drannor",
     "Lost Palace": "Menzoberranzán", "Scragglands": "Valle del Viento Helado",
 }
