@@ -25,7 +25,7 @@ Uso, para revisar la tabla entera:
 import re
 
 # Lo que corta la cabeza del título: tras ella, nada concuerda con el personaje
-# («la Cazadora de brujas», «la Que no muere», «la Sin techo»).
+# («la Cazadora de Brujas», «la Que no Muere», «la Sin Techo»).
 CORTES = {"de", "del", "la", "las", "los", "el", "con", "sin", "Sin", "que",
           "Que", "no", "No", "y", "en", "a"}
 
@@ -109,11 +109,16 @@ EXCEPCIONES = {
     "Secreto": "Secreto",
     "Sello": "Sello",
     "Serrucho": "Serrucho",
+    "Torbellino": "Torbellino",
     "Trueno": "Trueno",
     "Zumbido": "Zumbido",
     # «el Largo Alcance»: el adjetivo va con «Alcance», no con el personaje.
     "Largo": "Largo",
 }
+
+# Palabras de EXCEPCIONES que tras otra son adjetivo y concuerdan: «el Secreto»
+# es la cosa («la Secreto»), «el Hijo Secreto» da «la Hija Secreta».
+ADJETIVOS = {"Secreto": "Secreta"}
 
 # Títulos que se quedan enteros: el sustantivo ya es femenino y lleva «el» por
 # empezar por a tónica («el Águila», «el Hacha»), que vale igual para ella.
@@ -147,6 +152,9 @@ def feminizar(titulo):
     for i, p in enumerate(palabras):
         if p in CORTES:
             break
+        if i and p in ADJETIVOS:
+            palabras[i] = ADJETIVOS[p]
+            continue
         palabras[i] = feminizar_palabra(p)
         if EXCEPCIONES.get(p) == p:
             break  # lo que sigue concuerda con la palabra invariable

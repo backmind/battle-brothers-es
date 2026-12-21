@@ -1355,13 +1355,15 @@ def test_feminizar_titulos():
         "el Charlatán": "la Charlatana",       # -án
         "el Bailarín": "la Bailarina",         # -ín
         "el Lobo Solitario": "la Loba Solitaria",
-        "el Cazador de brujas": "la Cazadora de brujas",  # corta en la preposición
-        "el Hijo secreto": "la Hija secreta",
-        "el Que no muere": "la Que no muere",
-        "el Sin techo": "la Sin techo",
+        "el Cazador de Brujas": "la Cazadora de Brujas",  # corta en la preposición
+        "el Hijo Secreto": "la Hija Secreta",
+        "el Secreto": "la Secreto",            # sustantivo, invariable
+        "El Torbellino": "La Torbellino",
+        "el Que no Muere": "la Que no Muere",
+        "el Sin Techo": "la Sin Techo",
         "el Príncipe del Desierto": "la Princesa del Desierto",  # irregular
         "el Barón Ladrón": "la Baronesa Ladrona",
-        "el Hombre cabra": "la Mujer cabra",
+        "el Hombre Cabra": "la Mujer Cabra",
         "el Mayor": "la Mayor",                # invariable
         "el Martillo": "la Martillo",
         "el Buitre Dorado": "la Buitre Dorado",  # tras una invariable, se corta

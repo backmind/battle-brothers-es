@@ -3275,7 +3275,7 @@ local pairs = [
     }
     {
         en = "the Headhunter"
-        es = "el Cazador de cabezas"
+        es = "el Cazador de Cabezas"
     }
     {
         en = "Skullcrusher"
@@ -3295,7 +3295,7 @@ local pairs = [
     }
     {
         en = "Battleborn"
-        es = "Nacido en batalla"
+        es = "Nacido en Batalla"
     }
     {
         en = "Ironside"
@@ -3675,7 +3675,7 @@ local pairs = [
     }
     {
         en = "the Pit Fighter"
-        es = "el Luchador del foso"
+        es = "el Luchador del Foso"
     }
     {
         en = "the Arena King"
@@ -3687,11 +3687,11 @@ local pairs = [
     }
     {
         en = "the Head-Taker"
-        es = "el Tomador de cabezas"
+        es = "el Tomador de Cabezas"
     }
     {
         en = "the Unmatched"
-        es = "el Sin rival"
+        es = "el Sin Rival"
     }
     {
         en = "the Undefeated"
@@ -4011,11 +4011,11 @@ local pairs = [
     }
     {
         en = "%randomsouthernname% the Blademaster"
-        es = "%randomsouthernname% el Maestro de la cuchilla"
+        es = "%randomsouthernname% el Maestro de la Cuchilla"
     }
     {
         en = "%randomsouthernname% the Desert Devil"
-        es = "%randomsouthernname% el Demonio del desierto"
+        es = "%randomsouthernname% el Demonio del Desierto"
     }
     {
         en = "%randomsouthernname% the Elusive"
@@ -4031,7 +4031,7 @@ local pairs = [
     }
     {
         en = "The Whirlwind"
-        es = "El torbellino"
+        es = "El Torbellino"
     }
     {
         en = "The Sand Devil"
@@ -4075,7 +4075,7 @@ local pairs = [
     }
     {
         en = "%randomsouthernname% the Dust Devil"
-        es = "%randomsouthernname% el Demonio del polvo"
+        es = "%randomsouthernname% el Demonio del Polvo"
     }
     {
         en = "The Striking Wind"
@@ -4091,7 +4091,7 @@ local pairs = [
     }
     {
         en = "The Sand Giant"
-        es = "El Gigante de las arenas"
+        es = "El Gigante de las Arenas"
     }
     {
         en = "The Gilder's Chosen"
@@ -4119,7 +4119,7 @@ local pairs = [
     }
     {
         en = "The Headcollector"
-        es = "El Coleccionista de cabezas"
+        es = "El Coleccionista de Cabezas"
     }
     {
         en = "The Giant"
@@ -4147,7 +4147,7 @@ local pairs = [
     }
     {
         en = "the Sand Stalker"
-        es = "el Acosador de las arenas"
+        es = "el Acosador de las Arenas"
     }
     {
         en = "the Desert Stalker"
@@ -4175,7 +4175,7 @@ local pairs = [
     }
     {
         en = "the Ray of Light"
-        es = "el Rayo de luz"
+        es = "el Rayo de Luz"
     }
     {
         en = "the Gilders' Hand"
@@ -4344,7 +4344,7 @@ local pairs = [
     }
     {
         en = "the Master of the Realm"
-        es = "el Maestro del reino"
+        es = "el Maestro del Reino"
     }
     {
         en = "the Elder"
@@ -4356,7 +4356,7 @@ local pairs = [
     }
     {
         en = "the Flying Blade"
-        es = "la Hoja voladora"
+        es = "la Hoja Voladora"
     }
     {
         en = "the Dancing Blade"
@@ -4376,7 +4376,7 @@ local pairs = [
     }
     {
         en = "Steelwielder"
-        es = "Portador de acero"
+        es = "Portador de Acero"
     }
     {
         en = "The Slayer"
@@ -4392,7 +4392,7 @@ local pairs = [
     }
     {
         en = "The Hedge Knight"
-        es = "El Caballero errante"
+        es = "El Caballero Errante"
     }
     {
         en = "The Fallen Knight"
@@ -4424,7 +4424,7 @@ local pairs = [
     }
     {
         en = "%randomname% the Master Archer"
-        es = "%randomname% el Maestro arquero"
+        es = "%randomname% el Maestro Arquero"
     }
     {
         en = "%randomname% the Hunter"
@@ -4440,11 +4440,11 @@ local pairs = [
     }
     {
         en = "%randomname% Quick Shot"
-        es = "%randomname% Disparo rápido"
+        es = "%randomname% Disparo Rápido"
     }
     {
         en = "%randomname% the Headhunter"
-        es = "%randomname% el Cazador de cabezas"
+        es = "%randomname% el Cazador de Cabezas"
     }
     {
         en = "Deadeye"
@@ -4460,11 +4460,11 @@ local pairs = [
     }
     {
         en = "%randomname% Featherdraw"
-        es = "%randomname% Pluma de flecha"
+        es = "%randomname% Pluma de Flecha"
     }
     {
         en = "%randomname% the Whistling Death"
-        es = "%randomname% la Muerte silbante"
+        es = "%randomname% la Muerte Silbante"
     }
     {
         en = "%randomname% the Poker"
@@ -4476,7 +4476,7 @@ local pairs = [
     }
     {
         en = "%randomname% Truestrike"
-        es = "%randomname% Tiro verdadero"
+        es = "%randomname% Tiro Verdadero"
     }
     {
         en = "%randomname% the True Shot"
@@ -4572,7 +4572,7 @@ local pairs = [
     }
     {
         en = "Ironjaw"
-        es = "Mandíbula de hierro"
+        es = "Mandíbula de Hierro"
     }
     {
         en = "the Brawler"
@@ -4592,7 +4592,7 @@ local pairs = [
     }
     {
         en = "the Peddler"
-        es = "el Vendedor ambulante"
+        es = "el Vendedor Ambulante"
     }
     {
         en = "the Merchant"
@@ -4600,11 +4600,11 @@ local pairs = [
     }
     {
         en = "the Nighthunter"
-        es = "el Cazador nocturno"
+        es = "el Cazador Nocturno"
     }
     {
         en = "the Witchhunter"
-        es = "el Cazador de brujas"
+        es = "el Cazador de Brujas"
     }
     {
         en = "the Exorciser"
@@ -4624,7 +4624,7 @@ local pairs = [
     }
     {
         en = "Gravespotter"
-        es = "Buscador de tumbas"
+        es = "Buscador de Tumbas"
     }
     {
         en = "the Odd"
@@ -4656,11 +4656,11 @@ local pairs = [
     }
     {
         en = "Cuckchild"
-        es = "el Hijo del cornudo"
+        es = "el Hijo del Cornudo"
     }
     {
         en = "the Secret Son"
-        es = "el Hijo secreto"
+        es = "el Hijo Secreto"
     }
     {
         en = "Whoreson"
@@ -5144,7 +5144,7 @@ local pairs = [
     }
     {
         en = "%randomname% Four Fingers"
-        es = "%randomname% Cuatro dedos"
+        es = "%randomname% Cuatro Dedos"
     }
     {
         en = "Barabas Brimstone"
@@ -5156,7 +5156,7 @@ local pairs = [
     }
     {
         en = "Black Crow Balthasar"
-        es = "Balthasar Cuervo negro"
+        es = "Balthasar Cuervo Negro"
     }
     {
         en = "The Bull of %randomtown%"
@@ -5168,7 +5168,7 @@ local pairs = [
     }
     {
         en = "Mead Jar %randomname%"
-        es = "%randomname% Tarro de hidromiel"
+        es = "%randomname% Tarro de Hidromiel"
     }
     {
         en = "Bloody %randomname%"
@@ -5196,7 +5196,7 @@ local pairs = [
     }
     {
         en = "Red Viper"
-        es = "Víbora roja"
+        es = "Víbora Roja"
     }
     {
         en = "%randomname% the Brigand"
@@ -5292,7 +5292,7 @@ local pairs = [
     }
     {
         en = "Bleak Blade Ingram"
-        es = "Ingram Hoja sombría"
+        es = "Ingram Hoja Sombría"
     }
     {
         en = "%randomname% the Pickpocket"
@@ -5300,7 +5300,7 @@ local pairs = [
     }
     {
         en = "Mickel Copperheart"
-        es = "Mickel Corazón de cobre"
+        es = "Mickel Corazón de Cobre"
     }
     {
         en = "Casper the Cutpurse"
@@ -5308,7 +5308,7 @@ local pairs = [
     }
     {
         en = "Ottel Bleakheart"
-        es = "Ottel Corazón desolado"
+        es = "Ottel Corazón Desolado"
     }
     {
         en = "Joost Crowntaker"
@@ -5348,11 +5348,11 @@ local pairs = [
     }
     {
         en = "Gu-Shogg the Thousand-Armed Thresher"
-        es = "Gu-Shogg el Trillador de mil brazos"
+        es = "Gu-Shogg el Trillador de Mil Brazos"
     }
     {
         en = "Chtan-Nahitil the Gorger of All"
-        es = "Chtan-Nahitil el Devorador de todos"
+        es = "Chtan-Nahitil el Devorador de Todos"
     }
     {
         en = "Xa-Shutar the Eater of Worlds"
@@ -5360,7 +5360,7 @@ local pairs = [
     }
     {
         en = "Thohochoth the All-Ender"
-        es = "Thohochoth el Fin de todo"
+        es = "Thohochoth el Fin de Todo"
     }
     {
         en = "Naccorath the Eternal"
@@ -5744,11 +5744,11 @@ local pairs = [
     }
     {
         en = "the Shadowwalker"
-        es = "el Caminante de sombras"
+        es = "el Caminante de Sombras"
     }
     {
         en = "the Fogwalker"
-        es = "el Caminante de nieblas"
+        es = "el Caminante de Nieblas"
     }
     {
         en = "the Cunning"
@@ -5776,7 +5776,7 @@ local pairs = [
     }
     {
         en = "the Knifejuggler"
-        es = "el Malabarista de cuchillos"
+        es = "el Malabarista de Cuchillos"
     }
     {
         en = "the Decayed"
@@ -5796,7 +5796,7 @@ local pairs = [
     }
     {
         en = "the Undying"
-        es = "el Que no muere"
+        es = "el Que no Muere"
     }
     {
         en = "the Corrupted"
@@ -5816,7 +5816,7 @@ local pairs = [
     }
     {
         en = "the Fallen Hero"
-        es = "el Héroe caído"
+        es = "el Héroe Caído"
     }
     {
         en = "the Cruel"
@@ -5844,11 +5844,11 @@ local pairs = [
     }
     {
         en = "King of Worms"
-        es = "Rey de los gusanos"
+        es = "Rey de los Gusanos"
     }
     {
         en = "%randomname% the Undying"
-        es = "%randomname% el Que no muere"
+        es = "%randomname% el Que no Muere"
     }
     {
         en = "%randomname% the Black"
@@ -5864,7 +5864,7 @@ local pairs = [
     }
     {
         en = "The Plaguebringer"
-        es = "El Portador de plaga"
+        es = "El Portador de Plaga"
     }
     {
         en = "The Dark Master"
@@ -5896,7 +5896,7 @@ local pairs = [
     }
     {
         en = "%randomname% the Wormbitten"
-        es = "%randomname% el Mordido por gusanos"
+        es = "%randomname% el Mordido por Gusanos"
     }
     {
         en = "%randomname% the Unholy"
@@ -7941,7 +7941,7 @@ local pairs = [
     }
     {
         en = "Forefather's"
-        es = "de los Antepasados"
+        es = "de los antepasados"
     }
     {
         en = "Heritage"
@@ -7957,7 +7957,7 @@ local pairs = [
     }
     {
         en = "Dead Lord's"
-        es = "del Señor muerto"
+        es = "del señor muerto"
     }
     {
         en = "Long lost"
@@ -8001,7 +8001,7 @@ local pairs = [
     }
     {
         en = "Precursor's"
-        es = "del Precursor"
+        es = "del precursor"
     }
     {
         en = "Forebearer's"
@@ -8033,15 +8033,15 @@ local pairs = [
     }
     {
         en = "Conqueror's"
-        es = "del Conquistador"
+        es = "del conquistador"
     }
     {
         en = "Chieftain's"
-        es = "del Jefe"
+        es = "del jefe"
     }
     {
         en = "Warlord's"
-        es = "del Señor de la guerra"
+        es = "del señor de la guerra"
     }
     {
         en = "Champion's"
@@ -8049,11 +8049,11 @@ local pairs = [
     }
     {
         en = "Ancestors'"
-        es = "de los Ancestros"
+        es = "de los ancestros"
     }
     {
         en = "Fire Bringer's"
-        es = "del Portador del fuego"
+        es = "del portador del fuego"
     }
     {
         en = "Despoiler's"
@@ -8085,7 +8085,7 @@ local pairs = [
     }
     {
         en = "Chosen"
-        es = "del Elegido"
+        es = "del elegido"
     }
     {
         en = "of Old"
@@ -8121,19 +8121,19 @@ local pairs = [
     }
     {
         en = "Nomad's"
-        es = "del Nómada"
+        es = "del nómada"
     }
     {
         en = "Manhunter's"
-        es = "del Cazahombres"
+        es = "del cazahombres"
     }
     {
         en = "Gladiator's"
-        es = "del Gladiador"
+        es = "del gladiador"
     }
     {
         en = "Assassin's"
-        es = "del Asesino"
+        es = "del asesino"
     }
     {
         en = "Gilded"
@@ -8141,7 +8141,7 @@ local pairs = [
     }
     {
         en = "Desert"
-        es = "del Desierto"
+        es = "del desierto"
     }
     {
         en = "True"
@@ -8405,7 +8405,7 @@ local pairs = [
     }
     {
         en = "Captain's"
-        es = "del Capitán"
+        es = "del capitán"
     }
     {
         en = "Sturdy"
@@ -8413,7 +8413,7 @@ local pairs = [
     }
     {
         en = "Veteran's"
-        es = "del Veterano"
+        es = "del veterano"
     }
     {
         en = "Stalwart"
@@ -8422,19 +8422,19 @@ local pairs = [
     }
     {
         en = "Iron Guard's"
-        es = "del Guardia de hierro"
+        es = "del guardia de hierro"
     }
     {
         en = "Mercenary's"
-        es = "del Mercenario"
+        es = "del mercenario"
     }
     {
         en = "Bleak Wolf's"
-        es = "del Lobo sombrío"
+        es = "del lobo sombrío"
     }
     {
         en = "Sellsword's"
-        es = "del Espada a sueldo"
+        es = "del espada a sueldo"
     }
     {
         en = "Imperishable"
@@ -8475,7 +8475,7 @@ local pairs = [
     }
     {
         en = "Masterstroke"
-        es = "Golpe Maestro"
+        es = "golpe maestro"
     }
     {
         en = "Monumental"
@@ -44752,7 +44752,7 @@ local pairs = [
     }
     {
         en = "the Fire Juggler"
-        es = "el Malabarista de fuego"
+        es = "el Malabarista de Fuego"
     }
     {
         // _event.m.Dude.getBackground().m.RawDescription = "You found %name% on the streets of " + _event.m.Town.getName() + ", ready to put on fiery display of record-breaking fire juggling that could have well cost him his life. Luckily, " + _event.m.Juggler.getName() + " jumped in to perform the act with him, possibly saving his life. Afterwards, %name% finally had enough of his trade and volunteered to join your company.";
@@ -52600,7 +52600,7 @@ local pairs = [
     }
     {
         en = "the Filly Fiddler"
-        es = "el Potro violinista"
+        es = "el Potro Violinista"
     }
     {
         en = "You found %name% being whipped for 'involving' himself with a dead horse. Hopefully that past is, er, behind him now."
@@ -64508,11 +64508,11 @@ local pairs = [
     }
     {
         en = "Woodstalker"
-        es = "Acechador de los bosques"
+        es = "Acechador de los Bosques"
     }
     {
         en = "the Beastslayer"
-        es = "el Asesino de bestias"
+        es = "el Asesino de Bestias"
     }
     {
         en = "the Tracker"
@@ -64589,7 +64589,7 @@ local pairs = [
     }
     {
         en = "the Homeless"
-        es = "el Sin techo"
+        es = "el Sin Techo"
     }
     {
         en = "\x7bAfter losing everything to a fire | After his gambling addiction got the better of him | Framed for a crime he didn't commit, and having to pay the constable everything to keep himself out of the dungeons | A refugee after his village was burned to the ground | Banished from his home after a violent struggle with his brother | A man with few talents and no ambition | After being released from a lord's dungeon where he spent countless years chained to a wall | After giving all his worldly possessions to an obscure cult promising salvation of his eternal soul | A very intelligent man until a brigand knocked him over the head\x7d, \x7b%name% found himself on the streets, | %name% was forced onto the streets,\x7d \x7bhaving to beg for bread | depending on the goodwill of others | being beaten and resigned to his fate | spending what little coin he had to drink the days away | digging into the trash of others and scurrying away from lawmen | avoiding ruffians and thugs while he begged for crowns\x7d. \x7bWhile he seems earnest in becoming a mercenary, there is little doubt that all his time on the street have robbed %name% of his best years. | Years have passed and took a toll on his health by now. | Once a man like %name% has spent a few days on the streets, much less a few years, even the very dangerous job of being a sellsword seems like the greenest of pastures. | Only the gods know what %name% has done to survive, but he is a frail man standing before you now. | At the sight of you he rises with open arms to embrace you, claiming to know you well from years past and many a shared adventure, although your name escapes him at the moment.\x7d"
@@ -65042,7 +65042,7 @@ local pairs = [
     }
     {
         en = "Headtaker"
-        es = "Segador de cabezas"
+        es = "Segador de Cabezas"
     }
     {
         en = "Neckrender"
@@ -65175,7 +65175,7 @@ local pairs = [
     }
     {
         en = "the Luck Maker"
-        es = "el Hacedor de fortuna"
+        es = "el Hacedor de Fortuna"
     }
     {
         en = "the Lucky"
@@ -65183,11 +65183,11 @@ local pairs = [
     }
     {
         en = "the Cardsharper"
-        es = "Cara de póker"
+        es = "Cara de Póker"
     }
     {
         en = "the Gambler"
-        es = "As de espadas"
+        es = "As de Espadas"
     }
     {
         en = "\x7bThey say luck is the devil, so just how long can a gambler like %name% play with it? | Everyone gambles, so %name% figured why not do it for money? | Dice, cards, marbles - there are a lot of ways to take a man's money, and %name% knows all of them. | %name%'s got the eyes of a desert snake - and shaping cards is his rattle. | In a world of life or death, taking risks is %name%'s game. | A man like %name% sees everything coming, especially the next card in the deck.\x7d \x7bHe supported himself by playing cards from town to town, only leaving after he'd cleaned out their pockets. | But it is a mystery as to how a man decides to take up cards as a lifestyle. | The constant coming and going of mercenaries made for easy targets - until one sore loser ran him off with a bastard sword. | Orphaned by his own birth, he's always scrounged up a living by gambling with others. | When he was a kid, a trickster's cup-game showed him the value in hustling. | When his father fell into gambling debts, he figured the best way to pay them back was to become an even better hustler himself. | After taking all their crowns, towns across the land banned %name% from hustling in a fit of so-called 'religious revival.'\x7d \x7bNow, the gambler seeks to throw his dice into the wind - as well as the mud, taking rank with any outfit that pays. | One has to wonder what a cardplayer is doing not playing cards. Then again, maybe it's good that he sees your group as a smart gamble. | Perhaps years of scamming mercenaries has given him the notion that he could just as easily be one. | Clever and quick-thinking, the cardshaper survives by moving before anyone else does, a skill as useful as any other in this world. | Ironically, a bad play put him into enormous debt with a baron. Now he has to find another way to pay it back. | Wars have sapped most of the fish from his cards games. Instead of waiting around he figured he'd just go ahead and follow them.\x7d"
@@ -65283,7 +65283,7 @@ local pairs = [
     }
     {
         en = "the Hedge Knight"
-        es = "el Caballero errante"
+        es = "el Caballero Errante"
     }
     {
         en = "\x7bSome men are born to be feared. Well over six feet tall, %name%'s stature alone is a threatening one. | %name%'s shadow casts over smaller men - and they seem to only further shrink when he walks by. | Standing amongst men like a bear in a suit of armor, %name% earns plenty of double-takes. | Years of brutal combat with his equally huge brothers left %name% a scarred and scary figure.\x7d \x7bThe hedge knight has spent many seasons taking his prized horse to jousting tournaments. Unfortunately, a polearm crowned his mount, leaving him without a ride. | A mercenary in the company of himself, the hedge knight wandered for years, doing battle for those who offered the most crowns. | When he cleaved five men with one swing, three of which were on his side, the hedge knight was banned from service in every army in the land. | Ordered to kill a lord's enemies, the hedge knight kicked in the door of a family and slaughtered them all with his bare hands. When the lord refused to pay, %name% killed him, too. | The hedge knight has spent many nights sleeping peacefully beneath a pale moon - and just as many days killing ruthlessly beneath a shining sun.\x7d \x7bAlways on the hunt for more crowns, the company of sellswords seemed like a good fit. | Too terrifying to be employed for long, %name% seeks the company of men who will not piss themselves when he grabs a weapon. | Tired of killing jousters and lords, as well as women and children, %name% sees mercenary work as something of a vacation. | War has apparently gotten in the way of %name%'s jousting career. He seeks to amend that problem.\x7d"
@@ -65346,15 +65346,15 @@ local pairs = [
     }
     {
         en = "the Houndmaster"
-        es = "el Maestro de perros"
+        es = "el Maestro de Perros"
     }
     {
         en = "the Kennelmaster"
-        es = "el Maestro perrero"
+        es = "el Maestro Perrero"
     }
     {
         en = "the Dogkeeper"
-        es = "el Protector de perros"
+        es = "el Protector de Perros"
     }
     {
         en = "Wardogs unleashed by this character will start at confident morale"
@@ -65383,7 +65383,7 @@ local pairs = [
     }
     {
         en = "the Deerhunter"
-        es = "el Cazador de ciervos"
+        es = "el Cazador de Ciervos"
     }
     {
         en = "the Woodsman"
@@ -65391,11 +65391,11 @@ local pairs = [
     }
     {
         en = "One Shot"
-        es = "Un disparo"
+        es = "Un Disparo"
     }
     {
         en = "Eagle Eye"
-        es = "Ojo de águila"
+        es = "Ojo de Águila"
     }
     {
         en = "\x7bWithout his father around, %name%'s mother taught him how to shoot a bow, and how to feed the rest of his family. | Born in the hinterlands of %randomtown%, %name% has spent much of his life stalking the beasts amongst the trees. | %name% once took a bet to shoot an apple off a pig's head. He missed. With a belly full of bacon, he became determined to never miss again - unless it meant more bacon, of course. | Early in his life, %name% liked to traipse about the forests. When a rabid fox attacked him, he learned to take a bow. When a devilish eagle clawed his face, he learned to shoot it.\x7d \x7bOnce employed by local royalty, a disastrous boar hunt ended with a gored baron and all the blame - and blood - on %name%'s hands. | The hunter hid the thought well, but for the longest time he wondered what it would be like to hunt the ultimate game: man. | Sadly, a bad game of peasant-roulette forced the deer hunter into seeking other means of income. | Unfortunately, he is not nearly as good at cooking deer as he is at shooting them. A dinner consisting of undercooked meats poisoned his entire family. His desperation for a new life is understandable. | After an arduous trip to town to sell meats and leathers, he followed the call of mercenary work. | War drove the game out of the forests, and the hunt out of %name%. Now he seeks another line of work. | When his wife fell ill, he could not heal her with hunted meat. Needing to earn crowns to pay for treatment, he took up the vocation of sellswords - or sellbows, as it were.\x7d \x7bAny outfit could use a deadeye such as this man. | Not entirely without faults, %name% is a professional bowman nonetheless. | A quick demonstration is offered: %name% shoots one arrow high into the sky, and with another he knocks it out. Impressive. | %name% looks like he has something to prove - just make sure he does it at range. When first given a sword, he grabbed it at the wrong end. Yes, that end. | The hunter wields his bow like another limb, and shoots his arrows like a preacher does words.\x7d"
@@ -65457,11 +65457,11 @@ local pairs = [
     }
     {
         en = "Darkhearted"
-        es = "Corazón oscuro"
+        es = "Corazón Oscuro"
     }
     {
         en = "Backblade"
-        es = "Hoja traicionera"
+        es = "Hoja Traicionera"
     }
     {
         en = "Throatslash"
@@ -65469,7 +65469,7 @@ local pairs = [
     }
     {
         en = "on the Run"
-        es = "en fuga"
+        es = "en Fuga"
     }
     {
         en = "the Wanted"
@@ -65494,7 +65494,7 @@ local pairs = [
     }
     {
         en = "the Kingsguard"
-        es = "el Guardia del rey"
+        es = "el Guardia del Rey"
     }
     // FILE: scripts\skills\backgrounds\lindwurm_slayer_background.nut
     {
@@ -65702,7 +65702,7 @@ local pairs = [
     }
     {
         en = "Earthside"
-        es = "Gusano de tierra"
+        es = "Gusano de Tierra"
     }
     {
         en = "\x7bTo support a fatherless family, %name% went into the mines at a very young age. | An orphan, the only work %name% could find was working the mines of the earth. | Mining is tough work, the sort of job men like %name% flock to. | Even though his father died in the mines, %name% felt compelled to work in them himself, like most men do where he grew up. | %name% worked in the mines as a family tradition spanning many generations. | Whenever wars start up, miners like %name% are more needed than ever, lest an army wishes to go without steel to wield. | A hardhelm and a pickaxe, the tools %name% has been taking deep into the earth for years.\x7d \x7bBut, as always, a mine doesn't last forever, and the miner barely escaped the last collapse. | Sadly, he proved to be the only survivor of a shaft collapse, and there's no way he's digging back in there by himself. | After a tragic mine collapse, the sight of dozens of widows moved the man to think of a different field of work. | Surviving yet another collapse, the man's wife demanded he seek a new line of work no matter what it was. | Bending over and scuttling about in the dark gets old, though, and so the man sought a different vocation. | Working in environments far too dark, the man accidentally killed a coworker. The tragedy pushed him from the field. | After his own son lost his life in the mines, the man left the job forever. | But suffering from relentless coughs, the man felt maybe a career in fresh air would better serve him.\x7d \x7b%name% has the stocky frame of a miner. Unfortunately, he has the lungs of one, too. | He's tough alright, but %name%'s wheezing sounds like rusted blades grinding together.  | You have to wonder if %name%'s lungs have enough metal dust in them to fashion a blade or two. | %name%'s breath could probably ink a chunk of coal. | %name% spent years earning keep for a company store. Now he wants to earn some real coin. | %name% looks forward to pocketing some of that gold he spent years plucking out of the earth. | Annoyingly, %name% points at half your gear - the metal stuff, mostly - and reminds everyone who's responsible for it being there. | %name% has almost catlike vision in the dark. He would have made for a good assassin if it weren't for his damned wheezing. | %name% has cheated death a few times, so why not try it a few times more as mercenary? | %name%'s already had the earth itself out for his head so a few things above the soil don't scare him much. | If darkness truly is death's ambassador, %name%'s already been talking to it for years. | Stupidly brave souls like %name% can definitely find a good register in an outfit such as this. | %name% proudly boasts that, once upon a time, he could play cards in the dark. You don't doubt it. | If %name% can swing a sword as well as a pickaxe, then all is well.\x7d"
@@ -65739,7 +65739,7 @@ local pairs = [
     }
     {
         en = "Songbird"
-        es = "Pájaro cantor"
+        es = "Pájaro Cantor"
     }
     {
         en = "the Troubadour"
@@ -66113,7 +66113,7 @@ local pairs = [
     }
     {
         en = "the Oldguard"
-        es = "la Vieja guardia"
+        es = "la Vieja Guardia"
     }
     {
         en = "the Old"
@@ -66209,7 +66209,7 @@ local pairs = [
     }
     {
         en = "the Goatman"
-        es = "el Hombre cabra"
+        es = "el Hombre Cabra"
     }
     {
         en = "Hoofmind"

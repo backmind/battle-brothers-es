@@ -85,7 +85,9 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # vecino Guardian en la lista de nombres de objeto (item_names.nut).
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
-LINEA_BASE = {"DUP_VECINO": 21, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+# DUP_ES 1 desde el 22/12: «the Oldguard» y «the Old Guard» son el mismo título con dos
+# grafías, y los dos son «la Vieja Guardia».
+LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 21, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 # RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
 # Suben el 20/12 con Legends 20, clasificados uno a uno frente al corpus de Legends 19

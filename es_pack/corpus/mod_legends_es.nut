@@ -36180,7 +36180,7 @@ local pairs = [
     // context: ::Const.Strings.MasterArcherNames.extend()
     {
         en = "The Headhunter"
-        es = "El Cazador de cabezas"
+        es = "El Cazador de Cabezas"
     }
     // context: ::Const.Strings.MasterArcherNames.extend()
     {
