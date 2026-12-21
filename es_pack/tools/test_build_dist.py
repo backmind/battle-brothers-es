@@ -2353,3 +2353,58 @@ def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
              if (pares[en].startswith("El ") and not en.startswith("The "))
              or "'s" in pares[en]]
     assert malos == []
+
+
+def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
+    """Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._, y en Legends 20
+    cada línea de tooltip ya traducida vuelve a pasar por ahí: si un «es» casa
+    con otro par o con una regla, el jugador lee la segunda traducción («El
+    King's Bounty» salía «Recompensa de El King»). Corre
+    sq_probe_doble_pasada.nut con el runtime real, los packs como en el zip y
+    el orden y la memoria del preload: ningún valor literal ni por id del base
+    o de Legends cambia, pasa del tope de llamadas o lanza un error, salvo las
+    excepciones anotadas en la sonda. Sin intérprete Squirrel o sin stdlib, se
+    salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import (CORPUS, IDS, REPO, SRC, cabecera, corpus_del_pack, emit,
+                            es_golosa, literalizar)
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    base = tmp_path / "base_es.nut"
+    dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
+    emit(base, [literalizar(b) for b in dist])
+    packs = [base, IDS, SRC / "mod_battle_brothers_es" / "claves.nut"]
+    for c in corpus_del_pack()[1:]:
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+    memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", preload, re.S)
+    assert orden and memo, "el preload perdió ordenaReglas o la memoria de translate()"
+    (tmp_path / "orden.nut").write_bytes(
+        ('if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};\n'
+         + orden.group(0)).encode("utf-8"))
+    (tmp_path / "memo.nut").write_bytes(memo.group(0).encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs),
+               SONDA_ORDEN=str(tmp_path / "orden.nut"), SONDA_MEMO=str(tmp_path / "memo.nut"),
+               SONDA_TOPE="3000")
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_doble_pasada.nut")],
+                       capture_output=True, env=env, timeout=600)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    # sq.exe vuelca la pila de cada excepción, también de las que la sonda
+    # captura: las líneas de la sonda son las que empiezan por dos espacios.
+    propias = "\n".join(l for l in salida.splitlines() if l.startswith(("  ", "FALLOS")))
+    print(propias[-3000:])
+    assert "FALLOS: 0" in salida, propias[-6000:] or salida[-6000:]
