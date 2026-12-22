@@ -183,12 +183,12 @@ local pairs = [
     // context: ::Stronghold.LocationDefs.Collector.Name
     {
         en = "Collector"
-        es = "Recolector"
+        es = "Coleccionista"
     }
     // context: ::Stronghold.LocationDefs.Collector.Description
     {
         en = "The collector gathers common and rare substances from plants and creatures for use in crafting."
-        es = "El recolector reúne sustancias comunes y raras de plantas y criaturas para usarlas en la fabricación."
+        es = "El coleccionista reúne sustancias comunes y raras de plantas y criaturas para usarlas en la fabricación."
     }
     // en = "Gold Mine"
     // en base_es
@@ -994,7 +994,7 @@ local pairs = [
     // context: stronghold_defeat_assailant_contract.createScreens.m.Screens.push().Title
     {
         en = "Incoming!"
-        es = "¡Ahí vienen!"
+        es = "¡A cubierto!"
     }
     // en = "Prepare for battle!"
     // en base_es
@@ -1384,7 +1384,7 @@ local pairs = [
     // context: collector_location.create.m.Description
     {
         en = "A collector of various common and rare natural goods."
-        es = "Un recolector de diversos bienes naturales, comunes y raros."
+        es = "Un coleccionista de diversos bienes naturales, comunes y raros."
     }
     // FILE: scripts\entity\world\attached_location\troop_quarters_location.nut
     // context: troop_quarters_location.m.MoodText

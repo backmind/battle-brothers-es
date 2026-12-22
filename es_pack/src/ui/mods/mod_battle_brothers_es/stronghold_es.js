@@ -215,8 +215,8 @@
 			},
 			Collector: {
 				UpgradeDescription: {
-					Description: '<li>Cada día, el recolector tiene un {0} % de probabilidad de encontrar objetos y añadirlos a tu almacén.</li>',
-					Rarity: '<li>Mejorar el recolector añade objetos más raros a lo que puede encontrar.</li>'
+					Description: '<li>Cada día, el coleccionista tiene un {0} % de probabilidad de encontrar objetos y añadirlos a tu almacén.</li>',
+					Rarity: '<li>Mejorar el coleccionista añade objetos más raros a lo que puede encontrar.</li>'
 				}
 			},
 			Workshop: {
