@@ -1506,7 +1506,7 @@ def test_sonda_de_las_frases_que_compone_stronghold(tmp_path):
         pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
     packs = []
     for c in corpus_del_pack():
-        if c["id"] not in ("vanilla", "mod_stronghold"):
+        if c["id"] not in ("vanilla", "mod_legends", "mod_stronghold"):
             continue
         p = tmp_path / c["ruta"].name
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))

@@ -11,10 +11,23 @@
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 local id = ::Stronghold.ID;
 
+//
+// Dos textos comparten literal con Legends y piden otro castellano: «Collector»
+// es allí un rasgo de las casas nobles (Coleccionista) y aquí el edificio que
+// reúne plantas y restos de criaturas (Recolector); «Incoming!» es allí una
+// habilidad (¡A cubierto!) y aquí el aviso de un ataque (¡Ahí vienen!). El
+// corpus es global, así que el de Stronghold no lleva esos pares y su
+// castellano se pone aquí, en cada sitio donde el mod los enseña.
+local esRecolector = @(_s) _s == "Collector" || _s == ::Rosetta.translate("Collector");
+
 local getUIData = ::MSU.Class.SettingsPanel.getUIData;
 ::MSU.Class.SettingsPanel.getUIData <- function (_flags = []) {
     local ret = getUIData.call(this, _flags);
-    if (this.ID == id) ret.name = this.Name;
+    if (this.ID != id) return ret;
+    ret.name = this.Name;
+    foreach (pagina in ret.pages)
+        foreach (ajuste in pagina.settings)
+            if (esRecolector(ajuste.name)) ajuste.name = "Recolector";
     return ret;
 }
 
@@ -64,6 +77,24 @@ local traduceDefinicion = function (_def) {
 }
 foreach (d in ::Stronghold.Buildings) traduceDefinicion(d);
 foreach (d in ::Stronghold.Locations) traduceDefinicion(d);
+if ("Collector" in ::Stronghold.Locations) ::Stronghold.Locations.Collector.Name = "Recolector";
+mod.hook("scripts/entity/world/attached_location/collector_location", function (q) {
+    q.getName = @(__original) function () {
+        local n = __original();
+        return esRecolector(n) ? "Recolector" : n;
+    }
+    q.getRealName = @(__original) function () {
+        local n = __original();
+        return esRecolector(n) ? "Recolector" : n;
+    }
+});
+mod.hook("scripts/contracts/contracts/stronghold_defeat_assailant_contract", function (q) {
+    q.createScreens = @(__original) function () {
+        __original();
+        foreach (s in this.m.Screens)
+            if ("Title" in s && s.Title == "Incoming!") s.Title = "¡Ahí vienen!";
+    }
+});
 // El autor del aspecto es un nombre propio.
 foreach (d in ::Stronghold.VisualsMap) d.Name = ::Rosetta.translate(d.Name);
 

@@ -11,7 +11,7 @@ Armorsmith	Armero	general	mod_stronghold\const\stronghold_building_defs.nut
 Basic Camp	Campamento básico	general	mod_stronghold\const\stronghold_base_visuals.nut
 Brigand Fort	Fuerte de bandidos	general	mod_stronghold\const\stronghold_base_visuals.nut
 Castle	Castillo	general	mod_stronghold\stronghold_settings.nut
-Collector	Coleccionista	general	mod_stronghold\const\stronghold_location_defs.nut
+Collector	Recolector	general	mod_stronghold\const\stronghold_location_defs.nut
 Fishing Village	Aldea de pescadores	general	mod_stronghold\const\stronghold_base_visuals.nut
 Fort	Fuerte	general	mod_stronghold\stronghold_settings.nut
 Hamlet	Aldea	general	mod_stronghold\stronghold_settings.nut

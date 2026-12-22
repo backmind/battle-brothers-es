@@ -51,7 +51,10 @@ class Panel {
     ID = null;
     Name = null;
     constructor( _id, _nombre ) { ID = _id; Name = _nombre; }
-    function getUIData( _flags = [] ) { return {name = ::Rosetta.translate(this.Name)}; }
+    function getUIData( _flags = [] ) {
+        return {name = ::Rosetta.translate(this.Name), pages = [{settings = [
+            {name = ::Rosetta.translate("Collector")}, {name = ::Rosetta.translate("Price")}]}]};
+    }
 }
 ::MSU <- {Class = {SettingsPanel = Panel}};
 // Las definiciones que la pantalla manda al JS, que stronghold.nut traduce en
@@ -62,7 +65,9 @@ local validez = @(_town) true;
     Buildings = {Crowd = {Name = "Recruits", ID = "building.crowd", Path = "crowd_building",
         Requirements = [{Text = "Be connected to other settlements via road.", IsValid = validez}]}},
     Locations = {Troop_Quarters = {Name = "Troop Quarters", ID = "attached_location.troop_quarters",
-        Path = "troop_quarters_location", Requirements = [], MoodStateNames = animos}},
+        Path = "troop_quarters_location", Requirements = [], MoodStateNames = animos},
+        Collector = {Name = "Collector", ID = "attached_location.collector",
+            Description = "The collector gathers common and rare substances from plants and creatures for use in crafting."}},
     VisualsMap = {Luft_Basic = {ID = "Luft_Basic", Name = "Basic Camp", Author = "Luftwaffle"}}
 };
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/stronghold.nut", true);
@@ -162,6 +167,29 @@ print((ok ? "  ok     " : "  FALLO  ") + "la clave lleva el byte 0x97\n");
 
 print("=== enganche (stronghold.nut) ===\n");
 iguales("pestaña de MSU del mod: Stronghold", Panel("mod_stronghold", "Stronghold").getUIData().name, "Stronghold");
+// Los dos literales que comparte con Legends, cuyo corpus se carga aquí también.
+iguales("Legends: el rasgo Collector", ::Rosetta.translate("Collector"), "Coleccionista");
+iguales("Legends: la habilidad Incoming!", ::Rosetta.translate("Incoming!"), "¡A cubierto!");
+iguales("ajustes: el edificio", Panel("mod_stronghold", "Stronghold").getUIData().pages[0].settings[0].name, "Recolector");
+iguales("ajustes: los demás no se tocan", Panel("mod_stronghold", "Stronghold").getUIData().pages[0].settings[1].name, "Precio");
+iguales("ajustes: otro mod no se toca", Panel("otro", "x").getUIData().pages[0].settings[0].name, "Coleccionista");
+iguales("definición del edificio", ::Stronghold.Locations.Collector.Name, "Recolector");
+{
+    local c = {};
+    c.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/entity/world/attached_location/collector_location"](c);
+    foreach (f in ["getName", "getRealName"]) {
+        iguales("edificio con Legends: " + f, c[f](@() ::Rosetta.translate("Collector"))(), "Recolector");
+        iguales("edificio sin Legends: " + f, c[f](@() "Collector")(), "Recolector");
+        iguales("edificio en ruinas: " + f, c[f](@() "Ruinas")(), "Ruinas");
+    }
+    c = {m = {Screens = []}};
+    c.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/contracts/contracts/stronghold_defeat_assailant_contract"](c);
+    c.createScreens(function () { this.m.Screens = [{ID = "Task"}, {ID = "a", Title = "Incoming!"}, {ID = "b", Title = "Failure!"}]; }).call(c);
+    iguales("contrato: título del ataque", ::Rosetta.translate(c.m.Screens[1].Title), "¡Ahí vienen!");
+    iguales("contrato: los demás no se tocan", c.m.Screens[2].Title, "Failure!");
+}
 iguales("otro panel sigue traducido", Panel("otro", "Stronghold").getUIData().name, "Bastión");
 
 local q = {};

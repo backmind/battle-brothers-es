@@ -181,14 +181,11 @@ local pairs = [
     // en = "The blast furnace produces the blazing temperatures needed to make the most durable of metal alloys. Handy armorsmiths will use these alloys to create sturdy armor in the nearest settlement."
     // en base_es
     // context: ::Stronghold.LocationDefs.Collector.Name
-    {
-        en = "Collector"
-        es = "Coleccionista"
-    }
+    // en = "Collector"  // sin par: Legends lo usa para un rasgo de las casas nobles; lo pone stronghold.nut
     // context: ::Stronghold.LocationDefs.Collector.Description
     {
         en = "The collector gathers common and rare substances from plants and creatures for use in crafting."
-        es = "El coleccionista reúne sustancias comunes y raras de plantas y criaturas para usarlas en la fabricación."
+        es = "El recolector reúne sustancias comunes y raras de plantas y criaturas para usarlas en la fabricación."
     }
     // en = "Gold Mine"
     // en base_es
@@ -992,10 +989,7 @@ local pairs = [
         es = "[img]gfx/ui/events/event_31.png[/img]Ha comenzado la construcción de tu <tier:m>. Los ingenieros que contrataste calculan que llevará <days> días, durante los cuales no podrás acceder a todos sus edificios y ubicaciones. El alboroto ha atraído la atención de los enemigos cercanos, y es de esperar que envíen un grupo de ataque en el transcurso del próximo día."
     }
     // context: stronghold_defeat_assailant_contract.createScreens.m.Screens.push().Title
-    {
-        en = "Incoming!"
-        es = "¡A cubierto!"
-    }
+    // en = "Incoming!"  // sin par: Legends lo usa para una habilidad; lo pone stronghold.nut
     // en = "Prepare for battle!"
     // en base_es
     // context: stronghold_defeat_assailant_contract.createScreens.m.Screens.push().start.Text
@@ -1384,7 +1378,7 @@ local pairs = [
     // context: collector_location.create.m.Description
     {
         en = "A collector of various common and rare natural goods."
-        es = "Un coleccionista de diversos bienes naturales, comunes y raros."
+        es = "Un recolector de diversos bienes naturales, comunes y raros."
     }
     // FILE: scripts\entity\world\attached_location\troop_quarters_location.nut
     // context: troop_quarters_location.m.MoodText
