@@ -127,7 +127,7 @@ Bolstered	Reforzado	habilidad	scripts\skills\effects\crbolstered_effect.nut
 Brutal Savage	Salvaje brutal	habilidad	scripts\skills\effects\crorcelite_potion_effect.nut	
 Cascading Strike	Golpe en cascada	habilidad	mod_sellswords\hooks\skills\actives\legend_cascade_skill.nut	
 Clarify	Lucidez	habilidad	scripts\skills\actives\cr_clarity_skill.nut	
-Death Inducement	Inducción mortal	habilidad	scripts\skills\effects\crdemonhound_potion_effect.nut	
+Death Inducement	Inducción de la muerte	habilidad	scripts\skills\effects\crdemonhound_potion_effect.nut	
 Delay	Demora	habilidad	scripts\skills\actives\cr_delay.nut	
 Depossess	Desposeer	habilidad	scripts\skills\actives\mod_ghost_depossess.nut	
 Dustmourn Coating	Recubrimiento de polvo fúnebre	habilidad	scripts\skills\effects\crnecrosavantlord_potion_effect.nut	
@@ -162,7 +162,7 @@ Reanimate Zombie	Reanimar zombi	habilidad	scripts\skills\actives\mod_summon_zomb
 Rend Flesh	Desgarrar carne	habilidad	scripts\skills\actives\crcleave.nut	
 Rive	Hender	habilidad	scripts\skills\actives\crdecapitate.nut	
 Schrat Symbiosis	Simbiosis de schrat	habilidad	mod_sellswords\hooks\skills\effects\schrat_potion_effect.nut	
-Serum of Resentment	Suero del rencor	habilidad	scripts\skills\effects\crfallenbetrayer_potion_effect.nut	
+Serum of Resentment	Suero de resentimiento	habilidad	scripts\skills\effects\crfallenbetrayer_potion_effect.nut	
 Shock Absorbant Wrists	Muñecas amortiguadoras	habilidad	mod_sellswords\hooks\skills\effects\orc_young_potion_effect.nut	
 Smacked Down	Tumbado de un golpe	habilidad	scripts\skills\effects\cr_smackdown_effect.nut	
 Steps guided	Pasos guiados	habilidad	scripts\skills\effects\legend_steps_guided_temp.nut	
@@ -179,7 +179,7 @@ Titan's Power	Poder del titán	habilidad	scripts\skills\effects\crrockunhold_pot
 Unabated Beat	Latido implacable	habilidad	scripts\skills\effects\crzombieswordmaster_potion_effect.nut	
 Unceasing Mysteries	Misterios incesantes	habilidad	scripts\skills\actives\crstamina_skill.nut	
 Unchained Fury	Furia desatada	habilidad	scripts\skills\effects\crorcbehemoth_potion_effect.nut	
-Unflagging Energy	Energía infatigable	habilidad	scripts\skills\effects\crwhitedirewolf_potion_effect.nut	
+Unflagging Energy	Energía incansable	habilidad	scripts\skills\effects\crwhitedirewolf_potion_effect.nut	
 Uplifting Touch	Toque alentador	habilidad	scripts\skills\effects\crleaderhexe_potion_effect.nut	
 Venom Glands	Glándulas de ponzoña	habilidad	mod_sellswords\hooks\skills\effects\serpent_potion_effect.nut	
 Wailing Strike	Golpe del lamento	habilidad	scripts\skills\actives\ssu_ghost_spear_strike.nut	
@@ -283,7 +283,7 @@ Spontoon	Espontón	objeto	scripts\items\weapons\spontoon02.nut
 Stollwurm's Acid Flask	Frasco de ácido de stollwurm	objeto	scripts\items\tools\acid_flask_item_02.nut	contiene: Acid Flask
 Stollwurm's Acid Flask (Used)	Frasco de ácido de stollwurm (usado)	objeto	scripts\items\tools\acid_flask_item_02.nut	contiene: Acid Flask
 Teeth of Ruin	Dientes de la ruina	objeto	scripts\items\weapons\named\named_broken_axe.nut	
-The Broken Savage	El Salvaje Roto	objeto	scripts\items\weapons\named\named_broken_sword.nut	
+The Broken Savage	El salvaje roto	objeto	scripts\items\weapons\named\named_broken_sword.nut	
 Tribal's Honour	Honor tribal	objeto	scripts\items\weapons\named\named_broken_cleaver.nut	
 Twinned Barbarian Axes	Hachas bárbaras gemelas	objeto	scripts\items\weapons\barbarians\twinaxes_t2.nut	contiene: Axes
 Twinned Barbarian Cleavers	Cuchillas bárbaras gemelas	objeto	scripts\items\weapons\barbarians\twincleavers_t2.nut	
@@ -297,7 +297,7 @@ Unhold Gutter	Destripatroles	objeto	scripts\items\weapons\greenskins\cr_orc_swor
 Dryad	Dríada	origen	scripts\scenarios\world\ssu_dryad_scenario.nut	
 Not So Lone Wolf	Lobo no tan solitario	origen	scripts\scenarios\world\lone_wolf_easy_scenario.nut	contiene: Lone Wolf
 Ancient Dead	Muertos ancestrales	perk	mod_sellswords\config\necro_perk_trees.nut	
-Ancient Knowledge	Saber ancestral	perk	mod_sellswords\config\necro_perk_defs.nut	
+Ancient Knowledge	Saber antiguo	perk	mod_sellswords\config\necro_perk_defs.nut	
 Audacious Charge	Carga audaz	perk	mod_sellswords\config\strings.nut	
 Battle Rhapsody	Rapsodia de batalla	perk	mod_sellswords\config\strings.nut	
 Beckon Woodland Protector	Convocar protector del bosque	perk	mod_sellswords\config\strings.nut	

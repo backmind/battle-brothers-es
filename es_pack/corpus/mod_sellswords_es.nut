@@ -782,7 +782,7 @@ local pairs = [
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
         en = "the White"
-        es = "el Blanco"
+        es = "de Blanco"
     }
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
@@ -1328,7 +1328,7 @@ local pairs = [
     // context: ::Const.Strings.crBerserkerTitles
     {
         en = "Dire Reaver"
-        es = "Saqueador Atroz"
+        es = "Asaltante Atroz"
     }
     // context: ::Const.Strings.crBerserkerTitles
     {
@@ -2102,7 +2102,7 @@ local pairs = [
     // context: ::Const.World.Spawn.Troops.crKnightcommander.TitleList
     {
         en = "The Knight Commander"
-        es = "el Caballero comandante"
+        es = "el Caballero Comandante"
     }
     // context: ::Const.World.Spawn.Troops.DryadBoss.NameList
     {
@@ -3642,7 +3642,7 @@ local pairs = [
     // context: ::Const.Strings.FallenHeroTitles
     {
         en = "the Relentless"
-        es = "Sin Tregua"
+        es = "el Implacable"
     }
     // context: ::Const.Strings.FallenHeroTitles
     {
@@ -4175,7 +4175,7 @@ local pairs = [
     // context: ::Const.Items.addNewItemType()
     {
         en = "Ancient Item"
-        es = "Objeto ancestral"
+        es = "Objeto antiguo"
     }
     // FILE: mod_sellswords\config\necro_perk_defs.nut
     // context: ::Const.Strings.PerkName.ZombieUndying
@@ -4258,7 +4258,7 @@ local pairs = [
     // context: ::Const.Strings.PerkName.AncientKnowledge
     {
         en = "Ancient Knowledge"
-        es = "Saber ancestral"
+        es = "Saber antiguo"
     }
     // context: ::Const.Strings.PerkDescription.AncientKnowledge
     {
@@ -5236,7 +5236,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.FastAdaption
     {
         en = "\nAdapt to your opponent's moves!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Gain an additional stacking [color=%positive%]+20%[/color] chance to hit with each attack that misses an opponent.\n\n• Upon landing a hit, the character will also recover 1 Action Point for every stack up to a maximum of 3 and the bonus will be reset. The refund cannot exceed the maximum Action Points.\n"
-        es = "\n¡Adáptate a los movimientos de tu oponente!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]+20%[/color] acumulable adicional de probabilidad de acierto con cada ataque que falle a un oponente.\n\n• Al acertar un golpe, el personaje también recupera 1 Punto de acción por cada acumulación, hasta un máximo de 3, y la bonificación se reinicia. La recuperación no puede superar los Puntos de acción máximos.\n"
+        es = "\n¡Adáptate a los movimientos de tu oponente!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Obtienes un [color=%positive%]+20%[/color] acumulable adicional de probabilidad de acertar con cada ataque que falle a un oponente.\n\n• Al acertar un golpe, el personaje también recupera 1 Punto de acción por cada acumulación, hasta un máximo de 3, y la bonificación se reinicia. La recuperación no puede superar los Puntos de acción máximos.\n"
     }
     // context: ::Const.Strings.PerkDescription.Fearsome
     {
@@ -5337,14 +5337,14 @@ local pairs = [
         // ::Const.Strings.PerkDescription.SpecFlail = "\nMaster the flail and circumvent your opponent's defenses.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Lash[/color] and [color=%skill%]Hail[/color] ignore the defense bonus of shields.\n\n• [color=%skill%]Pound[/color] ignores an additional [color=%positive%]10%[/color] of Armor on hits to the head.\n\n• [color=%skill%]Thresh[/color] gains [color=%positive%]+5%[/color] chance to hit.\n";
         mode = "pattern"
         en = "\nMaster the flail and circumvent your opponent's defenses.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Lash[/color] and [color=%skill%]Hail[/color] ignore the defense bonus of shields.\n\n• [color=%skill%]Pound[/color] ignores an additional [color=%positive%]10%[/color] of Armor on hits to the head.\n\n• [color=%skill%]Thresh[/color] gains [color=%positive%]+5%[/color] chance to hit.\n"
-        es = "\nDomina el mayal y sortea las defensas de tu oponente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Hostigar[/color] y [color=%skill%]Granizo[/color] ignoran la bonificación de defensa de los escudos.\n\n• [color=%skill%]Machacar[/color] ignora un [color=%positive%]10%[/color] adicional de armadura en los golpes a la cabeza.\n\n• [color=%skill%]Trillar[/color] obtiene un [color=%positive%]+5%[/color] de probabilidad de acierto.\n"
+        es = "\nDomina el mayal y sortea las defensas de tu oponente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Hostigar[/color] y [color=%skill%]Granizo[/color] ignoran la bonificación de defensa de los escudos.\n\n• [color=%skill%]Machacar[/color] ignora un [color=%positive%]10%[/color] adicional de armadura en los golpes a la cabeza.\n\n• [color=%skill%]Trillar[/color] obtiene un [color=%positive%]+5%[/color] de probabilidad de acertar.\n"
     }
     // context: ::Const.Strings.PerkDescription.Bullseye
     {
         // ::Const.Strings.PerkDescription.Bullseye = "\nNailed it!\n\n[color=%passive%][u]Passive:[/u][/color]\n• The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=%negative%]75%[/color] to [color=%negative%]33%[/color] for ranged weapons.\n\n• Unlocks the [color=%skill%]Mark Target[/color] skill.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n";
         mode = "pattern"
         en = "\nNailed it!\n\n[color=%passive%][u]Passive:[/u][/color]\n• The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=%negative%]75%[/color] to [color=%negative%]33%[/color] for ranged weapons.\n\n• Unlocks the [color=%skill%]Mark Target[/color] skill.\n\n• Costs [color=%negative%]2[/color] AP and [color=%negative%]15[/color] Fatigue.\n"
-        es = "\n¡En el blanco!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Con armas a distancia, la penalización a la probabilidad de acierto al disparar a un objetivo sin línea de tiro despejada se reduce del [color=%negative%]75%[/color] al [color=%negative%]33%[/color].\n\n• Desbloquea la habilidad [color=%skill%]Marcar objetivo[/color].\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
+        es = "\n¡En el blanco!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Con armas a distancia, la penalización a la probabilidad de acertar al disparar a un objetivo sin línea de tiro despejada se reduce del [color=%negative%]75%[/color] al [color=%negative%]33%[/color].\n\n• Desbloquea la habilidad [color=%skill%]Marcar objetivo[/color].\n\n• Cuesta [color=%negative%]2[/color] PA y [color=%negative%]15[/color] de Fatiga.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendLookout
     {
@@ -6218,7 +6218,7 @@ local pairs = [
     // context: chop.q.getTooltip.tooltip.text
     {
         en = "Always hits the body."
-        es = "Siempre acierta en el cuerpo."
+        es = "Siempre golpea el cuerpo."
     }
     // context: chop.q.getTooltip.tooltip.text
     {
@@ -6618,7 +6618,7 @@ local pairs = [
     // context: strike_skill.q.getTooltip.ret.push().text
     {
         en = "Has [color=%positive%]+5%[/color] chance to hit"
-        es = "Tiene un [color=%positive%]+5%[/color] de probabilidad de acierto"
+        es = "Tiene un [color=%positive%]+5%[/color] de probabilidad de acertar"
     }
     // FILE: mod_sellswords\hooks\skills\actives\throw_dirt_skill.nut
     // context: throw_dirt_skill.q.create.m.Description
@@ -7100,7 +7100,7 @@ local pairs = [
     // context: legend_skin_ghoul_blood_effect.q.getTooltip.ret.text
     {
         en = "cure all fresh injuries"
-        es = "cura todas las lesiones recientes"
+        es = "cura todas las heridas recientes"
     }
     // en = "<actor:str_tag> heals for <hp:int> points"
     // en base_es
@@ -11317,7 +11317,7 @@ local pairs = [
     // context: acid_flask_item_02.getTooltip.result.extend().text
     {
         en = "Has a [color=%damage%]33%[/color] chance to hit bystanders at the same or lower height level as well"
-        es = "Tiene además un [color=%damage%]33%[/color] de probabilidad de alcanzar a quienes estén cerca a la misma altura o más abajo"
+        es = "Tiene además un [color=%damage%]33%[/color] de probabilidad de acertar a quienes estén cerca a la misma altura o más abajo"
     }
     // context: acid_flask_item_02.getTooltip.result.extend().text
     {
@@ -11693,7 +11693,7 @@ local pairs = [
     // context: named_broken_sword.create.m.Name
     {
         en = "The Broken Savage"
-        es = "El Salvaje Roto"
+        es = "El salvaje roto"
     }
     // context: named_broken_sword.create.m.Description
     {
@@ -12172,7 +12172,7 @@ local pairs = [
     // context: cr_hook_skill.getTooltip.ret.push().text
     {
         en = "Has [color=%positive%]+10%[/color] chance to hit"
-        es = "Tiene un [color=%positive%]+10%[/color] de probabilidad de acierto"
+        es = "Tiene un [color=%positive%]+10%[/color] de probabilidad de acertar"
     }
     // en = "<user:str_tag> hooks in <entity:str_tag>"
     // en base_es
@@ -12279,7 +12279,7 @@ local pairs = [
     // context: crstaff_sweep.getTooltip.ret.push().text
     {
         en = "Has [color=%negative%]-5%[/color] chance to hit"
-        es = "Tiene un [color=%negative%]-5%[/color] de probabilidad de acierto"
+        es = "Tiene un [color=%negative%]-5%[/color] de probabilidad de acertar"
     }
     // en = "<actor:str_tag> struck a blow that leaves <victim:str_tag> dazed"
     // en base_es
@@ -12676,7 +12676,7 @@ local pairs = [
     // context: natural_regrowth.create.m.Description
     {
         en = "Heals a friendly unit, removing all fresh injuries and healing up to 60 health per use. Can not be used while engaged in melee."
-        es = "Cura a una unidad aliada, elimina todas sus lesiones recientes y le cura hasta 60 de salud por uso. No se puede usar mientras se está en combate cuerpo a cuerpo."
+        es = "Cura a una unidad aliada, elimina todas sus heridas recientes y le cura hasta 60 de salud por uso. No se puede usar mientras se está en combate cuerpo a cuerpo."
     }
     // context: natural_regrowth.getTooltip.ret.push().text
     {
@@ -12900,7 +12900,7 @@ local pairs = [
     // context: throw_acid_flask_pro.getTooltip.ret.push().text
     {
         en = "Has a [color=%damage%]50%[/color] chance to hit bystanders at the same or lower height level as well."
-        es = "Tiene además un [color=%damage%]50%[/color] de probabilidad de alcanzar a quienes estén cerca a la misma altura o más abajo."
+        es = "Tiene además un [color=%damage%]50%[/color] de probabilidad de acertar a quienes estén cerca a la misma altura o más abajo."
     }
     // FILE: scripts\skills\actives\throw_acid_flask_pro_02.nut
     // context: throw_acid_flask_pro_02.getTooltip.ret.push().text
@@ -13402,7 +13402,7 @@ local pairs = [
     // context: ssu_dryad_avatar_background.::inherit().create.m.Titles
     {
         en = "the Dryad"
-        es = "la dríada"
+        es = "la Dríada"
     }
     // FILE: scripts\skills\backgrounds\ssu_dryad_warrior_background.nut
     // context: ssu_dryad_warrior_background.::inherit().create.m.Name
@@ -13728,7 +13728,7 @@ local pairs = [
     // context: crdemonhound_potion_effect.create.m.Name
     {
         en = "Death Inducement"
-        es = "Inducción mortal"
+        es = "Inducción de la muerte"
     }
     // en = "This character is able to secrete a substance that vibrates rapidly when stimulated. When applied to weapons, this creates a strong kinetic force that aids in armor penetration."
     // en base_es
@@ -13767,7 +13767,7 @@ local pairs = [
     // context: crfallenbetrayer_potion_effect.create.m.Name
     {
         en = "Serum of Resentment"
-        es = "Suero del rencor"
+        es = "Suero de resentimiento"
     }
     // en = "This character's body reacts to physical trauma, secreting a calciferous substance that causes their muscles to reflexively sieze and contract at points of impact to minimize muscle damage."
     // en base_es
@@ -13828,7 +13828,7 @@ local pairs = [
     // context: crgreenschrat_potion_effect.getTooltip.ret.text
     {
         en = "Is not affected by fresh injuries"
-        es = "No le afectan las lesiones recientes"
+        es = "No le afectan las heridas recientes"
     }
     // FILE: scripts\skills\effects\crleaderhexe_potion_effect.nut
     // context: crleaderhexe_potion_effect.create.m.Name
@@ -13866,7 +13866,7 @@ local pairs = [
     // context: crnecrosavantlord_potion_effect.getTooltip.ret.text
     {
         en = "Ignore Zone of Control(ZOC) if hitpoints are below [color=%negative%]50%[/color]"
-        es = "Ignora la Zona de Control si sus Puntos de vida están por debajo del [color=%negative%]50%[/color]"
+        es = "Ignora la Zona de Control si los Puntos de vida están por debajo del [color=%negative%]50%[/color]"
     }
     // FILE: scripts\skills\effects\crorcbehemoth_potion_effect.nut
     // context: crorcbehemoth_potion_effect.create.m.Name
@@ -13879,7 +13879,7 @@ local pairs = [
     // context: crorcbehemoth_potion_effect.getTooltip.ret.text
     {
         en = "The Fatigue cost of the Adrenaline skill is reduced by [color=%positive%]60%[/color]"
-        es = "El coste de Fatiga de la habilidad Adrenalina se reduce un [color=%positive%]60%[/color]"
+        es = "El coste de Fatiga de la habilidad Adrenalina se reduce en un [color=%positive%]60%[/color]"
     }
     // FILE: scripts\skills\effects\crorcelite_potion_effect.nut
     // context: crorcelite_potion_effect.create.m.Name
@@ -13890,7 +13890,7 @@ local pairs = [
     // context: crorcelite_potion_effect.getTooltip.ret.text
     {
         en = "The penalty to Maximum Fatigue and Initiative from equipped items in your head, body, mainhand and offhand slots is reduced by [color=%positive%]20%[/color]"
-        es = "La penalización a la Fatiga máxima y a la Iniciativa de los objetos equipados en las ranuras de cabeza, cuerpo, mano principal y mano secundaria se reduce un [color=%positive%]20%[/color]"
+        es = "La penalización a la Fatiga máxima y a la Iniciativa de los objetos equipados en las ranuras de cabeza, cuerpo, mano principal y mano secundaria se reduce en un [color=%positive%]20%[/color]"
     }
     // FILE: scripts\skills\effects\crrapidmarch_effect.nut
     // context: crrapidmarch_effect.getTooltip.tooltip.push().text
@@ -13939,7 +13939,7 @@ local pairs = [
     // context: crskinnachzehrer_potion_effect.getTooltip.ret.text
     {
         en = "Lowers the threshold to inflict injuries by [color=%negative%]40%[/color] for both melee and ranged attacks"
-        es = "Reduce un [color=%positive%]40%[/color] el umbral para infligir lesiones, tanto en ataques cuerpo a cuerpo como a distancia"
+        es = "Reduce en un [color=%negative%]40%[/color] el umbral para infligir heridas, tanto con ataques cuerpo a cuerpo como a distancia"
     }
     // FILE: scripts\skills\effects\crstollwurm_potion_effect.nut
     // context: crstollwurm_potion_effect.create.m.Name
@@ -13996,7 +13996,7 @@ local pairs = [
     // context: crwhitedirewolf_potion_effect.create.m.Name
     {
         en = "Unflagging Energy"
-        es = "Energía infatigable"
+        es = "Energía incansable"
     }
     // en = "This character's muscles have mutated and respond differently to movement impulses. It is much less fatiguing to interrupt or stop mid-motion as a consequence, making it much easier to recover from errant or blocked attacks."
     // en base_es
@@ -14585,7 +14585,7 @@ local pairs = [
     // context: perk_crReachadvantage.create.m.Description
     {
         en = "This character is using the superior reach of their melee weapon to keep opponents at bay."
-        es = "Este personaje aprovecha el mayor alcance de su arma cuerpo a cuerpo para mantener a raya a los oponentes."
+        es = "Este personaje utiliza el alcance superior de su arma cuerpo a cuerpo para mantener a raya a los oponentes."
     }
     // context: perk_crReachadvantage.getTooltip.tooltip.push().text
     {
@@ -15540,7 +15540,7 @@ local pairs = [
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyBarbarian
     {
         en = "\nCivilization must be brought to those godless brutes. They may be strong, but they lack skill.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Grants [color=%positive%]+5%[/color] base bonus to Melee Skill, Ranged Skill, and maximum damage while fighting barbarians.\n\n• Additionally, this bonus increases the more barbarians you kill and counts all kills made previously with this character retroactively.\n\n• Increase per kill:\n  - Warhound | [color=%positive%]+0.0625%[/color]\n  - Thrall | [color=%positive%]+0.1%[/color]\n  - Reaver | [color=%positive%]+0.25%[/color]\n  - Chosen | [color=%positive%]+0.25%[/color]\n  - Drummer | [color=%positive%]+0.25%[/color]\n  - Beastmaster | [color=%positive%]+0.125%[/color]\n  - King | [color=%positive%]+1%[/color]\n\n• Also increases spawn rate of barbarian king and barbarian chosen champions.\n\n• At 15% or more (including the base 5% bonus), you will unlock a very difficult legendary contract to escort an important barbarian prisoner.\n\n• Total bonus capped at 25%.\n"
-        es = "\nHay que llevar la civilización a esos brutos sin dioses. Puede que sean fuertes, pero les falta destreza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra bárbaros.\n\n• Además, esta bonificación aumenta cuantos más bárbaros mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Mastín de guerra | [color=%positive%]+0.0625%[/color]\n  - Thrall | [color=%positive%]+0.1%[/color]\n  - Saqueador | [color=%positive%]+0.25%[/color]\n  - Elegido | [color=%positive%]+0.25%[/color]\n  - Tamborilero | [color=%positive%]+0.25%[/color]\n  - Maestro de bestias | [color=%positive%]+0.125%[/color]\n  - Rey | [color=%positive%]+1%[/color]\n\n• También aumenta la probabilidad de encontrar campeones reyes bárbaros y elegidos bárbaros.\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario muy difícil para escoltar a un importante prisionero bárbaro.\n\n• La bonificación total tiene un máximo del 25%.\n"
+        es = "\nHay que llevar la civilización a esos brutos sin dioses. Puede que sean fuertes, pero les falta destreza.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Otorga una bonificación base de [color=%positive%]+5%[/color] a la Habilidad cuerpo a cuerpo, la Habilidad a distancia y el daño máximo al luchar contra bárbaros.\n\n• Además, esta bonificación aumenta cuantos más bárbaros mates y cuenta con carácter retroactivo todas las muertes que este personaje haya causado antes.\n\n• Aumento por muerte:\n  - Mastín de guerra | [color=%positive%]+0.0625%[/color]\n  - Thrall | [color=%positive%]+0.1%[/color]\n  - Asaltante | [color=%positive%]+0.25%[/color]\n  - Elegido | [color=%positive%]+0.25%[/color]\n  - Tamborilero | [color=%positive%]+0.25%[/color]\n  - Maestro de bestias | [color=%positive%]+0.125%[/color]\n  - Rey | [color=%positive%]+1%[/color]\n\n• También aumenta la probabilidad de encontrar campeones reyes bárbaros y elegidos bárbaros.\n\n• Con un 15% o más (incluida la bonificación base del 5%), desbloquearás un contrato legendario muy difícil para escoltar a un importante prisionero bárbaro.\n\n• La bonificación total tiene un máximo del 25%.\n"
     }
     // context: ::Const.Strings.PerkDescription.LegendFavouredEnemyArcher
     {
@@ -15987,7 +15987,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.SpecSword <- "\nMaster the art of swordfighting and using your opponent's mistakes to your advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue and [color=%positive%]+5%[/color] chance to hit.\n\n• [color=%status%]Riposting[/color] no longer has a penalty to hitchance.\n\n• [color=%skill%]Swing[/color] has a [color=%positive%]+10%[/color] chance to hit if using a Sword.\n\n• [color=%skill%]Gash[/color] has a [color=%negative%]50%[/color] lower threshold to inflict [color=%status%]Injuries[/color].\n";
         mode = "pattern"
         en = "\nMaster the art of swordfighting and using your opponent's mistakes to your advantage.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue and [color=%positive%]+5%[/color] chance to hit.\n\n• [color=%status%]Riposting[/color] no longer has a penalty to hitchance.\n\n• [color=%skill%]Swing[/color] has a [color=%positive%]+10%[/color] chance to hit if using a Sword.\n\n• [color=%skill%]Gash[/color] has a [color=%negative%]50%[/color] lower threshold to inflict [color=%status%]Injuries[/color].\n"
-        es = "\nDomina el arte de la esgrima y aprovecha los errores de tu oponente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga y obtienen un [color=%positive%]+5%[/color] de probabilidad de acierto.\n\n• [color=%status%]Contraatacando[/color] ya no tiene penalización a la probabilidad de acierto.\n\n• [color=%skill%]Corte amplio[/color] tiene un [color=%positive%]+10%[/color] de probabilidad de acierto si se usa una espada.\n\n• [color=%skill%]Tajo debilitante[/color] tiene un umbral un [color=%positive%]50%[/color] menor para infligir [color=%status%]Heridas[/color].\n"
+        es = "\nDomina el arte de la esgrima y aprovecha los errores de tu oponente.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga y obtienen un [color=%positive%]+5%[/color] de probabilidad de acertar.\n\n• [color=%status%]Contraatacando[/color] ya no tiene penalización a la probabilidad de acertar.\n\n• [color=%skill%]Corte amplio[/color] tiene un [color=%positive%]+10%[/color] de probabilidad de acertar si se usa una espada.\n\n• [color=%skill%]Tajo debilitante[/color] tiene un umbral un [color=%positive%]50%[/color] menor para infligir [color=%status%]Heridas[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.SpecSpear
     {
@@ -16008,7 +16008,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.SpecHammer <- "\nMaster hammers and fighting against heavily armored opponents.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Destroy Armor[/color] and [color=%skill%]Demolish Armor[/color] inflict [color=%positive%]33%[/color] more damage against armor.\n\n• [color=%skill%]Shatter[/color] gains [color=%positive%]+5%[/color] chance to hit.\n\n• The Polehammer no longer has a penalty for attacking targets directly adjacent.\n";
         mode = "pattern"
         en = "\nMaster hammers and fighting against heavily armored opponents.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Skills build up [color=%negative%]25%[/color] less Fatigue.\n\n• [color=%skill%]Destroy Armor[/color] and [color=%skill%]Demolish Armor[/color] inflict [color=%positive%]33%[/color] more damage against armor.\n\n• [color=%skill%]Shatter[/color] gains [color=%positive%]+5%[/color] chance to hit.\n\n• The Polehammer no longer has a penalty for attacking targets directly adjacent.\n"
-        es = "\nDomina los martillos y el combate contra oponentes con armadura pesada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Destruir armadura[/color] y [color=%skill%]Demoler armadura[/color] infligen un [color=%positive%]33%[/color] más de daño a la armadura.\n\n• [color=%skill%]Destrozar[/color] obtiene un [color=%positive%]+5%[/color] de probabilidad de acierto.\n\n• El Martillo enastado ya no tiene penalización por atacar a objetivos directamente adyacentes.\n"
+        es = "\nDomina los martillos y el combate contra oponentes con armadura pesada.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Las habilidades acumulan un [color=%positive%]25%[/color] menos de Fatiga.\n\n• [color=%skill%]Destruir armadura[/color] y [color=%skill%]Demoler armadura[/color] infligen un [color=%positive%]33%[/color] más de daño a la armadura.\n\n• [color=%skill%]Destrozar[/color] obtiene un [color=%positive%]+5%[/color] de probabilidad de acertar.\n\n• El Martillo enastado ya no tiene penalización por atacar a objetivos directamente adyacentes.\n"
     }
     // context: ::Const.Strings.PerkDescription.Taunt
     {
@@ -16524,7 +16524,7 @@ local pairs = [
     // context: throw_axe.o.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]No axes left[/color]"
-        es = "[color=%negative%]No quedan hachas[/color]"
+        es = "[color=%negative%]Sin hachas[/color]"
     }
     // FILE: mod_legends\hooks\skills\actives\throw_javelin.nut
     // context: throw_javelin.o.getTooltip.tooltip.push().text
@@ -16537,7 +16537,7 @@ local pairs = [
     // context: throw_javelin.o.getTooltip.tooltip.push().text
     {
         en = "[color=%negative%]No javelins left[/color]"
-        es = "[color=%negative%]No quedan jabalinas[/color]"
+        es = "[color=%negative%]Sin jabalinas[/color]"
     }
     // FILE: mod_legends\hooks\skills\backgrounds\barbarian_background.nut
     // context: barbarian_background.o.setGender.m.GoodEnding
@@ -17924,7 +17924,7 @@ local pairs = [
     // context: legend_daze_skill.getTooltip.ret.push().text
     {
         en = "Uses Ranged skill to hit. Hit chance doubled if you also have the Taunt perk."
-        es = "Usa la Habilidad a distancia para acertar. La probabilidad de acierto se duplica si además tienes la ventaja Provocar."
+        es = "Usa la Habilidad a distancia para acertar. La probabilidad de acertar se duplica si además tienes la ventaja Provocar."
     }
     // context: legend_daze_skill.onUse.Tactical.EventLog.log()
     {
@@ -18006,7 +18006,7 @@ local pairs = [
     // context: legend_magic_daze_skill.getTooltip.ret.push().text
     {
         en = "Hit chance based on resolve. (Displayed hit chance probably wrong)."
-        es = "La probabilidad de acierto depende de la Resolución. (La probabilidad mostrada seguramente no es correcta)."
+        es = "La probabilidad de acertar depende de la Resolución. (La probabilidad mostrada seguramente no es correcta)."
     }
     // context: legend_magic_daze_skill.onUse.logString
     {
@@ -18481,12 +18481,12 @@ local pairs = [
     // context: legend_nocturnal_trait.create.m.Titles
     {
         en = "Night Hawk"
-        es = "Halcón nocturno"
+        es = "Halcón Nocturno"
     }
     // context: legend_nocturnal_trait.create.m.Titles
     {
         en = "Night Crawler"
-        es = "Reptador nocturno"
+        es = "Reptador Nocturno"
     }
     // context: legend_nocturnal_trait.getTooltip.text
     {
