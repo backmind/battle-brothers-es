@@ -1,5 +1,7 @@
-repo = "https://github.com/Battle-Brothers-Legends/Legends-public"
-etiqueta = "20.0.9"
-commit = "ded95c41c95601be0ac4882bf56460d392ce9140"
+# El repositorio de Legends no publica etiqueta de la 20.0.10, y a su árbol le
+# faltan ficheros que sí van en el zip: se extrae del zip publicado, en DATA_DIR.
+zip = "mod_legends-20.0.10.zip"
+sha256 = "10014dc779a6cfb3e6c92be540df6987fef576bd233239f3fac5e0e7e8c5b368"
+etiqueta = "20.0.10"
 rutas = ["scripts", "mod_legends"]
 mod_id = "mod_legends"

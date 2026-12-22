@@ -16,7 +16,7 @@ local def = {
     GameVersion = "1.5.2.3"
     Cobertura = "100 %"
     // Lo mismo para la traducción de Legends, que viaja en el pack.
-    LegendsVersion = "20.0.9"
+    LegendsVersion = "20.0.10"
     CoberturaLegends = "99 %"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);

@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_legends", version = "20.0.9"}
+    mod = {id = "mod_legends", version = "20.0.10"}
     author = "..."
     lang = "es"
 }
@@ -21657,6 +21657,10 @@ local pairs = [
     // en = "<ret[>MinR<]>"  // clave interna de tabla de coordenadas (radio mínimo), no se muestra
     // context: ::Const.LegendMod.Hex.getCoordsWithinRadius
     // en = "<ret[>MaxR<]>"  // clave interna de tabla de coordenadas (radio máximo), no se muestra
+    // en = "MinR"
+    // clave de tabla
+    // en = "MaxR"
+    // clave de tabla
     // FILE: mod_legends\config\z_legends_language.nut
     // context: ::Const.LegendMod.Pronouns
     // en = "They"  // nombre del token %They%: traducirlo rompe la sustitución
@@ -25058,6 +25062,11 @@ local pairs = [
     // en = "after"  // nombre del parámetro que ::Legends.tooltip sustituye en %after%; no se muestra
     // context: ::Legends.Items.Effects.applyCompareHints._tooltipList.push().param
     // en = "before"  // nombre del parámetro que ::Legends.tooltip sustituye en %before%; no se muestra
+    // context: ::Legends.Items.Effects.ItemEffectDefs.Threat.getTooltipData.Text
+    {
+        en = "%modifier% Resolve of any opponent engaged in melee"
+        es = "%modifier% a la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo"
+    }
     // FILE: mod_legends\helper\inventory\items_named.nut
     // en = "weapon"
     // context: ::Legends.Items.Named.HighlightNamedRoll.ConditionMax.isRightTooltip.Text
@@ -38795,6 +38804,17 @@ local pairs = [
     {
         en = "\nBy watching your opponent's aim, you have more time to react.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When being attacked with ranged weapons, gain [color=%positive%]1 + 10% [/color] of your base Ranged Defense as additional Ranged Defense per tile that the attacker is away.\n\n• Always gain at least [color=%positive%]+10[/color] to Ranged Defense when attacked from range.\n\n• If you're armed with a ranged weapon and a ranged attack misses you, gain a chance to fire back at your attacker. The chance is based on Ranged Defense.\n"
         es = "\nAl observar la puntería de tu oponente, tienes más tiempo para reaccionar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir ataques con armas a distancia, obtienes [color=%positive%]1 + 10% [/color] de tu Defensa a distancia base como Defensa a distancia adicional por cada casilla que te separe del atacante.\n\n• Siempre obtienes al menos [color=%positive%]+10[/color] de Defensa a distancia cuando te atacan desde lejos.\n\n• Si llevas un arma a distancia y un ataque a distancia te falla, obtienes una probabilidad de devolver el disparo al atacante. La probabilidad depende de la Defensa a distancia.\n"
+    }
+    // context: ::Const.Strings.PerkDescription.HeadHunter
+    {
+        en = "\nGo for the head!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Hitting the head of a target will give you a guaranteed hit to the head with your next attack.\n\n• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by [color=%positive%]+5%[/color] for each kill until the end of combat up to a maximum of [color=%positive%]25%[/color].\n"
+        es = "\n¡A la cabeza!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Golpear la cabeza de un objetivo te garantiza un golpe a la cabeza con tu siguiente ataque.\n\n• Matar a un enemigo con un golpe a la cabeza aumenta en un [color=%positive%]+5%[/color] la probabilidad de golpear la cabeza y el daño de los golpes a la cabeza por cada muerte, hasta el final del combate y con un máximo del [color=%positive%]25%[/color].\n"
+    }
+    // context: ::Const.Strings.PerkDescription.ShieldBash
+    {
+        mode = "pattern"
+        en = "\n'Tell me how the grass tastes, little man!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]50%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.\n\n• [color=%skill%]Knock Back[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].\n\n• Reduces the Action Point cost of [color=%skill%]Buckler Bash[/color] by [color=%negative%]2[/color].\n"
+        es = "\n«¡Dime a qué sabe la hierba, hombrecito!»\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Golpe de escudo[/color] y [color=%skill%]Golpe de broquel[/color] ahora infligen un [color=%positive%]50%[/color] adicional de daño, un [color=%positive%]+50%[/color] de daño a la armadura y un [color=%positive%]+10%[/color] de penetración de armadura.\n\n• [color=%skill%]Golpe de escudo[/color], [color=%skill%]Enganchar[/color] y [color=%skill%]Repeler[/color] ahora tienen un [color=%positive%]100%[/color] de probabilidad de dejar [color=%status%]Derribado[/color] a los objetivos en estado [color=%status%]Atrapado en red[/color], [color=%status%]Enraizado[/color] o [color=%status%]Atrapado en telaraña[/color].\n\n• Reduce en [color=%negative%]2[/color] el coste de Puntos de acción de [color=%skill%]Golpe de broquel[/color].\n"
     }
     // FILE: mod_legends\hooks\config\rumors.nut
     // context: ::Const.Strings.PayTavernRoundIntro
@@ -58134,6 +58154,12 @@ local pairs = [
         en = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-3[/color]"
         es = "Reduce la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo en [color=%positive%]-3[/color]"
     }
+    // context: ghoul_trophy_item.o.getTooltip.result.push().text
+    {
+        mode = "pattern"
+        en = "<v:int_tag> Resolve of any opponent engaged in melee"
+        es = "<v> a la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo"
+    }
     // FILE: mod_legends\hooks\items\accessory\poison_item.nut
     // context: poison_item.o.create.m.Description
     {
@@ -59048,6 +59074,18 @@ local pairs = [
     // FILE: mod_legends\hooks\items\weapons\named\named_goblin_falchion.nut
     // context: named_goblin_falchion.o.m.EffectTooltip.Text
     // en = "[/color] Block"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo
+    // context: named_goblin_falchion.o.m.EffectTooltip.Text
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>[/color] Block in melee\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo\n[color=%positive%][<min> a <max>][/color]"
+    }
+    // context: named_goblin_falchion.o.m.EffectTooltip.Text
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>[/color] Block in melee"
+        es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo"
+    }
     // FILE: mod_legends\hooks\items\weapons\named\named_goblin_spear.nut
     // context: named_goblin_spear.o.create.m.Description
     {
@@ -60158,6 +60196,11 @@ local pairs = [
     {
         en = "Glad to be out of the fighting line"
         es = "Le alegra estar fuera de la línea de batalla"
+    }
+    // context: trader_scenario.o.create.m.Description
+    {
+        en = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]You are running a small trading caravan and have most of your crowns invested into trading goods. But the roads have become dangerous - brigands and greenskins lay in ambush, and there are rumors of even worse things out there.\n\n [color=#bcad8c]Not a Warrior:[/color] Start with no renown, every non-combat recruit gains the Peaceful perk. Professional soldiers will cost 25% more and have a high chance of having additional bad traits and be less eager to stick around if things get tough. Cannot recruit outlaws.\n [color=#bcad8c]Avatar:[/color] Start with a cunning and wealthy merchant, the caravan will be dissolved if they die.\n [color=#bcad8c]Bribery:[/color] Pay off human enemies instead of fighting them. Peddlers cost 25% less.\n\n"
+        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]Diriges una pequeña caravana comercial y tienes la mayor parte de tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pieles verdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n [color=#dda21f]No eres un guerrero:[/color] Comienzas sin renombre y cada recluta no combatiente obtiene la ventaja [color=#a22424]Pacífico[/color]. Los soldados profesionales cuestan un [color=#a22424]25%[/color] más, tienen muchas probabilidades de tener rasgos negativos adicionales y estarán menos dispuestos a quedarse si las cosas se ponen difíciles. No puedes reclutar proscritos.\n [color=#dda21f]Avatar:[/color] Comienzas con una figura mercantil de gran astucia y fortuna; si muere, la caravana se disolverá.\n [color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de luchar contra ellos. Los vendedores ambulantes cuestan un [color=#1e861e]25%[/color] menos.\n\n"
     }
     // FILE: mod_legends\hooks\scenarios\world\tutorial_scenario.nut
     // context: tutorial_scenario.o.create.m.Name
@@ -67869,6 +67912,14 @@ local pairs = [
         en = "Magical fire rages here, melting armor and flesh alike."
         es = "Aquí arde un fuego mágico, fundiendo por igual armadura y carne."
     }
+    // en = "RETREAT CHECK: TacticalScreen Visible=true Animating=true"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=true Animating=false"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=false Animating=true"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=false Animating=false"
+    // solo va al log
     // FILE: mod_legends\hooks\states\world\asset_manager.nut
     // context: asset_manager.o.getGameFinishData.allowed
     // en = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_,-+# "  // lista de caracteres permitidos para filtrar un nombre; nunca se muestra
@@ -74045,6 +74096,11 @@ local pairs = [
     // en = "bribe2"
     // en = "start"
     // en = "dest"
+    // context: legend_camp_nomads_raid_caravan_contract.::inherit().createScreens.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_165.png[/img]{Ordering the assault, your fighters launch themselves at the caravan. They stop dead as an assassin materializes from behind one of the wagons.%SPEECH_ON%Your path ends here, interloper!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_165.png[/img]{Das la orden de asalto y tus combatientes se lanzan contra la caravana. Se detienen en seco cuando un asesino surge de detrás de uno de los carros.%SPEECH_ON%¡Tu camino termina aquí, intruso!%SPEECH_OFF%}"
+    }
     // FILE: scripts\contracts\contracts\legend_camp_smuggle_contract.nut
     // context: legend_camp_smuggle_contract.::inherit().create.m.Name
     {
@@ -76357,6 +76413,11 @@ local pairs = [
     // en = "monk"
     // context: legend_bros_cure_traumatized_encounter.onPrepareVariables._vars.push()
     // en = "traumatized"  // nombre de la variable %traumatized%; no se muestra
+    // context: legend_bros_cure_traumatized_encounter.createScreens.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_23.png[/img]The drunkard gives a thumbs up, then with a sheepish smile aproaches %traumatized% to plant a firm arm over %their_traumatized% shoulder. %traumatized% looks assaulted by the slurring and the friendliness, but also has nowhere to run. %They_traumatized% gives you a pleading look before being dragged away.\n\nYou hear little of them for days. What you do notice is that %traumatized% seems always drunk now. Not just drunk — utterly wasted, shadowing %drunkard%'s every step like a confused apprentice."
+        es = "[img]gfx/ui/events/event_23.png[/img]Por respuesta recibes un pulgar en alto. Acto seguido, con una sonrisa bobalicona, se acerca a %traumatized% y le pasa el brazo por los hombros con firmeza. %traumatized% parece abrumad%o_traumatized% por tanto balbuceo y tanta camaradería, pero tampoco tiene adónde huir. Te lanza una mirada suplicante antes de que se %lo_traumatized% lleve a rastras.\n\nDurante días apenas sabes nada de los dos. Lo que sí notas es que ahora %traumatized% parece estar siempre borrach%o_traumatized%. Y no solo borrach%o_traumatized%: completamente perdid%o_traumatized%, siguiendo cada paso de %drunkard% como %un_traumatized% aprendiz desconcertad%o_traumatized%."
+    }
     // FILE: scripts\encounters\camp\legend_ironmonger_offends_blacksmith_encounter.nut
     // context: legend_ironmonger_offends_blacksmith_encounter.createScreens.m.Screens.push().Text
     {
@@ -77457,6 +77518,8 @@ local pairs = [
     // en = "<_table[>Attributes<]>"  // clave de tabla (_table["Attributes"]), no se muestra
     // context: legend_randomized_unit_abstract.pickPerk.tabl
     // en = "<_table[>Tree<]>"  // clave de tabla (_table["Tree"]), no se muestra
+    // en = "Attributes"
+    // clave de tabla
     // FILE: scripts\entity\tactical\legends_player_horserider.nut
     // context: legends_player_horserider.setScenarioValues.newName
     {
@@ -78104,6 +78167,8 @@ local pairs = [
         en = "You gathered <meds:int> units of medicine"
         es = "Has recolectado <meds> unidades de medicina"
     }
+    // en = "Current biome: <span style=\"color:<::Const.UI.Color.getHighlightLightBackgroundValue()>;\"><::Const.World.TerrainLocation[biome]></span>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\entity\world\camp\buildings\healer_building.nut
     // context: healer_building.create.m.Slot
     // en = "heal"  // identificador interno de la casilla del edificio en el campamento, no se muestra
@@ -79701,7 +79766,14 @@ local pairs = [
         es = "No hay nadie asignado a esta tarea"
     }
     // context: item_crafting_building.getUpdateText.ret
-    // en = "<this.m.ActivityName>ed ... <crafted> / "  // prefijo de getUpdateText que nunca se muestra solo; el caso «ret + crafted» (cola sin nada fabricable) necesitaría un patrón "<act:str>ed ... <done:int> / <total:int>"
+    // en = "<this.m.ActivityName>ed ... <crafted> / "  // prefijo de getUpdateText que nunca se muestra solo
+    // context: item_crafting_building.getUpdateText
+    {
+        // return ret + crafted;  (cola sin nada que se pueda fabricar)
+        mode = "pattern"
+        en = "<act:str>ed ... <done:int> / <total:int>"
+        es = "Completados ... <done> / <total>"
+    }
     // context: item_crafting_building.getUpdateText
     {
         // return ret + numToCraft + " ... " + progress + "%" + (this.m.CurrentCraft != null ? " of " + this.m.CurrentCraft : "");
@@ -79717,6 +79789,10 @@ local pairs = [
         en = "<act:str>ed ... <done:int> / <total:int> ... <progress:str>%"
         es = "Completados ... <done> / <total> ... <progress>%"
     }
+    // en = "<ret + numToCraft> ... <progress>% of <this.m.CurrentCraft>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<ret + numToCraft> ... <progress>%"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\entity\world\locations\legend_beast_den_location.nut
     // context: legend_beast_den_location.onSpawned.m.Name
     {
@@ -88609,6 +88685,18 @@ local pairs = [
         en = "[color=%negative%]Is empty and useless[/color]"
         es = "[color=%negative%]Está vacío y es inútil[/color]"
     }
+    // context: legend_armor_piercing_arrows.create.m.Name
+    {
+        en = "Bodkin Arrows"
+        es = "Flechas de punzón"
+    }
+    // context: legend_armor_piercing_arrows.create.m.Description
+    {
+        en = "A quiver of arrows with piercing tips, designed to pierce flesh and inflict injuries. Is automatically refilled after each battle if you have enough ammunition."
+        es = "Un carcaj de flechas con puntas perforantes, diseñadas para atravesar la carne e infligir heridas. Se recarga automáticamente después de cada batalla si tienes suficiente munición."
+    }
+    // en = "Has a [color=%negative%]20%[/color] lower threshold to inflict injuries"
+    // cubierto por el patrón «Has a [color=%negative%]<pct:int>%[/color] lower threshold to inflict injuries»
     // FILE: scripts\items\ammo\legend_armor_piercing_bolts.nut
     // context: legend_armor_piercing_bolts.create.m.Name
     {
@@ -88625,6 +88713,16 @@ local pairs = [
         en = "Contains [color=%positive%]%_ammo%[/color] bolts"
         es = "Contiene [color=%positive%]%_ammo%[/color] virotes"
     }
+    // context: legend_armor_piercing_bolts.create.m.Description
+    {
+        en = "A large quiver of bolts with thin piercing tips, designed for piercing armor, but doing less damage to flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de virotes con finas puntas perforantes, diseñados para atravesar armaduras, pero que hacen menos daño a la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_armor_piercing_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+20%[/color] Damage ignoring Armor"
+        es = "[color=%positive%]+20%[/color] de daño que ignora la armadura"
+    }
     // FILE: scripts\items\ammo\legend_broad_head_arrows.nut
     // context: legend_broad_head_arrows.create.m.Name
     {
@@ -88635,6 +88733,18 @@ local pairs = [
     {
         en = "A quiver of arrows with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a bow."
         es = "Un carcaj de flechas con puntas anchas, diseñadas para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar un arco."
+    }
+    // context: legend_broad_head_arrows.create.m.Description
+    {
+        en = "A quiver of arrows with broad tips, designed for tearing flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj de flechas con puntas anchas, diseñadas para desgarrar la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_broad_head_arrows.getTooltip.result.push().text
+    {
+        // text = "Inflicts additional stacking [color=%positive%]" + this.m.BleedDamage + "[/color] bleeding damage per turn, for 2 turns"
+        mode = "pattern"
+        en = "Inflicts additional stacking [color=%positive%]<dmg:int>[/color] bleeding damage per turn, for 2 turns"
+        es = "Inflige [color=%positive%]<dmg>[/color] de daño de sangrado acumulable adicional por turno, durante 2 turnos"
     }
     // FILE: scripts\items\ammo\legend_broad_head_bolts.nut
     // context: legend_broad_head_bolts.create.m.Name
@@ -88653,6 +88763,26 @@ local pairs = [
         mode = "pattern"
         en = "Contains [color=%positive%]<ammo:int>[/color] bolts"
         es = "Contiene [color=%positive%]<ammo>[/color] virotes"
+    }
+    // context: legend_broad_head_bolts.create.m.Description
+    {
+        en = "A quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+10%[/color] Damage"
+        es = "[color=%positive%]+10%[/color] de daño"
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+20%[/color] Damage against Armor"
+        es = "[color=%positive%]+20%[/color] de daño a la armadura"
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%negative%]-10%[/color] Damage ignoring Armor"
+        es = "[color=%negative%]-10%[/color] de daño que ignora la armadura"
     }
     // FILE: scripts\items\ammo\legend_darts.nut
     // context: legend_darts.create.m.Name
@@ -88705,6 +88835,16 @@ local pairs = [
         en = "A large quiver of arrows with piercing tips, designed for punching through thick armor. Is automatically refilled after each battle if you have enough ammunition. Grants 30% more armor piercing, but 10% less damage while wielding a bow."
         es = "Un carcaj grande de flechas con puntas perforantes, diseñadas para atravesar armaduras gruesas. Se recarga automáticamente después de cada batalla si tienes suficiente munición. Otorga un 30% más de daño que ignora la armadura, pero un 10% menos de daño al empuñar un arco."
     }
+    // context: legend_large_armor_piercing_arrows.create.m.Name
+    {
+        en = "Large Quiver of Bodkin Arrows"
+        es = "Carcaj grande de flechas de punzón"
+    }
+    // context: legend_large_armor_piercing_arrows.create.m.Description
+    {
+        en = "A large quiver of arrows with piercing tips, designed to pierce flesh and inflict injuries. Is automatically refilled after each battle if you have enough ammunition."
+        es = "Un carcaj grande de flechas con puntas perforantes, diseñadas para atravesar la carne e infligir heridas. Se recarga automáticamente después de cada batalla si tienes suficiente munición."
+    }
     // FILE: scripts\items\ammo\legend_large_armor_piercing_bolts.nut
     // context: legend_large_armor_piercing_bolts.create.m.Name
     {
@@ -88732,6 +88872,11 @@ local pairs = [
         en = "A large quiver of arrows with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a bow."
         es = "Un carcaj grande de flechas con puntas anchas, diseñadas para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar un arco."
     }
+    // context: legend_large_broad_head_arrows.create.m.Description
+    {
+        en = "A large quiver of arrows with broad tips, designed for tearing flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de flechas con puntas anchas, diseñadas para desgarrar la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
     // FILE: scripts\items\ammo\legend_large_broad_head_bolts.nut
     // context: legend_large_broad_head_bolts.create.m.Name
     {
@@ -88742,6 +88887,11 @@ local pairs = [
     {
         en = "A large quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a crossbow."
         es = "Un carcaj grande de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar una ballesta."
+    }
+    // context: legend_large_broad_head_bolts.create.m.Description
+    {
+        en = "A large quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
     }
     // FILE: scripts\items\armor\ancient\legend_mummy_bandages.nut
     // context: legend_mummy_bandages.create.m.Name
@@ -90199,6 +90349,10 @@ local pairs = [
         en = "Fatigue penalty of wearing body armor is <verb:str>d by <val:val_tag>"
         es = "La penalización de Fatiga por llevar armadura corporal varía en <val>"
     }
+    // en = "Corpse<p>Front"
+    // nombre de capa
+    // en = "Corpse<p + s>"
+    // nombre de capa
     // FILE: scripts\items\legend_armor\legend_cloth_named.nut
     // context: legend_cloth_named.onEquip.setName()
     // en = "<this.getContainer().getActor().getName()>'s "  // prefijo que setName completa con la NameList; el nombre entero lo cubre el patrón del base <bowyer:str>'s <name:str>
@@ -90698,6 +90852,10 @@ local pairs = [
         en = "Fatigue: <fatigue:str>"
         es = "Fatiga: <fatigue>"
     }
+    // en = "<normal>Corpse"
+    // nombre de capa
+    // en = "<lower>Corpse"
+    // nombre de capa
     // FILE: scripts\items\legend_helmets\legendary\legend_emperors_countenance.nut
     // en = "The Emperor's Countenance"
     // en base_es
@@ -92202,6 +92360,39 @@ local pairs = [
         // El extractor lo dejó solo como clave o ID interno, que Rosetta no toca.
         en = "Scroll"
         es = "Pergamino"
+    }
+    // context: legend_scroll_item.::inherit().gainTrainingPoint.format()
+    {
+        // return format(_actor.getName() + " gains free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
+        mode = "pattern"
+        en = "<name:str> gains free [color=<c1:str>]3[/color] towards [color=<c2:str>]Intensive Training[/color]."
+        es = "<name> obtiene [color=<c1>]3[/color] puntos gratis de [color=<c2>]Entrenamiento intensivo[/color]."
+    }
+    // context: legend_scroll_item.::inherit().gainGiftedEffect.format()
+    {
+        // return format(_actor.getName() + " gains free [color=%s]Gifted[/color] perk worth amount of level-up stats.", ::Const.UI.Color.NegativeValue);
+        mode = "pattern"
+        en = "<name:str> gains free [color=<color:str>]Gifted[/color] perk worth amount of level-up stats."
+        es = "<name> obtiene gratis la ventaja [color=<color>]Dotado[/color], equivalente a una subida de nivel de atributos."
+    }
+    // context: legend_scroll_item.::inherit().gainExperience.format()
+    {
+        // return format(_actor.getName() + " gains [color=%s]" + xp + "[/color] experience.", ::Const.UI.Color.PositiveValue);
+        mode = "pattern"
+        en = "<name:str> gains [color=<color:str>]<xp:int>[/color] experience."
+        es = "<name> obtiene [color=<color>]<xp>[/color] de experiencia."
+    }
+    // context: legend_scroll_item.::inherit().gainTrainingEffect.format()
+    {
+        // return format(_actor.getName() + " gains [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
+        mode = "pattern"
+        en = "<name:str> gains [color=<color:str>]<effect:str>[/color] effect that lasts for at least 3 battles."
+        es = "<name> obtiene el efecto [color=<color>]<effect>[/color], que dura al menos 3 batallas."
+    }
+    // context: legend_scroll_item.::inherit().getDescription
+    {
+        en = "Use the scroll on a character to gain 3 points in extensive training."
+        es = "Usa el pergamino en un personaje para que gane 3 puntos de entrenamiento intensivo."
     }
     // FILE: scripts\items\misc\legend_skill_book.nut
     // context: legend_skill_book.::inherit().getTooltip.result.text
@@ -94268,6 +94459,10 @@ local pairs = [
         en = "Inflicts additional stacking [color=%damage%]2[/color] bleeding damage per turn, for 2 turns"
         es = "Inflige [color=%damage%]2[/color] de daño de sangrado acumulable adicional por turno, durante 2 turnos"
     }
+    // en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Block<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>%[/color] to apply Bleeding to the Target on Hit <::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\items\weapons\named\legend_named_gladius.nut
     // context: legend_named_gladius.create.m.Description
     {
@@ -94403,6 +94598,10 @@ local pairs = [
         en = "A beautiful lute with a ornate body and strong neck. The artisan who made this instrument certainly knew what they were doing."
         es = "Un hermoso laúd con el cuerpo ornamentado y un mástil resistente. Quien hizo este instrumento sabía sin duda lo que hacía."
     }
+    // en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Hitpoints<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Fatigue<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\items\weapons\named\legend_named_military_goedendag.nut
     // context: legend_named_military_goedendag.create.m.Description
     {
@@ -97570,7 +97769,7 @@ local pairs = [
     // context: legend_song_of_life_skill.getTooltip.ret.text
     {
         // text = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]",
-        // «Song of War» es errata de Legends: el código da la mitad a quien ya tiene LegendSongOfLife.
+        // «Song of War» es errata de Legends, corregida en la 20.0.10: el código da la mitad a quien ya tiene LegendSongOfLife.
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]"
         es = "Restaura [color=%positive%]%_bonus%[/color] Puntos de vida a los aliados en un radio de 8 casillas y [color=%positive%]%_bonusHalf%[/color] a los aliados que ya hayan recibido el efecto de [color=%skill%]Canción de vida[/color]"
@@ -97944,6 +98143,11 @@ local pairs = [
         // text = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]",
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]"
+        es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas que ya hayan recibido el efecto de [color=%skill%]Canto de guerra[/color]"
+    }
+    // context: legend_war_chant_skill.getTooltip.ret.text
+    {
+        en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]War Chant[/color]"
         es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas que ya hayan recibido el efecto de [color=%skill%]Canto de guerra[/color]"
     }
     // FILE: scripts\skills\actives\legend_warfork_disarm_skill.nut
@@ -102515,6 +102719,8 @@ local pairs = [
         en = "[color=%negative%]-10%[/color] <i1:str>, [color=%negative%]-1[/color] <i2:str>, [color=%negative%]-10[/color] <i3:str> of surrounding enemies"
         es = "[color=%negative%]-10%[/color] <i1>, [color=%negative%]-1[/color] <i2>, [color=%negative%]-10[/color] <i3> de los enemigos circundantes"
     }
+    // en = "[color=%negative%]-10[/color] Resolve of any opponent engaged in melee"
+    // cubierto por el patrón «<v:int_tag> Resolve of any opponent engaged in melee»
     // FILE: scripts\skills\injury_permanent\legend_infected_injury.nut
     // context: legend_infected_injury.create.m.Name
     {
@@ -103633,6 +103839,13 @@ local pairs = [
     // en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_alchemy.getDynamicTooltip.ret.push().text
     // en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
+    // context: profession_legend_alchemy.getDynamicTooltip.ret.text
+    {
+        // text = "Current level: " + ::Legends.Professions.getCurrentProfessionLevel(_def)
+        mode = "pattern"
+        en = "Current level: <n:int>"
+        es = "Nivel actual: <n>"
+    }
     // FILE: scripts\skills\professions\profession_legend_ammo_scrounger.nut
     // context: profession_legend_ammo_scrounger.getDynamicTooltip.ret.text
     {
@@ -103873,6 +104086,10 @@ local pairs = [
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.push().text
     // en = " XP"  // trozo final de la barra de progreso ("" + n + " / " + m + " XP"); el texto completo nunca es solo esto
+    // en = "<format(This character has already made ::Legends.Text.highlightForLightBackground(stats.Kills) favored enemy kills for a total of ::Legends.Text.highlightForLightBackground(stats.XP) XP)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<format(This character has not made any favored enemy kills yet)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\skills\professions\profession_legend_ferret_it_out.nut
     // context: profession_legend_ferret_it_out.getDynamicTooltip.ret.text
     {
@@ -105579,6 +105796,10 @@ local pairs = [
         en = "Give various camp tasks to your mercenaries while taking a break from marching."
         es = "Asigna diversas tareas del campamento a tus mercenarios mientras descansan de la marcha."
     }
+    // en = "<names[0]> moves<text>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<names.len()> brothers move<text>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\ui\screens\world\camp_screen.nut
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Commander].name
     // en = "Commander"  // nombre interno del módulo: forma la ruta camp_commander_dialog_module y la llamada JS showCommanderDialog; no se muestra
@@ -110098,6 +110319,12 @@ local pairs = [
         en = "Heavy chain mail that offers good protection, but is very fatiguing to wear."
         es = "Una cota de malla pesada que ofrece buena protección, pero es muy fatigante de llevar."
     }
+    // en = "hauberk_<variant>"
+    // nombre de sprite
+    // en = "hauberk_<variant>_damaged"
+    // nombre de sprite
+    // en = "hauberk_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\chain\legend_armor_hauberk_full.nut
     // context: legend_armor_hauberk_full.create.m.Name
     {
@@ -110348,6 +110575,12 @@ local pairs = [
         en = "Includes a rustic wool cloak."
         es = "Incluye una capa rústica de lana."
     }
+    // en = "cloak_<variant>"
+    // nombre de sprite
+    // en = "cloak_<variant>_damaged"
+    // nombre de sprite
+    // en = "cloak_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloak\legend_armor_cloak_cowl_ragged.nut
     // context: legend_armor_cloak_cowl_ragged.create.m.Name
     {
@@ -110572,6 +110805,12 @@ local pairs = [
         en = "Includes a flowing cloth sash."
         es = "Incluye una faja de tela vaporosa."
     }
+    // en = "sash_<variant>"
+    // nombre de sprite
+    // en = "sash_<variant>_damaged"
+    // nombre de sprite
+    // en = "sash_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloak\legend_armor_shoulder_cloth.nut
     // context: legend_armor_shoulder_cloth.create.m.Name
     {
@@ -110659,12 +110898,24 @@ local pairs = [
         en = "A heavy leather apron of withstanding intense heat and stray sparks. Favored by blacksmiths."
         es = "Un pesado delantal de cuero que resiste el calor intenso y las chispas sueltas. Preferido por los herreros."
     }
+    // en = "apron_<variant>"
+    // nombre de sprite
+    // en = "apron_<variant>_damaged"
+    // nombre de sprite
+    // en = "apron_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_bandages.nut
     // context: legend_armor_bandages.create.m.Description
     {
         en = "Normally used for dressing wounds rather than preventing new ones."
         es = "Suelen usarse para vendar heridas, no para evitar otras nuevas."
     }
+    // en = "bandages_<variant>"
+    // nombre de sprite
+    // en = "bandages_<variant>_damaged"
+    // nombre de sprite
+    // en = "bandages_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_fleshcultist_tunic.nut
     // context: legend_armor_fleshcultist_tunic.create.m.Name
     {
@@ -110693,6 +110944,12 @@ local pairs = [
         en = "A heavy, padded tunic that offers decent protection."
         es = "Una túnica pesada y acolchada que ofrece una protección decente."
     }
+    // en = "gambeson_<variant>"
+    // nombre de sprite
+    // en = "gambeson_<variant>_damaged"
+    // nombre de sprite
+    // en = "gambeson_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_gambeson_named.nut
     // context: legend_armor_gambeson_named.create.m.NameList
     {
@@ -110803,6 +111060,12 @@ local pairs = [
         en = "A thin cloth sack that offers a touch of protection."
         es = "Un fino saco de tela que ofrece un mínimo de protección."
     }
+    // en = "sackcloth_<variant>"
+    // nombre de sprite
+    // en = "sackcloth_<variant>_damaged"
+    // nombre de sprite
+    // en = "sackcloth_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_sackcloth_patched.nut
     // context: legend_armor_sackcloth_patched.create.m.Description
     {
@@ -110899,6 +111162,12 @@ local pairs = [
         en = "A simple cloth tunic that offers limited protection."
         es = "Una sencilla túnica de tela que ofrece una protección limitada."
     }
+    // en = "tunic_<variant>"
+    // nombre de sprite
+    // en = "tunic_<variant>_damaged"
+    // nombre de sprite
+    // en = "tunic_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_tunic_collar_deep.nut
     // context: legend_armor_tunic_collar_deep.create.m.Name
     {
@@ -111691,6 +111960,12 @@ local pairs = [
         en = "Includes a body vest of overlapping metal scales."
         es = "Incluye un chaleco de escamas de metal superpuestas."
     }
+    // en = "scale_<variant>"
+    // nombre de sprite
+    // en = "scale_<variant>_damaged"
+    // nombre de sprite
+    // en = "scale_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\plate\legend_armor_scale_coat.nut
     // context: legend_armor_scale_coat.create.m.Description
     {
@@ -112044,6 +112319,12 @@ local pairs = [
         en = "A flowing cloth covering for armor that displays some colors or heraldry. It provides a layer of protection and a sense of belonging."
         es = "Una holgada cubierta de tela para la armadura que luce unos colores o una heráldica. Da una capa de protección y sentido de pertenencia."
     }
+    // en = "tabard_<variant>"
+    // nombre de sprite
+    // en = "tabard_<variant>_damaged"
+    // nombre de sprite
+    // en = "tabard_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\tabard\legend_armor_tabard_noble.nut
     // context: legend_armor_tabard_noble.create.m.Name
     {
@@ -116841,5 +117122,36 @@ local pairs = [
         en = "Double Tongued"
         es = "Lengua bífida"
     }
+    // FILE: scripts\items\legend_armor\cloth\legend_armor_robes.nut
+    // en = "robes_<variant>"
+    // nombre de sprite
+    // en = "robes_<variant>_damaged"
+    // nombre de sprite
+    // en = "robes_<variant>_dead"
+    // nombre de sprite
+    // FILE: mod_legends\hooks\ui\screens\tactical\tactical_screen.nut
+    // en = "TACTICAL SCREEN ShowOverlayStats RACING: Visible=<this.m.Visible> Animating=<this.m.Animating>"
+    // solo va al log
+    // en = "TACTICAL SCREEN SHOW SENT"
+    // solo va al log
+    // en = "TACTICAL SCREEN SHOW SKIPPED"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE RACING: Visible=<this.m.Visible> Animating=<this.m.Animating>"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE SENT"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE SKIPPED"
+    // solo va al log
+    // FILE: mod_legends\hooks\skills\racial\grand_diviner_racial.nut
+    // context: grand_diviner_racial.o.getActorHoverTooltip
+    {
+        // return "[color=%negative%]-2[/color] " + ::Legends.Text.inlineIcons("action_points") + " cost of all attacks";
+        mode = "pattern"
+        en = "[color=%negative%]-2[/color] <icon:str> cost of all attacks"
+        es = "[color=%negative%]-2[/color] <icon> al coste de todos los ataques"
+    }
+    // FILE: mod_legends\hooks\items\shields\named\named_undead_heater_shield.nut
+    // en = "[color=%negative%]-<this.m.ThreatBonus>[/color] Resolve of any opponent engaged in melee"
+    // cubierto por el patrón «<v:int_tag> Resolve of any opponent engaged in melee»
 ]
 ::Rosetta.add(rosetta, pairs);

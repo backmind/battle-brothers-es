@@ -8,13 +8,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ### Legends 20
 
-- **Todo lo nuevo, traducido.** La traducción de Legends llega a unas 19.300 frases y cubre el 99 % de las que trae la 20.0.9. Las de Legends 19 que la versión 20 ha quitado siguen en el pack.
+- **Todo lo nuevo, traducido.** La traducción de Legends llega a unas 19.400 frases y cubre el 99 % de las que trae la 20.0.10. Las de Legends 19 que la versión 20 ha quitado siguen en el pack.
 - **Sus términos nuevos, con nombre castellano** y fijados en el glosario, para que cada uno se diga igual en todas partes: la Profesión, el Alguacil, Profesiones y Protectores.
 - **Los avisos de mods incompatibles**, en la ventana que Legends abre al arrancar, salen en castellano.
 - **El bioma del edificio de recolección**, que ahora hace también de caza, sale en castellano.
 - **La visir.** Con Legends, quien te contrata en el sur puede ser una mujer, y los contratos decían siempre «el Visir». Ahora dicen «la visir» cuando lo es, en unas cincuenta frases.
 - **Empujones.** La inmunidad que el juego llamaba «Retroceso» dice ahora «Empujones», como el resto de textos: «inmune a los empujones y a los agarres».
-- **La Canción de vida.** Su descripción decía que cura la mitad a quien ya recibió la «Canción de guerra», una errata del original que no existe en el juego. Ahora dice «Canción de vida», que es lo que hace el código, y seguirá bien cuando Legends corrija su inglés.
+- **La Canción de vida.** Su descripción decía que cura la mitad a quien ya recibió la «Canción de guerra», una errata del original que no existe en el juego. Ahora dice «Canción de vida», que es lo que hace el código y lo que dice también el inglés desde la 20.0.10.
 - **Dos nombres.** El campeón de las brujas «The Third Crone» es La Tercera Anciana, por la diosa triple, y el objeto robado «Decorative Jousting Lance» es una Lanza de justa decorativa.
 
 ### Colaborar
