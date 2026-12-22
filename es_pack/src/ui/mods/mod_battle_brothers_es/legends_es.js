@@ -239,16 +239,25 @@
 	// se dibujan al llegar los orígenes, después de createDIV. Las de los
 	// submods traen su propio texto y no se tocan.
 	var gruposOrigen = { 'Solo Avatar': 'Con avatar', 'Special': 'Especiales', 'Custom': 'A medida', 'Random': 'Aleatorios' };
+	var traduceCabecera = function (_cabecera)
+	{
+		if (!_cabecera.hasClass('title')) return;
+		var html = _cabecera.html();
+		if (/^Difficulty: /.test(html)) _cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
+		else if (propio(gruposOrigen, html)) _cabecera.html(gruposOrigen[html]);
+	};
 	if (typeof NewCampaignMenuModule !== 'undefined')
 		envuelve(NewCampaignMenuModule.prototype, 'addScenarioHeader', function (_grupo, _fila)
 		{
-			var cabecera = _fila.children().last();
-			if (!cabecera.hasClass('title')) return;
-			var html = cabecera.html();
-			if (/^Difficulty: /.test(html)) cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
-			else if (propio(gruposOrigen, html)) cabecera.html(gruposOrigen[html]);
+			traduceCabecera(_fila.children().last());
 		});
 	try { traduceCampania(Screens.MainMenuScreen.mNewCampaignModule); } catch (e) {}
+	// El menú principal recibe los orígenes al conectarse, antes de que el juego
+	// cargue este fichero: las cabeceras ya están pintadas y se repasan aquí.
+	try
+	{
+		Screens.MainMenuScreen.mNewCampaignModule.mScenariosRow.children().each(function () { traduceCabecera($(this)); });
+	} catch (e) {}
 
 	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
 	// valor tal cual, que es inglés y es también lo que Legends compara (por
@@ -747,12 +756,27 @@
 	// se hace explícito: en HTML el \n es un espacio.
 	// El día de la barra del mapa. Legends 20 trae su propia copia del módulo, que
 	// gana a la del pack, y onTimeInformation escribe «Day n» en cada cambio de
-	// hora.
-	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
-		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'onTimeInformation', function ()
+	// hora. Envolver onTimeInformation no sirve: el constructor del módulo la
+	// registra con jQuery.proxy, y screens.js construye las pantallas antes de que
+	// el juego cargue este fichero, así que la hora sigue llegando a la función
+	// original. Lo que se cambia es el elemento donde escribe, al dibujarse (la
+	// pantalla del mapa se dibuja al entrar en partida, después de esta carga).
+	var traduceDia = function (_m)
+	{
+		var texto = _m && _m.mDayTimeText;
+		if (!texto || texto.es_legends) return;
+		texto.es_legends = true;
+		texto.html = function (_html)
 		{
-			this.mDayTimeText.html(this.mDayTimeText.html().replace(/^Day /, 'Día '));
-		});
+			if (arguments.length === 0) return $.fn.html.call(this);
+			return $.fn.html.call(this, typeof _html === 'string' ? _html.replace(/^Day /, 'Día ') : _html);
+		};
+		var puesto = texto.html();
+		if (puesto) texto.html(puesto);
+	};
+	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
+		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'createDIV', function () { traduceDia(this); });
+	try { traduceDia(Screens.WorldScreen.mTopbarDayTimeModule); } catch (e) {}
 
 	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'showMessage', function ()

@@ -62,6 +62,8 @@ const $ = function (_x)
 };
 $.fn = J.prototype;
 $.extend = Object.assign;
+$.isArray = Array.isArray;
+$.proxy = (_f, _this) => function () { return _f.apply(_this, arguments); };
 $.each = function (_obj, _f)
 {
 	if (Array.isArray(_obj)) _obj.forEach((v, i) => _f(i, v));
@@ -103,6 +105,12 @@ J.prototype.data = function (_k, _v)
 	this.nodos.forEach((n) => { n.datos[_k] = _v; });
 	return this;
 };
+J.prototype.attr = function (_k, _v)
+{
+	if (_v === undefined) return primero(this) ? (primero(this).atributos || {})[_k] : undefined;
+	this.nodos.forEach((n) => { (n.atributos = n.atributos || {})[_k] = _v; });
+	return this;
+};
 J.prototype.hide = function () { return this.addClass('display-none'); };
 J.prototype.show = function () { return this.removeClass('display-none'); };
 J.prototype.remove = function () { return this; };
@@ -141,6 +149,7 @@ const creaBoton = function (_texto, _callback, _clases)
 J.prototype.createTextButton = creaBoton;
 J.prototype.createTabTextButton = creaBoton;
 J.prototype.createImageButton = function (_imagen, _callback) { return creaBoton.call(this, '', _callback); };
+J.prototype.changeButtonImage = function () { return this; };
 J.prototype.findButtonText = function () { return this.find('.label'); };
 J.prototype.changeButtonText = function (_t) { this.findButtonText().html(_t); return this; };
 J.prototype.createList = function (_n, _clases)

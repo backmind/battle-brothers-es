@@ -23,6 +23,8 @@ const { comprueba, fallos } = comprobador();
 const contexto = {
 	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
 	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
+	WorldScreenTopbarDatasourceIdentifier: { TimeInformation: { Updated: 'topbar.time-information.updated' } },
+	Asset: {},
 	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } },
 	// La pantalla del menú, que Legends no trae en JS: setLMOTD guarda lo que recibe.
 	MainMenuScreen: function () {}
@@ -39,8 +41,24 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
 	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
-carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
+
+// Lo que en el juego ya existe cuando llega legends_es.js: screens.js construye
+// las pantallas (y sus módulos registran sus manejadores con jQuery.proxy en el
+// constructor) y el menú principal pinta los orígenes al conectarse.
+const alConstruir = {};
+const datosBarra = { addListener: (_canal, _f) => { alConstruir[_canal] = _f; } };
+const campaniaPintada = nuevo('NewCampaignMenuModule', { mScenariosRow: $('<div class="row"/>') });
+[0, 3, 4, 98, 99, 5].forEach((g) =>
+{
+	campaniaPintada.addScenarioHeader(g, campaniaPintada.mScenariosRow, ['Submod Origins']);
+	campaniaPintada.mScenariosRow.append($('<div class="control">Special</div>'));
+});
+contexto.Screens = {
+	MainMenuScreen: { mNewCampaignModule: campaniaPintada },
+	WorldScreen: { mTopbarDayTimeModule: new contexto.WorldScreenTopbarDayTimeModule(datosBarra) }
+};
+carga(legendsEs);
 
 // --- Casos ------------------------------------------------------------------
 console.log('=== fabricación: los filtros salen con el título traducido ===');
@@ -59,9 +77,16 @@ console.log('=== fabricación: los filtros salen con el título traducido ===');
 
 console.log('=== barra del mapa: el día ===');
 {
-	const m = nuevo('WorldScreenTopbarDayTimeModule', { mDayTimeText: $('<div/>'), mDayTimeImage: $('<div/>') });
-	m.onTimeInformation(null, { day: 12, time: 'Mediodía', degree: 90 });
+	// El módulo se construyó antes de cargar legends_es.js y se dibuja después, al
+	// entrar en el mapa. La hora llega por el manejador registrado al construirlo.
+	const m = contexto.Screens.WorldScreen.mTopbarDayTimeModule;
+	const registrados = Object.values(alConstruir);
+	comprueba('el constructor registra un manejador', registrados.length, 1);
+	m.createDIV($('<div/>'));
+	registrados[0](null, { day: 12, time: 'Mediodía', degree: 90 });
 	comprueba('día y hora', m.mDayTimeText.html(), 'Día 12<br/>Mediodía');
+	registrados[0](null, { day: 13, time: 'Noche', degree: 180 });
+	comprueba('al cambiar de día', m.mDayTimeText.html(), 'Día 13<br/>Noche');
 }
 
 console.log('=== ficha: pestañas del panel derecho ===');
@@ -103,6 +128,14 @@ console.log('=== campaña nueva: cabeceras de la lista de orígenes ===');
 	comprueba('a medida', titulos[3], 'A medida');
 	comprueba('aleatorios', titulos[4], 'Aleatorios');
 	comprueba('la de un submod no se toca', titulos[5], 'Submod Origins');
+}
+
+console.log('=== campaña nueva: cabeceras pintadas antes de cargar legends_es.js ===');
+{
+	const pintado = campaniaPintada.mScenariosRow.children().nodos.map((n) => n.interior);
+	comprueba('dificultad', pintado[0], 'Dificultad: <img src="coui://gfx/ui/images/difficulty_easy.png"/>');
+	comprueba('las demás', [2, 4, 6, 8, 10].map((i) => pintado[i]).join(' | '), 'Con avatar | Especiales | A medida | Aleatorios | Submod Origins');
+	comprueba('los orígenes no se tocan', pintado[1], 'Special');
 }
 
 console.log('=== campamento: configuración de la recolección ===');

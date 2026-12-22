@@ -2510,3 +2510,19 @@ def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
                        capture_output=True, env=env, timeout=120)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "CASAS: %d\n" % len(casas) in salida.replace("\r", "") and "FALLOS: 0" in salida, salida[-3000:]
+
+
+def test_las_marcas_de_color_de_legends_solo_van_donde_el_ingles_las_lleva():
+    """%positive%, %perk% y las demás las sustituye Legends al montar el texto con
+    ::Legends.tooltip. Si el inglés no lleva ninguna, su texto no pasa por ahí:
+    la marca llega tal cual al BBCode, que pinta en negro el color que no
+    entiende (lo vio un jugador en las descripciones de los orígenes)."""
+    from build_dist import CORPUS
+    marcas = re.compile(r"\[color=%\w+%\]")
+    malos = []
+    for corpus in sorted(CORPUS.parent.glob("*.nut")):
+        for bloque in load_blocks(corpus):
+            en, es = get_field(bloque, "en"), get_field(bloque, "es")
+            if en and es and marcas.search(es) and not marcas.search(en):
+                malos.append((corpus.name, en[:80]))
+    assert malos == []
