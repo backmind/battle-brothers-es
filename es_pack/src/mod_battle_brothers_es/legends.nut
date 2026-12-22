@@ -98,6 +98,14 @@ local PERK = "#00594a";
 // hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
 // también el envoltorio de Rosetta a ::buildTextFromTemplate, que
 // ::Legends.tooltip llama, así que saltarla aquí no la evita.
+// Un nombre suelto en color («[color=%perk%]Dodge[/color]», la lista de ventajas
+// de los libros) no tiene par con sus etiquetas: se traduce lo de dentro.
+local coloreado = function (_t) {
+    if (!::std.Str.startswith(_t, "[color=") || !::std.Str.endswith(_t, "[/color]")) return _t;
+    local i = _t.find("]") + 1, n = _t.len() - 8;
+    if (i >= n || _t.slice(i, n).find("[") != null) return _t;
+    return _t.slice(0, i) + ::Rosetta.translate(_t.slice(i, n)) + "[/color]";
+}
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -108,6 +116,7 @@ local PERK = "#00594a";
     local i = _text.find(GRUPO);
     if (i == null) {
         args[1] = ::Rosetta.translate(_text);
+        if (args[1] == _text) args[1] = coloreado(_text);
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
@@ -115,6 +124,64 @@ local PERK = "#00594a";
     args[1] = cabeza;
     return tooltip.acall(args) + cabeza.slice(n) + _text.slice(i);
 }
+
+// Las profesiones de Legends 20 llevan el mismo montaje que las ventajas:
+// afterHooks/profession_tooltips.nut deja en Tooltip strip(descripción) + "\n"
+// + «From the X or Y profession trees», y esa suma no tiene par. El Tooltip se
+// rehace aquí con sus dos piezas, y no en ::Const.Strings.ProfessionDescription,
+// porque Legends busca la línea inglesa al volver al menú principal. Las
+// descripciones del corpus empiezan y acaban en salto, como en su fichero.
+// La clave de cada árbol es la primera palabra de su constante
+// (SweetTalkerProfessionTree da «Sweet»).
+local ARBOLES = {Core = "Básico", Alchemist = "Alquimista", Bard = "Bardo", Beast = "Cazador de bestias",
+    Blacksmith = "Herrero", Bounty = "Cazarrecompensas", Caravaneering = "Caravanero", Cartography = "Cartografía",
+    Chirurgeon = "Cirujano", Cooking = "Cocina", Dog = "Cría de perros", Enchanter = "Encantador",
+    Fletcher = "Flechero", Gladiator = "Gladiador", Guildsman = "Agremiado", Highwayman = "Salteador",
+    Inventor = "Inventor", Mining = "Minería", Negotiator = "Negociante", Organized = "Organizado",
+    Pathfinder = "Rastreador", Pennypincher = "Tacaño", Recruiter = "Reclutador", Scavenger = "Carroñero",
+    Scribe = "Escriba", Spy = "Espía", Sweet = "Zalamero", Tailor = "Sastre", Tanner = "Curtidor",
+    Tradesman = "Comerciante", Trainer = "Entrenador", Trapper = "Trampero", Woodsman = "Montaraz",
+    Woodworking = "Carpintería"};
+// «a, b y c» o «a, b o c», con «e» y «u» ante el sonido que las pide.
+local enumera = function (_nombres, _union) {
+    local texto = "";
+    foreach (i, n in _nombres) {
+        if (i > 0) {
+            local c = n.tolower(), u = _union, empieza = @(_p) ::std.Str.startswith(c, _p);
+            if (u == "y" && (empieza("i") || empieza("hi") && !empieza("hie"))) u = "e";
+            else if (u == "o" && (empieza("o") || empieza("ho"))) u = "u";
+            texto += i == _nombres.len() - 1 ? " " + u + " " : ", ";
+        }
+        texto += n;
+    }
+    return texto;
+}
+local profesion = function (_t) {
+    if (typeof _t != "string") return _t;
+    local i = _t.find(GRUPO), cabeza = strip(i == null ? _t : _t.slice(0, i));
+    // Hay descripciones sin la línea del árbol, y otras que ya son castellano.
+    local par = "\n" + cabeza + "\n", es = ::Rosetta._(par);
+    es = es == par ? ::Rosetta._(cabeza) : strip(es);
+    if (i == null) return es == cabeza ? ::Rosetta._(_t) : "\n" + es + "\n";
+    local cola = _t.slice(i + GRUPO.len()), j = cola.find(" profession tree");
+    if (j == null) return es + "\n\n" + _t.slice(i);
+    local nombres = [];
+    foreach (trozo in ::std.Str.split(", ", ::std.Str.replace(cola.slice(0, j), " or ", ", ")))
+        nombres.push(trozo in ARBOLES ? ARBOLES[trozo] : trozo);
+    return es + "\n\n[color=#0b0084]" + (nombres.len() == 1 ? "Del árbol de profesiones " : "De los árboles de profesiones ")
+        + enumera(nombres, "o") + "[/color]";
+}
+// «Leads to X and Y» y «Locked until X or Y is learned»: los nombres salen en
+// inglés de getNames; la frase la traduce el corpus.
+if ("Professions" in ::Legends && "Branches" in ::Legends.Professions)
+    envuelveSq(::Legends.Professions.Branches, "getNames", @(nombres) function (_professions, _last) {
+        return enumera(_professions.map(@(p) ::Rosetta._(::Legends.Professions.ProfessionDefObjects[p].Name)),
+                       _last == " or " ? "o" : "y");
+    })
+
+// «Desert» es en el corpus el sufijo de las armas («del desierto»); como nombre
+// de terreno va aquí.
+local terreno = @(_n) _n == "Desert" ? "Desierto" : ::Rosetta._(_n);
 
 // Tres grupos de ventajas se llaman igual que un objeto o un adjetivo del juego
 // base, y su par global («Espada recta», «Alabarda», «de recio porte») no vale
@@ -163,7 +230,7 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
         foreach (fila in ret)
             if ("icon" in fila && fila.icon == "ui/icons/tracking_disabled.png" && typeof fila.text == "string") {
                 local i = fila.text.find(" [color");
-                if (i != null) fila.text = ::Rosetta._(fila.text.slice(0, i)) + fila.text.slice(i);
+                if (i != null) fila.text = terreno(fila.text.slice(0, i)) + fila.text.slice(i);
             }
         return ret;
     }
@@ -221,7 +288,8 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     // y convertProfessionToUIData no se tocan: el JS no pinta lo que devuelven.
     local copia = function (_p, _campos) {
         local c = clone _p;
-        foreach (k in _campos) if (k in c && typeof c[k] == "string") c[k] = ::Rosetta._(c[k]);
+        foreach (k in _campos)
+            if (k in c && typeof c[k] == "string") c[k] = k == "Tooltip" ? profesion(c[k]) : ::Rosetta._(c[k]);
         return c;
     }
     local arbol = function (r) {
@@ -288,6 +356,20 @@ local traducirTooltip = function (orig) {
     // el título es el Name inglés de la profesión.
     foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData", "onQueryUIProfessionTooltipData"])
         envuelveSq(o, f, traducirTooltip);
+    // La descripción de la profesión se compone dentro, con las variables del
+    // personaje: se le da ya traducida y se devuelve la suya, que es la del árbol
+    // compartido y Legends la busca en inglés.
+    envuelveSq(o, "general_queryUIProfessionTooltipData", @(consulta) function (_entityId, _professionId) {
+        local e = ::Tactical.getEntityByID(_entityId), p = null;
+        if (e != null) p = e.getBackground().getProfession(_professionId);
+        if (p == null) return consulta.call(this, _entityId, _professionId);
+        local suyo = p.Tooltip, r = null, fallo = null;
+        p.Tooltip = profesion(suyo);
+        try { r = consulta.call(this, _entityId, _professionId); } catch (x) { fallo = x; }
+        p.Tooltip = suyo;
+        if (fallo != null) throw fallo;
+        return r;
+    })
     // En las habilidades, solo la rama de Legends para cambiar de objeto de la
     // bolsa («Switch to ...»); las demás ya llegan traducidas.
     envuelveSq(o, "onQuerySkillTooltipData", @(skill) function (_entityId, _skillId) {
@@ -580,7 +662,7 @@ foreach (m, fn in {town_barber_dialog_module = "queryRosterInformation", town_ta
 mod.hook("scripts/states/world/asset_manager", function (q) {
     q.getRosterDescription = @(__original) function () {
         local ret = __original();
-        foreach (t in ret.TerrainModifiers) t[0] = ::Rosetta._(t[0]);
+        foreach (t in ret.TerrainModifiers) t[0] = terreno(t[0]);
         return ret;
     }
 })

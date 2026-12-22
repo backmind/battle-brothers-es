@@ -62567,6 +62567,16 @@ local pairs = [
     }
     {
         mode = "pattern"
+        en = "Haggling <v:val_tag>"
+        es = "Regateo <v>"
+    }
+    {
+        mode = "pattern"
+        en = "Cooking <v:val_tag>"
+        es = "Cocina <v>"
+    }
+    {
+        mode = "pattern"
         en = "Bartering <v:val_tag>"
         es = "Regateo <v>"
     }
@@ -64708,6 +64718,12 @@ local pairs = [
         en = "[color=%positive%]+25%[/color] <i1:str>, [color=%negative%]-15[/color] <i2:str>,  no morale check on <i3:str>"
         es = "[color=%positive%]+25%[/color] <i1>, [color=%negative%]-15[/color] <i2>, sin pruebas de moral al recibir <i3>"
     }
+    // context: berserker_mushrooms_effect.o.getActorHoverTooltip.tooltip (con Furia de berserker)
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+25%[/color] <i1:str>, [color=%negative%]-15[/color] <i2:str>,  no morale check on <i3:str>, [color=%negative%]+5[/color] Rage stacks every turn"
+        es = "[color=%positive%]+25%[/color] <i1>, [color=%negative%]-15[/color] <i2>, sin pruebas de moral al recibir <i3>, [color=%negative%]+5[/color] acumulaciones de Furia cada turno"
+    }
     // context: berserker_mushrooms_effect.o.getActorHoverTooltip
     {
         en = ", [color=%negative%]+5[/color] Rage stacks every turn"
@@ -65562,7 +65578,13 @@ local pairs = [
         es = "[color=%negative%]-35%[/color] <icons>, no puede moverse"
     }
     // context: rooted_effect.o.getActorHoverTooltip
-    // en = ", [color=%negative%]10-20[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // trozo que se pega con += detrás de ", unable to move"; nunca llega solo y la frase entera no la cubre ningún patrón del lote
+    // en = ", [color=%negative%]10-20[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // trozo que se pega con += detrás de ", unable to move"; nunca llega solo: lo cubre el patrón de abajo
+    // context: rooted_effect.o.getActorHoverTooltip.tooltip (con daño)
+    {
+        mode = "pattern"
+        en = "[color=%negative%]-35%[/color] <icons:str>, unable to move, [color=%negative%]10-20[/color] <recv:str> every turn"
+        es = "[color=%negative%]-35%[/color] <icons>, no puede moverse, [color=%negative%]10-20[/color] <recv> cada turno"
+    }
     // FILE: mod_legends\hooks\skills\effects\schrat_potion_effect.nut
     // context: schrat_potion_effect.o.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
@@ -66578,6 +66600,26 @@ local pairs = [
         // local hitChanceText = adjustedHitChanceBonus > 0 ? "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit" : "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit";
         en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit"
         es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%positive%]+%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%positive%]+%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit, and [color=%positive%]+%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%positive%]+%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"
     }
     // context: skill.o.getDefaultTooltip
     {
@@ -70260,6 +70302,13 @@ local pairs = [
         mode = "pattern"
         en = "<desc:str>\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro.\nYou can carry [color=%positive%]<max:int>[/color] units at most.\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color]."
         es = "<desc:t>\nLos objetos pueden repararse en el campamento o a la intemperie. Sin embargo, en ese caso, cada hermano solo puede reparar un objeto a la vez.\nPuedes llevar como máximo [color=%positive%]<max>[/color] unidades.\nLa eficiencia de las herramientas al reparar objetos dañados puede aumentar si reclutas gente con trasfondos especializados. La eficiencia de las herramientas tiene un límite de [color=%negative%]50%[/color]."
+    }
+    // context: tooltip_events.o.general_queryUIElementTooltipData.desc (assets.Supplies, Legends 20)
+    {
+        // las mismas cuatro piezas; la 20 las une con dos saltos
+        mode = "pattern"
+        en = "Assorted tools and supplies to keep your weapons, armor, helmets, and shields in good condition. Running out of supplies may result in weapons breaking during combat and will leave your armor damaged and useless. More tools can be purchased in town or salvaged from equipment while camping.\n\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro.\n\nYou can carry [color=%positive%]<max:int>[/color] units at most.\n\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color]."
+        es = "Herramientas y suministros variados para mantener en buen estado tus armas, armaduras, cascos y escudos. Quedarte sin suministros puede hacer que las armas se rompan en combate y dejará tu armadura dañada e inútil. Puedes comprar más herramientas en las ciudades u obtenerlas desguazando equipo en el campamento.\n\nLos objetos pueden repararse en el campamento o a la intemperie. Sin embargo, en ese caso, cada hermano solo puede reparar un objeto a la vez.\n\nPuedes llevar como máximo [color=%positive%]<max>[/color] unidades.\n\nLa eficiencia de las herramientas al reparar objetos dañados puede aumentar si reclutas gente con trasfondos especializados. La eficiencia de las herramientas tiene un límite de [color=%negative%]50%[/color]."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.title
     {
@@ -77953,6 +78002,12 @@ local pairs = [
     // context: gatherer_building.getInfo.ret.push()
     // en = "Hunting Tier: <0>"  // cubierto por el patrón "Hunting Tier: <tier:int>" de la entrada anterior; convertirlo lo duplicaría
     // context: gatherer_building.getInfo.ret.push()
+    {
+        // llega con <span>; lo trocea el enganche de getInfo de legends.nut
+        en = "Allowed gathering:"
+        es = "Recolección permitida:"
+    }
+    // context: gatherer_building.getInfo.ret.push()
     // en = "Current biome: <color:str>;\"><biome:str>"  // lo traduce por trozos el enganche de getInfo de legends.nut ("Current biome:" y el bioma); como patrón dejaba el bioma en inglés
     // context: gatherer_building.getInfo.ret.push()
     {
@@ -78132,6 +78187,12 @@ local pairs = [
         mode = "pattern"
         en = "Injuries Treated ... <healed:int> of <total:int>"
         es = "Heridas tratadas ... <healed> de <total>"
+    }
+    // context: healer_building.getUpdateText.ret (las dos líneas)
+    {
+        mode = "pattern"
+        en = "Injuries Treated ... <healed:int> of <total:int>\n<percent:val> of <injury:str> healed"
+        es = "Heridas tratadas ... <healed> de <total>\nTratamiento de <injury>: <percent>"
     }
     // context: healer_building.getUpdateText
     {
@@ -101389,8 +101450,9 @@ local pairs = [
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Zone of Control if " + ::Legends.Text.inlineIcons("health") + " < [color=%positive%]50%[/color]";
         mode = "pattern"
-        en = "<i1:str> to Zone of Control if <i2:str> < [color=%positive%]50%[/color]"
-        es = "<i1> a la Zona de Control si <i2> < [color=%positive%]50%[/color]"
+        // el «<» va como captura: Rosetta no admite uno literal en un patrón
+        en = "<i1:str> to Zone of Control if <i2:str> <menor:word> [color=%positive%]50%[/color]"
+        es = "<i1> a la Zona de Control si <i2> <menor> [color=%positive%]50%[/color]"
     }
     // FILE: scripts\skills\effects\legend_orc_behemoth_potion_effect.nut
     // context: legend_orc_behemoth_potion_effect.create.m.Description
@@ -105960,6 +106022,13 @@ local pairs = [
         en = "<text:str> [color=%negative%]x<stacks:int>[/color]"
         es = "<text> [color=%negative%]x<stacks>[/color]"
     }
+    // context: pushSection.itemRow.text
+    {
+        // la suma entera de jimmys_tooltips.nut, con el icono de munición detrás
+        mode = "pattern"
+        en = "<text:str> Ammo: <ammo:int> / <ammomax:int> <icon:str>"
+        es = "<text> Munición: <ammo> / <ammomax> <icon>"
+    }
     // context: ::ModJimmysTooltips.modTacticalTooltip.pushSection.tooltip.push().text
     {
         // text = text + " Ammo: " + item.getAmmo() + " / " + item.getAmmoMax()
@@ -109833,6 +109902,151 @@ local pairs = [
     {
         en = "Not affected by mood. Experience is gained at 75% normal rate."
         es = "No le afecta el estado de ánimo. Gana experiencia a un 75% del ritmo normal."
+    }
+    // Textos nuevos de la 20 en ficheros que el repositorio de Legends no trae
+    // (los genera al compilar): solo se ven en el zip publicado.
+    // FILE: scripts\items\legend_armor\chain\legend_armor_nomad_mail.nut
+    // context: legend_armor_nomad_mail.create.m.Name
+    {
+        en = "Nomad Mail"
+        es = "Malla nómada"
+    }
+    // context: legend_armor_nomad_mail.create.m.Description
+    {
+        en = "A set of short chain mail worn by nomads, adapted to serve in hotter climates."
+        es = "Una cota de malla corta que llevan los nómadas, adaptada a climas más calurosos."
+    }
+    // FILE: scripts\items\legend_armor\chain\legend_armor_rusty_mail_shirt.nut
+    // context: legend_armor_rusty_mail_shirt.create.m.Description
+    {
+        en = "A light mail shirt which has seen better times, but still grants decent protection."
+        es = "Una camisa de malla ligera que ha conocido tiempos mejores, pero que aún ofrece una protección decente."
+    }
+    // FILE: scripts\items\legend_armor\cloak\legend_armor_cloak_vala.nut
+    // context: legend_armor_cloak_vala.create.m.ArmorDescription
+    {
+        en = "Includes a light, rugged cloak."
+        es = "Incluye una capa ligera y resistente."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_diviner_jacket.nut
+    // context: legend_armor_diviner_jacket.create.m.NameList
+    {
+        en = "Empyrean Coat"
+        es = "Cota empírea"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_horn_plate_named.nut
+    // context: legend_armor_horn_plate_named.create.m.NameList
+    {
+        en = "Showstopper"
+        es = "Fin del espectáculo"
+    }
+    // context: legend_armor_horn_plate_named.create.m.NameList
+    {
+        en = "Impasse"
+        es = "Punto muerto"
+    }
+    // context: legend_armor_horn_plate_named.create.m.Description
+    {
+        en = "A sturdy breastplate with a matching set of greaves made of a material harvested from a great beast."
+        es = "Una robusta coraza con grebas a juego, hecha con un material arrancado a una gran bestia."
+    }
+    // context: legend_armor_horn_plate_named.create.m.ArmorDescription
+    {
+        en = "Includes a sturdy breastplate with greaves."
+        es = "Incluye una robusta coraza con grebas."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_plate_chest.nut
+    // context: legend_armor_plate_chest.create.m.Name
+    {
+        en = "Breastplate"
+        es = "Coraza"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_rotten_plate_chest.nut
+    // context: legend_armor_rotten_plate_chest.create.m.Name
+    {
+        en = "Decayed Breastplate"
+        es = "Coraza deteriorada"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_segmented_breastplate.nut
+    // context: legend_armor_segmented_breastplate.create.m.Name
+    {
+        en = "Segmented Breastplate"
+        es = "Coraza segmentada"
+    }
+    // context: legend_armor_segmented_breastplate.create.m.Description
+    {
+        en = "A heavy breastplate comprised of small steel plates, which allow good movement range and protection."
+        es = "Una pesada coraza de pequeñas placas de acero que ofrece libertad de movimiento y buena protección."
+    }
+    // context: legend_armor_segmented_breastplate.create.m.ArmorDescription
+    {
+        en = "Includes a breastplate of small steel plates."
+        es = "Incluye una coraza de pequeñas placas de acero."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_southern_leather_scale.nut
+    // context: legend_armor_southern_leather_scale.create.m.Name
+    {
+        en = "Nomad Leather Scale Armor"
+        es = "Armadura nómada de cuero con escamas"
+    }
+    // context: legend_armor_southern_leather_scale.create.m.Description
+    {
+        en = "A worn-down, heavy armor made of leather scales grafted onto a tunic."
+        es = "Una armadura pesada y gastada, hecha de escamas de cuero cosidas sobre una túnica."
+    }
+    // context: legend_armor_southern_leather_scale.create.m.ArmorDescription
+    {
+        en = "Includes a heavy leather scale armor."
+        es = "Incluye una pesada armadura de escamas de cuero."
+    }
+    // FILE: scripts\items\legend_helmets\hood\legend_helmet_demon_alp_hood.nut
+    // context: legend_helmet_demon_alp_hood.create.m.Name
+    {
+        en = "Demon Alp Hood"
+        es = "Capucha de Alp demoníaco"
+    }
+    // context: legend_helmet_demon_alp_hood.create.m.Description
+    {
+        en = "A hood stitched from the skin of a demon that hunts in the night."
+        es = "Una capucha cosida con la piel de un demonio que caza de noche."
+    }
+    // FILE: scripts\items\legend_helmets\hood\legend_helmet_mountain_hood.nut
+    // context: legend_helmet_mountain_hood.create.m.Name
+    {
+        en = "Mountain Hood"
+        es = "Capucha de montaña"
+    }
+    // context: legend_helmet_mountain_hood.create.m.Description
+    {
+        en = "A hood cut from the hide and jaw of a rock unhold."
+        es = "Una capucha cortada de la piel y la mandíbula de un trol de roca."
+    }
+    // FILE: scripts\items\legend_helmets\vanity\legend_helmet_demon_alp_mask.nut
+    // context: legend_helmet_demon_alp_mask.create.m.Name
+    {
+        en = "Demon Alp Mask"
+        es = "Máscara de Alp demoníaco"
+    }
+    // context: legend_helmet_demon_alp_mask.create.m.Description
+    {
+        en = "A mask made from the grinning face of a demon that hunts in the night."
+        es = "Una máscara hecha con la cara sonriente de un demonio que caza de noche."
+    }
+    // context: legend_helmet_demon_alp_mask.create.m.ArmorDescription
+    {
+        en = "Includes a grinning demon mask."
+        es = "Incluye una máscara de demonio sonriente."
+    }
+    // FILE: scripts\items\legend_helmets\vanity\legend_helmet_mountain_mask.nut
+    // context: legend_helmet_mountain_mask.create.m.Description
+    {
+        en = "A face plate carved from the stone-like skull of a rock unhold."
+        es = "Una placa facial tallada en el cráneo pétreo de un trol de roca."
+    }
+    // context: legend_helmet_mountain_mask.create.m.ArmorDescription
+    {
+        en = "Includes a stone-like face plate."
+        es = "Incluye una placa facial de aspecto pétreo."
     }
     // FILE: scripts\items\legend_armor\chain\legend_armor_ancient_double_mail.nut
     // Scripts que trae el zip de Legends 19.4.22 y no su fuente pública (armaduras y cascos por capas).
