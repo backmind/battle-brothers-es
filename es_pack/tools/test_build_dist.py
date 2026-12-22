@@ -1677,6 +1677,27 @@ def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_los_anchos_del_juego_base():
+    """Corre js_probe_anchos.js con node: con el módulo real del puerto y
+    anchos_es.js, los destinos van en una sola línea y los largos con la letra
+    menor. Necesita node; sin él, se salta."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_anchos.js"),
+                        str(SRC / "ui/screens/world/modules/world_town_screen/world_town_screen_travel_dialog_module.js"),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js")], capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
     """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
     zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada

@@ -22,6 +22,9 @@ local def = {
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
 
+// Estilos de pantallas del juego base donde el castellano no cabe.
+::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/anchos_es.js");
+
 // Registrarse en MSU avisa al jugador cuando sale una release en GitHub, y la
 // página de información pone el pack en la pantalla de mods de MSU, que es
 // donde el jugador mira si algo cargó (sin página, MSU no lo lista).

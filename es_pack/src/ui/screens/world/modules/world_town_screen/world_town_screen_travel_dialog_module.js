@@ -298,9 +298,6 @@ WorldTownScreenTravelDialogModule.prototype.addListEntry = function (_data)
    // image.bindTooltip({ contentType: 'ui-element', elementId: TooltipIdentifier.CharacterBackgrounds.Generic, elementOwner: TooltipIdentifier.ElementOwner.HireScreen, entityId: _data[WorldTownScreenIdentifier.travelToEntry.Id] });
 
     var name = $('<div class="name title-font-normal font-bold font-color-brother-name">' + _data['ListName'] + '</div>');
-    // «Navegar a Muelle de la Roca» no cabe en el 81 % de la fila y la segunda
-    // línea queda oculta: va en una sola, y los más largos con la letra menor.
-    name.css({ 'white-space': 'nowrap', 'font-size': _data['ListName'].length > 30 ? '1.6rem' : '1.8rem' });
     row.append(name);
 
     // bottom row
