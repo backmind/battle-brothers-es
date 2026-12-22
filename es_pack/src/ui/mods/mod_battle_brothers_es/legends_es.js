@@ -639,6 +639,30 @@
 		'Intensive: Off': 'Intensivos: no',
 		'Purchase': 'Comprar'
 	};
+	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
+	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
+	// Los dos miden unos 17.5rem, con su imagen a esa medida, y no hay sitio
+	// para ensancharlos. Se baja la letra lo justo, con el ancho del texto
+	// calculado por tipos de letra (FreeUniversal, medido con la tipografía del
+	// juego: se desvía menos de un 3 %).
+	var anchoEm = function (_texto)
+	{
+		var total = 0;
+		for (var i = 0; i < _texto.length; ++i)
+		{
+			var c = _texto.charAt(i);
+			total += "iíltfrjI/ .,'()".indexOf(c) >= 0 ? 0.31 : 'mMwW'.indexOf(c) >= 0 ? 0.87
+				: c !== c.toLowerCase() ? 0.67 : 0.56;
+		}
+		return total;
+	};
+	var ajustaLetra = function (_boton, _texto)
+	{
+		if (typeof _texto !== 'string' || _texto === '') return;
+		var letra = Math.min(1.8, Math.floor(1620 / anchoEm(_texto)) / 100);
+		_boton.findButtonText().css('font-size', letra < 1.8 ? letra + 'rem' : '');
+	};
+
 	['createTextButton', 'createTabTextButton', 'changeButtonText', 'createPopupDialog'].forEach(function (_nombre)
 	{
 		var original = $.fn[_nombre];
@@ -647,9 +671,33 @@
 		{
 			var args = Array.prototype.slice.call(arguments);
 			args[0] = tr(fijos, _texto);
-			return original.apply(this, args);
+			var ret = original.apply(this, args);
+			try
+			{
+				if (_nombre === 'changeButtonText' && this.parent().hasClass('l-tent-button-175-43')) ajustaLetra(this, args[0]);
+				else if (_nombre === 'createTabTextButton' && this.closest('.msu-settings-screen').length > 0) ajustaLetra(ret, args[0]);
+			}
+			catch (e) {}
+			return ret;
 		};
 	});
+
+	// Velocidades del campamento en la ficha (Legends 20): cada tienda tiene
+	// unos 8rem para el nombre, en una sola línea, y «Encantamiento» mide 9.7.
+	// Se estrecha el icono, se baja la letra a 1.2rem y los nombres de varias
+	// palabras largas parten en dos líneas.
+	if (typeof CharacterScreenProfessionModule !== 'undefined')
+		envuelve(CharacterScreenProfessionModule.prototype, 'updateCampPanel', function ()
+		{
+			this.mCampPanel.find('.station').each(function ()
+			{
+				var celda = $(this), nombre = celda.find('.name'), dos = nombre.text().length > 14;
+				celda.find('img').css({ 'left': '0.2rem', 'width': '2.6rem', 'height': '2.6rem' });
+				nombre.css({ 'left': '3.1rem', 'font-size': '1.2rem' });
+				if (dos) nombre.css({ 'top': '0.2rem', 'height': '2.6rem', 'line-height': '1.3rem', 'white-space': 'normal' });
+				celda.find('.speed').css(dos ? { 'left': '3.1rem', 'top': '2.7rem' } : { 'left': '3.1rem' });
+			});
+		});
 
 	// Pestañas del panel derecho de la ficha (Legends 20 trae su copia del
 	// módulo). updateButtonsByBrother y updateButtonsByInventoryMode reescriben
@@ -727,7 +775,7 @@
 		{
 			var e = _ret.find('.header-text');
 			e.html(e.html().replace(/^By continuing you would delete the last (\d+) items in your stash\.$/,
-				'Si continúas, se borrarán los últimos $1 objetos de tu inventario.'));
+				'Si continúas, se borrarán los últimos $1 objetos de tu alijo.'));
 		});
 
 	// Contratar seguidor (séquito): las cajas de descripción y de efectos miden

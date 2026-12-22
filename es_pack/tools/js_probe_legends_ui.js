@@ -38,6 +38,7 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
 	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
 	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
+	'screens/character/modules/character_screen_right_panel/character_screen_profession_module.js',
 	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
 	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
@@ -157,6 +158,36 @@ console.log('=== campamento: configuración de la recolección ===');
 	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
 	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
 	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
+}
+
+console.log('=== anchos: lo que no cabe con la letra del original ===');
+{
+	// El botón de la tienda: 17.5rem con su marco. Los nombres largos bajan de
+	// letra y los cortos recuperan la suya.
+	const hueco = $('<div class="l-tent-button-175-43"/>');
+	const boton = hueco.createTextButton('Building');
+	const letra = (_b) => parseFloat(_b.find('.label').css('font-size') || '1.8');
+	boton.changeButtonText('Campo de entrenamiento');
+	comprueba('tienda: nombre largo', letra(boton) >= 1.3 && letra(boton) <= 1.4, true);
+	comprueba('tienda: el nombre no cambia', boton.find('.label').text(), 'Campo de entrenamiento');
+	boton.changeButtonText('Cocina');
+	comprueba('tienda: nombre corto', letra(boton), 1.8);
+	const otro = $('<div class="l-button"/>').createTextButton('x');
+	otro.changeButtonText('Campo de entrenamiento');
+	comprueba('otros botones no se tocan', letra(otro), 1.8);
+
+	const ajustes = $('<div class="msu-settings-screen"/>');
+	const barra = $('<div class="l-tab-button"/>');
+	ajustes.append(barra);
+	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.47, true);
+	comprueba('pestaña de ajustes corta', letra(barra.createTabTextButton('Obituario')), 1.8);
+
+	const ficha = nuevo('CharacterScreenProfessionModule', { mCampPanel: $('<div class="profession-camp-panel"/>') });
+	ficha.updateCampPanel({ CampWorkSpeeds: [
+		{ Name: 'Fabricación de flechas', Speed: 100, Icon: 'a.png' }, { Name: 'Encantamiento', Speed: 90, Icon: 'b.png' }] });
+	const nombres = ficha.mCampPanel.find('.name'), veloz = ficha.mCampPanel.find('.speed');
+	comprueba('velocidades: dos líneas', nombres.eq(0).css('white-space') + ' ' + veloz.eq(0).css('top'), 'normal 2.7rem');
+	comprueba('velocidades: una línea', nombres.eq(1).css('white-space') + ' ' + nombres.eq(1).css('font-size'), 'undefined 1.2rem');
 }
 
 console.log('=== menú: aviso de DLC que faltan ===');

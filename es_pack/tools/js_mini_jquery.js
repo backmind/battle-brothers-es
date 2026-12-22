@@ -81,8 +81,17 @@ J.prototype.text = function (_v)
 	if (_v === undefined) return primero(this) ? sinEtiquetas(primero(this).interior) : '';
 	return this.html(String(_v));
 };
-J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...$(_x).nodos); return this; };
-J.prototype.prepend = function (_x) { if (primero(this)) primero(this).hijos.unshift(...$(_x).nodos); return this; };
+const adopta = (_padre, _nodos) => { _nodos.forEach((n) => { n.padre = _padre; }); return _nodos; };
+J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...adopta(primero(this), $(_x).nodos)); return this; };
+J.prototype.prepend = function (_x) { if (primero(this)) primero(this).hijos.unshift(...adopta(primero(this), $(_x).nodos)); return this; };
+J.prototype.parent = function () { return new J(primero(this) && primero(this).padre ? [primero(this).padre] : []); };
+// closest solo con «.clase», que es lo que usan los .js del pack.
+J.prototype.closest = function (_s)
+{
+	let n = primero(this);
+	while (n && !n.clases.has(_s.slice(1))) n = n.padre;
+	return new J(n ? [n] : []);
+};
 J.prototype.appendTo = function (_x) { $(_x).append(this); return this; };
 J.prototype.find = function (_s) { return new J(busca(this.nodos, _s)); };
 J.prototype.children = function () { return new J(primero(this) ? primero(this).hijos.slice() : []); };
