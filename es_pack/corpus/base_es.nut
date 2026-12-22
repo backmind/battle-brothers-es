@@ -21820,6 +21820,11 @@ local pairs = [
     {
         // text = "Your relations to " + this.World.FactionManager.getFaction(this.Contract.m.NobleHouseID).getName() + " improve"
         mode = "pattern"
+        en = "Your relations to <casa:str> improve"
+        es = "Tus relaciones con <casa:t> han mejorado"
+    }
+    {
+        mode = "pattern"
         en = "Your relations to <faction:str> improve"
         es = "Tus relaciones con <faction> han mejorado"
     }
@@ -25187,6 +25192,37 @@ local pairs = [
     }
     {
         // local party = enemyFaction.spawnEntity(tile, this.m.Origin.getOwner().getName() + " Army", true, this.Const.World.Spawn.Noble, 200 * this.getDifficultyMult() * this.getScaledDifficultyMult(), this.getMinibossModifier());
+        mode = "pattern"
+        // El juego la numera siempre (getUniqueName).
+        en = "1st <casa:str> Army"
+        es = "Primer Ejército de <casa:t>"
+    }
+    {
+        mode = "pattern"
+        en = "2nd <casa:str> Army"
+        es = "Segundo Ejército de <casa:t>"
+    }
+    {
+        mode = "pattern"
+        en = "3rd <casa:str> Army"
+        es = "Tercer Ejército de <casa:t>"
+    }
+    {
+        mode = "pattern"
+        en = "4th <casa:str> Army"
+        es = "Cuarto Ejército de <casa:t>"
+    }
+    {
+        mode = "pattern"
+        en = "5th <casa:str> Army"
+        es = "Quinto Ejército de <casa:t>"
+    }
+    {
+        mode = "pattern"
+        en = "6th <casa:str> Army"
+        es = "Sexto Ejército de <casa:t>"
+    }
+    {
         mode = "pattern"
         en = "<owner:str> Army"
         es = "Ejército de <owner>"
@@ -43274,6 +43310,11 @@ local pairs = [
     {
         // text = "Your relation to " + f.getName() + " has suffered"
         mode = "pattern"
+        en = "Your relation to <casa:str> has suffered"
+        es = "Tu relación con <casa:t> ha menguado"
+    }
+    {
+        mode = "pattern"
         en = "Your relation to <f:str> has suffered"
         es = "Tu relación con <f> ha menguado"
     }
@@ -53668,15 +53709,86 @@ local pairs = [
     // FILE: scripts\factions\noble_faction.nut
     {
         // return "House " + this.m.Name;
+        // Dos reglas: con :t salen las casas que tienen nombre castellano («Casa Gris»), y si
+        // el nombre se queda igual la regla no vale y entra la siguiente. Una casa nueva se
+        // apunta en legends/casas_nobles.tsv, que un test recorre.
         mode = "pattern"
         en = "House <name:str>"
-        es = "Casa <name>"
+        es = "Casa <name:t>"
+    }
+    {
+        mode = "pattern"
+        en = "House <casa:str>"
+        es = "Casa <casa>"
+    }
+    // Casas que comparten nombre con otro texto (un arma, un pueblo, una región): sin su
+    // literal tomarían esa traducción («Casa Lanzón»).
+    {
+        en = "House Black"
+        es = "Casa Black"
+    }
+    {
+        en = "von Black"
+        es = "von Black"
+    }
+    {
+        en = "House Blade"
+        es = "Casa Blade"
+    }
+    {
+        en = "von Blade"
+        es = "von Blade"
+    }
+    {
+        en = "House Eisenstein"
+        es = "Casa Eisenstein"
+    }
+    {
+        en = "von Eisenstein"
+        es = "von Eisenstein"
+    }
+    {
+        en = "House Everwinter"
+        es = "Casa Everwinter"
+    }
+    {
+        en = "von Everwinter"
+        es = "von Everwinter"
+    }
+    {
+        en = "House Lance"
+        es = "Casa Lance"
+    }
+    {
+        en = "von Lance"
+        es = "von Lance"
+    }
+    {
+        en = "House Raven"
+        es = "Casa Raven"
+    }
+    {
+        en = "von Raven"
+        es = "von Raven"
+    }
+    {
+        en = "House Schwarzburg"
+        es = "Casa Schwarzburg"
+    }
+    {
+        en = "von Schwarzburg"
+        es = "von Schwarzburg"
     }
     {
         // character.setTitle("von " + this.m.Name);
         mode = "pattern"
         en = "von <name:str>"
-        es = "von <name>"
+        es = "von <name:t>"
+    }
+    {
+        mode = "pattern"
+        en = "von <casa:str>"
+        es = "von <casa>"
         // Titulo de noble; identidad a proposito (la particula se conserva)
         // para cubrir la cadena y silenciar su NOT FOUND.
     }

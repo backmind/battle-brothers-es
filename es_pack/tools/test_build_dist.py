@@ -2462,3 +2462,49 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
                        capture_output=True, env=env, timeout=120)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-3000:]
+
+
+def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
+    """Las casas nobles se nombran con literales que a veces son también un arma
+    o un pueblo. Corre sq_probe_casas.nut con el runtime real, los packs como en
+    el zip y el fichero de hooks: cada casa de casas_nobles.tsv sale con su
+    castellano en todas las formas en que el juego la compone. Si están las
+    fuentes del juego o de Legends, comprueba además que no falta ninguna. Sin
+    intérprete Squirrel o sin stdlib, se salta la parte de la sonda."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+    from rutas import ARBOLES
+
+    tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
+    casas = [l.split("\t")[:2] for l in tabla.splitlines()[1:]]
+    nombres = [c[0] for c in casas]
+    assert len(set(nombres)) == len(nombres) and all(len(c) == 2 and all(c) for c in casas)
+    for fuente in (REPO / "es_pack/legends/fuente/mod_legends/hooks/config/strings.nut",
+                   ARBOLES / "original_current/scripts/config/strings.nut"):
+        if fuente.is_file():
+            m = re.search(r"NobleHouseNames\s*(?:<-|=)\s*\[(.*?)\]",
+                          fuente.read_text(encoding="utf-8", errors="replace"), re.S)
+            assert m, fuente
+            assert set(re.findall(r'"([^"]+)"', m.group(1))) - set(nombres) == set()
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
+    (tmp_path / "casas.nut").write_bytes(
+        ("return [\n" + "".join('["%s", "%s"],\n' % tuple(c) for c in casas) + "];\n").encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"),
+               SONDA_CASAS=str(tmp_path / "casas.nut"))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_casas.nut")],
+                       capture_output=True, env=env, timeout=120)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "CASAS: %d\n" % len(casas) in salida.replace("\r", "") and "FALLOS: 0" in salida, salida[-3000:]

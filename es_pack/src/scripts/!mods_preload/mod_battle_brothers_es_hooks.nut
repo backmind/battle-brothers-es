@@ -664,7 +664,22 @@ mod.queue(">mod_rosetta", function () {
     // con Const.UI.getColorized en los contratos de Legends) y así no casan con
     // el par del nombre: si el valor entero no traduce, se traduce lo de dentro.
     // Y los que son nombre + título compuestos ("%barbarianname%", el caso 44).
+    // El nombre de una casa noble llega a veces suelto (getNameOnly), y suelto es el
+    // literal de otra cosa: «Lance» es también un arma. Se pregunta como "House X", que
+    // tiene sus propias reglas, y se devuelve lo que sigue a «Casa ». El noble que se
+    // escapa de la caravana llega compuesto, "Ulrich von X".
+    local deCasa = {
+        noblehouse = true, noblehouse1 = true, noblehouse2 = true, noblehousename = true,
+        othernoblehouse = true, randomnoblehouse = true, enemynoblehouse = true
+    };
+    local function traduceCasa(_v) {
+        if (_v.find("House ") == 0) return _(_v);
+        local t = _("House " + _v);
+        return t.find("Casa ") == 0 ? t.slice(5) : _v;
+    }
     local function traduceValor(_v) {
+        local von = _v.find(" von ");
+        if (von != null && _v.find(" ") == von) return _v.slice(0, von + 1) + _(_v.slice(von + 1));
         local t = _(_v);
         if (t == _v && "BattleBrothersEs" in getroottable() && "traduceTitulo" in ::BattleBrothersEs)
             t = ::BattleBrothersEs.traduceTitulo(_v);
@@ -680,7 +695,7 @@ mod.queue(">mod_rosetta", function () {
         foreach (v in _vars) {
             if (typeof v == "array" && v.len() == 2 && typeof v[1] == "string"
                     && v[1] != "" && !(v[0] in crudas))
-                vars.push([v[0], traduceValor(v[1])]);
+                vars.push([v[0], v[0] in deCasa ? traduceCasa(v[1]) : traduceValor(v[1])]);
             else
                 vars.push(v);
         }

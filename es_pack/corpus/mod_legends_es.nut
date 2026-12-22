@@ -46702,12 +46702,22 @@ local pairs = [
     {
         // this.m.BulletpointsObjectives.push("Return to any town of " + contract_faction.getName() + " to get paid")
         mode = "pattern"
+        en = "Return to any town of <casa:str> to get paid"
+        es = "Regresa a cualquier ciudad de <casa:t> para cobrar"
+    }
+    {
+        mode = "pattern"
         en = "Return to any town of <faction:str> to get paid"
         es = "Regresa a cualquier ciudad de <faction> para cobrar"
     }
     // context: contract.o.onDeserialize.m.BulletpointsObjectives.push()
     {
         // this.m.BulletpointsObjectives.push("Return to any town of " + contract_faction.getName())
+        mode = "pattern"
+        en = "Return to any town of <casa:str>"
+        es = "Regresa a cualquier ciudad de <casa:t>"
+    }
+    {
         mode = "pattern"
         en = "Return to any town of <faction:str>"
         es = "Regresa a cualquier ciudad de <faction>"
