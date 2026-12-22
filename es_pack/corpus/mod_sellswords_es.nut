@@ -782,7 +782,7 @@ local pairs = [
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
         en = "the White"
-        es = "de Blanco"
+        es = "el Blanco"
     }
     // context: ::Const.Strings.crBarbarianChampionTitles
     {
@@ -1269,7 +1269,7 @@ local pairs = [
     // context: ::Const.Strings.WarlockTitles
     {
         en = "Of the Shattered Sun"
-        es = "del Sol Destrozado"
+        es = "del Sol Devastado"
     }
     // context: ::Const.Strings.WarlockTitles
     {

@@ -11313,7 +11313,7 @@ local pairs = [
     // context: tooltipsPage.addEnumSetting()
     {
         en = "Show Predicted Hitchances"
-        es = "Mostrar probabilidades de acierto previstas"
+        es = "Mostrar probabilidad de acertar prevista"
     }
     // context: tooltipsPage.addEnumSetting()
     {
