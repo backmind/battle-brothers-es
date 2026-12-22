@@ -351,7 +351,27 @@ local traducirTooltip = function (orig) {
         return ::Rosetta.translateTooltip(orig.acall(vargv));
     }
 }
+// Las habilidades del caído, en el obituario (Legends 20.0.10): a las
+// descripciones de rasgos, lesiones y trasfondos les borra todos los «%», con
+// lo que ni casan con su par ni conservan los porcentajes ni los colores. Se
+// rehacen desde la descripción entera, con los tokens de género en neutro, que
+// aquí es el masculino, y sin nombre, que ya no hay personaje de donde sacarlo.
+// Las de profesión llevan la línea de su árbol.
+local CAIDO = [["name", "este personaje"], ["fullname", "este personaje"]];
+foreach (clave, formas in L.PronounTable) CAIDO.push([clave, formas[0]]);
+local caido = function (_t, _script) {
+    if (typeof _t != "string") return _t;
+    if (_t.find(" profession tree") != null) return profesion(_t);
+    local d = ::new(_script).m.Description;
+    return d.find("%") != null && ::std.Str.replace(d, "%", "") == _t ? ::Legends.tooltip(d, CAIDO) : _t;
+}
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function (o) {
+    envuelveSq(o, "onQueryUIElementTooltipData", @(consulta) function (_entityId, _elementId, _elementOwner) {
+        local r = consulta.call(this, _entityId, _elementId, _elementOwner);
+        if (typeof r == "array" && typeof _elementId == "string" && _elementId.find("scripts/skills/") != null)
+            foreach (l in r) if ("type" in l && l.type == "description" && "text" in l) l.text = caido(l.text, _elementId);
+        return r;
+    })
     // onQueryUIProfessionTooltipData es de Legends 20 y Rosetta no la conoce:
     // el título es el Name inglés de la profesión.
     foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData", "onQueryUIProfessionTooltipData"])

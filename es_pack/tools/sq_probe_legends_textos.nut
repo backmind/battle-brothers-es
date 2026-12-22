@@ -569,6 +569,26 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
+    // Las habilidades del caído (20.0.10): Legends quita los «%» de la descripción.
+    {
+        local habilidades = {
+            ["scripts/skills/injury_permanent/brain_damage_injury"] = "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.",
+            ["scripts/skills/traits/legend_arena_invictus_trait"] = "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.",
+            ["scripts/skills/traits/sin_par"] = "Untouched text."};
+        local habia = "new" in getroottable() ? ::new : null;
+        ::new <- @(_s) {m = {Description = habilidades[_s]}};
+        local ob = {onQueryUIElementTooltipData = @(_e, _s, _o) [{id = 1, type = "title", text = "Dodge"},
+            {id = 2, type = "description", text = ::std.Str.replace(habilidades[_s], "%", "")}]};
+        enganches["ui/screens/tooltip/tooltip_events"](ob);
+        local da = @(_s) ob.onQueryUIElementTooltipData(null, _s, null)[1].text;
+        local cerebro = da("scripts/skills/injury_permanent/brain_damage_injury");
+        comprueba("obituario: lesión con género neutro", cerebro.find("demasiado estúpido para darse cuenta") != null, true);
+        local invicto = da("scripts/skills/traits/legend_arena_invictus_trait");
+        comprueba("obituario: rasgo sin nombre", invicto.find("este personaje acalla") != null && invicto.find("a él en la arena") != null
+            && invicto.find("%") == null, true);
+        comprueba("obituario: sin «%» no se toca", da("scripts/skills/traits/sin_par"), "Untouched text.");
+        if (habia != null) ::new <- habia; else delete ::new;
+    }
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
     comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
 
