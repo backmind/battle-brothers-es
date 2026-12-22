@@ -69659,7 +69659,7 @@ local pairs = [
     }
     {
         en = "Is not affected by fresh injuries sustained during the current battle"
-        es = "No se ve afectado por heridas frescas sufridas durante la batalla hasta que termina"
+        es = "No le afectan las heridas recientes sufridas en la batalla actual"
     }
     // FILE: scripts\skills\traits\cultist_disciple_trait.nut
     {
