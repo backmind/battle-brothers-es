@@ -53721,23 +53721,23 @@ local pairs = [
         en = "House <casa:str>"
         es = "Casa <casa>"
     }
-    // Casas que comparten nombre con otro texto (un arma, un pueblo, una región): sin su
-    // literal tomarían esa traducción («Casa Lanzón»).
+    // Casas que comparten nombre con otro texto (un arma, un pueblo, una región): cada una
+    // lleva aquí el suyo, para no depender de esa traducción («Casa Lanzón»).
     {
         en = "House Black"
-        es = "Casa Black"
+        es = "Casa Negro"
     }
     {
         en = "von Black"
-        es = "von Black"
+        es = "de Negro"
     }
     {
         en = "House Blade"
-        es = "Casa Blade"
+        es = "Casa Hoja"
     }
     {
         en = "von Blade"
-        es = "von Blade"
+        es = "de Hoja"
     }
     {
         en = "House Eisenstein"
@@ -53749,27 +53749,27 @@ local pairs = [
     }
     {
         en = "House Everwinter"
-        es = "Casa Everwinter"
+        es = "Casa Inviernoeterno"
     }
     {
         en = "von Everwinter"
-        es = "von Everwinter"
+        es = "de Inviernoeterno"
     }
     {
         en = "House Lance"
-        es = "Casa Lance"
+        es = "Casa Lanza"
     }
     {
         en = "von Lance"
-        es = "von Lance"
+        es = "de Lanza"
     }
     {
         en = "House Raven"
-        es = "Casa Raven"
+        es = "Casa Cuervo"
     }
     {
         en = "von Raven"
-        es = "von Raven"
+        es = "de Cuervo"
     }
     {
         en = "House Schwarzburg"
@@ -53782,8 +53782,9 @@ local pairs = [
     {
         // character.setTitle("von " + this.m.Name);
         mode = "pattern"
+        // La partícula sigue al nombre: «de Gris», pero «von Kaltenborn».
         en = "von <name:str>"
-        es = "von <name:t>"
+        es = "de <name:t>"
     }
     {
         mode = "pattern"

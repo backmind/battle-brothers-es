@@ -667,7 +667,8 @@ mod.queue(">mod_rosetta", function () {
     // El nombre de una casa noble llega a veces suelto (getNameOnly), y suelto es el
     // literal de otra cosa: «Lance» es también un arma. Se pregunta como "House X", que
     // tiene sus propias reglas, y se devuelve lo que sigue a «Casa ». El noble que se
-    // escapa de la caravana llega compuesto, "Ulrich von X".
+    // escapa de la caravana llega compuesto, "Ulrich von X", y
+    // la partícula la pone la regla: «Ulrich de Gris», «Ulrich von Kaltenborn».
     local deCasa = {
         noblehouse = true, noblehouse1 = true, noblehouse2 = true, noblehousename = true,
         othernoblehouse = true, randomnoblehouse = true, enemynoblehouse = true
@@ -859,6 +860,34 @@ mod.queue(">mod_rosetta", function () {
     // conducto genérico de tooltips, y el patrón se encuentra el trabajo
     // hecho: "Desde Ciudad estado de Al-Anwar" en vez de "Desde City State of
     // Al-Anwar" (QA 30/08). Vale igual para "Hired by X" de los mercenarios.
+    //
+    // Legends pega al nombre de una casa noble su lema y sus rasgos, en la misma
+    // fila ("House Grey\n[i]\"I soar\"[/i]\nAmbitious, ..."), y en el tooltip de
+    // los asentamientos, a la de "Relations: Friendly". Como hookTree corre después que su enganche,
+    // aquí llega todo junto: se traduce línea a línea, y cada rasgo por su par.
+    local function traduceFaccion(_s) {
+        local lineas = split(_s, "\n"), ret = _(lineas[0]);
+        for (local i = 1; i < lineas.len(); i++) {
+            local l = lineas[i];
+            if (l.len() > 7 && l.slice(0, 3) == "[i]" && l.slice(-4) == "[/i]")
+                l = "[i]" + _(l.slice(3, -4)) + "[/i]";
+            else
+                l = ::std.Str.join(", ", ::std.Str.split(", ", l).map(@(x) traduceValor(x)));
+            ret += "\n" + l;
+        }
+        return ret;
+    }
+    mod.hookTree("scripts/entity/world/settlement", function (q) {
+        q.getTooltip = @(__original) function () {
+            local ret = __original();
+            if (typeof ret != "array") return ret;
+            foreach (fila in ret)
+                if (typeof fila == "table" && "text" in fila && typeof fila.text == "string"
+                        && fila.text.find("Relations: ") == 0 && fila.text.find("\n") != null)
+                    fila.text = traduceFaccion(fila.text);
+            return ret;
+        }
+    })
     local PREFIJOS = ["From ", "Hired by "];
     mod.hookTree("scripts/entity/world/party", function (q) {
         q.getTooltip = @(__original) function () {
@@ -870,7 +899,7 @@ mod.queue(">mod_rosetta", function () {
                 if (typeof t != "string") continue;
                 foreach (p in PREFIJOS) {
                     if (t.len() <= p.len() || t.slice(0, p.len()) != p) continue;
-                    fila.text = p + _(t.slice(p.len()));
+                    fila.text = p + traduceFaccion(t.slice(p.len()));
                     break;
                 }
             }
