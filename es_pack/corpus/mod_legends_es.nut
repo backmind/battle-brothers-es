@@ -92387,7 +92387,7 @@ local pairs = [
         // return format(_actor.getName() + " gains [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
         mode = "pattern"
         en = "<name:str> gains [color=<color:str>]<effect:str>[/color] effect that lasts for at least 3 battles."
-        es = "<name> obtiene el efecto [color=<color>]<effect>[/color], que dura al menos 3 batallas."
+        es = "<name> obtiene el efecto [color=<color>]<effect:t>[/color], que dura al menos 3 batallas."
     }
     // context: legend_scroll_item.::inherit().getDescription
     {

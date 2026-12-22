@@ -351,6 +351,14 @@ local traducirTooltip = function (orig) {
         return ::Rosetta.translateTooltip(orig.acall(vargv));
     }
 }
+// El pergamino manda a la ficha, tal cual, la frase de lo que ha hecho. Los
+// avisos de que no se puede usar pasan por ::Legends.tooltip y ya se traducen.
+mod.hook("scripts/items/misc/legend_scroll_item", function (q) {
+    q.applyScrollEffect = @(__original) function (_result = null, _actor = null) {
+        return ::Rosetta.translate(__original(_result, _actor));
+    }
+})
+
 // Las habilidades del caído, en el obituario (Legends 20.0.10): a las
 // descripciones de rasgos, lesiones y trasfondos les borra todos los «%», con
 // lo que ni casan con su par ni conservan los porcentajes ni los colores. Se

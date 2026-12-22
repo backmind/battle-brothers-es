@@ -569,6 +569,17 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
+    // El pergamino: la frase montada con format y el nombre del personaje.
+    {
+        local q = {};
+        q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+        enganches["scripts/items/misc/legend_scroll_item"](q);
+        comprueba("pergamino: experiencia", q.applyScrollEffect(@(_r, _a) "Hans gains [color=#135213]125[/color] experience.")(3, null),
+            "Hans obtiene [color=#135213]125[/color] de experiencia.");
+        local efecto = q.applyScrollEffect(@(_r, _a) "Hans gains [color=#8f1e1e]Dodge[/color] effect that lasts for at least 3 battles.")(2, null);
+        comprueba("pergamino: el efecto, con su nombre", efecto, "Hans obtiene el efecto [color=#8f1e1e]" + ::Rosetta._("Dodge") + "[/color], que dura al menos 3 batallas.");
+        comprueba("pergamino: nada", q.applyScrollEffect(@(_r, _a) "Nothing happens.")(0, null) != "Nothing happens.", true);
+    }
     // Las habilidades del caído (20.0.10): Legends quita los «%» de la descripción.
     {
         local habilidades = {
