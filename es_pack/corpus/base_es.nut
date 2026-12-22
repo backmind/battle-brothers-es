@@ -61638,7 +61638,7 @@ local pairs = [
     }
     {
         en = "Will never be of confident morale"
-        es = "Nunca tendrá moral «[color=#a22424]Confiado[/color]»"
+        es = "Nunca tendrá moral «Confiado»"
     }
     // FILE: scripts\scenarios\world\beast_hunters_scenario.nut
     {
