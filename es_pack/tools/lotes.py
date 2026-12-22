@@ -14,6 +14,15 @@ corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
             `en` como clave, así que un `en` repetido entre corpus sobra en el
             mejor caso y, en el peor, pisa al del base. Se niega si el corpus
             ya tiene traducciones.
+  extraer --diferencia  igual, sobre el corpus ya traducido de la versión
+            anterior (sobre_corpus): conserva lo traducido, pone `// antes:`
+            con el par viejo delante de cada texto retocado (el par viejo
+            sigue detrás) y deja pendiente solo lo nuevo. Para subir de
+            versión del mod; después, nombres.
+  nombres           Legends 20: lleva al corpus los nombres que monta al cargar
+            desde la constante de cada def (habilidades, efectos, ventajas,
+            trasfondos, oficios y rasgos) y que no están en ningún corpus;
+            los lee de los defs reales con sq.exe (sq_defs_legends.nut).
   glosario-base     términos de base_es.nut -> es_pack/legends/glosario_base.tsv
   terminos          términos de Legends sin traducir -> glosario_legends.tsv
   aplicar-glosario  rellena en el corpus los pares que son un término traducido
@@ -24,12 +33,27 @@ corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
 Orden de trabajo: terminos, traducir y revisar el TSV, aplicar-glosario,
 partir, traducir lotes (es_pack/legends/BRIEF.md), fusionar.
 
+Lotes para voluntarios, en traducir/<mod>/ (versionados, sin .orig; los edita
+cualquiera desde la web de GitHub):
+  partir --publicar [--tamano N]  publica los pendientes que basta con
+            rellenar (sin pistas que convertir), que no estén ya publicados
+            ni en un lote interno; N pares por lote (60). Cada par lleva hasta
+            tres `// parecida:` con los pares ya traducidos más parecidos.
+  comprobar [--sin-fusionar] [rutas]  revisa los lotes (todos sin rutas; el
+            mod sale de la carpeta) sin escribir nada: cada es relleno pasa las
+            reglas de fusionar y su en sigue en el corpus, pendiente o con el
+            mismo es. Con --sin-fusionar falla también si queda un aporte que
+            el corpus aún no tiene (la release lo pasa).
+  fusionar --publicados  lleva al corpus los pares rellenos, los quita del
+            lote y borra el lote que se queda vacío.
+
 El corpus es la fuente de verdad; todo se escribe por bytes y en LF.
 """
 import ast
 import difflib
 import functools
 import hashlib
+import math
 import os
 import re
 import subprocess
@@ -61,7 +85,15 @@ SIN_COMMIT = "<sin fijar>"
 FILE_RE = re.compile(r"^\s*// FILE: (.+)$")
 CONTEXT_RE = re.compile(r"^\s*// context: (.+)$")
 EN_LINEA_RE = re.compile(r'^\s*en = ("(?:[^"\\]|\\.)*")\s*$', re.M)
-CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_", version = "\.\.\."\}')
+# La cabecera que escribe el extractor: id "mod_" hasta Rosetta 0.5, "mod_..."
+# desde la 0.6.0.
+CABECERA_MOD_RE = re.compile(r'mod = \{id = "mod_(?:\.\.\.)?", version = "[^"]*"\}')
+# La versión de la cabecera de un corpus, para vaciarla en la referencia.
+REF_VERSION_RE = re.compile(r'(\bmod\s*=\s*\{[^}]*\bversion\s*=\s*)"[^"]*"')
+# La versión en la cabecera del corpus de un mod, que conserva la suya.
+VERSION_CORPUS_RE = re.compile(r'(\bmod = \{id = "[^"]*", version = ")[^"]*(")')
+# Fuera del bloque, como `// base:`: dentro, get_field leería su en= como el del par.
+ANTES = "    // antes: "
 
 
 @dataclass
@@ -73,6 +105,7 @@ class Bloque:
     en: str | None
     es: str | None
     contexto: str | None = None  # la línea `// context:` del extractor, si la hay
+    antes: str | None = None  # la línea `// antes:` de extraer --diferencia, si la hay
 
 
 def bloques(texto):
@@ -82,21 +115,23 @@ def bloques(texto):
     que es exactamente "    {" y cierra con la siguiente "    }".
     """
     lineas = texto.split("\n")
-    res, file, inicio, contexto = [], "?", None, None
+    res, file, inicio, contexto, antes = [], "?", None, None, None
     for i, linea in enumerate(lineas):
         if inicio is None:
             m = FILE_RE.match(linea)
             c = CONTEXT_RE.match(linea)
             if m:
-                file, contexto = m.group(1).strip(), None
+                file, contexto, antes = m.group(1).strip(), None, None
             elif c:
                 contexto = c.group(1).strip()
+            elif linea.startswith(ANTES):
+                antes = linea
             elif linea == "    {":
                 inicio = i
         elif linea == "    }":
             t = "\n".join(lineas[inicio:i + 1])
-            res.append(Bloque(file, inicio, i, t, get_field(t, "en"), get_field(t, "es"), contexto))
-            inicio, contexto = None, None
+            res.append(Bloque(file, inicio, i, t, get_field(t, "en"), get_field(t, "es"), contexto, antes))
+            inicio, contexto, antes = None, None, None
     return res
 
 
@@ -306,7 +341,10 @@ def glosario_base():
 
 def terminos():
     base = leer_glosario(GLOSARIO_BASE)
-    vistos, res = set(), []
+    # Los ya traducidos (de la versión anterior del mod) se quedan: siguen
+    # sirviendo en la cabecera de cada lote.
+    res = [t for t in leer_glosario(GLOSARIO_LEGENDS) if t.es] if GLOSARIO_LEGENDS.exists() else []
+    vistos = {t.en for t in res}
     for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")):
         # Los títulos de pantalla de los eventos son prosa, no terminología.
         if (not b.es and es_termino(b) and grupo(b) == "termino" and b.en not in vistos
@@ -391,6 +429,8 @@ def render_lote(n, etiqueta, lote, glosario, indice):
         pista = pista_base(b.en, indice)
         if pista:
             lineas.append("    // base: en=%s es=%s" % (literal(pista[0]), literal(pista[1])))
+        if b.antes:
+            lineas.append(b.antes)
         lineas.append(b.texto)
     return "\n".join(lineas) + "\n"
 
@@ -422,13 +462,14 @@ def partir():
 # Tokens de pronombre inglés de Legends (z_legends_language.nut): "%their%"
 # es "su" sin token, así que el español puede omitirlos.
 PRONOMBRE_EN_RE = re.compile(
-    r"^%(?:they|them|their|theirs|themselves|person|people|swordsman|noble|sibling|sib|child|offspring)"
-    r"(_\w+)?%$", re.I)
+    r"^%(?:they|them|their|theirs|themselves|person|people|swordsman|noble|sibling|sib|child|offspring"
+    r"|partner|viscount)(_\w+)?%$", re.I)
 # Claves castellanas que el pack añade a PronounTable (neutro = masculino):
 # o/a, él/ella, lo/la, un/una, hombre/mujer, el/la (art), del/de la, al/a la,
-# ese/esa. Sin "%El%": Legends pone la
-# mayúscula byte a byte y no sabe con la "é".
-TOKEN_ES_RE = re.compile(r"^%(?:o|el|lo|Lo|un|Un|hombre|Hombre|art|Art|del|Del|al|Al|ese|Ese)(_\w+)?%$")
+# ese/esa, y para Legends 20 pareja (esposa/esposo) y vizconde/vizcondesa.
+# Sin "%El%": Legends pone la mayúscula byte a byte y no sabe con la "é".
+TOKEN_ES_RE = re.compile(r"^%(?:o|el|lo|Lo|un|Un|hombre|Hombre|art|Art|del|Del|al|Al|ese|Ese"
+                         r"|pareja|Pareja|vizconde|Vizconde)(_\w+)?%$")
 
 
 def token_es_valido(token, en_tokens):
@@ -471,7 +512,9 @@ def forma_flexible(es):
     for palabra in plegar(es).split():
         raiz = re.sub(r"[aeos]{1,2}$", "", palabra) if len(palabra) > 3 else palabra
         partes.append(re.escape(raiz) + r"\w{0,3}")
-    return re.compile(r"\b" + r"\W+".join(partes) + r"\b")
+    # (?<!\w) y (?!\w), no \b: un término que acaba en puntuación («Sigamos.»)
+    # no tiene límite de palabra detrás.
+    return re.compile(r"(?<!\w)" + r"\W+".join(partes) + r"(?!\w)")
 
 
 def plegar(texto):
@@ -618,7 +661,9 @@ def fusionar(n):
             errores.append("%s: no está pendiente en el corpus (¿ya fusionado?)" % o.en[:50])
             continue
         sustituto = nv.linea if isinstance(nv, Ignorado) else nv.texto.replace("\r\n", "\n")
-        cambios.append((destino.inicio, destino.fin, sustituto.split("\n")))
+        # La pista `// antes:` ya ha servido: sale del corpus con el par traducido.
+        inicio = destino.inicio - 1 if lineas[destino.inicio - 1].startswith(ANTES) else destino.inicio
+        cambios.append((inicio, destino.fin, sustituto.split("\n")))
     for inicio, fin, nuevas in sorted(cambios, reverse=True):
         lineas[inicio:fin + 1] = nuevas
     resultado = "\n".join(lineas)
@@ -792,8 +837,349 @@ def unir(textos):
     return "\n".join(lineas[:cierre] + nuevas + lineas[cierre:])
 
 
-def extraer(forzar):
-    if CORPUS_LEGENDS.exists() and not forzar:
+@dataclass
+class Pieza:
+    """Un par del corpus viejo (bloque o marcado `// en = ...`) con los
+    comentarios sueltos que lo preceden, para llevarlo entero a la extracción nueva."""
+    file: str
+    previas: list
+    lineas: list
+    contexto: str | None
+    en: str | None
+    es: str | None
+    marca: bool
+    internos: frozenset  # comentarios dentro del bloque (el código del extractor entre ellos)
+
+
+def piezas(texto):
+    lineas = texto.split("\n")
+    i, fin = lineas.index("local pairs = [") + 1, len(lineas) - 1 - lineas[::-1].index("]")
+    res, file, contexto, sueltos = [], "?", None, []
+    while i < fin:
+        linea = lineas[i]
+        m, c, marca = FILE_RE.match(linea), CONTEXT_RE.match(linea), IGNORADO_RE.match(linea)
+        if m:
+            file, contexto = m.group(1).strip(), None
+        elif c:
+            contexto = c.group(1).strip()
+        elif linea.startswith(ANTES):
+            pass  # se recalcula
+        elif linea == "    {":
+            j = lineas.index("    }", i)
+            t = "\n".join(lineas[i:j + 1])
+            internos = frozenset(x for x in lineas[i + 1:j] if x.startswith("        //"))
+            res.append(Pieza(file, sueltos, lineas[i:j + 1], contexto, get_field(t, "en"), get_field(t, "es"),
+                             False, internos))
+            sueltos, contexto, i = [], None, j
+        elif marca:
+            propias = [linea]
+            # El motivo puede ir en la línea siguiente (`// en base_es`), salvo
+            # que esa línea sea el comentario suelto de un bloque que viene detrás.
+            sig = lineas[i + 1] if i + 1 < fin else ""
+            if (sig.startswith("    // ") and not (FILE_RE.match(sig) or CONTEXT_RE.match(sig)
+                                                    or IGNORADO_RE.match(sig) or sig.startswith(ANTES))
+                    and (i + 2 >= fin or lineas[i + 2] != "    {")):
+                propias.append(sig)
+                i += 1
+            res.append(Pieza(file, sueltos, propias, contexto, get_field("en = " + marca.group(1), "en"), None,
+                             True, frozenset()))
+            sueltos, contexto = [], None
+        elif linea.strip():
+            sueltos.append(linea)
+        i += 1
+    return res
+
+
+def _norma(en):
+    """El texto con cada hueco (pista, captura o %s) reducido a <>."""
+    return HUECO_RE.sub("<>", en)
+
+
+def sobre_corpus(nuevo, viejo, base):
+    """La extracción nueva (ya cribada) con lo traducido del corpus viejo.
+
+    Cada par nuevo toma, por este orden, el par viejo con su mismo `en`, el
+    que trae el mismo código del extractor (una pista ya convertida en patrón)
+    o el patrón cuyo texto solo difiere en los huecos (cambió el código de la
+    pista, no el texto). Lo que queda pendiente y se parece a un par viejo de
+    su fichero o contexto lleva delante `// antes:` con ese par, que sigue
+    justo detrás: a veces es el mismo texto ampliado a mano a un patrón que aún
+    hace falta. Los pares viejos sin pareja se conservan al final de su fichero:
+    Legends 20 genera en ejecución nombres que ya no están como literal.
+    Fuera quedan los que ahora traduce el base, los pendientes y los marcados
+    que la fuente ya no tiene. Devuelve el texto y un Counter con las cuentas.
+    """
+    viejas = piezas(viejo)
+    cuenta = Counter()
+    usadas = set()  # índices de piezas ya repartidas
+    por_en, por_codigo, por_norma = {}, {}, {}
+    for k, p in enumerate(viejas):
+        if p.en is None:
+            continue
+        por_en.setdefault(p.en, k)
+        if not p.marca:
+            for c in p.internos:
+                por_codigo.setdefault(c, []).append(k)
+            por_norma.setdefault(_norma(p.en), []).append(k)
+
+    nuevos = bloques(nuevo)
+    elegida = {}  # inicio del bloque nuevo -> índice de pieza
+    for b in nuevos:
+        k = por_en.get(b.en)
+        if k is not None and k not in usadas:
+            elegida[b.inicio] = k
+            usadas.add(k)
+            cuenta["marcados" if viejas[k].marca else "iguales"] += 1
+
+    def una(candidatas, b):
+        libres = [k for k in candidatas if k not in usadas]
+        mismas = [k for k in libres if _norma(viejas[k].en) == _norma(b.en)]
+        del_file = [k for k in mismas if viejas[k].file == b.file]
+        if len(libres) == 1:
+            return libres[0]
+        return (del_file or mismas or [None])[0]
+
+    for b in nuevos:
+        if b.inicio in elegida:
+            continue
+        codigo = [x for x in b.texto.split("\n")[1:-1] if x.startswith("        //")]
+        k = una(por_codigo.get(codigo[0], []), b) if codigo else None
+        if k is None and _norma(b.en) != b.en:
+            libres = [k for k in por_norma.get(_norma(b.en), []) if k not in usadas]
+            k = next((k for k in libres if viejas[k].file == b.file), libres[0] if len(libres) == 1 else None)
+        if k is not None:
+            elegida[b.inicio] = k
+            usadas.add(k)
+            cuenta["pistas"] += 1
+
+    # Una pista pendiente con el mismo texto que un patrón del corpus ya la
+    # cubre en partida; traducirla repetiría el `en` del patrón.
+    patrones = {}
+    for k, p in enumerate(viejas):
+        if not p.marca and p.es and p.en not in base and _norma(p.en) != p.en:
+            patrones.setdefault(_norma(p.en), k)
+    cubiertas, protegidas = {}, set()
+    for b in nuevos:
+        k = patrones.get(_norma(b.en)) if _norma(b.en) != b.en else None
+        if b.inicio not in elegida and k is not None:
+            cubiertas[b.inicio] = "    // en = %s  // cubierto por el patrón %s" % (literal(b.en), literal(viejas[k].en))
+            protegidas.add(k)
+            cuenta["cubiertos"] += 1
+
+    # Pendientes: ¿retocan un texto viejo largo de su fichero o contexto?
+    antes = {}
+    for b in nuevos:
+        if b.inicio in elegida or b.inicio in cubiertas:
+            continue
+        mejor, r_mejor = None, 0.6
+        if len(b.en) > 20:
+            for k, p in enumerate(viejas):
+                if (k in usadas or k in protegidas or p.marca or not p.es or len(p.en) <= 20
+                        or (p.file != b.file and (p.contexto is None or p.contexto != b.contexto))):
+                    continue
+                sm = difflib.SequenceMatcher(None, b.en, p.en, autojunk=False)
+                if sm.real_quick_ratio() < r_mejor or sm.quick_ratio() < r_mejor:
+                    continue
+                r = sm.ratio()
+                if r > r_mejor:
+                    mejor, r_mejor = k, r
+        if mejor is None:
+            cuenta["nuevos"] += 1
+        else:
+            usadas.add(mejor)
+            antes[b.inicio] = mejor
+            cuenta["cambiados"] += 1
+
+    def entera(p):
+        return p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas
+
+    def conservadas(file):
+        res = []
+        for k, p in enumerate(viejas):
+            if k in usadas or p.file != file:
+                continue
+            usadas.add(k)
+            if p.marca:
+                cuenta["marcados_fuera"] += 1
+            elif p.en in base:
+                cuenta["fuera_por_base"] += 1
+            elif not p.es:
+                cuenta["pendientes_fuera"] += 1
+            else:
+                cuenta["conservados"] += 1
+                res += entera(p)
+        return res
+
+    lineas = nuevo.split("\n")
+    ini, fin = lineas.index("local pairs = [") + 1, len(lineas) - 1 - lineas[::-1].index("]")
+    por_inicio = {b.inicio: b for b in nuevos}
+    salida, file, i = lineas[:ini], None, ini
+    while i < fin:
+        linea = lineas[i]
+        m = FILE_RE.match(linea)
+        if m:
+            if file is not None:
+                salida += conservadas(file)
+            file = m.group(1).strip()
+            salida.append(linea)
+        elif i in por_inicio:
+            b = por_inicio[i]
+            if i in elegida:
+                p = viejas[elegida[i]]
+                salida += p.previas + p.lineas
+            elif i in cubiertas:
+                salida.append(cubiertas[i])
+            elif i in antes:
+                p = viejas[antes[i]]
+                salida += ["%sen=%s es=%s" % (ANTES, literal(p.en), literal(p.es))] + b.texto.split("\n") + entera(p)
+            else:
+                salida += b.texto.split("\n")
+            i = b.fin
+        else:
+            salida.append(linea)
+        i += 1
+    if file is not None:
+        salida += conservadas(file)
+    # Ficheros que la fuente nueva ya no tiene, en el orden del corpus viejo.
+    for f in dict.fromkeys(p.file for k, p in enumerate(viejas) if k not in usadas):
+        resto = conservadas(f)
+        if resto:
+            salida += ["    // FILE: " + f] + resto
+    return "\n".join(salida + lineas[fin:]), cuenta
+
+
+SONDA_DEFS = REPO / "es_pack" / "tools" / "sq_defs_legends.nut"
+DE_CONST_STRINGS = "::Const.Strings."
+
+
+def defs_legends(fuente):
+    """(fichero, constante, nombre, script) de cada def de Legends 20, con los
+    defs reales cargados en sq.exe: los nombres que Legends monta al cargar no
+    están como literal y el extractor no los ve."""
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        sys.exit("nombres necesita un intérprete Squirrel (SQ_BIN)")
+    r = subprocess.run([str(sq), str(SONDA_DEFS)], capture_output=True,
+                       env={**os.environ, "LEGENDS_DIR": str(fuente)})
+    salida = (r.stdout + r.stderr).decode("utf-8", "replace").replace("\r\n", "\n")
+    # sq.exe sale con 0 aunque el script falle: vale solo si llegó al final.
+    if "\nFIN\n" not in "\n" + salida:
+        sys.exit("la sonda de defs no llegó al final:\n" + salida[-3000:])
+    return [tuple(l.split("\t")) for l in salida.split("\n") if l.count("\t") == 3]
+
+
+def por_que_no_se_ve(fuente, script):
+    """None si el nombre del def sale en partida con ese script; si no, el motivo."""
+    propio = next((p for p in (fuente / "mod_legends" / (script + ".nut"), fuente / (script + ".nut"))
+                   if p.exists()), None)
+    if propio is None:
+        # Script del juego base: el nombre del def solo cuenta si un enganche
+        # de Legends llama a onCreate.
+        enganche = fuente / "mod_legends" / "hooks" / (script.removeprefix("scripts/") + ".nut")
+        if enganche.exists() and "onCreate(" in enganche.read_text(encoding="utf-8", errors="replace"):
+            return None
+        return "el nombre lo pone el script del juego base"
+    texto = propio.read_text(encoding="utf-8", errors="replace")
+    if "onCreate(" not in texto:
+        return "el script no toma el nombre del def"
+    if re.search(r"this\.m\.IsHidden\s*=\s*true", texto):
+        return "oculto (m.IsHidden)"
+    if re.search(r"this\.m\.Name\s*=", texto):
+        return "el script pone su propio m.Name"
+    return None
+
+
+def nombres():
+    """Lleva al corpus de Legends los nombres de sus defs que no están en
+    ningún corpus: pendientes los que salen en partida y marcados, con su
+    motivo, los que no. Si solo cambia la grafía de un par traducido («Hold
+    the Line» frente a «Hold the line»), toma su traducción. Devuelve las
+    cuentas; una segunda pasada no añade nada."""
+    defs = defs_legends(FUENTE)
+    vistos, con_es = set(), {}
+    for path in (CORPUS, CORPUS_LEGENDS):
+        texto = path.read_text(encoding="utf-8")
+        for b in bloques(texto):
+            vistos.add(b.en)
+            if b.es:
+                con_es.setdefault(b.en.casefold(), (b.en, b.es))
+        vistos |= {ast.literal_eval(m.group(1)) for m in map(IGNORADO_RE.match, texto.split("\n")) if m}
+
+    por_nombre = {}
+    for fichero, const, nombre, script in defs:
+        if nombre and not nombre.startswith(DE_CONST_STRINGS) and nombre not in vistos:
+            por_nombre.setdefault(nombre, []).append((fichero, const, script))
+    secciones, cuenta = {}, Counter()
+    for nombre, usos in por_nombre.items():
+        motivos = [por_que_no_se_ve(FUENTE, script) for _, _, script in usos]
+        if all(motivos):
+            secciones.setdefault(usos[0][0], []).append("    // en = %s  // %s" % (literal(nombre), motivos[0]))
+            cuenta["marcados"] += 1
+            continue
+        fichero, const, _ = usos[motivos.index(None)]
+        otra = con_es.get(nombre.casefold())
+        # La traducción de otra grafía vale si la inicial coincide: la de
+        # "tailoring" va en minúscula, en medio de una frase.
+        es = otra[1] if otra and otra[0][:1] == nombre[:1] else ""
+        cuenta["con la traducción de otra grafía" if es else "pendientes"] += 1
+        secciones.setdefault(fichero, []).extend([
+            "    // context: %s.%s.Name" % (fichero.removesuffix(".nut"), const),
+            "    {", "        en = %s" % literal(nombre), "        es = %s" % literal(es), "    }"])
+    if not secciones:
+        return {}
+
+    nuevas = []
+    for fichero, lineas in secciones.items():
+        nuevas += ["    // FILE: mod_legends\\!!config\\" + fichero,
+                   "    // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres)."]
+        nuevas += lineas
+    lineas = CORPUS_LEGENDS.read_text(encoding="utf-8").split("\n")
+    fin = len(lineas) - 1 - lineas[::-1].index("]")
+    texto = "\n".join(lineas[:fin] + nuevas + lineas[fin:])
+    dups = duplicados(texto)
+    if dups:
+        sys.exit("%d `en` repetidos; no se escribe nada:\n%s" % (len(dups), "\n".join(dups[:20])))
+    escribir(CORPUS_LEGENDS, texto)
+    return dict(cuenta)
+
+
+def extraer_carpeta(carpeta, fuente):
+    """Pasa el extractor de Rosetta por una carpeta de la fuente y devuelve el corpus.
+
+    La versión va explícita con -v, la etiqueta de fuente.toml. Sin ella, el
+    extractor toma el primer mods_registerMod de los preloads, y en Legends 20
+    es el de mod_hooks (21.1, en !!redirect.nut): una versión de otro mod, y
+    flotante, que al compararla con la «...» de la cabecera de base_es.nut
+    hacía float("...") y paraba la extracción.
+
+    La referencia (-r) es base_es.nut, que sirve para cribar lo que el base ya
+    traduce y no es una versión anterior de este mod. Desde Rosetta 0.6.0, si la
+    referencia declara versión, el extractor reparte la salida por versiones:
+    lo de la fuente bajo ">=20.0.9" y los pares del base que la fuente no tiene
+    bajo "<20.0.9", en grupos aparte detrás del principal. Su regex de versión
+    toma también la «...» de base_es.nut. Por eso se le pasa una copia con la
+    versión vacía, y la salida es un único grupo, como antes de 0.6.0.
+    """
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as tmp_ref:
+        ref = Path(tmp_ref) / CORPUS.name
+        ref.write_bytes(REF_VERSION_RE.sub(r'\1""', CORPUS.read_bytes().decode("utf-8"), count=1).encode("utf-8"))
+        copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
+        salida = subprocess.run(
+            [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(ref),
+             "-v", fuente["etiqueta"]],
+            cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
+    sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
+    if salida.returncode:
+        sys.exit("el extractor terminó con código %d" % salida.returncode)
+    return salida.stdout.decode("utf-8").replace("\r\n", "\n")
+
+
+def extraer(forzar, diferencia=False):
+    if diferencia and not CORPUS_LEGENDS.exists():
+        sys.exit("--diferencia necesita el corpus traducido en %s" % CORPUS_LEGENDS)
+    if CORPUS_LEGENDS.exists() and not forzar and not diferencia:
         hechos = [b for b in bloques(CORPUS_LEGENDS.read_text(encoding="utf-8")) if b.es]
         if hechos:
             sys.exit("%s ya tiene %d pares traducidos; re-extraer los perdería (--forzar para hacerlo igualmente)"
@@ -816,17 +1202,7 @@ def extraer(forzar):
 
     # Se extrae desde dentro de la copia con "." para que los // FILE: queden
     # relativos (scripts\...), como en base_es.nut, y no con la ruta local.
-    textos = []
-    for carpeta in carpetas:
-        with tempfile.TemporaryDirectory() as tmp:
-            copia_extraible(carpeta, Path(tmp), [r for r in fuente["rutas"] if (carpeta / r).exists()])
-            salida = subprocess.run(
-                [sys.executable, str(ROSETTA_PY), ".", "-les", "--context", "-r", str(CORPUS)],
-                cwd=tmp, capture_output=True, env={**os.environ, "PYTHONUTF8": "1"})
-        sys.stderr.write(salida.stderr.decode("utf-8", "replace"))
-        if salida.returncode:
-            sys.exit("el extractor terminó con código %d" % salida.returncode)
-        textos.append(salida.stdout.decode("utf-8").replace("\r\n", "\n"))
+    textos = [extraer_carpeta(carpeta, fuente) for carpeta in carpetas]
     texto = unir(textos)
     del_principal = {b.en for b in bloques(textos[0])}
     for i, t in enumerate(textos[1:], start=2):
@@ -849,6 +1225,19 @@ def extraer(forzar):
         de_legends = {b.en: b.es for b in bloques(CORPUS_LEGENDS_FIJO.read_text(encoding="utf-8")) if b.es}
         texto, n = rellenar(texto, de_legends)
         print("prerrellenados con el corpus de Legends: %d" % n)
+    if diferencia:
+        viejo = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+        texto, cuenta = sobre_corpus(texto, viejo, ens_base())
+        # El corpus conserva su cabecera (la guarda de versión de Rosetta es
+        # del pack, no del extractor), con la versión de la fuente nueva.
+        marca = "local pairs = [\n"
+        cabecera = VERSION_CORPUS_RE.sub(r"\g<1>%s\g<2>" % fuente["etiqueta"], viejo[:viejo.index(marca)], count=1)
+        texto = cabecera + texto[texto.index(marca):]
+        dups = duplicados(texto)
+        if dups:
+            print("\n".join(dups[:20]))
+            sys.exit("%d `en` repetidos al llevar el corpus viejo; no se escribe nada" % len(dups))
+        print("sobre el corpus viejo: %s" % ", ".join("%s %d" % kv for kv in sorted(cuenta.items())))
     resto = bloques(texto)
     escribir(CORPUS_LEGENDS, texto)
     print("pares totales: %d" % total)
@@ -857,13 +1246,360 @@ def extraer(forzar):
     print("ya con es: %d" % sum(1 for b in resto if b.es))
 
 
+# --- Lotes para voluntarios: traducir/<mod>/NNNN.nut ---
+#
+# Un voluntario los edita desde la web de GitHub: sin .orig, se validan contra
+# el corpus de su mod, y la CI (comprobar) le dice en castellano qué falla.
+
+TRADUCIR = REPO / "traducir"
+GUIA = "https://github.com/backmind/battle-brothers-es/blob/main/CONTRIBUTING.md#traducir-un-lote"
+PARECIDA = "    // parecida: "
+RECORTE = 120  # caracteres de cada lado de una parecida
+LARGO = 300  # desde aquí, la semejanza se mide por palabras
+PALABRA_RE = re.compile(r"[a-z][a-z']{2,}")
+
+
+def corpus_de(mod):
+    return REPO / "es_pack" / "corpus" / ("mod_%s_es.nut" % mod)
+
+
+def glosario_de(mod):
+    rutas = (REPO / "es_pack" / mod / ("glosario_%s.tsv" % mod), REPO / "es_pack" / mod / "glosario_base.tsv")
+    return [t for r in rutas if r.is_file() for t in leer_glosario(r)]
+
+
+def recorta(s):
+    """La parecida que cabe en una línea; la imagen de un evento no dice nada."""
+    s = re.sub(r"^\[img\][^\[]*\[/img\]", "", s)
+    return s if len(s) <= RECORTE else s[:RECORTE - 1].rstrip() + "…"
+
+
+class Memoria:
+    """Memoria de traducción: los pares ya traducidos más parecidos a un `en`.
+
+    La medida es la de la pista `// antes:` de sobre_corpus (SequenceMatcher,
+    umbral 0,6). Para no compararlo todo con todo, primero se preseleccionan
+    los pares que comparten más palabras raras con el texto.
+    """
+
+    def __init__(self, pares, umbral=0.6, maximo=3, comunes=1500):
+        self.pares = [p for p in dict.fromkeys(pares) if p[0] and p[1]]
+        self.umbral, self.maximo = umbral, maximo
+        indice = {}
+        for i, (en, _) in enumerate(self.pares):
+            for w in set(PALABRA_RE.findall(en.lower())):
+                indice.setdefault(w, []).append(i)
+        n = len(self.pares) or 1
+        # Las palabras de casi todos los pares (the, your) no distinguen nada.
+        self.indice = {w: ids for w, ids in indice.items() if len(ids) <= comunes}
+        self.peso = {w: math.log(n / len(ids)) + 1 for w, ids in self.indice.items()}
+
+    def parecidas(self, en, candidatos=40):
+        puntos = Counter()
+        for w in set(PALABRA_RE.findall(en.lower())):
+            for i in self.indice.get(w, ()):
+                puntos[i] += self.peso[w]
+        res = []
+        for i, _ in puntos.most_common(candidatos):
+            otro, es = self.pares[i]
+            if otro == en:
+                continue
+            # Letra a letra, un evento largo contra otro tarda segundos; por
+            # palabras, milésimas, y el parecido que mide es el mismo.
+            a, b = (en.split(), otro.split()) if max(len(en), len(otro)) > LARGO else (en, otro)
+            sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+            if sm.real_quick_ratio() < self.umbral or sm.quick_ratio() < self.umbral:
+                continue
+            r = sm.ratio()
+            if r >= self.umbral:
+                res.append((r, otro, es))
+        sal, vistos = [], set()
+        for _, otro, es in sorted(res, key=lambda x: -x[0]):
+            if es not in vistos:
+                vistos.add(es)
+                sal.append((otro, es))
+        return sal[:self.maximo]
+
+
+def se_puede_rellenar(b):
+    """¿Basta con rellenar el `es`? Las pistas del extractor (<expr>) y los %s de
+    format() piden convertir el par en patrón, y eso no es tarea de un voluntario."""
+    es = re.sub(r"<(\w+):\w+>", r"<\1>", b.en)
+    return not problemas_formales(b.en, es, b.texto.replace('        es = ""', "        es = " + literal(es), 1))
+
+
+def render_publicado(n, etiqueta, lote, glosario, indice, memoria):
+    """El lote para un voluntario: el de render_lote con otra cabecera y, delante
+    de cada par, sus parecidas ya traducidas."""
+    texto = render_lote(n, etiqueta, lote, glosario, indice)
+    lineas = texto.split("\n")
+    i = lineas.index("// GLOSARIO:")
+    cabecera = ["// LOTE %04d" % n, "// %s %s" % (NOMBRE_MOD, etiqueta),
+                '// Rellena cada es = "" con la traducción del en que tiene encima; puedes dejar pares vacíos.',
+                "// No cambies el en ni los tokens: %name%, [color=...][/color], <...> y {a | b} van como en el inglés.",
+                "// Guía: " + GUIA]
+    lineas = cabecera + lineas[i:]
+    por_inicio = {b.inicio: b for b in bloques("\n".join(lineas))}
+    salida = []
+    for k, linea in enumerate(lineas):
+        if k in por_inicio:
+            delante = []
+            if salida and salida[-1].startswith(ANTES):
+                delante.append(salida.pop())
+            for en, es in memoria.parecidas(por_inicio[k].en):
+                salida.append("%s%s = %s" % (PARECIDA, literal(recorta(en)), literal(recorta(es))))
+            salida += delante
+        salida.append(linea)
+    return "\n".join(salida)
+
+
+def ens_de(rutas):
+    return {b.en for r in rutas for b in bloques(r.read_bytes().decode("utf-8").replace("\r\n", "\n"))}
+
+
+def partir_publicar(tamano=60):
+    """Reparte en traducir/<mod>/ los pendientes que un voluntario puede
+    rellenar y que no están ya publicados ni en un lote interno en curso."""
+    carpeta = TRADUCIR / LEGENDS.name
+    etiqueta = tomllib.loads(FUENTE_TOML.read_text(encoding="utf-8"))["etiqueta"]
+    glosario = leer_glosario(GLOSARIO_LEGENDS) if GLOSARIO_LEGENDS.is_file() else []
+    glosario += leer_glosario(GLOSARIO_BASE) if GLOSARIO_BASE.is_file() else []
+    base = [(get_field(b, "en"), get_field(b, "es")) for b in load_blocks(CORPUS)]
+    indice = indice_base((en, es) for en, es in base if en and es)
+    texto = CORPUS_LEGENDS.read_bytes().decode("utf-8")
+    publicados = sorted(carpeta.glob("[0-9][0-9][0-9][0-9].nut")) if carpeta.exists() else []
+    internos = sorted(LOTES.glob("*.orig.nut")) if LOTES.exists() else []
+    ocupados = ens_de(publicados + internos)
+    pendientes, sin_patron = [], 0
+    for b in bloques(texto):
+        if b.es or b.en in ocupados:
+            continue
+        if se_puede_rellenar(b):
+            pendientes.append(b)
+        else:
+            sin_patron += 1
+    print("pendientes que necesitan patrón (para los lotes internos): %d" % sin_patron)
+    if not pendientes:
+        print("nada nuevo que publicar en %s" % carpeta)
+        return
+    memoria = Memoria(base + [(b.en, b.es) for b in bloques(texto)])
+    lotes_ = partir_en_lotes(pendientes, max_entradas=tamano, max_palabras=tamano * 40)
+    primero = max((int(p.stem) for p in publicados), default=0) + 1
+    carpeta.mkdir(parents=True, exist_ok=True)
+    for n, lote in enumerate(lotes_, start=primero):
+        escribir(carpeta / ("%04d.nut" % n), render_publicado(n, etiqueta, lote, glosario, indice, memoria))
+    print("lotes publicados: %d (%04d a %04d), %d pares" % (len(lotes_), primero, primero + len(lotes_) - 1,
+                                                            len(pendientes)))
+
+
+# Los motivos de problemas_formales y campos_estrictos, para alguien no técnico.
+def explica(motivo):
+    m = re.match(r"(faltan|sobran) tokens (\[.*\])$", motivo)
+    if m:
+        tokens = ast.literal_eval(m.group(2))
+        if m.group(1) == "faltan":
+            return ["falta %s: cópialo igual que en el inglés" % t for t in tokens]
+        return ["sobra %s: no está en el inglés; quítalo o escríbelo igual que en el inglés" % t for t in tokens]
+    fijos = [
+        ("[img]", "las imágenes [img]...[/img] tienen que quedar exactamente como en el inglés"),
+        ("[color]", "los colores [color=...] y [/color] tienen que ser los mismos y estar en el mismo número que en el inglés"),
+        ("enlaces", "en los enlaces [texto|Clave], la parte de la derecha de la barra se copia igual que en el inglés"),
+        ("variantes", "las variantes {a | b} tienen que tener las mismas llaves y barras que en el inglés"),
+        ("barra de variante", "pon un espacio a cada lado de cada barra | de las variantes"),
+        ("captura o pista", "revisa los huecos <...>: en el es van como <nombre>, sin el «:str» o «:int» del inglés"),
+        ("línea no permitida", 'esta línea no vale dentro del par: deja solo en = "..." y es = "...", y escribe las comillas del texto como \\"'),
+        ("repetido", "hay una línea en o es repetida: deja solo una de cada"),
+        ("falta `en` o `es`", "falta la línea en o la línea es: no las borres"),
+        ("el único `mode`", 'la línea mode solo puede ser mode = "pattern", y no se añade ni se quita'),
+    ]
+    return [next((texto for clave, texto in fijos if motivo.startswith(clave)), motivo)]
+
+
+def muestra(ruta):
+    try:
+        return ruta.resolve().relative_to(TRADUCIR.resolve().parent).as_posix()
+    except ValueError:
+        return ruta.as_posix()
+
+
+@dataclass
+class Referencia:
+    """Contra qué se valida un lote de un mod: se carga una vez por mod, no por lote."""
+    corpus: dict | None  # en -> Bloque del corpus del mod; None si el mod no tiene corpus
+    base: set
+    glosario: list
+
+
+def referencia(mod, base):
+    ruta = corpus_de(mod)
+    if not ruta.is_file():
+        return Referencia(None, base, [])
+    return Referencia({b.en: b for b in bloques(ruta.read_bytes().decode("utf-8"))}, base, glosario_de(mod))
+
+
+def referencias():
+    """Referencia de cada mod, cargada la primera vez que se pide; el base, una sola vez."""
+    base, cache = [], {}
+
+    def de(mod):
+        if mod not in cache:
+            if not base:
+                base.append(ens_base())
+            cache[mod] = referencia(mod, base[0])
+        return cache[mod]
+    return de
+
+
+def comprobar_lote(ruta, mod, sin_fusionar=False, ref=None):
+    """(errores, avisos) de un lote publicado, como «fichero:línea: mensaje»."""
+    errores, avisos = [], []
+    ref = ref or referencia(mod, ens_base())
+    if ref.corpus is None:
+        return ["%s:1: la carpeta %s no es la de ningún mod con corpus" % (muestra(ruta), mod)], []
+    texto = ruta.read_bytes().decode("utf-8").replace("\r\n", "\n")
+    lineas = texto.split("\n")
+    del_corpus, base, glosario = ref.corpus, ref.base, ref.glosario
+    donde = lambda i: "%s:%d: " % (muestra(ruta), i + 1)
+    for i, linea in enumerate(lineas):
+        if IGNORADO_RE.match(linea):
+            errores.append(donde(i) + "este par se ha vuelto comentario: deja el bloque { en ... es ... } como estaba")
+    for b in bloques(texto):
+        sub = b.texto.split("\n")
+        i = b.inicio + next((k for k, x in enumerate(sub) if x.startswith("        es")), 0)
+        campos, motivo = campos_estrictos(b.texto)
+        if motivo:
+            errores += [donde(i) + x for x in explica(motivo)]
+            continue
+        en, es = campos["en"], campos["es"]
+        c = del_corpus.get(en)
+        if c is None:
+            errores.append(donde(i) + "no cambies la línea en: cópiala tal cual estaba en el lote")
+            continue
+        if ("mode" in campos) != ("mode" in (campos_estrictos(c.texto)[0] or {})):
+            errores.append(donde(i) + 'no añadas ni quites la línea mode = "pattern": déjala como estaba')
+            continue
+        if not es or c.es == es:
+            continue
+        if c.es:
+            errores.append(donde(i) + "este texto ya está traducido en el corpus como %s: deja el es vacío" % literal(c.es))
+            continue
+        if sin_fusionar:
+            errores.append(donde(i) + "esta traducción aún no está en el corpus: falta `lotes.py fusionar --publicados`")
+        if en in base:
+            errores.append(donde(i) + "este texto ya lo traduce el juego base: deja el es vacío")
+        limpio = "    {\n%s        en = %s\n        es = %s\n    }" % (
+            '        mode = "pattern"\n' if "mode" in campos else "", literal(en), literal(es))
+        errores += [donde(i) + x for p in problemas_formales(en, es, limpio) for x in explica(p)]
+        for t in terminos_en(en, glosario):
+            if t.es and not forma_flexible(t.es).search(plegar(es)):
+                avisos.append(donde(i) + "aviso: el glosario traduce «%s» como «%s»; úsalo si encaja aquí" % (t.en, t.es))
+    return errores, avisos
+
+
+def lotes_publicados(rutas=None):
+    """(ruta, mod) de cada lote; el mod es el nombre de su carpeta."""
+    rutas = [Path(r) for r in rutas] if rutas else sorted(TRADUCIR.glob("*/[0-9][0-9][0-9][0-9].nut"))
+    return [(r, r.resolve().parent.name) for r in rutas]
+
+
+def comprobar(rutas=None, sin_fusionar=False):
+    """Revisa los lotes publicados sin escribir nada; 0 si todos valen."""
+    n_err = n_av = 0
+    todos = lotes_publicados(rutas)
+    de = referencias()
+    for ruta, mod in todos:
+        errores, avisos = comprobar_lote(ruta, mod, sin_fusionar, de(mod))
+        for x in errores + avisos:
+            print(x)
+        n_err, n_av = n_err + len(errores), n_av + len(avisos)
+    print("lotes comprobados: %d; errores: %d; avisos: %d" % (len(todos), n_err, n_av))
+    return 1 if n_err else 0
+
+
+def trozos_lote(texto):
+    """Cabecera del lote y, por par, su `// FILE:`, sus líneas de delante
+    (context, base, parecida, antes) y el bloque."""
+    lineas = texto.split("\n")
+    primero = next((i for i, x in enumerate(lineas) if FILE_RE.match(x)), len(lineas))
+    trozos, desde = [], primero
+    for b in bloques(texto):
+        trozos.append((b.file, [x for x in lineas[desde:b.inicio] if not FILE_RE.match(x)], b))
+        desde = b.fin + 1
+    return lineas[:primero], trozos
+
+
+def rehacer_lote(cabecera, trozos):
+    salida, file = list(cabecera), None
+    for f, delante, b in trozos:
+        if f != file:
+            salida.append("    // FILE: " + f)
+            file = f
+        salida += delante + b.texto.split("\n")
+    return "\n".join(salida) + "\n"
+
+
+def fusionar_publicados():
+    """Lleva al corpus los pares rellenos de traducir/ y los quita del lote;
+    también salen los vacíos que el corpus ya no tiene pendientes. Un lote que
+    no pasa comprobar no se toca. Borra el lote que se queda sin pares."""
+    fallidos, base = 0, ens_base()
+    for ruta, mod in lotes_publicados():
+        # El corpus se relee en cada lote: el anterior puede haberlo cambiado.
+        errores, _ = comprobar_lote(ruta, mod, ref=referencia(mod, base))
+        if errores:
+            print("\n".join(errores))
+            print("%s: no se fusiona hasta corregirlo" % muestra(ruta))
+            fallidos += 1
+            continue
+        corpus = corpus_de(mod)
+        ctexto = corpus.read_bytes().decode("utf-8")
+        clineas = ctexto.split("\n")
+        pendientes = {b.en: b for b in bloques(ctexto) if not b.es}
+        cabecera, trozos = trozos_lote(ruta.read_bytes().decode("utf-8").replace("\r\n", "\n"))
+        quedan, cambios = [], []
+        for t in trozos:
+            b = t[2]
+            destino = pendientes.get(b.en)
+            if destino is None:
+                continue  # ya traducido en el corpus, con este es o por otra vía
+            if not b.es:
+                quedan.append(t)
+                continue
+            i = destino.inicio + next(k for k, x in enumerate(destino.texto.split("\n")) if x == '        es = ""')
+            cambios.append((i, "        es = " + literal(b.es), destino.inicio - 1 if clineas[destino.inicio - 1].startswith(ANTES) else None))
+        for i, linea, antes in sorted(cambios, reverse=True):
+            clineas[i] = linea
+            if antes is not None:
+                del clineas[antes]
+        if cambios:
+            escribir(corpus, "\n".join(clineas))
+        if quedan:
+            escribir(ruta, rehacer_lote(cabecera, quedan))
+        else:
+            ruta.unlink()
+        print("%s: %d al corpus, %d pendientes en el lote%s" % (muestra(ruta), len(cambios), len(quedan),
+                                                               "" if quedan else " (borrado)"))
+    return 1 if fallidos else 0
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ["--mod"] and len(argv) > 1:
         usar_mod(argv[1])
         argv = argv[2:]
-    if argv[:1] == ["extraer"]:
-        extraer(forzar="--forzar" in argv)
+    if argv[:1] == ["partir"] and "--publicar" in argv:
+        tamano = int(argv[argv.index("--tamano") + 1]) if "--tamano" in argv else 60
+        partir_publicar(tamano)
+    elif argv[:1] == ["comprobar"]:
+        sys.exit(comprobar([a for a in argv[1:] if a != "--sin-fusionar"], "--sin-fusionar" in argv))
+    elif argv[:2] == ["fusionar", "--publicados"]:
+        sys.exit(fusionar_publicados())
+    elif argv[:1] == ["extraer"]:
+        extraer(forzar="--forzar" in argv, diferencia="--diferencia" in argv)
+    elif argv[:1] == ["nombres"]:
+        cuenta = nombres()
+        print("nombres de los defs: %s" % (", ".join("%s %d" % kv for kv in sorted(cuenta.items()))
+                                           or "nada que añadir"))
     elif argv[:1] == ["partir"]:
         partir()
     elif argv[:1] == ["fusionar"] and len(argv) == 2:

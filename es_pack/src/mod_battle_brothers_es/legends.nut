@@ -12,6 +12,20 @@ local envuelveSq = function (_o, _nombre, _fabrica) {
     if (_nombre in _o && typeof _o[_nombre] == "function") _o[_nombre] = _fabrica(_o[_nombre]);
 }
 
+// Un ::mods_hookBaseClass recibe la tabla de cada clase hija; se sube por la
+// herencia hasta el nivel cuya m tiene ID, que es donde viven los métodos que
+// se envuelven. Hay clases que no declaran m: Legends 20 tiene hijas de skill
+// que solo definen create (legend_demon_hound_aura_source_effect,
+// legend_rss_radiance_effect). Leer o.m en ellas lanzaba un error y el juego no
+// cargaba ese script de Legends. Devuelve null si no encuentra el nivel.
+local nivelConId = function (_o) {
+    while (!("m" in _o) || !("ID" in _o.m)) {
+        if (!("SuperName" in _o) || !(_o.SuperName in _o)) return null;
+        _o = _o[_o.SuperName];
+    }
+    return _o;
+}
+
 // Tokens castellanos de género (es_pack/legends/BRIEF.md). Por cada clave de
 // Pronouns, extendVarsWithPronouns rellena %clave% y %clave_<personaje>% con
 // la columna de PronounTable que toca al género (neutro, hombre, mujer; aquí el
@@ -27,9 +41,14 @@ foreach (clave, formas in {
     del = ["del", "del", "de la"]
     al = ["al", "al", "a la"]
     ese = ["ese", "ese", "esa"]
+    // Legends 20: %partner% es la pareja del personaje (el hombre tiene esposa)
+    // y %viscount%, el título. En Legends 19 sobran, pero no estorban.
+    pareja = ["pareja", "esposa", "esposo"]
+    vizconde = ["vizconde", "vizconde", "vizcondesa"]
 }) L.PronounTable[clave] <- formas;
 L.Pronouns.extend(["o", "el", "lo", "Lo", "un", "Un", "hombre", "Hombre",
-                   "art", "Art", "del", "Del", "al", "Al", "ese", "Ese"]);
+                   "art", "Art", "del", "Del", "al", "Al", "ese", "Ese",
+                   "pareja", "Pareja", "vizconde", "Vizconde"]);
 
 // Títulos tras el nombre («el Valiente»): el corpus los traduce en masculino y
 // aquí pasan a femenino si el personaje es mujer, con la tabla que build_dist
@@ -73,6 +92,12 @@ local tooltip = ::Legends.tooltip, GRUPO = "[color=#0b0084]From the ";
 // confunde con el verde de las cifras favorables. Legends fija su paleta en
 // una tabla local al cargar, así que se antepone aquí a sus variables.
 local PERK = "#00594a";
+// Va con translate, no con _: translate es la del preload, que deja tal cual
+// los textos de Hechos y recuerda lo ya traducido. Legends 20 pasa además por
+// aquí cada línea de tooltip ya traducida (patchTooltip, en
+// hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
+// también el envoltorio de Rosetta a ::buildTextFromTemplate, que
+// ::Legends.tooltip llama, así que saltarla aquí no la evita.
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -82,7 +107,7 @@ local PERK = "#00594a";
     if (typeof _text != "string") return tooltip.acall(args);
     local i = _text.find(GRUPO);
     if (i == null) {
-        args[1] = ::Rosetta._(_text);
+        args[1] = ::Rosetta.translate(_text);
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
@@ -189,13 +214,23 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
             if (k in r && typeof r[k] == "string" && r[k] != "") r[k] = ::Rosetta._(r[k]);
         return r;
     })
+    // Legends 20 suma las profesiones: su árbol (professionTree, copias de
+    // ProfessionDefObjects que el diálogo de desbloqueo pinta con Name y
+    // Tooltip) y las velocidades de cada tienda del campamento (CampWorkSpeeds,
+    // con el Name de ::Legends.Professions.Exp.Stations). convertProfessionsToUIData
+    // y convertProfessionToUIData no se tocan: el JS no pinta lo que devuelven.
+    local copia = function (_p, _campos) {
+        local c = clone _p;
+        foreach (k in _campos) if (k in c && typeof c[k] == "string") c[k] = ::Rosetta._(c[k]);
+        return c;
+    }
     local arbol = function (r) {
         if ("perkTree" in r && typeof r.perkTree == "array")
-            r.perkTree = r.perkTree.map(@(fila) fila.map(function (p) {
-                local c = clone p;
-                if ("Name" in c && typeof c.Name == "string") c.Name = ::Rosetta._(c.Name);
-                return c;
-            }));
+            r.perkTree = r.perkTree.map(@(fila) fila.map(@(p) copia(p, ["Name"])));
+        if ("professionTree" in r && typeof r.professionTree == "array")
+            r.professionTree = r.professionTree.map(@(fila) fila.map(@(p) copia(p, ["Name", "Tooltip"])));
+        if ("CampWorkSpeeds" in r && typeof r.CampWorkSpeeds == "array")
+            foreach (s in r.CampWorkSpeeds) if ("Name" in s && typeof s.Name == "string") s.Name = ::Rosetta._(s.Name);
         return r;
     }
     envuelveSq(o, "convertEntityToUIData", @(ficha) function (_entity, _activeEntity) { return arbol(ficha.call(this, _entity, _activeEntity)); })
@@ -209,7 +244,8 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
 // "Payment" en inglés. Este enganche va por fuera de los dos: funde ese bloque
 // en el de "Pago" y hace lo que Legends no pudo.
 ::mods_hookBaseClass("contracts/contract", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
+    o = nivelConId(o);
+    if (o == null) return;
     envuelveSq(o, "getUIBulletpoints", @(getUIBulletpoints) function (_objectives = true, _payment = true) {
         local ret = getUIBulletpoints.call(this, _objectives, _payment);
         if (!_payment) return ret;
@@ -248,7 +284,10 @@ local traducirTooltip = function (orig) {
     }
 }
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function (o) {
-    foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData"]) envuelveSq(o, f, traducirTooltip);
+    // onQueryUIProfessionTooltipData es de Legends 20 y Rosetta no la conoce:
+    // el título es el Name inglés de la profesión.
+    foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData", "onQueryUIProfessionTooltipData"])
+        envuelveSq(o, f, traducirTooltip);
     // En las habilidades, solo la rama de Legends para cambiar de objeto de la
     // bolsa («Switch to ...»); las demás ya llegan traducidas.
     envuelveSq(o, "onQuerySkillTooltipData", @(skill) function (_entityId, _skillId) {
@@ -343,10 +382,21 @@ mod.hook("scripts/entity/world/world_entity", function (q) {
     }
 })
 local CAMP = "scripts/ui/screens/world/modules/camp_screen/camp_";
-foreach (m in ["commander", "crafting", "enchanter", "healer", "repair", "workshop"])
+foreach (m in ["commander", "enchanter", "healer", "kitchen", "repair", "workshop"])
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryLoad = @(__original) function () { return tituloES(__original()); }
     })
+// El JS de fabricación de Legends 20 (camp_screen_crafting_dialog_module.js,
+// loadFromData) enseña sus filtros solo si el título es "Crafting". El título
+// va traducido, y el inglés viaja aparte en TitleEn: legends_es.js se lo da al
+// original y pinta después el castellano.
+mod.hook(CAMP + "crafting_dialog_module", function (q) {
+    q.queryLoad = @(__original) function () {
+        local t = __original();
+        if (typeof t == "table" && "Title" in t && typeof t.Title == "string") t.TitleEn <- t.Title;
+        return tituloES(t);
+    }
+})
 foreach (m in ["barber", "painter"])
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryRosterInformation = @(__original) function () { return tituloES(__original()); }
@@ -365,19 +415,27 @@ mod.hook("scripts/entity/world/camp/buildings/healer_building", function (q) {
     }
 })
 
-// Jimmy's Tooltips, que viene en el zip de Legends, crea sus ajustes de MSU sin
-// nombre visible, y MSU muestra el id ("ItemDurability"). Se les pone nombre
-// sin tocar el id, que es lo que guarda la configuración. La cola va tras la
-// suya; si el mod falta o cambia sus ids, no se toca nada.
-if ("ModJimmysTooltips" in getroottable() && "Mod" in ::ModJimmysTooltips) try {
-    local ajustes = ::ModJimmysTooltips.Mod.ModSettings;
-    local pagina = ajustes.getPage("page_one");
-    pagina.Name = "Ficha táctica de Jimmy";
-    pagina.get("title").Name = "Puedes elegir qué se ve en la ficha táctica";
-    foreach (id, nombre in {DefaultTooltip = "Ficha por defecto", ProgressBarValues = "Valores en las barras",
-            Items = "Objetos", ItemDurability = "Durabilidad de objetos", Skills = "Habilidades", Stats = "Atributos"})
-        ajustes.getSetting(id).Name = nombre;
-} catch (e) {}
+// Jimmy's Tooltips crea sus ajustes de MSU sin nombre visible, y MSU muestra el
+// id ("ItemDurability"). Se les pone nombre sin tocar el id, que es lo que
+// guarda la configuración. En Legends 20 va integrado (::Legends.JimmysTooltips)
+// y sus ajustes son de Legends, en la página «Tooltips / UI», que ya trae
+// título con par; en la 19 era el mod suelto ::ModJimmysTooltips, con su página
+// «page_one». Si faltan o cambian los ids, no se toca nada.
+local nombresJimmy = {DefaultTooltip = "Ficha por defecto", ProgressBarValues = "Valores en las barras",
+    Items = "Objetos", ItemDurability = "Durabilidad de objetos", Skills = "Habilidades", Stats = "Atributos"};
+if ("JimmysTooltips" in ::Legends) {
+    try {
+        foreach (id, nombre in nombresJimmy) ::Legends.Mod.ModSettings.getSetting(id).Name = nombre;
+    } catch (e) {}
+} else if ("ModJimmysTooltips" in getroottable() && "Mod" in ::ModJimmysTooltips) {
+    try {
+        local ajustes = ::ModJimmysTooltips.Mod.ModSettings;
+        local pagina = ajustes.getPage("page_one");
+        pagina.Name = "Ficha táctica de Jimmy";
+        pagina.get("title").Name = "Puedes elegir qué se ve en la ficha táctica";
+        foreach (id, nombre in nombresJimmy) ajustes.getSetting(id).Name = nombre;
+    } catch (e) {}
+}
 
 // Legends une las listas con arrayToText («A, B and C»), y una captura del corpus
 // recibe la lista entera con su «and». Aquí se traduce cada elemento y la
@@ -399,8 +457,14 @@ L.Language.arrayToText = function (_arr, _finalSeparator = "and", _highlight = f
 // («A, B, or C»). El corpus solo tiene reglas de 2 y 3 grupos, y con la lista
 // de rasgos son hasta 13; se rehace la línea con arrayToText y los nombres de
 // grupo propios. Con un solo grupo siguen valiendo las reglas del corpus.
+// Legends 20 quitó la ventaja (y el campamento de caza, más abajo): con la 20,
+// engancharlas deja en el log de Modern Hooks «The BB class ... was never
+// proceessed for hooks». Solo se enganchan con la 19. MH guarda la versión
+// como ModVersion si es semver ("20.0.9"); si no lo fuera, se trata como la 20.
+local legends19 = false;
+try { legends19 = ::Hooks.getMod("mod_legends").getVersion() < ::Hooks.SQClass.ModVersion("20.0.0"); } catch (e) {}
 local ADAPTATIVO = "Activating this Perk will randomly grant one of the following Perk Groups:\n[color=#0b0084]";
-mod.hookTree("scripts/skills/perks/perk_legend_adaptive", function (q) {
+if (legends19) mod.hookTree("scripts/skills/perks/perk_legend_adaptive", function (q) {
     q.getUnactivatedPerkTooltipHints = @(__original) function (_actor = null) {
         local ret = __original(_actor);
         foreach (h in ret) {
@@ -449,9 +513,12 @@ local trHTML = function (_s) {
     }
     return ret;
 }
-mod.hook("scripts/entity/world/camp/buildings/hunter_building", function (q) {
-    q.getInfo = @(__original) function () { return __original().map(trHTML); }
-})
+// Legends 20 quitó el campamento de caza y pasó sus líneas (bioma, nivel de
+// caza, presas) al edificio de recolección.
+foreach (edificio in (legends19 ? ["hunter_building", "gatherer_building"] : ["gatherer_building"]))
+    mod.hook("scripts/entity/world/camp/buildings/" + edificio, function (q) {
+        q.getInfo = @(__original) function () { return __original().map(trHTML); }
+    })
 // Legends reescribe entera queryRosterInformation de la sala de entrenamiento
 // (mods_hookExactClass, con Title y SubTitle en inglés), y el barbero y el
 // taxidermista ponen su SubTitle en inglés tras el original. Un
@@ -677,14 +744,22 @@ foreach (clase in ["scripts/items/legend_armor/legend_armor_upgrade", "scripts/i
 // con la inicial ya coloreada aparte, así que ningún par la casa. Aquí se
 // cambian las cabeceras (sin los dos puntos sueltos de dos de ellas) y se
 // rehace la lista con cada nombre traducido. actor.nut busca la función en la
-// tabla en cada llamada, así que basta con sustituirla.
-if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmysTooltips) {
+// tabla en cada llamada, así que basta con sustituirla. En Legends 20 la tabla
+// es ::Legends.JimmysTooltips (helper/jimmys_tooltips.nut) y trae además los
+// efectos de estado, las inmunidades (la misma lista con la inicial en color)
+// y «Item(s) on the ground»; en la 19 era ::ModJimmysTooltips.
+local jimmy = "JimmysTooltips" in ::Legends ? ::Legends.JimmysTooltips
+    : "ModJimmysTooltips" in getroottable() ? ::ModJimmysTooltips : null;
+if (jimmy != null && "modTacticalTooltip" in jimmy) {
     local CABECERAS = {
         "Status perks": "Ventajas de estado", "Usable perks": "Ventajas utilizables", "Perks": "Ventajas",
         "Equipped Items:": "Objetos equipados", "Bags": "Bolsas", "Accessory": "Accesorio", "Ammo": "Munición",
         "Item on ground": "Objeto en el suelo", "Items on ground": "Objetos en el suelo",
+        "Item on the ground": "Objeto en el suelo", "Items on the ground": "Objetos en el suelo",
+        "Status effects": "Efectos de estado", "Immunities": "Inmunidades",
         "Chance to loot equipment:": "Probabilidad de saquear el equipo"
     };
+    local LISTAS = {["ui/icons/perks.png"] = true, ["ui/icons/immunity.png"] = true};
     local INI = "[color=%negative%]", FIN = "[/color]";
     // La inicial en color, como la pone Legends; si es una vocal con tilde, sus dos bytes.
     local inicial = @(s) (s[0] & 0xFF) >= 0xC0 ? 2 : 1;
@@ -697,8 +772,8 @@ if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmys
         }
         return nombres.len() ? ::std.Str.join(", ", nombres) : _text;
     }
-    local original = ::ModJimmysTooltips.modTacticalTooltip;
-    ::ModJimmysTooltips.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
+    local original = jimmy.modTacticalTooltip;
+    jimmy.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
         local ret = original(_tooltip, _targetedWithSkill, _entity);
         foreach (fila in ret) {
             // Los efectos de cada herida van en children, donde translateTooltip no entra.
@@ -710,7 +785,7 @@ if ("ModJimmysTooltips" in getroottable() && "modTacticalTooltip" in ::ModJimmys
             if (::std.Str.startswith(t, "[u][size=14]") && ::std.Str.endswith(t, "[/size][/u]")) {
                 local titulo = t.slice(12, -11);
                 if (titulo in CABECERAS) fila.text = "[u][size=14]" + CABECERAS[titulo] + "[/size][/u]";
-            } else if ("icon" in fila && fila.icon == "ui/icons/perks.png" && t.find(INI) == 0) {
+            } else if ("icon" in fila && fila.icon in LISTAS && t.find(INI) == 0) {
                 fila.text = ventajas(t);
             } else if (t.find(" Ammo: ") != null || ::std.Str.endswith(t, " Ammo: infinite")) {
                 fila.text = ::std.Str.replace(::std.Str.replace(t, " Ammo: infinite", " Munición: infinita"), " Ammo: ", " Munición: ");
@@ -749,8 +824,8 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
 // compuestos (UpdateText en evaluate) y los cubren los pares y patrones del
 // corpus; el método devuelve clones, así que se puede escribir en ellos.
 ::mods_hookBaseClass("retinue/follower", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
-    if (!("getRequirementsForUI" in o)) return;
+    o = nivelConId(o);
+    if (o == null || !("getRequirementsForUI" in o)) return;
     envuelveSq(o, "getRequirementsForUI", @(getReq) function () {
         local ret = getReq.call(this);
         foreach (r in ret) if ("Text" in r) r.Text = ::Rosetta._(r.Text);
@@ -776,8 +851,8 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
 // probabilidad de golpe como "<color>N%</color> <descripción>" y usa la
 // descripción inglesa de clave: se traduce la descripción después.
 ::mods_hookBaseClass("skills/skill", function (o) {
-    while (!("ID" in o.m)) o = o[o.SuperName];
-    if (!("modGetHitFactors" in o)) return;
+    o = nivelConId(o);
+    if (o == null || !("modGetHitFactors" in o)) return;
     envuelveSq(o, "modGetHitFactors", @(f) function (_ret, _targetTile) {
         local ret = f.call(this, _ret, _targetTile);
         foreach (fila in ret) {

@@ -591,17 +591,17 @@ local pairs = [
     // context: asset_manager.o.setCampaignSettings.mot
     {
         en = "\"Deeper than Blood, Harder than Steel\""
-        es = "\"Más hondo que la sangre, más duro que el acero\""
+        es = "«Más hondo que la sangre, más duro que el acero»"
     }
     // context: asset_manager.o.setCampaignSettings.mot
     {
         en = "\"One Will, Many Origins\""
-        es = "\"Una voluntad, muchos orígenes\""
+        es = "«Una voluntad, muchos orígenes»"
     }
     // context: asset_manager.o.setCampaignSettings.mot
     {
         en = "\"Many Roots, One Tree\""
-        es = "\"Muchas raíces, un solo árbol\""
+        es = "«Muchas raíces, un solo árbol»"
     }
     // context: asset_manager.o.setCampaignSettings.f.setDescription()
     {
@@ -889,7 +889,7 @@ local pairs = [
     // context: xxmob_beast.onInit.bh.m.Name
     {
         en = "Lore"
-        es = "Saber"
+        es = "Rugido"
     }
     // en = "Bite"
     // en base_es
@@ -1571,10 +1571,7 @@ local pairs = [
     // en = "Executioner"
     // en base_es
     // context: fantasy_monster_encounter_12_event.create.m.Screens.push().start.back_type
-    {
-        en = "Vigilante"
-        es = "Justiciero"
-    }
+    // en = "Vigilante"  // se queda igual: es también el «es» de Vigilant y Watchful, y un par volvería a traducirlo
     // context: fantasy_monster_encounter_12_event.create.m.Screens.push().start.back_type
     {
         en = "Daydreamer"
@@ -1915,7 +1912,7 @@ local pairs = [
     // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_01.png[/img]Visit 'Grand Bazaar', which is open day and night, to browse a variety of items. You can also entrust the repair of equipment damaged in battle. At 'Magic Shop', you can diversely customize your appearance using mysterious tools. If you want a dangerous and challenging way to earn money by risking your life, head to 'Adventurer's Guild' without hesitation. Now, it is time to explore the town in earnest."
-        es = "[img]gfx/ui/events/event_01.png[/img]Visita el 'Gran Bazar', abierto día y noche, para curiosear entre una gran variedad de artículos. También puedes encargar allí la reparación del equipo dañado en combate. En la 'Tienda de magia' puedes personalizar tu aspecto de mil formas con instrumentos misteriosos. Si buscas una forma peligrosa y desafiante de ganar dinero arriesgando la vida, dirígete sin dudar al 'Gremio de Aventureros'. Ahora es momento de explorar el pueblo en serio."
+        es = "[img]gfx/ui/events/event_01.png[/img]Visita el «Gran Bazar», abierto día y noche, para curiosear entre una gran variedad de artículos. También puedes encargar allí la reparación del equipo dañado en combate. En la «Tienda de magia» puedes personalizar tu aspecto de mil formas con instrumentos misteriosos. Si buscas una forma peligrosa y desafiante de ganar dinero arriesgando la vida, dirígete sin dudar al «Gremio de Aventureros». Ahora es momento de explorar el pueblo en serio."
     }
     // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.Text
     {
@@ -3376,7 +3373,7 @@ local pairs = [
     // context: xxzzarena_event.create.m.Screens.push().Text
     {
         en = "Purchasing Divine Crystals costs 5000 Crowns. The drop rates are as follows:\n\n50% chance to get 1–100\n50% chance to get 1\n\nAlso you can use Divine Crystals to purchase special items."
-        es = "Comprar cristales divinos cuesta 5000 coronas. Las probabilidades son las siguientes:\n\n50% de probabilidad de obtener 1–100\n50% de probabilidad de obtener 1\n\nAdemás, puedes usar cristales divinos para comprar objetos especiales."
+        es = "Comprar cristales divinos cuesta 5000 coronas. Las probabilidades son las siguientes:\n\n50% de probabilidad de obtener de 1 a 100\n50% de probabilidad de obtener 1\n\nAdemás, puedes usar cristales divinos para comprar objetos especiales."
     }
     // context: xxzzarena_event.create.m.Screens.push().Options.Text
     {
@@ -4427,7 +4424,7 @@ local pairs = [
     // context: xxreputation.create.m.Description
     {
         en = "When your reputation was 'Dreaded' : All stats +15 in night battles \n\nWhen your reputation was 'Saintly' : All stats +7 in day battles"
-        es = "Si tu reputación es 'Temido': +15 a todos los atributos en batallas nocturnas\n\nSi tu reputación es 'Santo': +7 a todos los atributos en batallas diurnas"
+        es = "Si tu reputación es «Temido»: +15 a todos los atributos en batallas nocturnas\n\nSi tu reputación es «Santo»: +7 a todos los atributos en batallas diurnas"
     }
     // FILE: scripts\items\misc\xxsbook.nut
     // context: xxsbook.create.m.Name
@@ -4541,7 +4538,7 @@ local pairs = [
     // context: xxtransmog_armor.getDescription
     {
         en = "[color=#1e8a1e]Special abilities maintained for:[/color] Davkul, Emperor, Ijirok, and Lindwurm Armor"
-        es = "[color=#1e8a1e]Se conservan las habilidades especiales de:[/color] las armaduras de Davkul, del Emperador, de Ijirok y de Lindwurm"
+        es = "[color=#1e8a1e]Se conservan las habilidades especiales de:[/color] las armaduras de Davkul, del emperador, de Ijirok y de Lindwurm"
     }
     // FILE: scripts\items\misc\xxtransmog_helmet.nut
     // context: xxtransmog_helmet.m.StoredName
@@ -4567,7 +4564,7 @@ local pairs = [
     // context: xxtransmog_helmet.getDescription
     {
         en = "[color=#1e8a1e]Special abilities maintained for:[/color] Fangshire, Davakul, Emperor, Ijirok, and Lindwurm Helmet"
-        es = "[color=#1e8a1e]Se conservan las habilidades especiales de:[/color] El Colmillo y los cascos de Davkul, del Emperador, de Ijirok y de Lindwurm"
+        es = "[color=#1e8a1e]Se conservan las habilidades especiales de:[/color] El Colmillo y los cascos de Davkul, del emperador, de Ijirok y de Lindwurm"
     }
     // FILE: scripts\items\misc\xxuscroll.nut
     // context: xxuscroll.create.m.Name
@@ -5045,7 +5042,7 @@ local pairs = [
     // context: uq_xxshuriken.getTooltip.ret.push().text
     {
         en = "When the left hand is empty: When hitting, inflicts an 'Overwhelming' debuff on the target."
-        es = "Con la mano izquierda vacía: al acertar, inflige al objetivo el efecto negativo 'Abrumado'."
+        es = "Con la mano izquierda vacía: al acertar, inflige al objetivo el efecto negativo «Abrumado»."
     }
     // FILE: scripts\items\weapons\named\xx_mob_fakeweapon15.nut
     // context: xx_mob_fakeweapon15.create.m.Name
@@ -6405,7 +6402,7 @@ local pairs = [
     // context: sb_frenzy_skill.getTooltip.ret.push().text
     {
         en = "[color=#8f1e1e]Target ally[/color] : -50% to all stats. The morale status becomes 'Breaking'."
-        es = "[color=#8f1e1e]Aliado objetivo[/color]: -50% a todos los atributos. Su estado de moral pasa a ser 'Viniéndose abajo'."
+        es = "[color=#8f1e1e]Aliado objetivo[/color]: -50% a todos los atributos. Su estado de moral pasa a ser «Viniéndose abajo»."
     }
     // context: sb_frenzy_skill.getTooltip.ret.push().text
     {
@@ -6635,7 +6632,7 @@ local pairs = [
     // context: sb_lute_skill.getTooltip.ret.push().text
     {
         en = "Nearby allies within 3 tiles: -10 fatigue. (50% increased effectiveness if the caster is a 'Minstrel')"
-        es = "Aliados a 3 casillas o menos: -10 de fatiga. (Un 50% más de eficacia si el lanzador es 'Juglar')"
+        es = "Aliados a 3 casillas o menos: -10 de fatiga. (Un 50% más de eficacia si el lanzador es «Juglar»)"
     }
     // FILE: scripts\skills\actives\sb_manaforce_skill.nut
     // context: sb_manaforce_skill.create.m.Name
@@ -7570,7 +7567,7 @@ local pairs = [
     // context: sbp_hunting_skill.create.m.Description
     {
         en = "Weapons priced at 900 crowns or below: +10 Melee and Ranged Skills. 50% chance to gain +10–200% Random Damage Bonus at the start of each turn."
-        es = "Con armas de 900 coronas o menos: +10 de Habilidad cuerpo a cuerpo y a distancia. 50% de probabilidad de ganar una bonificación de daño aleatoria de +10–200% al empezar cada turno."
+        es = "Con armas de 900 coronas o menos: +10 de Habilidad cuerpo a cuerpo y a distancia. 50% de probabilidad de ganar una bonificación de daño aleatoria de entre +10% y +200% al empezar cada turno."
     }
     // FILE: scripts\skills\actives\sbp_kensei_skill.nut
     // context: sbp_kensei_skill.create.m.Name
@@ -7592,7 +7589,7 @@ local pairs = [
     // context: sbp_laststand_skill.create.m.Description
     {
         en = "+70% damage increase when current morale status is 'Wavering' or 'Breaking'"
-        es = "+70% de daño cuando el estado de moral actual es 'Vacilante' o 'Viniéndose abajo'"
+        es = "+70% de daño cuando el estado de moral actual es «Vacilante» o «Viniéndose abajo»"
     }
     // FILE: scripts\skills\actives\sbp_lifestealer_skill.nut
     // context: sbp_lifestealer_skill.create.m.Name
@@ -7640,7 +7637,7 @@ local pairs = [
     // context: sbp_maso_skill.getTooltip.ret.push().text
     {
         en = "When your background is 'Flagellant': +5 Melee and Ranged skill"
-        es = "Cuando tu trasfondo es 'Flagelante': +5 de Habilidad cuerpo a cuerpo y a distancia"
+        es = "Cuando tu trasfondo es «Flagelante»: +5 de Habilidad cuerpo a cuerpo y a distancia"
     }
     // FILE: scripts\skills\actives\sbp_oddball_skill.nut
     // context: sbp_oddball_skill.create.m.Name
@@ -7770,7 +7767,7 @@ local pairs = [
     // context: sbp_spear_skill.create.m.Description
     {
         en = "+15 Melee Skill and Defense when the you have the 'Spear Wall' or 'Riposte' buff"
-        es = "+15 de Habilidad cuerpo a cuerpo y Defensa mientras tengas el efecto 'Muro de lanzas' o 'Contraataque'"
+        es = "+15 de Habilidad cuerpo a cuerpo y Defensa mientras tengas el efecto «Muro de lanzas» o «Contraataque»"
     }
     // FILE: scripts\skills\actives\sbp_veteran_skill.nut
     // context: sbp_veteran_skill.create.m.Name
@@ -8543,12 +8540,12 @@ local pairs = [
     // context: xxitem_reputation_skill.getDescription
     {
         en = "When your reputation was 'Dreaded' : All stats +15 in night battles"
-        es = "Si tu reputación era 'Temido': todos los atributos +15 en batallas nocturnas"
+        es = "Si tu reputación era «Temido»: todos los atributos +15 en batallas nocturnas"
     }
     // context: xxitem_reputation_skill.getDescription
     {
         en = "When your reputation was 'Saintly' : All stats +7 in day battles"
-        es = "Si tu reputación era 'Santo': todos los atributos +7 en batallas diurnas"
+        es = "Si tu reputación era «Santo»: todos los atributos +7 en batallas diurnas"
     }
     // FILE: scripts\skills\actives\xxitem_rifleaa_skill.nut
     // context: xxitem_rifleaa_skill.create.m.Name

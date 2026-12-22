@@ -9,14 +9,14 @@ if (!("Rosetta" in getroottable())) return;
 local def = {
     ID = "mod_battle_brothers_es"
     Name = "Battle Brothers en Español"
-    Version = "5.1.1"
+    Version = "5.2.0"
     // Contra qué build del juego se verificó y qué parte de sus textos cubre,
     // medida con es_pack/tools/measure_coverage.py. Los tests exigen que
     // coincidan con build_dist.py.
     GameVersion = "1.5.2.3"
     Cobertura = "100 %"
     // Lo mismo para la traducción de Legends, que viaja en el pack.
-    LegendsVersion = "19.4.22"
+    LegendsVersion = "20.0.9"
     CoberturaLegends = "99 %"
     // Y la de Stronghold.
     StrongholdVersion = "2.18.1"
@@ -31,6 +31,8 @@ mod.require("mod_rosetta >= 0.5.0");
 // MSU exige semver puro en la etiqueta: 1.2.3, nunca v1.2.3.
 mod.queue(">mod_msu", function () {
     if (!::Hooks.hasMod("mod_msu")) return;
+    // Los avisos de la ventana de MSU (los de mods incompatibles de Legends 20).
+    ::include("mod_battle_brothers_es/msu_avisos");
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/msu_es.js");
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/portada_es.js");
     local msu = ::MSU.Class.Mod(def.ID, def.Version, def.Name);

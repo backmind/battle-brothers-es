@@ -1,0 +1,140 @@
+// Comprueba con node que legends_es.js traduce lo que los JS reales de Legends
+// escriben en inglés después de dibujar la pantalla (en cada actualización, con
+// .html() o con un texto que llega de Squirrel), y que no estropea lo que
+// Legends decide por un texto.
+//
+// Carga los ficheros de Legends del zip (como el juego, antes que el pack: el
+// pack registra su JS con registerLateJS) y después legends_es.js, en un
+// contexto con el jQuery mínimo de js_mini_jquery.js. Llama a los métodos
+// reales de Legends sobre un objeto con los miembros que usan.
+//
+// Uso (lo lanza test_build_dist.py): node js_probe_legends_ui.js <carpeta ui de Legends> <legends_es.js>
+// Al final imprime "FALLOS: <n>".
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { $, dialogo, comprobador } = require('./js_mini_jquery.js');
+
+const [dirUi, legendsEs] = process.argv.slice(2);
+const { comprueba, fallos } = comprobador();
+
+// --- Contexto con los JS de Legends y después legends_es.js ---------------
+const contexto = {
+	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
+	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
+	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } },
+	// La pantalla del menú, que Legends no trae en JS: setLMOTD guarda lo que recibe.
+	MainMenuScreen: function () {}
+};
+contexto.MainMenuScreen.prototype.setMOTD = function (_d) { this.motd = _d; };
+contexto.MainMenuScreen.prototype.setLMOTD = function (_d) { this.lmotd = _d; };
+contexto.window = contexto;
+vm.createContext(contexto);
+const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { filename: _f });
+[
+	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
+	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
+	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
+	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
+	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
+].forEach((f) => carga(path.join(dirUi, f)));
+carga(legendsEs);
+const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
+
+// --- Casos ------------------------------------------------------------------
+console.log('=== fabricación: los filtros salen con el título traducido ===');
+{
+	// Squirrel (legends.nut) manda el título traducido y el inglés en TitleEn.
+	const filtros = { a: $('<div class="display-none"/>'), b: $('<div class="display-none"/>') };
+	const m = nuevo('CampScreenCraftingDialogModule', { mDialogContainer: dialogo(), mCraftingFilters: filtros });
+	m.loadFromData({ Title: 'Fabricación', TitleEn: 'Crafting', SubTitle: 'Fabricación' });
+	comprueba('filtros visibles', filtros.a.hasClass('display-block') && !filtros.a.hasClass('display-none'), true);
+	comprueba('título en castellano', m.mDialogContainer.findDialogTitle().html(), 'Fabricación');
+	// Otro título (la misma clase sirve a otras tiendas): sin filtros.
+	m.loadFromData({ Title: 'Otra tienda', TitleEn: 'Other' });
+	comprueba('otra tienda: filtros ocultos', filtros.a.hasClass('display-none'), true);
+	comprueba('otra tienda: título', m.mDialogContainer.findDialogTitle().html(), 'Otra tienda');
+}
+
+console.log('=== barra del mapa: el día ===');
+{
+	const m = nuevo('WorldScreenTopbarDayTimeModule', { mDayTimeText: $('<div/>'), mDayTimeImage: $('<div/>') });
+	m.onTimeInformation(null, { day: 12, time: 'Mediodía', degree: 90 });
+	comprueba('día y hora', m.mDayTimeText.html(), 'Día 12<br/>Mediodía');
+}
+
+console.log('=== ficha: pestañas del panel derecho ===');
+{
+	const puntos = { ventajas: 0, profesiones: 0 };
+	const pestana = (_t) => $('<div class="l-button"/>').createTabTextButton(_t);
+	const m = nuevo('CharacterScreenRightPanelHeaderModule', {
+		mSwitchToInventoryButton: pestana('Stash'),
+		mSwitchToPerksButton: pestana('Perks'),
+		mSwitchToProfessionsButton: pestana('Professions'),
+		mDataSource: { getBrotherPerkPoints: () => puntos.ventajas, getBrotherProfessionPoints: () => puntos.profesiones }
+	});
+	const texto = (_b) => m[_b].findButtonText().html();
+	comprueba('al crearla: alijo', texto('mSwitchToInventoryButton'), 'Alijo');
+	comprueba('al crearla: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones');
+	m.updateButtonsByBrother({});
+	comprueba('sin puntos: ventajas', texto('mSwitchToPerksButton'), 'Ventajas');
+	comprueba('sin puntos: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones');
+	puntos.ventajas = 2; puntos.profesiones = 1;
+	m.updateButtonsByBrother({});
+	comprueba('con puntos: ventajas', texto('mSwitchToPerksButton'), 'Ventajas (<span class="font-bold font-color-positive-value">2</span>)');
+	comprueba('con puntos: profesiones', texto('mSwitchToProfessionsButton'), 'Profesiones (<span class="font-bold font-color-positive-value">1</span>)');
+	const modo = contexto.CharacterScreenDatasourceIdentifier.InventoryMode;
+	m.updateButtonsByInventoryMode(modo.Stash);
+	comprueba('modo alijo', texto('mSwitchToInventoryButton'), 'Alijo');
+	m.updateButtonsByInventoryMode(modo.Ground);
+	comprueba('modo suelo (combate)', texto('mSwitchToInventoryButton'), 'Suelo');
+}
+
+console.log('=== campaña nueva: cabeceras de la lista de orígenes ===');
+{
+	const m = nuevo('NewCampaignMenuModule', {});
+	const fila = $('<div class="row"/>');
+	[0, 3, 4, 98, 99, 5].forEach((g) => m.addScenarioHeader(g, fila, ['Submod Origins']));
+	const titulos = fila.children().nodos.map((n) => n.interior);
+	comprueba('dificultad', titulos[0], 'Dificultad: <img src="coui://gfx/ui/images/difficulty_easy.png"/>');
+	comprueba('con avatar', titulos[1], 'Con avatar');
+	comprueba('especiales', titulos[2], 'Especiales');
+	comprueba('a medida', titulos[3], 'A medida');
+	comprueba('aleatorios', titulos[4], 'Aleatorios');
+	comprueba('la de un submod no se toca', titulos[5], 'Submod Origins');
+}
+
+console.log('=== campamento: configuración de la recolección ===');
+{
+	const pulsados = [];
+	const m = nuevo('CampScreenCommanderDialogModule', {
+		notifyBackendPopupDialogIsVisible: () => {},
+		notifyBackendPopupButtonPressed: (_id, _f) => pulsados.push(_id + ' ' + _f)
+	});
+	m.showGathererPopupDialog({ Buttons: ['Foraging', 'Mining'], States: { Foraging: true, Mining: false } });
+	const ventana = m.mPopupDialog;
+	const botones = ventana.find('.button');
+	comprueba('título', ventana.find('.title').html(), 'Configuración');
+	comprueba('forrajeo activado', botones.eq(0).find('.label').text(), 'Forrajeo: sí');
+	comprueba('minería desactivada', botones.eq(1).find('.label').text(), 'Minería: no');
+	botones.eq(1).click();
+	comprueba('tras pulsar: minería activada', botones.eq(1).find('.label').text(), 'Minería: sí');
+	comprueba('tras pulsar: el ID sigue en inglés', botones.eq(1).data('ID'), 'Mining');
+	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
+	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
+	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
+}
+
+console.log('=== menú: aviso de DLC que faltan ===');
+{
+	// El texto que monta mod_legends/hooks/ui/screens/menu/main_menu_screen.nut
+	// en la 20 (sin DLC) y en la 19.
+	const m = new contexto.MainMenuScreen();
+	m.setLMOTD("You are missing critical files!\nLegends extensively uses features and assets from all official DLCs. We would not be able to offer this mod's experience without all the awesome work from Overhype.\nMissing 'Beasts and Exploration' DLC\nMissing 'Warriors of the North' DLC\nMissing 'Blazing Deserts' DLC");
+	comprueba('Legends 20', m.lmotd, "¡Te faltan archivos esenciales!\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.\nFalta el DLC 'Beasts and Exploration'\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
+	m.setLMOTD("You are missing critical files!\nMissing 'Warriors of the North' DLC'\nMissing 'Blazing Deserts' DLC'");
+	comprueba('Legends 19', m.lmotd, "¡Te faltan archivos esenciales!\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
+}
+
+console.log('FALLOS: ' + fallos());

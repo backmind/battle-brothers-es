@@ -76,7 +76,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Using the 'Wait' command will no longer give you a penalty to Initiative in the next round."
-        es = "Usar la orden 'Esperar' ya no te penaliza la Iniciativa en la ronda siguiente."
+        es = "Usar la orden «Esperar» ya no te penaliza la Iniciativa en la ronda siguiente."
     }
     // en = "Rotation"
     // en base_es
@@ -426,7 +426,7 @@ local pairs = [
         // "The \'Knock Back\' skill gains [color=" + ::Const.UI.Color.PositiveValue + "]+15%[/color] chance to hit."
         mode = "pattern"
         en = "The 'Knock Back' skill gains [color=<c1:str>]+15%[/color] chance to hit."
-        es = "La habilidad 'Golpe de escudo' gana un [color=<c1>]+15%[/color] de probabilidad de acertar."
+        es = "La habilidad «Golpe de escudo» gana un [color=<c1>]+15%[/color] de probabilidad de acertar."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -463,7 +463,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Playing the 'Manhunters' origin, your indebted get the perk point refunded at the seventh character level."
-        es = "Con el origen 'Cazahombres', tus endeudados recuperan el punto de ventaja al séptimo nivel del personaje."
+        es = "Con el origen «Cazahombres», tus endeudados recuperan el punto de ventaja al séptimo nivel del personaje."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -601,14 +601,14 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "With every attack, hit or miss, against an opponent that acts after you in the current round, inflict the 'Overwhelmed' status."
-        es = "Con cada ataque, acierte o falle, contra un oponente que actúe después de ti en la ronda actual, le infliges el estado 'Abrumado'."
+        es = "Con cada ataque, acierte o falle, contra un oponente que actúe después de ti en la ronda actual, le infliges el estado «Abrumado»."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         // "The \'Overwhelmed\' effect lowers both Melee Skill and Ranged Skill by [color=" + ::Const.UI.Color.NegativeValue + "]10%[/color] for one turn.",
         mode = "pattern"
         en = "The 'Overwhelmed' effect lowers both Melee Skill and Ranged Skill by [color=<c1:str>]10%[/color] for one turn."
-        es = "El efecto 'Abrumado' reduce la Habilidad cuerpo a cuerpo y la Habilidad a distancia un [color=<c1>]10%[/color] durante un turno."
+        es = "El efecto «Abrumado» reduce la Habilidad cuerpo a cuerpo y la Habilidad a distancia un [color=<c1>]10%[/color] durante un turno."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {

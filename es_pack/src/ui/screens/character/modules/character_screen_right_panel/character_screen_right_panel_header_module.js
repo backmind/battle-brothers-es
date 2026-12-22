@@ -224,7 +224,7 @@ CharacterScreenRightPanelHeaderModule.prototype.updateButtonsByInventoryMode = f
         case CharacterScreenDatasourceIdentifier.InventoryMode.BattlePreparation:
         case CharacterScreenDatasourceIdentifier.InventoryMode.Stash:
         {
-            this.mSwitchToInventoryButton.findButtonText().html('Inventario');
+            this.mSwitchToInventoryButton.findButtonText().html('Alijo');
         } break;
         case CharacterScreenDatasourceIdentifier.InventoryMode.Ground:
         {

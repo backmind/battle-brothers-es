@@ -247,7 +247,7 @@ The General	El General	contrato	scripts\contracts\contracts\find_artifact_contra
 The Last Battle	La última batalla	contrato	scripts\contracts\contracts\tutorial_contract.nut	
 The Lion	El León	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
 The Rook	La Torre	contrato	scripts\contracts\contracts\find_artifact_contract.nut	
-The Untoward	La Gran Calamidad	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
+The Untoward	Los Desventurados	contrato	scripts\contracts\contracts\barbarian_king_contract.nut	
 The siege has failed.	El asedio ha fracasado.	contrato	scripts\contracts\contracts\siege_fortification_contract.nut	
 They can't be far.	No pueden estar lejos.	contrato	scripts\contracts\contracts\hunting_unholds_contract.nut	
 This isn't our fight.	Esta no es nuestra pelea.	contrato	scripts\contracts\contracts\confront_warlord_contract.nut	
@@ -585,7 +585,7 @@ King	Rey	general	scripts\config\item_names.nut
 Knights	Caballeros	general	scripts\config\strings.nut	
 Knightslayer	Matacaballeros	general	scripts\config\item_names.nut	
 Kraken	Kraken	general	scripts\config\strings.nut	
-Lance	Lanzón	general	scripts\config\item_names.nut	
+Lance	Lanzón	general	scripts\config\item_names.nut	el arma suelta; en los compuestos va «lanza», como en el base: Lanza plateada, Lanza de hoja, Lanza de fuego, Lanza de justa decorativa
 Lindwurm	Lindwurm	general	scripts\config\strings.nut	
 Lindwurms	Lindwurms	general	scripts\config\strings.nut	
 Lone Wolf	Lobo solitario	general	scripts\config\strings.nut	
@@ -1007,7 +1007,7 @@ Bladed Headguard	Casco afilado	objeto	scripts\items\helmets\named\named_metal_no
 Blazing Dome	Yelmo ardiente	objeto	scripts\items\helmets\named\red_and_gold_band_helmet.nut	
 Blazing Mail	Malla ardiente	objeto	scripts\items\armor\named\black_and_gold_armor.nut	
 Bloodgate Brew	Brebaje Puerta de sangre	objeto	scripts\items\misc\anatomist\hyena_potion_item.nut	
-Bloodletter's Reach	Alcance del sangriento	objeto	scripts\items\ammo\legendary\quiver_of_coated_arrows.nut	
+Bloodletter's Reach	Alcance del sangrador	objeto	scripts\items\ammo\legendary\quiver_of_coated_arrows.nut	
 Blotched Gambeson	Gambesón raído	objeto	scripts\items\armor\blotched_gambeson.nut	
 Blue Vial	Vial Azul	objeto	scripts\items\special\spiritual_reward_item.nut	
 Blunt Cleaver	Cuchilla roma	objeto	scripts\items\weapons\barbarians\blunt_cleaver.nut	
@@ -1078,7 +1078,7 @@ Dark Cowl	Capucha oscura	objeto	scripts\items\helmets\dark_cowl.nut
 Dark Rugged Surcoat	Sobrevesta oscura resistente	objeto	scripts\items\armor\ragged_dark_surcoat.nut	
 Dark Thick Tunic	Túnica gruesa oscura	objeto	scripts\items\armor\thick_dark_tunic.nut	
 Dastard's Valor	Valor del Cobarde	objeto	scripts\items\misc\anatomist\ancient_priest_potion_item.nut	
-Deadeye's Draught	Poción de Ojo Muerto	objeto	scripts\items\misc\anatomist\goblin_overseer_potion_item.nut	
+Deadeye's Draught	Poción de Ojo Infalible	objeto	scripts\items\misc\anatomist\goblin_overseer_potion_item.nut	
 Deadman's Drink	Bebida del Hombre Muerto	objeto	scripts\items\misc\anatomist\geist_potion_item.nut	
 Decayed Coat of Plates	Cota de placas deteriorada	objeto	scripts\items\armor\decayed_coat_of_plates.nut	
 Decayed Coat of Scales	Cota de escamas deteriorada	objeto	scripts\items\armor\decayed_coat_of_scales.nut	
@@ -1679,14 +1679,14 @@ Belly Dancer	Bailarín del vientre	trasfondo	scripts\skills\backgrounds\belly_da
 Converted Crusader	Cruzado convertido	trasfondo	scripts\skills\backgrounds\crucified_background.nut	
 Crusader	Cruzado	trasfondo	scripts\skills\backgrounds\crusader_background.nut	
 Disowned Noble	Noble desheredado	trasfondo	scripts\skills\backgrounds\disowned_noble_background.nut	
-Eagle Eye	Ojo de águila	trasfondo	scripts\skills\backgrounds\hunter_background.nut	
+Eagle Eye	Ojo de Águila	trasfondo	scripts\skills\backgrounds\hunter_background.nut	
 Killer on the Run	Asesino en fuga	trasfondo	scripts\skills\backgrounds\killer_on_the_run_background.nut	
 King's Guard	Guardia del rey	trasfondo	scripts\skills\backgrounds\kings_guard_background.nut	
 Lindwurm Slayer	Asesino de lindwurms	trasfondo	scripts\skills\backgrounds\lindwurm_slayer_background.nut	
 Monk turned Flagellant	Monje convertido en Flagelante	trasfondo	scripts\skills\backgrounds\monk_turned_flagellant_background.nut	
 Nomad	Nómada	trasfondo	scripts\skills\backgrounds\nomad_background.nut	
 Oathtaker	Juramentado	trasfondo	scripts\skills\backgrounds\paladin_background.nut	
-One Shot	Un disparo	trasfondo	scripts\skills\backgrounds\hunter_background.nut	
+One Shot	Un Disparo	trasfondo	scripts\skills\backgrounds\hunter_background.nut	
 Orc Slayer	Destructor de orcos	trasfondo	scripts\skills\backgrounds\orc_slayer_background.nut	
 Pacified Flagellant	Flagelante pacificado	trasfondo	scripts\skills\backgrounds\pacified_flagellant_background.nut	
 Regent in Absentia	Regente en ausencia	trasfondo	scripts\skills\backgrounds\regent_in_absentia_background.nut	

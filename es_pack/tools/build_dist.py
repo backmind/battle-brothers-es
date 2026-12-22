@@ -67,7 +67,7 @@ GAME_VERSION = "1.5.2.3"
 # La versión del pack, semver propio. Desde la 4.0.0 continúa la numeración de la
 # traducción anterior en Nexus (3.x); las 1.0.x fueron las dos primeras del repo. La comparten los dos zips
 # y los dos preloads; test_build_dist impide que se separen.
-PACK_VERSION = "5.1.1"
+PACK_VERSION = "5.2.0"
 # Parte de las frases del juego que cubre el corpus, medida contra GAME_VERSION
 # con measure_coverage.py (necesita el juego instalado, así que no la mide la
 # CI). Se actualiza a mano al verificar contra una build nueva.
@@ -94,30 +94,46 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # DUP_VECINO 19 desde la 4.0.1: la reconstruccion con y sin lugar dicen lo mismo a proposito.
 # 22 desde el 24/10: "You gain a/an" y "You lose a/an" repiten el es de su vecina a proposito (quitan el articulo ingles).
 # 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
+# 21 desde el 20/12: Warden pasa a «Guardián» por decisión de Yass y coincide con su
+# vecino Guardian en la lista de nombres de objeto (item_names.nut).
+# 23 desde el 22/12: los sufijos de arma van en minúscula, como los prefijos, y Southern y
+# «of the South» son «del sur», y Desert y «of the Desert», «del desierto».
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
-LINEA_BASE = {"DUP_VECINO": 20, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+# DUP_ES 1 desde el 22/12: «the Oldguard» y «the Old Guard» son el mismo título con dos
+# grafías, y los dos son «la Vieja Guardia».
+LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 # RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
+# Suben el 20/12 con Legends 20, clasificados uno a uno frente al corpus de Legends 19
+# (bb03839). DUP_VECINO se mide sobre base_es.nut y sigue al del base.
+# - TOKENS 735: los 235 nuevos son todos tokens castellanos de género (%o_x%, %art_x%,
+#   %hombre_x%...) que el inglés no lleva; entre ellos, los de la visir.
+# - RECORTE 1010: de los 362 nuevos, 353 son pronombres ingleses de Legends (%they%,
+#   %their%, %person%, %partner%...) que el castellano no necesita, y 9 son sustantivos
+#   con género (%noble%, %offspring%, %swordsman%, %viscount%) que van con los tokens
+#   castellanos. Ninguno es un texto recortado.
+# - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
+#   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_VECINO": 20, "RECORTE": 632, "TILDES": 13, "TOKENS": 477},
+    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1010, "TILDES": 13, "TOKENS": 735},
     # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
     # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
-    "mod_stronghold": {"DUP_VECINO": 20},
+    "mod_stronghold": {"DUP_VECINO": 23},
     # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
     # con su nombre en inglés y en coreano, y las dos dan el mismo es.
-    "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 20},
+    "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 23},
     # Sellswords: revisados al fusionar los 25 lotes: tokens de género castellanos y
     # pronombres ingleses omitidos, cifras coloreadas por su efecto (regla del
     # 29/10), los colores fijos que trae el corpus de Legends y «Llevo un
     # tiempo» (presente, no «llevó»).
-    "mod_sellswords": {"DUP_VECINO": 20, "RECORTE": 45, "TILDES": 1, "TOKENS": 34},
+    "mod_sellswords": {"DUP_VECINO": 23, "RECORTE": 45, "TILDES": 1, "TOKENS": 34},
 }
 # Reforged y sus dependencias: los DUP_VECINO son los del base, que el chequeo
 # cuenta junto a cada corpus.
 for _id in ("mod_modular_vanilla", "mod_stack_based_skills", "mod_nested_tooltips",
             "mod_dynamic_perks", "mod_upd", "mod_reforged"):
-    LINEA_BASE_MODS[_id] = {"DUP_VECINO": 20}
+    LINEA_BASE_MODS[_id] = {"DUP_VECINO": 23}
 
 
 def entrada_zip(arco):

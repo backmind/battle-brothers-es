@@ -23,6 +23,7 @@ local Str = ::std.Str;
 ::probe <- {fallos = 0};
 
 local function esc( _s ) {
+    if (typeof _s != "string") return "" + _s;  // las comprobaciones de sí o no
     return Str.replace(Str.replace(_s, "\n", "\\n"), "\t", "\\t");
 }
 local function comprueba( _titulo, _obtenido, _esperado, _callado = false ) {
@@ -47,6 +48,19 @@ local function esDe( _en ) {
 
 // Lo poco del juego y de los mods que tocan los ficheros que se cargan.
 foreach (k, v in {PositiveEventValue = "#00ff01", NegativeEventValue = "#ff0001"}) ::Const.UI.Color[k] <- v;
+// Legends 20 lee estos colores de sus ajustes de MSU (register/modsettings.nut).
+::Const.UI.Color.getHighlightLightBackgroundValue <- @() "#1e468f";
+::Const.UI.Color.getHighlightDarkBackgroundValue <- @() "#6f91c9";
+::Const.UI.Color.getFadeDarkBackgroundValue <- @() "#808080";
+// Las runas de Legends 20 calculan sus márgenes con ::Math y la ventaja de oficio
+// Conocimiento antiguo (config/runes.nut).
+if (!("Math" in getroottable())) ::Math <- {};
+foreach (k, f in {floor = @(_x) _x.tointeger(), round = @(_x) (_x + 0.5).tointeger(), rand = @(_a, _b) _a})
+    if (!(k in ::Math)) ::Math[k] <- f;
+if (!("World" in getroottable())) ::World <- {Assets = {m = {ProfessionEffect = {LegendAncientKnowledge = 0}}}};
+local function existe( _ruta ) {
+    try { file(_ruta, "r").close(); return true; } catch (e) { return false; }
+}
 ::Const.Items.ItemType <- {Shield = 1, Helmet = 2, Armor = 3, Weapon = 4, MeleeWeapon = 4, RangedWeapon = 4};
 ::Const.Strings.PerkName <- {}.setdelegate({_get = @(_k) _k});
 ::Const.Strings.PerkDescription <- {};
@@ -66,7 +80,10 @@ local engancha = function ( _src, _f ) {
     local antes = enganches[_src];
     enganches[_src] = function ( _q ) { antes(_q); _f(_q); };
 };
-::Hooks.getMod <- @(_id) {hookTree = engancha, hook = engancha};
+// Versión 19: así legends.nut engancha también las clases que la 20 quitó
+// (Adaptativo, el campamento de caza) y sus comprobaciones siguen corriendo.
+// Que con la 20 no se enganchan lo mira sq_probe_legends.nut.
+::Hooks.getMod <- @(_id) {hookTree = engancha, hook = engancha, getVersion = @() ::Hooks.SQClass.ModVersion("19.4.22")};
 ::mods_hookNewObject <- engancha;
 ::mods_hookNewObjectOnce <- engancha;
 ::mods_hookBaseClass <- engancha;
@@ -80,7 +97,18 @@ local function plantilla( _text, _vars ) {
 
 dofile(fuente + "!!config/_color_ui.nut", true);
 dofile(fuente + "!!config/_tooltip_templates.nut", true);
-::ModJimmysTooltips <- {modTacticalTooltip = @(_t, _s, _e) _t};
+// Jimmy's Tooltips va integrado en Legends 20: se carga la tabla real y se
+// sustituye su modTacticalTooltip por uno que devuelve las filas tal cual (el
+// real necesita una partida en curso). ::ModJimmysTooltips, el mod suelto de la
+// 19, no existe. Sus ajustes son de Legends: getSetting da una tabla por id.
+dofile(fuente + "helper/jimmys_tooltips.nut", true);
+comprueba("JT: la tabla de Legends 20 existe", "modTacticalTooltip" in ::Legends.JimmysTooltips, true);
+::Legends.JimmysTooltips.modTacticalTooltip = @(_t, _s, _e) _t;
+local ajustesJimmy = {};
+::Legends.Mod <- {ModSettings = {getSetting = function (_id) {
+    if (!(_id in ajustesJimmy)) ajustesJimmy[_id] <- {Name = _id};
+    return ajustesJimmy[_id];
+}}};
 local original = ::Legends.tooltip;
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
@@ -107,30 +135,52 @@ print("  ventajas en castellano: " + bien + " / " + n + "\n");
 print("  sin par en el corpus: " + sinPar.len() + (sinPar.len() ? " (" + sinPar.reduce(@(a, b) a + ", " + b) + ")" : "") + "\n");
 
 print("=== runas (runes_*.nut) ===\n");
-local runas = [];
-::Legends.Rune <- {};
-::Legends.Runes <- {Target = {Weapon = 0, Helmet = 1, Shield = 2, Armor = 3},
-                    add = function ( _r ) { runas.push(_r); return runas.len() - 1; }};
-foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
 local objeto = {getRuneBonus1 = @() 5, getRuneBonus2 = @() 7, isUpgraded = @() false};
-n = 0; bien = 0;
-foreach (r in runas) {
-    foreach (campo, metodo in {Tooltip = "getTooltip", RuneTooltip = "getRuneTooltip"}) {
-        if (!(metodo in r)) continue;
-        // Las variables que monta la propia runa, capturadas con un tooltip de paso.
-        local capturado = null, enganchado = ::Legends.tooltip;
-        ::Legends.tooltip = function ( _t, _v = [] ) { capturado = clone _v; return ""; };
-        r[metodo](objeto);
-        ::Legends.tooltip = enganchado;
-        n++;
-        local es = esDe(r[campo]);
-        if (es == null) { comprueba("runa " + r.Name + "." + campo + " tiene par", "no", "sí"); continue; }
-        local v = [["perk", PERK]];
-        v.extend(capturado);
-        if (comprueba("runa " + r.Name + "." + campo, r[metodo](objeto), original(es, v), true)) bien++;
+local cuentaRunas = {n = 0, bien = 0};
+// Las variables que monta la propia runa se capturan con un tooltip de paso;
+// el oráculo es el par del texto crudo con esas variables.
+local function compruebaRuna( _nombre, _crudo, _llamada ) {
+    local capturado = [], enganchado = ::Legends.tooltip;
+    ::Legends.tooltip = function ( _t, _v = [] ) { capturado = clone _v; return ""; };
+    _llamada();
+    ::Legends.tooltip = enganchado;
+    cuentaRunas.n++;
+    local es = esDe(_crudo);
+    if (es == null) { comprueba("runa " + _nombre + " tiene par", "no", "sí"); return; }
+    local v = [["perk", PERK]];
+    v.extend(capturado);
+    if (comprueba("runa " + _nombre, _llamada(), original(es, v), true)) cuentaRunas.bien++;
+}
+dofile(fuente + "config/runes.nut", true);
+if ("getRuneTooltip" in ::Legends.Runes) {
+    // Legends 20: las runas son definiciones y sus tooltips los monta ::Legends.Runes.
+    foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
+    foreach (def in ::Legends.Runes.Defs) {
+        // Resiliencia no tiene EffectValues: Legends la retiró («not supposed to drop»).
+        if (!("EffectValues" in def)) continue;
+        local d = def;
+        compruebaRuna(d.Name + ".Tooltip", d.Tooltip, @() ::Legends.Runes.getTooltip(objeto, d));
+        if ("ShortTooltip" in d)
+            compruebaRuna(d.Name + ".ShortTooltip", d.ShortTooltip, @() ::Legends.Runes.getTooltip(objeto, d, true));
+        compruebaRuna(d.Name + ".RuneTooltip", d.RuneTooltip, @() ::Legends.Runes.getRuneTooltip(d, false));
+    }
+} else {
+    // Legends 19: cada runa trae sus getTooltip y getRuneTooltip.
+    local runas = [];
+    ::Legends.Rune <- {};
+    ::Legends.Runes <- {Target = {Weapon = 0, Helmet = 1, Shield = 2, Armor = 3},
+                        add = function ( _r ) { runas.push(_r); return runas.len() - 1; }};
+    foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
+    foreach (r in runas) {
+        local runa = r;
+        foreach (campo, metodo in {Tooltip = "getTooltip", RuneTooltip = "getRuneTooltip"}) {
+            if (!(metodo in runa)) continue;
+            local m = metodo;
+            compruebaRuna(runa.Name + "." + campo, runa[campo], @() runa[m](objeto));
+        }
     }
 }
-print("  runas en castellano: " + bien + " / " + n + "\n");
+print("  runas en castellano: " + cuentaRunas.bien + " / " + cuentaRunas.n + "\n");
 
 print("=== línea de grupos de ventajas (afterHooks/perk_tooltips.nut) ===\n");
 local perks = ["LegendAnchor", "LegendFirstBlood", "LegendBallistics", "LegendBackswing", "LegendDebilitate"];
@@ -164,6 +214,11 @@ local function esperado( _tooltip, _desc ) {
     return _desc + _tooltip.slice(k, i) + "[color=#0b0084]" + cab + "[/color]";
 }
 local crudos = clone ::Const.Strings.PerkDescription;
+// Legends 20: al cargar recorre los trasfondos para ver si alguno revienta
+// (::Legends.Backgrounds.getStats); sin trasfondos no hace nada. Y cambia
+// this.MSU.String.replace por ::String.replace.
+::Legends.Background <- {};
+if (!("String" in getroottable())) ::String <- {replace = ::MSU.String.replace};
 foreach (vuelta in ["primera carga", "vuelta al menú principal"]) {
     dofile(fuente + "afterHooks/perk_tooltips.nut", true);
     foreach (i, c in perks) {
@@ -171,7 +226,9 @@ foreach (vuelta in ["primera carga", "vuelta al menú principal"]) {
         if (tt == "") continue;  // ventaja sin grupo en este árbol de prueba
         comprueba(vuelta + ", " + c + ": una sola línea de grupos", Str.split(GRUPO, tt).len() - 1, 1);
         // translatePerk y el tooltip de la ventaja traducen el Tooltip entero.
-        comprueba(vuelta + ", " + c, ::Rosetta.translate(tt), esperado(tt, original(esDe(crudos[c]), [])));
+        local es = esDe(crudos[c]);
+        if (es == null) { comprueba(vuelta + ", " + c + " tiene par", "no", "sí"); continue; }
+        comprueba(vuelta + ", " + c, ::Rosetta.translate(tt), esperado(tt, original(es, [])));
     }
 }
 
@@ -281,22 +338,24 @@ comprueba("ventaja del libro", ::Rosetta.translate("[leg_img](gfx/ui/perks/clari
 
 print("=== textos montados con colores o format() ===\n");
 ::Const.UI.getColorized = @(_t, _c) "[color=" + _c + "]" + _t + "[/color]";
-{
+::Const.UI.Color.PositiveValue <- "#135213";
+if (!existe(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut"))
+    print("  sin hunter_building.nut: Legends 20 quitó el campamento de caza\n");
+else {
     // La descripción de la Cocina del campamento sale del getDescription real de Legends.
     local f = file(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut", "r");
     local src = "", b = f.readblob(f.len());
     foreach (c in b) src += c.tochar();
     local ini = src.find("local desc"), fin = src.find("return desc;", ini);
-    ::Const.UI.Color.getHighlightLightBackgroundValue <- @() "#1e468f";
-    ::Const.UI.Color.getHighlightDarkBackgroundValue <- @() "#6f91c9";
-    ::Const.UI.Color.PositiveValue <- "#135213";
     ::Const.HuntingLoot <- {ExpertHunterBackgrounds = [0, 1], RequiredBackgrounds = ["Hunter", "Poacher"]};
     local r = ::Rosetta.translate(compilestring(src.slice(ini, fin + "return desc;".len()))());
     comprueba("Cocina del campamento en castellano", r.find("Las partidas de caza") == 0
               && r.find("[color=#1e468f]Destiladores[/color]") != null && r.find(::Rosetta._("Hunter") + " y " + ::Rosetta._("Poacher") + "\n\nTrasfondos de cocina") != null, true);
 }
 foreach (caso in [
-    ["Hackett has received a Voice of Davkul", "Hackett ha recibido " + ::Rosetta.translate("Voice of Davkul")],
+    // skill.getName() ya llega traducido (Rosetta engancha getName de las habilidades):
+    // un <skill:t> sobre el nombre en castellano tumbaría la regla.
+    ["Hackett has received a " + ::Rosetta.translate("Voice of Davkul"), "Hackett ha recibido " + ::Rosetta.translate("Voice of Davkul")],
     ["Hackett and Bors leave your party", "Hackett and Bors abandonan tu grupo"],
     ["You spend [color=#ff0001]12[/color] Tools and Supplies", "Gastas [color=#ff0001]12[/color] Herramientas y suministros"],
     ["[color=#135213]15%[/color] Favoured Enemy (also grants [color=#135213]+15%[/color] max damage)",
@@ -349,19 +408,33 @@ foreach (caso in [
 {
     // El tooltip táctico de Jimmy's Tooltips: cabeceras y lista de ventajas.
     local f = @(_t) "[u][size=14]" + _t + "[/size][/u]";
-    local filas = ::ModJimmysTooltips.modTacticalTooltip([
+    local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 150, type = "text", text = f("Status perks")},
         {id = 300, type = "text", text = f("Perks")},
         {id = 301, type = "text", icon = "ui/icons/perks.png", text = "[color=%negative%]F[/color]earsome, [color=%negative%]R[/color]otation"},
         {id = 400, type = "text", text = f("Equipped Items:")},
         {id = 701, type = "text", text = "Throwing Spear Ammo: infinite"},
-        {id = 700, type = "hint", text = f("Chance to loot equipment:")}], null, null);
+        {id = 700, type = "hint", text = f("Chance to loot equipment:")},
+        // Lo nuevo de Legends 20.
+        {id = 100, type = "text", text = f("Status effects")},
+        {id = 250, type = "text", text = f("Immunities")},
+        {id = 199, type = "text", icon = "ui/icons/immunity.png", text = "[color=%negative%]S[/color]tun, [color=%negative%]K[/color]nockback"},
+        {id = 700, type = "text", text = f("Items on the ground")},
+        {id = 700, type = "text", text = f("Item on the ground")}], null, null);
     comprueba("JT: cabecera de estado", filas[0].text, f("Ventajas de estado"));
     comprueba("JT: cabecera de ventajas", filas[1].text, f("Ventajas"));
     comprueba("JT: lista de ventajas", filas[2].text, "[color=%negative%]T[/color]emible, [color=%negative%]R[/color]otación");
     comprueba("JT: objetos equipados sin dos puntos", filas[3].text, f("Objetos equipados"));
     comprueba("JT: munición", filas[4].text, "Throwing Spear Munición: infinita");
     comprueba("JT: botín", filas[5].text, f("Probabilidad de saquear el equipo"));
+    comprueba("JT: efectos de estado", filas[6].text, f("Efectos de estado"));
+    comprueba("JT: inmunidades", filas[7].text, f("Inmunidades"));
+    comprueba("JT: lista de inmunidades", filas[8].text, "[color=%negative%]A[/color]turdir, [color=%negative%]E[/color]mpujones");
+    comprueba("JT: objetos en el suelo", filas[9].text, f("Objetos en el suelo"));
+    comprueba("JT: objeto en el suelo", filas[10].text, f("Objeto en el suelo"));
+    // Los ajustes sin nombre de la página «Tooltips / UI».
+    comprueba("JT: ajuste DefaultTooltip con nombre", ajustesJimmy.DefaultTooltip.Name, "Ficha por defecto");
+    comprueba("JT: ajuste ItemDurability con nombre", ajustesJimmy.ItemDurability.Name, "Durabilidad de objetos");
 }
 
 comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries"), "2 Soldados auxiliares ancestrales");
@@ -442,10 +515,14 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
 {
     // El árbol de ventajas es compartido: el enganche tiene que devolver copias.
     local arbol = [[{ID = "perk.a", Name = "Pathfinder"}, {ID = "perk.b", Name = "Relentless"}]];
+    // Legends 20: el árbol de profesiones y las velocidades del campamento.
+    local alcohol = "\nAny camp worth its salt has an alcohol still fashioned out of whatever could be pulled together.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft alcohol while camping.\n\n• Increases the crafting speed of alcohol.\n";
+    local profesiones = [[{ID = "profession.legend_alcohol_preparation", Name = "Alcohol Preparation", Tooltip = alcohol}]];
     local o = {addStatsToUIData = function (_e, _t) { _t.moraleLabel <- "Steady"; },
         convertCampaignStorageToUIData = @(_m) {dayName = _m[0], legendsVersion = _m[1]},
-        convertEntityToUIData = @(_e, _a) {perkTree = arbol},
-        convertEntityHireInformationToUIData = @(_e) {perkTree = arbol}};
+        convertEntityToUIData = @(_e, _a) {perkTree = arbol, professionTree = profesiones,
+            CampWorkSpeeds = [{Name = "Salvaging", Speed = 100}, {Name = "Repairing", Speed = 90}]},
+        convertEntityHireInformationToUIData = @(_e) {perkTree = arbol, professionTree = profesiones}};
     enganches["ui/global/data_helper"](o);
     local t = {};
     o.addStatsToUIData(null, t);
@@ -465,15 +542,36 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
                   ::Rosetta.translate("Pathfinder") + ", " + ::Rosetta.translate("Relentless"));
     comprueba("árbol de ventajas: nombre traducido", ::Rosetta.translate("Pathfinder") != "Pathfinder", true);
     comprueba("árbol de ventajas: el original no cambia", arbol[0][0].Name, "Pathfinder");
+    foreach (fn, r in [o.convertEntityToUIData(null, null), o.convertEntityHireInformationToUIData(null)]) {
+        local donde = ["ficha", "contratación"][fn];
+        comprueba("profesión: nombre (" + donde + ")", r.professionTree[0][0].Name, "Preparación de alcohol");
+        comprueba("profesión: descripción traducida (" + donde + ")", r.professionTree[0][0].Tooltip.find("Any camp") == null
+            && r.professionTree[0][0].Tooltip == ::Rosetta._(alcohol), true);
+    }
+    comprueba("profesión: el original no cambia", profesiones[0][0].Name, "Alcohol Preparation");
+    local velocidades = o.convertEntityToUIData(null, null).CampWorkSpeeds;
+    comprueba("velocidades del campamento", velocidades[0].Name + ", " + velocidades[1].Name, "Desguace, Reparación");
     local renombre = [{id = 1, type = "title", text = "Insufficient Renown"}];
     local cambio = [{id = 1, type = "title", text = "Switch to Wooden Shield"},
         {id = 2, type = "description", text = "Quickly switch to another item from your bag"},
         {id = 3, type = "text", text = "Costs [b][color=%positive%] 4[/color][/b] AP to switch"}];
     local te = {onQueryUIElementTooltipData = @(_e, _id, _o) clone renombre, onQueryFollowerTooltipData = @(_f) clone renombre,
+        onQueryUIProfessionTooltipData = @(_e, _p) [{id = 1, type = "title", text = "Alcohol Preparation"}],
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
+    comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
+
+    // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
+    // el juego es la del preload (deja tal cual los textos de Hechos), no con
+    // ::Rosetta._, que es la original de Rosetta.
+    local translate = ::Rosetta.translate, llamadas = [];
+    ::Rosetta.translate = function (_s, _id = null, _r = null) { llamadas.push(_s); return translate.call(::Rosetta, _s, _id, _r); };
+    local fuera = ::Legends.tooltip("Steady");
+    ::Rosetta.translate = translate;
+    comprueba("::Legends.tooltip traduce con translate", llamadas.find("Steady") != null, true);
+    comprueba("::Legends.tooltip: el texto sale traducido", fuera, ::Rosetta.translate("Steady"));
     comprueba("cambio de objeto de la bolsa", Str.join(" | ", te.onQuerySkillTooltipData(1, "objeto").map(@(f) f.text)),
         "Cambiar a Wooden Shield | Cambia rápidamente a otro objeto de tu bolsa | Cambiar cuesta [b][color=%positive%] 4[/color][/b] PA");
     comprueba("tooltip de habilidad, sin tocar", te.onQuerySkillTooltipData(1, "skill")[0].text, "Insufficient Renown");
@@ -534,6 +632,24 @@ foreach (caso in [
         rojo + "Requiere " + ::Rosetta._("Hunter") + " o " + ::Rosetta._("Poacher") + "</span>",
         "<u>Recolectable</u>",
     ]) comprueba("campamento de caza, línea " + i, info[i], esperado);
+
+    // Legends 20: las mismas líneas salen del edificio de recolección.
+    local g = {};
+    g.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/entity/world/camp/buildings/gatherer_building"](g);
+    local rojo20 = "<span style=\"color:%negative%; display: inline-block; padding-left: 2rem;\">";
+    local info20 = g.getInfo(@() [
+        "Hunting Tier: 2",
+        "Current biome: <span style=\"color:#1e468f;\">on the plains</span>",
+        rojo20 + "Requires Hunting Tier 3</span>",
+        "No resources available in this location.",
+    ])();
+    foreach (i, esperado in [
+        "Nivel de caza: 2",
+        "Bioma actual: <span style=\"color:#1e468f;\">en las llanuras</span>",
+        rojo20 + "Requiere nivel de caza 3</span>",
+        "No hay recursos disponibles en este lugar.",
+    ]) comprueba("recolección (Legends 20), línea " + i, info20[i], esperado);
 
     local bloque = @(_a, _b) "<div style='display: block;'><span style='font-size: 18px;'>" + _a + "</span><br><span style='color:#135213;'>" + _b + "</span></div>";
     local o = {queryRosterInformation = @() {Title = "Training Hall", SubTitle = "Have your men train for combat and learn from veterans",
@@ -600,7 +716,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
 }
 {
     // Jimmy's Tooltips: efectos de cada herida en children.
-    local filas = ::ModJimmysTooltips.modTacticalTooltip([
+    local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 200, type = "text", text = "Pierced Hand", children = [{id = 1, type = "text", text = "[color=%negative%]-10[/color] Melee Skill"}]}], null, null);
     comprueba("JT: efecto de herida", filas[0].children[0].text, ::Rosetta.translate("[color=%negative%]-10[/color] Melee Skill"));
     comprueba("JT: efecto de herida traducido", filas[0].children[0].text.find("Melee Skill") == null, true);

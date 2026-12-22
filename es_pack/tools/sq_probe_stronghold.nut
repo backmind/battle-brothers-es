@@ -127,7 +127,7 @@ comprueba("guardia", "Mercenary guards of Puesto avanzado de Ivo", "Guardia merc
 comprueba("guardia con ordinal", "2nd Mercenary guards of Puesto avanzado de Ivo", "Segunda guardia mercenaria de Puesto avanzado de Ivo");
 comprueba("caravana con ordinal", "3rd Caravan of Fuerte de Ivo", "Tercera caravana de Fuerte de Ivo");
 comprueba("liberados con ordinal", "2nd Freed mercenaries", "Segundos mercenarios liberados");
-comprueba("objetivo sin color", "Have at least 2,000 crowns", "Tener al menos 2.000 coronas");
+comprueba("objetivo sin color", "Have at least 2,000 crowns", "Tener al menos 2000 coronas");
 comprueba("mercenarios de la base","A band of mercenaries defending the Outpost.", "Una banda de mercenarios que defiende tu puesto avanzado.");
 comprueba("victoria", "[img]gfx/ui/events/event_24.png[/img]You have defeated all the enemies. Your Fort is now secure.",
     "[img]gfx/ui/events/event_24.png[/img]Has derrotado a todos los enemigos. Tu fuerte ya está a salvo.");

@@ -1,7 +1,7 @@
 // Textos de MSU que van escritos en su JS y no pasan por Rosetta: la cabecera
-// y los botones de la pantalla de ajustes, y el botón "Mod Options" de los
-// menús. No sustituye ningún fichero de MSU: envuelve sus métodos y cambia
-// los textos después.
+// y los botones de la pantalla de ajustes, el botón "Mod Options" de los
+// menús y las ventanas de avisos de MSU y de Modern Hooks. No sustituye
+// ningún fichero de MSU: envuelve sus métodos y cambia los textos después.
 //
 // Si una versión nueva de MSU renombra algo de lo que se toca aquí, el
 // envoltorio no se instala o su retoque falla en silencio: MSU sigue
@@ -27,6 +27,71 @@
 	if (typeof ModSettingsScreen !== 'undefined')
 	{
 		var pantalla = ModSettingsScreen.prototype;
+
+		// Legends 20 (ui/mods/msu_new_campaign_dialog.js) envuelve switchToPage y
+		// en cada cambio de página reescribe el título y el botón de guardar:
+		// «New Campaign» y «Start Campaign» en su página de campaña nueva, y «Mod
+		// Settings» y «Save» en las demás. Decide por _page.name, que Rosetta
+		// traduce en getUIData («Campaign Options» llega como «Campaña»), así que
+		// con el pack nunca reconoce su página: la campaña nueva salía con la
+		// lista de mods a la vista y el botón «Save». Aquí se decide por
+		// _page.id, que no se traduce, y se hace lo mismo que Legends en
+		// castellano. En las demás páginas se traduce lo que haya escrito.
+		var paginasCampania = ['Campaign Options', 'Map Options'];
+		var rotulos = {
+			'Mod Settings': 'Ajustes de mods',
+			'New Campaign': 'Nueva campaña',
+			'Save': 'Aceptar',
+			'Start Campaign': 'Empezar campaña'
+		};
+		var traduceTexto = function (_e)
+		{
+			if (Object.prototype.hasOwnProperty.call(rotulos, _e.text())) _e.text(rotulos[_e.text()]);
+		};
+		var ajustaPagina = function (_panel, _page)
+		{
+			var titulo = this.mDialogContainer.findDialogTitle();
+			var boton = this.mDialogContainer.find('.main-save-button .label');
+			if (_panel && _panel.id === 'mod_legends' && _page && paginasCampania.indexOf(_page.id) >= 0)
+			{
+				titulo.text('Nueva campaña');
+				boton.text('Empezar campaña');
+				var contenido = this.mContainer.findDialogContentContainer();
+				contenido.find('.l-list-container').hide();
+				contenido.find('.l-page-container').css('left', '13rem');
+				return;
+			}
+			traduceTexto(titulo);
+			traduceTexto(boton);
+		};
+
+		// El envoltorio tiene que quedar por fuera del de Legends, y el orden en
+		// que el juego carga los JS de los mods no está garantizado. Se instala
+		// aquí y otra vez antes de cada show, cuando ya están todos cargados; si
+		// el de fuera ya es el nuestro, no se vuelve a envolver.
+		var instalaAjustaPagina = function ()
+		{
+			var actual = pantalla.switchToPage;
+			if (typeof actual !== 'function' || actual.es_ajustaPagina) return;
+			var nuevo = function ()
+			{
+				var ret = actual.apply(this, arguments);
+				try { ajustaPagina.apply(this, arguments); } catch (e) {}
+				return ret;
+			};
+			nuevo.es_ajustaPagina = true;
+			pantalla.switchToPage = nuevo;
+		};
+		instalaAjustaPagina();
+		if (typeof pantalla.show === 'function')
+		{
+			var show = pantalla.show;
+			pantalla.show = function ()
+			{
+				try { instalaAjustaPagina(); } catch (e) {}
+				return show.apply(this, arguments);
+			};
+		}
 
 		envuelve(pantalla, 'createDIV', function ()
 		{
@@ -91,5 +156,100 @@
 			try { return addModOptionsButton.apply(this, arguments); }
 			finally { $.fn.createTextButton = createTextButton; }
 		};
+	}
+
+	// Las dos ventanas de avisos: la de MSU (popup.js), con la que salen los
+	// avisos de mods y las actualizaciones, y la de errores de Modern Hooks
+	// (fps_module.js). Rosetta exige MSU, así que este fichero siempre carga.
+	// Las dos pueden estar ya dibujadas cuando llega (los JS tardíos cargan
+	// después de que MSU y MH registren sus pantallas): además de envolver lo
+	// que reescribe sus textos, se retoca la que haya.
+	var rotulosAviso = {
+		'Info Popup': 'Aviso',
+		'Mod Error': 'Error de mod',
+		'Fatal Mod Error': 'Error fatal de mod',
+		'Ok': 'Aceptar',
+		'Quit Game': 'Salir del juego'
+	};
+	var traduceRotulo = function (_e)
+	{
+		if (!_e || _e.length === 0) return;
+		var t = _e.text();
+		if (Object.prototype.hasOwnProperty.call(rotulosAviso, t)) _e.text(rotulosAviso[t]);
+	};
+	var pantallaRegistrada = function (_nombre)
+	{
+		try { return Screens[_nombre]; } catch (e) { return undefined; }
+	};
+
+	// MSU: el título fijo, el botón que setForceQuit reescribe («Quit Game» u
+	// «Ok»), el recuento del recuadro pequeño y, en cada actualización que monta
+	// msu_connection.js, «(Update Available)» y el texto que alterna al pulsar.
+	var notasParche = {
+		'Click to hide patch notes': 'Haz clic para ocultar las notas del parche',
+		'Click to show patch notes': 'Haz clic para ver las notas del parche'
+	};
+	var traduceActualizacion = function (_c)
+	{
+		if (!_c || typeof _c.find !== 'function') return;
+		_c.find('.msu-mod-version-info').each(function ()
+		{
+			var e = $(this);
+			e.html(e.html().replace(/ \(Update Available\)$/, ' (actualización disponible)'));
+		});
+		// MSU reescribe el texto en su propio clic; este va enlazado después.
+		var notas = function ()
+		{
+			_c.find('div').each(function ()
+			{
+				var e = $(this), t = e.text();
+				if (Object.prototype.hasOwnProperty.call(notasParche, t)) e.text(notasParche[t]);
+			});
+		};
+		notas();
+		_c.click(notas);
+	};
+	var recuento = function (_t)
+	{
+		return String(_t)
+			.replace(/^(\d+) mods? checked/, function (_m, _n) { return _n + (_n === '1' ? ' mod comprobado' : ' mods comprobados'); })
+			.replace(/<br>(\d+) updates?$/, function (_m, _n) { return '<br>' + _n + (_n === '1' ? ' actualización' : ' actualizaciones'); });
+	};
+	if (typeof MSUPopup !== 'undefined')
+	{
+		var retocaMSU = function (_p)
+		{
+			if (!_p || !_p.mContainer) return;
+			traduceRotulo(_p.mTitle);
+			if (_p.mOkButton) traduceRotulo(_p.mOkButton.findButtonText());
+		};
+		envuelve(MSUPopup.prototype, 'createDIV', function () { retocaMSU(this); });
+		envuelve(MSUPopup.prototype, 'setForceQuit', function () { retocaMSU(this); });
+		envuelve(MSUPopup.prototype, 'addListContent', function (_c) { traduceActualizacion(_c); });
+		if (typeof MSUPopup.prototype.setSmallContainerInfo === 'function')
+		{
+			var infoPequena = MSUPopup.prototype.setSmallContainerInfo;
+			MSUPopup.prototype.setSmallContainerInfo = function (_t)
+			{
+				return infoPequena.call(this, recuento(_t));
+			};
+		}
+		try { retocaMSU(pantallaRegistrada('MSUPopup')); } catch (e) {}
+	}
+
+	// Modern Hooks: «Mod Error» o «Fatal Mod Error» y el botón, que forceQuit
+	// cambia entre «Ok» y «Quit Game». Los mensajes son los del error, técnicos,
+	// y se quedan como llegan.
+	if (typeof ModernHooksConnection !== 'undefined')
+	{
+		var retocaMH = function (_mh)
+		{
+			if (!_mh || !_mh.mContainer) return;
+			traduceRotulo(_mh.mTitle);
+			if (_mh.mFooterContainer) traduceRotulo(_mh.mFooterContainer.find('.ok-button').findButtonText());
+		};
+		envuelve(ModernHooksConnection.prototype, 'createDIV', function () { retocaMH(this); });
+		envuelve(ModernHooksConnection.prototype, 'forceQuit', function () { retocaMH(this); });
+		try { retocaMH(pantallaRegistrada('ModernHooksConnection')); } catch (e) {}
 	}
 })();

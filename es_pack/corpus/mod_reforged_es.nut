@@ -1499,7 +1499,7 @@ local pairs = [
         // more.push("Lady " + n);
         mode = "pattern"
         en = "Lady <n:word>"
-        es = "Señora <n>"
+        es = "Lady <n>"
     }
     // context: more.push()
     {
@@ -4415,7 +4415,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "'Off with their heads!'"
-        es = "'¡Que les corten la cabeza!'"
+        es = "«¡Que les corten la cabeza!»"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -4495,7 +4495,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "'Mountains cannot be moved, nor taken down!'"
-        es = "'¡A las montañas no se las mueve ni se las derriba!'"
+        es = "«¡A las montañas no se las mueve ni se las derriba!»"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -4868,7 +4868,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
         en = "Playing the 'Manhunters' origin, your indebted get the perk point refunded at the seventh character level."
-        es = "Con el origen 'Cazahombres', tus endeudados recuperan el punto de ventaja al séptimo nivel del personaje."
+        es = "Con el origen «Cazahombres», tus endeudados recuperan el punto de ventaja al séptimo nivel del personaje."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -5028,7 +5028,7 @@ local pairs = [
     // context: vanillaDescriptions.Description.::UPD.getDescription().Fluff
     {
         en = "'I can take it!'"
-        es = "'¡Puedo aguantarlo!'"
+        es = "«¡Puedo aguantarlo!»"
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -5163,7 +5163,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_BearDown.::UPD.getDescription().Fluff
     {
         en = "'Give their 'ed a nice knock, then move in for the kill!'"
-        es = "'¡Dales un buen porrazo en la sesera y luego ve a rematarlos!'"
+        es = "«¡Dales un buen porrazo en la sesera y luego ve a rematarlos!»"
     }
     // context: ::MSU.Table.merge().RF_BearDown.::UPD.getDescription().Effects.Description
     {
@@ -5253,7 +5253,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Command.::UPD.getDescription().Fluff
     {
         en = "'You shall do it!'"
-        es = "'¡Lo harás!'"
+        es = "«¡Lo harás!»"
     }
     // context: ::MSU.Table.merge().RF_Command.::UPD.getDescription().Effects.Description
     {
@@ -5368,7 +5368,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Bulwark.::UPD.getDescription().Fluff
     {
         en = "'Not much to be afraid of behind a suit of plate!'"
-        es = "'¡Poco hay que temer tras una armadura de placas!'"
+        es = "«¡Poco hay que temer tras una armadura de placas!»"
     }
     // context: ::MSU.Table.merge().RF_Bulwark.::UPD.getDescription().Effects.Description
     {
@@ -5507,7 +5507,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_DeepImpact.::UPD.getDescription().Fluff
     {
         en = "'Roll out the barrel, feel it in your bones!'"
-        es = "'¡Saca el barril y siéntelo en los huesos!'"
+        es = "«¡Saca el barril y siéntelo en los huesos!»"
     }
     // context: ::MSU.Table.merge().RF_DeepImpact.::UPD.getDescription().Requirement
     {
@@ -5522,7 +5522,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_DentArmor.::UPD.getDescription().Fluff
     {
         en = "'Can't fight if they can't walk.'"
-        es = "'No pueden luchar si no pueden andar.'"
+        es = "«No pueden luchar si no pueden andar»."
     }
     // context: ::MSU.Table.merge().RF_DentArmor.::UPD.getDescription().Requirement
     {
@@ -5815,7 +5815,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_FollowUp.::UPD.getDescription().Fluff
     {
         en = "'When your buddy's hittin' 'em, you hit 'em too!'"
-        es = "'¡Cuando tu colega les zurra, tú también les zurras!'"
+        es = "«¡Cuando tu colega les zurra, tú también les zurras!»"
     }
     // context: ::MSU.Table.merge().RF_FollowUp.::UPD.getDescription().Effects.Description
     {
@@ -5914,7 +5914,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_HaleAndHearty.::UPD.getDescription().Fluff
     {
         en = "'Who's this chunk of meat?'"
-        es = "'¿Y quién es este pedazo de carne?'"
+        es = "«¿Y quién es este pedazo de carne?»"
     }
     // context: ::MSU.Table.merge().RF_HaleAndHearty.::UPD.getDescription().Effects.Description
     {
@@ -5965,7 +5965,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Hybridization.::UPD.getDescription().Fluff
     {
         en = "'Hatchet, throwing axe, spear, javelin... they all kill just the same!'"
-        es = "'Hacha de mano, hacha arrojadiza, lanza, jabalina... ¡todas matan igual!'"
+        es = "«Hacha de mano, hacha arrojadiza, lanza, jabalina... ¡todas matan igual!»"
     }
     // context: ::MSU.Table.merge().RF_Hybridization.::UPD.getDescription().Effects.Description
     {
@@ -6047,7 +6047,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Kingfisher.::UPD.getDescription().Fluff
     {
         en = "'Teach a man to fish and he'll be worth his salt to the end of his days.'"
-        es = "'Enseña a un hombre a pescar y valdrá su peso en sal hasta el fin de sus días.'"
+        es = "«Enseña a un hombre a pescar y valdrá su peso en sal hasta el fin de sus días»."
     }
     // context: ::MSU.Table.merge().RF_Kingfisher.::UPD.getDescription().Effects.Description
     {
@@ -6118,7 +6118,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_LineBreaker.::UPD.getDescription().Fluff
     {
         en = "'Make way for the bad guy!'"
-        es = "'¡Abran paso al malo!'"
+        es = "«¡Abran paso al malo!»"
     }
     // context: ::MSU.Table.merge().RF_LineBreaker.::UPD.getDescription().Effects.Description
     {
@@ -6162,7 +6162,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_LongReach.::UPD.getDescription().Fluff
     {
         en = "'If the target is watchin' the head of yer pike, they're sure not watchin' their back!'"
-        es = "'¡Si el objetivo anda mirando la punta de tu pica, fijo que no se está cuidando la espalda!'"
+        es = "«¡Si el objetivo anda mirando la punta de tu pica, fijo que no se está cuidando la espalda!»"
     }
     // context: ::MSU.Table.merge().RF_LongReach.::UPD.getDescription().Effects.Description
     {
@@ -6172,7 +6172,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_ManOfSteel.::UPD.getDescription().Fluff
     {
         en = "'S' is the symbol for 'Hope'"
-        es = "'La S es el símbolo de la esperanza'"
+        es = "«La S es el símbolo de la esperanza»"
     }
     // context: ::MSU.Table.merge().RF_ManOfSteel.::UPD.getDescription().Effects.Description
     {
@@ -6247,7 +6247,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_NailedIt.::UPD.getDescription().Fluff
     {
         en = "'One javelin to the head will take 'em right out!'"
-        es = "'¡Una jabalina en la cabeza y se acabó!'"
+        es = "«¡Una jabalina en la cabeza y se acabó!»"
     }
     // context: ::MSU.Table.merge().RF_NailedIt.::UPD.getDescription().Requirement
     {
@@ -6293,7 +6293,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Opportunist.::UPD.getDescription().Fluff
     {
         en = "'I'm not lootin' Captain! Just grabbing my javelin!'"
-        es = "'¡No estoy saqueando, capitán! ¡Solo recojo mi jabalina!'"
+        es = "«¡No estoy saqueando, capitán! ¡Solo recojo mi jabalina!»"
     }
     // context: ::MSU.Table.merge().RF_Opportunist.::UPD.getDescription().Effects.Description
     {
@@ -6622,7 +6622,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_StrengthInNumbers.::UPD.getDescription().Fluff
     {
         en = "'Yeah, skill doesn't mean so much when you're surrounded by 10 angry townsfolk with sharp pitchforks!'"
-        es = "'¡Sí, la destreza no vale de mucho cuando te rodean 10 aldeanos cabreados con horcas afiladas!'"
+        es = "«¡Sí, la destreza no vale de mucho cuando te rodean 10 aldeanos cabreados con horcas afiladas!»"
     }
     // context: ::MSU.Table.merge().RF_StrengthInNumbers.::UPD.getDescription().Effects.Description
     {
@@ -6879,7 +6879,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_TheRushOfBattle.::UPD.getDescription().Fluff
     {
         en = "'It's not uncommon to make it to the end of the battle not remembering any details, just that you slew many men!'"
-        es = "'¡No es raro llegar al final de la batalla sin recordar ningún detalle, solo que mataste a muchos hombres!'"
+        es = "«¡No es raro llegar al final de la batalla sin recordar ningún detalle, solo que mataste a muchos hombres!»"
     }
     // context: ::MSU.Table.merge().RF_TheRushOfBattle.::UPD.getDescription().Effects.Description
     {
@@ -6908,7 +6908,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_ThroughTheRanks.::UPD.getDescription().Fluff
     {
         en = "'My projectiles find their own way'"
-        es = "'Mis proyectiles encuentran su camino'"
+        es = "«Mis proyectiles encuentran su camino»"
     }
     // context: ::MSU.Table.merge().RF_ThroughTheRanks.::UPD.getDescription().Effects.Description
     {
@@ -6930,7 +6930,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_TripArtist.::UPD.getDescription().Fluff
     {
         en = "'Let me take you on a trip to the floor.'"
-        es = "'Deja que te lleve de excursión al suelo.'"
+        es = "«Deja que te lleve de excursión al suelo»."
     }
     // context: ::MSU.Table.merge().RF_TripArtist.::UPD.getDescription().Requirement
     {
@@ -7018,7 +7018,7 @@ local pairs = [
     // context: ::MSU.Table.merge().RF_Vigilant.::UPD.getDescription().Fluff
     {
         en = "'On the battlefield, you must always be ready to defend at a moment's notice, or strike at a narrow opportunity!'"
-        es = "'¡En el campo de batalla hay que estar siempre listo para defenderse en un instante o para golpear a la mínima ocasión!'"
+        es = "«¡En el campo de batalla hay que estar siempre listo para defenderse en un instante o para golpear a la mínima ocasión!»"
     }
     // context: ::MSU.Table.merge().RF_Vigilant.::UPD.getDescription().Effects.Description
     {
@@ -7135,7 +7135,7 @@ local pairs = [
     // context: ::Const.TipOfTheDay[index]
     {
         en = "Reforged: Similar to Flails, Bolas ignore the defense bonus of shields but not of 'Shieldwall'."
-        es = "Reforged: Igual que los mayales, las bolas ignoran la bonificación de defensa de los escudos, pero no la de 'Muro de escudos'."
+        es = "Reforged: Igual que los mayales, las bolas ignoran la bonificación de defensa de los escudos, pero no la de «Muro de escudos»."
     }
     // context: ::Const.TipOfTheDay.extend()
     {
@@ -10778,7 +10778,7 @@ local pairs = [
     // context: turn_sequence_bar.q.RF_onWaitTurnAllButtonPressed.RF_onWaitTurnAllButtonPressed.::Tactical.State.showDialogPopup()
     {
         en = "Have all your characters use 'Wait' on this round?"
-        es = "¿Quieres que todos tus personajes usen 'Esperar' en esta ronda?"
+        es = "¿Quieres que todos tus personajes usen «Esperar» en esta ronda?"
     }
     // FILE: mod_reforged\hooks\ui\screens\tooltip\tooltip_events.nut
     // en = "Experience"
@@ -11065,7 +11065,7 @@ local pairs = [
     // context: generalPage.addEnumSetting()
     {
         en = "Crafting Recipes in the Taxidermist will be displayed when this condition is met.\nNote that individual Blueprints (like Snake Oil) may still have custom rules preventing them from being shown.\n\n'Vanilla' means that the visibility behavior is unchanged from how it works in the base game."
-        es = "Las recetas de fabricación del taxidermista se mostrarán cuando se cumpla esta condición.\nTen en cuenta que algunos planos concretos (como el Aceite de serpiente) pueden tener reglas propias que impidan mostrarlos.\n\n'Original' significa que la visibilidad funciona igual que en el juego base."
+        es = "Las recetas de fabricación del taxidermista se mostrarán cuando se cumpla esta condición.\nTen en cuenta que algunos planos concretos (como el Aceite de serpiente) pueden tener reglas propias que impidan mostrarlos.\n\n«Original» significa que la visibilidad funciona igual que en el juego base."
     }
     // context: generalPage.addBooleanSetting()
     {
@@ -11075,7 +11075,7 @@ local pairs = [
     // context: generalPage.addBooleanSetting()
     {
         en = "If enabled, skills that are normally used immediately (e.g. Shieldwall, Rally) will instead require you to target your character. This allows you to preview Action Point and Fatigue costs and the predicted affordability of other skills. Hold the 'Confirm Skill Use' key (default Ctrl) to bypass this and use the skill immediately.\n\nIf disabled, these skills are used immediately as in vanilla, but the keybind can be used to preview them and require confirmation."
-        es = "Si está activado, las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas) te pedirán que selecciones a tu personaje como objetivo. Así puedes previsualizar los costes de Puntos de acción y de Fatiga y si te alcanzará para usar otras habilidades. Mantén la tecla de 'Confirmar uso de habilidades' (Ctrl por defecto) para saltarte esto y usar la habilidad al instante.\n\nSi está desactivado, estas habilidades se usan al instante, como en el juego base, pero el atajo de teclado sirve para previsualizarlas y pedir confirmación."
+        es = "Si está activado, las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas) te pedirán que selecciones a tu personaje como objetivo. Así puedes previsualizar los costes de Puntos de acción y de Fatiga y si te alcanzará para usar otras habilidades. Mantén la tecla de «Confirmar uso de habilidades» (Ctrl por defecto) para saltarte esto y usar la habilidad al instante.\n\nSi está desactivado, estas habilidades se usan al instante, como en el juego base, pero el atajo de teclado sirve para previsualizarlas y pedir confirmación."
     }
     // context: generalPage.addTitle()
     {
@@ -11157,7 +11157,7 @@ local pairs = [
     // context: tooltipsPage.addEnumSetting()
     {
         en = "When this condition is met, the minimum and maximum Base Attribute Ranges for backgrounds are displayed, when looking at their tooltips. 'Only New Recruits' stops displaying the info, once you have spent one level-up."
-        es = "Cuando se cumple esta condición, al mirar la descripción de un trasfondo se muestran sus rangos mínimo y máximo de atributos base. 'Solo reclutas nuevos' deja de mostrar la información en cuanto has gastado una subida de nivel."
+        es = "Cuando se cumple esta condición, al mirar la descripción de un trasfondo se muestran sus rangos mínimo y máximo de atributos base. «Solo reclutas nuevos» deja de mostrar la información en cuanto has gastado una subida de nivel."
     }
     // context: tooltipsPage.addTitle()
     {
@@ -11373,7 +11373,7 @@ local pairs = [
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     {
         en = "Used to toggle the confirmation requirement for skills that are normally used immediately (e.g. Shieldwall, Rally). It allows you to either preview the Action Point and Fatigue costs or bypass confirmation, depending on your 'Confirm Skill Use' setting."
-        es = "Activa o desactiva la confirmación de las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas). Te permite previsualizar los costes de Puntos de acción y de Fatiga o saltarte la confirmación, según tu ajuste de 'Confirmar uso de habilidades'."
+        es = "Activa o desactiva la confirmación de las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas). Te permite previsualizar los costes de Puntos de acción y de Fatiga o saltarte la confirmación, según tu ajuste de «Confirmar uso de habilidades»."
     }
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     // en = "ctrl+tab"  // combinación de teclas por defecto, no es texto
@@ -11524,7 +11524,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryPermanent.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
         en = "Permanent injuries are received when a character is 'struck down' during combat instead of being killed. These injuries, and the maluses they incur, are forever."
-        es = "Las lesiones permanentes se sufren cuando un personaje queda 'derribado' en combate en lugar de morir. Estas lesiones, y las penalizaciones que conllevan, son para siempre."
+        es = "Las lesiones permanentes se sufren cuando un personaje queda «derribado» en combate en lugar de morir. Estas lesiones, y las penalizaciones que conllevan, son para siempre."
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().InjuryThreshold.::MSU.Class.BasicTooltip()
     {
@@ -11814,7 +11814,7 @@ local pairs = [
         // else ::MSU.QueueErrors.add(format("%s (%s) requires the MSU setting \'%s\' to be \'%s\'", ::Reforged.Name, ::Reforged.ID, _setting.getID(), _value + ""));
         mode = "pattern"
         en = "<modname:str> (<modid:str>) requires the MSU setting '<setid:str>' to be '<setval:str>'"
-        es = "<modname> (<modid>) necesita que el ajuste de MSU '<setid>' valga '<setval>'"
+        es = "<modname> (<modid>) necesita que el ajuste de MSU «<setid>» valga «<setval>»"
     }
     // FILE: scripts\!mods_preload\mod_reforged_assets\mod_reforged_assets_registration.nut
     // context: ::Reforged.Assets.Name
@@ -12033,7 +12033,7 @@ local pairs = [
         // this.Text = "%OOC%How this origin works:%OOC_OFF%\n- It\'s all about teaching your students. The game will end if you spend " + avatarEffect.m.DaysWithoutRecruitsMax + " days in total without at least " + (avatarEffect.m.NumRecruitsRequired - 1) + " other recruits.\n- Recruits gain the \'Swordmaster\'s Training\' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a " + recruitEffect.m.FreePerkChancePerLevel + "% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the \'Swordmaster\'s Training\' or \'Swordmaster\'s Finesse\' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to " + origin.m.BrothersMax + " total characters and maximum " + origin.m.BrothersMaxInCombat + " in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
         mode = "pattern"
         en = "%OOC%How this origin works:%OOC_OFF%\n- It's all about teaching your students. The game will end if you spend <swdays:int> days in total without at least <swrecruits:int> other recruits.\n- Recruits gain the 'Swordmaster's Training' effect which grants special bonuses when using swords and gets stronger with every level.\n- Recruits with access to the Sword perk group have a <swperkchance:int>% chance to gain a free sword perk upon leveling up.\n- Recruits who come with access to the Sword perk group lose all other weapon perk groups and gain access to the Swordmaster perk group with special perks related to swordfighting to allow for a variety of different specializations and fighting styles.\n- Cannot equip any weapon except swords, banner, or a ranged weapon.\n- Remember to check the tooltip of the 'Swordmaster's Training' or 'Swordmaster's Finesse' effects on your characters for important information regarding their bonuses (and penalties if applicable).\n- Limited to <swmax:int> total characters and maximum <swmaxcombat:int> in battle.\n- The main character will get exhausted after every battle and will need a few days to get back in fighting shape. He will also get older over time and get various penalties.\n- Highly talented recruits can challenge swordmasters at settlements, and if successful, gain strong bonuses.\n- Character backgrounds highly proficient in melee combat are not recruitable.\n- The world tests your steel without restraint. Combat difficulty scales faster in this origin than usual, resulting in contracts being more deadly.\n- The Fountain of Youth (Grotesque Tree) location does not exist in this origin.\n- Named weapon drops from locations are more likely to be swords."
-        es = "%OOC%Cómo funciona este origen:%OOC_OFF%\n- Todo gira en torno a enseñar a tus alumnos. La partida terminará si pasas <swdays> días en total sin tener al menos <swrecruits> reclutas más.\n- Los reclutas obtienen el efecto 'Entrenamiento del maestro espadachín', que otorga bonificaciones especiales al usar espadas y se hace más fuerte con cada nivel.\n- Los reclutas con acceso al grupo de ventajas de Espada tienen un <swperkchance>% de probabilidad de obtener una ventaja de espada gratis al subir de nivel.\n- Los reclutas que llegan con acceso al grupo de ventajas de Espada pierden todos los demás grupos de ventajas de armas y obtienen acceso al grupo de ventajas de Maestro espadachín, con ventajas especiales de esgrima que permiten muy distintas especializaciones y estilos de combate.\n- No se puede equipar ningún arma salvo espadas, estandartes o un arma a distancia.\n- Recuerda consultar la descripción de los efectos 'Entrenamiento del maestro espadachín' o 'Finura del maestro espadachín' de tus personajes para ver información importante sobre sus bonificaciones (y sus penalizaciones, si las hay).\n- Limitado a <swmax> personajes en total y un máximo de <swmaxcombat> en batalla.\n- El personaje principal quedará agotado después de cada batalla y necesitará unos días para volver a estar en forma para luchar. Además, envejecerá con el tiempo y sufrirá diversas penalizaciones.\n- Los reclutas con mucho talento pueden desafiar a los maestros espadachines de los asentamientos y, si ganan, obtienen fuertes bonificaciones.\n- No se pueden reclutar trasfondos muy diestros en el combate cuerpo a cuerpo.\n- El mundo pone a prueba tu acero sin contemplaciones. La dificultad de los combates aumenta más rápido de lo habitual en este origen, así que los contratos son más mortíferos.\n- La ubicación de la Fuente de la Juventud (Árbol Grotesco) no existe en este origen.\n- Es más probable que las armas con nombre que se obtienen en las ubicaciones sean espadas."
+        es = "%OOC%Cómo funciona este origen:%OOC_OFF%\n- Todo gira en torno a enseñar a tus alumnos. La partida terminará si pasas <swdays> días en total sin tener al menos <swrecruits> reclutas más.\n- Los reclutas obtienen el efecto «Entrenamiento del maestro espadachín», que otorga bonificaciones especiales al usar espadas y se hace más fuerte con cada nivel.\n- Los reclutas con acceso al grupo de ventajas de Espada tienen un <swperkchance>% de probabilidad de obtener una ventaja de espada gratis al subir de nivel.\n- Los reclutas que llegan con acceso al grupo de ventajas de Espada pierden todos los demás grupos de ventajas de armas y obtienen acceso al grupo de ventajas de Maestro espadachín, con ventajas especiales de esgrima que permiten muy distintas especializaciones y estilos de combate.\n- No se puede equipar ningún arma salvo espadas, estandartes o un arma a distancia.\n- Recuerda consultar la descripción de los efectos «Entrenamiento del maestro espadachín» o «Finura del maestro espadachín» de tus personajes para ver información importante sobre sus bonificaciones (y sus penalizaciones, si las hay).\n- Limitado a <swmax> personajes en total y un máximo de <swmaxcombat> en batalla.\n- El personaje principal quedará agotado después de cada batalla y necesitará unos días para volver a estar en forma para luchar. Además, envejecerá con el tiempo y sufrirá diversas penalizaciones.\n- Los reclutas con mucho talento pueden desafiar a los maestros espadachines de los asentamientos y, si ganan, obtienen fuertes bonificaciones.\n- No se pueden reclutar trasfondos muy diestros en el combate cuerpo a cuerpo.\n- El mundo pone a prueba tu acero sin contemplaciones. La dificultad de los combates aumenta más rápido de lo habitual en este origen, así que los contratos son más mortíferos.\n- La ubicación de la Fuente de la Juventud (Árbol Grotesco) no existe en este origen.\n- Es más probable que las armas con nombre que se obtienen en las ubicaciones sean espadas."
     }
     // context: rf_old_swordmaster_scenario_intro_event.::inherit().onPrepare.m.Title
     {
@@ -12045,7 +12045,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_no_recruits_force_end_event.::inherit().create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_17.png[/img]Age seems to follow you like a constant spectre, watching and waiting with every step. You set out upon this journey %OOC%because%OOC_OFF% of such feelings, not wanting to waste the knowledge handed down to you by your own instructors. At night, though, you have found yourself without any novices to shape into warriors of the future. Scions of your new 'school' to carry on and gain renown for their masterful bladesmanship. What is this all for, if not to teach others..?\n\nRealizing your failures, you set aside your blade once more, turning about and heading back to your meager estate. Perhaps this was all a waste of time, a lesson in loneliness and foolhardy wanderlust. If only you had some students to guide, to carry on your legacy… alas, that has now passed you by. You will die a weak old man, and will take your knowledge to your grave."
-        es = "[img]gfx/ui/events/event_17.png[/img]La vejez parece seguirte como un espectro constante, que observa y aguarda a cada paso. Emprendiste este viaje %OOC%precisamente%OOC_OFF% por esos sentimientos, sin querer desperdiciar el saber que te legaron tus propios maestros. Por las noches, sin embargo, te has visto sin ningún novato al que forjar como guerrero del futuro. Vástagos de tu nueva 'escuela' que siguieran adelante y ganaran renombre por su magistral manejo de la espada. ¿Para qué todo esto, si no es para enseñar a otros...?\n\nAl darte cuenta de tu fracaso, dejas de nuevo la espada a un lado, das media vuelta y regresas a tu humilde hacienda. Quizá todo esto fue una pérdida de tiempo, una lección de soledad y de insensatas ganas de vagar. Si al menos tuvieras alumnos a los que guiar, que continuaran tu legado… Por desgracia, esa oportunidad ya ha pasado. Morirás como un viejo débil y te llevarás tu saber a la tumba."
+        es = "[img]gfx/ui/events/event_17.png[/img]La vejez parece seguirte como un espectro constante, que observa y aguarda a cada paso. Emprendiste este viaje %OOC%precisamente%OOC_OFF% por esos sentimientos, sin querer desperdiciar el saber que te legaron tus propios maestros. Por las noches, sin embargo, te has visto sin ningún novato al que forjar como guerrero del futuro. Vástagos de tu nueva «escuela» que siguieran adelante y ganaran renombre por su magistral manejo de la espada. ¿Para qué todo esto, si no es para enseñar a otros...?\n\nAl darte cuenta de tu fracaso, dejas de nuevo la espada a un lado, das media vuelta y regresas a tu humilde hacienda. Quizá todo esto fue una pérdida de tiempo, una lección de soledad y de insensatas ganas de vagar. Si al menos tuvieras alumnos a los que guiar, que continuaran tu legado… Por desgracia, esa oportunidad ya ha pasado. Morirás como un viejo débil y te llevarás tu saber a la tumba."
     }
     // context: rf_old_swordmaster_scenario_no_recruits_force_end_event.::inherit().create.m.Screens.push().Options.Text
     {
@@ -12131,7 +12131,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_old_age_event_3.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_17.png[/img]You sit upon a nearby boulder as your students partake in their daily tasks and rigorous training. Practicing the same motions, steps, and attacks over and over again. Metal upon metal of clashing blades sing through the air, such a wonderful melody causing a smile to form on your cracked lips. Such displays of skill, speed, and endurance! Such that could come close to matching your own…\n\nBut, not close enough! They have so much yet to learn! Pushing off of the rock, you approach %randombrother% and %randombrother2% in the midst of their spar. Watching their weapons twirl about and strike against one another in a display of defensive footwork, parrying, and precise strikes. As you draw closer, however, you notice a handful of mistakes. Poor footing, a limp wrist, and too much ground being given away with no recourse. With a raised hand you stop the spar, looking to %randombrother% and gesturing to take his weapon. %SPEECH_START%Come, give me that…%SPEECH_OFF%With a simple grasp you take the weapon, and his place.%SPEECH_ON%You give up too much ground without recourse. If you are too defensive, your enemy will simply pick you apart. Leaving you exposed and exhausted. Unless you have lungs of iron and a heart of steel, your opponent %OOC%will%OOC_OFF% outlast you. Watch, I shall defend and strike back at the same time!%SPEECH_OFF%You adjust your grip accordingly and lead with your right foot. Blade ready as you stare down your 'opponent'.%SPEECH_ON%Engarde!%SPEECH_OFF%You strike first with a quick lunging thrust, aiming to close the distance and get within reach. Your eyes tighten as the sudden pressure building on your back knee takes you by surprise, and a shock of pain rises up to your chest. The loss of momentum makes your attack easy to react to, and %randombrother2% knocks your blade into the air, taking a cautious step to the side. He brings up his weapon, raising it over his head, lifting his offhand close to his chest, attempting to strike down into yours. Such a blow would be easy to deflect... and so you try. However, your arms suddenly feel sluggish, and just as you try to block-\n\nHe strikes you.\n\nYour reflexes were too slow, and his wooden blade slides right under your guard and into your ribs. Pain wracks your body as a %OOC%CRACK!%OOC_OFF% emanates from your chest causing your breath to escape from your lungs as you stumble back. In an attempt to recover yourself, you brace your legs but find your knee quickly buckling once more. An old battle wound finally catching up with you, leaving the joint frail and unable to support your body. Finally, you collapse to the ground, writhing in pain as you flop about like a hooked fish.\n\nMinutes pass like hours before the pain subsides. Eventually, wind comes wheezing back into your lungs. And with the help of a few students, you rise back to your feet, groaning in pain. Giving a quick nod to %randombrother2%, you turn and stumble your way back to your tent with your arm around %randombrother%'s shoulders."
-        es = "[img]gfx/ui/events/event_17.png[/img]Te sientas en una roca cercana mientras tus alumnos se dedican a sus tareas diarias y a su riguroso entrenamiento. Practican los mismos movimientos, pasos y ataques una y otra vez. El metal contra el metal de las hojas que chocan canta en el aire, una melodía tan maravillosa que te dibuja una sonrisa en los labios agrietados. ¡Qué despliegue de destreza, velocidad y aguante! Algo que casi podría igualar al tuyo…\n\nPero ¡no lo bastante! ¡Les queda tanto por aprender! Te impulsas desde la roca y te acercas a %randombrother% y %randombrother2% en mitad de su combate de práctica. Ves sus armas girar y chocar entre sí en una exhibición de juego de pies defensivo, paradas y golpes precisos. Al acercarte, sin embargo, notas un puñado de errores. Mala colocación de los pies, una muñeca floja y demasiado terreno cedido sin respuesta. Con la mano en alto detienes el combate, miras a %randombrother% y le indicas que te dé su arma. %SPEECH_START%Venga, dame eso…%SPEECH_OFF%Con un simple gesto tomas el arma, y su lugar.%SPEECH_ON%Cedes demasiado terreno sin responder. Si eres demasiado defensivo, tu enemigo simplemente te irá despedazando. Te dejará expuesto y agotado. A menos que tengas pulmones de hierro y un corazón de acero, tu oponente %OOC%va a%OOC_OFF% aguantar más que tú. ¡Mira, defenderé y contraatacaré a la vez!%SPEECH_OFF%Ajustas el agarre como corresponde y adelantas el pie derecho. Con la hoja lista, clavas la mirada en tu 'oponente'.%SPEECH_ON%¡En guardia!%SPEECH_OFF%Atacas primero con una rápida estocada a fondo para acortar distancias y ponerte a su alcance. Entornas los ojos cuando la presión que de pronto se acumula en tu rodilla de atrás te toma por sorpresa, y una punzada de dolor te sube hasta el pecho. La pérdida de impulso hace que tu ataque sea fácil de leer, y %randombrother2% manda tu hoja por los aires de un golpe y da un paso cauteloso a un lado. Levanta su arma por encima de la cabeza, con la mano libre pegada al pecho, e intenta descargarla sobre la tuya. Un golpe así sería fácil de desviar... y lo intentas. Pero de pronto los brazos te pesan, y justo cuando intentas bloquear...\n\nTe golpea.\n\nTus reflejos han sido demasiado lentos, y su espada de madera se cuela bajo tu guardia y se te clava en las costillas. El dolor te sacude el cuerpo cuando un %OOC%¡CRAC!%OOC_OFF% te sale del pecho y el aire se te escapa de los pulmones mientras retrocedes a trompicones. Intentas recomponerte y afianzas las piernas, pero la rodilla vuelve a ceder enseguida. Una vieja herida de guerra por fin te pasa factura y deja la articulación frágil, incapaz de sostener tu cuerpo. Al final te desplomas en el suelo, retorciéndote de dolor y sacudiéndote como un pez en el anzuelo.\n\nLos minutos pasan como horas hasta que el dolor remite. Al cabo, el aire vuelve a entrarte en los pulmones con un silbido. Y con la ayuda de unos alumnos, te pones de nuevo en pie entre gemidos. Le haces un breve gesto con la cabeza a %randombrother2%, te das la vuelta y regresas tambaleándote a tu tienda, con el brazo sobre los hombros de %randombrother%."
+        es = "[img]gfx/ui/events/event_17.png[/img]Te sientas en una roca cercana mientras tus alumnos se dedican a sus tareas diarias y a su riguroso entrenamiento. Practican los mismos movimientos, pasos y ataques una y otra vez. El metal contra el metal de las hojas que chocan canta en el aire, una melodía tan maravillosa que te dibuja una sonrisa en los labios agrietados. ¡Qué despliegue de destreza, velocidad y aguante! Algo que casi podría igualar al tuyo…\n\nPero ¡no lo bastante! ¡Les queda tanto por aprender! Te impulsas desde la roca y te acercas a %randombrother% y %randombrother2% en mitad de su combate de práctica. Ves sus armas girar y chocar entre sí en una exhibición de juego de pies defensivo, paradas y golpes precisos. Al acercarte, sin embargo, notas un puñado de errores. Mala colocación de los pies, una muñeca floja y demasiado terreno cedido sin respuesta. Con la mano en alto detienes el combate, miras a %randombrother% y le indicas que te dé su arma. %SPEECH_START%Venga, dame eso…%SPEECH_OFF%Con un simple gesto tomas el arma, y su lugar.%SPEECH_ON%Cedes demasiado terreno sin responder. Si eres demasiado defensivo, tu enemigo simplemente te irá despedazando. Te dejará expuesto y agotado. A menos que tengas pulmones de hierro y un corazón de acero, tu oponente %OOC%va a%OOC_OFF% aguantar más que tú. ¡Mira, defenderé y contraatacaré a la vez!%SPEECH_OFF%Ajustas el agarre como corresponde y adelantas el pie derecho. Con la hoja lista, clavas la mirada en tu «oponente».%SPEECH_ON%¡En guardia!%SPEECH_OFF%Atacas primero con una rápida estocada a fondo para acortar distancias y ponerte a su alcance. Entornas los ojos cuando la presión que de pronto se acumula en tu rodilla de atrás te toma por sorpresa, y una punzada de dolor te sube hasta el pecho. La pérdida de impulso hace que tu ataque sea fácil de leer, y %randombrother2% manda tu hoja por los aires de un golpe y da un paso cauteloso a un lado. Levanta su arma por encima de la cabeza, con la mano libre pegada al pecho, e intenta descargarla sobre la tuya. Un golpe así sería fácil de desviar... y lo intentas. Pero de pronto los brazos te pesan, y justo cuando intentas bloquear...\n\nTe golpea.\n\nTus reflejos han sido demasiado lentos, y su espada de madera se cuela bajo tu guardia y se te clava en las costillas. El dolor te sacude el cuerpo cuando un %OOC%¡CRAC!%OOC_OFF% te sale del pecho y el aire se te escapa de los pulmones mientras retrocedes a trompicones. Intentas recomponerte y afianzas las piernas, pero la rodilla vuelve a ceder enseguida. Una vieja herida de guerra por fin te pasa factura y deja la articulación frágil, incapaz de sostener tu cuerpo. Al final te desplomas en el suelo, retorciéndote de dolor y sacudiéndote como un pez en el anzuelo.\n\nLos minutos pasan como horas hasta que el dolor remite. Al cabo, el aire vuelve a entrarte en los pulmones con un silbido. Y con la ayuda de unos alumnos, te pones de nuevo en pie entre gemidos. Le haces un breve gesto con la cabeza a %randombrother2%, te das la vuelta y regresas tambaleándote a tu tienda, con el brazo sobre los hombros de %randombrother%."
     }
     // context: rf_old_swordmaster_scenario_old_age_event_3.create.m.Screens.push().Options.Text
     {
@@ -12186,7 +12186,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_50.png[/img]{Your student, %champion%, has seemed quite agitated as of late. His swings in training carry force far beyond a 'friendly' spar. Already he has shattered two wooden training blades, sending splinters flying and nearly injuring another student! Finally, you witness %champion% and %partner% in quite the furious spar. Feders clashing together and sending sparks flying! %champion% continues to batter %partner%'s defense, while his 'foe' can barely hold on. Just as %partner% drops his guard, %champion% rears up an overhead strike, aiming to smash down upon his skull!\n\nYou react just in time, thrusting your own blade forward and blocking the deadly swing! Immediately you grab his shoulder and pull him aside, demanding an explanation for his choleric wroth. %SPEECH_ON%I have heard of a swordmaster in %townname%, master. One of the best in the retinue of the local lord. I believe I am ready, I can best him and take his mantle! With your esteemed teachings and my skills, I can attain glory!%SPEECH_OFF%Passion oozes from his every word, and seeing your hesitation and grimace, he continues immediately.%SPEECH_ON%I have mastered the combinations, I- I have slain many in your name, master! Not a single student within your service can best me! How can some- some old wretch--%SPEECH_OFF%he pauses, staring at you and dipping his head. You raise your eyebrow.%SPEECH_ON%I mean no offense, master, but… I can take him. I promise you.%SPEECH_OFF%He is bursting full of energy and confidence in his skills… But as you know, you have had to face your own challengers - and there is only one way for these duels to end: in death. Such are the traditions... One misstep, one poor judgement, and your own student will be struck down in an instant. Is he truly ready for such a challenge?%SPEECH_ON%I am still hesitant…%SPEECH_OFF%You reply. A grimace still present on your withered and wrinkly face.%SPEECH_ON%Please. Give me this one chance. I do not wish to let your training go to waste! This is a chance for glory! Glory for all of us!%SPEECH_OFF%}"
-        es = "[img]gfx/ui/events/event_50.png[/img]{Tu alumno %champion% anda muy alterado últimamente. Sus golpes en los entrenamientos llevan una fuerza que va mucho más allá de un combate de práctica 'amistoso'. ¡Ya ha hecho pedazos dos espadas de madera de entrenamiento, ha llenado todo de astillas y casi hiere a otro alumno! Al final, presencias un combate de práctica de lo más furioso entre %champion% y %partner%. ¡Los feder chocan y saltan chispas! %champion% sigue machacando la defensa de %partner%, mientras su 'rival' apenas aguanta. ¡Justo cuando %partner% baja la guardia, %champion% alza el arma para descargar un golpe por encima de la cabeza y partirle el cráneo!\n\n¡Reaccionas justo a tiempo, adelantas tu propia hoja y bloqueas el golpe mortal! Al instante lo agarras del hombro, lo apartas y le exiges una explicación por su cólera desatada. %SPEECH_ON%He oído hablar de un maestro espadachín en %townname%, maestro. Uno de los mejores del séquito del señor local. Creo que estoy listo, ¡puedo vencerlo y quedarme con su título! ¡Con tus estimadas enseñanzas y mi destreza, puedo alcanzar la gloria!%SPEECH_OFF%La pasión le rezuma en cada palabra y, al ver tu duda y tu mueca, sigue de inmediato.%SPEECH_ON%Domino las combinaciones, yo... ¡he matado a muchos en tu nombre, maestro! ¡Ningún alumno a tu servicio puede vencerme! ¿Cómo va a poder un... un viejo despojo...%SPEECH_OFF%se detiene, te mira y agacha la cabeza. Arqueas una ceja.%SPEECH_ON%No pretendo ofender, maestro, pero… puedo con él. Te lo prometo.%SPEECH_OFF%Rebosa energía y confianza en su destreza… Pero, como bien sabes, tú mismo has tenido que enfrentarte a tus propios retadores, y estos duelos solo pueden terminar de una forma: con la muerte. Así son las tradiciones... Un paso en falso, un mal juicio, y tu propio alumno caerá en un instante. ¿De verdad está listo para semejante desafío?%SPEECH_ON%Todavía tengo mis dudas…%SPEECH_OFF%respondes, aún con una mueca en tu rostro marchito y arrugado.%SPEECH_ON%Por favor. Dame esta única oportunidad. ¡No quiero que tu entrenamiento se desperdicie! ¡Es una oportunidad de gloria! ¡Gloria para todos nosotros!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_50.png[/img]{Tu alumno %champion% anda muy alterado últimamente. Sus golpes en los entrenamientos llevan una fuerza que va mucho más allá de un combate de práctica «amistoso». ¡Ya ha hecho pedazos dos espadas de madera de entrenamiento, ha llenado todo de astillas y casi hiere a otro alumno! Al final, presencias un combate de práctica de lo más furioso entre %champion% y %partner%. ¡Los feder chocan y saltan chispas! %champion% sigue machacando la defensa de %partner%, mientras su «rival» apenas aguanta. ¡Justo cuando %partner% baja la guardia, %champion% alza el arma para descargar un golpe por encima de la cabeza y partirle el cráneo!\n\n¡Reaccionas justo a tiempo, adelantas tu propia hoja y bloqueas el golpe mortal! Al instante lo agarras del hombro, lo apartas y le exiges una explicación por su cólera desatada. %SPEECH_ON%He oído hablar de un maestro espadachín en %townname%, maestro. Uno de los mejores del séquito del señor local. Creo que estoy listo, ¡puedo vencerlo y quedarme con su título! ¡Con tus estimadas enseñanzas y mi destreza, puedo alcanzar la gloria!%SPEECH_OFF%La pasión le rezuma en cada palabra y, al ver tu duda y tu mueca, sigue de inmediato.%SPEECH_ON%Domino las combinaciones, yo... ¡he matado a muchos en tu nombre, maestro! ¡Ningún alumno a tu servicio puede vencerme! ¿Cómo va a poder un... un viejo despojo...%SPEECH_OFF%se detiene, te mira y agacha la cabeza. Arqueas una ceja.%SPEECH_ON%No pretendo ofender, maestro, pero… puedo con él. Te lo prometo.%SPEECH_OFF%Rebosa energía y confianza en su destreza… Pero, como bien sabes, tú mismo has tenido que enfrentarte a tus propios retadores, y estos duelos solo pueden terminar de una forma: con la muerte. Así son las tradiciones... Un paso en falso, un mal juicio, y tu propio alumno caerá en un instante. ¿De verdad está listo para semejante desafío?%SPEECH_ON%Todavía tengo mis dudas…%SPEECH_OFF%respondes, aún con una mueca en tu rostro marchito y arrugado.%SPEECH_ON%Por favor. Dame esta única oportunidad. ¡No quiero que tu entrenamiento se desperdicie! ¡Es una oportunidad de gloria! ¡Gloria para todos nosotros!%SPEECH_OFF%}"
     }
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().create.m.Screens.push().start._event.m.Title
     {
@@ -12243,7 +12243,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_35.png[/img]{%champion%'s eyes sparkle with delight at your proclamation! He bows his head deeply and places a hand upon his chest. He speaks in a confident voice. %SPEECH_ON%I will not disappoint you, master. I shall return with my comrades, or atop their shoulders. This, I promise you. Bards will tell tales of us, as I swing my blade and slay this so-called 'swordmaster'!%SPEECH_OFF%He turns his head up and looks at %randombro% and %randombro2%.%SPEECH_ON%You! Come, come with me! We must go to %townname%! At once!%SPEECH_OFF%Hesitantly, the two prepare to go with %champion%, unease on their faces and a glance of concern towards you. Unexpectedly though, %partner% approaches %champion% and claps his arm around his shoulder, a smile on his face as the clasp turns into a hug.%SPEECH_ON%I believe in you, my friend. Bring back glory for all of us! I will be the first to pour your wine and listen to your tale of victory!%SPEECH_OFF%%champion% embraces %partner% and nods. Pulling away and beaming a smile towards him.%SPEECH_ON%I shall! Do not worry my friend. Very soon, we shall bask in this glory together!%SPEECH_OFF%}"
-        es = "[img]gfx/ui/events/event_35.png[/img]{¡A %champion% le brillan los ojos de alegría ante tu proclamación! Inclina profundamente la cabeza y se lleva una mano al pecho. Habla con voz segura. %SPEECH_ON%No te decepcionaré, maestro. Volveré con mis camaradas, o sobre sus hombros. Esto te lo prometo. ¡Los bardos contarán historias sobre nosotros, cuando blanda mi espada y mate a ese supuesto 'maestro espadachín'!%SPEECH_OFF%Levanta la cabeza y mira a %randombro% y %randombro2%.%SPEECH_ON%¡Ustedes! ¡Vengan, vengan conmigo! ¡Tenemos que ir a %townname%! ¡Ahora mismo!%SPEECH_OFF%Con titubeos, los dos se preparan para ir con %champion%, con inquietud en el rostro y una mirada de preocupación hacia ti. Inesperadamente, sin embargo, %partner% se acerca a %champion% y le pasa el brazo por los hombros con una sonrisa en la cara, y el gesto se convierte en un abrazo.%SPEECH_ON%Creo en ti, amigo mío. ¡Trae gloria para todos nosotros! ¡Seré el primero en servirte el vino y escuchar el relato de tu victoria!%SPEECH_OFF%%champion% abraza a %partner% y asiente. Se aparta y le dedica una sonrisa radiante.%SPEECH_ON%¡Lo haré! No te preocupes, amigo mío. ¡Muy pronto disfrutaremos juntos de esta gloria!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_35.png[/img]{¡A %champion% le brillan los ojos de alegría ante tu proclamación! Inclina profundamente la cabeza y se lleva una mano al pecho. Habla con voz segura. %SPEECH_ON%No te decepcionaré, maestro. Volveré con mis camaradas, o sobre sus hombros. Esto te lo prometo. ¡Los bardos contarán historias sobre nosotros, cuando blanda mi espada y mate a ese supuesto «maestro espadachín»!%SPEECH_OFF%Levanta la cabeza y mira a %randombro% y %randombro2%.%SPEECH_ON%¡Ustedes! ¡Vengan, vengan conmigo! ¡Tenemos que ir a %townname%! ¡Ahora mismo!%SPEECH_OFF%Con titubeos, los dos se preparan para ir con %champion%, con inquietud en el rostro y una mirada de preocupación hacia ti. Inesperadamente, sin embargo, %partner% se acerca a %champion% y le pasa el brazo por los hombros con una sonrisa en la cara, y el gesto se convierte en un abrazo.%SPEECH_ON%Creo en ti, amigo mío. ¡Trae gloria para todos nosotros! ¡Seré el primero en servirte el vino y escuchar el relato de tu victoria!%SPEECH_OFF%%champion% abraza a %partner% y asiente. Se aparta y le dedica una sonrisa radiante.%SPEECH_ON%¡Lo haré! No te preocupes, amigo mío. ¡Muy pronto disfrutaremos juntos de esta gloria!%SPEECH_OFF%}"
     }
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().create.m.Screens.push().start._event.m.Title
     {

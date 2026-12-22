@@ -341,7 +341,7 @@ local pairs = [
     // context: ::Stronghold.SettingsDefs.BaseTiers.SettingsDescription.Rarity.SettingsDescription
     {
         en = "The 'rarity' multiplier affects how many items will spawn in shops."
-        es = "El multiplicador de 'rareza' afecta a cuántos objetos aparecerán en las tiendas."
+        es = "El multiplicador de «rareza» afecta a cuántos objetos aparecerán en las tiendas."
     }
     // context: ::Stronghold.SettingsDefs.BaseTiers.SettingsDescription.MaxBuildings.SettingsName
     {
@@ -481,7 +481,7 @@ local pairs = [
     // context: ::Stronghold.SettingsDefs.Locations.Troop_Quarters.WageCostPerLevel.SettingsDescription
     {
         en = "The normal wage of brothers is multiplied by the 'Wage Cost multiplier' minus this value."
-        es = "El salario normal de los hermanos se multiplica por el 'Multiplicador de salarios' menos este valor."
+        es = "El salario normal de los hermanos se multiplica por el «Multiplicador de salarios» menos este valor."
     }
     // context: ::Stronghold.SettingsDefs.Locations.Stone_Watchtower.MovementSpeedIncrease.SettingsName
     {
@@ -711,7 +711,7 @@ local pairs = [
     // context: ::Stronghold.SettingsDefs.Misc.GuardStrength.SettingsDescription
     {
         en = "The default 'strength' of the mercenary base guards. This number is multiplied by the base tier, increased by the training hall location effect (if it is built) and finally multiplied by a scaling multiplier."
-        es = "La 'fuerza' predeterminada de los guardias mercenarios de la base. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
+        es = "La «fuerza» predeterminada de los guardias mercenarios de la base. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
     }
     // context: ::Stronghold.SettingsDefs.Misc.PatrolStrength.SettingsName
     {
@@ -721,7 +721,7 @@ local pairs = [
     // context: ::Stronghold.SettingsDefs.Misc.PatrolStrength.SettingsDescription
     {
         en = "The default 'strength' of the mercenary road patrols. This number is multiplied by the base tier, increased by the training hall location effect (if it is built) and finally multiplied by a scaling multiplier."
-        es = "La 'fuerza' predeterminada de las patrullas mercenarias de los caminos. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
+        es = "La «fuerza» predeterminada de las patrullas mercenarias de los caminos. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
     }
     // context: ::Stronghold.SettingsDefs.Misc.CaravanStrength.SettingsName
     {
@@ -731,7 +731,7 @@ local pairs = [
     // context: ::Stronghold.SettingsDefs.Misc.CaravanStrength.SettingsDescription
     {
         en = "The default 'strength' of the mercenary caravan guards. This number is multiplied by the base tier, increased by the training hall location effect (if it is built) and finally multiplied by a scaling multiplier."
-        es = "La 'fuerza' predeterminada de los guardias mercenarios de las caravanas. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
+        es = "La «fuerza» predeterminada de los guardias mercenarios de las caravanas. Este número se multiplica por el nivel de la base, aumenta con el efecto del Campo de instrucción de la milicia (si está construido) y, por último, se multiplica por un multiplicador de escala."
     }
     // FILE: mod_stronghold\const\stronghold_various.nut
     // en = "The <this.World.Assets.getName()>"
@@ -739,7 +739,7 @@ local pairs = [
     {
         // playerFaction.setMotto("\"" + "Soldiers Live" + "\"");
         en = "\"Soldiers Live\""
-        es = "\"Los soldados viven\""
+        es = "«Los soldados viven»"
     }
     // context: ::Stronghold.buildMainBase.playerFaction.setDescription()
     {
@@ -1602,7 +1602,7 @@ local pairs = [
     // context: stronghold_attackers_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_45.png[/img]Your scouts have informed you that a troop of enemies is approaching %destination%, hailing from a place called '%origin%', towards the %direction%."
-        es = "[img]gfx/ui/events/event_45.png[/img]Tus exploradores te informan de que una tropa de enemigos se acerca a %destination%, procedente de un lugar llamado '%origin%', situado al %direction%."
+        es = "[img]gfx/ui/events/event_45.png[/img]Tus exploradores te informan de que una tropa de enemigos se acerca a %destination%, procedente de un lugar llamado «%origin%», situado al %direction%."
     }
     // en = "Prepare to march."
     // en base_es

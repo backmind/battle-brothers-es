@@ -14,7 +14,7 @@ local pairs = [
     // context: ::Const.TipOfTheDay.extend()
     {
         en = "Dynamic Perks: You can press 'Shift' while hovering over a perk in your perk tree to highlight all other perks of the same group."
-        es = "Dynamic Perks: puedes pulsar 'Mayús' mientras pasas el cursor sobre una ventaja de tu árbol de ventajas para resaltar todas las demás ventajas del mismo grupo."
+        es = "Dynamic Perks: puedes pulsar «Mayús» mientras pasas el cursor sobre una ventaja de tu árbol de ventajas para resaltar todas las demás ventajas del mismo grupo."
     }
     // context: ::Const.TipOfTheDay.extend()
     {
