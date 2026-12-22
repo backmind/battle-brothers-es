@@ -95,8 +95,8 @@ igual("(Rage), xxmob_goblin", ::Rosetta.translate("Goblin Ambusher (Rage)"),
 igual("(Tamed), xxmob_orchunter", ::Rosetta.translate("Direwolf (Tamed)"),
       ::Rosetta.translate("Direwolf") + " (domado)");
 igual("-Mimic, xxmob_clone", ::Rosetta.translate("Hans-Mimic"), "Hans-Imitador");
-igual("el Que no muere, xxmob_necromancer", ::Rosetta.translate("Wiederganger the Undying"),
-      "Wiederganger el Que no muere");
+igual("el Que no Muere, xxmob_necromancer", ::Rosetta.translate("Wiederganger the Undying"),
+      "Wiederganger el Que no Muere");
 
 print("=== porcentaje dentro de color (ai_ddebuff_effect) ===\n");
 // Squirrel imprime 7 * 0.01 * 100 como «7»; el % va dentro de la captura :val_tag.

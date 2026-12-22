@@ -60,7 +60,7 @@ Lo que fijó el juego base y que el glosario automático no recoge, porque el ju
 | Fatigue, Maximum Fatigue | Fatiga, Fatiga máxima |
 | Melee Skill, Ranged Skill | Habilidad cuerpo a cuerpo, Habilidad a distancia |
 | Melee Defense, Ranged Defense | Defensa cuerpo a cuerpo, Defensa a distancia |
-| Hit chance | probabilidad de acierto |
+| Hit chance | probabilidad de acertar |
 | turn, round | turno, ronda |
 | tile | casilla |
 | sellsword, mercenary | mercenario |
