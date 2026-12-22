@@ -83,11 +83,13 @@ FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 # 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
 # 21 desde el 20/12: Warden pasa a «Guardián» por decisión de Yass y coincide con su
 # vecino Guardian en la lista de nombres de objeto (item_names.nut).
+# 23 desde el 22/12: los sufijos de arma van en minúscula, como los prefijos, y Southern y
+# «of the South» son «del sur», y Desert y «of the Desert», «del desierto».
 # TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
 # que el chequeo confunde con ánimo, lástima y líderes.
 # DUP_ES 1 desde el 22/12: «the Oldguard» y «the Old Guard» son el mismo título con dos
 # grafías, y los dos son «la Vieja Guardia».
-LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 21, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
+LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
 # La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
 # RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
 # Suben el 20/12 con Legends 20, clasificados uno a uno frente al corpus de Legends 19
@@ -101,7 +103,7 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 21, "TILDES": 3, "TOKENS": 0, "VARIANTE
 # - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
 #   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 21, "RECORTE": 1010, "TILDES": 13, "TOKENS": 735},
+    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1010, "TILDES": 13, "TOKENS": 735},
 }
 
 

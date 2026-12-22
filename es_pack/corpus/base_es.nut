@@ -8083,31 +8083,31 @@ local pairs = [
     }
     {
         en = "of Old"
-        es = "de los Antiguos"
+        es = "de los antiguos"
     }
     {
         en = "of Rage"
-        es = "de la Rabia"
+        es = "de la rabia"
     }
     {
         en = "of Slaughter"
-        es = "de la Masacre"
+        es = "de la masacre"
     }
     {
         en = "of Carnage"
-        es = "de la Matanza"
+        es = "de la matanza"
     }
     {
         en = "of the Gods"
-        es = "de los Dioses"
+        es = "de los dioses"
     }
     {
         en = "of Defiance"
-        es = "del Desafío"
+        es = "del desafío"
     }
     {
         en = "of Heroes"
-        es = "de los Héroes"
+        es = "de los héroes"
     }
     {
         en = "Southern"
@@ -8272,7 +8272,7 @@ local pairs = [
     }
     {
         en = "of the South"
-        es = "del Sur"
+        es = "del sur"
     }
     {
         en = "of the Gilder"
@@ -8280,47 +8280,47 @@ local pairs = [
     }
     {
         en = "of the Desert"
-        es = "del Desierto"
+        es = "del desierto"
     }
     {
         en = "of the Sands"
-        es = "de las Arenas"
+        es = "de las arenas"
     }
     {
         en = "of the Rising Sun"
-        es = "del Sol Naciente"
+        es = "del sol naciente"
     }
     {
         en = "of the Morning"
-        es = "de la Mañana"
+        es = "de la mañana"
     }
     {
         en = "of the Oasis"
-        es = "del Oasis"
+        es = "del oasis"
     }
     {
         en = "of the Stars"
-        es = "de las Estrellas"
+        es = "de las estrellas"
     }
     {
         en = "of the Moon"
-        es = "de la Luna"
+        es = "de la luna"
     }
     {
         en = "of Splendor"
-        es = "del Esplendor"
+        es = "del esplendor"
     }
     {
         en = "of Magnificence"
-        es = "de la Magnificencia"
+        es = "de la magnificencia"
     }
     {
         en = "of Cleansing Fire"
-        es = "del Fuego Purificador"
+        es = "del fuego purificador"
     }
     {
         en = "of Divine Will"
-        es = "de la Voluntad Divina"
+        es = "de la voluntad divina"
     }
     {
         en = "Quick"

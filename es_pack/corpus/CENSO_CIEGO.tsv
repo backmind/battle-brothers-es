@@ -1045,9 +1045,9 @@ item_names.nut	363	ok	Chieftain's	del Jefe
 item_names.nut	368	ok	Despoiler's	del saqueador	pareja con el Saqueador (the Despoiler)
 item_names.nut	369	ok	Reaver's	de los saqueadores	plural que esquiva al vecino Despoiler's
 item_names.nut	371	ok	Chilling	de escarcha	valor de TAREA-modificadores, deliberado
-item_names.nut	378	reparado	of Slaughter	del Masacrador	aplicado: de la Masacre, revisión de licencias aprobada por el propietario el 22/12
-item_names.nut	379	reparado	of Carnage	del Carnicero	del Carnicero es de The Butcher; carnage es carnicería; en tanda: de la Carnicería; aplicado: de la Matanza (elección del propietario sobre de la Carnicería), 24/08; el Carnicero vuelve a ser solo The Butcher
-item_names.nut	381	ok	of Defiance	del Desafío	
+item_names.nut	378	reparado	of Slaughter	del Masacrador	aplicado: de la masacre, revisión de licencias aprobada por el propietario el 22/12; sufijo de arma en minúscula
+item_names.nut	379	reparado	of Carnage	del Carnicero	del Carnicero es de The Butcher; carnage es carnicería; en tanda: de la Carnicería; aplicado: de la matanza (elección del propietario sobre de la Carnicería), 24/08; en minúscula desde el 22/12, como los demás sufijos de arma; el Carnicero vuelve a ser solo The Butcher
+item_names.nut	381	reparado	of Defiance	del Desafío	aplicado: del desafío, sufijo de arma en minúscula por decisión del propietario del 22/12
 item_names.nut	385	ok	Manhunter's	del Cazador de hombres	
 item_names.nut	392	ok	Masterwork	magistral	valor de TAREA-modificadores
 item_names.nut	402	ok	Time-honored	de solera	valor de TAREA-modificadores, deliberado

@@ -38226,27 +38226,27 @@ local pairs = [
     // context: ::Const.Strings.SouthernSuffix.extend()
     {
         en = "of Splendour"
-        es = "del Esplendor"
+        es = "del esplendor"
     }
     // context: ::Const.Strings.SouthernSuffix.extend()
     {
         en = "of the Serpent"
-        es = "de la Serpiente"
+        es = "de la serpiente"
     }
     // context: ::Const.Strings.SouthernSuffix.extend()
     {
         en = "of the Lion"
-        es = "del León"
+        es = "del león"
     }
     // context: ::Const.Strings.SouthernSuffix.extend()
     {
         en = "of the Bear"
-        es = "del Oso"
+        es = "del oso"
     }
     // context: ::Const.Strings.SouthernSuffix.extend()
     {
         en = "of the Eagle"
-        es = "del Águila"
+        es = "del águila"
     }
     // context: ::Const.Strings.WardogNames.extend()
     {
