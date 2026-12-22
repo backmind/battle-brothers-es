@@ -213,6 +213,8 @@
 		'Map Seed': 'Semilla de mapa',
 		'Next': 'Siguiente',
 		'Previous': 'Volver',
+		'Back': 'Volver',
+		'Choose Banner': 'Elegir estandarte',
 		'Cancel': 'Cancelar',
 		'Start': 'Empezar'
 	};

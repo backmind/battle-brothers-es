@@ -49,7 +49,13 @@ const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase
 // constructor) y el menú principal pinta los orígenes al conectarse.
 const alConstruir = {};
 const datosBarra = { addListener: (_canal, _f) => { alConstruir[_canal] = _f; } };
-const campaniaPintada = nuevo('NewCampaignMenuModule', { mScenariosRow: $('<div class="row"/>') });
+const campaniaPintada = nuevo('NewCampaignMenuModule', {
+	mScenariosRow: $('<div class="row"/>'),
+	mContainer: $('<div/>'),
+	mDialogContainer: dialogo()
+});
+campaniaPintada.mBannerListButton = campaniaPintada.mContainer.createTextButton('Choose Banner');
+campaniaPintada.mCancelButton = campaniaPintada.mContainer.createTextButton('Cancel');
 [0, 3, 4, 98, 99, 5].forEach((g) =>
 {
 	campaniaPintada.addScenarioHeader(g, campaniaPintada.mScenariosRow, ['Submod Origins']);
@@ -137,6 +143,16 @@ console.log('=== campaña nueva: cabeceras pintadas antes de cargar legends_es.j
 	comprueba('dificultad', pintado[0], 'Dificultad: <img src="coui://gfx/ui/images/difficulty_easy.png"/>');
 	comprueba('las demás', [2, 4, 6, 8, 10].map((i) => pintado[i]).join(' | '), 'Con avatar | Especiales | A medida | Aleatorios | Submod Origins');
 	comprueba('los orígenes no se tocan', pintado[1], 'Special');
+}
+
+console.log('=== campaña nueva: lista de estandartes (20.0.10) ===');
+{
+	const texto = (_b) => campaniaPintada[_b].find('.label').text();
+	comprueba('botón', texto('mBannerListButton'), 'Elegir estandarte');
+	campaniaPintada.mCancelButton.changeButtonText('Back');
+	comprueba('volver de la lista', texto('mCancelButton'), 'Volver');
+	campaniaPintada.mCancelButton.changeButtonText('Previous');
+	comprueba('volver al origen', texto('mCancelButton'), 'Volver');
 }
 
 console.log('=== campamento: configuración de la recolección ===');
