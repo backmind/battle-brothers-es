@@ -84,7 +84,7 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 ## El corpus en cifras
 
-Las cifras del juego base y sus expansiones salen del corpus de este repositorio, y la CI comprueba en cada cambio que siguen al día. La traducción de Legends 20 suma otros 19.344 pares, con unas 512.000 palabras del original (543.000 en castellano), frente a las 558.000 del juego base. Entre los dos pasan del millón.
+Las cifras del juego base y sus expansiones salen del corpus de este repositorio, y la CI comprueba en cada cambio que siguen al día. La traducción de Legends 20 suma otros 19.347 pares, con unas 512.000 palabras del original (543.000 en castellano), frente a las 558.000 del juego base. Entre los dos pasan del millón.
 
 <!-- METRICAS:INICIO (autogenerado por es_pack/tools/update_readme_metrics.py; no editar a mano) -->
 | | |
