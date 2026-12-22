@@ -7614,7 +7614,7 @@ local pairs = [
     // context: ::Const.World.LocationNames.RF_DraugrCrypt
     {
         en = "Vault of the Lost Reaver"
-        es = "Bóveda del Saqueador Perdido"
+        es = "Bóveda del Asaltante Perdido"
     }
     // context: ::Const.World.LocationNames.RF_DraugrCrypt
     {
