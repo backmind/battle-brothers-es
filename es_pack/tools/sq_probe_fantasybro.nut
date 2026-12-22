@@ -48,7 +48,9 @@ local function plantilla( _text, _vars ) {
 local delRuntime = ::buildTextFromTemplate;
 // Modern Hooks: se guarda el enganche para aplicarlo a mano a una clase falsa.
 local enganches = {};
-::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }};
+::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }
+                          hookTree = function ( _src, _f ) { enganches[_src] <- _f; }};
+::Hooks.hasMod <- @(_id) _id == "mod_legends";
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/fantasybro.nut", true);
 igual("fantasybro.nut envuelve ::buildTextFromTemplate", ::buildTextFromTemplate != delRuntime, true);
 
@@ -75,7 +77,7 @@ foreach (lema in ["\"Deeper than Blood, Harder than Steel\"", "\"One Will, Many 
 
 print("=== botones que chocan con el base (event.getUIButtons) ===\n");
 igual("engancha scripts/events/event", "scripts/events/event" in enganches, true);
-local q = {getUIButtons = null};
+local q = {getUIButtons = null, getUIList = null};
 enganches["scripts/events/event"](q);
 local function botonesDe( _id, _textos ) {
     local evento = {m = {ID = _id}};
@@ -88,6 +90,41 @@ igual("«Armor» en el pergamino", pergamino[0], "Armadura");
 igual("«Helmet» en el pergamino, el del base", pergamino[1], ::Rosetta.translate("Helmet"));
 igual("fuera de los eventos del mod, el par del base",
       botonesDe("event.other_event", ["Good"])[0], ::Rosetta.translate("Good"));
+
+print("=== el pasado Vigilante (fantasy_monster_encounter_12_event) ===\n");
+local a = {getTitle = null, getName = null};
+enganches["scripts/entity/tactical/actor"](a);
+// Debajo, los getters de Rosetta (rosetta/hooks.nut).
+local getTitle = a.getTitle(function () { return ::Rosetta._(this.m.Title); });
+local getName = a.getName(function () { return ::Rosetta._(this.m.Name) + " " + ::Rosetta._(this.m.Title); });
+strs["Vigilant"] <- "Vigilante";  // el par de Legends, que esta sonda no carga
+local function hermano( _nombre, _titulo, _genero, _marca ) {
+    return {m = {Name = _nombre, Title = _titulo}, getGender = @() _genero,
+            getFlags = @() {has = @(_f) _marca && _f == "PastDone"}};
+}
+foreach (caso in [
+    ["hombre", hermano("Hans", "Vigilante", 0, true), "Justiciero"],
+    ["mujer", hermano("Ana", "Vigilante", 1, true), "Justiciera"],
+    ["sin la marca del evento", hermano("Hans", "Vigilante", 0, false), "Vigilante"],
+    ["«Vigilant», con la marca", hermano("Hans", "Vigilant", 0, true), "Vigilante"],
+    ["otro pasado", hermano("Hans", "Orphan", 0, true), "Huérfano"],
+]) {
+    local en = caso[1].m.Title;
+    igual("título, " + caso[0], getTitle.call(caso[1]), caso[2]);
+    igual("nombre, " + caso[0], getName.call(caso[1]), caso[1].m.Name + " " + caso[2]);
+    igual("lo guardado no cambia, " + caso[0], caso[1].m.Title, en);
+}
+local function lineaDe( _id, _bro, _texto ) {
+    local evento = {m = {ID = _id, HedgeKnight1 = _bro}};
+    local original = @() [{title = "", items = [{id = 10, text = ::Rosetta._(_texto)}]}];
+    return q.getUIList(original).bindenv(evento)()[0].items[0].text;
+}
+local DOCE = "event.fantasy_monster_encounter_12_event";
+igual("lista, hombre", lineaDe(DOCE, hermano("Hans", "", 0, true), "Hans was a Vigilante"), "Hans era un Justiciero");
+igual("lista, mujer", lineaDe(DOCE, hermano("Ana", "", 1, true), "Ana was a Vigilante"), "Ana era una Justiciera");
+igual("lista, otro pasado", lineaDe(DOCE, hermano("Hans", "", 0, true), "Hans was a Orphan"), "Hans era un Huérfano");
+igual("lista, otro evento", lineaDe("event.other", null, "Hans was a Vigilante"), "Hans was a Vigilante");
+igual("«Vigilante» sigue sin par", "Vigilante" in strs, false);
 
 print("=== coletillas de nombres tácticos ===\n");
 igual("(Rage), xxmob_goblin", ::Rosetta.translate("Goblin Ambusher (Rage)"),

@@ -1571,7 +1571,7 @@ local pairs = [
     // en = "Executioner"
     // en base_es
     // context: fantasy_monster_encounter_12_event.create.m.Screens.push().start.back_type
-    // en = "Vigilante"  // se queda igual: es también el «es» de Vigilant y Watchful, y un par volvería a traducirlo
+    // en = "Vigilante"  // sin par: es también el «es» de Vigilant y Watchful, y un par volvería a traducirlo; «Justiciero» lo pone fantasybro.nut
     // context: fantasy_monster_encounter_12_event.create.m.Screens.push().start.back_type
     {
         en = "Daydreamer"
