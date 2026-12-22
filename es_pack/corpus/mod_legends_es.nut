@@ -99693,7 +99693,7 @@ local pairs = [
     // context: legend_seer_background.create.m.Titles
     {
         en = "the White"
-        es = "la Blanca"
+        es = "el Blanco"
     }
     // context: legend_seer_background.create.m.Titles
     {

@@ -35,6 +35,7 @@ local version = @(_v) split(_v, ".").reduce(@(a, b) a.tointeger() * 1000 + b.toi
 ::mods_hookBaseClass <- @(_src, _f) null;
 ::mods_hookExactClass <- @(_src, _f) null;
 local tr = {["the Brave"] = "el Valiente", ["the Old Wolf"] = "el Viejo Lobo",
+            ["the White"] = "el Blanco",
             ["the Shieldmaiden"] = "la Escudera", Crafting = "Fabricación", Cooking = "Cocina"};
 ::Rosetta <- {_ = @(_s, _id = null) _s in tr ? tr[_s] : _s};
 
@@ -93,6 +94,7 @@ local function actor( _nombre, _titulo, _genero ) {
 foreach (caso in [
     ["mujer", actor("Ana", "the Brave", 1), "la Valiente", "Ana la Valiente"],
     ["mujer, título de varias palabras", actor("Ana", "the Old Wolf", 1), "la Vieja Loba", "Ana la Vieja Loba"],
+    ["vidente", actor("Ana", "the White", 1), "la Blanca", "Ana la Blanca"],
     ["hombre", actor("Hans", "the Brave", 0), "el Valiente", "Hans el Valiente"],
     ["sin género (neutro)", actor("Hans", "the Brave", -1), "el Valiente", "Hans el Valiente"],
     ["mujer con título ya femenino", actor("Ana", "the Shieldmaiden", 1), "la Escudera", "Ana la Escudera"],

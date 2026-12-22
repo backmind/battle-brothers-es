@@ -1392,6 +1392,7 @@ def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     t = tabla(pares)
     assert t["el Valiente"] == "la Valiente"
     assert t["el Penitente"] == "la Penitente"
+    assert t["el Blanco"] == "la Blanca"  # «the White», de la vidente de Legends
     assert t["El Centinela"] == "La Centinela"
     assert t["El Misericordioso"] == "La Misericordiosa"
     assert t["El Unicornio"] == "La Unicornio"
@@ -1427,7 +1428,8 @@ def test_sonda_del_enganche_con_legends(tmp_path):
         pytest.skip("sin la fuente de Legends (lotes.py extraer)")
     nut = tmp_path / "titulos_es.nut"
     nut.write_bytes(emite(tabla([("the Brave", "el Valiente"),
-                                 ("the Old Wolf", "el Viejo Lobo")])).encode("utf-8"))
+                                 ("the Old Wolf", "el Viejo Lobo"),
+                                 ("the White", "el Blanco")])).encode("utf-8"))
     env = dict(os.environ, ROSETTA_DIR=str(REPO), LEGENDS_DIR=str(legends), TITULOS_NUT=str(nut))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_legends.nut")],
                        capture_output=True, env=env)
