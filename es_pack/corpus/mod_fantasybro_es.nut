@@ -6976,7 +6976,7 @@ local pairs = [
     // context: sb_shieldbash_skill.getTooltip.ret.push().text
     {
         en = "Attack hit chance is always fixed at 65%"
-        es = "La probabilidad de acertar del ataque está fijada siempre en el 65%"
+        es = "La probabilidad de acertar con el ataque es siempre del 65%"
     }
     // context: sb_shieldbash_skill.getTooltip.ret.push().text
     {
