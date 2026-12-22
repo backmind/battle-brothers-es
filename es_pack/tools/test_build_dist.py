@@ -2533,6 +2533,44 @@ def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
     assert "CASAS: %d\n" % len(casas) in salida.replace("\r", "") and "FALLOS: 0" in salida, salida[-3000:]
 
 
+def _fallos_resaltado(es):
+    """Lo que incumple la regla de resaltado en la descripción de un origen."""
+    fallos = ["color %s" % c for c in re.findall(r"\[color=([^\]]*)\]", es)
+              if c not in ("#dda21f", "#1e861e", "#a22424")]
+    # El dorado es de las cabeceras: solo al empezar una línea.
+    fallos += ["dorado a mitad de línea: " + m[1] for m in re.finditer(r"\[color=#dda21f\](.*?)\[/color\]", es)
+               if not re.search(r"(^|\n|\[p\])\s*$", es[:m.start()])]
+    # Los datos van en verde o rojo: aquí se quitan y no debe quedar ninguno.
+    resto = re.sub(r"\[color=#(1e861e|a22424)\].*?\[/color\]", "", es)
+    fallos += ["sin marcar: " + m for m in re.findall(r"\d+ ?%|\+\d+", resto)]
+    fallos += ["ventaja sin marcar: " + m for m in re.findall(r"\bla ventaja «?[A-ZÁÉÍÓÚÑ]\w*", resto)]
+    return fallos
+
+
+def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
+    """Descripciones de los orígenes (decisión de Yass del 22/12): cabeceras en
+    dorado, y en verde o rojo la cifra o la ventaja que favorece o perjudica.
+    Si el color es el que toca, o si falta un dato sin cifra, no lo ve el test."""
+    from build_dist import CORPUS
+    from lotes import bloques
+
+    assert _fallos_resaltado("[p][color=#dda21f]Uno:[/color] Un [color=#1e861e]5%[/color] más.[/p]") == []
+    for malo in ("[color=%positive%]5%[/color]", "Hay [color=#dda21f]brutos[/color]", "un 5% más",
+                 "obtiene la ventaja Berserker", "obtiene la ventaja «Esquivar»", "obtienen +10"):
+        assert _fallos_resaltado(malo), malo
+
+    vistos, malos = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
+            if ("scenarios\\world\\" not in b.file or not b.es or "[color=" not in b.es
+                    or (b.contexto and not b.contexto.endswith("m.Description"))):
+                continue
+            vistos += 1
+            malos += [(nombre, b.file.split("\\")[-1], f) for f in _fallos_resaltado(b.es)]
+    assert vistos > 50, vistos
+    assert malos == []
+
+
 def test_las_marcas_de_color_de_legends_solo_van_donde_el_ingles_las_lleva():
     """%positive%, %perk% y las demás las sustituye Legends al montar el texto con
     ::Legends.tooltip. Si el inglés no lleva ninguna, su texto no pasa por ahí:

@@ -61622,7 +61622,7 @@ local pairs = [
     }
     {
         en = "[p=c][img]gfx/ui/events/event_181.png[/img][/p][p]Fueled by an unquenchable thirst for knowledge, the Anatomists have spent years dissecting the exotic and the alien. With social mores dogging their research, however, they've turned to you to form a mercenary company and provide them a new source of fresh specimens.\n\n[color=#bcad8c]Anatomists:[/color] Start with three men and high funds.\n[color=#bcad8c]Researchers:[/color] Research the corpses of your fallen foes and gain knowledge to empower your men.\n[color=#bcad8c]Not Fighters:[/color] Your men will never be of Confident morale.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_181.png[/img][/p][p]Movidos por una sed insaciable de conocimiento, los Anatomistas llevan años diseccionando lo exótico y lo extraño. Pero las normas sociales estorban su labor, y han recurrido a ti para formar una compañía que les traiga especímenes frescos.\n\n[color=#dda21f]Anatomistas:[/color] Comienza con tres hombres y fondos elevados.\n[color=#dda21f]Investigadores:[/color] Investiga los cadáveres enemigos y obtén saber para fortalecer a tus hombres.\n[color=#dda21f]No son luchadores:[/color] Nunca tendrán moral «Confiado».[/p]"
+        es = "[p=c][img]gfx/ui/events/event_181.png[/img][/p][p]Movidos por una sed insaciable de conocimiento, los Anatomistas llevan años diseccionando lo exótico y lo extraño. Pero las normas sociales estorban su labor, y han recurrido a ti para formar una compañía que les traiga especímenes frescos.\n\n[color=#dda21f]Anatomistas:[/color] Comienza con tres hombres y fondos elevados.\n[color=#dda21f]Investigadores:[/color] Investiga los cadáveres enemigos y obtén saber para fortalecer a tus hombres.\n[color=#dda21f]No son luchadores:[/color] Nunca tendrán moral «[color=#a22424]Confiado[/color]».[/p]"
     }
     {
         en = "\x7bCaptain? Is it alright if I call you captain? Ah, of course it is. What? No, we were not calling you by another name. Yers is a smooth costard, good sir, and we would not be of such derring-do to refer to you as a sellsword who is as ordinary as any of our coetaneous clodpolls, or state that we were in some sense importuning commerce by conducting business with a man of your particular skills. No sir, we would not. We are not children of perdition, sir.\x7d"
@@ -61638,7 +61638,7 @@ local pairs = [
     }
     {
         en = "Will never be of confident morale"
-        es = "Nunca tendrá moral «Confiado»"
+        es = "Nunca tendrá moral «[color=#a22424]Confiado[/color]»"
     }
     // FILE: scripts\scenarios\world\beast_hunters_scenario.nut
     {
@@ -62054,7 +62054,7 @@ local pairs = [
     }
     {
         en = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]For years you've made a decent living by poaching in the local woods, evading your lord's men by being quick on your feet. But pickings have become slimmer and slimmer, and you're faced with a decision - how to make a living when all you know is how to use a bow?\n\n[color=#bcad8c]Hunters:[/color] Start with a group of three woodsmen.\n[color=#bcad8c]Expert Scouts:[/color] You move faster and can always get a scouting report for any enemies near you.\n[color=#bcad8c]Travel Light:[/color] You can carry fewer items in your company's inventory.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]Durante años te has ganado bien la vida cazando furtivamente, esquivando a los hombres de tu señor gracias a tus pies ligeros. Pero la caza escasea cada vez más y debes decidir: ¿cómo ganarte la vida si solo sabes usar un arco?\n\n[color=#dda21f]Cazadores:[/color] Comienza con tres guardabosques.\n[color=#dda21f]Exploradores expertos:[/color] Te mueves más rápido y siempre obtienes un informe de exploración de los enemigos cercanos.\n[color=#dda21f]Viaje ligero:[/color] Puedes llevar menos objetos en el inventario de tu compañía.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]Durante años te has ganado bien la vida cazando furtivamente, esquivando a los hombres de tu señor gracias a tus pies ligeros. Pero la caza escasea cada vez más y debes decidir: ¿cómo ganarte la vida si solo sabes usar un arco?\n\n[color=#dda21f]Cazadores:[/color] Comienza con tres guardabosques.\n[color=#dda21f]Exploradores expertos:[/color] Te mueves más rápido y siempre obtienes un informe de exploración de los enemigos cercanos.\n[color=#dda21f]Viaje ligero:[/color] Puedes llevar menos objetos en el alijo de tu compañía.[/p]"
     }
     {
         en = "\x7bA bit of a devious runt, though a good man at heart. %name% used to hunt for his local liege, but when the nobleman died falling into an unseen ravine the hunter was blamed and kicked out of court. With some guile, he turned his hunting talents into poaching and fur trade. He is of a merchant's mind and was quick to engender the idea of mercenary work because of it.\x7d"
