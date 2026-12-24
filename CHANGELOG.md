@@ -48,7 +48,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 - **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.
 - **Lo bueno y lo malo de cada origen, a la vista.** Al empezar una campaña, unas descripciones marcaban en color las cifras que te favorecen o te perjudican y otras no. Ahora todas, las del juego y las de Legends, llevan en verde lo que te favorece y en rojo lo que te perjudica, tanto las cifras como las ventajas que recibe tu gente. Y todas separan igual la presentación de la lista de rasgos, con una línea en blanco.
-- **Los destinos del puerto, enteros.** Los nombres largos se cortaban, y «Navegar a Muelle de la Roca» se quedaba en «Navegar a Muelle de la». Con Legends, le pasaba lo mismo al botón de la tienda en la pantalla del comandante, que decía «Tienda de» en vez de «Tienda de suministros».
+- **Los destinos del puerto, enteros.** Los nombres largos se cortaban, y «Navegar a Muelle de la Roca» se quedaba en «Navegar a Muelle de la». Además, el precio del pasaje decía «Contratar», pegado al icono de las monedas, y ahora dice «Inicial», igual que en las demás pantallas de costes. Con Legends, le pasaba lo mismo al botón de la tienda en la pantalla del comandante, que decía «Tienda de» en vez de «Tienda de suministros».
 - **Las herramientas y suministros, con Legends.** La descripción que sale al pasar el ratón por ellos estaba entera en inglés.
 
 ## [5.1.1] - 2026-12-20

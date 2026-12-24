@@ -1698,6 +1698,22 @@ def test_sonda_de_los_anchos_del_juego_base():
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_el_pago_inicial_se_llama_igual_en_todas_las_pantallas():
+    """«Up Front», el pago por adelantado del desglose de costes, decía
+    «Contratar» también en el puerto y en el taxidermista, y no cabía antes del
+    icono de las monedas. Va como en legends_es.js, que lo pone con Legends."""
+    import re
+
+    from build_dist import SRC
+
+    legends = (SRC / "ui/mods/mod_battle_brothers_es/legends_es.js").read_text(encoding="utf-8")
+    inicial = re.search(r"'Up Front': '([^']+)'", legends)[1]
+    rotulos = {f.name: re.findall(r'"costs-label [^"]*">([^<]*)<', f.read_text(encoding="utf-8"))
+               for f in (SRC / "ui/screens/world").rglob("*.js")}
+    rotulos = {n: r[0] for n, r in rotulos.items() if r}
+    assert len(rotulos) == 4 and set(rotulos.values()) == {inicial}, rotulos
+
+
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
     """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
     zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
