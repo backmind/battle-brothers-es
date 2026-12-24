@@ -646,6 +646,36 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     try { consulta.general_queryUIProfessionTooltipData(1, "falla"); } catch (e) { visto = e; }
     comprueba("consulta de profesión: el fallo de Legends sale igual", visto, "fallo de Legends");
     comprueba("consulta de profesión: y el original tampoco cambia", defs[0].Tooltip, crudo);
+    // Al contratar, una profesión de rama que el personaje no tiene en su árbol
+    // sale de Branches.getProfession (la función real de Legends), que clona el
+    // compartido en cada llamada: la consulta no recibe el objeto del pack.
+    {
+        local B = P.Branches, nombres = B.getNames;
+        dofile(fuente + "helper/skills/profession_branches.nut", true);
+        B.getNames = nombres;
+        P.ProfessionDefs <- {}; P.LookupMap <- {}; B.Depth <- {};
+        foreach (i, d in defs) { P.ProfessionDefs[d.Const] <- i; P.LookupMap[d.ID] <- d; }
+        local pide = function (_id) { return ::Tactical.getEntityByID(1).getBackground().getProfession(_id); }
+        ::Tactical.getEntityByID = @(_id) {getBackground = @() {m = {ProfessionTreeMap = {}}, getProfession = function (_p) {
+            return _p in this.m.ProfessionTreeMap ? this.m.ProfessionTreeMap[_p] : ::Legends.Professions.Branches.getProfession(_p);
+        }}};
+        local rama = {general_queryUIProfessionTooltipData = function (_e, _p) {
+            local p = pide(_p);
+            if (_e == "falla") throw "fallo de Legends";
+            return [{id = 2, type = "description", text = p.Tooltip}];
+        }};
+        enganches["ui/screens/tooltip/tooltip_events"](rama);
+        local real = B.getProfession, id = defs[0].ID;
+        comprueba("profesión de rama: Legends da un clon", pide(id) != pide(id), true);
+        comprueba("profesión de rama: descripción en castellano", rama.general_queryUIProfessionTooltipData(1, id)[0].text,
+                  o.convertEntityToUIData(null, null).professionTree[0][0].Tooltip);
+        comprueba("profesión de rama: el compartido no cambia", defs[0].Tooltip, crudo);
+        comprueba("profesión de rama: Legends recupera su función", B.getProfession == real, true);
+        visto = null;
+        try { rama.general_queryUIProfessionTooltipData("falla", id); } catch (e) { visto = e; }
+        comprueba("profesión de rama: el fallo de Legends sale igual", visto, "fallo de Legends");
+        comprueba("profesión de rama: y también recupera su función", B.getProfession == real && pide(id).Tooltip == crudo, true);
+    }
     foreach (i, n in ["Meal Preparation", "Alcohol Preparation", "Hunting"]) defs[i].Name = n;
     local tr = @(_s) ::Rosetta.translate(_s);
     comprueba("ramas de una profesión", tr("Leads to " + P.Branches.getNames([0, 1], " and ")), "Conduce a Preparación de comidas y Preparación de alcohol");

@@ -386,14 +386,24 @@ local caido = function (_t, _script) {
         envuelveSq(o, f, traducirTooltip);
     // La descripción de la profesión se compone dentro, con las variables del
     // personaje: se le da ya traducida y se devuelve la suya, que es la del árbol
-    // compartido y Legends la busca en inglés.
+    // compartido y Legends la busca en inglés. Si la profesión no está en el árbol
+    // del personaje (casi siempre al contratar), Legends saca un clon nuevo de
+    // Branches.getProfession en cada llamada: mientras dura la consulta, esos
+    // clones salen ya traducidos.
     envuelveSq(o, "general_queryUIProfessionTooltipData", @(consulta) function (_entityId, _professionId) {
         local e = ::Tactical.getEntityByID(_entityId), p = null;
         if (e != null) p = e.getBackground().getProfession(_professionId);
         if (p == null) return consulta.call(this, _entityId, _professionId);
         local suyo = p.Tooltip, r = null, fallo = null;
+        local ramas = ::Legends.Professions.Branches, saca = "getProfession" in ramas ? ramas.getProfession : null;
         p.Tooltip = profesion(suyo);
+        if (saca != null) ramas.getProfession = function (_id) {
+            local c = saca.call(this, _id);
+            if (c != null) c.Tooltip = profesion(c.Tooltip);
+            return c;
+        }
         try { r = consulta.call(this, _entityId, _professionId); } catch (x) { fallo = x; }
+        if (saca != null) ramas.getProfession = saca;
         p.Tooltip = suyo;
         if (fallo != null) throw fallo;
         return r;
