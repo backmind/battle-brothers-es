@@ -1798,6 +1798,29 @@ def test_sonda_de_los_textos_que_monta_legends(tmp_path):
         assert bien == total > 30, salida[-6000:]
 
 
+def test_los_origenes_llevan_todos_el_mismo_formato():
+    """Los orígenes con cabeceras doradas van como en el juego base: entradilla,
+    línea en blanco, y un salto simple antes de cada cabecera siguiente. Legends
+    mezcla formatos, y al copiarlos se veían distintos unos de otros."""
+    import re
+
+    from build_dist import REPO
+
+    vistos, mal = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        texto = (REPO / "es_pack" / "corpus" / nombre).read_text(encoding="utf-8")
+        for n, linea in enumerate(texto.split("\n"), 1):
+            m = re.match(r'\s*es = "\[p=c\]\[img\][^"]*?\[/img\]\[/p\](?:\[p\])?(.*)"$', linea)
+            saltos = m and re.findall(r"((?:\\n)+) *\[color=#dda21f\]", m[1])
+            if not saltos:
+                continue
+            vistos += 1
+            if (saltos != ["\\n\\n"] + ["\\n"] * (len(saltos) - 1) or m[1].startswith(" ")
+                    or "\\n " in m[1] or "  " in m[1] or m[1].endswith("\\n\\n")):
+                mal.append("%s:%d" % (nombre, n))
+    assert vistos > 50 and mal == []
+
+
 def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
     """Las descripciones de las tiendas del campamento y dos intros de eventos se
     montan sumando literales; Rosetta ve la suma, así que el corpus tiene que
