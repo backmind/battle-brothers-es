@@ -184,7 +184,7 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 	const boton = hueco.createTextButton('Building');
 	const letra = (_b) => parseFloat(_b.find('.label').css('font-size') || '1.8');
 	boton.changeButtonText('Campo de entrenamiento');
-	comprueba('tienda: nombre largo', letra(boton) >= 1.3 && letra(boton) <= 1.4, true);
+	comprueba('tienda: nombre largo', letra(boton) >= 1.2 && letra(boton) <= 1.3, true);
 	comprueba('tienda: el nombre no cambia', boton.find('.label').text(), 'Campo de entrenamiento');
 	boton.changeButtonText('Cocina');
 	comprueba('tienda: nombre corto', letra(boton), 1.8);
@@ -195,7 +195,7 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 	const ajustes = $('<div class="msu-settings-screen"/>');
 	const barra = $('<div class="l-tab-button"/>');
 	ajustes.append(barra);
-	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.47, true);
+	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.38, true);
 	comprueba('pestaña de ajustes corta', letra(barra.createTabTextButton('Obituario')), 1.8);
 
 	const ficha = nuevo('CharacterScreenProfessionModule', { mCampPanel: $('<div class="profession-camp-panel"/>') });

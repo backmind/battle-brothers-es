@@ -643,9 +643,9 @@
 	};
 	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
 	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
-	// Los dos miden unos 17.5rem, con su imagen a esa medida, y no hay sitio
-	// para ensancharlos. Se baja la letra lo justo, con el ancho del texto
-	// calculado por tipos de letra (FreeUniversal, medido con la tipografía del
+	// Los dos miden unos 17.5rem, pero el marco dibujado en su imagen deja 15.5
+	// por dentro, y no hay sitio para ensancharlos: el texto se queda en 15.
+	// Se baja la letra lo justo, con el ancho del texto calculado por tipos de letra (FreeUniversal, medido con la tipografía del
 	// juego: se desvía menos de un 3 %).
 	var anchoEm = function (_texto)
 	{
@@ -661,7 +661,7 @@
 	var ajustaLetra = function (_boton, _texto)
 	{
 		if (typeof _texto !== 'string' || _texto === '') return;
-		var letra = Math.min(1.8, Math.floor(1620 / anchoEm(_texto)) / 100);
+		var letra = Math.min(1.8, Math.floor(1500 / anchoEm(_texto)) / 100);
 		_boton.findButtonText().css('font-size', letra < 1.8 ? letra + 'rem' : '');
 	};
 
