@@ -1,6 +1,7 @@
 # Cada lunes mira si el juego, MSU o Rosetta han publicado algo que toque lo que el pack
-# usa de ellos, y pasa los tests con la Rosetta que aún no ha salido. No construye ni publica nada: si encuentra algo, abre una issue
-# (o comenta en la que ya esté abierta) con el informe.
+# usa de ellos, y pasa los tests con la Rosetta que aún no ha salido. No construye ni
+# publica nada: si encuentra algo, abre una issue (o comenta en la que ya esté abierta)
+# con el informe.
 name: vigilancia
 on:
   schedule:
@@ -18,9 +19,12 @@ jobs:
       issues: write
     env:
       PYTHONUTF8: "1"
-      GH_TOKEN: ${{ github.token }}
+    # El token puede escribir issues y «Rosetta sin publicar» ejecuta código ajeno:
+    # solo lo reciben los pasos que llaman a gh.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
@@ -28,6 +32,8 @@ jobs:
 
       # La última release de MSU, que es lo que instalan los jugadores.
       - name: MSU
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh release download --repo MSUTeam/MSU --pattern '*.zip' --dir msu
           version=$(gh release view --repo MSUTeam/MSU --json tagName --jq .tagName)
@@ -110,6 +116,8 @@ jobs:
           } >> informe.md
 
       - name: Informe
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           cat informe.md >> "$GITHUB_STEP_SUMMARY"
           if [ -f msu.ok ] && [ -f rosetta.ok ] && [ -f siguiente.ok ] && [ -f juego.ok ]; then exit 0; fi
