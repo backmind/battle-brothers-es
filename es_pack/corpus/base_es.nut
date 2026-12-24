@@ -53779,6 +53779,133 @@ local pairs = [
         en = "von Schwarzburg"
         es = "von Schwarzburg"
     }
+    // Casas que conservan su nombre y lo tienen como par idéntico en este corpus: también
+    // conservan el «von». Van escritas una a una porque Rosetta, después de la 0.6.0, da por
+    // traducido un par idéntico, y la regla de abajo sacaría «de Kaltenborn».
+    {
+        en = "von Adelheim"
+        es = "von Adelheim"
+    }
+    {
+        en = "von Adelreich"
+        es = "von Adelreich"
+    }
+    {
+        en = "von Ammondt"
+        es = "von Ammondt"
+    }
+    {
+        en = "von Armsberg"
+        es = "von Armsberg"
+    }
+    {
+        en = "von Bartholin"
+        es = "von Bartholin"
+    }
+    {
+        en = "von Berengar"
+        es = "von Berengar"
+    }
+    {
+        en = "von Dieter"
+        es = "von Dieter"
+    }
+    {
+        en = "von Eberlin"
+        es = "von Eberlin"
+    }
+    {
+        en = "von Eiglof"
+        es = "von Eiglof"
+    }
+    {
+        en = "von Folsach"
+        es = "von Folsach"
+    }
+    {
+        en = "von Goswin"
+        es = "von Goswin"
+    }
+    {
+        en = "von Gota"
+        es = "von Gota"
+    }
+    {
+        en = "von Grauwall"
+        es = "von Grauwall"
+    }
+    {
+        en = "von Grimmund"
+        es = "von Grimmund"
+    }
+    {
+        en = "von Gunbald"
+        es = "von Gunbald"
+    }
+    {
+        en = "von Hagen"
+        es = "von Hagen"
+    }
+    {
+        en = "von Harkon"
+        es = "von Harkon"
+    }
+    {
+        en = "von Hedin"
+        es = "von Hedin"
+    }
+    {
+        en = "von Kaltenborn"
+        es = "von Kaltenborn"
+    }
+    {
+        en = "von Krieger"
+        es = "von Krieger"
+    }
+    {
+        en = "von Niedergard"
+        es = "von Niedergard"
+    }
+    {
+        en = "von Osten"
+        es = "von Osten"
+    }
+    {
+        en = "von Perowinger"
+        es = "von Perowinger"
+    }
+    {
+        en = "von Rabenholt"
+        es = "von Rabenholt"
+    }
+    {
+        en = "von Rosenving"
+        es = "von Rosenving"
+    }
+    {
+        en = "von Ruhmolt"
+        es = "von Ruhmolt"
+    }
+    {
+        en = "von Sommerwein"
+        es = "von Sommerwein"
+    }
+    {
+        en = "von Steinwall"
+        es = "von Steinwall"
+    }
+    {
+        en = "von Thurah"
+        es = "von Thurah"
+    }
+    {
+        en = "von Weilburg"
+        es = "von Weilburg"
+    }
+    {
+        en = "von Winterhall"
+        es = "von Winterhall"
+    }
     {
         // character.setTitle("von " + this.m.Name);
         mode = "pattern"

@@ -2487,6 +2487,20 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
     assert "FALLOS: 0" in salida, salida[-3000:]
 
 
+def test_las_casas_que_no_cambian_llevan_su_von_escrito():
+    """Rosetta, después de la 0.6.0, da por traducido un par idéntico: la regla
+    «von <name:t>» sacaría «de Kaltenborn» para las casas que conservan su
+    nombre y lo tienen como par en el base. Cada una necesita su literal."""
+    from build_dist import CORPUS, REPO
+
+    tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
+    pares = dict(re.findall(r'\ben = "([^"\n]*)"\n\s*es = "([^"\n]*)"', CORPUS.read_text(encoding="utf-8")))
+    iguales = [en for en, es in (l.split("\t")[:2] for l in tabla.splitlines()[1:])
+               if en == es and pares.get(en) == en]
+    assert iguales
+    assert [en for en in iguales if pares.get("von " + en) != "von " + en] == []
+
+
 def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
     """Las casas nobles se nombran con literales que a veces son también un arma
     o un pueblo. Corre sq_probe_casas.nut con el runtime real, los packs como en
