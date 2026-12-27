@@ -19,7 +19,7 @@ const sinEtiquetas = (_h) => _h.replace(/<[^>]*>/g, '');
 const casaSimple = (_n, _s) =>
 {
 	if (_s === '*') return true;
-	const m = /^([a-z]*)((?:\.[\w-]+)*)$/.exec(_s);
+	const m = /^([a-z]\w*|)((?:\.[\w-]+)*)$/.exec(_s);
 	if (!m) return false;
 	if (m[1] && m[1] !== _n.tag) return false;
 	return m[2].split('.').filter(Boolean).every((c) => _n.clases.has(c));

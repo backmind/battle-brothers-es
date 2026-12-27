@@ -101,10 +101,13 @@ Los tokens de evento (`%commander%`, `%employer%`, `%companyname%`, `%hedgeknigh
 
 La tabla `Const.Strings.FT` de `mod_xx_string.nut` trae listas largas en una sola cadena (la lista numerada de habilidades del libro, por ejemplo). Tradúcelas enteras, respetando numeración, paréntesis de requisitos («(Melee Skill, Requirements: Melee Weapon)», «(Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)») y saltos `\n`.
 
+La guía de habilidades (`scripts\mods\skillbook_*.nut`, un mod aparte con su propia ventana) lleva sus rótulos en la tabla `::SkillbookConfig`: son textos de interfaz, cortos. Las claves que solo usa el código (`toggle`, `show`, nombres de tecla) son cadenas internas.
+
 Los fragmentos de descripción de los reclutas de Fantasy Town (`xxfantasytown.nut`, listas `oneG` y `twoG`) se pegan uno detrás de otro en partida: la segunda frase empieza con un espacio, y tiene que seguir empezando con un espacio en castellano.
 
 ## Sutilezas ya verificadas
 
 - **Enclíticos, por sus dos lados.** Lleva tilde si queda esdrújula o sobresdrújula (*ignóralo*, *cuéntamelo*) y no la lleva si queda llana (*dime*, *hazlo*, *dilo*).
 - **Anglicismos.** *Apparently* abriendo oración es «por lo visto» o «al parecer». *Assume* es «suponer». *Eventually* es «al final», no «eventualmente».
-- **Comillas.** Las del texto narrativo van como en el inglés del par; no cambies `\"` por otras.
+- **Ortografía y estilo.** Mandan las normas de «Estilo» en [CONTRIBUTING.md](../../CONTRIBUTING.md): citas con «», “” y ‘’, nunca con comillas rectas aunque el inglés las use; el punto, detrás de la comilla de cierre; cargos en minúscula y sobrenombres con mayúscula en todas sus palabras («el Que no Muere»); «2000» sin punto, «50%» pegado, y los incisos entre comas o paréntesis, nunca con rayas.
+- **Lo que no esté en esta guía** se dice como en el juego base y en Legends (tabla de `es_pack/legends/BRIEF.md`): *knockback* es «empujones», *Warden* de la Vala es «Guardián».

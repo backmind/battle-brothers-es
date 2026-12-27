@@ -135,6 +135,18 @@ igual("-Mimic, xxmob_clone", ::Rosetta.translate("Hans-Mimic"), "Hans-Imitador")
 igual("el Que no Muere, xxmob_necromancer", ::Rosetta.translate("Wiederganger the Undying"),
       "Wiederganger el Que no Muere");
 
+print("=== final de campaña (fantasy_monster_encounter_2_event) ===\n");
+local fin = {show = null};
+enganches["scripts/ui/screens/world/world_game_finish_screen"](fin);
+local mostrar = fin.show(@(_data) _data);
+foreach (en in ["Founding King", "Dread Lord", "Great Hero", "Eternal Legend"]) {
+    local d = mostrar({Score = "12 Points", Text = "Epílogo.\n\n[color=#bfbfbf]- The tale of the '" + ::buildTextFromTemplate(en, []) + "' -[/color]"});
+    igual("última línea, " + en, d.Text, "Epílogo.\n\n[color=#bfbfbf]- La historia de «" + ::Rosetta._(en) + "» -[/color]");
+    igual("con su título en castellano, " + en, ::Rosetta._(en) != en, true);
+    igual("puntuación, " + en, d.Score, "12 Puntos");
+}
+igual("la pantalla del juego base queda igual", mostrar({Text = "Epílogo.", Score = "3 puntos"}).Text, "Epílogo.");
+
 print("=== porcentaje dentro de color (ai_ddebuff_effect) ===\n");
 // Squirrel imprime 7 * 0.01 * 100 como «7»; el % va dentro de la captura :val_tag.
 local pct = 7 * 0.01 * 100 + "%";

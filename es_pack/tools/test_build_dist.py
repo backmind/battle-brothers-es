@@ -1328,7 +1328,8 @@ def test_cada_mod_tiene_su_corpus_y_el_preload_lo_carga_solo_si_esta():
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     for c in corpus[1:]:
         assert c["ruta"].is_file(), c["ruta"]
-        assert _re.fullmatch(r"\d+(\.\d+)*", c["version"]), c["version"]
+        # «7.2b» vale: Rosetta se queda con el número de delante al compararla.
+        assert _re.fullmatch(r"\d+(\.\d+)*[a-z]?", c["version"]), c["version"]
         # Tras el mod, o antes si el mod compone sus textos mientras carga
         # (Reforged): la cola que lo nombra con > o < y que incluye su corpus.
         bloque = _re.search(r'mod\.queue\([^\n]*"[<>]%s"[^\n]*\n(?:(?!\n\}\);).)*?'
@@ -1514,6 +1515,7 @@ def test_sonda_de_las_frases_que_compone_stronghold(tmp_path):
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs.append(p)
     packs.insert(1, IDS)
+    packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
     assert bloque, "el preload perdió ordenaReglas"
@@ -2142,6 +2144,25 @@ def test_ninguna_regla_de_mod_queda_bajo_una_clave_imposible():
     assert imposibles == {"base": [], "mods": []}
 
 
+def test_cada_corpus_de_mod_se_carga_con_claves_delante():
+    """claves.nut rescata las reglas con la captura dentro de una etiqueta. Si
+    solo lo carga la cola de Legends, los otros mods las pierden cuando se
+    juega sin él: pasó con Fantasy Brothers y Stronghold hasta la 6.0.0."""
+    from build_dist import MODS, SRC
+
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    colas = preload.split("mod.queue(")[1:]
+    vistos = set()
+    for cola in colas:
+        m = re.search(r'::include\("mod_battle_brothers_es/(mod_\w+)_es"\)', cola)
+        if not m:
+            continue
+        vistos.add(m.group(1))
+        claves = cola.find('::include("mod_battle_brothers_es/claves")')
+        assert 0 <= claves < m.start(), m.group(1)
+    assert len(vistos) == len(MODS)
+
+
 def test_la_emulacion_de_la_clave_ve_el_trozo_de_etiqueta():
     assert _clave_de_regla("[color=%positive%]+<n:int>[/color] Melee Skill") == "[color="
     assert _clave_de_regla("[color=%positive%]+<n:int>[/color] Melee Skill", salta_trozos=True) == "melee"
@@ -2675,13 +2696,58 @@ def test_el_preload_carga_fantasybro_tras_el_mod():
 
     assert "mod_fantasybro" in MODS
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
-    bloque = re.search(r'mod\.queue\(">mod_fantasybro", ">mod_rosetta", function \(\) \{.*?\n\}\);', t, re.S)
-    assert bloque, "el preload no encola Fantasy Brothers tras el mod y Rosetta"
+    bloque = re.search(r'mod\.queue\(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", '
+                       r'function \(\) \{.*?\n\}\);', t, re.S)
+    assert bloque, "el preload no encola Fantasy Brothers tras el mod, su guía y Rosetta"
     b = bloque.group(0)
     assert '::Hooks.hasMod("mod_fantasybro")' in b
     corpus = b.index('::include("mod_battle_brothers_es/mod_fantasybro_es")')
     assert b.index('::include("mod_battle_brothers_es/fantasybro")') > corpus
     assert (SRC / "mod_battle_brothers_es" / "fantasybro.nut").is_file()
+    # La guía de habilidades es un mod aparte: su enganche, solo si está.
+    guia = b.index('::Hooks.hasMod("mod_fantasy_skill_guide")')
+    assert b.index('::include("mod_battle_brothers_es/fantasybro_guia")') > guia > corpus
+    assert b.index("fantasybro_guia_es.js") > guia
+
+
+def _guia_de_habilidades():
+    """El skillbooklist descomprimido (es_pack/fantasybro/fuente/<n>), o salta."""
+    import pytest
+
+    from build_dist import REPO
+
+    halladas = sorted((REPO / "es_pack" / "fantasybro" / "fuente").glob("*/scripts/mods/skillbook_config.nut"))
+    if not halladas:
+        pytest.skip("sin la fuente de Fantasy Brothers (lotes.py --mod fantasybro extraer)")
+    return halladas[0].parents[2]
+
+
+def test_sonda_de_los_encabezados_de_la_guia_de_habilidades():
+    """Corre js_probe_fantasybro_guia.js con node y el guide.js real. Sin node o
+    sin la fuente del mod, se salta."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    guia = _guia_de_habilidades()
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_fantasybro_guia.js"),
+                        str(guia / "ui" / "mods" / "skillbook_guide" / "guide.js"),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "fantasybro_guia_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_sonda_de_la_guia_de_habilidades(tmp_path):
+    """Corre sq_probe_fantasybro_guia.nut con el código real de la guía: lo que
+    manda a su ventana sale en castellano."""
+    _sonda_fantasybro(tmp_path, "sq_probe_fantasybro_guia.nut", GUIA_DIR=str(_guia_de_habilidades()))
 
 
 def test_sonda_de_lo_que_compone_fantasybro(tmp_path):
@@ -2690,6 +2756,10 @@ def test_sonda_de_lo_que_compone_fantasybro(tmp_path):
     fragmentos pegados), la facción del pueblo y las coletillas de nombres
     tácticos salen en castellano. Necesita un intérprete Squirrel y stdlib; sin
     ellos, se salta."""
+    _sonda_fantasybro(tmp_path, "sq_probe_fantasybro.nut")
+
+
+def _sonda_fantasybro(tmp_path, sonda, **entorno):
     import os
     import subprocess
 
@@ -2712,14 +2782,15 @@ def test_sonda_de_lo_que_compone_fantasybro(tmp_path):
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs.append(p)
     packs.insert(1, IDS)
+    packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
     assert bloque, "el preload perdió ordenaReglas"
     orden = tmp_path / "orden.nut"
     orden.write_bytes(bloque.group(0).encode("utf-8"))
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
-               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(orden))
-    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_fantasybro.nut")],
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(orden), **entorno)
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / sonda)],
                        capture_output=True, env=env)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-6000:]

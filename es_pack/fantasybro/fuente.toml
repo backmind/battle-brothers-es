@@ -1,20 +1,23 @@
 # Fantasy Brothers de cocowing, tal como lo baja Nexus (mods/473). Los zips se
 # buscan en DATA_DIR, que apunta fuera de data (p. ej. "D:/GOG/Battle Brothers/!Downloads").
-# Principal, addon de Legends y addon de Reforged: cada uno se extrae por
-# separado y sus pares se unen (gana el primero con cada `en`).
+# Principal, addon de Legends, addon de Reforged y la guía de habilidades
+# (skillbooklist, un mod aparte): cada uno se extrae por separado y sus pares
+# se unen (gana el primero con cada `en`).
 # Permisos de Nexus: modificar y mejorar sin permiso ni crédito; subir a otros
 # sitios con crédito a cocowing (se le da siempre). Los recursos de otros autores
 # que cita son gráficos, no texto.
-etiqueta = "6.4"
+etiqueta = "7.2b"
 rutas = ["scripts"]
 mod_id = "mod_fantasybro"
 zip = [
-    "mod_fantasybro 473 6.4 2026-10-18T08-46Z OyugWCrOe.zip",
-    "mod_fantasybro_z_addon_legend 473 6.4 2026-10-18T08-47Z n0mkg1TnK.zip",
-    "mod_fantasybro_z_addon_reforged 473 6.4 2026-10-18T08-47Z pQ3NwsApN.zip",
+    "mod_fantasybro 473 7.2b 2026-12-14T19-59Z 8g4hpVV3O.zip",
+    "mod_fantasybro_z_addon_legend 473 7.1 2026-12-06T09-21Z lNL1CccE3.zip",
+    "mod_fantasybro_z_addon_reforged 473 7.1 2026-12-06T09-21Z yIhb7mmiH.zip",
+    "mod_fantasybro_z_skillbooklist 473 7.0 2026-11-15T14-41Z kAWzf88RO.zip",
 ]
 sha256 = [
-    "eef7e97ac59ea8bb990e4adddd254f94a15a8476909b4e65d39b4307a4cd94cf",
-    "274cf42add34701c4e98650f7e928d7ec1d22e03b85cb1926e094ba37ab10986",
-    "fd5df452f454b0b30454133c7307eb6ca079b2cfc25218dd1fd4b4881a12b385",
+    "073bd173f92ada275a6fc7bc9793721a404a0c66aef65c289104da780f670860",
+    "622707b3887ea9e01b6d96dc4c4d24dc098ca9c09e36905c51c997bb13e40a56",
+    "0936fd0fc9da51faaba49f1c8040a283d9104e7ecc2a5cca4b0c17729443002e",
+    "ec85db4cb0bad425edb24b9b4195f2fac703a21a2966fc9e65fd44e4fc933474",
 ]

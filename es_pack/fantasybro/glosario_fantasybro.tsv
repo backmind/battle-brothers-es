@@ -27,6 +27,7 @@ Cultist Hideout	Escondite cultista	entidad	scripts\entity\world\locations\xxcult
 Cultist Priestess	Sacerdotisa cultista	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Cultist Zealot	Zelote cultista	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Zealot = Zelote
 Dark Star	Estrella oscura	entidad	scripts\entity\world\locations\xxdarkstartown_location.nut	
+Demon Attack	Ataque demoníaco	entidad	scripts\entity\tactical\enemies\xxmob_demon.nut	
 Demon Grunt	Demonio raso	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Demon Lord	Señor demonio	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Demon Spider	Araña demoníaca	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -75,6 +76,7 @@ Lore	Saber	entidad	scripts\entity\tactical\enemies\xxmob_beast.nut	habilidad de 
 Mastermind	Mente maestra	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Minotauros	Minotauro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Monk Fighter	Monje luchador	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Named	De renombre	entidad	scripts\entity\tactical\enemies\xxmob_bandit.nut	
 Northern Knight	Caballero del norte	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Obsidian Guard	Guardia de obsidiana	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Ogre	Ogro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
@@ -93,6 +95,7 @@ Rend	Desgarrar	entidad	scripts\entity\tactical\enemies\xxmob_bat.nut
 Rogue	Pícaro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: the Rogue = el Pícaro
 Ruined Town	Pueblo en ruinas	entidad	scripts\entity\world\locations\xxruinedtown_location.nut	
 Shadow Nightmare	Pesadilla sombría	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Shadow Walk	Paso sombrío	entidad	scripts\entity\tactical\enemies\xxmob_rogue.nut	
 Skull Wraith	Espectro calavera	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Wraith = Espectro
 Slime	Limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
 Smash	Aplastar	entidad	scripts\entity\tactical\enemies\xxsum_fiend.nut	
@@ -118,17 +121,21 @@ Arcane Bolt	Proyectil arcano	habilidad	scripts\skills\actives\ai_magicspear.nut
 Arcane Bolts	Proyectiles arcanos	habilidad	scripts\skills\actives\xxitem_arcanespearaa_skill.nut	
 Barbarian Savage Magic	Magia salvaje bárbara	habilidad	scripts\skills\actives\ai_punch_barbarian_elder.nut	
 Basilisk Attack	Ataque de basilisco	habilidad	scripts\skills\actives\ai_punch_basilisk.nut	
+Battle Domination Aura	Aura de dominio de la batalla	habilidad	scripts\skills\effects\sbq8_domi_effect.nut	
 Battle Scar	Cicatriz de batalla	habilidad	scripts\skills\effects\sbq25_battlescar_effect.nut	
 Black Dragon Attack	Ataque del dragón negro	habilidad	scripts\skills\actives\ai_blackdragon_skill.nut	
 Blade Cutting	Corte de hoja	habilidad	scripts\skills\actives\xxitem_ringbladeaa_skill.nut	
 Bleeding Poison	Veneno sangrante	habilidad	scripts\skills\actives\ai_poisonbleed_passive.nut	
 Blessing	Bendición	habilidad	scripts\skills\effects\sb_blessing_effect_a.nut	
 Blood Lust	Sed de sangre	habilidad	scripts\skills\effects\sb_bloodlust_effect.nut	
+Bloodsuck	Succión de sangre	habilidad	scripts\skills\actives\ai_punch_bloodsucker.nut	
 Boar Passive	Pasiva de jabalí	habilidad	scripts\skills\actives\ai_boar_passive.nut	
 Breath	Aliento	habilidad	scripts\skills\actives\ai_punch_basilisk.nut	
 Chilled (Frost Blast)	Enfriado (Ráfaga de escarcha)	habilidad	scripts\skills\effects\sb_frostblast_effect.nut	base: Chilled = Enfriado
 Concentration	Concentración	habilidad	scripts\skills\effects\sb_concent_effect.nut	
+Confused	Confundido	habilidad	scripts\skills\effects\ai_confuse_effect.nut	
 Cross Slice	Tajo cruzado	habilidad	scripts\skills\actives\ai_punch_beetle.nut	
+Crushing Sweep	Barrido aplastante	habilidad	scripts\skills\actives\ai_punch_ogre.nut	
 Cull the Swarm	Diezmar el enjambre	habilidad	scripts\skills\actives\xxitem_dragonswbb_skill.nut	
 Death Ritual	Ritual de muerte	habilidad	scripts\skills\actives\xxitem_deadbookaa_skill.nut	
 Death Wind	Viento de muerte	habilidad	scripts\skills\actives\ai_deathwind_skill.nut	
@@ -136,6 +143,7 @@ Demonized	Demonizado	habilidad	scripts\skills\effects\sb_demon_effect.nut
 Discard Mantlet	Soltar el mantelete	habilidad	scripts\skills\actives\xxitem_mantlet_skill.nut	
 Dragon Breath	Aliento de dragón	habilidad	scripts\skills\actives\ai_dragonbreath_skill.nut	
 Dragon Slash	Tajo de dragón	habilidad	scripts\skills\actives\xxitem_dragonswaa_skill.nut	
+Dragon Strike	Golpe de dragón	habilidad	scripts\skills\actives\ai_blackdragon_skill.nut	
 Dragon Tail Slam	Golpe de cola de dragón	habilidad	scripts\skills\actives\ai_dragontail_skill.nut	contiene: Tail Slam; base: Tail Slam = Golpe de cola
 Dual Attack	Ataque doble	habilidad	scripts\skills\actives\xxitem_leftsaa_skill.nut	
 Elemental Attack	Ataque elemental	habilidad	scripts\skills\actives\ai_jinn_skill.nut	
@@ -146,6 +154,7 @@ Forceful Rush	Embestida violenta	habilidad	scripts\skills\actives\ai_horsecharge
 Frost Blast	Ráfaga de escarcha	habilidad	scripts\skills\actives\ai_punch_subzero.nut	
 Golem Attack	Ataque de gólem	habilidad	scripts\skills\actives\ai_punch_golem.nut	
 Great Awakening	Gran despertar	habilidad	scripts\skills\effects\sb_great_effect.nut	
+Heal	Curar	habilidad	scripts\skills\actives\ai_punch_healer.nut	
 Horned Charge	Carga con cuernos	habilidad	scripts\skills\actives\ai_charge_mino.nut	
 Improved Unarmed Strike	Golpe sin armas mejorado	habilidad	scripts\skills\actives\xxitem_cestusaa_skill.nut	Legends: Unarmed = Sin armas
 In Extreme Weather	Con tiempo extremo	habilidad	scripts\skills\effects\sb_rain_effect.nut	
@@ -182,6 +191,7 @@ Turning Movement	Movimiento de giro	habilidad	scripts\skills\actives\xxitem_hors
 Unable To Act	Incapaz de actuar	habilidad	scripts\skills\effects\ai_stun_effect.nut	
 Unleash the Rage	Desatar la furia	habilidad	scripts\skills\effects\sb_unlrage_effect.nut	
 Use Phoenix Potion	Usar poción de fénix	habilidad	scripts\skills\actives\xxitem_potion_nice.nut	
+Weak Bloodsuck	Succión de sangre débil	habilidad	scripts\skills\actives\ai_punch_bloodsucker.nut	
 Wicked Frenzy (Caster)	Frenesí perverso (lanzador)	habilidad	scripts\skills\effects\sb_frenzy_caster_effect.nut	
 Wicked Frenzy (Target)	Frenesí perverso (objetivo)	habilidad	scripts\skills\effects\sb_frenzy_target_effect.nut	
 Appearance Change Potion	Poción de cambio de aspecto	objeto	scripts\items\misc\xxchangepotion.nut	
@@ -229,6 +239,8 @@ Katar (Reforged Mod)	Katar (mod Reforged)	objeto	scripts\items\weapons\xxkatar.n
 Knight Helm	Yelmo de caballero	objeto	scripts\items\helmets\xxknighthelm.nut	
 Kusarigama	Kusarigama	objeto	scripts\items\weapons\xxkusarigama.nut	
 Kusarigama (Named)	Kusarigama (de renombre)	objeto	scripts\items\weapons\named\uq_xxkusarigama.nut	
+Leather Cestus	Cesto de cuero	objeto	scripts\items\weapons\xxcestus.nut	
+Leather Cestus (Named)	Cesto de cuero (de renombre)	objeto	scripts\items\weapons\named\uq_xxcestus.nut	
 Left Handed Sword (Disabled)	Espada de mano izquierda (desactivada)	objeto	scripts\items\weapons\xxlefts.nut	
 Lesser Potion of Oblivion	Poción del Olvido menor	objeto	scripts\items\misc\xxpotion_of_oblivion.nut	contiene: Potion of Oblivion; base: Potion of Oblivion = Poción del Olvido
 Limit Break Potion	Poción de rebasar límites	objeto	scripts\items\misc\xxlimitpotion.nut	

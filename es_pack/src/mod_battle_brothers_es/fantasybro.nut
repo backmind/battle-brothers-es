@@ -116,3 +116,19 @@ mod.hookTree("scripts/entity/tactical/actor", function ( q ) {
         return n >= 0 && ret.slice(n) == " Vigilante" ? ret.slice(0, n) + " " + justiciero(this) : ret;
     }
 });
+
+// El final de campaña de fantasy_monster_encounter_2_event llama a la pantalla
+// con sus propios datos, sin pasar por getGameFinishData: el epílogo sale en
+// castellano por buildTextFromTemplate, pero la puntuación y la última línea,
+// que el mod pega después, no pasan por Rosetta. El título de esa línea ya
+// viene traducido.
+mod.hook("scripts/ui/screens/world/world_game_finish_screen", function ( q ) {
+    q.show = @(__original) function ( _data ) {
+        if (typeof _data == "table" && "Text" in _data && "Score" in _data) {
+            _data.Score = ::Rosetta._(_data.Score);
+            local i = _data.Text.find("\n\n[color=#bfbfbf]- The tale of the '");
+            if (i != null) _data.Text = _data.Text.slice(0, i) + ::Rosetta._(_data.Text.slice(i));
+        }
+        return __original(_data);
+    }
+});

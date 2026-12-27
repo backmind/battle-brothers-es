@@ -2,12 +2,13 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_fantasybro", version = "6.4"}
+    mod = {id = "mod_fantasybro", version = "7.2b"}
     author = "..."
     lang = "es"
 }
 local pairs = [
     // FILE: scripts\!mods_preload\!config\mod_xx_config.nut
+    // en = "Corpse"
     // en = "black"
     // en = "grey"
     // en = "brown"
@@ -71,13 +72,20 @@ local pairs = [
     // en = "sbq28p_vitality_skill"  // identificador de habilidad
     // context: gt.FantasySkillList
     // en = "sbq29p_marathoner_skill"  // identificador de habilidad
+    // context: gt.FantasySkillList
+    // en = "sbq30_chainnet_skill"  // identificador de habilidad
     // context: gt.FantasySpellbookact.skname
     // en = "actives.<sk_type[i]>"  // identificador de habilidad construido en código
     // FILE: scripts\!mods_preload\!config\mod_xx_string.nut
     // context: gt.Const.Strings.FT.SkillList
     {
+        en = "[color=#93c445]1. Accidental Attack : [/color]Attack the target with melee weapon. Hit chance is reversed so the attack must miss to deal damage. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]2. Acid Grenade : [/color]Throws an acid grenade at the target area, corroding armor and helmet. (Requirements: Crown)\n\n[color=#93c445]3. Backstab : [/color]Move behind the target to attack their head. Daze the target, even if it misses. (Melee Skill, Requirements: Dagger)\n\n[color=#93c445]4. Bear Trap : [/color]Place a bear trap on an empty tile.\n\n[color=#93c445]5. Berserker Charge : [/color]Charges to the target tile, attacking enemies around the landing tile. Damaged enemies are staggered. (Melee Skill)\n\n[color=#93c445]6. Black Magic Grenade : [/color]Throws a magic grenade that has a random negative effect on the target area. (Requirements: Crown)\n\n[color=#93c445]7. Blessing : [/color]Gives various beneficial effects to the target.\n\n[color=#93c445]8. Bloodletting Therapy : [/color]Heals an ally using bloodletting therapy. This skill can also be used on oneself.\n\n[color=#93c445]9. Blood Lust : [/color]Increases combat power with blood lust. This skill can also be used on oneself. When casting a skill, the caster loses HP.\n\n[color=#93c445]10. Bribe : [/color]Bribe the target enemy. The target who received the bribe has a chance to give up the battle. (Requirements: Crown)\n\n[color=#93c445]11. Cannon Barrage : [/color]After 3 turns, bombard the selected area. (Requirements: Crown)\n\n[color=#93c445]12. Brute Toss : [/color]Throws the target to the designated tile, dealing damage. (Takedown Skill)\n\n[color=#93c445]13. Battle Command : [/color]Command all allies to use Shield Wall, Spear Wall, and Riposte\n\n[color=#93c445]14. Concentration : [/color]Use all AP this turn. Gain beneficial buffs until the next turn.\n\n[color=#93c445]15. Perfect Aimed Throw : [/color]Deals powerful damage to an enemy located 3 tiles away. (Ranged Skill, Requirements: Javelin / Throwing Axe / Throwing Spear / Staff Sling / Spiked Bolas)\n\n[color=#93c445]16. Battle Cure : [/color]Removes various negative effects. (Requirements: Crown)\n\n[color=#93c445]17. Demonize : [/color]Gains great power through evil sorcery. But it could come with a terrible cost.\n\n[color=#93c445]18. Devastating Blow : [/color]Use a powerful strike with a melee weapon. It puts a lot of strain on the weapon. (Requirements: Melee Weapon)\n\n[color=#93c445]19. Drain Blood : [/color]Cast on a bleeding target to deal damage and restore the caster's fatigue. This effect is enhanced by stacks of bleeding on the target.\n\n[color=#93c445]20. Earthquake : [/color]Shakes the ground with magic, inflicting negative effects on targets in the area. Has no effect on caster himself.\n\n[color=#93c445]21. Electric Shock : [/color]Deal electrical damage to the target and stun.\n\n[color=#93c445]22. Feast : [/color]Feast on a corpse to regain health and reduce fatigue.\n\n[color=#93c445]23. Fire Ball : [/color]Casts a powerful fireball spell that explodes at the target location. Can hit many targets. (Ranged Skill)\n\n[color=#93c445]24. Hellfire Grenade : [/color]Throws a grenade that emits malicious magical flames, burning 7 tiles. (Requirements: Crown)\n\n[color=#93c445]25. Flame Wave : [/color]Burns and dazes multiple targets in a straight line. (Requirements: Crown)\n\n[color=#93c445]26. Fling Back : [/color]Throws the target behind the caster, dealing damage. (Melee, Takedown Skill)\n\n[color=#93c445]27. Force of Nature : [/color]Roots and damages the target with poisonous vines.\n\n[color=#93c445]28. Wicked Frenzy : [/color]Steals the power of your allies to strengthen yourself. This effect lasts until the end of the battle.\n\n[color=#93c445]29. Frost Blast : [/color]Casts a powerful cold spell. The area affected by the skill turns into a snow tile, and units located at that point become cold. (Ranged Skill)\n\n[color=#93c445]30. Gale Force : [/color]A strong wind knocks the target back and deals damage. (Ranged Skill)\n\n[color=#93c445]31. Great Awakening : [/color]Use all AP this turn to activate Great Awakening next turn.\n\n[color=#93c445]32. Headbutt : [/color]Deals damage to a single target. Always hit the head. (Melee Skill)\n\n[color=#93c445]33. Magical Healing : [/color]Restores a friendly target's health, armor and helmet.\n\n[color=#93c445]34. Camouflage : [/color]Creates a bush and hides at the current position. While hidden, deals 15% more damage and takes 15% less damage.\n\n[color=#93c445]35. Holy spear : [/color]Throws a holy spear filled with divine magic power at the enemy. Damage is increased if there are many friendly characters with this skill near the caster. (Ranged Skill) (This skill can be learned by multiple mercenaries.)\n\n[color=#93c445]36. Judo throw : [/color]Throws the target behind the caster, dealing damage. (Melee, Takedown Skill)\n\n[color=#93c445]37. Kick : [/color]Attacks the enemy with a kick. Duelist perks apply. Can hit the head. (Melee Skill)\n\n[color=#93c445]38. Line Breaker : [/color]Knock the target 1 tile back, dealing damage. The caster moves to the location where the target was originally. (Melee, Takedown Skill)\n\n[color=#93c445]39. Magical Song : [/color]Sing a magical song to relieve the fatigue of allies.\n\n[color=#93c445]40. Thunderstorm : [/color]Inflicts ranged damage to enemies within 2 tiles around you. (Ranged Skill)\n\n[color=#93c445]41. Forced March : [/color]When not in melee combat, move 1 tile without using AP.\n\n[color=#93c445]42. Mark : [/color]Exposes the target's weaknesses and reduces melee and ranged defense.\n\n[color=#93c445]43. Miracle : [/color]Heal and lower fatigue nearby allies. No effect on self.\n\n[color=#93c445]44. Stealing : [/color]Steals random crowns and dazes the target.\n\n[color=#93c445]45. Multi Shot : [/color]Shoots arrows at up to 3 targets. (Ranged Skill, Requirements: Bow or Crossbow)\n\n[color=#93c445]46. Penetrating Shot : [/color]Penetrates the target with a powerful shot. Attacks up to 2 additional targets in a line behind the target. (Ranged Skill, Requirements: Bow or Crossbow)\n\n[color=#93c445]47. Surrounding Strike : [/color]Deals a powerful attack when at least 3 your allies are within 1 tile of the target. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]48. Telekinetic Explosion : [/color]Inflicts 25 fatigue to targets in the target area and pushes them out of the center.\n\n[color=#93c445]49. Abyssal Grab : [/color]Pulls a distant enemy target towards you and binds it with tentacles.\n\n[color=#93c445]50. Purifying Flame : [/color]Cast a spell that exterminate undead in a wide area in front. Only affects enemy undead targets.\n\n[color=#93c445]51. Extreme Weather : [/color]Causes abnormal weather, reduces the melee skills, ranged skills, melee defense, and ranged defense of all enemies on the battlefield (Requirements: Crown)\n\n[color=#93c445]52. Courage Boost : [/color]Increases the target's morale to the maximum and decreases fatigue by 30. Can be used on allies.\n\n[color=#93c445]53. Boulder Throw : [/color]Throws a huge boulder at an enemy, dealing damage. Ranged damage type. Duelist perks apply. Can hit the head. (Ranged Skill)\n\n[color=#93c445]54. Throw Dirt : [/color]Throws dirt at the target, reducing attack power and initiative.\n\n[color=#93c445]55. Banshee Scream : [/color]Inflicts Expose Weakness on targets in a wide area in front.\n\n[color=#93c445]56. Shield Guard : [/color]Reduces damage received by the target by 99% this turn. The caster loses 20% of current shield durability. This skill can also be used on oneself. (Requirements: Shield)\n\n[color=#93c445]57. Shadow Walk : [/color]Ignore zone of control and teleports to the target tile.\n\n[color=#93c445]58. Shield Bash : [/color]Attack the target with a shield. Always 68% chance to hit. (Requirements: Shield)\n\n[color=#93c445]59. Shockwave : [/color]Create a shockwave with weapon to attack targets in a straight line. Can hit up to 5 targets in a straight line. (Melee Skillm, Requirements:Melee Weapon)\n\n[color=#93c445]60. Cursed Words : [/color]Reduces morale and dazes the target.\n\n[color=#93c445]61. Serpent Bind : [/color]Binds the caster and target to two giant serpents. If either the caster or the target becomes unbound, so will the other.\n\n[color=#93c445]62. Double Edge : [/color]Attack the target (25% chance), or attack self (25% chance), or both (50% chance). (Requirements: Melee Weapon)\n\n[color=#93c445]63. Storm Fury : [/color]Only attacks enemies within 1 tile. This skill always deals max damage. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]64. Fury Strike : [/color]Uses 100 fury points to strike the target 3 times. (Melee Skill, Requirements: Unarmed / Cestus)\n\n[color=#93c445]65. Summon Fiend : [/color]Summons a powerful monster for a limited time.\n\n[color=#93c445]66-1. Raise Dead : [/color]Resurrects a corpse as a skeleton minion.\n[color=#93c445]66-2 Unholy Bless : [/color]Make one of your skeleton minion permanently stronger with unholy magic.\n\n[color=#93c445]67. Summon Spirit Wolf : [/color]Summon Spirit Wolf and send him charging into the enemy.\n\n[color=#93c445]68. Forced Swap : [/color]Switch positions with the target.\n\n[color=#93c445]69. Grappling : [/color]Inflict fatigue and disarm the target. (Takedown Skill)\n\n[color=#93c445]70. Tai Chi Weapon Form : [/color]Gain Riposte and Spearwall effects. Affected by Sword and Spear mastery. (Requirements: Melee Weapon)\n\n[color=#93c445]71. Silent Takedown : [/color]Put the enemy to sleep, inflict fatigue, and ensnare the target with a net to prevent movement. (Takedown Skill)\n\n[color=#93c445]72. Unleash the Rage : [/color]Releases inner rage, greatly increasing combat abilities.\n\n[color=#93c445]73. Unspeakable Ritual : [/color]Deals armor-ignoring damage equal to 50% of the target\\'s currently accumulated fatigue.\n\n[color=#93c445]74. Warcry : [/color]Let out a terrifying roar that negatively affects nearby enemies.\n\n[color=#93c445]75. Flood Bomb : [/color]Fills the 7 tiles containing the spot with a large amount of water, dealing damage and turning the terrain into a swamp. (Requirements: Crown)\n\n[color=#93c445]76. Whirlwind Attack : [/color]Only attacks enemies within 2 tile. (Melee Skill, Requirements: One-Handed Melee Weapon)\n\n[color=#93c445]77-1. Riding a Giant Wolf : [/color]Summon and ride a giant wolf.\n[color=#93c445]77-2. Bite : [/color]Bites the enemy\n\n[color=#93c445]78. Point Blank Shot : [/color]Attacks enemies with extremely powerful close-range fire. The powerful recoil can knock back targets and yourself.(Ranged Skill, Requirements: Handgonne / Hextech Rifle)\n\n[color=#93c445]79. Agile Killer (passive) : [/color]If you are faster than the target when attacking, you gain a bonus to melee and ranged skills. If you are faster than the attacker when attacked, you gain a bonus to melee and ranged defense.\n\n[color=#93c445]80. Transcendence (passive) : [/color]+2 All Stats. (This skill can be learned by multiple mercenaries.) (This skill can be learned multiple times.)\n\n[color=#93c445]81. Banner Lord (passive) : [/color]When equipped with the Battle Standard (banner): +20 Damage, +5 All Stats.\n\n[color=#93c445]82. Battle Trance (passive) : [/color]You become stronger after using a lot of fatigue.\n\n[color=#93c445]83. Vengeance (passive) : [/color]Once per turn, deals non-lethal damage when this character successfully attacks or dodges.\n\n[color=#93c445]84. Mana Mastery (passive) : [/color]Gain bonus damage based on current Bravery.\n\n[color=#93c445]85. Challenger (passive) : [/color]+50% Damage, +5 Melee Skills, +5 Ranged Skills when surrounded by 3 or more enemies.\n\n[color=#93c445]86. Adaptive Counter (passive) : [/color]Gain bonuses to Melee Skill and Ranged Skill based on Ranged Defense.\n\n[color=#93c445]87. Desolator (passive) : [/color]Increase AOE Damage with each following perk : #Crippling Strikes, #Executioner, #Fearsome\n\n[color=#93c445]88. Drunken Master (passive) : [/color]Increased combat skills when drunk.\n\n[color=#93c445]89. Goblin Weaponology (passive) : [/color]When using the Goblin named weapon: 55% chance to gain +100% Armor Penetration and +10 Melee Defense at the start of the turn (lasts 1 turn)\n\n[color=#93c445]90. Harden Skin (passive) : [/color]Beneficial effects can be achieved by not wearing armor, helmet.\n\n[color=#93c445]91. Head Collector (passive) : [/color]+15% Chance to hit head. On hitting the head, restores 10 Fatigue.\n\n[color=#93c445]92. Poor Man's Weapon (passive) : [/color]Gain beneficial effects when using a weak weapon.\n\n[color=#93c445]93. Kensei (passive) : [/color]Enhances the basic attack skill when using a sword. The Swordmaster(background) provides additional benefits.\n\n[color=#93c445]94. Last Stand (passive) : [/color]+100% damage increase when current morale status is Wavering or Breaking\n\n[color=#93c445]95. Lifestealer (passive) : [/color]When attacking, 30% damage lifesteal on hit\n\n[color=#93c445]96. Masochism (passive) : [/color]This character enjoys its own pain and becomes stronger as they take more damage.\n\n[color=#93c445]97. Oddball (passive) : [/color]+10% Damage per specific perk: #Resilient, #Steel brow, #Backstabber, #Anticipation, #Relentless, #Taunt, #Reach advantage, #Overwhelm, #Lone Wolf, #Head hunter\n\n[color=#93c445]98. Orc Weaponology (passive) : [/color]When using an Orc weapon or shield: +9 Fatigue Recovery per turn\n\n[color=#93c445]99. Outsider (passive) : [/color]With no ally within 2 tiles of distance, gain a +9 bonus to Melee Skill, Ranged Skill, Melee Defense, Ranged Defense, and Resolve.\n\n[color=#93c445]100. Warm-up (passive) : [/color]+5 All Stats. But unable to act for 1 turns at the start of battle.\n\n[color=#93c445]101. Prudence (passive) : [/color]+12 Melee Defense. +12 Ranged Defense. When Fleeing state: 75% chance become Breaking state at start of turn. Additional Action Point per tile moved.\n\n[color=#93c445]102. Rapid Reflexes (passive) : [/color]+20 initiative. -20% reduced damage taken.\n\n[color=#93c445]103. Self Care (passive) : [/color]Fully restores own hitpoints and gear durability after winning a battle. Removes semi/temporary injuries. Has a 5% chance to remove permanent injuries and all other negative effects.\n\n[color=#93c445]104. Sharpshooter (passive) : [/color]Grants bonus damage per tile of distance to the target when using a Bow or Crossbow skill.\n\n[color=#93c445]105. Skull Surgery (passive) : [/color]On hitting the head, 10 Piercing Damage and Exposed Weakness (-10 Defense for 2 turns). Triggers only once per turn.\n\n[color=#93c445]106. Steel Thorn (passive) : [/color]Grants bonus Melee Damage, Melee Skill, and Melee Defense when you have the Spear Wall or Riposte buff.\n\n[color=#93c445]107. Veteran (passive) : [/color]Melee and Ranged skills increase proportionally to the number of working days.\n\n[color=#93c445]108. Propaganda : [/color]Target an enemy or ally to gain distinct reputaion and renown effects (Active). Also, +50% Experience Gain (Passive).\n\n[color=#93c445]109. Honest Attacker (passive) : [/color]Damage increased by +30%. Head attack probability is reduced to 0%.\n\n[color=#93c445]110. Shield of Faith (passive) : [/color]When equipped with a Shield : +25 Max Fatigue +10 Bravery (This effect is doubled when it is a named or legendary shield)\n\n[color=#93c445]111. Dragon Tooth Kick : [/color]Jumps towards a target 2 tiles away and strikes with a powerful flying kick. When hit, the target is knocked back.\n\n[color=#93c445]112. Wrath of Davkul : [/color]Deals damage to all enemies. (Requirements: Crown)\n\n[color=#93c445]113. Armageddon : [/color]Damages all, including self. (Requirements: Crown)\n\n[color=#93c445]114. Swarm of Insects : [/color]Summons a swarm of insects to weaken the target.\n\n[color=#93c445]115. Uproot : [/color]Massive roots emerge from the ground, damaging only enemies in a straight line and inflicting the Staggered status.\n\n[color=#93c445]116. Battle Domination Aura : [/color]While active, consumes 3 Fatigue at the start of a new round to grant a buff to all allies within 2 tiles for this round, increasing all their stats by +3.\n\n[color=#93c445]117. Tactical Bluff (passive) : [/color]Takes reduced damage and gains bonus resolve for the first few turns.\n\n[color=#93c445]118. Poking : [/color]A quick attack, with a random hit chance penalty applied in each battle. (Melee skill, Requirements: One-Handed Dagger / One-Handed Sword / One-Handed Spear)\n\n[color=#93c445]119. Spirit Swipe : [/color]Inflicts bleeding on enemies in the selected area, ignoring bleed immunity.\n\n[color=#93c445]120. Combat Rhythm (passive) : [/color]Deal +50% damage every 3rd turn.\n\n[color=#93c445]121. Deadly Gambler (passive) : [/color]+25% Damage. -7 Melee and Ranged Skill.\n\n[color=#93c445]122. Frontliner (passive) : [/color]+15% Damage when engaged in melee (in ZOC)\n\n[color=#93c445]123. Battle Sage (passive) : [/color]When Resolve is 50 or higher, Melee and Ranged Skills gain a bonus. (Max : 36)\n\n[color=#93c445]124. Marksmanship (passive) : [/color]+20% Ranged Damage\n\n[color=#93c445]125. Arcane Mend : [/color]Restores a friendly target's equipment\n\n[color=#93c445]126. Summon Venomorph : [/color]Summon the ranged creature, Venomorph.\n\n[color=#93c445]127. Dark Aura (passive) : [/color]At the start of every 2rd turn, targets within 1 tile of you lose 35 HP. (This effect cannot reduce HP below 1)\n\n[color=#93c445]128. Living Fortress (passive) : [/color]Bonus Melee and Ranged Defense per specific perk: #Resilient, #Anticipation, #Fortified mind, #Steel brow, #Shield expert, #Underdog, #Indomitable\n\n[color=#93c445]129. Kiting (passive) : [/color]If you are not engaged in melee (ZOC) after attacking, you can move 1 tile at no AP cost.\n\n[color=#93c445]130. Rebuild (passive) : [/color]Restores your hitpoints, helmet and armor durability to 50% of their maximum.\n\n[color=#93c445]131. Spike Shower : [/color]Attacks 4 tiles in a cone shape. (Melee Skill, Requirements: Spear, Polearm)\n\n[color=#93c445]132. Battle Scar : [/color]The designated target gains a bonus of +8% Damage per Temporary Injury and +25% Damage per Permanent Injury until the end of this combat. This skill can also be used on oneself.\n\n[color=#93c445]133. Rodelero (passive) : [/color]While a shield is equipped, grants +10% Damage. Also enables the Duelist perk (if learned).\n\n[color=#93c445]134. Riding a Phantom Steed : [/color]Summon and ride a phantom steed.\n\n[color=#93c445]135. Adaptive Vitality (passive) : [/color]Gain bonuses to Health and Max Fatigue based on Ranged Defense.\n\n[color=#93c445]136. Marathoner (passive) : [/color]Gain bonuses to Health and Max Fatigue based on Initiative.\n\n[color=#93c445]137. Chain Net (passive) : [/color]Throw a net that chains between nearby enemies, entangling up to three targets. (Requirements:  Throwing Net)"
+        es = "[color=#93c445]1. Ataque accidental: [/color]Ataca al objetivo con un arma cuerpo a cuerpo. La probabilidad de acertar se invierte, así que el ataque tiene que fallar para hacer daño. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]2. Granada de ácido: [/color]Lanza a la zona objetivo una granada de ácido que corroe la armadura y el casco. (Requisitos: coronas)\n\n[color=#93c445]3. Puñalada por la espalda: [/color]Se coloca detrás del objetivo para atacarle a la cabeza. Atonta al objetivo aunque falle. (Habilidad cuerpo a cuerpo, Requisitos: daga)\n\n[color=#93c445]4. Cepo: [/color]Coloca un cepo para osos en una casilla vacía.\n\n[color=#93c445]5. Carga berserker: [/color]Carga hasta la casilla objetivo y ataca a los enemigos alrededor de la casilla de llegada. Los enemigos dañados quedan tambaleantes. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]6. Granada de magia negra: [/color]Lanza una granada mágica con un efecto negativo aleatorio sobre la zona objetivo. (Requisitos: coronas)\n\n[color=#93c445]7. Bendición: [/color]Otorga varios efectos beneficiosos al objetivo.\n\n[color=#93c445]8. Terapia de sangría: [/color]Cura a un aliado mediante una sangría. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]9. Sed de sangre: [/color]Aumenta el poder de combate con sed de sangre. Esta habilidad también puede usarse sobre uno mismo. Al lanzarla, el lanzador pierde puntos de vida.\n\n[color=#93c445]10. Soborno: [/color]Soborna al enemigo objetivo. El objetivo sobornado tiene una probabilidad de abandonar la batalla. (Requisitos: coronas)\n\n[color=#93c445]11. Andanada de cañón: [/color]Tras 3 turnos, bombardea la zona seleccionada. (Requisitos: coronas)\n\n[color=#93c445]12. Lanzamiento brutal: [/color]Lanza al objetivo a la casilla designada, causándole daño. (Habilidad de derribo)\n\n[color=#93c445]13. Orden de batalla: [/color]Ordena a todos los aliados usar Muro de escudos, Muro de lanzas y Contraataque\n\n[color=#93c445]14. Concentración: [/color]Gasta todos los PA de este turno. Obtiene mejoras beneficiosas hasta el turno siguiente.\n\n[color=#93c445]15. Lanzamiento perfecto: [/color]Causa un daño enorme a un enemigo situado a 3 casillas. (Habilidad a distancia, Requisitos: Jabalina / Hacha arrojadiza / Lanza arrojadiza / Fustíbalo / Bolas con pinchos)\n\n[color=#93c445]16. Cura de batalla: [/color]Elimina varios efectos negativos. (Requisitos: coronas)\n\n[color=#93c445]17. Demonización: [/color]Obtiene un gran poder mediante hechicería maligna. Pero puede tener un precio terrible.\n\n[color=#93c445]18. Golpe devastador: [/color]Asesta un golpe poderoso con un arma cuerpo a cuerpo. Castiga mucho el arma. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]19. Drenar sangre: [/color]Se lanza sobre un objetivo que sangra para causarle daño y recuperar fatiga del lanzador. El efecto se potencia con cada acumulación de sangrado del objetivo.\n\n[color=#93c445]20. Terremoto: [/color]Sacude el suelo con magia e inflige efectos negativos a los objetivos de la zona. No afecta al propio lanzador.\n\n[color=#93c445]21. Descarga eléctrica: [/color]Causa daño eléctrico al objetivo y lo aturde.\n\n[color=#93c445]22. Festín: [/color]Se da un festín con un cadáver para recuperar vida y reducir la fatiga.\n\n[color=#93c445]23. Bola de fuego: [/color]Lanza un poderoso hechizo de bola de fuego que explota en la posición objetivo. Puede alcanzar a muchos objetivos. (Habilidad a distancia)\n\n[color=#93c445]24. Granada infernal: [/color]Lanza una granada que desprende llamas mágicas malignas y quema 7 casillas. (Requisitos: coronas)\n\n[color=#93c445]25. Ola de llamas: [/color]Quema y atonta a varios objetivos en línea recta. (Requisitos: coronas)\n\n[color=#93c445]26. Arrojar hacia atrás: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]27. Fuerza de la naturaleza: [/color]Enraíza y daña al objetivo con enredaderas venenosas.\n\n[color=#93c445]28. Frenesí perverso: [/color]Roba el poder de tus aliados para fortalecerte. El efecto dura hasta el final de la batalla.\n\n[color=#93c445]29. Ráfaga de escarcha: [/color]Lanza un poderoso hechizo de frío. La zona afectada se convierte en casilla de nieve y las unidades que estén en ella quedan enfriadas. (Habilidad a distancia)\n\n[color=#93c445]30. Vendaval: [/color]Un viento fuerte empuja hacia atrás al objetivo y le causa daño. (Habilidad a distancia)\n\n[color=#93c445]31. Gran despertar: [/color]Gasta todos los PA de este turno para activar Gran despertar el turno siguiente.\n\n[color=#93c445]32. Cabezazo: [/color]Causa daño a un solo objetivo. Siempre acierta en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]33. Curación mágica: [/color]Restaura la vida, la armadura y el casco de un objetivo aliado.\n\n[color=#93c445]34. Camuflaje: [/color]Crea un arbusto y se esconde en la posición actual. Mientras está oculto, causa un 15% más de daño y recibe un 15% menos.\n\n[color=#93c445]35. Lanza sagrada: [/color]Arroja al enemigo una lanza sagrada cargada de poder mágico divino. El daño aumenta si hay muchos personajes aliados con esta habilidad cerca del lanzador. (Habilidad a distancia) (Esta habilidad puede aprenderla más de un mercenario.)\n\n[color=#93c445]36. Lanzamiento de judo: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]37. Patada: [/color]Ataca al enemigo con una patada. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]38. Rompelíneas: [/color]Empuja al objetivo 1 casilla hacia atrás, causándole daño. El lanzador se mueve a la posición original del objetivo. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]39. Canción mágica: [/color]Entona una canción mágica para aliviar la fatiga de los aliados.\n\n[color=#93c445]40. Tormenta eléctrica: [/color]Inflige daño a distancia a los enemigos situados a 2 casillas o menos de ti. (Habilidad a distancia)\n\n[color=#93c445]41. Marcha forzada: [/color]Cuando no está trabado en cuerpo a cuerpo, se mueve 1 casilla sin gastar PA.\n\n[color=#93c445]42. Marcar: [/color]Expone las debilidades del objetivo y reduce su defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]43. Milagro: [/color]Cura y reduce la fatiga de los aliados cercanos. No afecta a uno mismo.\n\n[color=#93c445]44. Robo: [/color]Roba una cantidad aleatoria de coronas y atonta al objetivo.\n\n[color=#93c445]45. Disparo múltiple: [/color]Dispara flechas a hasta 3 objetivos. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]46. Disparo penetrante: [/color]Atraviesa al objetivo con un disparo poderoso. Ataca hasta a 2 objetivos más en línea detrás del objetivo. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]47. Golpe envolvente: [/color]Asesta un ataque poderoso cuando al menos 3 de tus aliados están a 1 casilla del objetivo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]48. Explosión telecinética: [/color]Inflige 25 de fatiga a los objetivos de la zona y los empuja fuera del centro.\n\n[color=#93c445]49. Agarre abisal: [/color]Atrae hacia ti a un enemigo lejano y lo inmoviliza con tentáculos.\n\n[color=#93c445]50. Llama purificadora: [/color]Lanza un hechizo que extermina a los no muertos en una zona amplia al frente. Solo afecta a objetivos no muertos enemigos.\n\n[color=#93c445]51. Clima extremo: [/color]Provoca un clima anómalo que reduce la habilidad cuerpo a cuerpo, la habilidad a distancia, la defensa cuerpo a cuerpo y la defensa a distancia de todos los enemigos del campo de batalla (Requisitos: coronas)\n\n[color=#93c445]52. Inyección de valor: [/color]Sube la moral del objetivo al máximo y reduce su fatiga en 30. Puede usarse sobre aliados.\n\n[color=#93c445]53. Lanzar peñasco: [/color]Lanza un peñasco enorme a un enemigo, causándole daño. Daño de tipo a distancia. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad a distancia)\n\n[color=#93c445]54. Lanzar tierra: [/color]Lanza tierra al objetivo, reduciendo su poder de ataque y su iniciativa.\n\n[color=#93c445]55. Grito de banshee: [/color]Inflige Debilidad expuesta a los objetivos de una zona amplia al frente.\n\n[color=#93c445]56. Guardia de escudo: [/color]Reduce un 99% el daño que recibe el objetivo este turno. El lanzador pierde el 20% de la durabilidad actual de su escudo. Esta habilidad también puede usarse sobre uno mismo. (Requisitos: escudo)\n\n[color=#93c445]57. Paso sombrío: [/color]Ignora la zona de control y se teletransporta a la casilla objetivo.\n\n[color=#93c445]58. Golpe de escudo: [/color]Ataca al objetivo con el escudo. Siempre tiene un 68% de probabilidad de acertar. (Requisitos: escudo)\n\n[color=#93c445]59. Onda expansiva: [/color]Crea con el arma una onda expansiva que ataca a los objetivos en línea recta. Puede alcanzar hasta a 5 objetivos en línea recta. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]60. Palabras malditas: [/color]Reduce la moral del objetivo y lo atonta.\n\n[color=#93c445]61. Atadura de serpiente: [/color]Ata al lanzador y al objetivo a dos serpientes gigantes. Si uno de los dos se libera, el otro también.\n\n[color=#93c445]62. Doble filo: [/color]Ataca al objetivo (25% de probabilidad), se ataca a sí mismo (25% de probabilidad) o ambas cosas (50% de probabilidad). (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]63. Furia de tormenta: [/color]Solo ataca a enemigos a 1 casilla. Esta habilidad siempre causa el daño máximo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]64. Golpe de furia: [/color]Gasta 100 puntos de furia para golpear al objetivo 3 veces. (Habilidad cuerpo a cuerpo, Requisitos: Sin armas / Cesto)\n\n[color=#93c445]65. Invocar engendro: [/color]Invoca a un monstruo poderoso durante un tiempo limitado.\n\n[color=#93c445]66-1. Alzar a los muertos: [/color]Resucita un cadáver como esbirro esquelético.\n[color=#93c445]66-2 Bendición impía: [/color]Fortalece de forma permanente a uno de tus esbirros esqueléticos con magia impía.\n\n[color=#93c445]67. Invocar lobo espiritual: [/color]Invoca a un lobo espiritual y lo lanza a la carga contra el enemigo.\n\n[color=#93c445]68. Intercambio forzado: [/color]Intercambia posiciones con el objetivo.\n\n[color=#93c445]69. Agarre: [/color]Inflige fatiga al objetivo y lo desarma. (Habilidad de derribo)\n\n[color=#93c445]70. Forma de arma de taichí:[/color]Obtiene los efectos de Contraataque y Muro de lanzas. Se beneficia del dominio de la espada y de la lanza. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]71. Derribo silencioso: [/color]Duerme al enemigo, le inflige fatiga y lo atrapa con una red para impedir que se mueva. (Habilidad de derribo)\n\n[color=#93c445]72. Desatar la furia: [/color]Libera la furia interior, aumentando mucho las capacidades de combate.\n\n[color=#93c445]73. Ritual innombrable: [/color]Causa un daño que ignora la armadura igual al 50% de la fatiga que el objetivo tiene acumulada en ese momento.\n\n[color=#93c445]74. Grito de guerra: [/color]Suelta un rugido aterrador que afecta negativamente a los enemigos cercanos.\n\n[color=#93c445]75. Bomba de inundación: [/color]Llena de agua el punto y las casillas que lo rodean (7 en total), causando daño y convirtiendo el terreno en pantano. (Requisitos: coronas)\n\n[color=#93c445]76. Ataque torbellino: [/color]Solo ataca a enemigos a 2 casillas o menos. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo de una mano)\n\n[color=#93c445]77-1. Montar un lobo gigante: [/color]Invoca y monta un lobo gigante.\n[color=#93c445]77-2. Mordisco: [/color]Muerde al enemigo\n\n[color=#93c445]78. Disparo a quemarropa: [/color]Ataca al enemigo con un disparo a corta distancia extremadamente poderoso. El fuerte retroceso puede empujar hacia atrás tanto al objetivo como a ti. (Habilidad a distancia, Requisitos: Cañón de mano / Rifle hextech)\n\n[color=#93c445]79. Asesino ágil (pasiva): [/color]Si eres más rápido que el objetivo al atacar, obtienes una bonificación a Habilidad cuerpo a cuerpo y a distancia. Si eres más rápido que el atacante al ser atacado, obtienes una bonificación a Defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]80. Trascendencia (pasiva): [/color]+2 a todos los atributos. (Esta habilidad puede aprenderla más de un mercenario.) (Esta habilidad puede aprenderse varias veces.)\n\n[color=#93c445]81. Señor del estandarte (pasiva): [/color]Con el Estandarte de Batalla (estandarte) equipado: +20 de daño y +5 a todos los atributos.\n\n[color=#93c445]82. Trance de batalla (pasiva): [/color]Te vuelves más fuerte tras gastar mucha fatiga.\n\n[color=#93c445]83. Venganza (pasiva): [/color]Una vez por turno, cuando este personaje ataca con éxito o esquiva, causa daño no letal.\n\n[color=#93c445]84. Maestría de maná (pasiva): [/color]Obtiene daño adicional en función de la Resolución actual.\n\n[color=#93c445]85. Retador (pasiva): [/color]+50% de daño, +5 de Habilidad cuerpo a cuerpo y +5 de Habilidad a distancia cuando te rodean 3 o más enemigos.\n\n[color=#93c445]86. Contra adaptativa (pasiva): [/color]Obtiene bonificaciones a Habilidad cuerpo a cuerpo y Habilidad a distancia en función de la Defensa a distancia.\n\n[color=#93c445]87. Desolador (pasiva): [/color]Aumenta el daño en área con cada una de estas ventajas: #Golpes paralizantes, #Verdugo, #Temible\n\n[color=#93c445]88. Maestro borracho (pasiva): [/color]Mejores habilidades de combate cuando está borracho.\n\n[color=#93c445]89. Armamento goblin (pasiva): [/color]Al usar un arma goblin de renombre: 55% de probabilidad de obtener +100% de penetración de armadura y +10 de Defensa cuerpo a cuerpo al inicio del turno (dura 1 turno)\n\n[color=#93c445]90. Piel endurecida (pasiva): [/color]Se obtienen efectos beneficiosos por no llevar armadura ni casco.\n\n[color=#93c445]91. Coleccionista de cabezas (pasiva): [/color]+15% de probabilidad de acertar en la cabeza. Al acertar en la cabeza, recupera 10 de fatiga.\n\n[color=#93c445]92. Arma de pobre (pasiva): [/color]Obtiene efectos beneficiosos al usar un arma débil.\n\n[color=#93c445]93. Kensei (pasiva): [/color]Mejora la habilidad de ataque básico al usar una espada. El trasfondo Maestro espadachín otorga beneficios adicionales.\n\n[color=#93c445]94. Última resistencia (pasiva): [/color]+100% de daño cuando el estado de moral actual es «Vacilante» o «Viniéndose abajo»\n\n[color=#93c445]95. Robavidas (pasiva): [/color]Al atacar, roba vida equivalente al 30% del daño en cada acierto\n\n[color=#93c445]96. Masoquismo (pasiva): [/color]Este personaje disfruta con su propio dolor y se vuelve más fuerte cuanto más daño recibe.\n\n[color=#93c445]97. Bicho raro (pasiva): [/color]+10% de daño por cada una de estas ventajas: #Resiliente, #Cabeza dura, #Oportunista, #Anticipación, #Implacable, #Provocar, #Ventaja del alcance, #Abrumar, #Lobo solitario, #Cazador de cabezas\n\n[color=#93c445]98. Armamento orco (pasiva): [/color]Al usar un arma o escudo orco: +9 de recuperación de fatiga por turno\n\n[color=#93c445]99. Forastero (pasiva): [/color]Sin ningún aliado a 2 casillas o menos, obtiene +9 a Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo, Defensa a distancia y Resolución.\n\n[color=#93c445]100. Calentamiento (pasiva): [/color]+5 a todos los atributos. Pero no puede actuar durante 1 turno al inicio de la batalla.\n\n[color=#93c445]101. Prudencia (pasiva): [/color]+12 de Defensa cuerpo a cuerpo. +12 de Defensa a distancia. En estado «Huyendo»: 75% de probabilidad de pasar a «Viniéndose abajo» al inicio del turno. Un Punto de acción adicional por casilla recorrida.\n\n[color=#93c445]102. Reflejos rápidos (pasiva): [/color]+20 de Iniciativa. -20% de daño recibido.\n\n[color=#93c445]103. Autocuidado (pasiva): [/color]Restaura por completo sus propios puntos de vida y la durabilidad de su equipo tras ganar una batalla. Elimina las lesiones temporales y semipermanentes. Tiene un 5% de probabilidad de eliminar las lesiones permanentes y todos los demás efectos negativos.\n\n[color=#93c445]104. Tirador experto (pasiva): [/color]Otorga daño adicional por cada casilla de distancia al objetivo al usar una habilidad de arco o ballesta.\n\n[color=#93c445]105. Cirugía craneal (pasiva): [/color]Al acertar en la cabeza, 10 de daño perforante y Debilidad expuesta (-10 de Defensa durante 2 turnos). Solo se activa una vez por turno.\n\n[color=#93c445]106. Espina de acero (pasiva): [/color]Otorga bonificaciones al daño cuerpo a cuerpo, la Habilidad cuerpo a cuerpo y la Defensa cuerpo a cuerpo mientras tengas el efecto de Muro de lanzas o Contraataque.\n\n[color=#93c445]107. Veterano (pasiva): [/color]La Habilidad cuerpo a cuerpo y a distancia aumentan en proporción a los días de servicio.\n\n[color=#93c445]108. Propaganda: [/color]Elige a un enemigo o aliado para obtener distintos efectos de reputación y renombre (activa). Además, +50% de experiencia ganada (pasiva).\n\n[color=#93c445]109. Atacante honesto (pasiva): [/color]Daño aumentado un +30%. La probabilidad de golpear la cabeza se reduce al 0%.\n\n[color=#93c445]110. Escudo de fe (pasiva): [/color]Con un escudo equipado: +25 de Fatiga máxima y +10 de Resolución (El efecto se duplica si el escudo es de renombre o legendario)\n\n[color=#93c445]111. Patada de diente de dragón: [/color]Salta hacia un objetivo a 2 casillas y golpea con una poderosa patada voladora. Si acierta, el objetivo sale despedido hacia atrás.\n\n[color=#93c445]112. Ira de Davkul: [/color]Causa daño a todos los enemigos. (Requisitos: coronas)\n\n[color=#93c445]113. Armagedón: [/color]Daña a todos, incluido uno mismo. (Requisitos: coronas)\n\n[color=#93c445]114. Enjambre de insectos: [/color]Invoca un enjambre de insectos para debilitar al objetivo.\n\n[color=#93c445]115. Desarraigo: [/color]Enormes raíces brotan del suelo, dañando solo a los enemigos en línea recta y dejándolos tambaleantes.\n\n[color=#93c445]116. Aura de dominio de la batalla: [/color]Mientras está activa, consume 3 de Fatiga al inicio de cada ronda para otorgar durante esa ronda una mejora a todos los aliados a 2 casillas o menos: +3 a todos sus atributos.\n\n[color=#93c445]117. Farol táctico (pasiva): [/color]Recibe menos daño y obtiene Resolución adicional durante los primeros turnos.\n\n[color=#93c445]118. Pinchazo: [/color]Un ataque rápido con una penalización aleatoria a la probabilidad de acertar en cada batalla. (Habilidad cuerpo a cuerpo, Requisitos: daga de una mano / espada de una mano / lanza de una mano)\n\n[color=#93c445]119. Zarpazo espiritual: [/color]Inflige sangrado a los enemigos de la zona seleccionada, ignorando la inmunidad al sangrado.\n\n[color=#93c445]120. Ritmo de combate (pasiva): [/color]Causa +50% de daño en cada turno múltiplo de 3.\n\n[color=#93c445]121. Jugador letal (pasiva): [/color]+25% de daño. -7 de Habilidad cuerpo a cuerpo y a distancia.\n\n[color=#93c445]122. Primera línea (pasiva): [/color]+15% de daño cuando está trabado en cuerpo a cuerpo (en zona de control)\n\n[color=#93c445]123. Sabio de batalla (pasiva): [/color]Con Resolución de 50 o más, la Habilidad cuerpo a cuerpo y a distancia reciben una bonificación. (Máx.: 36)\n\n[color=#93c445]124. Puntería (pasiva): [/color]+20% de daño a distancia\n\n[color=#93c445]125. Reparación arcana: [/color]Restaura el equipo de un objetivo aliado\n\n[color=#93c445]126. Invocar venomorfo: [/color]Invoca a un venomorfo, una criatura de ataque a distancia.\n\n[color=#93c445]127. Aura oscura (pasiva): [/color]Cada dos turnos, al inicio del turno, los objetivos a 1 casilla de ti pierden 35 puntos de vida. (Este efecto no puede reducir la vida por debajo de 1)\n\n[color=#93c445]128. Fortaleza viviente (pasiva): [/color]Bonificación a Defensa cuerpo a cuerpo y a distancia por cada una de estas ventajas: #Resiliente, #Anticipación, #Mentalidad fuerte, #Cabeza dura, #Experto en escudos, #Desvalido, #Indomable\n\n[color=#93c445]129. Hostigamiento (pasiva): [/color]Si tras atacar no estás trabado en cuerpo a cuerpo (zona de control), puedes moverte 1 casilla sin coste de PA.\n\n[color=#93c445]130. Reconstrucción (pasiva): [/color]Restaura tus puntos de vida y la durabilidad del casco y la armadura al 50% de su máximo.\n\n[color=#93c445]131. Lluvia de púas: [/color]Ataca 4 casillas en forma de cono. (Habilidad cuerpo a cuerpo, Requisitos: lanza, arma de asta)\n\n[color=#93c445]132. Cicatriz de batalla: [/color]El objetivo designado obtiene +8% de daño por cada lesión temporal y +25% de daño por cada lesión permanente hasta el final del combate. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]133. Rodelero (pasiva): [/color]Con un escudo equipado, otorga +10% de daño. Además, activa la ventaja Duelista (si se ha aprendido).\n\n[color=#93c445]134. Montar un corcel fantasma: [/color]Invoca y monta un corcel fantasma.\n\n[color=#93c445]135. Vitalidad adaptativa (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Defensa a distancia.\n\n[color=#93c445]136. Maratonista (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Iniciativa.\n\n[color=#93c445]137. Red en cadena (pasiva): [/color]Lanza una red que se encadena entre enemigos cercanos y atrapa hasta a tres objetivos. (Requisitos: Red arrojadiza)"
+    }
+    // context: gt.Const.Strings.FT.SkillList
+    {
         en = "[color=#93c445]1. Accidental Attack : [/color]Attack the target with melee weapon. Hit chance is reversed so the attack must miss to deal damage. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]2. Acid Grenade : [/color]Throws an acid grenade at the target area, corroding armor and helmet. (Requirements: Crown)\n\n[color=#93c445]3. Backstab : [/color]Move behind the target to attack their head. Daze the target, even if it misses. (Melee Skill, Requirements: Dagger)\n\n[color=#93c445]4. Bear Trap : [/color]Place a bear trap on an empty tile.\n\n[color=#93c445]5. Berserker Charge : [/color]Charges to the target tile, attacking enemies around the landing tile. Damaged enemies are staggered. (Melee Skill)\n\n[color=#93c445]6. Black Magic Grenade : [/color]Throws a magic grenade that has a random negative effect on the target area. (Requirements: Crown)\n\n[color=#93c445]7. Blessing : [/color]Gives various beneficial effects to the target.\n\n[color=#93c445]8. Bloodletting Therapy : [/color]Heals an ally using bloodletting therapy. This skill can also be used on oneself.\n\n[color=#93c445]9. Blood Lust : [/color]Increases combat power with blood lust. This skill can also be used on oneself. When casting a skill, the caster loses HP.\n\n[color=#93c445]10. Bribe : [/color]Bribe the target enemy. The target who received the bribe has a chance to give up the battle. (Requirements: Crown)\n\n[color=#93c445]11. Cannon Barrage : [/color]After 3 turns, bombard the selected area. (Requirements: Crown)\n\n[color=#93c445]12. Brute Toss : [/color]Throws the target to the designated tile, dealing damage. (Takedown Skill)\n\n[color=#93c445]13. Battle Command : [/color]Command all allies to use Shield Wall, Spear Wall, and Riposte\n\n[color=#93c445]14. Concentration : [/color]Use all AP this turn. Gain beneficial buffs until the next turn.\n\n[color=#93c445]15. Perfect Aimed Throw : [/color]Deals powerful damage to an enemy located 3 tiles away. (Ranged Skill, Requirements: Javelin / Throwing Axe / Throwing Spear / Staff Sling / Spiked Bolas)\n\n[color=#93c445]16. Battle Cure : [/color]Removes various negative effects. (Requirements: Crown)\n\n[color=#93c445]17. Demonize : [/color]Gains great power through evil sorcery. But it could come with a terrible cost.\n\n[color=#93c445]18. Devastating Blow : [/color]Use a powerful strike with a melee weapon. It puts a lot of strain on the weapon. (Requirements: Melee Weapon)\n\n[color=#93c445]19. Drain Blood : [/color]Cast on a bleeding target to deal damage and restore the caster's fatigue. This effect is enhanced by stacks of bleeding on the target.\n\n[color=#93c445]20. Earthquake : [/color]Shakes the ground with magic, inflicting negative effects on targets in the area. Has no effect on caster himself.\n\n[color=#93c445]21. Electric Shock : [/color]Deal electrical damage to the target and stun.\n\n[color=#93c445]22. Feast : [/color]Feast on a corpse to regain health and reduce fatigue.\n\n[color=#93c445]23. Fire Ball : [/color]Casts a powerful fireball spell that explodes at the target location. Can hit many targets. (Ranged Skill)\n\n[color=#93c445]24. Hellfire Grenade : [/color]Throws a grenade that emits malicious magical flames, burning 7 tiles. (Requirements: Crown)\n\n[color=#93c445]25. Flame Wave : [/color]Burns and dazes multiple targets in a straight line. (Requirements: Crown)\n\n[color=#93c445]26. Fling Back : [/color]Throws the target behind the caster, dealing damage. (Melee, Takedown Skill)\n\n[color=#93c445]27. Force of Nature : [/color]Roots and damages the target with poisonous vines.\n\n[color=#93c445]28. Wicked Frenzy : [/color]Steals the power of your allies to strengthen yourself. This effect lasts until the end of the battle.\n\n[color=#93c445]29. Frost Blast : [/color]Casts a powerful cold spell. The area affected by the skill turns into a snow tile, and units located at that point become cold. (Ranged Skill)\n\n[color=#93c445]30. Gale Force : [/color]A strong wind knocks the target back and deals damage. (Ranged Skill)\n\n[color=#93c445]31. Great Awakening : [/color]Use all AP this turn to activate Great Awakening next turn.\n\n[color=#93c445]32. Headbutt : [/color]Deals damage to a single target. Always hit the head. (Melee Skill)\n\n[color=#93c445]33. Magical Healing : [/color]Restores a friendly target's health, armor and helmet.\n\n[color=#93c445]34. Camouflage : [/color]Creates a bush and hides at the current position. While hidden, deals 15% more damage and takes 15% less damage.\n\n[color=#93c445]35. Holy spear : [/color]Throws a holy spear filled with divine magic power at the enemy. Damage is increased if there are many friendly characters with this skill near the caster. (Ranged Skill) (This skill can be learned by multiple mercenaries.)\n\n[color=#93c445]36. Judo throw : [/color]Throws the target behind the caster, dealing damage. (Melee, Takedown Skill)\n\n[color=#93c445]37. Kick : [/color]Attacks the enemy with a kick. Duelist perks apply. Can hit the head. (Melee Skill)\n\n[color=#93c445]38. Line Breaker : [/color]Knock the target 1 tile back, dealing damage. The caster moves to the location where the target was originally. (Melee, Takedown Skill)\n\n[color=#93c445]39. Magical Lute Song : [/color]Sing a magical lute song to relieve the fatigue of allies. (Requirements: Lute)\n\n[color=#93c445]40. Thunderstorm : [/color]Inflicts ranged damage to enemies within 2 tiles around you. (Ranged Skill)\n\n[color=#93c445]41. Forced March : [/color]When not in melee combat, move 1 tile without using AP.\n\n[color=#93c445]42. Mark : [/color]Exposes the target's weaknesses and reduces melee and ranged defense.\n\n[color=#93c445]43. Miracle : [/color]Heal and lower fatigue nearby allies. No effect on self.\n\n[color=#93c445]44. Stealing : [/color]Steals random crowns and dazes the target.\n\n[color=#93c445]45. Multi Shot : [/color]Shoots arrows at up to 3 targets. (Ranged Skill, Requirements: Bow or Crossbow)\n\n[color=#93c445]46. Penetrating Shot : [/color]Penetrates the target with a powerful shot. Attacks up to 2 additional targets in a line behind the target. (Ranged Skill, Requirements: Bow or Crossbow)\n\n[color=#93c445]47. Surrounding Strike : [/color]Deals a powerful attack when at least 3 your allies are within 1 tile of the target. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]48. Telekinetic Explosion : [/color]Inflicts 25 fatigue to targets in the target area and pushes them out of the center.\n\n[color=#93c445]49. Abyssal Grab : [/color]Pulls a distant enemy target towards you and binds it with tentacles.\n\n[color=#93c445]50. Purifying Flame : [/color]Cast a spell that exterminate undead in a wide area in front. Only affects enemy undead targets.\n\n[color=#93c445]51. Extreme Weather : [/color]Causes abnormal weather, reduces the melee skills, ranged skills, melee defense, and ranged defense of all enemies on the battlefield (Requirements: Crown)\n\n[color=#93c445]52. Courage Boost : [/color]Increases the target's morale to the maximum and decreases fatigue by 30. Can be used on allies.\n\n[color=#93c445]53. Boulder Throw : [/color]Throws a huge boulder at an enemy, dealing damage. Ranged damage type. Duelist perks apply. Can hit the head. (Ranged Skill)\n\n[color=#93c445]54. Throw Dirt : [/color]Throws dirt at the target, reducing attack power and initiative.\n\n[color=#93c445]55. Banshee Scream : [/color]Inflicts Expose Weakness on targets in a wide area in front.\n\n[color=#93c445]56. Shield Guard : [/color]Reduces damage received by the target by 99% this turn. The caster loses 25% of current shield durability. This skill can also be used on oneself.\n\n[color=#93c445]57. Shadow Walk : [/color]Ignore zone of control and teleports to the target tile.\n\n[color=#93c445]58. Shield Bash : [/color]Attack the target with a shield. Always 65% chance to hit.\n\n[color=#93c445]59. Shockwave : [/color]Create a shockwave with weapon to attack targets in a straight line. Can hit up to 5 targets in a straight line. (Melee Skillm, Requirements:Melee Weapon)\n\n[color=#93c445]60. Cursed Words : [/color]Reduces morale and dazes the target.\n\n[color=#93c445]61. Serpent Bind : [/color]Binds the caster and target to two giant serpents. If either the caster or the target becomes unbound, so will the other.\n\n[color=#93c445]62. Double Edge : [/color]Attack the target (25% chance), or attack self (25% chance), or both (50% chance). (Requirements: Melee Weapon)\n\n[color=#93c445]63. Storm Fury : [/color]Only attacks enemies within 1 tile. This skill always deals max damage. (Melee Skill, Requirements: Melee Weapon)\n\n[color=#93c445]64. Fury Strike : [/color]Uses 100 fury points to strike the target 3 times. (Melee Skill, Requirements: Unarmed / Cestus)\n\n[color=#93c445]65. Summon Fiend : [/color]Summons a powerful monster for a limited time.\n\n[color=#93c445]66-1. Raise Dead : [/color]Resurrects a corpse as a skeleton minion.\n[color=#93c445]66-2 Unholy Bless : [/color]Make one of your skeleton minion permanently stronger with unholy magic.\n\n[color=#93c445]67. Summon Spirit Wolf : [/color]Summon Spirit Wolf and send him charging into the enemy.\n\n[color=#93c445]68. Forced Swap : [/color]Switch positions with the enemy.\n\n[color=#93c445]69. Grappling : [/color]Inflict fatigue and disarm the target. (Takedown Skill)\n\n[color=#93c445]70. Tai Chi Weapon Form : [/color]Gain Riposte and Spearwall effects. Affected by Sword and Spear mastery. (Requirements: Melee Weapon)\n\n[color=#93c445]71. Silent Takedown : [/color]Put the enemy to sleep, inflict fatigue, and ensnare the target with a net to prevent movement. (Takedown Skill)\n\n[color=#93c445]72. Unleash the Rage : [/color]Releases inner rage, greatly increasing combat abilities.\n\n[color=#93c445]73. Unspeakable Ritual : [/color]Deals armor-ignoring damage equal to 50% of the target\\'s currently accumulated fatigue.\n\n[color=#93c445]74. Warcry : [/color]Let out a terrifying roar that negatively affects nearby enemies.\n\n[color=#93c445]75. Flood Bomb : [/color]Fills the 7 tiles containing the spot with a large amount of water, dealing damage and turning the terrain into a swamp. (Requirements: Crown)\n\n[color=#93c445]76. Whirlwind Attack : [/color]Only attacks enemies within 2 tile. (Melee Skill, Requirements: One-Handed Melee Weapon)\n\n[color=#93c445]77-1. Riding a Giant Wolf : [/color]Summon and ride a giant wolf.\n[color=#93c445]77-2. Bite : [/color]Bites the enemy\n\n[color=#93c445]78. Point Blank Shot : [/color]Attacks enemies with extremely powerful close-range fire. The powerful recoil can knock back targets and yourself.(Ranged Skill, Requirements: Handgonne / Hextech Rifle)\n\n[color=#93c445]79. Agile Killer (passive) : [/color]If you are faster than the target when attacking, you gain +9 melee and ranged skills. If you are faster than the attacker when attacked, you gain +9 melee and ranged defense.\n\n[color=#93c445]80. Transcendence (passive) : [/color]+2 All Stats. (This skill can be learned by multiple mercenaries.) (This skill can be learned multiple times.)\n\n[color=#93c445]81. Banner Lord (passive) : [/color]When you use the Battle Standard (banner item), you gain +20 Damage, +7 Melee Skill, +7 Melee Defense, +7 Ranged Defense\n\n[color=#93c445]82. Battle Trance (passive) : [/color]You become stronger after using a lot of fatigue.\n\n[color=#93c445]83. Vengeance (passive) : [/color]Once per turn, when this character successfully attacks or dodges, deals 5 damage. (This damage cannot kill the target)\n\n[color=#93c445]84. Mana Mastery (passive) : [/color]Gain bonus damage based on current Bravery.\n\n[color=#93c445]85. Challenger (passive) : [/color]+50% Damage when surrounded by 3 or more enemies.\n\n[color=#93c445]86. Adaptive Counter (passive) : [/color]Gain bonuses to Melee Skill and Ranged Skill based on Ranged Defense.\n\n[color=#93c445]87. Desolator (passive) : [/color]Increase AOE Damage with each following perk : #Crippling Strikes, #Executioner, #Fearsome\n\n[color=#93c445]88. Drunken Master (passive) : [/color]Increased combat skills when drunk.\n\n[color=#93c445]89. Goblin Weaponology (passive) : [/color]When using the Goblin named weapon: 50% chance to gain +100% Armor Penetration and +5 Melee Defense at the start of the turn (lasts 1 turn)\n\n[color=#93c445]90. Harden Skin (passive) : [/color]Beneficial effects can be achieved by not wearing armor, helmet.\n\n[color=#93c445]91. Head Collector (passive) : [/color]+15% Chance to hit head. On hitting the head, restores 10 Fatigue.\n\n[color=#93c445]92. Poor Man's Weapon (passive) : [/color]Gain beneficial effects when using a weak weapon.\n\n[color=#93c445]93. Kensei (passive) : [/color]Enhances the basic attack skill when using a sword.\n\n[color=#93c445]94. Last Stand (passive) : [/color]+100% damage increase when current morale status is Wavering or Breaking\n\n[color=#93c445]95. Lifestealer (passive) : [/color]When attacking, 30% damage lifesteal on hit\n\n[color=#93c445]96. Masochism (passive) : [/color]This character enjoys its own pain and becomes stronger as they take more damage.\n\n[color=#93c445]97. Oddball (passive) : [/color]+10% Damage per specific perk: #Resilient, #Steel brow, #Backstabber, #Anticipation, #Relentless, #Taunt, #Reach advantage, #Overwhelm, #Lone Wolf, #Head hunter\n\n[color=#93c445]98. Orc Weaponology (passive) : [/color]When using an Orc weapon or shield: +7 Fatigue Recovery per turn\n\n[color=#93c445]99. Outsider (passive) : [/color]With no ally within 2 tiles of distance, gain a +9 bonus to Melee Skill, Ranged Skill, Melee Defense, Ranged Defense, and Resolve.\n\n[color=#93c445]100. Warm-up (passive) : [/color]+5 All Stats. But unable to act for 1 turns at the start of battle.\n\n[color=#93c445]101. Prudence (passive) : [/color]+12 Melee Defense, When Fleeing state: 50% chance become Breaking state at start of turn, Additional Action Point per tile moved\n\n[color=#93c445]102. Rapid Reflexes (passive) : [/color]+20 initiative. -20% reduced damage taken.\n\n[color=#93c445]103. Self Care (passive) : [/color]Fully restores own hitpoints and gear durability after combat.\n\n[color=#93c445]104. Sharpshooter (passive) : [/color]Grants bonus damage per tile of distance to the target when using a Bow or Crossbow skill.\n\n[color=#93c445]105. Skull Surgery (passive) : [/color]On hitting the head, 10 Piercing Damage and Exposed Weakness (-10 Defense for 2 turns). Triggers only once per turn.\n\n[color=#93c445]106. Steel Thorn (passive) : [/color]+15 Melee Skill and Melee Defense when the you have the Spear Wall or Riposte buff\n\n[color=#93c445]107. Veteran (passive) : [/color]Melee and Ranged skills increase proportionally to the number of working days.\n\n[color=#93c445]108. Propaganda : [/color]Target an enemy or ally to gain distinct reputaion and renown effects (Active). Also, +50% Experience Gain (Passive).\n\n[color=#93c445]109. Honest Attacker (passive) : [/color]Damage increased by +30%. Head attack probability is reduced to 0%.\n\n[color=#93c445]110. Shield of Faith (passive) : [/color]When equipped with a Shield : +25 Max Fatigue +10 Bravery (This effect is doubled when it is a named or legendary shield)\n\n[color=#93c445]111. Dragon Tooth Kick : [/color]Jumps towards a target 2 tiles away and strikes with a powerful flying kick. When hit, the target is knocked back.\n\n[color=#93c445]112. Wrath of Davkul : [/color]Deals damage to all enemies. (Requirements: Crown)\n\n[color=#93c445]113. Armageddon : [/color]Damages all, including self. (Requirements: Crown)\n\n[color=#93c445]114. Swarm of Insects : [/color]Summons a swarm of insects to weaken the target.\n\n[color=#93c445]115. Uproot : [/color]Massive roots emerge from the ground, damaging two targets in a straight line and inflicting the Staggered status.\n\n[color=#93c445]116. Battle Domination : [/color]Enemies with specific states on the battlefield have their damage dealt reduced and damage received increased.\n\n[color=#93c445]117. Tactical Bluff (passive) : [/color]Takes reduced damage and gains bonus resolve for the first few turns.\n\n[color=#93c445]118. Poking : [/color]A quick attack, with a random hit chance penalty applied in each battle. (Melee skill, Requirements: One-Handed Dagger / One-Handed Sword / One-Handed Spear)\n\n[color=#93c445]119. Spirit Swipe : [/color]Inflicts bleeding on enemies in the selected area, ignoring bleed immunity.\n\n[color=#93c445]120. Combat Rhythm (passive) : [/color]Gain bonus damage every multiple of 3 turns.\n\n[color=#93c445]121. Deadly Gambler (passive) : [/color]+25% Damage. -10 Melee and Ranged Skill.\n\n[color=#93c445]122. Frontliner (passive) : [/color]+15% Damage when engaged in melee (in ZOC)\n\n[color=#93c445]123. Battle Sage (passive) : [/color]When Resolve is 50 or higher, Melee and Ranged Skills gain a bonus. (Max : 36)\n\n[color=#93c445]124. Marksmanship (passive) : [/color]+20% Ranged Damage\n\n[color=#93c445]125. Arcane Mend : [/color]Restores a friendly target's equipment\n\n[color=#93c445]126. Summon Venomorph : [/color]Summon the ranged creature, Venomorph.\n\n[color=#93c445]127. Dark Aura (passive) : [/color]At the start of every 2rd turn, targets within 1 tile of you lose 30 HP. (This effect cannot reduce HP below 1)\n\n[color=#93c445]128. Living Fortress (passive) : [/color]Bonus Melee and Ranged Defense per specific perk: #Resilient, #Anticipation, #Fortified mind, #Steel brow, #Shield expert, #Underdog, #Indomitable\n\n[color=#93c445]129. Kiting (passive) : [/color]If you are not engaged in melee (ZOC) after attacking, you can move 1 tile at no AP cost.\n\n[color=#93c445]130. Rebuild (passive) : [/color]Becoming highly vulnerable and unable to act for 2 turns. After this, restores hitpoints, helmet and armor durability to 50% of their maximum.\n\n[color=#93c445]131. Spike Shower : [/color]Attacks 4 tiles in a cone shape. (Melee Skill, Requirements: Spear, Polearm)\n\n[color=#93c445]132. Battle Scar : [/color]The designated target gains a bonus of +8% Damage per Temporary Injury and +25% Damage per Permanent Injury until the end of this combat. This skill can also be used on oneself.\n\n[color=#93c445]133. Rodelero (passive) : [/color]While a shield is equipped, grants +10% Damage. Also enables the Duelist perk (if learned).\n\n[color=#93c445]134. Riding a Phantom Steed : [/color]Summon and ride a phantom steed.\n\n[color=#93c445]135. Adaptive Vitality (passive) : [/color]Gain bonuses to Health and Max Fatigue based on Ranged Defense.\n\n[color=#93c445]136. Marathoner (passive) : [/color]Gain bonuses to Health and Max Fatigue based on Initiative."
-        es = "[color=#93c445]1. Ataque accidental: [/color]Ataca al objetivo con un arma cuerpo a cuerpo. La probabilidad de acertar se invierte, así que el ataque tiene que fallar para hacer daño. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]2. Granada de ácido: [/color]Lanza a la zona objetivo una granada de ácido que corroe la armadura y el casco. (Requisitos: coronas)\n\n[color=#93c445]3. Puñalada por la espalda: [/color]Se coloca detrás del objetivo para atacarle a la cabeza. Atonta al objetivo aunque falle. (Habilidad cuerpo a cuerpo, Requisitos: daga)\n\n[color=#93c445]4. Cepo para osos: [/color]Coloca un cepo para osos en una casilla vacía.\n\n[color=#93c445]5. Carga berserker: [/color]Carga hasta la casilla objetivo y ataca a los enemigos alrededor de la casilla de llegada. Los enemigos dañados quedan tambaleantes. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]6. Granada de magia negra: [/color]Lanza una granada mágica con un efecto negativo aleatorio sobre la zona objetivo. (Requisitos: coronas)\n\n[color=#93c445]7. Bendición: [/color]Otorga varios efectos beneficiosos al objetivo.\n\n[color=#93c445]8. Terapia de sangría: [/color]Cura a un aliado mediante una sangría. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]9. Sed de sangre: [/color]Aumenta el poder de combate con sed de sangre. Esta habilidad también puede usarse sobre uno mismo. Al lanzarla, el lanzador pierde puntos de vida.\n\n[color=#93c445]10. Soborno: [/color]Soborna al enemigo objetivo. El objetivo sobornado tiene una probabilidad de abandonar la batalla. (Requisitos: coronas)\n\n[color=#93c445]11. Andanada de cañón: [/color]Tras 3 turnos, bombardea la zona seleccionada. (Requisitos: coronas)\n\n[color=#93c445]12. Lanzamiento brutal: [/color]Lanza al objetivo a la casilla designada, causándole daño. (Habilidad de derribo)\n\n[color=#93c445]13. Orden de batalla: [/color]Ordena a todos los aliados usar Muro de escudos, Muro de lanzas y Contraataque\n\n[color=#93c445]14. Concentración: [/color]Gasta todos los PA de este turno. Obtiene mejoras beneficiosas hasta el turno siguiente.\n\n[color=#93c445]15. Lanzamiento certero: [/color]Causa un daño enorme a un enemigo situado a 3 casillas. (Habilidad a distancia, Requisitos: Jabalina / Hacha arrojadiza / Lanza arrojadiza / Fustíbalo / Bolas con pinchos)\n\n[color=#93c445]16. Cura de batalla: [/color]Elimina varios efectos negativos. (Requisitos: coronas)\n\n[color=#93c445]17. Demonizar: [/color]Obtiene un gran poder mediante hechicería maligna. Pero puede tener un precio terrible.\n\n[color=#93c445]18. Golpe devastador: [/color]Asesta un golpe poderoso con un arma cuerpo a cuerpo. Castiga mucho el arma. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]19. Drenar sangre: [/color]Se lanza sobre un objetivo que sangra para causarle daño y recuperar fatiga del lanzador. El efecto se potencia con cada acumulación de sangrado del objetivo.\n\n[color=#93c445]20. Terremoto: [/color]Sacude el suelo con magia e inflige efectos negativos a los objetivos de la zona. No afecta al propio lanzador.\n\n[color=#93c445]21. Descarga eléctrica: [/color]Causa daño eléctrico al objetivo y lo aturde.\n\n[color=#93c445]22. Festín: [/color]Se da un festín con un cadáver para recuperar vida y reducir la fatiga.\n\n[color=#93c445]23. Bola de fuego: [/color]Lanza un poderoso hechizo de bola de fuego que explota en la posición objetivo. Puede alcanzar a muchos objetivos. (Habilidad a distancia)\n\n[color=#93c445]24. Granada de fuego infernal: [/color]Lanza una granada que desprende llamas mágicas malignas y quema 7 casillas. (Requisitos: coronas)\n\n[color=#93c445]25. Ola de llamas: [/color]Quema y atonta a varios objetivos en línea recta. (Requisitos: coronas)\n\n[color=#93c445]26. Arrojar hacia atrás: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]27. Fuerza de la naturaleza: [/color]Enraíza y daña al objetivo con enredaderas venenosas.\n\n[color=#93c445]28. Frenesí perverso: [/color]Roba el poder de tus aliados para fortalecerte. El efecto dura hasta el final de la batalla.\n\n[color=#93c445]29. Ráfaga de escarcha: [/color]Lanza un poderoso hechizo de frío. La zona afectada se convierte en casilla de nieve y las unidades que estén en ella quedan enfriadas. (Habilidad a distancia)\n\n[color=#93c445]30. Vendaval: [/color]Un viento fuerte empuja hacia atrás al objetivo y le causa daño. (Habilidad a distancia)\n\n[color=#93c445]31. Gran despertar: [/color]Gasta todos los PA de este turno para activar Gran despertar el turno siguiente.\n\n[color=#93c445]32. Cabezazo: [/color]Causa daño a un solo objetivo. Siempre acierta en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]33. Curación mágica: [/color]Restaura la vida, la armadura y el casco de un objetivo aliado.\n\n[color=#93c445]34. Camuflaje: [/color]Crea un arbusto y se esconde en la posición actual. Mientras está oculto, causa un 15% más de daño y recibe un 15% menos.\n\n[color=#93c445]35. Lanza sagrada: [/color]Arroja al enemigo una lanza sagrada cargada de poder mágico divino. El daño aumenta si hay muchos personajes aliados con esta habilidad cerca del lanzador. (Habilidad a distancia) (Esta habilidad puede aprenderla más de un mercenario.)\n\n[color=#93c445]36. Lanzamiento de judo: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]37. Patada: [/color]Ataca al enemigo con una patada. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]38. Rompelíneas: [/color]Empuja al objetivo 1 casilla hacia atrás, causándole daño. El lanzador se mueve a la posición original del objetivo. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]39. Canción mágica de laúd: [/color]Entona una canción mágica con el laúd para aliviar la fatiga de los aliados. (Requisitos: laúd)\n\n[color=#93c445]40. Tormenta eléctrica: [/color]Inflige daño a distancia a los enemigos situados a 2 casillas o menos de ti. (Habilidad a distancia)\n\n[color=#93c445]41. Marcha forzada: [/color]Cuando no está trabado en cuerpo a cuerpo, se mueve 1 casilla sin gastar PA.\n\n[color=#93c445]42. Marcar: [/color]Expone las debilidades del objetivo y reduce su defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]43. Milagro: [/color]Cura y reduce la fatiga de los aliados cercanos. No afecta a uno mismo.\n\n[color=#93c445]44. Robo: [/color]Roba una cantidad aleatoria de coronas y atonta al objetivo.\n\n[color=#93c445]45. Disparo múltiple: [/color]Dispara flechas a hasta 3 objetivos. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]46. Disparo penetrante: [/color]Atraviesa al objetivo con un disparo poderoso. Ataca hasta a 2 objetivos más en línea detrás del objetivo. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]47. Golpe de cerco: [/color]Asesta un ataque poderoso cuando al menos 3 de tus aliados están a 1 casilla del objetivo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]48. Explosión telequinética: [/color]Inflige 25 de fatiga a los objetivos de la zona y los empuja fuera del centro.\n\n[color=#93c445]49. Agarre abisal: [/color]Atrae hacia ti a un enemigo lejano y lo inmoviliza con tentáculos.\n\n[color=#93c445]50. Llama purificadora: [/color]Lanza un hechizo que extermina a los no muertos en una zona amplia al frente. Solo afecta a objetivos no muertos enemigos.\n\n[color=#93c445]51. Clima extremo: [/color]Provoca un clima anómalo que reduce la habilidad cuerpo a cuerpo, la habilidad a distancia, la defensa cuerpo a cuerpo y la defensa a distancia de todos los enemigos del campo de batalla (Requisitos: coronas)\n\n[color=#93c445]52. Inyección de coraje: [/color]Sube la moral del objetivo al máximo y reduce su fatiga en 30. Puede usarse sobre aliados.\n\n[color=#93c445]53. Lanzamiento de roca: [/color]Lanza una roca enorme a un enemigo, causándole daño. Daño de tipo a distancia. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad a distancia)\n\n[color=#93c445]54. Lanzar tierra: [/color]Lanza tierra al objetivo, reduciendo su poder de ataque y su iniciativa.\n\n[color=#93c445]55. Grito de banshee: [/color]Inflige Debilidad expuesta a los objetivos de una zona amplia al frente.\n\n[color=#93c445]56. Guardia de escudo: [/color]Reduce un 99% el daño que recibe el objetivo este turno. El lanzador pierde el 25% de la durabilidad actual de su escudo. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]57. Paso de las sombras: [/color]Ignora la zona de control y se teletransporta a la casilla objetivo.\n\n[color=#93c445]58. Golpe de escudo: [/color]Ataca al objetivo con el escudo. Siempre tiene un 65% de probabilidad de acertar.\n\n[color=#93c445]59. Onda de choque: [/color]Crea con el arma una onda de choque que ataca a los objetivos en línea recta. Puede alcanzar hasta a 5 objetivos en línea recta. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]60. Palabras malditas: [/color]Reduce la moral del objetivo y lo atonta.\n\n[color=#93c445]61. Atadura de serpientes: [/color]Ata al lanzador y al objetivo a dos serpientes gigantes. Si uno de los dos se libera, el otro también.\n\n[color=#93c445]62. Doble filo: [/color]Ataca al objetivo (25% de probabilidad), se ataca a sí mismo (25% de probabilidad) o ambas cosas (50% de probabilidad). (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]63. Furia de la tormenta: [/color]Solo ataca a enemigos a 1 casilla. Esta habilidad siempre causa el daño máximo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]64. Golpe de furia: [/color]Gasta 100 puntos de furia para golpear al objetivo 3 veces. (Habilidad cuerpo a cuerpo, Requisitos: Sin armas / Cesto)\n\n[color=#93c445]65. Invocar engendro: [/color]Invoca a un monstruo poderoso durante un tiempo limitado.\n\n[color=#93c445]66-1. Alzar a los muertos: [/color]Resucita un cadáver como esbirro esquelético.\n[color=#93c445]66-2 Bendición impía: [/color]Fortalece de forma permanente a uno de tus esbirros esqueléticos con magia impía.\n\n[color=#93c445]67. Invocar lobo espiritual: [/color]Invoca a un lobo espiritual y lo lanza a la carga contra el enemigo.\n\n[color=#93c445]68. Intercambio forzado: [/color]Intercambia posiciones con el enemigo.\n\n[color=#93c445]69. Forcejeo: [/color]Inflige fatiga al objetivo y lo desarma. (Habilidad de derribo)\n\n[color=#93c445]70. Forma de arma de taichí: [/color]Obtiene los efectos de Contraataque y Muro de lanzas. Se beneficia del dominio de la espada y de la lanza. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]71. Derribo silencioso: [/color]Duerme al enemigo, le inflige fatiga y lo atrapa con una red para impedir que se mueva. (Habilidad de derribo)\n\n[color=#93c445]72. Desatar la furia: [/color]Libera la furia interior, aumentando mucho las capacidades de combate.\n\n[color=#93c445]73. Ritual innombrable: [/color]Causa un daño que ignora la armadura igual al 50% de la fatiga que el objetivo tiene acumulada en ese momento.\n\n[color=#93c445]74. Grito de guerra: [/color]Suelta un rugido aterrador que afecta negativamente a los enemigos cercanos.\n\n[color=#93c445]75. Bomba de inundación: [/color]Llena de agua el punto y las casillas que lo rodean (7 en total), causando daño y convirtiendo el terreno en pantano. (Requisitos: coronas)\n\n[color=#93c445]76. Ataque torbellino: [/color]Solo ataca a enemigos a 2 casillas o menos. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo de una mano)\n\n[color=#93c445]77-1. Montar un lobo gigante: [/color]Invoca y monta un lobo gigante.\n[color=#93c445]77-2. Mordisco: [/color]Muerde al enemigo\n\n[color=#93c445]78. Disparo a quemarropa: [/color]Ataca al enemigo con un disparo a corta distancia extremadamente poderoso. El fuerte retroceso puede empujar hacia atrás tanto al objetivo como a ti. (Habilidad a distancia, Requisitos: Cañón de mano / Rifle hextech)\n\n[color=#93c445]79. Asesino ágil (pasiva): [/color]Si eres más rápido que el objetivo al atacar, obtienes +9 a Habilidad cuerpo a cuerpo y a distancia. Si eres más rápido que el atacante al ser atacado, obtienes +9 a Defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]80. Trascendencia (pasiva): [/color]+2 a todos los atributos. (Esta habilidad puede aprenderla más de un mercenario.) (Esta habilidad puede aprenderse varias veces.)\n\n[color=#93c445]81. Señor del estandarte (pasiva): [/color]Al usar el Estandarte de batalla (objeto de estandarte), obtienes +20 de daño, +7 de Habilidad cuerpo a cuerpo, +7 de Defensa cuerpo a cuerpo y +7 de Defensa a distancia\n\n[color=#93c445]82. Trance de batalla (pasiva): [/color]Te vuelves más fuerte tras gastar mucha fatiga.\n\n[color=#93c445]83. Venganza (pasiva): [/color]Una vez por turno, cuando este personaje ataca con éxito o esquiva, causa 5 de daño. (Este daño no puede matar al objetivo)\n\n[color=#93c445]84. Maestría de maná (pasiva): [/color]Obtiene daño adicional en función de la Resolución actual.\n\n[color=#93c445]85. Retador (pasiva): [/color]+50% de daño cuando te rodean 3 o más enemigos.\n\n[color=#93c445]86. Contra adaptativa (pasiva): [/color]Obtiene bonificaciones a Habilidad cuerpo a cuerpo y Habilidad a distancia en función de la Defensa a distancia.\n\n[color=#93c445]87. Desolador (pasiva): [/color]Aumenta el daño en área con cada una de estas ventajas: #Golpes paralizantes, #Verdugo, #Temible\n\n[color=#93c445]88. Maestro borracho (pasiva): [/color]Mejores habilidades de combate cuando está borracho.\n\n[color=#93c445]89. Armamento goblin (pasiva): [/color]Al usar un arma goblin de renombre: 50% de probabilidad de obtener +100% de penetración de armadura y +5 de Defensa cuerpo a cuerpo al inicio del turno (dura 1 turno)\n\n[color=#93c445]90. Piel endurecida (pasiva): [/color]Se obtienen efectos beneficiosos por no llevar armadura ni casco.\n\n[color=#93c445]91. Coleccionista de cabezas (pasiva): [/color]+15% de probabilidad de acertar en la cabeza. Al acertar en la cabeza, recupera 10 de fatiga.\n\n[color=#93c445]92. Arma de pobre (pasiva): [/color]Obtiene efectos beneficiosos al usar un arma débil.\n\n[color=#93c445]93. Kensei (pasiva): [/color]Mejora la habilidad de ataque básica al usar una espada.\n\n[color=#93c445]94. Última resistencia (pasiva): [/color]+100% de daño cuando el estado de moral actual es Vacilante o Quebrantado\n\n[color=#93c445]95. Robavidas (pasiva): [/color]Al atacar, roba vida equivalente al 30% del daño en cada acierto\n\n[color=#93c445]96. Masoquismo (pasiva): [/color]Este personaje disfruta con su propio dolor y se vuelve más fuerte cuanto más daño recibe.\n\n[color=#93c445]97. Bicho raro (pasiva): [/color]+10% de daño por cada una de estas ventajas: #Resiliente, #Cabeza dura, #Oportunista, #Anticipación, #Implacable, #Provocar, #Ventaja del alcance, #Abrumar, #Lobo solitario, #Cazador de cabezas\n\n[color=#93c445]98. Armamento orco (pasiva): [/color]Al usar un arma o escudo orco: +7 de recuperación de fatiga por turno\n\n[color=#93c445]99. Forastero (pasiva): [/color]Sin ningún aliado a 2 casillas o menos, obtiene +9 a Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo, Defensa a distancia y Resolución.\n\n[color=#93c445]100. Calentamiento (pasiva): [/color]+5 a todos los atributos. Pero no puede actuar durante 1 turno al inicio de la batalla.\n\n[color=#93c445]101. Prudencia (pasiva): [/color]+12 de Defensa cuerpo a cuerpo. En estado Huyendo: 50% de probabilidad de pasar a Quebrantado al inicio del turno, y un Punto de acción adicional por casilla recorrida\n\n[color=#93c445]102. Reflejos rápidos (pasiva): [/color]+20 de Iniciativa. -20% de daño recibido.\n\n[color=#93c445]103. Autocuidado (pasiva): [/color]Restaura por completo sus propios puntos de vida y la durabilidad de su equipo tras el combate.\n\n[color=#93c445]104. Tirador certero (pasiva): [/color]Otorga daño adicional por cada casilla de distancia al objetivo al usar una habilidad de arco o ballesta.\n\n[color=#93c445]105. Cirugía craneal (pasiva): [/color]Al acertar en la cabeza, 10 de daño perforante y Debilidad expuesta (-10 de Defensa durante 2 turnos). Solo se activa una vez por turno.\n\n[color=#93c445]106. Espina de acero (pasiva): [/color]+15 de Habilidad cuerpo a cuerpo y Defensa cuerpo a cuerpo mientras tengas el efecto de Muro de lanzas o Contraataque\n\n[color=#93c445]107. Veterano (pasiva): [/color]La Habilidad cuerpo a cuerpo y a distancia aumentan en proporción a los días de servicio.\n\n[color=#93c445]108. Propaganda: [/color]Elige a un enemigo o aliado para obtener distintos efectos de reputación y renombre (activa). Además, +50% de experiencia ganada (pasiva).\n\n[color=#93c445]109. Atacante honesto (pasiva): [/color]Daño aumentado un +30%. La probabilidad de golpear la cabeza se reduce al 0%.\n\n[color=#93c445]110. Escudo de fe (pasiva): [/color]Con un escudo equipado: +25 de Fatiga máxima y +10 de Resolución (El efecto se duplica si el escudo es de renombre o legendario)\n\n[color=#93c445]111. Patada diente de dragón: [/color]Salta hacia un objetivo a 2 casillas y golpea con una poderosa patada voladora. Si acierta, el objetivo sale despedido hacia atrás.\n\n[color=#93c445]112. Ira de Davkul: [/color]Causa daño a todos los enemigos. (Requisitos: coronas)\n\n[color=#93c445]113. Armagedón: [/color]Daña a todos, incluido uno mismo. (Requisitos: coronas)\n\n[color=#93c445]114. Enjambre de insectos: [/color]Invoca un enjambre de insectos para debilitar al objetivo.\n\n[color=#93c445]115. Desarraigar: [/color]Enormes raíces brotan del suelo, dañando a dos objetivos en línea recta y dejándolos tambaleantes.\n\n[color=#93c445]116. Dominio de la batalla: [/color]Los enemigos del campo de batalla con ciertos estados causan menos daño y reciben más.\n\n[color=#93c445]117. Farol táctico (pasiva): [/color]Recibe menos daño y obtiene Resolución adicional durante los primeros turnos.\n\n[color=#93c445]118. Pinchazo: [/color]Un ataque rápido con una penalización aleatoria a la probabilidad de acertar en cada batalla. (Habilidad cuerpo a cuerpo, Requisitos: daga de una mano / espada de una mano / lanza de una mano)\n\n[color=#93c445]119. Zarpazo espiritual: [/color]Inflige sangrado a los enemigos de la zona seleccionada, ignorando la inmunidad al sangrado.\n\n[color=#93c445]120. Ritmo de combate (pasiva): [/color]Obtiene daño adicional en cada turno múltiplo de 3.\n\n[color=#93c445]121. Jugador mortal (pasiva): [/color]+25% de daño. -10 de Habilidad cuerpo a cuerpo y a distancia.\n\n[color=#93c445]122. Primera línea (pasiva): [/color]+15% de daño cuando está trabado en cuerpo a cuerpo (en zona de control)\n\n[color=#93c445]123. Sabio de la batalla (pasiva): [/color]Con Resolución de 50 o más, la Habilidad cuerpo a cuerpo y a distancia reciben una bonificación. (Máx.: 36)\n\n[color=#93c445]124. Puntería (pasiva): [/color]+20% de daño a distancia\n\n[color=#93c445]125. Reparación arcana: [/color]Restaura el equipo de un objetivo aliado\n\n[color=#93c445]126. Invocar venomorfo: [/color]Invoca a un venomorfo, una criatura de ataque a distancia.\n\n[color=#93c445]127. Aura oscura (pasiva): [/color]Cada dos turnos, al inicio del turno, los objetivos a 1 casilla de ti pierden 30 puntos de vida. (Este efecto no puede reducir la vida por debajo de 1)\n\n[color=#93c445]128. Fortaleza viviente (pasiva): [/color]Bonificación a Defensa cuerpo a cuerpo y a distancia por cada una de estas ventajas: #Resiliente, #Anticipación, #Mentalidad fuerte, #Cabeza dura, #Experto en escudos, #Desvalido, #Indomable\n\n[color=#93c445]129. Hostigamiento (pasiva): [/color]Si tras atacar no estás trabado en cuerpo a cuerpo (zona de control), puedes moverte 1 casilla sin coste de PA.\n\n[color=#93c445]130. Reconstrucción (pasiva): [/color]Queda muy vulnerable y sin poder actuar durante 2 turnos. Después, restaura los puntos de vida y la durabilidad del casco y la armadura al 50% de su máximo.\n\n[color=#93c445]131. Lluvia de púas: [/color]Ataca 4 casillas en forma de cono. (Habilidad cuerpo a cuerpo, Requisitos: lanza, arma de asta)\n\n[color=#93c445]132. Cicatriz de batalla: [/color]El objetivo designado obtiene +8% de daño por cada lesión temporal y +25% de daño por cada lesión permanente hasta el final del combate. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]133. Rodelero (pasiva): [/color]Con un escudo equipado, otorga +10% de daño. Además, activa la ventaja Duelista (si se ha aprendido).\n\n[color=#93c445]134. Montar un corcel fantasma: [/color]Invoca y monta un corcel fantasma.\n\n[color=#93c445]135. Vitalidad adaptativa (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Defensa a distancia.\n\n[color=#93c445]136. Maratonista (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Iniciativa."
+        es = "[color=#93c445]1. Ataque accidental: [/color]Ataca al objetivo con un arma cuerpo a cuerpo. La probabilidad de acertar se invierte, así que el ataque tiene que fallar para hacer daño. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]2. Granada de ácido: [/color]Lanza a la zona objetivo una granada de ácido que corroe la armadura y el casco. (Requisitos: coronas)\n\n[color=#93c445]3. Puñalada por la espalda: [/color]Se coloca detrás del objetivo para atacarle a la cabeza. Atonta al objetivo aunque falle. (Habilidad cuerpo a cuerpo, Requisitos: daga)\n\n[color=#93c445]4. Cepo para osos: [/color]Coloca un cepo para osos en una casilla vacía.\n\n[color=#93c445]5. Carga berserker: [/color]Carga hasta la casilla objetivo y ataca a los enemigos alrededor de la casilla de llegada. Los enemigos dañados quedan tambaleantes. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]6. Granada de magia negra: [/color]Lanza una granada mágica con un efecto negativo aleatorio sobre la zona objetivo. (Requisitos: coronas)\n\n[color=#93c445]7. Bendición: [/color]Otorga varios efectos beneficiosos al objetivo.\n\n[color=#93c445]8. Terapia de sangría: [/color]Cura a un aliado mediante una sangría. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]9. Sed de sangre: [/color]Aumenta el poder de combate con sed de sangre. Esta habilidad también puede usarse sobre uno mismo. Al lanzarla, el lanzador pierde puntos de vida.\n\n[color=#93c445]10. Soborno: [/color]Soborna al enemigo objetivo. El objetivo sobornado tiene una probabilidad de abandonar la batalla. (Requisitos: coronas)\n\n[color=#93c445]11. Andanada de cañón: [/color]Tras 3 turnos, bombardea la zona seleccionada. (Requisitos: coronas)\n\n[color=#93c445]12. Lanzamiento brutal: [/color]Lanza al objetivo a la casilla designada, causándole daño. (Habilidad de derribo)\n\n[color=#93c445]13. Orden de batalla: [/color]Ordena a todos los aliados usar Muro de escudos, Muro de lanzas y Contraataque\n\n[color=#93c445]14. Concentración: [/color]Gasta todos los PA de este turno. Obtiene mejoras beneficiosas hasta el turno siguiente.\n\n[color=#93c445]15. Lanzamiento certero: [/color]Causa un daño enorme a un enemigo situado a 3 casillas. (Habilidad a distancia, Requisitos: Jabalina / Hacha arrojadiza / Lanza arrojadiza / Fustíbalo / Bolas con pinchos)\n\n[color=#93c445]16. Cura de batalla: [/color]Elimina varios efectos negativos. (Requisitos: coronas)\n\n[color=#93c445]17. Demonizar: [/color]Obtiene un gran poder mediante hechicería maligna. Pero puede tener un precio terrible.\n\n[color=#93c445]18. Golpe devastador: [/color]Asesta un golpe poderoso con un arma cuerpo a cuerpo. Castiga mucho el arma. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]19. Drenar sangre: [/color]Se lanza sobre un objetivo que sangra para causarle daño y recuperar fatiga del lanzador. El efecto se potencia con cada acumulación de sangrado del objetivo.\n\n[color=#93c445]20. Terremoto: [/color]Sacude el suelo con magia e inflige efectos negativos a los objetivos de la zona. No afecta al propio lanzador.\n\n[color=#93c445]21. Descarga eléctrica: [/color]Causa daño eléctrico al objetivo y lo aturde.\n\n[color=#93c445]22. Festín: [/color]Se da un festín con un cadáver para recuperar vida y reducir la fatiga.\n\n[color=#93c445]23. Bola de fuego: [/color]Lanza un poderoso hechizo de bola de fuego que explota en la posición objetivo. Puede alcanzar a muchos objetivos. (Habilidad a distancia)\n\n[color=#93c445]24. Granada de fuego infernal: [/color]Lanza una granada que desprende llamas mágicas malignas y quema 7 casillas. (Requisitos: coronas)\n\n[color=#93c445]25. Ola de llamas: [/color]Quema y atonta a varios objetivos en línea recta. (Requisitos: coronas)\n\n[color=#93c445]26. Arrojar hacia atrás: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]27. Fuerza de la naturaleza: [/color]Enraíza y daña al objetivo con enredaderas venenosas.\n\n[color=#93c445]28. Frenesí perverso: [/color]Roba el poder de tus aliados para fortalecerte. El efecto dura hasta el final de la batalla.\n\n[color=#93c445]29. Ráfaga de escarcha: [/color]Lanza un poderoso hechizo de frío. La zona afectada se convierte en casilla de nieve y las unidades que estén en ella quedan enfriadas. (Habilidad a distancia)\n\n[color=#93c445]30. Vendaval: [/color]Un viento fuerte empuja hacia atrás al objetivo y le causa daño. (Habilidad a distancia)\n\n[color=#93c445]31. Gran despertar: [/color]Gasta todos los PA de este turno para activar Gran despertar el turno siguiente.\n\n[color=#93c445]32. Cabezazo: [/color]Causa daño a un solo objetivo. Siempre acierta en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]33. Curación mágica: [/color]Restaura la vida, la armadura y el casco de un objetivo aliado.\n\n[color=#93c445]34. Camuflaje: [/color]Crea un arbusto y se esconde en la posición actual. Mientras está oculto, causa un 15% más de daño y recibe un 15% menos.\n\n[color=#93c445]35. Lanza sagrada: [/color]Arroja al enemigo una lanza sagrada cargada de poder mágico divino. El daño aumenta si hay muchos personajes aliados con esta habilidad cerca del lanzador. (Habilidad a distancia) (Esta habilidad puede aprenderla más de un mercenario.)\n\n[color=#93c445]36. Lanzamiento de judo: [/color]Lanza al objetivo detrás del lanzador, causándole daño. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]37. Patada: [/color]Ataca al enemigo con una patada. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad cuerpo a cuerpo)\n\n[color=#93c445]38. Rompelíneas: [/color]Empuja al objetivo 1 casilla hacia atrás, causándole daño. El lanzador se mueve a la posición original del objetivo. (Cuerpo a cuerpo, Habilidad de derribo)\n\n[color=#93c445]39. Canción mágica de laúd: [/color]Entona una canción mágica con el laúd para aliviar la fatiga de los aliados. (Requisitos: laúd)\n\n[color=#93c445]40. Tormenta eléctrica: [/color]Inflige daño a distancia a los enemigos situados a 2 casillas o menos de ti. (Habilidad a distancia)\n\n[color=#93c445]41. Marcha forzada: [/color]Cuando no está trabado en cuerpo a cuerpo, se mueve 1 casilla sin gastar PA.\n\n[color=#93c445]42. Marcar: [/color]Expone las debilidades del objetivo y reduce su defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]43. Milagro: [/color]Cura y reduce la fatiga de los aliados cercanos. No afecta a uno mismo.\n\n[color=#93c445]44. Robo: [/color]Roba una cantidad aleatoria de coronas y atonta al objetivo.\n\n[color=#93c445]45. Disparo múltiple: [/color]Dispara flechas a hasta 3 objetivos. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]46. Disparo penetrante: [/color]Atraviesa al objetivo con un disparo poderoso. Ataca hasta a 2 objetivos más en línea detrás del objetivo. (Habilidad a distancia, Requisitos: arco o ballesta)\n\n[color=#93c445]47. Golpe de cerco: [/color]Asesta un ataque poderoso cuando al menos 3 de tus aliados están a 1 casilla del objetivo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]48. Explosión telequinética: [/color]Inflige 25 de fatiga a los objetivos de la zona y los empuja fuera del centro.\n\n[color=#93c445]49. Agarre abisal: [/color]Atrae hacia ti a un enemigo lejano y lo inmoviliza con tentáculos.\n\n[color=#93c445]50. Llama purificadora: [/color]Lanza un hechizo que extermina a los no muertos en una zona amplia al frente. Solo afecta a objetivos no muertos enemigos.\n\n[color=#93c445]51. Clima extremo: [/color]Provoca un clima anómalo que reduce la habilidad cuerpo a cuerpo, la habilidad a distancia, la defensa cuerpo a cuerpo y la defensa a distancia de todos los enemigos del campo de batalla (Requisitos: coronas)\n\n[color=#93c445]52. Inyección de coraje: [/color]Sube la moral del objetivo al máximo y reduce su fatiga en 30. Puede usarse sobre aliados.\n\n[color=#93c445]53. Lanzamiento de roca: [/color]Lanza una roca enorme a un enemigo, causándole daño. Daño de tipo a distancia. Se aplica la ventaja Duelista. Puede acertar en la cabeza. (Habilidad a distancia)\n\n[color=#93c445]54. Lanzar tierra: [/color]Lanza tierra al objetivo, reduciendo su poder de ataque y su iniciativa.\n\n[color=#93c445]55. Grito de banshee: [/color]Inflige Debilidad expuesta a los objetivos de una zona amplia al frente.\n\n[color=#93c445]56. Guardia de escudo: [/color]Reduce un 99% el daño que recibe el objetivo este turno. El lanzador pierde el 25% de la durabilidad actual de su escudo. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]57. Paso de las sombras: [/color]Ignora la zona de control y se teletransporta a la casilla objetivo.\n\n[color=#93c445]58. Golpe de escudo: [/color]Ataca al objetivo con el escudo. Siempre tiene un 65% de probabilidad de acertar.\n\n[color=#93c445]59. Onda de choque: [/color]Crea con el arma una onda de choque que ataca a los objetivos en línea recta. Puede alcanzar hasta a 5 objetivos en línea recta. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]60. Palabras malditas: [/color]Reduce la moral del objetivo y lo atonta.\n\n[color=#93c445]61. Atadura de serpientes: [/color]Ata al lanzador y al objetivo a dos serpientes gigantes. Si uno de los dos se libera, el otro también.\n\n[color=#93c445]62. Doble filo: [/color]Ataca al objetivo (25% de probabilidad), se ataca a sí mismo (25% de probabilidad) o ambas cosas (50% de probabilidad). (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]63. Furia de la tormenta: [/color]Solo ataca a enemigos a 1 casilla. Esta habilidad siempre causa el daño máximo. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]64. Golpe de furia: [/color]Gasta 100 puntos de furia para golpear al objetivo 3 veces. (Habilidad cuerpo a cuerpo, Requisitos: Sin armas / Cesto)\n\n[color=#93c445]65. Invocar engendro: [/color]Invoca a un monstruo poderoso durante un tiempo limitado.\n\n[color=#93c445]66-1. Alzar a los muertos: [/color]Resucita un cadáver como esbirro esquelético.\n[color=#93c445]66-2 Bendición impía: [/color]Fortalece de forma permanente a uno de tus esbirros esqueléticos con magia impía.\n\n[color=#93c445]67. Invocar lobo espiritual: [/color]Invoca a un lobo espiritual y lo lanza a la carga contra el enemigo.\n\n[color=#93c445]68. Intercambio forzado: [/color]Intercambia posiciones con el enemigo.\n\n[color=#93c445]69. Forcejeo: [/color]Inflige fatiga al objetivo y lo desarma. (Habilidad de derribo)\n\n[color=#93c445]70. Forma de arma de taichí: [/color]Obtiene los efectos de Contraataque y Muro de lanzas. Se beneficia del dominio de la espada y de la lanza. (Requisitos: arma cuerpo a cuerpo)\n\n[color=#93c445]71. Derribo silencioso: [/color]Duerme al enemigo, le inflige fatiga y lo atrapa con una red para impedir que se mueva. (Habilidad de derribo)\n\n[color=#93c445]72. Desatar la furia: [/color]Libera la furia interior, aumentando mucho las capacidades de combate.\n\n[color=#93c445]73. Ritual innombrable: [/color]Causa un daño que ignora la armadura igual al 50% de la fatiga que el objetivo tiene acumulada en ese momento.\n\n[color=#93c445]74. Grito de guerra: [/color]Suelta un rugido aterrador que afecta negativamente a los enemigos cercanos.\n\n[color=#93c445]75. Bomba de inundación: [/color]Llena de agua el punto y las casillas que lo rodean (7 en total), causando daño y convirtiendo el terreno en pantano. (Requisitos: coronas)\n\n[color=#93c445]76. Ataque torbellino: [/color]Solo ataca a enemigos a 2 casillas o menos. (Habilidad cuerpo a cuerpo, Requisitos: arma cuerpo a cuerpo de una mano)\n\n[color=#93c445]77-1. Montar un lobo gigante: [/color]Invoca y monta un lobo gigante.\n[color=#93c445]77-2. Mordisco: [/color]Muerde al enemigo\n\n[color=#93c445]78. Disparo a quemarropa: [/color]Ataca al enemigo con un disparo a corta distancia extremadamente poderoso. El fuerte retroceso puede empujar hacia atrás tanto al objetivo como a ti. (Habilidad a distancia, Requisitos: Cañón de mano / Rifle hextech)\n\n[color=#93c445]79. Asesino ágil (pasiva): [/color]Si eres más rápido que el objetivo al atacar, obtienes +9 a Habilidad cuerpo a cuerpo y a distancia. Si eres más rápido que el atacante al ser atacado, obtienes +9 a Defensa cuerpo a cuerpo y a distancia.\n\n[color=#93c445]80. Trascendencia (pasiva): [/color]+2 a todos los atributos. (Esta habilidad puede aprenderla más de un mercenario.) (Esta habilidad puede aprenderse varias veces.)\n\n[color=#93c445]81. Señor del estandarte (pasiva): [/color]Al usar el Estandarte de batalla (objeto de estandarte), obtienes +20 de daño, +7 de Habilidad cuerpo a cuerpo, +7 de Defensa cuerpo a cuerpo y +7 de Defensa a distancia\n\n[color=#93c445]82. Trance de batalla (pasiva): [/color]Te vuelves más fuerte tras gastar mucha fatiga.\n\n[color=#93c445]83. Venganza (pasiva): [/color]Una vez por turno, cuando este personaje ataca con éxito o esquiva, causa 5 de daño. (Este daño no puede matar al objetivo)\n\n[color=#93c445]84. Maestría de maná (pasiva): [/color]Obtiene daño adicional en función de la Resolución actual.\n\n[color=#93c445]85. Retador (pasiva): [/color]+50% de daño cuando te rodean 3 o más enemigos.\n\n[color=#93c445]86. Contra adaptativa (pasiva): [/color]Obtiene bonificaciones a Habilidad cuerpo a cuerpo y Habilidad a distancia en función de la Defensa a distancia.\n\n[color=#93c445]87. Desolador (pasiva): [/color]Aumenta el daño en área con cada una de estas ventajas: #Golpes paralizantes, #Verdugo, #Temible\n\n[color=#93c445]88. Maestro borracho (pasiva): [/color]Mejores habilidades de combate cuando está borracho.\n\n[color=#93c445]89. Armamento goblin (pasiva): [/color]Al usar un arma goblin de renombre: 50% de probabilidad de obtener +100% de penetración de armadura y +5 de Defensa cuerpo a cuerpo al inicio del turno (dura 1 turno)\n\n[color=#93c445]90. Piel endurecida (pasiva): [/color]Se obtienen efectos beneficiosos por no llevar armadura ni casco.\n\n[color=#93c445]91. Coleccionista de cabezas (pasiva): [/color]+15% de probabilidad de acertar en la cabeza. Al acertar en la cabeza, recupera 10 de fatiga.\n\n[color=#93c445]92. Arma de pobre (pasiva): [/color]Obtiene efectos beneficiosos al usar un arma débil.\n\n[color=#93c445]93. Kensei (pasiva): [/color]Mejora la habilidad de ataque básico al usar una espada.\n\n[color=#93c445]94. Última resistencia (pasiva): [/color]+100% de daño cuando el estado de moral actual es «Vacilante» o «Viniéndose abajo»\n\n[color=#93c445]95. Robavidas (pasiva): [/color]Al atacar, roba vida equivalente al 30% del daño en cada acierto\n\n[color=#93c445]96. Masoquismo (pasiva): [/color]Este personaje disfruta con su propio dolor y se vuelve más fuerte cuanto más daño recibe.\n\n[color=#93c445]97. Bicho raro (pasiva): [/color]+10% de daño por cada una de estas ventajas: #Resiliente, #Cabeza dura, #Oportunista, #Anticipación, #Implacable, #Provocar, #Ventaja del alcance, #Abrumar, #Lobo solitario, #Cazador de cabezas\n\n[color=#93c445]98. Armamento orco (pasiva): [/color]Al usar un arma o escudo orco: +7 de recuperación de fatiga por turno\n\n[color=#93c445]99. Forastero (pasiva): [/color]Sin ningún aliado a 2 casillas o menos, obtiene +9 a Habilidad cuerpo a cuerpo, Habilidad a distancia, Defensa cuerpo a cuerpo, Defensa a distancia y Resolución.\n\n[color=#93c445]100. Calentamiento (pasiva): [/color]+5 a todos los atributos. Pero no puede actuar durante 1 turno al inicio de la batalla.\n\n[color=#93c445]101. Prudencia (pasiva): [/color]+12 de Defensa cuerpo a cuerpo. En estado Huyendo: 50% de probabilidad de pasar a «Viniéndose abajo» al inicio del turno, y un Punto de acción adicional por casilla recorrida\n\n[color=#93c445]102. Reflejos rápidos (pasiva): [/color]+20 de Iniciativa. -20% de daño recibido.\n\n[color=#93c445]103. Autocuidado (pasiva): [/color]Restaura por completo sus propios puntos de vida y la durabilidad de su equipo tras el combate.\n\n[color=#93c445]104. Tirador certero (pasiva): [/color]Otorga daño adicional por cada casilla de distancia al objetivo al usar una habilidad de arco o ballesta.\n\n[color=#93c445]105. Cirugía craneal (pasiva): [/color]Al acertar en la cabeza, 10 de daño perforante y Debilidad expuesta (-10 de Defensa durante 2 turnos). Solo se activa una vez por turno.\n\n[color=#93c445]106. Espina de acero (pasiva): [/color]+15 de Habilidad cuerpo a cuerpo y Defensa cuerpo a cuerpo mientras tengas el efecto de Muro de lanzas o Contraataque\n\n[color=#93c445]107. Veterano (pasiva): [/color]La Habilidad cuerpo a cuerpo y a distancia aumentan en proporción a los días de servicio.\n\n[color=#93c445]108. Propaganda: [/color]Elige a un enemigo o aliado para obtener distintos efectos de reputación y renombre (activa). Además, +50% de experiencia ganada (pasiva).\n\n[color=#93c445]109. Atacante honesto (pasiva): [/color]Daño aumentado un +30%. La probabilidad de golpear la cabeza se reduce al 0%.\n\n[color=#93c445]110. Escudo de fe (pasiva): [/color]Con un escudo equipado: +25 de Fatiga máxima y +10 de Resolución (El efecto se duplica si el escudo es de renombre o legendario)\n\n[color=#93c445]111. Patada diente de dragón: [/color]Salta hacia un objetivo a 2 casillas y golpea con una poderosa patada voladora. Si acierta, el objetivo sale despedido hacia atrás.\n\n[color=#93c445]112. Ira de Davkul: [/color]Causa daño a todos los enemigos. (Requisitos: coronas)\n\n[color=#93c445]113. Armagedón: [/color]Daña a todos, incluido uno mismo. (Requisitos: coronas)\n\n[color=#93c445]114. Enjambre de insectos: [/color]Invoca un enjambre de insectos para debilitar al objetivo.\n\n[color=#93c445]115. Desarraigar: [/color]Enormes raíces brotan del suelo, dañando a dos objetivos en línea recta y dejándolos tambaleantes.\n\n[color=#93c445]116. Dominio de la batalla: [/color]Los enemigos del campo de batalla con ciertos estados causan menos daño y reciben más.\n\n[color=#93c445]117. Farol táctico (pasiva): [/color]Recibe menos daño y obtiene Resolución adicional durante los primeros turnos.\n\n[color=#93c445]118. Pinchazo: [/color]Un ataque rápido con una penalización aleatoria a la probabilidad de acertar en cada batalla. (Habilidad cuerpo a cuerpo, Requisitos: daga de una mano / espada de una mano / lanza de una mano)\n\n[color=#93c445]119. Zarpazo espiritual: [/color]Inflige sangrado a los enemigos de la zona seleccionada, ignorando la inmunidad al sangrado.\n\n[color=#93c445]120. Ritmo de combate (pasiva): [/color]Obtiene daño adicional en cada turno múltiplo de 3.\n\n[color=#93c445]121. Jugador mortal (pasiva): [/color]+25% de daño. -10 de Habilidad cuerpo a cuerpo y a distancia.\n\n[color=#93c445]122. Primera línea (pasiva): [/color]+15% de daño cuando está trabado en cuerpo a cuerpo (en zona de control)\n\n[color=#93c445]123. Sabio de la batalla (pasiva): [/color]Con Resolución de 50 o más, la Habilidad cuerpo a cuerpo y a distancia reciben una bonificación. (Máx.: 36)\n\n[color=#93c445]124. Puntería (pasiva): [/color]+20% de daño a distancia\n\n[color=#93c445]125. Reparación arcana: [/color]Restaura el equipo de un objetivo aliado\n\n[color=#93c445]126. Invocar venomorfo: [/color]Invoca a un venomorfo, una criatura de ataque a distancia.\n\n[color=#93c445]127. Aura oscura (pasiva): [/color]Cada dos turnos, al inicio del turno, los objetivos a 1 casilla de ti pierden 30 puntos de vida. (Este efecto no puede reducir la vida por debajo de 1)\n\n[color=#93c445]128. Fortaleza viviente (pasiva): [/color]Bonificación a Defensa cuerpo a cuerpo y a distancia por cada una de estas ventajas: #Resiliente, #Anticipación, #Mentalidad fuerte, #Cabeza dura, #Experto en escudos, #Desvalido, #Indomable\n\n[color=#93c445]129. Hostigamiento (pasiva): [/color]Si tras atacar no estás trabado en cuerpo a cuerpo (zona de control), puedes moverte 1 casilla sin coste de PA.\n\n[color=#93c445]130. Reconstrucción (pasiva): [/color]Queda muy vulnerable y sin poder actuar durante 2 turnos. Después, restaura los puntos de vida y la durabilidad del casco y la armadura al 50% de su máximo.\n\n[color=#93c445]131. Lluvia de púas: [/color]Ataca 4 casillas en forma de cono. (Habilidad cuerpo a cuerpo, Requisitos: lanza, arma de asta)\n\n[color=#93c445]132. Cicatriz de batalla: [/color]El objetivo designado obtiene +8% de daño por cada lesión temporal y +25% de daño por cada lesión permanente hasta el final del combate. Esta habilidad también puede usarse sobre uno mismo.\n\n[color=#93c445]133. Rodelero (pasiva): [/color]Con un escudo equipado, otorga +10% de daño. Además, activa la ventaja Duelista (si se ha aprendido).\n\n[color=#93c445]134. Montar un corcel fantasma: [/color]Invoca y monta un corcel fantasma.\n\n[color=#93c445]135. Vitalidad adaptativa (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Defensa a distancia.\n\n[color=#93c445]136. Maratonista (pasiva): [/color]Obtiene bonificaciones a vida y Fatiga máxima en función de la Iniciativa."
     }
     // context: gt.Const.Strings.FT.FantasyTownName
     {
@@ -562,6 +570,21 @@ local pairs = [
         en = "Northern Knight"
         es = "Caballero del norte"
     }
+    // context: gt.Const.Strings.FT.M94
+    {
+        en = "Tentacle"
+        es = "Tentáculo"
+    }
+    // context: gt.Const.Strings.FT.M95
+    {
+        en = "Healer"
+        es = "Sanador"
+    }
+    // context: gt.Const.Strings.FT.M96
+    {
+        en = "Sylvan Elf"
+        es = "Elfo silvano"
+    }
     // FILE: scripts\!mods_preload\mod_xxpreload.nut
     // context: ::mods_registerMod()
     {
@@ -830,13 +853,6 @@ local pairs = [
     // en = "bigdog"
     // en = "motivator"
     // en = "direction"
-    // FILE: scripts\entity\tactical\enemies\xxmob_abomi.nut
-    // en = "Corpse"
-    // FILE: scripts\entity\tactical\enemies\xxmob_alps.nut
-    // en = "head"
-    // en base_es
-    // en = "body"
-    // en base_es
     // FILE: scripts\entity\tactical\enemies\xxmob_amazon.nut
     // context: xxmob_amazon.onInit.ssk.m.Name
     {
@@ -854,14 +870,20 @@ local pairs = [
     // FILE: scripts\entity\tactical\enemies\xxmob_archlich.nut
     // en = "A <actor:str>"
     // en base_es
-    // context: xxmob_archlich.onTurnEnd.weapons
+    // context: xxmob_archlich.onTurnEnd.wps
     // en = "pike"  // identificador de arma
-    // context: xxmob_archlich.onTurnEnd.weapons
+    // context: xxmob_archlich.onTurnEnd.wps
     // en = "longaxe"  // identificador de arma
-    // context: xxmob_archlich.onTurnEnd.weapons
+    // context: xxmob_archlich.onTurnEnd.wps
     // en = "scimitar"  // identificador de arma
-    // context: xxmob_archlich.onTurnEnd.weapons
+    // context: xxmob_archlich.onTurnEnd.wps
     // en = "shamshir"  // identificador de arma
+    // FILE: scripts\entity\tactical\enemies\xxmob_bandit.nut
+    // context: xxmob_bandit.onInit.ssk.m.Name
+    {
+        en = "Named"
+        es = "De renombre"
+    }
     // FILE: scripts\entity\tactical\enemies\xxmob_basilisk_tail.nut
     // en = "<actor:str_tag>'s natural armor is hit for [b]<dmg:int>[/b] damage"
     // en base_es
@@ -896,16 +918,45 @@ local pairs = [
     // FILE: scripts\entity\tactical\enemies\xxmob_blackorc.nut
     // en = "<actor:str_tag> gains rage!"
     // en base_es
+    // FILE: scripts\entity\tactical\enemies\xxmob_bloodsucker.nut
+    // en = "Flight"
+    // en base_es
     // FILE: scripts\entity\tactical\enemies\xxmob_clone.nut
+    // en = "body"
+    // en base_es
+    // en = "head"
+    // en base_es
     // en = "beard"
     // en = "hair"
-    // context: xxmob_clone.onInit.curbro.hasSprite()
-    // en = "<curbro.hasSprite(surcoat)&&curbro.getSprite(surcoat).HasBrush>"  // expresión de código, no es texto visible
     // context: xxmob_clone.onUpdateInjuryLayer.parts.sprite
     // en = "fakearmor"  // nombre de sprite
     // en = "surcoat"
     // context: xxmob_clone.onUpdateInjuryLayer.parts.sprite
     // en = "fakehelmet"  // nombre de sprite
+    // context: xxmob_clone.onInit.m.Name (a mano: el extractor no ve dos variables pegadas)
+    {
+        // this.m.Name = curbro.m.Name + this.Const.Strings.FT.M19;
+        mode = "pattern"
+        en = "<name:str>-Mimic"
+        es = "<name>-Imitador"
+    }
+    // FILE: scripts\entity\tactical\enemies\xxmob_cultqueen.nut
+    // context: xxmob_cultqueen.onTurnStart.Tactical.EventLog.log()
+    {
+        // this.Tactical.EventLog.log("An unspeakable force shrouds " + this.Const.UI.getColorizedEntityName(actor));
+        mode = "pattern"
+        en = "An unspeakable force shrouds <name:str>"
+        es = "Una fuerza innombrable envuelve a <name>"
+    }
+    // FILE: scripts\entity\tactical\enemies\xxmob_ddancer.nut
+    // en = "Slash"
+    // en base_es
+    // FILE: scripts\entity\tactical\enemies\xxmob_demon.nut
+    // context: xxmob_demon.onInit.bh.m.Name
+    {
+        en = "Demon Attack"
+        es = "Ataque demoníaco"
+    }
     // FILE: scripts\entity\tactical\enemies\xxmob_diviner.nut
     // en = "miasma"
     // en = "Miasma lingers here, harmful to any living being"
@@ -918,17 +969,17 @@ local pairs = [
         en = "<name:str> restored the broken shield"
         es = "<name> ha restaurado el escudo roto"
     }
-    // FILE: scripts\entity\tactical\enemies\xxmob_elf.nut
-    // context: xxmob_elf.onInit.setName()
-    {
-        en = "Sylvan Elf"
-        es = "Elfo silvano"
-    }
     // FILE: scripts\entity\tactical\enemies\xxmob_finger.nut
     // context: xxmob_finger.create.m.Name
     {
         en = "Finger of Davkul"
         es = "Dedo de Davkul"
+    }
+    // FILE: scripts\entity\tactical\enemies\xxmob_ghoul.nut
+    // context: xxmob_ghoul.onInit.bh.m.Name
+    {
+        en = "Overwhelming Strike"
+        es = "Golpe abrumador"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_goblin.nut
     // context: xxmob_goblin.onTurnStart.m.Name
@@ -938,12 +989,11 @@ local pairs = [
         en = "<name:str> (Rage)"
         es = "<name:t> (furia)"
     }
-    // context: xxmob_goblin.onUpdateInjuryLayer.hasSprite()
+    // context: xxmob_goblin.onUpdateInjuryLayer.removeSprite()
     // en = "injuryb"  // nombre de sprite
     // FILE: scripts\entity\tactical\enemies\xxmob_hexe.nut
     // en = "A Hexe"
     // en base_es
-    // en = "injury"
     // context: xxmob_hexe.onTurnEnd.spawn.setName()
     {
         en = "Summoned Skeleton"
@@ -957,12 +1007,6 @@ local pairs = [
         en = "<name:str> recovers HP and powers up by feeding on part of the corpse."
         es = "<name> recupera puntos de vida y se fortalece alimentándose de parte del cadáver."
     }
-    // FILE: scripts\entity\tactical\enemies\xxmob_ogre.nut
-    // context: xxmob_ogre.onInit.bh.m.Name
-    {
-        en = "Overwhelming Strike"
-        es = "Golpe abrumador"
-    }
     // FILE: scripts\entity\tactical\enemies\xxmob_orchunter.nut
     // context: xxmob_orchunter.onTurnEnd.spawn.m.Name
     {
@@ -971,26 +1015,11 @@ local pairs = [
         en = "<name:str> (Tamed)"
         es = "<name:t> (domado)"
     }
-    // FILE: scripts\entity\tactical\enemies\xxmob_clone.nut
-    // context: xxmob_clone.onInit.m.Name (a mano: el extractor no ve dos variables pegadas)
+    // FILE: scripts\entity\tactical\enemies\xxmob_rogue.nut
+    // context: xxmob_rogue.onInit.skilla.m.Name
     {
-        // this.m.Name = curbro.m.Name + this.Const.Strings.FT.M19;
-        mode = "pattern"
-        en = "<name:str>-Mimic"
-        es = "<name>-Imitador"
-    }
-    // FILE: scripts\entity\tactical\enemies\xxmob_necromancer.nut
-    // context: xxmob_necromancer.onTurnEnd.spawn.m.Name (a mano: FallenHeroTitles[5] del base; el nombre es Wiederganger, que el base deja igual, así que sin :t)
-    {
-        // spawn.m.Name = spawn.m.Name + " " + this.Const.Strings.FallenHeroTitles[5];
-        mode = "pattern"
-        en = "<name:str> the Undying"
-        es = "<name> el Que no Muere"
-    }
-    // context: el invocado es siempre zombie_yeoman (Wiederganger); el base tiene la regla "Wiederganger <name:str>", que se prueba antes y deja el título en inglés, así que va también el literal
-    {
-        en = "Wiederganger the Undying"
-        es = "Wiederganger el Que no Muere"
+        en = "Shadow Walk"
+        es = "Paso sombrío"
     }
     // FILE: scripts\entity\tactical\enemies\xxmob_skeleton_lich.nut
     // context: xxmob_skeleton_lich.onDeath.w
@@ -1000,6 +1029,8 @@ local pairs = [
     // en = "flames1"
     // context: xxmob_skull.onRender.moveSpriteOffset()
     // en = "flames2"  // nombre de sprite
+    // FILE: scripts\entity\tactical\enemies\xxmob_spider.nut
+    // en = "injury"
     // FILE: scripts\entity\tactical\enemies\xxmob_wrider_wolf.nut
     // en = "wolf"
     // en = "helmet"
@@ -1217,6 +1248,16 @@ local pairs = [
         en = "A neutral large city with various races and abhuman coexist."
         es = "Una gran ciudad neutral donde conviven razas diversas y seres no humanos."
     }
+    // context: xxfantasytown.spawnRoamingParty.party.faction.spawnEntity()
+    {
+        en = "Unknown Foes"
+        es = "Enemigos desconocidos"
+    }
+    // context: xxfantasytown.spawnRoamingParty.party.setDescription()
+    {
+        en = "They are powerful, dangerous, and violent entities beyond all negotiation."
+        es = "Son entidades poderosas, peligrosas y violentas con las que no cabe negociación alguna."
+    }
     // en = "House <name:str>"
     // en base_es
     // context: xxfantasytown.updateRoster.vars
@@ -1279,6 +1320,26 @@ local pairs = [
     }
     // context: xxfantasytown.updateRoster.oneG
     {
+        en = "%nam% is a curious individual who seeks out new experiences."
+        es = "%nam% es un individuo curioso que busca experiencias nuevas."
+    }
+    // context: xxfantasytown.updateRoster.oneG
+    {
+        en = "%nam% is a cold-hearted individual who rarely speaks, shows little emotion, and has little empathy for others."
+        es = "%nam% es un individuo de corazón frío que rara vez habla, apenas muestra emociones y siente poca empatía por los demás."
+    }
+    // context: xxfantasytown.updateRoster.oneG
+    {
+        en = "%nam% is a cunning and shrewd individual who despises anything that might put him at a disadvantage."
+        es = "%nam% es un individuo astuto y sagaz que detesta todo lo que pueda ponerlo en desventaja."
+    }
+    // context: xxfantasytown.updateRoster.oneG
+    {
+        en = "%nam% has the appearance of someone who has wandered for many years, with no intention of settling down anywhere."
+        es = "%nam% tiene el aspecto de quien ha vagado durante muchos años sin intención de echar raíces en ninguna parte."
+    }
+    // context: xxfantasytown.updateRoster.oneG
+    {
         en = "Known as an odd one even among his own kind, %nam% watches you with an unreadable gaze."
         es = "Considerado un bicho raro incluso entre los suyos, %nam% te observa con una mirada indescifrable."
     }
@@ -1336,6 +1397,26 @@ local pairs = [
     {
         en = " A man of firm convictions, he took up the life of a sellsword to see his goals through."
         es = " Hombre de firmes convicciones, adoptó la vida de mercenario para llevar a cabo sus metas."
+    }
+    // context: xxfantasytown.updateRoster.twoG
+    {
+        en = " He once dreamed of an ordinary and peaceful future, but abandoned that dream in the face of harsh reality."
+        es = " En otro tiempo soñó con un futuro corriente y apacible, pero renunció a ese sueño ante la cruda realidad."
+    }
+    // context: xxfantasytown.updateRoster.twoG
+    {
+        en = " He was once a member of %nmy%, but now seeks a life as a mercenary to line his pockets with greater riches."
+        es = " En otro tiempo fue miembro de %nmy%, pero ahora busca una vida de mercenario para llenarse los bolsillos con mayores riquezas."
+    }
+    // context: xxfantasytown.updateRoster.twoG
+    {
+        en = " He is looking for an employer who will recognize and appreciate his talents."
+        es = " Busca un empleador que sepa reconocer y apreciar sus talentos."
+    }
+    // context: xxfantasytown.updateRoster.twoG
+    {
+        en = " He is looking for a mercenary company that offers reliable pay and capable comrades."
+        es = " Busca una compañía de mercenarios que ofrezca una paga segura y camaradas competentes."
     }
     // context: xxfantasytown.updateRoster.twoG
     {
@@ -1668,9 +1749,21 @@ local pairs = [
     }
     // context: fantasy_monster_encounter_14_event.create.m.Screens.push().Options.Text
     {
+        en = "%hedgeknight1% has nothing to do with this, and that's not our business."
+        es = "%hedgeknight1% no tiene nada que ver con esto, y no es asunto nuestro."
+    }
+    // context: fantasy_monster_encounter_14_event.create.m.Screens.push().Options.Text
+    {
         en = "%hedgeknight1% may have something to do with it, but that's none our business."
         es = "Puede que %hedgeknight1% tenga algo que ver, pero no es asunto nuestro."
     }
+    // context: fantasy_monster_encounter_14_event.create.m.Screens.push().Options.getResult._event.m.HedgeKnight1.improveMood()
+    {
+        en = "Some stats permanently increased"
+        es = "Algunos atributos aumentaron de forma permanente"
+    }
+    // en = "We march on."
+    // en base_es
     // context: fantasy_monster_encounter_14_event.create.m.Screens.push().Options.getResult.List.push().text
     {
         // text = _event.m.HedgeKnight1.getName() + "\'s melee skills, ranged skills, initiative and bravery +2."
@@ -1678,9 +1771,81 @@ local pairs = [
         en = "<name:str>'s melee skills, ranged skills, initiative and bravery +2."
         es = "Habilidad cuerpo a cuerpo, Habilidad a distancia, Iniciativa y Resolución de <name> +2."
     }
-    // en = "We march on."
-    // en base_es
     // FILE: scripts\events\events\fantasy_monster_encounter_15_event.nut
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_96.png[/img]During a rest, %hedgeknight1% and %hedgeknight2% step into a clearing to spar and sharpen their combat skills. Looking to pass the time, the other brothers gather around and begin placing bets on the outcome. What starts as a light warm-up steadily grows rougher, soon escalating into a fierce bout that looks no different from real combat. At this rate, one of them is bound to get seriously hurt."
+        es = "[img]gfx/ui/events/event_96.png[/img]Durante un descanso, %hedgeknight1% y %hedgeknight2% salen a un claro para entrenar y afinar sus habilidades de combate. Con ganas de pasar el rato, los demás hermanos se reúnen alrededor y empiezan a apostar por el resultado. Lo que arranca como un calentamiento ligero se vuelve cada vez más brusco y pronto deriva en una pelea feroz que en nada se distingue de un combate real. A este paso, uno de los dos acabará malherido."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Options.Text
+    {
+        en = "Watch the sparring match to the end."
+        es = "Ver el combate de entrenamiento hasta el final."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Options.Text
+    {
+        en = "Break up the sparring match."
+        es = "Interrumpir el combate de entrenamiento."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_65.png[/img]The breathless exchange between the two finally comes to an end. Fortunately, no one is gravely injured. A few brothers who lost their bets grumble under their breath, yet everyone applauds the thrilling bout. The two fighters step back with satisfied grins."
+        es = "[img]gfx/ui/events/event_65.png[/img]El trepidante intercambio de golpes entre los dos llega por fin a su término. Por suerte, nadie ha salido herido de gravedad. Unos cuantos hermanos que han perdido sus apuestas refunfuñan por lo bajo, pero todos aplauden el emocionante combate. Los dos luchadores se retiran con una sonrisa satisfecha."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Options.Text
+    {
+        en = "Well fought!"
+        es = "¡Bien luchado!"
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().start.bro.improveMood()
+    {
+        en = "Enjoyed a good match"
+        es = "Disfrutó de un buen combate"
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().start.List.push().text
+    {
+        // text = winner.getName() + " gains +1 to all stats."
+        mode = "pattern"
+        en = "<name:str> gains +1 to all stats."
+        es = "<name> obtiene +1 a todos los atributos."
+    }
+    // en = "<bro:str> suffers <injury:str>"
+    // en base_es
+    // en = "<student:str> suffers light wounds"
+    // en base_es
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_87.png[/img]The overheated sparring match ultimately descends into tragedy. A final blow laced with lethal intent inflicts a mortal wound, and the defeated fighter collapses in a pool of blood, never to rise again."
+        es = "[img]gfx/ui/events/event_87.png[/img]El combate de entrenamiento, demasiado acalorado, acaba en tragedia. Un último golpe cargado de intención asesina abre una herida mortal, y el luchador derrotado se desploma en un charco de sangre para no volver a levantarse."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Options.Text
+    {
+        en = "Damn it..."
+        es = "Maldita sea..."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().start.List.push().text
+    {
+        // text = winner.getName() + " gains +3 to all stats."
+        mode = "pattern"
+        en = "<name:str> gains +3 to all stats."
+        es = "<name> obtiene +3 a todos los atributos."
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().start.fallen.KilledBy
+    {
+        // KilledBy = "Killed by " + winner.getName(),
+        mode = "pattern"
+        en = "Killed by <winner:str>"
+        es = "Muerto a manos de <winner>"
+    }
+    // context: fantasy_monster_encounter_15_event.create.m.Screens.push().start.List.push().text
+    {
+        // text = loser.getName() + " is dead."
+        mode = "pattern"
+        en = "<name:str> is dead."
+        es = "<name> ha muerto."
+    }
+    // context: fantasy_monster_encounter_15_event.onPrepareVariables._vars.push()
+    // en = "hedgeknight2"  // clave de variable de plantilla
     // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_92.png[/img]{While resting in a nearby village, %hedgeknight1% and several like-minded brothers performed for the villagers. Fortunately, the performance of these art-loving friends was well received by the village people. The villagers rewarded the great performance.}"
@@ -1708,7 +1873,6 @@ local pairs = [
         en = "Sounds fun. Go ahead!"
         es = "Suena divertido. ¡Adelante!"
     }
-    // en = "D"
     // context: fantasy_monster_encounter_15_event.create.m.Screens.push().Options.Text
     {
         en = "Hey, stop being dangerous! It's an order!"
@@ -1746,8 +1910,6 @@ local pairs = [
         en = "Died recklessly"
         es = "Murió por imprudencia"
     }
-    // en = "<actor:str_tag> has died"
-    // en base_es
     // FILE: scripts\events\events\fantasy_monster_encounter_16_event.nut
     // context: fantasy_monster_encounter_16_event.create.m.Screens.push().Text
     {
@@ -1894,6 +2056,11 @@ local pairs = [
     }
     // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
     {
+        en = "Fantasy Events is activated."
+        es = "Los eventos de fantasía están activados."
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
+    {
         en = "The Fantasy Events is activated."
         es = "Los eventos de fantasía están activados."
     }
@@ -1906,8 +2073,40 @@ local pairs = [
     }
     // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
     {
+        en = "Fantasy Events is deactivated."
+        es = "Los eventos de fantasía están desactivados."
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
+    {
         en = "The Fantasy Events is deactivated."
         es = "Los eventos de fantasía están desactivados."
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_60.png[/img]Occasionally, uncontrolled portal magic brings various threats to this world. Otherworldly beings and foreign armies have crossed through abandoned portals, ravaging the land. Rumors say that several bandit gangs have allied with them, waging a campaign of murder and pillage. Fantasy Town has placed bounties on their heads, yet even seasoned soldiers are reluctant to hunt them down.\n\nEnabling [color=#04c949]Unknown Foes[/color] will cause dangerous roaming parties to appear on the world map. Defeating them and visiting Fantasy Town will automatically pay out the bounty reward. Defeated roaming parties will respawn when the bounty is collected and grow stronger as the game progresses. This choice cannot be changed, so please decide carefully."
+        es = "[img]gfx/ui/events/event_60.png[/img]De vez en cuando, la magia de portales descontrolada trae diversas amenazas a este mundo. Seres de otros mundos y ejércitos extranjeros han cruzado por portales abandonados y asolan estas tierras. Se rumorea que varias bandas de bandidos se han aliado con ellos en una campaña de asesinatos y pillaje. Ciudad Fantasía ha puesto precio a sus cabezas, pero hasta los soldados más curtidos se resisten a darles caza.\n\nActivar los [color=#04c949]enemigos desconocidos[/color] hará que aparezcan peligrosos grupos errantes en el mapa del mundo. Si los derrotas y visitas Ciudad Fantasía, cobrarás la recompensa automáticamente. Los grupos errantes derrotados reaparecerán cuando se cobre la recompensa y se harán más fuertes a medida que avance la partida. Esta elección no se puede cambiar, así que decide con cuidado."
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.Text
+    {
+        en = "Interesting [color=#04c949](Enable Unknown Foes)[/color]"
+        es = "Interesante [color=#04c949](activar enemigos desconocidos)[/color]"
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
+    {
+        en = "Unknown Foes is activated."
+        es = "Los enemigos desconocidos están activados."
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult
+    // en = "A4"  // identificador de pantalla del evento
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.Text
+    {
+        en = "Not interesting [color=#04c949](Disable Unknown Foes)[/color]"
+        es = "No me interesa [color=#04c949](desactivar enemigos desconocidos)[/color]"
+    }
+    // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Options.getResult._event.m.Result
+    {
+        en = "Unknown Foes is deactivated."
+        es = "Los enemigos desconocidos están desactivados."
     }
     // context: fantasy_monster_encounter_1_event.create.m.Screens.push().Text
     {
@@ -1982,6 +2181,45 @@ local pairs = [
     // FILE: scripts\events\events\fantasy_monster_encounter_21_event.nut
     // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Text
     {
+        en = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% has settled into %companyname% and is now a veteran brother. It brings to mind when you first hired him. He looked like a hopeless weakling who would never survive as a mercenary, yet through his stubborn grit and resilience, he has remained with you to this day. He may lack natural talent, but his hard work and diligence have carried him this far."
+        es = "[img]gfx/ui/events/event_82.png[/img]%hedgeknight1% se ha hecho un sitio en %companyname% y ya es un hermano veterano. Te viene a la memoria el día en que lo contrataste. Parecía un enclenque sin remedio que jamás sobreviviría como mercenario y, sin embargo, a fuerza de tesón y aguante, sigue contigo a día de hoy. Puede que le falte talento natural, pero su esfuerzo y su constancia lo han traído hasta aquí."
+    }
+    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Options.Text
+    {
+        en = "A genius forged through sheer hard work!"
+        es = "¡Un genio forjado a base de puro esfuerzo!"
+    }
+    // en = "Melee Skill"
+    // en base_es
+    // en = "Ranged Skill"
+    // en base_es
+    // en = "Melee Defense"
+    // en base_es
+    // en = "Ranged Defense"
+    // en base_es
+    // en = "Hitpoints"
+    // en base_es
+    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().start.statName
+    {
+        en = "Stamina"
+        es = "Fatiga máxima"
+    }
+    // en = "Initiative"
+    // en base_es
+    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().start.statName
+    {
+        en = "Bravery"
+        es = "Resolución"
+    }
+    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().start.List.push().text
+    {
+        // text = _event.m.HedgeKnight1.getName() + "\'s " + statName + " increases by " + r
+        mode = "pattern"
+        en = "<name:str>'s <stat:str> increases by <r:int>"
+        es = "<name> obtiene +<r> de <stat:t>"
+    }
+    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Text
+    {
         en = "[img]gfx/ui/events/event_05.png[/img]{%hedgeknight1% walks up to you.%SPEECH_ON%I have an important story to tell you, even though it's personal. I heard a rumor that my {sister | childhood friend} who was lost a long time ago is in this village. When we were young, a group of thieves came to our village and I think they kidnapped her and sold her here. I would appreciate it if you could help me find her.%SPEECH_OFF%}"
         es = "[img]gfx/ui/events/event_05.png[/img]{%hedgeknight1% se te acerca.%SPEECH_ON%Tengo algo importante que contarte, aunque es personal. He oído el rumor de que mi {hermana | amiga de la infancia}, desaparecida hace mucho tiempo, está en este pueblo. Cuando éramos jóvenes, una banda de ladrones llegó a nuestra aldea y creo que la secuestraron y la vendieron aquí. Te agradecería que me ayudaras a encontrarla.%SPEECH_OFF%}"
     }
@@ -1990,8 +2228,6 @@ local pairs = [
         en = "Sure. Let's find her together."
         es = "Claro. Busquémosla juntos."
     }
-    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Options.getResult
-    // en = "Fight"  // identificador de pantalla del evento
     // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Options.Text
     {
         en = "Don't be swayed by rumors"
@@ -2011,21 +2247,6 @@ local pairs = [
     {
         en = "[img]gfx/ui/events/event_91.png[/img]{After a fierce battle, %hedgeknight1% interrogates one of the survivors, but it appears that the woman he was looking for has already passed away. %hedgeknight1% became enraged, killing all remaining survivors and freeing the women who had been forcibly brought here. This bloodshed in the village made people fearful. One of the liberated women wants to join a mercenary group, saying she has nowhere else to go.}"
         es = "[img]gfx/ui/events/event_91.png[/img]{Tras una feroz batalla, %hedgeknight1% interroga a uno de los supervivientes, pero parece que la mujer que buscaba ya ha fallecido. %hedgeknight1% montó en cólera, mató a todos los supervivientes que quedaban y liberó a las mujeres traídas aquí a la fuerza. Este derramamiento de sangre en el pueblo atemorizó a la gente. Una de las mujeres liberadas quiere unirse al grupo de mercenarios, pues dice que no tiene otro sitio adonde ir.}"
-    }
-    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Options.Text
-    {
-        en = "Welcome. (Slot required)"
-        es = "Bienvenida. (Se requiere un hueco)"
-    }
-    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Options.Text
-    {
-        en = "No need for strangers."
-        es = "No necesitamos desconocidos."
-    }
-    // context: fantasy_monster_encounter_21_event.create.m.Screens.push().Text
-    {
-        en = "[img]gfx/ui/events/event_88.png[/img]{Your party was defeated and managed to escape. This bloodshed in the village made people fearful.}"
-        es = "[img]gfx/ui/events/event_88.png[/img]{Tu grupo fue derrotado y logró escapar. Este derramamiento de sangre en el pueblo atemorizó a la gente.}"
     }
     // FILE: scripts\events\events\fantasy_monster_encounter_22_event.nut
     // context: fantasy_monster_encounter_22_event.create.m.Screens.push().Text
@@ -2086,17 +2307,107 @@ local pairs = [
         es = "[img]gfx/ui/events/event_31.png[/img]{Fuiste derrotado en la batalla y apenas lograste escapar con vida.}"
     }
     // FILE: scripts\events\events\fantasy_monster_encounter_2_event.nut
+    // context: fantasy_monster_encounter_2_event.create.m.Title
+    {
+        en = "The End of a Long Journey...?"
+        es = "¿El final de un largo viaje...?"
+    }
+    // context: fantasy_monster_encounter_2_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_126.png[/img]On a pleasantly sunny day, while soaking in the warmth, a sudden change of heart comes over you. Although you have lived a life without regrets as a mercenary until now, a strong desire to let everything go and set out on a new path takes hold of you. You pause for a moment to wonder whether this feeling is a fleeting impulse or a decision for the perfect ending you have been picturing in your heart for a long time."
+        es = "[img]gfx/ui/events/event_126.png[/img]En un día agradable y soleado, mientras disfrutas del calor, sientes de repente que algo cambia en tu interior. Hasta ahora has vivido como mercenario sin arrepentirte de nada, pero se apodera de ti un fuerte deseo de dejarlo todo y emprender un nuevo camino. Te detienes un momento a preguntarte si este sentimiento es un impulso pasajero o la decisión que te dará el final perfecto que tu corazón imagina desde hace mucho tiempo."
+    }
+    // en = "The %companyname% needs their commander!"
+    // en base_es
+    // en = "It's time to retire from mercenary life. (End Campaign)"
+    // en base_es
+    // en = "autosave"
+    // context: fantasy_monster_encounter_2_event.endingGo.variant
+    // en = "[img]gfx/ui/banners/banner_<variant>.png[/img]"  // ruta de la imagen del estandarte: no hay texto que traducir
+    // context: fantasy_monster_encounter_2_event.endingGo.lastscreen
+    // en = "xxending1"  // nombre de fichero de imagen
+    // context: fantasy_monster_encounter_2_event.endingGo.lasttxt
+    {
+        en = "[color=#f2f1df]\n\n...And you, who once led %companyname%, also laid down your sword and began a new life. Followers who were deeply moved by how you followed the greater cause, upheld honor and humanity, and walked the righteous path even in troubled times gathered endlessly around you. This soon grew into a massive force, and eventually, even the high nobles followed the tide and unanimously nominated you for the long-vacant throne. In accordance with the will of the people, you ascended to the throne and ushered in an era of peace and prosperity through benevolent rule. Future generations will remember you as the greatest figure of this age.[/color]"
+        es = "[color=#f2f1df]\n\n...Y tú, que una vez lideraste %companyname%, también dejaste la espada y empezaste una nueva vida. A tu alrededor se congregaron sin cesar seguidores conmovidos por cómo habías servido a la gran causa, defendido el honor y la humanidad y recorrido la senda de la rectitud incluso en tiempos difíciles. Pronto formaron una fuerza inmensa y, al final, hasta la alta nobleza se sumó a la corriente y te propuso por unanimidad para el trono, vacante desde hacía mucho. Conforme a la voluntad del pueblo, ascendiste al trono e inauguraste una era de paz y prosperidad con un gobierno benévolo. Las generaciones futuras te recordarán como la figura más grande de esta época.[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastname
+    {
+        en = "Founding King"
+        es = "el Rey Fundador"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastscreen
+    // en = "xxending2"  // nombre de fichero de imagen
+    // context: fantasy_monster_encounter_2_event.endingGo.lasttxt
+    {
+        en = "[color=#f2f1df]\n\n...And you, who once led %companyname%, also laid down your sword and began a new life. People felt both awe and terror at the ruthlessness and cruelty you showed during your mercenary days. One day, you vanished without a trace along with a vast fortune in gold. Yet people still say that if troubled times return once more, you will surely come back...[/color]"
+        es = "[color=#f2f1df]\n\n...Y tú, que una vez lideraste %companyname%, también dejaste la espada y empezaste una nueva vida. La gente sentía a la vez asombro y terror por la crueldad y la falta de piedad que mostraste en tus días de mercenario. Un día desapareciste sin dejar rastro, y contigo una inmensa fortuna en oro. Pero la gente aún dice que, si vuelven los tiempos difíciles, seguro que tú también regresarás...[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastname
+    {
+        en = "Dread Lord"
+        es = "el Señor del Pavor"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastscreen
+    // en = "xxending3"  // nombre de fichero de imagen
+    // context: fantasy_monster_encounter_2_event.endingGo.lasttxt
+    {
+        en = "[color=#f2f1df]\n\n...And you, who once led %companyname%, became {a great tycoon | a high noble} based on the vast fortune you had amassed. Looking out over your endlessly sprawling estate and laborers, you smile with deep satisfaction.[/color]"
+        es = "[color=#f2f1df]\n\n...Y tú, que una vez lideraste %companyname%, te convertiste en {un gran magnate | un noble de alto rango} gracias a la inmensa fortuna que habías amasado. Al contemplar tus tierras, que se extienden sin fin, y a quienes las trabajan, sonríes con honda satisfacción.[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastscreen
+    // en = "xxending4"  // nombre de fichero de imagen
+    // context: fantasy_monster_encounter_2_event.endingGo.lasttxt
+    {
+        en = "[color=#f2f1df]\n\n...And it is said that after retiring, you, who once led %companyname%, spent joyful days with the many beauties who followed you. Delicious food and fine wine flowed endlessly, and the happy times spent with those women made you forget even the memories of the harsh battlefields.[/color]"
+        es = "[color=#f2f1df]\n\n...Y se dice que tú, que una vez lideraste %companyname%, pasaste tras retirarte días dichosos con las muchas bellezas que te siguieron. Nunca faltaron la comida deliciosa ni el buen vino, y los ratos felices con aquellas mujeres te hicieron olvidar hasta los recuerdos de los crudos campos de batalla.[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastscreen
+    // en = "xxending5"  // nombre de fichero de imagen
+    // context: fantasy_monster_encounter_2_event.endingGo.lasttxt
+    {
+        en = "[color=#f2f1df]\n\n...And you, who once led %companyname%, also laid down your sword and began a new life. {Those were safe and peaceful days, yet from time to time, memories of your mercenary days when your blood boiled would come back to you. | Settling in a quiet village, you built a warm family with the one you love. The bitter age of chaos had finally come to an end, and watching your children grow up smiling, untouched by the tragedies of war, you at last found true peace.}[/color]"
+        es = "[color=#f2f1df]\n\n...Y tú, que una vez lideraste %companyname%, también dejaste la espada y empezaste una nueva vida. {Fueron días seguros y apacibles, aunque de vez en cuando te volvían a la memoria tus días de mercenario, cuando te hervía la sangre. | Te asentaste en un pueblo tranquilo y formaste una familia llena de cariño con la persona a la que amas. La amarga era del caos había llegado por fin a su término y, al ver crecer a tus hijos con una sonrisa, ajenos a las tragedias de la guerra, encontraste al fin la verdadera paz.}[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastname
+    {
+        en = "Great Hero"
+        es = "el Gran Héroe"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo.lastname
+    {
+        en = "Eternal Legend"
+        es = "la Leyenda Eterna"
+    }
+    // en = "<score:int> Points"
+    // en base_es
+    // en = "companyname"
+    // context: fantasy_monster_encounter_2_event.endingGo.txt
+    {
+        en = "[color=#f2f1df]\nThere are countless stories in the world. Heroes who defeated evil monsters, adventurers who witnessed the ends of the earth, conquerors who brought numerous armies to their knees, and mages who conquered death. The story of %companyname% will also remain as a legend for future generations alongside them.\n\nThe era of chaos is coming to an end. The great war of the noble houses, the endlessly surging hordes of orcs and goblins, and the desperate struggles against the undead that never stopped coming no matter how many were cut down. Having survived countless adversities and protected the people from numerous calamities, %companyname% transcended being a mere mercenary company to become true heroes, the object of endless praise from the people, and the greatest inspiration for bards. Now, the members of %companyname% have each gone their separate ways to write new stories of their own.[/color]"
+        es = "[color=#f2f1df]\nHay incontables historias en el mundo. Héroes que derrotaron a monstruos malvados, aventureros que vieron los confines de la tierra, conquistadores que pusieron de rodillas a numerosos ejércitos y magos que vencieron a la muerte. Junto a las suyas, la historia de %companyname% también perdurará como una leyenda para las generaciones futuras.\n\nLa era del caos llega a su fin. La gran guerra de las casas nobles, las hordas de orcos y goblins que surgían sin cesar y las luchas desesperadas contra unos no muertos que nunca dejaban de llegar, por muchos que cayeran. Tras sobrevivir a incontables adversidades y proteger al pueblo de numerosas calamidades, los miembros de %companyname% dejaron de ser meros mercenarios para convertirse en auténticos héroes, objeto de las alabanzas sin fin del pueblo y la mayor inspiración de los bardos. Ahora, cada uno de los miembros de %companyname% ha tomado su propio camino para escribir una nueva historia.[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.endingGo
+    {
+        // data.Text += "\n\n[color=#bfbfbf]- The tale of the \'" + this.buildTextFromTemplate(lastname, vars) + "\' -[/color]";
+        mode = "pattern"
+        en = "\n\n[color=#bfbfbf]- The tale of the '<title:str>' -[/color]"
+        es = "\n\n[color=#bfbfbf]- La historia de «<title>» -[/color]"
+    }
+    // context: fantasy_monster_encounter_2_event.addAllBrotherEnding.endingText
+    {
+        en = "%name% retired from %companyname% with a heavy pouch of crowns as severance pay. Having met good companions, fought without regrets, and ultimately survived to gain great wealth, the life of a mercenary was the most valuable chapter of their life. Now leaving the battlefield behind, they will spend the rest of their days in peace."
+        es = "%name% se retiró de %companyname% con una pesada bolsa de coronas como finiquito. Encontró buenos compañeros, luchó sin arrepentirse de nada y al final sobrevivió y amasó una gran fortuna: sus años de mercenario fueron el capítulo más valioso de su vida. Ahora deja atrás el campo de batalla y pasará en paz el resto de sus días."
+    }
+    // en = "randomname"
+    // en = "randomnoblehouse"
+    // en = "randomnoble"
+    // en = "randomtown"
+    // en = "name"
     // context: fantasy_monster_encounter_2_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_60.png[/img]A group of exoticly armed soldiers is approaching. With earth-colored skin and small eyes, these outsiders are different from the Southerners. They are probably warriors from the East across the great sea. The discovery of portal magic brought even them to our land. If we encounter them, we will surely engage in combat. We must prepare for battle, or flee."
         es = "[img]gfx/ui/events/event_60.png[/img]Se acerca un grupo de soldados con armas exóticas. De piel terrosa y ojos pequeños, estos forasteros son distintos de los sureños. Probablemente sean guerreros del Oriente, de más allá del gran mar. El descubrimiento de la magia de portales los ha traído incluso a ellos a nuestra tierra. Si nos encontramos con ellos, sin duda habrá combate. Debemos prepararnos para la batalla, o huir."
-    }
-    // en = "Retreat!"
-    // en base_es
-    // context: fantasy_monster_encounter_2_event.create.m.Screens.push().Text
-    {
-        en = "[img]gfx/ui/events/event_112.png[/img]The fierce battle has ended. It's time to gather the loot."
-        es = "[img]gfx/ui/events/event_112.png[/img]La feroz batalla ha terminado. Es hora de recoger el botín."
     }
     // context: fantasy_monster_encounter_2_event.create.m.Screens.push().Options.Text
     {
@@ -2107,11 +2418,6 @@ local pairs = [
     {
         en = "A hideout of exotic villains will now appear"
         es = "Ahora aparecerá una guarida de villanos exóticos"
-    }
-    // context: fantasy_monster_encounter_2_event.create.m.Screens.push().Text
-    {
-        en = "[img]gfx/ui/events/event_88.png[/img]Defeated in battle. Barely escaped with only life."
-        es = "[img]gfx/ui/events/event_88.png[/img]Derrotados en la batalla. Apenas escaparon con vida."
     }
     // FILE: scripts\events\events\fantasy_monster_encounter_3_event.nut
     // context: fantasy_monster_encounter_3_event.create.m.Screens.push().Text
@@ -2193,8 +2499,6 @@ local pairs = [
         en = "Show me what you sell?"
         es = "Muéstrame lo que vendes"
     }
-    // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Options.getResult
-    // en = "Fight2"  // identificador de pantalla de evento, no se muestra
     // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Options.Text
     {
         en = "Not interesting"
@@ -2273,7 +2577,7 @@ local pairs = [
         es = "Si no quieres morir, suelta todo lo que tienes y ¡lárgate a la mierda!"
     }
     // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Options.getResult
-    // en = "Fight1"  // identificador de pantalla de evento, no se muestra
+    // en = "Fight"  // identificador de pantalla del evento
     // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_174.png[/img]{You and the mage come to an agreement on the items. After you exchange coins and goods, you leave your seat for the next guests.}"
@@ -2295,11 +2599,6 @@ local pairs = [
     }
     // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Text
     {
-        en = "[img]gfx/ui/events/event_50.png[/img]{The mage looked at your face carefully and his expression turned bad.%SPEECH_ON%Oh I know you! That's the person the mage guild was looking for with a bounty!%SPEECH_OFF%As the wizard cast his spell, his allies were instantly summoned.%SPEECH_ON%There is a bounty on their heads. Capture or Kill!%SPEECH_OFF%}"
-        es = "[img]gfx/ui/events/event_50.png[/img]{El mago te miró la cara con atención y se le torció el gesto.%SPEECH_ON%¡Oh, yo te conozco! ¡Eres la persona por la que el gremio de magos ofrecía una recompensa!%SPEECH_OFF%En cuanto el hechicero lanzó su conjuro, sus aliados aparecieron invocados al instante.%SPEECH_ON%Hay una recompensa por sus cabezas. ¡Captúrenlos o mátenlos!%SPEECH_OFF%}"
-    }
-    // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Text
-    {
         en = "[img]gfx/ui/events/event_60.png[/img]{The fierce battle is over. You and your companions have scoured the area for valuables. After collecting all the valuables, the party decided to leave.}"
         es = "[img]gfx/ui/events/event_60.png[/img]{El feroz combate ha terminado. Tú y tus compañeros han rastreado la zona en busca de objetos de valor. Tras recoger todo lo valioso, el grupo decidió marcharse.}"
     }
@@ -2307,6 +2606,11 @@ local pairs = [
     {
         en = "Let's take what can be money and leave this place"
         es = "Tomemos lo que valga dinero y larguémonos de aquí"
+    }
+    // context: fantasy_monster_encounter_5_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_50.png[/img]{The mage looked at your face carefully and his expression turned bad.%SPEECH_ON%Oh I know you! That's the person the mage guild was looking for with a bounty!%SPEECH_OFF%As the wizard cast his spell, his allies were instantly summoned.%SPEECH_ON%There is a bounty on their heads. Capture or Kill!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_50.png[/img]{El mago te miró la cara con atención y se le torció el gesto.%SPEECH_ON%¡Oh, yo te conozco! ¡Eres la persona por la que el gremio de magos ofrecía una recompensa!%SPEECH_OFF%En cuanto el hechicero lanzó su conjuro, sus aliados aparecieron invocados al instante.%SPEECH_ON%Hay una recompensa por sus cabezas. ¡Captúrenlos o mátenlos!%SPEECH_OFF%}"
     }
     // FILE: scripts\events\events\fantasy_monster_encounter_6_event.nut
     // context: fantasy_monster_encounter_6_event.create.m.Screens.push().Text
@@ -2422,6 +2726,11 @@ local pairs = [
     // FILE: scripts\events\events\fantasy_monster_encounter_8_event.nut
     // context: fantasy_monster_encounter_8_event.create.m.Screens.push().Text
     {
+        en = "[img]gfx/ui/events/event_80.png[/img]{When your mercenary group entered a nearby village, a girl came running to us, crying.%SPEECH_ON%Please help me, sir. I have been kidnapped. If they catch me again, I might die. Please save me!%SPEECH_OFF%Soon, a group of armed men come after her and confront you.%SPEECH_ON%{Hey, I don't know what you heard from that bitch, but it's all lies. We're doing business in town legally and that bitch is our property. Just go away! | Sir, don't be fooled by her lies! She is an evil witch. We are just doing our job at the request of the villagers. Please go away!}%SPEECH_OFF%The woman cried and shouted.%SPEECH_ON%{Those devilish bastards are lying. They kidnap innocent women, lock them up, force them to do all sorts of disgusting things, and just torment them until they die. Please help me. I don't want to die. | Those evil bastards killed my family and burned my house. I'd rather commit suicide here than be dragged away by those bastards!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_80.png[/img]{Cuando tu grupo de mercenarios entró en un pueblo cercano, una muchacha vino corriendo hacia ti, llorando.%SPEECH_ON%Ayúdeme, por favor, señor. Me secuestraron. Si vuelven a atraparme, podría morir. ¡Sálveme, se lo ruego!%SPEECH_OFF%Enseguida, un grupo de hombres armados llega tras ella y te planta cara.%SPEECH_ON%{Eh, no sé qué te habrá contado esa zorra, pero todo es mentira. Hacemos negocios legales en el pueblo y esa zorra es propiedad nuestra. ¡Largo de aquí! | Señor, ¡no se deje engañar por sus mentiras! Es una bruja malvada. Solo cumplimos con nuestro trabajo a petición de los aldeanos. ¡Váyase, por favor!}%SPEECH_OFF%La mujer gritó entre lágrimas.%SPEECH_ON%{Esos cabrones endemoniados mienten. Secuestran a mujeres inocentes, las encierran, las obligan a hacer toda clase de cosas asquerosas y las atormentan hasta que mueren. Ayúdeme, por favor. No quiero morir. | Esos malditos desgraciados mataron a mi familia y quemaron mi casa. ¡Prefiero quitarme la vida aquí mismo antes que dejar que esos cabrones me arrastren!%SPEECH_OFF%}"
+    }
+    // context: fantasy_monster_encounter_8_event.create.m.Screens.push().Text
+    {
         en = "[img]gfx/ui/events/event_80.png[/img]{When your mercenary group entered a nearby village, a girl came running to us, crying.%SPEECH_ON%Please help me, sir. I have been kidnapped. If they catch me again, I might die. Please save me!%SPEECH_OFF%Soon, a group of armed men come after her and confront you.%SPEECH_ON%{Hey, I don't know what you heard from that bitch, but it's all lies. We're doing business in town legally and that bitch is our property. Just go away! | Sir, don't be fooled by her lies! She is an evil witch. We are just doing our job at the request of the villagers. Please go away!}%SPEECH_OFF%The woman cried and shouted.%SPEECH_ON%Those evil bastards killed my family and burned my house. I'd rather commit suicide here than be dragged away by those bastards!%SPEECH_OFF%}"
         es = "[img]gfx/ui/events/event_80.png[/img]{Cuando tu grupo de mercenarios entró en un pueblo cercano, una muchacha vino corriendo hacia ti, llorando.%SPEECH_ON%Ayúdeme, por favor, señor. Me secuestraron. Si vuelven a atraparme, podría morir. ¡Sálveme, se lo ruego!%SPEECH_OFF%Enseguida, un grupo de hombres armados llega tras ella y te planta cara.%SPEECH_ON%{Eh, no sé qué te habrá contado esa zorra, pero todo es mentira. Hacemos negocios legales en el pueblo y esa zorra es propiedad nuestra. ¡Largo de aquí! | Señor, ¡no se deje engañar por sus mentiras! Es una bruja malvada. Solo cumplimos con nuestro trabajo a petición de los aldeanos. ¡Váyase, por favor!}%SPEECH_OFF%La mujer gritó entre lágrimas.%SPEECH_ON%Esos malditos desgraciados mataron a mi familia y quemaron mi casa. ¡Prefiero quitarme la vida aquí mismo antes que dejar que esos cabrones me arrastren!%SPEECH_OFF%}"
     }
@@ -2439,6 +2748,21 @@ local pairs = [
     {
         en = "[img]gfx/ui/events/event_91.png[/img]{After a fierce battle, all kidnappers were killed. This bloodshed in the village made people fearful. The rescued woman is grateful and wants to join %companyname%, saying she has nowhere else to go.}"
         es = "[img]gfx/ui/events/event_91.png[/img]{Tras un feroz combate, todos los secuestradores murieron. Este derramamiento de sangre en el pueblo atemorizó a la gente. La mujer rescatada está agradecida y quiere unirse a %companyname%, pues dice que no tiene adónde ir.}"
+    }
+    // context: fantasy_monster_encounter_8_event.create.m.Screens.push().Options.Text
+    {
+        en = "Welcome. (Slot required)"
+        es = "Bienvenida. (Se requiere un hueco)"
+    }
+    // context: fantasy_monster_encounter_8_event.create.m.Screens.push().Options.Text
+    {
+        en = "No need for strangers."
+        es = "No necesitamos desconocidos."
+    }
+    // context: fantasy_monster_encounter_8_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_88.png[/img]{Your party was defeated and managed to escape. This bloodshed in the village made people fearful.}"
+        es = "[img]gfx/ui/events/event_88.png[/img]{Tu grupo fue derrotado y logró escapar. Este derramamiento de sangre en el pueblo atemorizó a la gente.}"
     }
     // FILE: scripts\events\events\fantasy_monster_encounter_9_event.nut
     // context: fantasy_monster_encounter_9_event.create.m.Screens.push().Text
@@ -2474,8 +2798,6 @@ local pairs = [
     // en = "<actor:str_tag> has died"
     // en base_es
     // en = "<bro:str> suffers <injury:str>"
-    // en base_es
-    // en = "You lose <item:str>"
     // en base_es
     // context: fantasy_monster_encounter_9_event.create.m.Screens.push().start.List.push().text
     {
@@ -2807,10 +3129,24 @@ local pairs = [
         en = "[img]gfx/ui/events/event_54.png[/img]A sinister presence can be felt at the bandit hideout. It seems they have joined forces with exotic villains."
         es = "[img]gfx/ui/events/event_54.png[/img]Se percibe una presencia siniestra en la guarida de bandidos. Parece que han unido fuerzas con villanos exóticos."
     }
+    // context: xxbanditcamp_enter_event.create.m.Screens.push().Options.getResult.mob
+    // en = "necromancer"  // nombre de fichero del enemigo
+    // en = "Retreat!"
+    // en base_es
+    // context: xxbanditcamp_enter_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_112.png[/img]The fierce battle has ended. It's time to gather the loot."
+        es = "[img]gfx/ui/events/event_112.png[/img]La feroz batalla ha terminado. Es hora de recoger el botín."
+    }
     // context: xxbanditcamp_enter_event.create.m.Screens.push().start.List.push().text
     {
         en = "You gain 5000 crowns"
         es = "Obtienes 5000 coronas"
+    }
+    // context: xxbanditcamp_enter_event.create.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_88.png[/img]Defeated in battle. Barely escaped with only life."
+        es = "[img]gfx/ui/events/event_88.png[/img]Derrotados en la batalla. Apenas escaparon con vida."
     }
     // context: xxbanditcamp_enter_event.create.m.Screens.push().Options.Text
     {
@@ -3340,8 +3676,8 @@ local pairs = [
     }
     // context: xxzzarena_event.create.m.Screens.push().Options.Text
     {
-        en = "1000 Crowns (30)"
-        es = "1000 coronas (30)"
+        en = "400 Crowns (30)"
+        es = "400 coronas (30)"
     }
     // context: xxzzarena_event.create.m.Screens.push().Options.Text
     {
@@ -3543,10 +3879,6 @@ local pairs = [
         en = "[img]gfx/ui/events/event_28.png[/img]{You did it. You overcame the greatest trials and have finally arrived at this moment. Battling through the storm of fate and navigating the flames of hardship, you have now reached the pinnacle. Now, it is time to face what lies beyond.}"
         es = "[img]gfx/ui/events/event_28.png[/img]{Lo lograste. Superaste las pruebas más grandes y por fin has llegado a este momento. Luchando a través de la tormenta del destino y atravesando las llamas de la adversidad, has alcanzado la cima. Ahora es el momento de enfrentarte a lo que hay más allá.}"
     }
-    // en = "The %companyname% needs their commander!"
-    // en base_es
-    // en = "It's time to retire from mercenary life. (End Campaign)"
-    // en base_es
     // context: xxzzarena_event.create.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_72.png[/img]{The town was large and prosperous, but there was always a lack of hands for dirty, hard work. Members of %companyname% helped out at a nearby {farm | pig farm | stable | cowshed | brothel | guild }. Someone grumbled irritably.%SPEECH_ON%{I didn't become a mercenary to do this damn thing... | I want to stop doing this fucking shit and do some mercenary work! | Damn, give me some real work instead of this! | This is no work for a mercenary!}%SPEECH_OFF%}"
@@ -3603,6 +3935,11 @@ local pairs = [
         en = "{Feel like shit | What? | Damn! | What a joke}"
         es = "{Qué mierda | ¿Qué? | ¡Maldición! | Vaya broma}"
     }
+    // context: xxzzarena_event.create.m.Screens.push().Options.Text
+    {
+        en = "1000 Crowns (30)"
+        es = "1000 coronas (30)"
+    }
     // FILE: scripts\events\events\xxzzchangepotion_event.nut
     // context: xxzzchangepotion_event.create.m.Screens.push().Text
     {
@@ -3655,7 +3992,7 @@ local pairs = [
     // context: xxzzchaospotion_event.create.m.Screens.push().start.sk_type
     {
         en = "+1 Stamina (Fatigue)"
-        es = "+1 de Aguante (Fatiga)"
+        es = "+1 de Fatiga máxima"
     }
     // context: xxzzchaospotion_event.create.m.Screens.push().start.sk_type
     {
@@ -3798,8 +4135,6 @@ local pairs = [
         es = "[color=#fdc33e]Pergamino de habilidad:[/color]\n<skill>"
     }
     // FILE: scripts\events\events\xxzzskillbookz_event.nut
-    // context: xxzzskillbookz_event.create.m.Screens.push().start.actor.getSkills().hasSkill()
-    // en = "actives.<sk_type>"  // identificador interno de habilidad
     // context: xxzzskillbookz_event.create.m.Screens.push().start.Text
     {
         // this.Text = "[color=#f55951]" + ownerName + "[/color] already has [color=#3fcc69]" + skName + "[/color] skill.\n\nWould you like to replace it with [color=#3fcc69]" + sk_path.getName() + "[/color]? If you decline, no skill will be learned, and the scroll will be wasted.";
@@ -3842,11 +4177,31 @@ local pairs = [
         en = "the Great Adventurer"
         es = "el Gran Aventurero"
     }
+    // context: fantasy_faction.onUpdateRoster.character.setTitle()
+    {
+        en = "the Archmage"
+        es = "el Archimago"
+    }
+    // context: fantasy_faction.onUpdateRoster.character.setTitle()
+    {
+        en = "the Watch Captain"
+        es = "el Capitán de la Ronda"
+    }
+    // context: fantasy_faction.onUpdateRoster.character.setTitle()
+    {
+        en = "the Guard Captain"
+        es = "el Capitán de la Guardia"
+    }
     // FILE: scripts\items\accessory\xx_potion_nice.nut
     // context: xx_potion_nice.create.m.Name
     {
         en = "Phoenix Potion"
         es = "Poción de fénix"
+    }
+    // context: xx_potion_nice.create.m.Description
+    {
+        en = "Fully restores health and the durability of currently equipped items for yourself or an ally during combat. Also removes debuffs and temporary injuries."
+        es = "Restaura por completo la salud y la durabilidad de los objetos equipados de uno mismo o de un aliado durante el combate. También elimina los efectos negativos y las lesiones temporales."
     }
     // context: xx_potion_nice.create.m.Description
     {
@@ -3869,6 +4224,11 @@ local pairs = [
     // en = "image"
     // context: xxbloodring.getTooltip.result.push().text
     {
+        en = "When attacking a bleeding target: +15% Damage, +5 Melee Skill, +5 Ranged Skill, 10% Lifesteal on Hit"
+        es = "Al atacar a un objetivo que sangra: +15% de daño, +5 de Habilidad cuerpo a cuerpo, +5 de Habilidad a distancia, 10% de robo de vida al acertar"
+    }
+    // context: xxbloodring.getTooltip.result.push().text
+    {
         en = "When attacking a bleeding target: +15% Damage, +5 Melee Skill, +5 Ranged Skill, 30% Lifesteal on Hit"
         es = "Al atacar a un objetivo que sangra: +15% de daño, +5 de Habilidad cuerpo a cuerpo, +5 de Habilidad a distancia, 30% de robo de vida al acertar"
     }
@@ -3885,8 +4245,18 @@ local pairs = [
     }
     // context: xxdefring.getTooltip.result.push().text
     {
+        en = "The total durability of armor and helmet is 350 or less: +9 Melee defense during battle, 10% Reduced damage taken to armor"
+        es = "Si la durabilidad total de armadura y casco es 350 o menos: +9 de Defensa cuerpo a cuerpo durante la batalla, 10% menos de daño recibido en la armadura"
+    }
+    // context: xxdefring.getTooltip.result.push().text
+    {
         en = "The total durability of armor and helmet is 350 or less: +9 Melee defense during battle, 15% Reduced damage taken to armor"
         es = "Si la durabilidad total de armadura y casco es 350 o menos: +9 de Defensa cuerpo a cuerpo durante la batalla, 15% menos de daño recibido en la armadura"
+    }
+    // context: xxdefring.getTooltip.result.push().text
+    {
+        en = "The total durability of armor and helmet exceeds 350: +5 Melee defense during battle"
+        es = "Si la durabilidad total de armadura y casco supera 350: +5 de Defensa cuerpo a cuerpo durante la batalla"
     }
     // context: xxdefring.getTooltip.result.push().text
     {
@@ -3962,6 +4332,11 @@ local pairs = [
     // en base_es
     // context: xxuquiver.getTooltip.result.push().text
     {
+        en = "Inflicts 10 Pain when these projectiles are used on Undead. (non-lethal, counts as bleeding)"
+        es = "Inflige 10 de Dolor cuando estos proyectiles se usan contra no muertos. (no letal, cuenta como sangrado)"
+    }
+    // context: xxuquiver.getTooltip.result.push().text
+    {
         en = "Inflicts 10 Pain Damage when these projectiles are used on Undead. (Inflicts damage that ignores armor but does not kill)"
         es = "Inflige 10 de daño de Dolor cuando estos proyectiles se usan contra no muertos. (Inflige daño que ignora la armadura, pero no mata)"
     }
@@ -3970,6 +4345,11 @@ local pairs = [
     {
         en = "Dress"
         es = "Vestido"
+    }
+    // context: xxdress.create.m.Description
+    {
+        en = "Protects the body from enemy attacks."
+        es = "Protege el cuerpo de los ataques enemigos."
     }
     // context: xxdress.create.m.Description
     {
@@ -4216,8 +4596,11 @@ local pairs = [
         en = "Headband"
         es = "Diadema"
     }
-    // en = "A thick piece of cloth wrapped around the head."
-    // en base_es
+    // context: xxhat_hairband.create.m.Description
+    {
+        en = "Equipment to protect the head."
+        es = "Equipo para proteger la cabeza."
+    }
     // FILE: scripts\items\helmets\xxhat_hunshat.nut
     // context: xxhat_hunshat.create.m.Name
     {
@@ -4234,11 +4617,6 @@ local pairs = [
     {
         en = "Eastern Helm"
         es = "Yelmo oriental"
-    }
-    // context: xxhat_hunshelm.create.m.Description
-    {
-        en = "Equipment to protect the head."
-        es = "Equipo para proteger la cabeza."
     }
     // FILE: scripts\items\helmets\xxhat_hwaranghat.nut
     // context: xxhat_hwaranghat.create.m.Name
@@ -4477,6 +4855,11 @@ local pairs = [
     }
     // context: xxsc_armor.getTooltip.result.push().text
     {
+        en = "Item option: (100 to 400 Durability), (-50 to -10 Max Fatigue)"
+        es = "Atributos del objeto: (100 a 400 de durabilidad), (-50 a -10 de Fatiga máxima)"
+    }
+    // context: xxsc_armor.getTooltip.result.push().text
+    {
         // text = "Item option: [color=" + this.Const.UI.Color.PositiveValue + "](100 ~ 400 Durability), (-40 ~ -10 Max Fatigue)[/color]"
         mode = "pattern"
         en = "Item option: [color=<color:str>](100 ~ 400 Durability), (-40 ~ -10 Max Fatigue)[/color]"
@@ -4492,6 +4875,11 @@ local pairs = [
     {
         en = "Copy the helmet shape of the selected target, making it a random option helmet. If the target doesn't have helmet, create an invisible hat."
         es = "Copia la forma del casco del objetivo seleccionado y crea un casco con atributos aleatorios. Si el objetivo no lleva casco, crea un sombrero invisible."
+    }
+    // context: xxsc_helmet.getTooltip.result.push().text
+    {
+        en = "Item option: (100 to 400 Durability), (-40 to -5 Max Fatigue), (-3 to 0 Vision)"
+        es = "Atributos del objeto: (100 a 400 de durabilidad), (-40 a -5 de Fatiga máxima), (-3 a 0 de visión)"
     }
     // context: xxsc_helmet.getTooltip.result.push().text
     {
@@ -4652,6 +5040,13 @@ local pairs = [
     }
     // context: xxmantlet_shield.create.m.Description
     {
+        // this.m.Description = "A large mobile shield that protects multiple allies from ranged attacks.\n\n-50% Attack Damage\nMovement costs 1 more AP\nAllies within 1 tile gain +25 Ranged Defense (excluding summoned units)\n\n[color=" + this.Const.UI.Color.NegativeValue + "]This item cannot be placed in the bag.[/color]";
+        mode = "pattern"
+        en = "A large mobile shield that protects multiple allies from ranged attacks.\n\n-50% Attack Damage\nMovement costs 1 more AP\nAllies within 1 tile gain +25 Ranged Defense (excluding summoned units)\n\n[color=<color:str>]This item cannot be placed in the bag.[/color]"
+        es = "Un gran escudo móvil que protege a varios aliados de los ataques a distancia.\n\n-50% de daño de ataque\nMoverse cuesta 1 PA más\nLos aliados a 1 casilla ganan +25 de Defensa a distancia (excepto unidades invocadas)\n\n[color=<color>]Este objeto no se puede guardar en la bolsa.[/color]"
+    }
+    // context: xxmantlet_shield.create.m.Description
+    {
         // this.m.Description = "A large mobile shield that protects multiple allies from ranged attacks.\n\n-50% Attack Damage\nMovement costs 1 more AP\nAllies within 1 tile gain +25 Ranged Defense (excluding summoned units)\n\n[color=" + this.Const.UI.Color.NegativeValue + "]This item cannot be placed in the bag. During combat, it cannot be swapped until destroyed.[/color]";
         mode = "pattern"
         en = "A large mobile shield that protects multiple allies from ranged attacks.\n\n-50% Attack Damage\nMovement costs 1 more AP\nAllies within 1 tile gain +25 Ranged Defense (excluding summoned units)\n\n[color=<color:str>]This item cannot be placed in the bag. During combat, it cannot be swapped until destroyed.[/color]"
@@ -4662,6 +5057,11 @@ local pairs = [
     {
         en = "Warboar"
         es = "Jabalí de guerra"
+    }
+    // context: xxwarboar_shield.create.m.Description
+    {
+        en = "A wild beast tamed for war. It provides high mobility and combat power and is even sturdy.\n\nMovement costs 1 less AP\nCauses no fatigue from movement\n75% chance to be saved on death"
+        es = "Una bestia salvaje domada para la guerra. Proporciona gran movilidad y poder de combate, y además es resistente.\n\nMoverse cuesta 1 PA menos\nMoverse no genera fatiga\n75% de probabilidad de salvarse al morir"
     }
     // context: xxwarboar_shield.create.m.Description
     {
@@ -4774,8 +5174,6 @@ local pairs = [
     // en base_es
     // en = "Resurrects any human killed with it as a Wiederganger fighting for you"
     // en base_es
-    // context: uq_obsidian_dagger.onDamageDealt.isKindOf()
-    // en = "<!this.isKindOf(_target, , , player)&&!this.isKindOf(_target, , , human)>"  // expresión de código, identificadores de clase
     // FILE: scripts\items\weapons\named\uq_staff_sling.nut
     // context: uq_staff_sling.create.m.Name
     {
@@ -4833,15 +5231,13 @@ local pairs = [
     }
     // en = "Spear, Two-Handed"
     // en base_es
-    // en = "<v:val_tag> Melee Skill"
-    // en base_es
     // en = "<v:val_tag> Experience Gain"
     // en base_es
     // FILE: scripts\items\weapons\named\uq_xxcestus.nut
     // context: uq_xxcestus.create.m.Name
     {
-        en = "Cestus (Named)"
-        es = "Cesto (de renombre)"
+        en = "Leather Cestus (Named)"
+        es = "Cesto de cuero (de renombre)"
     }
     // context: uq_xxcestus.create.m.Description
     {
@@ -4858,6 +5254,12 @@ local pairs = [
         en = "If you do not have the Quick Hands perk: +20 Initiative, +5 Melee Defense"
         es = "Si no tienes la ventaja Manos ágiles: +20 de Iniciativa, +5 de Defensa cuerpo a cuerpo"
     }
+    // FILE: scripts\items\weapons\named\uq_xxcestusb.nut
+    // context: uq_xxcestusb.create.m.Name
+    {
+        en = "Cestus (Named)"
+        es = "Cesto (de renombre)"
+    }
     // FILE: scripts\items\weapons\named\uq_xxdragonsw.nut
     // context: uq_xxdragonsw.create.m.Name
     {
@@ -4871,6 +5273,11 @@ local pairs = [
     }
     // en = "Sword, Two-Handed"
     // en base_es
+    // context: uq_xxdragonsw.getTooltip.ret.push().text
+    {
+        en = "+45 Damage at night"
+        es = "+45 de daño de noche"
+    }
     // context: uq_xxdragonsw.getTooltip.ret.push().text
     {
         en = "+30 Damage at night"
@@ -4918,11 +5325,16 @@ local pairs = [
     }
     // context: uq_xxkusarigama.getTooltip.ret.push().text
     {
-        en = "On Hit: 15% chance to strong bleeding (250 Damage, 2 Turn, Ignore bleeding immunity)"
-        es = "Al acertar: 15% de probabilidad de causar una hemorragia grave (250 de daño, 2 turnos, ignora la inmunidad a la hemorragia)"
+        en = "On Hit: 15% chance to inflict 150 Pain (non-lethal, counts as bleeding)"
+        es = "Al acertar: 15% de probabilidad de infligir 150 de Dolor (no letal, cuenta como sangrado)"
     }
     // en = "<v:val_tag> Experience Gain"
     // en base_es
+    // context: uq_xxkusarigama.getTooltip.ret.push().text
+    {
+        en = "On Hit: 15% chance to strong bleeding (250 Damage, 2 Turn, Ignore bleeding immunity)"
+        es = "Al acertar: 15% de probabilidad de causar una hemorragia grave (250 de daño, 2 turnos, ignora la inmunidad a la hemorragia)"
+    }
     // FILE: scripts\items\weapons\named\uq_xxmagicstaff.nut
     // context: uq_xxmagicstaff.create.m.Name
     {
@@ -4938,9 +5350,16 @@ local pairs = [
     // en base_es
     // context: uq_xxmagicstaff.getTooltip.ret.push().text
     {
+        en = "Current resolve is 80 or more: Max damage increases by 50% of current resolve (max : +60)"
+        es = "Con una Resolución actual de 80 o más: el daño máximo aumenta en el 50% de la Resolución actual (máx.: +60)"
+    }
+    // context: uq_xxmagicstaff.getTooltip.ret.push().text
+    {
         en = "Current resolve is 80 or more: Max damage increases by 50% of current resolve (max : +100)"
         es = "Con una Resolución actual de 80 o más: el daño máximo aumenta en el 50% de la Resolución actual (máx.: +100)"
     }
+    // en = "<v:val_tag> Melee Skill"
+    // en base_es
     // FILE: scripts\items\weapons\named\uq_xxmeteor.nut
     // context: uq_xxmeteor.create.m.Name
     {
@@ -5097,18 +5516,6 @@ local pairs = [
         en = "X Orc Longbow"
         es = "X Arco largo orco"
     }
-    // FILE: scripts\items\weapons\named\xx_mob_ringblade_a.nut
-    // context: xx_mob_ringblade_a.create.m.Name
-    {
-        en = "X Ring Blade A"
-        es = "X Hoja anular A"
-    }
-    // FILE: scripts\items\weapons\named\xx_mob_ringblade_b.nut
-    // context: xx_mob_ringblade_b.create.m.Name
-    {
-        en = "X Ring Blade B"
-        es = "X Hoja anular B"
-    }
     // FILE: scripts\items\weapons\named\xx_mob_scythe.nut
     // context: xx_mob_scythe.create.m.Name
     {
@@ -5204,6 +5611,12 @@ local pairs = [
     // FILE: scripts\items\weapons\xxcestus.nut
     // context: xxcestus.create.m.Name
     {
+        en = "Leather Cestus"
+        es = "Cesto de cuero"
+    }
+    // FILE: scripts\items\weapons\xxcestusb.nut
+    // context: xxcestusb.create.m.Name
+    {
         en = "Cestus"
         es = "Cesto"
     }
@@ -5222,6 +5635,11 @@ local pairs = [
     // en base_es
     // context: xxdeadbook.getTooltip.ret.push().text
     {
+        en = "When using a Dagger : +20% Melee damage, +50 Melee skill. \n\nIf the dagger is an Obsidian Dagger : +20 Melee and Ranged defense."
+        es = "Al usar una daga: +20% de daño cuerpo a cuerpo, +50 de Habilidad cuerpo a cuerpo. \n\nSi la daga es una Daga de obsidiana: +20 de Defensa cuerpo a cuerpo y a distancia."
+    }
+    // context: xxdeadbook.getTooltip.ret.push().text
+    {
         en = "When using a Dagger : +20% Melee damage, +50 Melee skill. \n\nIf the dagger is an Obsidian Dagger : +10 Melee and Ranged defense."
         es = "Al usar una daga: +20% de daño cuerpo a cuerpo, +50 de Habilidad cuerpo a cuerpo. \n\nSi la daga es una Daga de obsidiana: +10 de Defensa cuerpo a cuerpo y a distancia."
     }
@@ -5236,6 +5654,11 @@ local pairs = [
     {
         en = "Heavy Lance"
         es = "Lanzón pesado"
+    }
+    // context: xxheavylance.getTooltip.ret.push().text
+    {
+        en = "When the total durability of armor and helmet is 500 or more : +70% Increase armor damage"
+        es = "Si la durabilidad total de armadura y casco es 500 o más: +70% de daño a la armadura"
     }
     // context: xxheavylance.getTooltip.ret.push().text
     {
@@ -5337,8 +5760,18 @@ local pairs = [
     // en base_es
     // context: xxtorch.getTooltip.result.push().text
     {
+        en = "Active: Throws the torch to ignite the target area. (Consumed on use.)"
+        es = "Activa: lanza la antorcha para incendiar la zona objetivo. (Se consume al usarla.)"
+    }
+    // context: xxtorch.getTooltip.result.push().text
+    {
         en = "Active: Throws the torch to ignite the target area. (Success Chance: 71%, Range: 2 tiles, Consumed on use.)"
         es = "Activa: lanza la antorcha para incendiar la zona objetivo. (Probabilidad de éxito: 71%, alcance: 2 casillas, se consume al usarla.)"
+    }
+    // context: xxtorch.getTooltip.result.push().text
+    {
+        en = "Passive (Night only): +5 Melee and Ranged Skill. Night penalties are removed."
+        es = "Pasiva (solo de noche): +5 de Habilidad cuerpo a cuerpo y a distancia. Elimina las penalizaciones nocturnas."
     }
     // context: xxtorch.getTooltip.result.push().text
     {
@@ -5362,6 +5795,11 @@ local pairs = [
     // FILE: scripts\skills\actives\ai_blackdragon_skill.nut
     // context: ai_blackdragon_skill.create.m.Name
     {
+        en = "Dragon Strike"
+        es = "Golpe de dragón"
+    }
+    // context: ai_blackdragon_skill.create.m.Name
+    {
         en = "Black Dragon Attack"
         es = "Ataque del dragón negro"
     }
@@ -5373,6 +5811,11 @@ local pairs = [
     }
     // context: ai_blackdragonbreath_skill.onApply.p.Type
     // en = "poison cloud"  // identificador de tipo de efecto de casilla
+    // context: ai_blackdragonbreath_skill.onApply.p.Tooltip
+    {
+        en = "poison cloud here, harmful only to humans"
+        es = "Aquí hay una nube venenosa, dañina solo para los humanos"
+    }
     // context: ai_blackdragonbreath_skill.onApply.p.Tooltip
     {
         en = "poison cloud here, harmful to any living being"
@@ -5396,12 +5839,6 @@ local pairs = [
     // en base_es
     // en = "<actor:str_tag> charges"
     // en base_es
-    // FILE: scripts\skills\actives\ai_damaged_move.nut
-    // context: ai_damaged_move.create.m.Name
-    {
-        en = "Runaway Steed"
-        es = "Montura desbocada"
-    }
     // FILE: scripts\skills\actives\ai_damaged_passive.nut
     // en = "Rage"
     // en base_es
@@ -5448,33 +5885,30 @@ local pairs = [
     // FILE: scripts\skills\actives\ai_earthmove.nut
     // context: ai_earthmove.create.m.Name
     {
-        en = "Instant Move"
-        es = "Movimiento instantáneo"
+        en = "Burrow"
+        es = "Excavar"
     }
     // en = "<actor:str_tag> uses Darkflight"
     // en base_es
+    // context: ai_earthmove.create.m.Name
+    {
+        en = "Instant Move"
+        es = "Movimiento instantáneo"
+    }
     // FILE: scripts\skills\actives\ai_horsecharge.nut
-    // context: ai_horsecharge.create.m.Name
+    // en = "Charge"
+    // FILE: scripts\skills\actives\ai_horsejump.nut
+    // context: ai_horsejump.create.m.Name
     {
         en = "Forceful Rush"
         es = "Embestida violenta"
     }
-    // context: ai_horsecharge.onUse.Tactical.EventLog.log()
+    // context: ai_horsejump.onUse.Tactical.EventLog.log()
     {
-        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " moved " + this.Const.UI.getColorizedEntityName(target));
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(target) + " staggered for one turn");
         mode = "pattern"
-        en = "<user:str> moved <target:str>"
-        es = "<user> ha movido a <target>"
-    }
-    // context: ai_horsecharge.onUse.Tactical.EventLog.log()
-    // en = "<this.Const.UI.getColorizedEntityName(_user)> has staggered <this.Const.UI.getColorizedEntityName(target)> for one turn"  // mismo patrón que otro par: <user:str> has staggered <target:str> for one turn
-    // FILE: scripts\skills\actives\ai_horsejump.nut
-    // en = "Charge"
-    // FILE: scripts\skills\actives\ai_jinn_skill.nut
-    // context: ai_jinn_skill.create.m.Name
-    {
-        en = "Elemental Attack"
-        es = "Ataque elemental"
+        en = "<target:str> staggered for one turn"
+        es = "<target> se tambalea durante un turno"
     }
     // FILE: scripts\skills\actives\ai_lightning_skill.nut
     // context: ai_lightning_skill.create.m.Name
@@ -5493,11 +5927,14 @@ local pairs = [
     // FILE: scripts\skills\actives\ai_mob_scythe_skill.nut
     // context: ai_mob_scythe_skill.create.m.Name
     {
+        en = "Devotion to the Old God"
+        es = "Devoción al Viejo Dios"
+    }
+    // context: ai_mob_scythe_skill.create.m.Name
+    {
         en = "Special Attack"
         es = "Ataque especial"
     }
-    // context: ai_mob_scythe_skill.create.m.Description
-    // en = "aa"  // descripción de relleno de una habilidad de enemigo
     // FILE: scripts\skills\actives\ai_poison_passive.nut
     // en = "Poison"
     // en base_es
@@ -5584,11 +6021,47 @@ local pairs = [
         en = "Cross Slice"
         es = "Tajo cruzado"
     }
+    // FILE: scripts\skills\actives\ai_punch_bloodsucker.nut
+    // context: ai_punch_bloodsucker.create.m.Name
+    {
+        en = "Bloodsuck"
+        es = "Succión de sangre"
+    }
+    // context: ai_punch_bloodsucker.onAnySkillUsed.m.Name
+    {
+        en = "Weak Bloodsuck"
+        es = "Succión de sangre débil"
+    }
     // FILE: scripts\skills\actives\ai_punch_golem.nut
     // context: ai_punch_golem.create.m.Name
     {
         en = "Golem Attack"
         es = "Ataque de gólem"
+    }
+    // FILE: scripts\skills\actives\ai_punch_healer.nut
+    // context: ai_punch_healer.create.m.Name
+    {
+        en = "Heal"
+        es = "Curar"
+    }
+    // FILE: scripts\skills\actives\ai_punch_jinn.nut
+    // context: ai_punch_jinn.create.m.Name
+    {
+        en = "Elemental Attack"
+        es = "Ataque elemental"
+    }
+    // FILE: scripts\skills\actives\ai_punch_ogre.nut
+    // context: ai_punch_ogre.create.m.Name
+    {
+        en = "Crushing Sweep"
+        es = "Barrido aplastante"
+    }
+    // context: ai_punch_ogre.onTargetHit.Tactical.EventLog.log()
+    {
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " was stunned for " + stm + " turn.");
+        mode = "pattern"
+        en = "<target:str> was stunned for <n:int> turn."
+        es = "<target> ha quedado aturdido durante <n> turno."
     }
     // FILE: scripts\skills\actives\ai_punch_sandlich.nut
     // context: ai_punch_sandlich.create.m.Name
@@ -5600,24 +6073,9 @@ local pairs = [
     // en base_es
     // en = "<actor:str_tag> withers"
     // en base_es
-    // en = "<actor:str_tag> summons lightning"
-    // en base_es
-    // FILE: scripts\skills\actives\ai_punch_subzero.nut
-    // context: ai_punch_subzero.create.m.Name
-    {
-        en = "Frost Blast"
-        es = "Ráfaga de escarcha"
-    }
     // FILE: scripts\skills\actives\ai_punch_swing.nut
     // en = "Sweeping Strike"
     // en base_es
-    // context: ai_punch_swing.onBeforeTargetHit.Tactical.EventLog.log()
-    {
-        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_targetEntity) + " was stunned for " + stm + " turn.");
-        mode = "pattern"
-        en = "<target:str> was stunned for <n:int> turn."
-        es = "<target> ha quedado aturdido durante <n> turno."
-    }
     // FILE: scripts\skills\actives\ai_punch_toad.nut
     // context: ai_punch_toad.create.m.Name
     {
@@ -5652,8 +6110,6 @@ local pairs = [
         es = "Este personaje puede volver de las puertas de la muerte y recuperarse por completo."
     }
     // FILE: scripts\skills\actives\ai_roc_skill.nut
-    // en = "Flight"
-    // en base_es
     // context: ai_roc_skill.create.m.Description
     {
         en = "For this turn, movement costs 1 less AP, causes no fatigue from movement, and ignores zones of control."
@@ -5968,6 +6424,11 @@ local pairs = [
     }
     // context: sb_bribe_skill.getTooltip.ret.push().text
     {
+        en = "[color=#135213]77%[/color] chance of success (The success rate decreases if the target's bravery is high)"
+        es = "[color=#135213]77%[/color] de probabilidad de éxito (la probabilidad disminuye si la Resolución del objetivo es alta)"
+    }
+    // context: sb_bribe_skill.getTooltip.ret.push().text
+    {
         en = "[color=#135213]70%[/color] chance of success (The success rate decreases if the target's bravery is high)"
         es = "[color=#135213]70%[/color] de probabilidad de éxito (la probabilidad disminuye si la Resolución del objetivo es alta)"
     }
@@ -6199,6 +6660,13 @@ local pairs = [
     }
     // context: sb_devablow_skill.getTooltip.ret.push().text
     {
+        // text = "[color=" + this.Const.UI.Color.NegativeValue + "]WARNING:[/color] Uses 26% of max weapon durability. Cannot be used if current durability is 10 or less."
+        mode = "pattern"
+        en = "[color=<color:str>]WARNING:[/color] Uses 26% of max weapon durability. Cannot be used if current durability is 10 or less."
+        es = "[color=<color>]AVISO:[/color] Consume el 26% de la durabilidad máxima del arma. No puede usarse si la durabilidad actual es 10 o menos."
+    }
+    // context: sb_devablow_skill.getTooltip.ret.push().text
+    {
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]WARNING:[/color] Uses 30% of max weapon durability. Cannot be used if current durability is 10 or less."
         mode = "pattern"
         en = "[color=<color:str>]WARNING:[/color] Uses 30% of max weapon durability. Cannot be used if current durability is 10 or less."
@@ -6377,6 +6845,15 @@ local pairs = [
         en = "Cooldown: 3 turn \nCooldown left: [color=#8f1e1e]<left:int>[/color] turn"
         es = "Enfriamiento: 3 turnos \nEnfriamiento restante: [color=#8f1e1e]<left>[/color] turnos"
     }
+    // context: sb_flingback_skill.onUse.Tactical.EventLog.log()
+    {
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " moved " + this.Const.UI.getColorizedEntityName(target));
+        mode = "pattern"
+        en = "<user:str> moved <target:str>"
+        es = "<user> ha movido a <target>"
+    }
+    // context: sb_flingback_skill.onUse.Tactical.EventLog.log()
+    // en = "<this.Const.UI.getColorizedEntityName(_user)> has staggered <this.Const.UI.getColorizedEntityName(target)> for one turn"  // mismo patrón que otro par: <user:str> has staggered <target:str> for one turn
     // FILE: scripts\skills\actives\sb_fonature_skill.nut
     // context: sb_fonature_skill.create.m.Name
     {
@@ -6470,6 +6947,11 @@ local pairs = [
     {
         en = "31. Great Awakening"
         es = "31. Gran despertar"
+    }
+    // context: sb_great_skill.create.m.Description
+    {
+        en = "Use all AP this turn to activate Great Awakening next turn. While active, deal ranged skill damage to nearby enemies and halve skill AP costs. Once the effect ends, you are confused for 1 turns."
+        es = "Gasta todos los PA de este turno para activar Gran despertar en el siguiente. Mientras está activo, inflige daño de habilidad a distancia a los enemigos cercanos y reduce a la mitad el coste en PA de las habilidades. Cuando termina el efecto, quedas confundido durante 1 turno."
     }
     // context: sb_great_skill.create.m.Description
     {
@@ -6569,6 +7051,11 @@ local pairs = [
     }
     // context: sb_judo_skill.create.m.Description
     {
+        en = "Throws the target behind the caster, dealing damage. Always 68% chance to hit. On hit, staggers the target and removes shieldwall / spearwall / riposte. (Melee, Takedown Skill)"
+        es = "Arroja al objetivo detrás del lanzador e inflige daño. Siempre tiene un 68% de probabilidad de acertar. Si acierta, hace tambalear al objetivo y le elimina Muro de escudos / Muro de lanzas / Contraataque. (Habilidad cuerpo a cuerpo, de derribo)"
+    }
+    // context: sb_judo_skill.create.m.Description
+    {
         en = "Throws the target behind the caster, dealing damage. Always 65% chance to hit. On hit, staggers the target and removes shieldwall / spearwall / riposte. (Melee, Takedown Skill)"
         es = "Arroja al objetivo detrás del lanzador e inflige daño. Siempre tiene un 65% de probabilidad de acertar. Si acierta, hace tambalear al objetivo y le elimina Muro de escudos / Muro de lanzas / Contraataque. (Habilidad cuerpo a cuerpo, de derribo)"
     }
@@ -6621,13 +7108,28 @@ local pairs = [
     // FILE: scripts\skills\actives\sb_lute_skill.nut
     // context: sb_lute_skill.create.m.Name
     {
-        en = "39. Magical Lute Song"
-        es = "39. Canción mágica del laúd"
+        en = "39. Magical Song"
+        es = "39. Canción mágica"
+    }
+    // context: sb_lute_skill.create.m.Description
+    {
+        en = "Sings a magical song to relieve the fatigue of allies within 3 tiles."
+        es = "Entona una canción mágica para aliviar la fatiga de los aliados a 3 casillas o menos."
     }
     // context: sb_lute_skill.create.m.Description
     {
         en = "Sing a magical lute song to relieve the fatigue of allies. \n[color=#8f1e1e]Requirements:[/color] Lute"
         es = "Entona una canción mágica con el laúd para aliviar la fatiga de los aliados. \n[color=#8f1e1e]Requisitos:[/color] Laúd"
+    }
+    // context: sb_lute_skill.getTooltip.ret.push().text
+    {
+        en = "Restores 5 Fatigue.\n# With a Lute: +7\n# As a Minstrel: +3"
+        es = "Recupera 5 de Fatiga.\n# Con un laúd: +7\n# Si es juglar: +3"
+    }
+    // context: sb_lute_skill.create.m.Name
+    {
+        en = "39. Magical Lute Song"
+        es = "39. Canción mágica del laúd"
     }
     // context: sb_lute_skill.getTooltip.ret.push().text
     {
@@ -6687,6 +7189,18 @@ local pairs = [
     {
         en = "43. Miracle"
         es = "43. Milagro"
+    }
+    // context: sb_miracle_skill.create.m.Description
+    {
+        en = "Restores 30 health and reduces fatigue for all allies except yourself within 2 tiles."
+        es = "Restaura 30 de salud y reduce la fatiga de todos los aliados a 2 casillas o menos, excepto tú."
+    }
+    // context: sb_miracle_skill.getTooltip.ret.push().text
+    {
+        // text = "When your reputation is Dreaded(0-9) or Saintly(90-100): Both the actual AoE and effects of this skill are doubled. (Current reputation score: " + this.World.Assets.getMoralReputation() + ")"
+        mode = "pattern"
+        en = "When your reputation is Dreaded(0-9) or Saintly(90-100): Both the actual AoE and effects of this skill are doubled. (Current reputation score: <score:val>)"
+        es = "Si tu reputación es «Temido» (0-9) o «Santo» (90-100): se duplican tanto el área real como los efectos de esta habilidad. (Puntuación de reputación actual: <score>)"
     }
     // context: sb_miracle_skill.create.m.Description
     {
@@ -6795,6 +7309,11 @@ local pairs = [
     }
     // context: sb_pull2_skill.getTooltip.ret.push().text
     {
+        en = "On Target: Unable to move. Removes shieldwall / spearwall / riposte. -50% Defense and Hit Chance. Takes 10 ~ 15 damage per turn. (This damage permanently cripples enemies instead of killing them)"
+        es = "Sobre el objetivo: no puede moverse. Elimina Muro de escudos / Muro de lanzas / Contraataque. -50% de Defensa y de probabilidad de acertar. Recibe de 10 a 15 de daño por turno. (Este daño deja lisiados permanentemente a los enemigos en lugar de matarlos)"
+    }
+    // context: sb_pull2_skill.getTooltip.ret.push().text
+    {
         en = "Effect on target: Unable to move. Removes shieldwall / spearwall / riposte. -50% Melee and Ranged Defense. -70% Hit chance against enemies. Takes 10 ~ 15 damage per turn. (This damage permanently cripples enemies instead of killing them)"
         es = "Efecto sobre el objetivo: no puede moverse. Elimina Muro de escudos / Muro de lanzas / Contraataque. -50% de Defensa cuerpo a cuerpo y a distancia. -70% de probabilidad de acertar contra enemigos. Recibe de 10 a 15 de daño por turno. (Este daño deja lisiados permanentemente a los enemigos en lugar de matarlos)"
     }
@@ -6835,6 +7354,11 @@ local pairs = [
     {
         en = "51. Extreme Weather"
         es = "51. Clima extremo"
+    }
+    // context: sb_rain_skill.create.m.Description
+    {
+        en = "Reduces the melee skills, ranged skills, melee defense, and ranged defense of all enemies on the battlefield by 5. Lasts for 5 turns.\n[color=#8f1e1e]Requirements:[/color] 199 Crowns"
+        es = "Reduce en 5 la Habilidad cuerpo a cuerpo, la Habilidad a distancia, la Defensa cuerpo a cuerpo y la Defensa a distancia de todos los enemigos del campo de batalla. Dura 5 turnos.\n[color=#8f1e1e]Requisitos:[/color] 199 coronas"
     }
     // context: sb_rain_skill.create.m.Description
     {
@@ -6895,13 +7419,18 @@ local pairs = [
     }
     // context: sb_sand_skill.getTooltip.ret.push().text
     {
+        en = "On Hit (75% chance): Target gains Distracted effect (-35% Damage, -35% Initiative, 1 Turn)"
+        es = "Si acierta (75% de probabilidad): el objetivo queda Distraído (-35% de daño, -35% de Iniciativa, 1 turno)"
+    }
+    // context: sb_sand_skill.getTooltip.ret.push().text
+    {
         en = "On Hit (71% chance): Target gains Distracted effect (-35% Damage, -35% Initiative, 1 Turn)"
         es = "Si acierta (71% de probabilidad): el objetivo queda Distraído (-35% de daño, -35% de Iniciativa, 1 turno)"
     }
     // context: sb_sand_skill.getTooltip.ret.push().text
     {
-        en = "Backstabber (perk) : This skill always succeeds."
-        es = "Oportunista (ventaja): esta habilidad siempre tiene éxito."
+        en = "Backstabber (perk) : This skill always succeeds. +1 Max Range."
+        es = "Oportunista (ventaja): esta habilidad siempre tiene éxito. +1 de alcance máximo."
     }
     // en = "<user:str_tag> throws dirt in <entity:str_tag>'s face to distract them"
     // en base_es
@@ -6926,6 +7455,11 @@ local pairs = [
     {
         en = "56. Shield Guard"
         es = "56. Guardia de escudo"
+    }
+    // context: sb_sguard_skill.create.m.Description
+    {
+        en = "Reduces damage received by the target by 99% this turn. The caster loses 20% of current shield durability. This skill can also be used on oneself.\n[color=#8f1e1e]Requirements:[/color] Shield"
+        es = "Reduce en un 99% el daño que recibe el objetivo este turno. El lanzador pierde el 20% de la durabilidad actual de su escudo. Esta habilidad también se puede usar en uno mismo.\n[color=#8f1e1e]Requisitos:[/color] Escudo"
     }
     // context: sb_sguard_skill.create.m.Description
     {
@@ -6970,13 +7504,13 @@ local pairs = [
     }
     // context: sb_shieldbash_skill.create.m.Description
     {
+        en = "Attack the target with a shield. Attack hit chance is always fixed at 68%\n[color=#8f1e1e]Requirements:[/color] Shield"
+        es = "Ataca al objetivo con el escudo. La probabilidad de acertar con el ataque es siempre del 68%.\n[color=#8f1e1e]Requisitos:[/color] Escudo"
+    }
+    // context: sb_shieldbash_skill.create.m.Description
+    {
         en = "Attack the target with a shield. \n[color=#8f1e1e]Requirements:[/color] Shield"
         es = "Ataca al objetivo con el escudo. \n[color=#8f1e1e]Requisitos:[/color] Escudo"
-    }
-    // context: sb_shieldbash_skill.getTooltip.ret.push().text
-    {
-        en = "Attack hit chance is always fixed at 65%"
-        es = "La probabilidad de acertar con el ataque es siempre del 65%"
     }
     // context: sb_shieldbash_skill.getTooltip.ret.push().text
     {
@@ -6989,6 +7523,11 @@ local pairs = [
     {
         en = "Removes Shieldwall, Spearwall and Riposte (100% chance to trigger)"
         es = "Elimina Muro de escudos, Muro de lanzas y Contraataque (100% de probabilidad de activarse)"
+    }
+    // context: sb_shieldbash_skill.getTooltip.ret.push().text
+    {
+        en = "Attack hit chance is always fixed at 65%"
+        es = "La probabilidad de acertar con el ataque es siempre del 65%"
     }
     // FILE: scripts\skills\actives\sb_shockwave_skill.nut
     // context: sb_shockwave_skill.create.m.Name
@@ -7119,6 +7658,13 @@ local pairs = [
     }
     // context: sb_sumfiend_skill.onUse.entity.setName()
     {
+        // entity.setName("Frenzied " + entity.getName());
+        mode = "pattern"
+        en = "Frenzied <name:str>"
+        es = "<name> frenético"
+    }
+    // context: sb_sumfiend_skill.onUse.entity.setName()
+    {
         en = "Abyssal Fiend"
         es = "Engendro abisal"
     }
@@ -7167,6 +7713,11 @@ local pairs = [
     }
     // context: sb_swap_skill.create.m.Description
     {
+        en = "Switch positions with the target. Inflicts 15 fatigue if the target is an enemy. To use this skill, both you and the target must be free to move."
+        es = "Intercambia la posición con el objetivo. Inflige 15 de fatiga si el objetivo es un enemigo. Para usar esta habilidad, tanto tú como el objetivo deben poder moverse libremente."
+    }
+    // context: sb_swap_skill.create.m.Description
+    {
         en = "Switch positions with the enemy. Inflicts 15 fatigue. Attract the enemy's attention when using this skill. To use this skill, both you and the target must be free to move."
         es = "Intercambia la posición con el enemigo. Inflige 15 de fatiga. Al usar esta habilidad atraes la atención del enemigo. Para usarla, tanto tú como el objetivo deben poder moverse libremente."
     }
@@ -7194,6 +7745,11 @@ local pairs = [
     }
     // context: sb_sweep_skill.create.m.Description
     {
+        en = "75% chance to inflict fatigue and disarm the target. (Takedown Skill)"
+        es = "75% de probabilidad de infligir fatiga y desarmar al objetivo. (Habilidad de derribo)"
+    }
+    // context: sb_sweep_skill.create.m.Description
+    {
         en = "71% chance to inflict fatigue and disarm the target. (Takedown Skill)"
         es = "71% de probabilidad de infligir fatiga y desarmar al objetivo. (Habilidad de derribo)"
     }
@@ -7202,11 +7758,16 @@ local pairs = [
         en = "Fatigue inflicted on the target increases with the number of Takedown skills. (Base 25)"
         es = "La fatiga infligida al objetivo aumenta con el número de habilidades de derribo. (Base: 25)"
     }
+    // context: sb_sweep_skill.getTooltip.ret.push().text
+    {
+        en = "Backstabber (perk) : This skill always succeeds."
+        es = "Oportunista (ventaja): esta habilidad siempre tiene éxito."
+    }
     // FILE: scripts\skills\actives\sb_taichi_skill.nut
     // context: sb_taichi_skill.create.m.Name
     {
         en = "70. Tai Chi Weapon Form"
-        es = "70. Forma de arma de tai chi"
+        es = "70. Forma de arma de taichí"
     }
     // context: sb_taichi_skill.create.m.Description
     {
@@ -7385,6 +7946,11 @@ local pairs = [
     }
     // context: sbp_agile_skill.create.m.Description
     {
+        en = "If you are faster than the target when attacking, you gain +11 melee and ranged skills. If you are faster than the attacker when attacked, you gain +11 melee and ranged defense."
+        es = "Si eres más rápido que el objetivo al atacar, ganas +11 de Habilidad cuerpo a cuerpo y a distancia. Si eres más rápido que el atacante cuando te atacan, ganas +11 de Defensa cuerpo a cuerpo y a distancia."
+    }
+    // context: sbp_agile_skill.create.m.Description
+    {
         en = "If you are faster than the target when attacking, you gain +9 melee and ranged skills. If you are faster than the attacker when attacked, you gain +9 melee and ranged defense."
         es = "Si eres más rápido que el objetivo al atacar, ganas +9 de Habilidad cuerpo a cuerpo y a distancia. Si eres más rápido que el atacante cuando te atacan, ganas +9 de Defensa cuerpo a cuerpo y a distancia."
     }
@@ -7407,6 +7973,11 @@ local pairs = [
     }
     // context: sbp_banner_skill.create.m.Description
     {
+        en = "When equipped with the Battle Standard (banner): +20 Damage, +5 All Stats."
+        es = "Con el Estandarte de Batalla (estandarte) equipado: +20 de daño, +5 a todos los atributos."
+    }
+    // context: sbp_banner_skill.create.m.Description
+    {
         en = "When you use the Battle Standard (banner item), you gain +20 Damage, +7 Melee Skill, +7 Melee Defense, +7 Ranged Defense"
         es = "Cuando usas el Estandarte de Batalla (el objeto estandarte), ganas +20 de daño, +7 de Habilidad cuerpo a cuerpo, +7 de Defensa cuerpo a cuerpo y +7 de Defensa a distancia"
     }
@@ -7423,8 +7994,18 @@ local pairs = [
     }
     // context: sbp_battletrance_skill.getTooltip.ret.push().text
     {
+        en = "When the currently used fatigue is 80% or more of the total fatigue: +10 Melee Defense, +10 Ranged Defense"
+        es = "Cuando la fatiga acumulada es el 80% o más de la Fatiga máxima: +10 de Defensa cuerpo a cuerpo, +10 de Defensa a distancia"
+    }
+    // context: sbp_battletrance_skill.getTooltip.ret.push().text
+    {
         en = "When the currently used fatigue is 80% or more of the total fatigue: +8 Melee Defense, +8 Ranged Defense"
         es = "Cuando la fatiga acumulada es el 80% o más de la Fatiga máxima: +8 de Defensa cuerpo a cuerpo, +8 de Defensa a distancia"
+    }
+    // context: sbp_battletrance_skill.getTooltip.ret.push().text
+    {
+        en = "When remaining fatigue is 20 or less more: +10 Melee Skill, +10 Ranged Skill"
+        es = "Cuando la fatiga restante es 20 o menos: +10 de Habilidad cuerpo a cuerpo, +10 de Habilidad a distancia"
     }
     // context: sbp_battletrance_skill.getTooltip.ret.push().text
     {
@@ -7439,9 +8020,23 @@ local pairs = [
     }
     // context: sbp_beater_skill.create.m.Description
     {
+        en = "Once per turn, deals 20 non-lethal damage when this character successfully attacks or dodges."
+        es = "Una vez por turno, cuando este personaje acierta un ataque o esquiva uno, inflige 20 de daño no letal."
+    }
+    // context: sbp_beater_skill.create.m.Description
+    {
         en = "Once per turn, when this character successfully attacks or dodges, deals 5 damage. (This damage cannot kill the target)"
         es = "Una vez por turno, cuando este personaje acierta un ataque o esquiva uno, inflige 5 de daño. (Este daño no puede matar al objetivo)"
     }
+    // context: sbp_beater_skill.onMissed.Tactical.EventLog.log()
+    {
+        // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " takes 20 damage");
+        mode = "pattern"
+        en = "<name:str> takes 20 damage"
+        es = "<name> recibe 20 de daño"
+    }
+    // context: sbp_beater_skill.onTargetHit.Tactical.EventLog.log()
+    // en = "<this.Const.UI.getColorizedEntityName(_targetEntity)> takes 20 damage"  // mismo patrón que otro par: <name:str> takes 20 damage
     // context: sbp_beater_skill.onMissed.Tactical.EventLog.log()
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_attacker) + " takes 5 damage");
@@ -7449,13 +8044,16 @@ local pairs = [
         en = "<name:str> takes 5 damage"
         es = "<name> recibe 5 de daño"
     }
-    // context: sbp_beater_skill.onTargetHit.Tactical.EventLog.log()
-    // en = "<this.Const.UI.getColorizedEntityName(_targetEntity)> takes 5 damage"  // mismo patrón que otro par: <name:str> takes 5 damage
     // FILE: scripts\skills\actives\sbp_challenger_skill.nut
     // context: sbp_challenger_skill.create.m.Name
     {
         en = "85. Challenger (passive)"
         es = "85. Retador (pasiva)"
+    }
+    // context: sbp_challenger_skill.create.m.Description
+    {
+        en = "+50% Damage, +5 Melee Skills, +5 Ranged Skills when surrounded by 3 or more enemies."
+        es = "+50% de daño, +5 de Habilidad cuerpo a cuerpo, +5 de Habilidad a distancia cuando te rodean 3 o más enemigos."
     }
     // context: sbp_challenger_skill.create.m.Description
     {
@@ -7467,6 +8065,18 @@ local pairs = [
     {
         en = "86. Adaptive Counter (passive)"
         es = "86. Contra adaptativa (pasiva)"
+    }
+    // context: sbp_counter_skill.create.m.Description
+    {
+        en = "For every point of Ranged Defense, gain +0.5 Melee and Ranged Skill. (Max: 20)"
+        es = "Ganas +0,5 de Habilidad cuerpo a cuerpo y a distancia por cada punto de Defensa a distancia. (Máx.: 20)"
+    }
+    // context: sbp_counter_skill.getTooltip.ret.text
+    {
+        // text = "Current Bonus : " + q
+        mode = "pattern"
+        en = "Current Bonus : <q:int>"
+        es = "Bonificación actual: <q>"
     }
     // context: sbp_counter_skill.create.m.Description
     {
@@ -7510,6 +8120,11 @@ local pairs = [
     {
         en = "89. Goblin Weaponology (passive)"
         es = "89. Armamento goblin (pasiva)"
+    }
+    // context: sbp_goblin_skill.create.m.Description
+    {
+        en = "When using the Goblin named weapon: 55% chance to gain +100% Armor Penetration and +10 Melee Defense at the start of the turn (lasts 1 turn)"
+        es = "Al usar un arma goblin de renombre: 55% de probabilidad de ganar +100% de penetración de armadura y +10 de Defensa cuerpo a cuerpo al empezar el turno (dura 1 turno)"
     }
     // context: sbp_goblin_skill.create.m.Description
     {
@@ -7577,8 +8192,13 @@ local pairs = [
     }
     // context: sbp_kensei_skill.create.m.Description
     {
+        en = "Enhances the basic attack skill when using a sword. +20% Damage, +10% Armor Piercing.\n\nSwordmaster (Background): Grants the Confident status effect at the start of battle and restores the stats reduced by the Old trait."
+        es = "Mejora la habilidad de ataque básico al usar una espada. +20% de daño, +10% de daño que ignora la armadura.\n\nMaestro espadachín (trasfondo): comienza la batalla con moral «Confiado» y recupera los atributos reducidos por el rasgo «Viejo»."
+    }
+    // context: sbp_kensei_skill.create.m.Description
+    {
         en = "Enhances the basic attack skill when using a sword. +20% Damage, +10% Armor Piercing."
-        es = "Mejora la habilidad de ataque básico al usar una espada. +20% de daño, +10% de perforación de armadura."
+        es = "Mejora la habilidad de ataque básico al usar una espada. +20% de daño, +10% de daño que ignora la armadura."
     }
     // FILE: scripts\skills\actives\sbp_laststand_skill.nut
     // context: sbp_laststand_skill.create.m.Name
@@ -7610,8 +8230,20 @@ local pairs = [
     }
     // context: sbp_manamt_skill.create.m.Description
     {
+        en = "For every point of current Bravery above 60, gain +0.8% Damage. (Max: +40%)"
+        es = "Ganas +0,8% de daño por cada punto de Resolución actual por encima de 60. (Máx.: +40%)"
+    }
+    // context: sbp_manamt_skill.create.m.Description
+    {
         en = "Gain +0.8% Damage for every point of current Bravery above 50. (Max: +40%)"
         es = "Ganas +0,8% de daño por cada punto de Resolución actual por encima de 50. (Máx.: +40%)"
+    }
+    // context: sbp_manamt_skill.getTooltip.ret.text
+    {
+        // text = "Current Bonus : " + q + "%"
+        mode = "pattern"
+        en = "Current Bonus : <q:int>%"
+        es = "Bonificación actual: <q>%"
     }
     // FILE: scripts\skills\actives\sbp_maso_skill.nut
     // context: sbp_maso_skill.create.m.Name
@@ -7658,6 +8290,11 @@ local pairs = [
     }
     // context: sbp_orc_skill.create.m.Description
     {
+        en = "When using an Orc's weapon or shield: +9 Fatigue Recovery per turn"
+        es = "Al usar un arma o escudo orco: +9 de recuperación de Fatiga por turno"
+    }
+    // context: sbp_orc_skill.create.m.Description
+    {
         en = "When using an Orc's weapon or shield: +8 Fatigue Recovery per turn"
         es = "Al usar un arma o escudo orco: +8 de recuperación de Fatiga por turno"
     }
@@ -7701,8 +8338,18 @@ local pairs = [
     }
     // context: sbp_prudence_skill.getTooltip.ret.push().text
     {
+        en = "[color=#135213]+12[/color] Melee Defense, [color=#135213]+12[/color] Ranged Defense"
+        es = "[color=#135213]+12[/color] de Defensa cuerpo a cuerpo, [color=#135213]+12[/color] de Defensa a distancia"
+    }
+    // context: sbp_prudence_skill.getTooltip.ret.push().text
+    {
         en = "[color=#135213]+12[/color] Melee Defense"
         es = "[color=#135213]+12[/color] de Defensa cuerpo a cuerpo"
+    }
+    // context: sbp_prudence_skill.getTooltip.ret.push().text
+    {
+        en = "When [color=#8f1e1e]Fleeing[/color] state: [color=#135213]75%[/color] chance become [color=#135213]Breaking[/color] state at start of turn"
+        es = "En estado [color=#8f1e1e]Huyendo[/color]: [color=#135213]75%[/color] de probabilidad de pasar al estado [color=#135213]Viniéndose abajo[/color] al empezar el turno"
     }
     // context: sbp_prudence_skill.getTooltip.ret.push().text
     {
@@ -7730,6 +8377,11 @@ local pairs = [
     {
         en = "103. Self Care (passive)"
         es = "103. Autocuidado (pasiva)"
+    }
+    // context: sbp_selfcare_skill.create.m.Description
+    {
+        en = "Fully restores own hitpoints and gear durability after winning a battle. Removes semi/temporary injuries. Has a 5% chance to remove permanent injuries and all other negative effects."
+        es = "Restaura por completo sus propios puntos de vida y la durabilidad de su equipo tras ganar una batalla. Elimina las lesiones temporales y semipermanentes. Tiene un 5% de probabilidad de eliminar las lesiones permanentes y todos los demás efectos negativos."
     }
     // context: sbp_selfcare_skill.create.m.Description
     {
@@ -7766,6 +8418,11 @@ local pairs = [
     }
     // context: sbp_spear_skill.create.m.Description
     {
+        en = "While Spear Wall or Riposte: +20% Melee Damage, +15 Melee Skill, +15 Melee Defense"
+        es = "Mientras tengas Muro de lanzas o Contraataque: +20% de daño cuerpo a cuerpo, +15 de Habilidad cuerpo a cuerpo, +15 de Defensa cuerpo a cuerpo"
+    }
+    // context: sbp_spear_skill.create.m.Description
+    {
         en = "+15 Melee Skill and Defense when the you have the 'Spear Wall' or 'Riposte' buff"
         es = "+15 de Habilidad cuerpo a cuerpo y Defensa mientras tengas el efecto «Muro de lanzas» o «Contraataque»"
     }
@@ -7774,6 +8431,11 @@ local pairs = [
     {
         en = "107. Veteran (passive)"
         es = "107. Veterano (pasiva)"
+    }
+    // context: sbp_veteran_skill.create.m.Description
+    {
+        en = "Melee and Ranged Skill increase by +1 for every 8 working days. (Max bonus 15)"
+        es = "La Habilidad cuerpo a cuerpo y a distancia aumentan +1 por cada 8 días de servicio. (Bonificación máx.: 15)"
     }
     // context: sbp_veteran_skill.create.m.Description
     {
@@ -7842,6 +8504,11 @@ local pairs = [
     }
     // context: sbq13p_rhythm_skill.create.m.Description
     {
+        en = "Deal +50% damage every 3rd turn."
+        es = "Infliges +50% de daño en cada turno múltiplo de 3."
+    }
+    // context: sbq13p_rhythm_skill.create.m.Description
+    {
         en = "Gain +35% damage every multiple of 3 turns."
         es = "Ganas +35% de daño en cada turno múltiplo de 3."
     }
@@ -7850,6 +8517,11 @@ local pairs = [
     {
         en = "121. Deadly Gambler (passive)"
         es = "121. Jugador letal (pasiva)"
+    }
+    // context: sbq14p_dgambler_skill.create.m.Description
+    {
+        en = "+25% Damage. -7 Melee and Ranged Skill."
+        es = "+25% de daño. -7 de Habilidad cuerpo a cuerpo y a distancia."
     }
     // context: sbq14p_dgambler_skill.create.m.Description
     {
@@ -7872,6 +8544,11 @@ local pairs = [
     {
         en = "123. Battle Sage (passive)"
         es = "123. Sabio de batalla (pasiva)"
+    }
+    // context: sbq16p_bsage_skill.create.m.Description
+    {
+        en = "For every point of current Resolve above 60, gain +0.5 Melee and Ranged Skill. (Max: 20)"
+        es = "Ganas +0,5 de Habilidad cuerpo a cuerpo y a distancia por cada punto de Resolución actual por encima de 60. (Máx.: 20)"
     }
     // context: sbq16p_bsage_skill.create.m.Description
     {
@@ -7909,24 +8586,17 @@ local pairs = [
     // context: sbq19_sumvenomorph_skill.create.m.Name
     {
         en = "126. Summon Venomorph"
-        es = "126. Invocar Venomorfo"
+        es = "126. Invocar venomorfo"
     }
     // context: sbq19_sumvenomorph_skill.create.m.Description
     {
         en = "Summon the ranged creature, Venomorph. Its attacks inflict Poisoned."
-        es = "Invoca una criatura a distancia, el Venomorfo. Sus ataques infligen Envenenado."
+        es = "Invoca una criatura a distancia, el venomorfo. Sus ataques infligen Envenenado."
     }
     // context: sbq19_sumvenomorph_skill.getTooltip.ret.text
     {
         en = "When caster level is 10 or higher: +10 Damage, Inflict bleed, Gains a bonus to Hit Chance based on the summoner's Ranged Skill."
         es = "Cuando el lanzador tiene nivel 10 o más: +10 de daño, inflige sangrado y obtiene una bonificación a la probabilidad de acertar según la Habilidad a distancia del invocador."
-    }
-    // context: sbq19_sumvenomorph_skill.onUse.entity.setName()
-    {
-        // entity.setName("Frenzied " + entity.getName());
-        mode = "pattern"
-        en = "Frenzied <name:str>"
-        es = "<name> frenético"
     }
     // FILE: scripts\skills\actives\sbq1_propaganda_skill.nut
     // context: sbq1_propaganda_skill.create.m.Name
@@ -7962,6 +8632,11 @@ local pairs = [
     }
     // context: sbq20p_darkaura_skill.create.m.Description
     {
+        en = "At the start of every 2rd turn, targets within 1 tile of you lose 35 HP. (This effect cannot reduce HP below 1)"
+        es = "Cada dos turnos, al inicio del turno, los objetivos a 1 casilla de ti pierden 35 PV. (Este efecto no puede reducir los PV por debajo de 1)"
+    }
+    // context: sbq20p_darkaura_skill.create.m.Description
+    {
         en = "At the start of every 2rd turn, targets within 1 tile of you lose 30 HP. (This effect cannot reduce HP below 1)"
         es = "Cada dos turnos, al inicio del turno, los objetivos a 1 casilla de ti pierden 30 PV. (Este efecto no puede reducir los PV por debajo de 1)"
     }
@@ -7992,6 +8667,18 @@ local pairs = [
     {
         en = "130. Rebuild"
         es = "130. Reconstrucción"
+    }
+    // context: sbq23_rebuild_skill.create.m.Description
+    {
+        en = "Restores your hitpoints, helmet and armor durability to 50% of their maximum. Gain confused for 3 turns."
+        es = "Restaura tus puntos de vida y la durabilidad del casco y la armadura al 50% de su máximo. Quedas confundido durante 3 turnos."
+    }
+    // context: sbq23_rebuild_skill.getTooltip.ret.push().text
+    {
+        // text = "When your reputation is Dreaded(0-9) or Saintly(90-100): Fully restores, Reduces confused duration. (Current reputation score: " + this.World.Assets.getMoralReputation() + ")"
+        mode = "pattern"
+        en = "When your reputation is Dreaded(0-9) or Saintly(90-100): Fully restores, Reduces confused duration. (Current reputation score: <score:val>)"
+        es = "Si tu reputación es «Temido» (0-9) o «Santo» (90-100): la restauración es completa y la confusión dura menos. (Puntuación de reputación actual: <score>)"
     }
     // context: sbq23_rebuild_skill.create.m.Description
     {
@@ -8074,6 +8761,11 @@ local pairs = [
     }
     // context: sbq28p_vitality_skill.create.m.Description
     {
+        en = "For every point of Ranged Defense, gain +0.5 Health and Max Fatigue. (Max: 25)"
+        es = "Ganas +0,5 a los Puntos de vida y a la Fatiga máxima por cada punto de Defensa a distancia. (Máx.: 25)"
+    }
+    // context: sbq28p_vitality_skill.create.m.Description
+    {
         en = "Gain bonuses to Health and Max Fatigue equal to 0.6 for every point of Ranged Defense. (Max : 60)"
         es = "Obtiene una bonificación a los Puntos de vida y a la Fatiga máxima igual a 0,6 por cada punto de Defensa a distancia. (Máx.: 60)"
     }
@@ -8082,6 +8774,11 @@ local pairs = [
     {
         en = "136. Marathoner (passive)"
         es = "136. Maratonista (pasiva)"
+    }
+    // context: sbq29p_marathoner_skill.create.m.Description
+    {
+        en = "For every point of Initiative above 110, gain +0.5 Health and Max Fatigue. (Max: 25)"
+        es = "Ganas +0,5 a los Puntos de vida y a la Fatiga máxima por cada punto de Iniciativa por encima de 110. (Máx.: 25)"
     }
     // context: sbq29p_marathoner_skill.create.m.Description
     {
@@ -8098,6 +8795,24 @@ local pairs = [
     {
         en = "Damage increased by +30%. Head attack probability is reduced to 0%."
         es = "El daño aumenta un 30%. La probabilidad de golpear la cabeza se reduce al 0%."
+    }
+    // FILE: scripts\skills\actives\sbq30_chainnet_skill.nut
+    // context: sbq30_chainnet_skill.create.m.Name
+    {
+        en = "137. Chain Net"
+        es = "137. Red en cadena"
+    }
+    // context: sbq30_chainnet_skill.create.m.Description
+    {
+        en = "Throw a net that chains between nearby enemies, entangling up to three targets.\n[color=#8f1e1e]Requirements:[/color] Throwing Net"
+        es = "Lanza una red que se encadena entre enemigos cercanos y atrapa hasta a tres objetivos.\n[color=#8f1e1e]Requisitos:[/color] Red arrojadiza"
+    }
+    // en = "Has a range of <v:int_tag> tiles"
+    // en base_es
+    // context: sbq30_chainnet_skill.getTooltip.ret.extend().text
+    {
+        en = "Throwing Mastery: +1 Range, -25% Fatigue cost"
+        es = "Dominio de Armas arrojadizas: +1 de alcance, -25% al coste de Fatiga"
     }
     // FILE: scripts\skills\actives\sbq3p_shieldf_skill.nut
     // context: sbq3p_shieldf_skill.create.m.Name
@@ -8128,6 +8843,8 @@ local pairs = [
     }
     // en = "Moves the user next to the target, ignoring Zone of Control"
     // en base_es
+    // en = "<actor:str_tag> lunges and is repelled"
+    // en base_es
     // context: sbq4_dragonkick_skill.onUpdate.m.Name
     {
         en = "111. 화룡각"
@@ -8138,8 +8855,6 @@ local pairs = [
         en = "111. 용아각"
         es = "111. Patada de diente de dragón"
     }
-    // en = "<actor:str_tag> lunges and is repelled"
-    // en base_es
     // FILE: scripts\skills\actives\sbq5_wrath_skill.nut
     // context: sbq5_wrath_skill.create.m.Name
     {
@@ -8153,6 +8868,11 @@ local pairs = [
     }
     // context: sbq5_wrath_skill.getTooltip.ret.push().text
     {
+        en = "10-50 health lost at the start of the next turn. This effect cannot cause death."
+        es = "Pierde entre 10 y 50 puntos de vida al comienzo del siguiente turno. Este efecto no puede causar la muerte."
+    }
+    // context: sbq5_wrath_skill.getTooltip.ret.push().text
+    {
         en = "Pain: Lose 10-50 health at the start of its next turn. This effect is classified as bleeding, but does not cause death."
         es = "Dolor: pierde entre 10 y 50 puntos de vida al comienzo de su siguiente turno. Este efecto cuenta como sangrado, pero no causa la muerte."
     }
@@ -8163,13 +8883,6 @@ local pairs = [
         en = "[color=<color:str>]This skill can only be used while engaged in melee.[/color]"
         es = "[color=<color>]Esta habilidad solo puede usarse estando trabado en cuerpo a cuerpo.[/color]"
     }
-    // context: sbq5_wrath_skill.onTurnStart.effect.m.Name
-    {
-        // effect.m.Name = "Pain (" + dmg + " Damage)";
-        mode = "pattern"
-        en = "Pain (<dmg:int> Damage)"
-        es = "Dolor (<dmg> de daño)"
-    }
     // context: sbq5_wrath_skill.onTurnStart.Tactical.EventLog.log()
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " successfully casts the spell and activates its effect.");
@@ -8177,11 +8890,23 @@ local pairs = [
         en = "<actor:str> successfully casts the spell and activates its effect."
         es = "<actor> lanza el hechizo con éxito y activa su efecto."
     }
+    // context: sbq5_wrath_skill.onTurnStart.effect.m.Name
+    {
+        // effect.m.Name = "Pain (" + dmg + " Damage)";
+        mode = "pattern"
+        en = "Pain (<dmg:int> Damage)"
+        es = "Dolor (<dmg> de daño)"
+    }
     // FILE: scripts\skills\actives\sbq6_bigfire_skill.nut
     // context: sbq6_bigfire_skill.create.m.Name
     {
         en = "113. Armageddon"
         es = "113. Armagedón"
+    }
+    // context: sbq6_bigfire_skill.create.m.Description
+    {
+        en = "Damages all, including self (65% chance to hit). After casting the skill, you will be unable to act for 2 turns. This skill can only be used while engaged in melee.\n[color=#8f1e1e]Requirements:[/color] 299 Crowns"
+        es = "Daña a todos, incluido tú mismo (65% de probabilidad de acertar). Tras lanzar la habilidad, no podrás actuar durante 2 turnos. Esta habilidad solo puede usarse estando trabado en cuerpo a cuerpo.\n[color=#8f1e1e]Requisitos:[/color] 299 coronas"
     }
     // context: sbq6_bigfire_skill.create.m.Description
     {
@@ -8231,6 +8956,11 @@ local pairs = [
     }
     // context: sbq8_uproot_skill.create.m.Description
     {
+        en = "Massive roots emerge from the ground, damaging only enemies in a straight line and inflicting the Staggered status."
+        es = "Enormes raíces emergen del suelo, dañando solo a los enemigos en línea recta e infligiendo el estado Tambaleante."
+    }
+    // context: sbq8_uproot_skill.create.m.Description
+    {
         en = "Massive roots emerge from the ground, damaging three targets in a straight line and inflicting the Staggered status."
         es = "Enormes raíces emergen del suelo, dañando a tres objetivos en línea recta e infligiendo el estado Tambaleante."
     }
@@ -8245,9 +8975,31 @@ local pairs = [
     // FILE: scripts\skills\actives\sbq9_domi_skill.nut
     // context: sbq9_domi_skill.create.m.Name
     {
+        en = "116. Battle Domination Aura"
+        es = "116. Aura de dominio de la batalla"
+    }
+    // context: sbq9_domi_skill.create.m.Name
+    {
         en = "116. Battle Domination"
         es = "116. Dominio de la batalla"
     }
+    // context: sbq9_domi_skill.create.m.Description
+    {
+        en = "While active, consumes 3 Fatigue at the start of a new round to grant a buff to all allies within 2 tiles for this round, increasing all their stats by +3."
+        es = "Mientras está activa, consume 3 de Fatiga al inicio de cada ronda para otorgar durante esa ronda una mejora a todos los aliados a 2 casillas o menos: +3 a todos sus atributos."
+    }
+    // context: sbq9_domi_skill.onUpdate.m.Name
+    {
+        en = "116. Battle Domination Aura (Deactivate)"
+        es = "116. Aura de dominio de la batalla (desactivar)"
+    }
+    // context: sbq9_domi_skill.onUpdate.m.Description
+    {
+        en = "Deactivate this skill."
+        es = "Desactiva esta habilidad."
+    }
+    // context: sbq9_domi_skill.onUse._user.removeSprite()
+    // en = "sbq8_domi"  // nombre de sprite
     // context: sbq9_domi_skill.create.m.Description
     {
         en = "Applies a negative effect to enemies with specific states on the battlefield, reducing damage dealt by 30% and increasing damage received by 30%."
@@ -8266,8 +9018,18 @@ local pairs = [
     }
     // context: xxitem_arcanespearaa_skill.create.m.Description
     {
+        en = "Fires multiple projectiles filled with arcane energy to attack enemies at a target location."
+        es = "Dispara varios proyectiles cargados de energía arcana para atacar a los enemigos de la zona objetivo."
+    }
+    // context: xxitem_arcanespearaa_skill.create.m.Description
+    {
         en = "Fires multiple projectiles filled with arcane energy to attack enemies at a target location. Projectiles can be blocked by obstacles."
         es = "Dispara varios proyectiles cargados de energía arcana para atacar a los enemigos de la zona objetivo. Los obstáculos pueden bloquear los proyectiles."
+    }
+    // context: xxitem_arcanespearaa_skill.getTooltip.ret.push().text
+    {
+        en = "-1% per tile of distance"
+        es = "-1% por casilla de distancia"
     }
     // context: xxitem_arcanespearaa_skill.getTooltip.ret.push().text
     {
@@ -8316,6 +9078,11 @@ local pairs = [
     {
         en = "Perform a death ritual that instantly kill the target."
         es = "Realiza un ritual de muerte que mata al objetivo al instante."
+    }
+    // context: xxitem_deadbookaa_skill.getTooltip.ret.push().text
+    {
+        en = "Instantly kill when used against a target with less than 120 health"
+        es = "Mata al instante si se usa contra un objetivo con menos de 120 puntos de vida"
     }
     // context: xxitem_deadbookaa_skill.getTooltip.ret.push().text
     {
@@ -8372,6 +9139,11 @@ local pairs = [
     }
     // context: xxitem_heavylanceaa_skill.getTooltip.ret.push().text
     {
+        en = "+50 Damage"
+        es = "+50 de daño"
+    }
+    // context: xxitem_heavylanceaa_skill.getTooltip.ret.push().text
+    {
         en = "+30 Damage, +5% Chance to Hit"
         es = "+30 de daño, +5% de probabilidad de acertar"
     }
@@ -8385,6 +9157,11 @@ local pairs = [
     {
         en = "Charges a target and deals damage. This skill is enhanced while mounted."
         es = "Carga contra un objetivo y le causa daño. Esta habilidad se potencia estando montado."
+    }
+    // context: xxitem_heavylancebb_skill.getTooltip.ret.push().text
+    {
+        en = "+100 Damage"
+        es = "+100 de daño"
     }
     // context: xxitem_heavylancebb_skill.getTooltip.ret.push().text
     {
@@ -8435,6 +9212,11 @@ local pairs = [
     // en base_es
     // en = "Prepare to immediately counter-attack any opponent that attempts to attack in melee and misses."
     // en base_es
+    // context: xxitem_katarbb_skill.getTooltip.ret.push().text
+    {
+        en = "+20% Damage on Riposte"
+        es = "+20% de daño en Contraataque"
+    }
     // context: xxitem_katarbb_skill.getTooltip.ret.push().text
     {
         en = "+30% Damage on Riposte"
@@ -8520,6 +9302,11 @@ local pairs = [
     }
     // context: xxitem_mstaffaa_skill.getTooltip.ret.push().text
     {
+        en = "+25% Additional hit chance, -70% damage if within 1 tile, Ignores obstacles and only attacks selected target"
+        es = "+25% de probabilidad adicional de acertar, -70% de daño si el objetivo está a 1 casilla, ignora los obstáculos y solo ataca al objetivo seleccionado"
+    }
+    // context: xxitem_mstaffaa_skill.getTooltip.ret.push().text
+    {
         en = "+25% Additional hit chance, -1% Hit chance per distance tile, Ignores obstacles and only attacks selected target."
         es = "+25% de probabilidad adicional de acertar, -1% de probabilidad de acertar por casilla de distancia, ignora los obstáculos y solo ataca al objetivo seleccionado."
     }
@@ -8539,13 +9326,30 @@ local pairs = [
     // FILE: scripts\skills\actives\xxitem_reputation_skill.nut
     // context: xxitem_reputation_skill.getDescription
     {
+        en = "When your reputation was Dreaded(0-9): All stats +15 in night battles"
+        es = "Si tu reputación es «Temido» (0-9): +15 a todos los atributos en batallas nocturnas"
+    }
+    // context: xxitem_reputation_skill.getDescription
+    {
         en = "When your reputation was 'Dreaded' : All stats +15 in night battles"
-        es = "Si tu reputación era «Temido»: todos los atributos +15 en batallas nocturnas"
+        es = "Si tu reputación es «Temido»: todos los atributos +15 en batallas nocturnas"
+    }
+    // context: xxitem_reputation_skill.getDescription
+    {
+        en = "When your reputation was Saintly(90-100): All stats +7 in day battles"
+        es = "Si tu reputación es «Santo» (90-100): +7 a todos los atributos en batallas diurnas"
     }
     // context: xxitem_reputation_skill.getDescription
     {
         en = "When your reputation was 'Saintly' : All stats +7 in day battles"
-        es = "Si tu reputación era «Santo»: todos los atributos +7 en batallas diurnas"
+        es = "Si tu reputación es «Santo»: todos los atributos +7 en batallas diurnas"
+    }
+    // context: xxitem_reputation_skill.getDescription
+    {
+        // return "When your reputation was Dreaded(0-9): All stats +15 in night battles\n\nWhen your reputation was Saintly(90-100): All stats +7 in day battles\n\nCurrent reputation score: " + this.World.Assets.getMoralReputation();
+        mode = "pattern"
+        en = "When your reputation was Dreaded(0-9): All stats +15 in night battles\n\nWhen your reputation was Saintly(90-100): All stats +7 in day battles\n\nCurrent reputation score: <score:val>"
+        es = "Si tu reputación es «Temido» (0-9): +15 a todos los atributos en batallas nocturnas\n\nSi tu reputación es «Santo» (90-100): +7 a todos los atributos en batallas diurnas\n\nPuntuación de reputación actual: <score>"
     }
     // FILE: scripts\skills\actives\xxitem_rifleaa_skill.nut
     // context: xxitem_rifleaa_skill.create.m.Name
@@ -8560,13 +9364,18 @@ local pairs = [
     }
     // context: xxitem_rifleaa_skill.getTooltip.ret.push().text
     {
-        en = "Has +10% chance to hit, and -2% per tile of distance.If the distance to the target is less than 3 tiles, the hit chance is greatly reduced."
-        es = "Tiene +10% de probabilidad de acertar, y -2% por casilla de distancia. Si la distancia al objetivo es menor de 3 casillas, la probabilidad de acertar se reduce mucho."
+        en = "+10% chance to hit, -2% per tile of distance, damage penalty within 2 tiles"
+        es = "+10% de probabilidad de acertar, -2% por casilla de distancia, penalización al daño a 2 casillas o menos"
     }
     // context: xxitem_rifleaa_skill.getTooltip.ret.push().text
     {
         en = "When hitting the head: 77 Piercing damage"
         es = "Al golpear la cabeza: 77 de daño perforante"
+    }
+    // context: xxitem_rifleaa_skill.getTooltip.ret.push().text
+    {
+        en = "Has +10% chance to hit, and -2% per tile of distance.If the distance to the target is less than 3 tiles, the hit chance is greatly reduced."
+        es = "Tiene +10% de probabilidad de acertar, y -2% por casilla de distancia. Si la distancia al objetivo es menor de 3 casillas, la probabilidad de acertar se reduce mucho."
     }
     // FILE: scripts\skills\actives\xxitem_ringbladeaa_skill.nut
     // context: xxitem_ringbladeaa_skill.create.m.Name
@@ -8594,6 +9403,11 @@ local pairs = [
     }
     // context: xxitem_ringbladebb_skill.getTooltip.ret.push().text
     {
+        en = "+5% chance to hit, -10% per tile of distance, -50% damage if within 1 tile"
+        es = "+5% de probabilidad de acertar, -10% por casilla de distancia, -50% de daño si el objetivo está a 1 casilla"
+    }
+    // context: xxitem_ringbladebb_skill.getTooltip.ret.push().text
+    {
         en = "Has +5% chance to hit, and -10% per tile of distance"
         es = "Tiene +5% de probabilidad de acertar, y -10% por casilla de distancia"
     }
@@ -8615,10 +9429,8 @@ local pairs = [
     }
     // context: xxitem_shurikenaa_skill.getTooltip.ret.push().text
     {
-        // text = "Has " + (20 + this.m.AdditionalAccuracy) + "% chance to hit, and " + (-10 + this.m.AdditionalHitChance) + "% per tile of distance"
-        mode = "pattern"
-        en = "Has <hit:int>% chance to hit, and <dist:int>% per tile of distance"
-        es = "Tiene <hit>% de probabilidad de acertar, y <dist>% por casilla de distancia"
+        en = "+20% chance to hit, -10% per tile of distance, -70% damage if within 1 tile"
+        es = "+20% de probabilidad de acertar, -10% por casilla de distancia, -70% de daño si el objetivo está a 1 casilla"
     }
     // context: xxitem_shurikenaa_skill.getTooltip.ret.push().text
     {
@@ -8634,11 +9446,23 @@ local pairs = [
         en = "[color=<color:str>]No shuriken left[/color]"
         es = "[color=<color>]No quedan shuriken[/color]"
     }
+    // context: xxitem_shurikenaa_skill.getTooltip.ret.push().text
+    {
+        // text = "Has " + (20 + this.m.AdditionalAccuracy) + "% chance to hit, and " + (-10 + this.m.AdditionalHitChance) + "% per tile of distance"
+        mode = "pattern"
+        en = "Has <hit:int>% chance to hit, and <dist:int>% per tile of distance"
+        es = "Tiene <hit>% de probabilidad de acertar, y <dist>% por casilla de distancia"
+    }
     // FILE: scripts\skills\actives\xxitem_torch_skill.nut
     // context: xxitem_torch_skill.create.m.Name
     {
         en = "Throw Torch"
         es = "Arrojar antorcha"
+    }
+    // context: xxitem_torch_skill.create.m.Description
+    {
+        en = "Throws a torch at the target location. Has a 75% chance to set the area ablaze. Anyone ending their turn inside the burning area will catch fire and take damage - friend and foe alike."
+        es = "Lanza una antorcha a la zona objetivo. Tiene un 75% de probabilidad de incendiar la zona. Cualquiera que termine su turno dentro de la zona en llamas prenderá fuego y recibirá daño, sea amigo o enemigo."
     }
     // context: xxitem_torch_skill.create.m.Description
     {
@@ -8692,7 +9516,7 @@ local pairs = [
         // local s1 = "+" + ax.getAsInt("qzst") + " Stamina (Fatigue)\n";
         mode = "pattern"
         en = "+<n:int> Stamina (Fatigue)\n"
-        es = "+<n> de Aguante (Fatiga)\n"
+        es = "+<n> de Fatiga máxima\n"
     }
     // context: xxzzchaospotion_skill.getTooltip.s2
     {
@@ -9062,6 +9886,29 @@ local pairs = [
         en = "This character is immune to any kind of poison and bleeding for another [color=<color:str>]<turns:int>[/color] turn(s)."
         es = "Este personaje es inmune a cualquier tipo de veneno y sangrado durante [color=<color>]<turns>[/color] turnos más."
     }
+    // FILE: scripts\skills\effects\ai_confuse_effect.nut
+    // context: ai_confuse_effect.create.m.Name
+    {
+        en = "Confused"
+        es = "Confundido"
+    }
+    // context: ai_confuse_effect.getDescription
+    {
+        // return "This character is confused. Lasts for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+        mode = "pattern"
+        en = "This character is confused. Lasts for [color=<color:str>]<turns:int>[/color] turn(s)."
+        es = "Este personaje está confundido. Dura [color=<color>]<turns>[/color] turno(s)."
+    }
+    // en = "<v:val_tag> Melee Skill"
+    // en base_es
+    // en = "<v:val_tag> Ranged Skill"
+    // en base_es
+    // en = "<v:val_tag> Melee Defense"
+    // en base_es
+    // en = "<v:val_tag> Ranged Defense"
+    // en base_es
+    // en = "<v:int_tag> Fatigue Recovery per turn"
+    // en base_es
     // FILE: scripts\skills\effects\ai_ddebuff_effect.nut
     // context: ai_ddebuff_effect.create.m.Name
     {
@@ -9145,16 +9992,30 @@ local pairs = [
     }
     // context: ai_ogre_effect.getDescription
     {
+        en = "At 5 or more stacks, deals 7 damage per stack at turn end. Removed if The Ogre is not within 4 tiles."
+        es = "Con 5 o más acumulaciones, inflige 7 de daño por acumulación al final del turno. Desaparece si no hay ningún Ogro a 4 casillas o menos."
+    }
+    // context: ai_ogre_effect.getDescription
+    {
         // return "This character loses [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints at the end of each turn. This effect will disappear at the end of the turn if there are no Ogre within 3 tiles nearby.";
         mode = "pattern"
         en = "This character loses [color=<color:str>]<dmg:int>[/color] hitpoints at the end of each turn. This effect will disappear at the end of the turn if there are no Ogre within 3 tiles nearby."
         es = "Este personaje pierde [color=<color>]<dmg>[/color] puntos de vida al final de cada turno. Este efecto desaparecerá al final del turno si no hay ningún Ogro a 3 casillas o menos."
     }
     // FILE: scripts\skills\effects\ai_pain_effect.nut
+    // context: ai_pain_effect.setDamage.m.Name
+    // en = "<this.m.Name> (<_d> Damage)"  // mismo patrón que otro par: Pain (<dmg:int> Damage)
     // context: ai_pain_effect.create.m.Name
     {
         en = "Pain"
         es = "Dolor"
+    }
+    // context: ai_pain_effect.getDescription
+    {
+        // return "This character will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints at the start of next turn. (non-lethal, counts as bleeding)";
+        mode = "pattern"
+        en = "This character will lose [color=<color:str>]<dmg:int>[/color] hitpoints at the start of next turn. (non-lethal, counts as bleeding)"
+        es = "Este personaje perderá [color=<color>]<dmg>[/color] puntos de vida al inicio del próximo turno. (no letal, cuenta como sangrado)"
     }
     // context: ai_pain_effect.getDescription
     {
@@ -9344,23 +10205,16 @@ local pairs = [
         en = "-50% to all stats. This effect lasts until the end of the battle."
         es = "-50% a todos los atributos. Este efecto dura hasta el final de la batalla."
     }
-    // FILE: scripts\skills\effects\sb_frostblast_effect.nut
-    // context: sb_frostblast_effect.create.m.Name
-    {
-        en = "Chilled (Frost Blast)"
-        es = "Enfriado (Ráfaga de escarcha)"
-    }
-    // en = "This character has been chilled to the bone by cold. With their limbs frozen stiff, it takes a great deal of effort to move in a coordinated fashion. The effect will slowly wear off over <turnsleft:val_tag> more turn(s)."
-    // en base_es
-    // en = "<turnsleft:val_tag> Action Points"
-    // en base_es
-    // en = "<v:int_tag> Initiative"
-    // en base_es
     // FILE: scripts\skills\effects\sb_great_effect.nut
     // context: sb_great_effect.create.m.Name
     {
         en = "Great Awakening"
         es = "Gran despertar"
+    }
+    // context: sb_great_effect.create.m.Description
+    {
+        en = "Skill AP cost reduced by half. Once the effect ends, you are confused for 1 turns. (-30% to Skills, Defense, and Initiative)"
+        es = "El coste en Puntos de acción de las habilidades se reduce a la mitad. Cuando termina el efecto, quedas confundido durante 1 turno. (-30% de Habilidad, Defensa e Iniciativa)"
     }
     // context: sb_great_effect.create.m.Description
     {
@@ -9414,6 +10268,11 @@ local pairs = [
     // en base_es
     // context: sb_snake_target_effect.create.m.Description
     {
+        en = "This character is entangled. Each turn, loss of 10-15 hitpoints. (This damage permanently cripples enemies instead of killing them)"
+        es = "Este personaje está atrapado. Cada turno pierde 10-15 puntos de vida. (Este daño lisia permanentemente a los enemigos en vez de matarlos)"
+    }
+    // context: sb_snake_target_effect.create.m.Description
+    {
         // this.m.Description = "This character is entangled. Each turn, loss of [color=" + this.Const.UI.Color.NegativeValue + "]10 ~ 15[/color] hitpoints. (This damage permanently cripples enemies instead of killing them)";
         mode = "pattern"
         en = "This character is entangled. Each turn, loss of [color=<color:str>]10 ~ 15[/color] hitpoints. (This damage permanently cripples enemies instead of killing them)"
@@ -9428,6 +10287,13 @@ local pairs = [
     }
     // context: sb_snake_target_effect.getTooltip.text
     {
+        // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-50%[/color] Chance to Hit."
+        mode = "pattern"
+        en = "[color=<color:str>]-50%[/color] Chance to Hit."
+        es = "[color=<color>]-50%[/color] de probabilidad de acertar."
+    }
+    // context: sb_snake_target_effect.getTooltip.text
+    {
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]When attacking an enemy, hit chance decreases by -70%[/color]"
         mode = "pattern"
         en = "[color=<color:str>]When attacking an enemy, hit chance decreases by -70%[/color]"
@@ -9438,19 +10304,6 @@ local pairs = [
     {
         en = "Unleash the Rage"
         es = "Desatar la furia"
-    }
-    // FILE: scripts\skills\effects\sbq23_rebuild_effect.nut
-    // context: sbq23_rebuild_effect.create.m.Name
-    {
-        en = "Rebuilding"
-        es = "Reconstrucción"
-    }
-    // context: sbq23_rebuild_effect.getDescription
-    {
-        // return "This character is heavily weakened in melee and ranged defense. Cannot act for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
-        mode = "pattern"
-        en = "This character is heavily weakened in melee and ranged defense. Cannot act for [color=<color:str>]<turns:int>[/color] turn(s)."
-        es = "Este personaje tiene muy debilitadas la Defensa cuerpo a cuerpo y a distancia. No puede actuar durante [color=<color>]<turns>[/color] turnos."
     }
     // FILE: scripts\skills\effects\sbq25_battlescar_effect.nut
     // context: sbq25_battlescar_effect.create.m.Name
@@ -9464,9 +10317,19 @@ local pairs = [
         es = "Gana una bonificación de +8% de daño por cada lesión temporal y de +25% de daño por cada lesión permanente hasta el final de este combate."
     }
     // FILE: scripts\skills\effects\sbq27_psteed_effect.nut
-    // context: sbq27_psteed_effect.onRemoved.actor.hasSprite()
+    // context: sbq27_psteed_effect.onRemoved.actor.removeSprite()
     // en = "psteed"  // nombre de sprite, nunca se muestra
     // FILE: scripts\skills\effects\sbq8_domi_effect.nut
+    // context: sbq8_domi_effect.create.m.Name
+    {
+        en = "Battle Domination Aura"
+        es = "Aura de dominio de la batalla"
+    }
+    // context: sbq8_domi_effect.create.m.Description
+    {
+        en = "+3 All Stats. (lasts this round)"
+        es = "+3 a todos los atributos. (dura esta ronda)"
+    }
     // context: sbq8_domi_effect.create.m.Name
     {
         en = "Entrapped"
@@ -9539,6 +10402,151 @@ local pairs = [
     {
         en = "Weapon, One-Handed"
         es = "Arma, Una mano"
+    }
+    // FILE: scripts\!mods_preload\mod_fantasy_skill_guide.nut
+    // context: ::mods_registerMod()
+    {
+        en = "Fantasy Skillbook"
+        es = "Libro de habilidades de fantasía"
+    }
+    // FILE: scripts\mods\skillbook_config.nut
+    // context: ::SkillbookConfig.Title
+    {
+        en = "Fantasy Skillbook List"
+        es = "Lista del libro de habilidades de fantasía"
+    }
+    // context: ::SkillbookConfig.SearchPlaceholder
+    {
+        en = "Search skills"
+        es = "Buscar habilidades"
+    }
+    // context: ::SkillbookConfig.SearchPlaceholderOwned
+    {
+        en = "Search skills or mercenaries"
+        es = "Buscar habilidades o mercenarios"
+    }
+    // context: ::SkillbookConfig.FooterLoading
+    {
+        en = "Loading skills..."
+        es = "Cargando habilidades..."
+    }
+    // context: ::SkillbookConfig.FooterReady
+    {
+        en = "Skills: {count}  |  Effects collected: {ok}  |  Failed: {fail}"
+        es = "Habilidades: {count}  |  Efectos recopilados: {ok}  |  Fallidos: {fail}"
+    }
+    // context: ::SkillbookConfig.FooterOwned
+    {
+        en = "Owned skills: {count}  |  Unique IDs: {owned}"
+        es = "Habilidades aprendidas: {count}  |  ID únicos: {owned}"
+    }
+    // context: ::SkillbookConfig.NoResults
+    {
+        en = "No matching skills."
+        es = "No hay habilidades que coincidan."
+    }
+    // context: ::SkillbookConfig.BtnAllSkills
+    {
+        en = "Skill List"
+        es = "Lista de habilidades"
+    }
+    // context: ::SkillbookConfig.BtnOwnedSkills
+    {
+        en = "Owned Skills"
+        es = "Habilidades aprendidas"
+    }
+    // context: ::SkillbookConfig.OwnedByHeading
+    {
+        en = "Owned by"
+        es = "Aprendida por"
+    }
+    // context: ::SkillbookConfig.DescHeading
+    {
+        en = "Description"
+        es = "Descripción"
+    }
+    // context: ::SkillbookConfig.CostHeading
+    {
+        en = "Basic Info"
+        es = "Información básica"
+    }
+    // context: ::SkillbookConfig.EffectsHeading
+    {
+        en = "Additional Info"
+        es = "Información adicional"
+    }
+    // context: ::SkillbookConfig.LabelAP
+    {
+        en = "AP"
+        es = "PA"
+    }
+    // en = "Fatigue"
+    // en base_es
+    // context: ::SkillbookConfig.LabelRange
+    {
+        en = "Range"
+        es = "Alcance"
+    }
+    // FILE: scripts\mods\skillbook_connection.nut
+    // context: ::SkillbookGuide.collectOwnedSkillIDs.candidateIDs.push()
+    // en = "actives.<shortName>"  // identificador de habilidad
+    // context: ::SkillbookGuide.toggle.m.JSHandle.asyncCall()
+    // en = "toggle"  // nombre de función del JS
+    // FILE: scripts\entity\tactical\enemies\xxmob_necromancer.nut
+    // context: xxmob_necromancer.onTurnEnd.spawn.m.Name (a mano: FallenHeroTitles[5] del base; el nombre es Wiederganger, que el base deja igual, así que sin :t)
+    {
+        // spawn.m.Name = spawn.m.Name + " " + this.Const.Strings.FallenHeroTitles[5];
+        mode = "pattern"
+        en = "<name:str> the Undying"
+        es = "<name> el Que no Muere"
+    }
+    // context: el invocado es siempre zombie_yeoman (Wiederganger); el base tiene la regla "Wiederganger <name:str>", que se prueba antes y deja el título en inglés, así que va también el literal
+    {
+        en = "Wiederganger the Undying"
+        es = "Wiederganger el Que no Muere"
+    }
+    // FILE: scripts\items\weapons\named\xx_mob_ringblade_a.nut
+    // context: xx_mob_ringblade_a.create.m.Name
+    {
+        en = "X Ring Blade A"
+        es = "X Hoja anular A"
+    }
+    // FILE: scripts\items\weapons\named\xx_mob_ringblade_b.nut
+    // context: xx_mob_ringblade_b.create.m.Name
+    {
+        en = "X Ring Blade B"
+        es = "X Hoja anular B"
+    }
+    // FILE: scripts\skills\actives\ai_damaged_move.nut
+    // context: ai_damaged_move.create.m.Name
+    {
+        en = "Runaway Steed"
+        es = "Montura desbocada"
+    }
+    // FILE: scripts\skills\actives\ai_punch_subzero.nut
+    // context: ai_punch_subzero.create.m.Name
+    {
+        en = "Frost Blast"
+        es = "Ráfaga de escarcha"
+    }
+    // FILE: scripts\skills\effects\sb_frostblast_effect.nut
+    // context: sb_frostblast_effect.create.m.Name
+    {
+        en = "Chilled (Frost Blast)"
+        es = "Enfriado (Ráfaga de escarcha)"
+    }
+    // FILE: scripts\skills\effects\sbq23_rebuild_effect.nut
+    // context: sbq23_rebuild_effect.create.m.Name
+    {
+        en = "Rebuilding"
+        es = "Reconstrucción"
+    }
+    // context: sbq23_rebuild_effect.getDescription
+    {
+        // return "This character is heavily weakened in melee and ranged defense. Cannot act for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] turn(s).";
+        mode = "pattern"
+        en = "This character is heavily weakened in melee and ranged defense. Cannot act for [color=<color:str>]<turns:int>[/color] turn(s)."
+        es = "Este personaje tiene muy debilitadas la Defensa cuerpo a cuerpo y a distancia. No puede actuar durante [color=<color>]<turns>[/color] turnos."
     }
 ]
 ::Rosetta.add(rosetta, pairs);

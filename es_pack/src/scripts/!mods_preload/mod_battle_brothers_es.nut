@@ -197,6 +197,7 @@ mod.queue(">mod_stronghold", ">mod_rosetta", function () {
     // Los textos de la pantalla de la base escritos en su JS. Va tarde para
     // retocar la pantalla, que Stronghold crea al cargar el suyo.
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/stronghold_es.js");
+    ::include("mod_battle_brothers_es/claves");
     ::include("mod_battle_brothers_es/mod_stronghold_es");
     ::BattleBrothersEs.ordenaReglas();
 });
@@ -209,12 +210,17 @@ mod.queue(">mod_stronghold", ">mod_rosetta", ">mod_msu", function () {
 
 // Fantasy Brothers se registra con el mod_hooks antiguo, que Modern Hooks
 // emula, y se encola tras Legends: esta cola va después de él (y de Legends,
-// si está). fantasybro.nut envuelve ::buildTextFromTemplate encadenado.
-mod.queue(">mod_fantasybro", ">mod_rosetta", function () {
+// si está). fantasybro.nut envuelve ::buildTextFromTemplate encadenado. La guía
+// de habilidades es un mod aparte con su ventana: su enganche va detrás de ella.
+mod.queue(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", function () {
     if (!::Hooks.hasMod("mod_fantasybro")) return;
+    ::include("mod_battle_brothers_es/claves");
     ::include("mod_battle_brothers_es/mod_fantasybro_es");
     ::BattleBrothersEs.ordenaReglas();
     ::include("mod_battle_brothers_es/fantasybro");
+    if (!::Hooks.hasMod("mod_fantasy_skill_guide")) return;
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/fantasybro_guia_es.js");
+    ::include("mod_battle_brothers_es/fantasybro_guia");
 });
 
 // Sellswords Updated es un submod de Legends: su corpus y su enganche van tras
@@ -222,6 +228,7 @@ mod.queue(">mod_fantasybro", ">mod_rosetta", function () {
 // ajustes de lista los traduce la capa JS de Legends (legends_es.js).
 mod.queue(">mod_sellswords", ">mod_legends", ">mod_rosetta", function () {
     if (!::Hooks.hasMod("mod_sellswords") || !::Hooks.hasMod("mod_legends")) return;
+    ::include("mod_battle_brothers_es/claves");
     ::include("mod_battle_brothers_es/mod_sellswords_es");
     ::BattleBrothersEs.ordenaReglas();
     ::include("mod_battle_brothers_es/sellswords");
