@@ -16,7 +16,7 @@ local def = {
     GameVersion = "1.5.2.3"
     Cobertura = "100 %"
     // Lo mismo para la traducción de Legends, que viaja en el pack.
-    LegendsVersion = "20.0.9"
+    LegendsVersion = "20.0.10"
     CoberturaLegends = "99 %"
     // Y la de Stronghold.
     StrongholdVersion = "2.18.1"
@@ -24,6 +24,9 @@ local def = {
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
+
+// Estilos de pantallas del juego base donde el castellano no cabe.
+::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/anchos_es.js");
 
 // Registrarse en MSU avisa al jugador cuando sale una release en GitHub, y la
 // página de información pone el pack en la pantalla de mods de MSU, que es

@@ -62,6 +62,8 @@ const $ = function (_x)
 };
 $.fn = J.prototype;
 $.extend = Object.assign;
+$.isArray = Array.isArray;
+$.proxy = (_f, _this) => function () { return _f.apply(_this, arguments); };
 $.each = function (_obj, _f)
 {
 	if (Array.isArray(_obj)) _obj.forEach((v, i) => _f(i, v));
@@ -79,8 +81,17 @@ J.prototype.text = function (_v)
 	if (_v === undefined) return primero(this) ? sinEtiquetas(primero(this).interior) : '';
 	return this.html(String(_v));
 };
-J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...$(_x).nodos); return this; };
-J.prototype.prepend = function (_x) { if (primero(this)) primero(this).hijos.unshift(...$(_x).nodos); return this; };
+const adopta = (_padre, _nodos) => { _nodos.forEach((n) => { n.padre = _padre; }); return _nodos; };
+J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...adopta(primero(this), $(_x).nodos)); return this; };
+J.prototype.prepend = function (_x) { if (primero(this)) primero(this).hijos.unshift(...adopta(primero(this), $(_x).nodos)); return this; };
+J.prototype.parent = function () { return new J(primero(this) && primero(this).padre ? [primero(this).padre] : []); };
+// closest solo con «.clase», que es lo que usan los .js del pack.
+J.prototype.closest = function (_s)
+{
+	let n = primero(this);
+	while (n && !n.clases.has(_s.slice(1))) n = n.padre;
+	return new J(n ? [n] : []);
+};
 J.prototype.appendTo = function (_x) { $(_x).append(this); return this; };
 J.prototype.find = function (_s) { return new J(busca(this.nodos, _s)); };
 J.prototype.children = function () { return new J(primero(this) ? primero(this).hijos.slice() : []); };
@@ -101,6 +112,12 @@ J.prototype.data = function (_k, _v)
 {
 	if (_v === undefined) return primero(this) ? primero(this).datos[_k] : undefined;
 	this.nodos.forEach((n) => { n.datos[_k] = _v; });
+	return this;
+};
+J.prototype.attr = function (_k, _v)
+{
+	if (_v === undefined) return primero(this) ? (primero(this).atributos || {})[_k] : undefined;
+	this.nodos.forEach((n) => { (n.atributos = n.atributos || {})[_k] = _v; });
 	return this;
 };
 J.prototype.hide = function () { return this.addClass('display-none'); };
@@ -141,6 +158,7 @@ const creaBoton = function (_texto, _callback, _clases)
 J.prototype.createTextButton = creaBoton;
 J.prototype.createTabTextButton = creaBoton;
 J.prototype.createImageButton = function (_imagen, _callback) { return creaBoton.call(this, '', _callback); };
+J.prototype.changeButtonImage = function () { return this; };
 J.prototype.findButtonText = function () { return this.find('.label'); };
 J.prototype.changeButtonText = function (_t) { this.findButtonText().html(_t); return this; };
 J.prototype.createList = function (_n, _clases)

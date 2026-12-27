@@ -213,6 +213,8 @@
 		'Map Seed': 'Semilla de mapa',
 		'Next': 'Siguiente',
 		'Previous': 'Volver',
+		'Back': 'Volver',
+		'Choose Banner': 'Elegir estandarte',
 		'Cancel': 'Cancelar',
 		'Start': 'Empezar'
 	};
@@ -239,16 +241,25 @@
 	// se dibujan al llegar los orígenes, después de createDIV. Las de los
 	// submods traen su propio texto y no se tocan.
 	var gruposOrigen = { 'Solo Avatar': 'Con avatar', 'Special': 'Especiales', 'Custom': 'A medida', 'Random': 'Aleatorios' };
+	var traduceCabecera = function (_cabecera)
+	{
+		if (!_cabecera.hasClass('title')) return;
+		var html = _cabecera.html();
+		if (/^Difficulty: /.test(html)) _cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
+		else if (propio(gruposOrigen, html)) _cabecera.html(gruposOrigen[html]);
+	};
 	if (typeof NewCampaignMenuModule !== 'undefined')
 		envuelve(NewCampaignMenuModule.prototype, 'addScenarioHeader', function (_grupo, _fila)
 		{
-			var cabecera = _fila.children().last();
-			if (!cabecera.hasClass('title')) return;
-			var html = cabecera.html();
-			if (/^Difficulty: /.test(html)) cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
-			else if (propio(gruposOrigen, html)) cabecera.html(gruposOrigen[html]);
+			traduceCabecera(_fila.children().last());
 		});
 	try { traduceCampania(Screens.MainMenuScreen.mNewCampaignModule); } catch (e) {}
+	// El menú principal recibe los orígenes al conectarse, antes de que el juego
+	// cargue este fichero: las cabeceras ya están pintadas y se repasan aquí.
+	try
+	{
+		Screens.MainMenuScreen.mNewCampaignModule.mScenariosRow.children().each(function () { traduceCabecera($(this)); });
+	} catch (e) {}
 
 	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
 	// valor tal cual, que es inglés y es también lo que Legends compara (por
@@ -387,7 +398,7 @@
 		'Effects': 'Efectos',
 		'Requirements': 'Requisitos',
 		'Costs': 'Coste',
-		'Up Front': 'Inicial',
+		'Up Front': 'Total',
 		'Daily': 'Diario',
 		'Variant:': 'Variante:',
 		'New Savegame': 'Nuevo guardado',
@@ -434,6 +445,9 @@
 	{
 		if (!_m || !_m.mContainer || _m.mContainer.data('es_legends')) return;
 		_m.mContainer.data('es_legends', true);
+		// «Up Front» es «Total» donde se paga una vez; al contratar en la ciudad
+		// viene después el pago diario, y ahí es «Inicial».
+		if (_m.mContainer.find('.is-daily-costs').length > 0) retoca(_m.mContainer, '.costs-label', { 'Up Front': 'Inicial' });
 		retoca(_m.mContainer, '*', interfaz);
 	};
 
@@ -649,6 +663,30 @@
 		'Intensive: Off': 'Intensivos: no',
 		'Purchase': 'Comprar'
 	};
+	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
+	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
+	// Los dos miden unos 17.5rem, pero el marco dibujado en su imagen deja 15.5
+	// por dentro, y no hay sitio para ensancharlos: el texto se queda en 15.
+	// Se baja la letra lo justo, con el ancho del texto calculado por tipos de letra (FreeUniversal, medido con la tipografía del
+	// juego: se desvía menos de un 3 %).
+	var anchoEm = function (_texto)
+	{
+		var total = 0;
+		for (var i = 0; i < _texto.length; ++i)
+		{
+			var c = _texto.charAt(i);
+			total += "iíltfrjI/ .,'()".indexOf(c) >= 0 ? 0.31 : 'mMwW'.indexOf(c) >= 0 ? 0.87
+				: c !== c.toLowerCase() ? 0.67 : 0.56;
+		}
+		return total;
+	};
+	var ajustaLetra = function (_boton, _texto)
+	{
+		if (typeof _texto !== 'string' || _texto === '') return;
+		var letra = Math.min(1.8, Math.floor(1500 / anchoEm(_texto)) / 100);
+		_boton.findButtonText().css('font-size', letra < 1.8 ? letra + 'rem' : '');
+	};
+
 	['createTextButton', 'createTabTextButton', 'changeButtonText', 'createPopupDialog'].forEach(function (_nombre)
 	{
 		var original = $.fn[_nombre];
@@ -657,9 +695,33 @@
 		{
 			var args = Array.prototype.slice.call(arguments);
 			args[0] = tr(fijos, _texto);
-			return original.apply(this, args);
+			var ret = original.apply(this, args);
+			try
+			{
+				if (_nombre === 'changeButtonText' && this.parent().hasClass('l-tent-button-175-43')) ajustaLetra(this, args[0]);
+				else if (_nombre === 'createTabTextButton' && this.closest('.msu-settings-screen').length > 0) ajustaLetra(ret, args[0]);
+			}
+			catch (e) {}
+			return ret;
 		};
 	});
+
+	// Velocidades del campamento en la ficha (Legends 20): cada tienda tiene
+	// unos 8rem para el nombre, en una sola línea, y «Encantamiento» mide 9.7.
+	// Se estrecha el icono, se baja la letra a 1.2rem y los nombres de varias
+	// palabras largas parten en dos líneas.
+	if (typeof CharacterScreenProfessionModule !== 'undefined')
+		envuelve(CharacterScreenProfessionModule.prototype, 'updateCampPanel', function ()
+		{
+			this.mCampPanel.find('.station').each(function ()
+			{
+				var celda = $(this), nombre = celda.find('.name'), dos = nombre.text().length > 14;
+				celda.find('img').css({ 'left': '0.2rem', 'width': '2.6rem', 'height': '2.6rem' });
+				nombre.css({ 'left': '3.1rem', 'font-size': '1.2rem' });
+				if (dos) nombre.css({ 'top': '0.2rem', 'height': '2.6rem', 'line-height': '1.3rem', 'white-space': 'normal' });
+				celda.find('.speed').css(dos ? { 'left': '3.1rem', 'top': '2.7rem' } : { 'left': '3.1rem' });
+			});
+		});
 
 	// Pestañas del panel derecho de la ficha (Legends 20 trae su copia del
 	// módulo). updateButtonsByBrother y updateButtonsByInventoryMode reescriben
@@ -737,7 +799,7 @@
 		{
 			var e = _ret.find('.header-text');
 			e.html(e.html().replace(/^By continuing you would delete the last (\d+) items in your stash\.$/,
-				'Si continúas, se borrarán los últimos $1 objetos de tu inventario.'));
+				'Si continúas, se borrarán los últimos $1 objetos de tu alijo.'));
 		});
 
 	// Contratar seguidor (séquito): las cajas de descripción y de efectos miden
@@ -766,12 +828,27 @@
 	// se hace explícito: en HTML el \n es un espacio.
 	// El día de la barra del mapa. Legends 20 trae su propia copia del módulo, que
 	// gana a la del pack, y onTimeInformation escribe «Day n» en cada cambio de
-	// hora.
-	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
-		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'onTimeInformation', function ()
+	// hora. Envolver onTimeInformation no sirve: el constructor del módulo la
+	// registra con jQuery.proxy, y screens.js construye las pantallas antes de que
+	// el juego cargue este fichero, así que la hora sigue llegando a la función
+	// original. Lo que se cambia es el elemento donde escribe, al dibujarse (la
+	// pantalla del mapa se dibuja al entrar en partida, después de esta carga).
+	var traduceDia = function (_m)
+	{
+		var texto = _m && _m.mDayTimeText;
+		if (!texto || texto.es_legends) return;
+		texto.es_legends = true;
+		texto.html = function (_html)
 		{
-			this.mDayTimeText.html(this.mDayTimeText.html().replace(/^Day /, 'Día '));
-		});
+			if (arguments.length === 0) return $.fn.html.call(this);
+			return $.fn.html.call(this, typeof _html === 'string' ? _html.replace(/^Day /, 'Día ') : _html);
+		};
+		var puesto = texto.html();
+		if (puesto) texto.html(puesto);
+	};
+	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
+		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'createDIV', function () { traduceDia(this); });
+	try { traduceDia(Screens.WorldScreen.mTopbarDayTimeModule); } catch (e) {}
 
 	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'showMessage', function ()

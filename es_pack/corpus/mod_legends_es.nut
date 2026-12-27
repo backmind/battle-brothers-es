@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_legends", version = "20.0.9"}
+    mod = {id = "mod_legends", version = "20.0.10"}
     author = "..."
     lang = "es"
 }
@@ -21657,6 +21657,10 @@ local pairs = [
     // en = "<ret[>MinR<]>"  // clave interna de tabla de coordenadas (radio mínimo), no se muestra
     // context: ::Const.LegendMod.Hex.getCoordsWithinRadius
     // en = "<ret[>MaxR<]>"  // clave interna de tabla de coordenadas (radio máximo), no se muestra
+    // en = "MinR"
+    // clave de tabla
+    // en = "MaxR"
+    // clave de tabla
     // FILE: mod_legends\config\z_legends_language.nut
     // context: ::Const.LegendMod.Pronouns
     // en = "They"  // nombre del token %They%: traducirlo rompe la sustitución
@@ -25058,6 +25062,11 @@ local pairs = [
     // en = "after"  // nombre del parámetro que ::Legends.tooltip sustituye en %after%; no se muestra
     // context: ::Legends.Items.Effects.applyCompareHints._tooltipList.push().param
     // en = "before"  // nombre del parámetro que ::Legends.tooltip sustituye en %before%; no se muestra
+    // context: ::Legends.Items.Effects.ItemEffectDefs.Threat.getTooltipData.Text
+    {
+        en = "%modifier% Resolve of any opponent engaged in melee"
+        es = "%modifier% a la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo"
+    }
     // FILE: mod_legends\helper\inventory\items_named.nut
     // en = "weapon"
     // context: ::Legends.Items.Named.HighlightNamedRoll.ConditionMax.isRightTooltip.Text
@@ -38795,6 +38804,17 @@ local pairs = [
     {
         en = "\nBy watching your opponent's aim, you have more time to react.\n\n[color=%passive%][u]Passive:[/u][/color]\n• When being attacked with ranged weapons, gain [color=%positive%]1 + 10% [/color] of your base Ranged Defense as additional Ranged Defense per tile that the attacker is away.\n\n• Always gain at least [color=%positive%]+10[/color] to Ranged Defense when attacked from range.\n\n• If you're armed with a ranged weapon and a ranged attack misses you, gain a chance to fire back at your attacker. The chance is based on Ranged Defense.\n"
         es = "\nAl observar la puntería de tu oponente, tienes más tiempo para reaccionar.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Al recibir ataques con armas a distancia, obtienes [color=%positive%]1 + 10% [/color] de tu Defensa a distancia base como Defensa a distancia adicional por cada casilla que te separe del atacante.\n\n• Siempre obtienes al menos [color=%positive%]+10[/color] de Defensa a distancia cuando te atacan desde lejos.\n\n• Si llevas un arma a distancia y un ataque a distancia te falla, obtienes una probabilidad de devolver el disparo al atacante. La probabilidad depende de la Defensa a distancia.\n"
+    }
+    // context: ::Const.Strings.PerkDescription.HeadHunter
+    {
+        en = "\nGo for the head!\n\n[color=%passive%][u]Passive:[/u][/color]\n• Hitting the head of a target will give you a guaranteed hit to the head with your next attack.\n\n• Killing an enemy with a hit to the head will increase chance to hit the head and Damage on a hit to the head by [color=%positive%]+5%[/color] for each kill until the end of combat up to a maximum of [color=%positive%]25%[/color].\n"
+        es = "\n¡A la cabeza!\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Golpear la cabeza de un objetivo te garantiza un golpe a la cabeza con tu siguiente ataque.\n\n• Matar a un enemigo con un golpe a la cabeza aumenta en un [color=%positive%]+5%[/color] la probabilidad de golpear la cabeza y el daño de los golpes a la cabeza por cada muerte, hasta el final del combate y con un máximo del [color=%positive%]25%[/color].\n"
+    }
+    // context: ::Const.Strings.PerkDescription.ShieldBash
+    {
+        mode = "pattern"
+        en = "\n'Tell me how the grass tastes, little man!'\n\n[color=%passive%][u]Passive:[/u][/color]\n• The [color=%skill%]Shield Bash[/color] and [color=%skill%]Buckler Bash[/color] now deals an additional [color=%positive%]50%[/color] Damage, [color=%positive%]+50%[/color] Armor Damage and [color=%positive%]+10%[/color] Armor Penetration.\n\n• [color=%skill%]Knock Back[/color], [color=%skill%]Hook[/color] and [color=%skill%]Repel[/color] now have a [color=%positive%]100%[/color] chance to apply [color=%status%]Knocked Over[/color] against targets that are [color=%status%]Netted[/color], [color=%status%]Rooted[/color] or [color=%status%]Webbed[/color].\n\n• Reduces the Action Point cost of [color=%skill%]Buckler Bash[/color] by [color=%negative%]2[/color].\n"
+        es = "\n«¡Dime a qué sabe la hierba, hombrecito!»\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• [color=%skill%]Golpe de escudo[/color] y [color=%skill%]Golpe de broquel[/color] ahora infligen un [color=%positive%]50%[/color] adicional de daño, un [color=%positive%]+50%[/color] de daño a la armadura y un [color=%positive%]+10%[/color] de penetración de armadura.\n\n• [color=%skill%]Golpe de escudo[/color], [color=%skill%]Enganchar[/color] y [color=%skill%]Repeler[/color] ahora tienen un [color=%positive%]100%[/color] de probabilidad de dejar [color=%status%]Derribado[/color] a los objetivos en estado [color=%status%]Atrapado en red[/color], [color=%status%]Enraizado[/color] o [color=%status%]Atrapado en telaraña[/color].\n\n• Reduce en [color=%negative%]2[/color] el coste de Puntos de acción de [color=%skill%]Golpe de broquel[/color].\n"
     }
     // FILE: mod_legends\hooks\config\rumors.nut
     // context: ::Const.Strings.PayTavernRoundIntro
@@ -56473,7 +56493,7 @@ local pairs = [
     // context: killer_vs_others_event.o.create.s.start.::Legends.addFallen()
     {
         en = "Hanged for attempted murder"
-        es = "Murió en la horca por intento de asesinato"
+        es = "Ahorcado por intento de asesinato"
     }
     // en = "Got satisfaction with <killer:str>'s hanging"
     // en base_es
@@ -58134,6 +58154,12 @@ local pairs = [
         en = "Reduces the Resolve of any opponent engaged in melee by [color=%negative%]-3[/color]"
         es = "Reduce la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo en [color=%positive%]-3[/color]"
     }
+    // context: ghoul_trophy_item.o.getTooltip.result.push().text
+    {
+        mode = "pattern"
+        en = "<v:int_tag> Resolve of any opponent engaged in melee"
+        es = "<v> a la Resolución de cualquier oponente involucrado en combate cuerpo a cuerpo"
+    }
     // FILE: mod_legends\hooks\items\accessory\poison_item.nut
     // context: poison_item.o.create.m.Description
     {
@@ -59048,6 +59074,18 @@ local pairs = [
     // FILE: mod_legends\hooks\items\weapons\named\named_goblin_falchion.nut
     // context: named_goblin_falchion.o.m.EffectTooltip.Text
     // en = "[/color] Block"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo
+    // context: named_goblin_falchion.o.m.EffectTooltip.Text
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>[/color] Block in melee\n[color=%positive%][<min:int> to <max:int>][/color]"
+        es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo\n[color=%positive%][<min> a <max>][/color]"
+    }
+    // context: named_goblin_falchion.o.m.EffectTooltip.Text
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>[/color] Block in melee"
+        es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo"
+    }
     // FILE: mod_legends\hooks\items\weapons\named\named_goblin_spear.nut
     // context: named_goblin_spear.o.create.m.Description
     {
@@ -59633,7 +59671,7 @@ local pairs = [
     // context: beast_hunters_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_122.png[/img][/p][p]You and your kind make your living by hunting down the many beasts that beset villages on the fringes of civilization. It is dangerous work, but it pays well enough and there is always a bigger beast to slay and more crowns to earn.\n\n[color=#bcad8c]Beast Slayers:[/color] Start with three Beast Slayers and decent equipment, as well as some beast trophies. Beast Slayers gain a unique trait when fighting beasts. Chance to find others that support your cause.\n[color=#bcad8c]Expert Skulkers:[/color] See tracks from further away. Recruits gain a random Favoured Beast Enemy profession.\n[color=#bcad8c]Expert Skinners:[/color] Each beast you slay has a 50% chance to drop an additional trophy.\n[color=#bcad8c]Prejudice:[/color] Most people do not trust your kind, get 20% worse prices.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_122.png[/img][/p][p]Con los tuyos te ganas la vida cazando las numerosas bestias que azotan las aldeas en los límites de la civilización. Es un trabajo peligroso, pero paga bastante bien, y siempre hay una bestia más grande que matar y más coronas que ganar.\n\n[color=#bcad8c]Cazadores de bestias:[/color] Comienza con tres cazadores de bestias, equipo decente y algunos trofeos de bestias. Los cazadores de bestias obtienen un rasgo único al luchar contra bestias. Posibilidad de encontrar a otros que apoyen tu causa.\n[color=#bcad8c]Acechadores expertos:[/color] Puedes ver huellas desde más lejos. Los reclutas obtienen una profesión aleatoria de enemigo predilecto contra bestias.\n[color=#bcad8c]Desolladores expertos:[/color] Cada bestia que mates tiene un 50% de probabilidad de soltar un trofeo adicional.\n[color=#bcad8c]Prejuicio:[/color] La mayoría de las personas no confían en los de tu tipo; obtienes precios un 20% peores.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_122.png[/img][/p][p]Con los tuyos te ganas la vida cazando las numerosas bestias que azotan las aldeas en los límites de la civilización. Es un trabajo peligroso, pero paga bastante bien, y siempre hay una bestia más grande que matar y más coronas que ganar.\n\n[color=#dda21f]Cazadores de bestias:[/color] Comienza con tres cazadores de bestias, equipo decente y algunos trofeos de bestias. Los cazadores de bestias obtienen un rasgo único al luchar contra bestias. Posibilidad de encontrar a otros que apoyen tu causa.\n[color=#dda21f]Acechadores expertos:[/color] Puedes ver huellas desde más lejos. Los reclutas obtienen una profesión aleatoria de enemigo predilecto contra bestias.\n[color=#dda21f]Desolladores expertos:[/color] Cada bestia que mates tiene un [color=#1e861e]50%[/color] de probabilidad de soltar un trofeo adicional.\n[color=#dda21f]Prejuicio:[/color] La mayoría de las personas no confían en los de tu tipo; obtienes precios un [color=#a22424]20%[/color] peores.[/p]"
     }
     // context: beast_hunters_scenario.o.create.m.Description
     {
@@ -59691,7 +59729,7 @@ local pairs = [
     // context: cultists_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_140.png[/img][/p][p]Davkul awaits. You lead a small flock devoted to the elder god, and it is time to spread the word. Find more followers, acquire riches, and please Davkul with sacrifices.\n\n[color=#bcad8c]Cultists:[/color] Start with a group of five cultists and encounter fanatical special cultists in towns.\n[color=#bcad8c]Sacrifices:[/color] Davkul will occasionally demand sacrifices from you, but also bestow boons upon those loyal to him. Davkul will not sacrifice his chosen elite. Cultists cost 25% less to hire and maintain.\n[color=#c90000]Let the Blood Flow:[/color] All cultists gain bonus melee skill and the [color=#008060]True Believer[/color] perk.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_140.png[/img][/p][p]Davkul aguarda. Guías a un pequeño rebaño consagrado al dios antiguo, y es hora de difundir la palabra. Encuentra más seguidores, consigue riquezas y complace a Davkul con sacrificios.\n\n[color=#dda21f]Cultistas:[/color] Comienza con un grupo de cinco cultistas y encuentra cultistas fanáticos especiales en las ciudades.\n[color=#dda21f]Sacrificios:[/color] De vez en cuando, Davkul te exigirá sacrificios, pero también concederá dones a quienes le sean leales. Davkul no sacrificará a sus elegidos de élite. Contratar y mantener cultistas cuesta un [color=#1e861e]25%[/color] menos.\n[color=#dda21f]Que fluya la sangre:[/color] Todos los cultistas obtienen una bonificación de Habilidad cuerpo a cuerpo y la ventaja [color=#008060]Verdadero creyente[/color].[/p]"
+        es = "[p=c][img]gfx/ui/events/event_140.png[/img][/p][p]Davkul aguarda. Guías a un pequeño rebaño consagrado al dios antiguo, y es hora de difundir la palabra. Encuentra más seguidores, consigue riquezas y complace a Davkul con sacrificios.\n\n[color=#dda21f]Cultistas:[/color] Comienza con un grupo de cinco cultistas y encuentra cultistas fanáticos especiales en las ciudades.\n[color=#dda21f]Sacrificios:[/color] De vez en cuando, Davkul te exigirá sacrificios, pero también concederá dones a quienes le sean leales. Davkul no sacrificará a sus elegidos de élite. Contratar y mantener cultistas cuesta un [color=#1e861e]25%[/color] menos.\n[color=#dda21f]Que fluya la sangre:[/color] Todos los cultistas obtienen una bonificación de Habilidad cuerpo a cuerpo y la ventaja [color=#1e861e]Verdadero creyente[/color].[/p]"
     }
     // context: cultists_scenario.o.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -59739,7 +59777,7 @@ local pairs = [
     // context: deserters_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_88.png[/img][/p][p]For too long have you been dragged from one bloody battle to another at the whim of lords sitting in high towers. Last night, you absconded from camp together with three others. You're dressed like soldiers still, but you're deserters, and the noose will be your end if you stay here for too long.\n[color=#bcad8c]Deserters:[/color] Start with three deserters and decent armor, but lower funds, you can only be joined by outlaws or combat backgrounds, and a noble house that wants to hunt you down.\n[color=#bcad8c]First to Run:[/color] Your men always are first to act in the very first round of combat.\n[color=#c90000]Like Minded:[/color] Increased chance of finding craven dastards, deserters and the disowned. [/p]"
-        es = "[p=c][img]gfx/ui/events/event_88.png[/img][/p][p]Por demasiado tiempo te han arrastrado de una sangrienta batalla a otra, a merced de señores que se sientan en altas torres. Anoche, te escapaste del campamento junto con otros tres. Todavía están vestidos como soldados, pero son desertores, y la soga será su fin si se quedan aquí por demasiado tiempo.\n[color=#dda21f]Desertores:[/color] Comienzas con tres desertores y una armadura decente, pero con menos fondos y con una casa noble que quiere darte caza; además, solo pueden unirse a ti proscritos o personas con trasfondos de combate.\n[color=#dda21f]Primeros en huir:[/color] Tus hombres siempre son los primeros en actuar en la primera ronda del combate.\n[color=#dda21f]Afines:[/color] Mayor probabilidad de encontrar cobardes rastreros, desertores y repudiados. [/p]"
+        es = "[p=c][img]gfx/ui/events/event_88.png[/img][/p][p]Por demasiado tiempo te han arrastrado de una sangrienta batalla a otra, a merced de señores que se sientan en altas torres. Anoche, te escapaste del campamento junto con otros tres. Todavía están vestidos como soldados, pero son desertores, y la soga será su fin si se quedan aquí por demasiado tiempo.\n\n[color=#dda21f]Desertores:[/color] Comienzas con tres desertores y una armadura decente, pero con menos fondos y con una casa noble que quiere darte caza; además, solo pueden unirse a ti proscritos o personas con trasfondos de combate.\n[color=#dda21f]Primeros en huir:[/color] Tus hombres siempre son los primeros en actuar en la primera ronda del combate.\n[color=#dda21f]Afines:[/color] Mayor probabilidad de encontrar cobardes rastreros, desertores y repudiados. [/p]"
     }
     // en = "Was dragged from one bloody battle to the next"
     // en base_es
@@ -59816,7 +59854,7 @@ local pairs = [
     // context: lone_wolf_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]You have been traveling for a long time, taking part in tourneys and sparring with young nobles. A hedge knight as tall as a tree, you never needed anybody for long. Is it true still?\n\n[color=#bcad8c]Lone Wolf:[/color] Start with a single experienced hedge knight with great equipment but low funds. All encounters are two-thirds harder than normal.\n[color=#bcad8c]Elite Few:[/color] Can never have more than 12 fighters in your roster. You may encounter other champions and special allies through events to join your cause.\n[color=#bcad8c]Avatar:[/color] If your lone wolf dies, the campaign ends.\n[color=#c90000]Living Legend:[/color] As your renown grows, the more recruits will be present in towns. Higher renown increases quality of hires, but you will start with being unable to hire anyone.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]Llevas mucho tiempo viajando, participando en torneos y entrenando con jóvenes nobles. Caballero errante alto como un árbol, nunca has necesitado a nadie por mucho tiempo. ¿Sigue siendo así?\n\n[color=#dda21f]Lobo solitario:[/color] Comienzas con un único caballero errante experimentado, con un equipo excelente pero pocos fondos. Todos los enfrentamientos son dos tercios más difíciles de lo normal.\n[color=#dda21f]Pocos pero selectos:[/color] Nunca puedes tener más de [color=#a22424]12[/color] luchadores en tu lista. Mediante eventos, puedes encontrar a otros campeones y aliados especiales que se unan a tu causa.\n[color=#dda21f]Avatar:[/color] Si tu lobo solitario muere, la campaña termina.\n[color=#dda21f]Leyenda viviente:[/color] Cuanto más crezca tu renombre, más reclutas habrá en las ciudades. Un mayor renombre aumenta la calidad de las contrataciones, pero al principio no podrás contratar a nadie.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]Llevas mucho tiempo viajando, participando en torneos y entrenando con jóvenes nobles. Caballero errante alto como un árbol, nunca has necesitado a nadie por mucho tiempo. ¿Sigue siendo así?\n\n[color=#dda21f]Lobo solitario:[/color] Comienzas con un único caballero errante experimentado, con un equipo excelente pero pocos fondos. Todos los enfrentamientos son [color=#a22424]dos tercios[/color] más difíciles de lo normal.\n[color=#dda21f]Pocos pero selectos:[/color] Nunca puedes tener más de [color=#a22424]12[/color] luchadores en tu lista. Mediante eventos, puedes encontrar a otros campeones y aliados especiales que se unan a tu causa.\n[color=#dda21f]Avatar:[/color] Si tu lobo solitario muere, la campaña termina.\n[color=#dda21f]Leyenda viviente:[/color] Cuanto más crezca tu renombre, más reclutas habrá en las ciudades. Un mayor renombre aumenta la calidad de las contrataciones, pero al principio no podrás contratar a nadie.[/p]"
     }
     // en = "the Lone Wolf"
     // en base_es
@@ -59921,7 +59959,7 @@ local pairs = [
     // context: militia_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]It started as a ragtag militia made up of anyone brave or desperate enough to volunteer for defending their homes, but has grown into a small army. An army that needs to be fed each day. \n[color=#bcad8c]Peasant Army:[/color] Start with a roster of 12 poorly equipped peasants.\n[color=#bcad8c]Human Wave:[/color] Take up to [color=#c90000]22[/color] men into battle at once, with no need to build renown.\n[color=#bcad8c]Dirty Peasants:[/color] Can only hire lowborn peasants, lose reputation with nobles faster. \n[color=#c90000]Reduced scaling:[/color] Each member of your company only counts for two thirds of a person in scaling. \n[color=#c90000]Class warfare:[/color] Each person you hire gains a hatred of nobles[/p]"
-        es = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]Empezó como una milicia variopinta formada por cualquiera lo bastante valiente o desesperado para ofrecerse a defender su hogar, pero se ha convertido en un pequeño ejército. Un ejército que hay que alimentar cada día. \n[color=#dda21f]Ejército campesino:[/color] Comienzas con una lista de 12 campesinos mal equipados.\n[color=#dda21f]Oleada humana:[/color] Puedes llevar hasta [color=#1e861e]22[/color] hombres a la batalla al mismo tiempo, sin necesidad de ganar renombre.\n[color=#dda21f]Campesinos sucios:[/color] Solo puedes contratar campesinos de baja cuna, y pierdes reputación con los nobles más rápido. \n[color=#dda21f]Escalado reducido:[/color] Cada miembro de tu compañía cuenta solo como dos tercios de una persona a efectos de escalado. \n[color=#dda21f]Guerra de clases:[/color] Cada persona que contrates desarrolla odio hacia los nobles[/p]"
+        es = "[p=c][img]gfx/ui/events/event_141.png[/img][/p][p]Empezó como una milicia variopinta formada por cualquiera lo bastante valiente o desesperado para ofrecerse a defender su hogar, pero se ha convertido en un pequeño ejército. Un ejército que hay que alimentar cada día. \n\n[color=#dda21f]Ejército campesino:[/color] Comienzas con una lista de 12 campesinos mal equipados.\n[color=#dda21f]Oleada humana:[/color] Puedes llevar hasta [color=#1e861e]22[/color] hombres a la batalla al mismo tiempo, sin necesidad de ganar renombre.\n[color=#dda21f]Campesinos sucios:[/color] Solo puedes contratar campesinos de baja cuna, y pierdes reputación con los nobles más rápido. \n[color=#dda21f]Escalado reducido:[/color] Cada miembro de tu compañía cuenta solo como [color=#1e861e]dos tercios[/color] de una persona a efectos de escalado. \n[color=#dda21f]Guerra de clases:[/color] Cada persona que contrates desarrolla odio hacia los nobles[/p]"
     }
     // en = "Lost many a friend in battle"
     // en base_es
@@ -60039,7 +60077,7 @@ local pairs = [
     // context: raiders_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_135.png[/img][/p][p]For all your adult life you have been raiding and pillaging in these lands. But with the local peasantry poor as mice, you may want to finally expand into the profitable field of mercenary work - that is, if your potential employers are willing to forgive your past transgressions.\n[color=#bcad8c]Warband:[/color] Start with three experienced barbarians, and increased chance of finding [color=#c90000]bloodthirsty brutes, barbarians, killers and assassins[/color].\n[color=#bcad8c]Pillagers:[/color] [color=%positive%]15%[/color] chance to get any items from slain enemies, that might not otherwise be available to loot.\n[color=#bcad8c]Outlaws:[/color] Start with [color=#c90000]perks for hunting civilians[/color], bad relations to most human factions, only other outlaws are keen to work for you.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_135.png[/img][/p][p]Llevas toda tu vida adulta asaltando y saqueando estas tierras. Pero, con el campesinado local más pobre que las ratas, quizá quieras expandirte por fin al lucrativo terreno del trabajo mercenario, siempre que tus posibles empleadores estén dispuestos a perdonar tus faltas pasadas.\n[color=#dda21f]Banda de guerra:[/color] Comienzas con tres bárbaros experimentados y mayor probabilidad de encontrar [color=#dda21f]brutos sanguinarios, bárbaros, asesinos y sicarios[/color].\n[color=#dda21f]Saqueadores:[/color] [color=#1e861e]15%[/color] de probabilidad de obtener cualquier objeto de los enemigos abatidos, aunque de otro modo no pudiera saquearse.\n[color=#dda21f]Proscritos:[/color] Comienzas con [color=#dda21f]ventajas para cazar civiles[/color] y malas relaciones con la mayoría de las facciones humanas; solo otros proscritos están dispuestos a trabajar para ti.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_135.png[/img][/p][p]Llevas toda tu vida adulta asaltando y saqueando estas tierras. Pero, con el campesinado local más pobre que las ratas, quizá quieras expandirte por fin al lucrativo terreno del trabajo mercenario, siempre que tus posibles empleadores estén dispuestos a perdonar tus faltas pasadas.\n\n[color=#dda21f]Banda de guerra:[/color] Comienzas con tres bárbaros experimentados y mayor probabilidad de encontrar brutos sanguinarios, bárbaros, asesinos y sicarios.\n[color=#dda21f]Saqueadores:[/color] [color=#1e861e]15%[/color] de probabilidad de obtener cualquier objeto de los enemigos abatidos, aunque de otro modo no pudiera saquearse.\n[color=#dda21f]Proscritos:[/color] Comienzas con ventajas para cazar civiles y malas relaciones con la mayoría de las facciones humanas; solo otros proscritos están dispuestos a trabajar para ti.[/p]"
     }
     // context: raiders_scenario.o.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -60093,7 +60131,7 @@ local pairs = [
     // context: rangers_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]For years you have made a decent living by poaching in the local woods, evading your lord's men by being quick on your feet. But pickings have become slimmer and slimmer, and you are faced with a decision - how to make a living when all you know is how to use a bow?\n\n[color=#bcad8c]Hunters:[/color] Start with a group of three woodsmen.\n[color=#bcad8c]Expert Scouts:[/color] You move faster and can always get a scouting report for any enemies near you.\n[color=#bcad8c]Travel Light:[/color] You can carry fewer items in your company's inventory.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]Durante años te has ganado la vida cazando furtivamente en los bosques de la zona, esquivando a los hombres de tu señor con tus pies ligeros. Pero las presas escasean cada vez más y toca decidir: ¿cómo ganarse la vida si solo sabes usar un arco?\n\n[color=#dda21f]Cazadores:[/color] Empiezas con tres moradores del bosque.\n[color=#dda21f]Exploradores expertos:[/color] Te mueves más rápido y siempre obtienes un informe de exploración de los enemigos cercanos.\n[color=#dda21f]Viajar liviano:[/color] Puedes llevar menos objetos en el inventario de tu compañía.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_10.png[/img][/p][p]Durante años te has ganado la vida cazando furtivamente en los bosques de la zona, esquivando a los hombres de tu señor con tus pies ligeros. Pero las presas escasean cada vez más y toca decidir: ¿cómo ganarse la vida si solo sabes usar un arco?\n\n[color=#dda21f]Cazadores:[/color] Empiezas con tres moradores del bosque.\n[color=#dda21f]Exploradores expertos:[/color] Te mueves más rápido y siempre obtienes un informe de exploración de los enemigos cercanos.\n[color=#dda21f]Viajar liviano:[/color] Puedes llevar menos objetos en el alijo de tu compañía.[/p]"
     }
     // context: rangers_scenario.o.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -60140,7 +60178,7 @@ local pairs = [
     // context: trader_scenario.o.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]You are running a small trading caravan and have most of your crowns invested into trading goods. But the roads have become dangerous - brigands and greenskins lay in ambush, and there are rumors of even worse things out there.\n\n [color=#bcad8c]Not a Warrior:[/color] Start with no renown, every non-combat recruit gains the Peaceable perk. Professional soldiers will cost 25% more and have a high chance of having additional bad traits and be less eager to stick around if things get tough. Cannot recruit outlaws.\n [color=#bcad8c]Avatar:[/color] Start with a cunning and wealthy merchant, the caravan will be dissolved if they die.\n [color=#bcad8c]Bribery:[/color] Pay off human enemies instead of fighting them. Peddlers cost 25% less.\n\n"
-        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]Diriges una pequeña caravana comercial y tienes la mayor parte de tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pieles verdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n [color=#dda21f]No eres un guerrero:[/color] Comienzas sin renombre y cada recluta no combatiente obtiene la ventaja Pacífico. Los soldados profesionales cuestan un [color=#a22424]25%[/color] más, tienen muchas probabilidades de tener rasgos negativos adicionales y estarán menos dispuestos a quedarse si las cosas se ponen difíciles. No puedes reclutar proscritos.\n [color=#dda21f]Avatar:[/color] Comienzas con una figura mercantil de gran astucia y fortuna; si muere, la caravana se disolverá.\n [color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de luchar contra ellos. Los vendedores ambulantes cuestan un [color=#1e861e]25%[/color] menos.\n\n"
+        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]Diriges una pequeña caravana comercial y tienes la mayor parte de tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pieles verdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n[color=#dda21f]No eres un guerrero:[/color] Comienzas sin renombre y cada recluta no combatiente obtiene la ventaja [color=#a22424]Pacífico[/color]. Los soldados profesionales cuestan un [color=#a22424]25%[/color] más, tienen muchas probabilidades de tener rasgos negativos adicionales y estarán menos dispuestos a quedarse si las cosas se ponen difíciles. No puedes reclutar proscritos.\n[color=#dda21f]Avatar:[/color] Comienzas con una figura mercantil de gran astucia y fortuna; si muere, la caravana se disolverá.\n[color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de luchar contra ellos. Los vendedores ambulantes cuestan un [color=#1e861e]25%[/color] menos."
     }
     // en = "Encountered another caravan slaughtered by greenskins"
     // en base_es
@@ -60158,6 +60196,11 @@ local pairs = [
     {
         en = "Glad to be out of the fighting line"
         es = "Le alegra estar fuera de la línea de batalla"
+    }
+    // context: trader_scenario.o.create.m.Description
+    {
+        en = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]You are running a small trading caravan and have most of your crowns invested into trading goods. But the roads have become dangerous - brigands and greenskins lay in ambush, and there are rumors of even worse things out there.\n\n [color=#bcad8c]Not a Warrior:[/color] Start with no renown, every non-combat recruit gains the Peaceful perk. Professional soldiers will cost 25% more and have a high chance of having additional bad traits and be less eager to stick around if things get tough. Cannot recruit outlaws.\n [color=#bcad8c]Avatar:[/color] Start with a cunning and wealthy merchant, the caravan will be dissolved if they die.\n [color=#bcad8c]Bribery:[/color] Pay off human enemies instead of fighting them. Peddlers cost 25% less.\n\n"
+        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p]Diriges una pequeña caravana comercial y tienes la mayor parte de tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pieles verdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n[color=#dda21f]No eres un guerrero:[/color] Comienzas sin renombre y cada recluta no combatiente obtiene la ventaja [color=#a22424]Pacífico[/color]. Los soldados profesionales cuestan un [color=#a22424]25%[/color] más, tienen muchas probabilidades de tener rasgos negativos adicionales y estarán menos dispuestos a quedarse si las cosas se ponen difíciles. No puedes reclutar proscritos.\n[color=#dda21f]Avatar:[/color] Comienzas con una figura mercantil de gran astucia y fortuna; si muere, la caravana se disolverá.\n[color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de luchar contra ellos. Los vendedores ambulantes cuestan un [color=#1e861e]25%[/color] menos."
     }
     // FILE: mod_legends\hooks\scenarios\world\tutorial_scenario.nut
     // context: tutorial_scenario.o.create.m.Name
@@ -60232,7 +60275,7 @@ local pairs = [
     // context: bash.o.setItem.m.KilledString
     {
         en = "Banged like a drum"
-        es = "Aporreado como un tambor"
+        es = "Muerto a tamborazos"
     }
     // context: bash.o.setItem.m.Name
     {
@@ -60247,7 +60290,7 @@ local pairs = [
     // context: bash.o.setItem.m.KilledString
     {
         en = "Luted"
-        es = "A laudazos"
+        es = "Muerto a laudazos"
     }
     // context: bash.o.setItem.m.Name
     {
@@ -62567,6 +62610,16 @@ local pairs = [
     }
     {
         mode = "pattern"
+        en = "Haggling <v:val_tag>"
+        es = "Regateo <v>"
+    }
+    {
+        mode = "pattern"
+        en = "Cooking <v:val_tag>"
+        es = "Cocina <v>"
+    }
+    {
+        mode = "pattern"
         en = "Bartering <v:val_tag>"
         es = "Regateo <v>"
     }
@@ -64708,6 +64761,12 @@ local pairs = [
         en = "[color=%positive%]+25%[/color] <i1:str>, [color=%negative%]-15[/color] <i2:str>,  no morale check on <i3:str>"
         es = "[color=%positive%]+25%[/color] <i1>, [color=%negative%]-15[/color] <i2>, sin pruebas de moral al recibir <i3>"
     }
+    // context: berserker_mushrooms_effect.o.getActorHoverTooltip.tooltip (con Furia de berserker)
+    {
+        mode = "pattern"
+        en = "[color=%positive%]+25%[/color] <i1:str>, [color=%negative%]-15[/color] <i2:str>,  no morale check on <i3:str>, [color=%negative%]+5[/color] Rage stacks every turn"
+        es = "[color=%positive%]+25%[/color] <i1>, [color=%negative%]-15[/color] <i2>, sin pruebas de moral al recibir <i3>, [color=%negative%]+5[/color] acumulaciones de Furia cada turno"
+    }
     // context: berserker_mushrooms_effect.o.getActorHoverTooltip
     {
         en = ", [color=%negative%]+5[/color] Rage stacks every turn"
@@ -65530,7 +65589,7 @@ local pairs = [
     // context: rooted_effect.o.create.m.KilledString
     {
         en = "Crushed by vines"
-        es = "Aplastado por enredaderas"
+        es = "Aplastado entre lianas"
     }
     // context: rooted_effect.o.getTooltip.tooltip.extend().text
     {
@@ -65562,7 +65621,13 @@ local pairs = [
         es = "[color=%negative%]-35%[/color] <icons>, no puede moverse"
     }
     // context: rooted_effect.o.getActorHoverTooltip
-    // en = ", [color=%negative%]10-20[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // trozo que se pega con += detrás de ", unable to move"; nunca llega solo y la frase entera no la cubre ningún patrón del lote
+    // en = ", [color=%negative%]10-20[/color] <::Legends.Text.inlineIcons(damage_received)> every turn"  // trozo que se pega con += detrás de ", unable to move"; nunca llega solo: lo cubre el patrón de abajo
+    // context: rooted_effect.o.getActorHoverTooltip.tooltip (con daño)
+    {
+        mode = "pattern"
+        en = "[color=%negative%]-35%[/color] <icons:str>, unable to move, [color=%negative%]10-20[/color] <recv:str> every turn"
+        es = "[color=%negative%]-35%[/color] <icons>, no puede moverse, [color=%negative%]10-20[/color] <recv> cada turno"
+    }
     // FILE: mod_legends\hooks\skills\effects\schrat_potion_effect.nut
     // context: schrat_potion_effect.o.getActorHoverTooltip.::Legends.Text.inlineIcons()
     {
@@ -66579,6 +66644,26 @@ local pairs = [
         en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit"
         es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar"
     }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%positive%]+%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%positive%]+%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit, and [color=%positive%]+%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%positive%]+%_additionalHitchance%[/color] por casilla de distancia"
+    }
+    // context: skill.o.getDefaultTooltip.ret.push().text (hitChanceText entero)
+    {
+        en = "Has [color=%negative%]%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance"
+        es = "Tiene un [color=%negative%]%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"
+    }
     // context: skill.o.getDefaultTooltip
     {
         // hitChanceText += ", and " + (p.HitChanceAdditionalWithEachTile > 0 ? "[color=%positive%]+" : "[color=%negative%]") + "%_additionalHitchance%[/color] per tile of distance";
@@ -66720,6 +66805,41 @@ local pairs = [
         mode = "pattern"
         en = "<description:str>\n(<chance:str> Total hit chance)"
         es = "<description:t>\n(<chance> a la probabilidad total de acertar)"
+    }
+    // context: skill.o.getHitFactors.ret.push().text
+    {
+        // text = (perk.m.Stacks * 10) + "% " + perk.m.Name
+        mode = "pattern"
+        en = "<pct:int>% Fast Adaptation"
+        es = "<pct>% Adaptación rápida"
+    }
+    // context: skill.o.getHitFactors.ret.push().text
+    {
+        // text = (perk.m.Stacks * 10) + "% " + perk.m.Name
+        mode = "pattern"
+        en = "<pct:int>% Underdog"
+        es = "<pct>% Desvalido"
+    }
+    // context: skill.o.modGetHitFactors.modifier["Target on bad terrain"].row.text
+    {
+        // row.text = description + " (" + terrainFactor + ")";
+        mode = "pattern"
+        en = "Target on bad terrain (<factor:str>)"
+        es = "Objetivo en mal terreno (<factor:t>)"
+    }
+    // context: skill.o.modGetHitFactors.modifier["On bad terrain"].row.text
+    {
+        // row.text = description + " (" + terrainFactor + ")";
+        mode = "pattern"
+        en = "On bad terrain (<factor:str>)"
+        es = "En mal terreno (<factor:t>)"
+    }
+    // context: skill.o.modGetHitFactors.modifier.Nighttime.row.text
+    {
+        // row.text = description + "\n(" + r.text + ")";
+        mode = "pattern"
+        en = "Nighttime\n(<efecto:str>)"
+        es = "De noche\n(<efecto:t>)"
     }
     // context: skill.o.modGetHitFactors
     // en = "<modifier[>Resistance against ranged weapons<]>"  // clave de la tabla modifier[...] con la que el código localiza la fila del tooltip; no se muestra
@@ -67827,6 +67947,14 @@ local pairs = [
         en = "Magical fire rages here, melting armor and flesh alike."
         es = "Aquí arde un fuego mágico, fundiendo por igual armadura y carne."
     }
+    // en = "RETREAT CHECK: TacticalScreen Visible=true Animating=true"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=true Animating=false"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=false Animating=true"
+    // solo va al log
+    // en = "RETREAT CHECK: TacticalScreen Visible=false Animating=false"
+    // solo va al log
     // FILE: mod_legends\hooks\states\world\asset_manager.nut
     // context: asset_manager.o.getGameFinishData.allowed
     // en = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_,-+# "  // lista de caracteres permitidos para filtrar un nombre; nunca se muestra
@@ -70260,6 +70388,13 @@ local pairs = [
         mode = "pattern"
         en = "<desc:str>\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro.\nYou can carry [color=%positive%]<max:int>[/color] units at most.\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color]."
         es = "<desc:t>\nLos objetos pueden repararse en el campamento o a la intemperie. Sin embargo, en ese caso, cada hermano solo puede reparar un objeto a la vez.\nPuedes llevar como máximo [color=%positive%]<max>[/color] unidades.\nLa eficiencia de las herramientas al reparar objetos dañados puede aumentar si reclutas gente con trasfondos especializados. La eficiencia de las herramientas tiene un límite de [color=%negative%]50%[/color]."
+    }
+    // context: tooltip_events.o.general_queryUIElementTooltipData.desc (assets.Supplies, Legends 20)
+    {
+        // las mismas cuatro piezas; la 20 las une con dos saltos
+        mode = "pattern"
+        en = "Assorted tools and supplies to keep your weapons, armor, helmets, and shields in good condition. Running out of supplies may result in weapons breaking during combat and will leave your armor damaged and useless. More tools can be purchased in town or salvaged from equipment while camping.\n\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro.\n\nYou can carry [color=%positive%]<max:int>[/color] units at most.\n\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color]."
+        es = "Herramientas y suministros variados para mantener en buen estado tus armas, armaduras, cascos y escudos. Quedarte sin suministros puede hacer que las armas se rompan en combate y dejará tu armadura dañada e inútil. Puedes comprar más herramientas en las ciudades u obtenerlas desguazando equipo en el campamento.\n\nLos objetos pueden repararse en el campamento o a la intemperie. Sin embargo, en ese caso, cada hermano solo puede reparar un objeto a la vez.\n\nPuedes llevar como máximo [color=%positive%]<max>[/color] unidades.\n\nLa eficiencia de las herramientas al reparar objetos dañados puede aumentar si reclutas gente con trasfondos especializados. La eficiencia de las herramientas tiene un límite de [color=%negative%]50%[/color]."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.title
     {
@@ -73996,6 +74131,11 @@ local pairs = [
     // en = "bribe2"
     // en = "start"
     // en = "dest"
+    // context: legend_camp_nomads_raid_caravan_contract.::inherit().createScreens.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_165.png[/img]{Ordering the assault, your fighters launch themselves at the caravan. They stop dead as an assassin materializes from behind one of the wagons.%SPEECH_ON%Your path ends here, interloper!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_165.png[/img]{Das la orden de asalto y tus combatientes se lanzan contra la caravana. Se detienen en seco cuando un asesino surge de detrás de uno de los carros.%SPEECH_ON%¡Tu camino termina aquí, intruso!%SPEECH_OFF%}"
+    }
     // FILE: scripts\contracts\contracts\legend_camp_smuggle_contract.nut
     // context: legend_camp_smuggle_contract.::inherit().create.m.Name
     {
@@ -76308,6 +76448,11 @@ local pairs = [
     // en = "monk"
     // context: legend_bros_cure_traumatized_encounter.onPrepareVariables._vars.push()
     // en = "traumatized"  // nombre de la variable %traumatized%; no se muestra
+    // context: legend_bros_cure_traumatized_encounter.createScreens.m.Screens.push().Text
+    {
+        en = "[img]gfx/ui/events/event_23.png[/img]The drunkard gives a thumbs up, then with a sheepish smile aproaches %traumatized% to plant a firm arm over %their_traumatized% shoulder. %traumatized% looks assaulted by the slurring and the friendliness, but also has nowhere to run. %They_traumatized% gives you a pleading look before being dragged away.\n\nYou hear little of them for days. What you do notice is that %traumatized% seems always drunk now. Not just drunk — utterly wasted, shadowing %drunkard%'s every step like a confused apprentice."
+        es = "[img]gfx/ui/events/event_23.png[/img]Por respuesta recibes un pulgar en alto. Acto seguido, con una sonrisa bobalicona, se acerca a %traumatized% y le pasa el brazo por los hombros con firmeza. %traumatized% parece abrumad%o_traumatized% por tanto balbuceo y tanta camaradería, pero tampoco tiene adónde huir. Te lanza una mirada suplicante antes de que se %lo_traumatized% lleve a rastras.\n\nDurante días apenas sabes nada de los dos. Lo que sí notas es que ahora %traumatized% parece estar siempre borrach%o_traumatized%. Y no solo borrach%o_traumatized%: completamente perdid%o_traumatized%, siguiendo cada paso de %drunkard% como %un_traumatized% aprendiz desconcertad%o_traumatized%."
+    }
     // FILE: scripts\encounters\camp\legend_ironmonger_offends_blacksmith_encounter.nut
     // context: legend_ironmonger_offends_blacksmith_encounter.createScreens.m.Screens.push().Text
     {
@@ -77408,6 +77553,8 @@ local pairs = [
     // en = "<_table[>Attributes<]>"  // clave de tabla (_table["Attributes"]), no se muestra
     // context: legend_randomized_unit_abstract.pickPerk.tabl
     // en = "<_table[>Tree<]>"  // clave de tabla (_table["Tree"]), no se muestra
+    // en = "Attributes"
+    // clave de tabla
     // FILE: scripts\entity\tactical\legends_player_horserider.nut
     // context: legends_player_horserider.setScenarioValues.newName
     {
@@ -77953,6 +78100,12 @@ local pairs = [
     // context: gatherer_building.getInfo.ret.push()
     // en = "Hunting Tier: <0>"  // cubierto por el patrón "Hunting Tier: <tier:int>" de la entrada anterior; convertirlo lo duplicaría
     // context: gatherer_building.getInfo.ret.push()
+    {
+        // llega con <span>; lo trocea el enganche de getInfo de legends.nut
+        en = "Allowed gathering:"
+        es = "Recolección permitida:"
+    }
+    // context: gatherer_building.getInfo.ret.push()
     // en = "Current biome: <color:str>;\"><biome:str>"  // lo traduce por trozos el enganche de getInfo de legends.nut ("Current biome:" y el bioma); como patrón dejaba el bioma en inglés
     // context: gatherer_building.getInfo.ret.push()
     {
@@ -78049,6 +78202,8 @@ local pairs = [
         en = "You gathered <meds:int> units of medicine"
         es = "Has recolectado <meds> unidades de medicina"
     }
+    // en = "Current biome: <span style=\"color:<::Const.UI.Color.getHighlightLightBackgroundValue()>;\"><::Const.World.TerrainLocation[biome]></span>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\entity\world\camp\buildings\healer_building.nut
     // context: healer_building.create.m.Slot
     // en = "heal"  // identificador interno de la casilla del edificio en el campamento, no se muestra
@@ -78132,6 +78287,12 @@ local pairs = [
         mode = "pattern"
         en = "Injuries Treated ... <healed:int> of <total:int>"
         es = "Heridas tratadas ... <healed> de <total>"
+    }
+    // context: healer_building.getUpdateText.ret (las dos líneas)
+    {
+        mode = "pattern"
+        en = "Injuries Treated ... <healed:int> of <total:int>\n<percent:val> of <injury:str> healed"
+        es = "Heridas tratadas ... <healed> de <total>\nTratamiento de <injury>: <percent>"
     }
     // context: healer_building.getUpdateText
     {
@@ -79640,7 +79801,14 @@ local pairs = [
         es = "No hay nadie asignado a esta tarea"
     }
     // context: item_crafting_building.getUpdateText.ret
-    // en = "<this.m.ActivityName>ed ... <crafted> / "  // prefijo de getUpdateText que nunca se muestra solo; el caso «ret + crafted» (cola sin nada fabricable) necesitaría un patrón "<act:str>ed ... <done:int> / <total:int>"
+    // en = "<this.m.ActivityName>ed ... <crafted> / "  // prefijo de getUpdateText que nunca se muestra solo
+    // context: item_crafting_building.getUpdateText
+    {
+        // return ret + crafted;  (cola sin nada que se pueda fabricar)
+        mode = "pattern"
+        en = "<act:str>ed ... <done:int> / <total:int>"
+        es = "Completados ... <done> / <total>"
+    }
     // context: item_crafting_building.getUpdateText
     {
         // return ret + numToCraft + " ... " + progress + "%" + (this.m.CurrentCraft != null ? " of " + this.m.CurrentCraft : "");
@@ -79656,6 +79824,10 @@ local pairs = [
         en = "<act:str>ed ... <done:int> / <total:int> ... <progress:str>%"
         es = "Completados ... <done> / <total> ... <progress>%"
     }
+    // en = "<ret + numToCraft> ... <progress>% of <this.m.CurrentCraft>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<ret + numToCraft> ... <progress>%"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\entity\world\locations\legend_beast_den_location.nut
     // context: legend_beast_den_location.onSpawned.m.Name
     {
@@ -88548,6 +88720,18 @@ local pairs = [
         en = "[color=%negative%]Is empty and useless[/color]"
         es = "[color=%negative%]Está vacío y es inútil[/color]"
     }
+    // context: legend_armor_piercing_arrows.create.m.Name
+    {
+        en = "Bodkin Arrows"
+        es = "Flechas de punzón"
+    }
+    // context: legend_armor_piercing_arrows.create.m.Description
+    {
+        en = "A quiver of arrows with piercing tips, designed to pierce flesh and inflict injuries. Is automatically refilled after each battle if you have enough ammunition."
+        es = "Un carcaj de flechas con puntas perforantes, diseñadas para atravesar la carne e infligir heridas. Se recarga automáticamente después de cada batalla si tienes suficiente munición."
+    }
+    // en = "Has a [color=%negative%]20%[/color] lower threshold to inflict injuries"
+    // cubierto por el patrón «Has a [color=%negative%]<pct:int>%[/color] lower threshold to inflict injuries»
     // FILE: scripts\items\ammo\legend_armor_piercing_bolts.nut
     // context: legend_armor_piercing_bolts.create.m.Name
     {
@@ -88564,6 +88748,16 @@ local pairs = [
         en = "Contains [color=%positive%]%_ammo%[/color] bolts"
         es = "Contiene [color=%positive%]%_ammo%[/color] virotes"
     }
+    // context: legend_armor_piercing_bolts.create.m.Description
+    {
+        en = "A large quiver of bolts with thin piercing tips, designed for piercing armor, but doing less damage to flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de virotes con finas puntas perforantes, diseñados para atravesar armaduras, pero que hacen menos daño a la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_armor_piercing_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+20%[/color] Damage ignoring Armor"
+        es = "[color=%positive%]+20%[/color] de daño que ignora la armadura"
+    }
     // FILE: scripts\items\ammo\legend_broad_head_arrows.nut
     // context: legend_broad_head_arrows.create.m.Name
     {
@@ -88574,6 +88768,18 @@ local pairs = [
     {
         en = "A quiver of arrows with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a bow."
         es = "Un carcaj de flechas con puntas anchas, diseñadas para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar un arco."
+    }
+    // context: legend_broad_head_arrows.create.m.Description
+    {
+        en = "A quiver of arrows with broad tips, designed for tearing flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj de flechas con puntas anchas, diseñadas para desgarrar la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_broad_head_arrows.getTooltip.result.push().text
+    {
+        // text = "Inflicts additional stacking [color=%positive%]" + this.m.BleedDamage + "[/color] bleeding damage per turn, for 2 turns"
+        mode = "pattern"
+        en = "Inflicts additional stacking [color=%positive%]<dmg:int>[/color] bleeding damage per turn, for 2 turns"
+        es = "Inflige [color=%positive%]<dmg>[/color] de daño de sangrado acumulable adicional por turno, durante 2 turnos"
     }
     // FILE: scripts\items\ammo\legend_broad_head_bolts.nut
     // context: legend_broad_head_bolts.create.m.Name
@@ -88592,6 +88798,26 @@ local pairs = [
         mode = "pattern"
         en = "Contains [color=%positive%]<ammo:int>[/color] bolts"
         es = "Contiene [color=%positive%]<ammo>[/color] virotes"
+    }
+    // context: legend_broad_head_bolts.create.m.Description
+    {
+        en = "A quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+10%[/color] Damage"
+        es = "[color=%positive%]+10%[/color] de daño"
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%positive%]+20%[/color] Damage against Armor"
+        es = "[color=%positive%]+20%[/color] de daño a la armadura"
+    }
+    // context: legend_broad_head_bolts.getTooltip.result.extend().text
+    {
+        en = "[color=%negative%]-10%[/color] Damage ignoring Armor"
+        es = "[color=%negative%]-10%[/color] de daño que ignora la armadura"
     }
     // FILE: scripts\items\ammo\legend_darts.nut
     // context: legend_darts.create.m.Name
@@ -88644,6 +88870,16 @@ local pairs = [
         en = "A large quiver of arrows with piercing tips, designed for punching through thick armor. Is automatically refilled after each battle if you have enough ammunition. Grants 30% more armor piercing, but 10% less damage while wielding a bow."
         es = "Un carcaj grande de flechas con puntas perforantes, diseñadas para atravesar armaduras gruesas. Se recarga automáticamente después de cada batalla si tienes suficiente munición. Otorga un 30% más de daño que ignora la armadura, pero un 10% menos de daño al empuñar un arco."
     }
+    // context: legend_large_armor_piercing_arrows.create.m.Name
+    {
+        en = "Large Quiver of Bodkin Arrows"
+        es = "Carcaj grande de flechas de punzón"
+    }
+    // context: legend_large_armor_piercing_arrows.create.m.Description
+    {
+        en = "A large quiver of arrows with piercing tips, designed to pierce flesh and inflict injuries. Is automatically refilled after each battle if you have enough ammunition."
+        es = "Un carcaj grande de flechas con puntas perforantes, diseñadas para atravesar la carne e infligir heridas. Se recarga automáticamente después de cada batalla si tienes suficiente munición."
+    }
     // FILE: scripts\items\ammo\legend_large_armor_piercing_bolts.nut
     // context: legend_large_armor_piercing_bolts.create.m.Name
     {
@@ -88671,6 +88907,11 @@ local pairs = [
         en = "A large quiver of arrows with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a bow."
         es = "Un carcaj grande de flechas con puntas anchas, diseñadas para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar un arco."
     }
+    // context: legend_large_broad_head_arrows.create.m.Description
+    {
+        en = "A large quiver of arrows with broad tips, designed for tearing flesh. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de flechas con puntas anchas, diseñadas para desgarrar la carne. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
+    }
     // FILE: scripts\items\ammo\legend_large_broad_head_bolts.nut
     // context: legend_large_broad_head_bolts.create.m.Name
     {
@@ -88681,6 +88922,11 @@ local pairs = [
     {
         en = "A large quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition. Grants 10% more damage, but 10% less armor piercing damage while wielding a crossbow."
         es = "Un carcaj grande de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva. Otorga un 10% más de daño, pero un 10% menos de daño que ignora la armadura al empuñar una ballesta."
+    }
+    // context: legend_large_broad_head_bolts.create.m.Description
+    {
+        en = "A large quiver of bolts with broad tips, designed for tearing flesh, but easily stopped by armor. Is automatically refilled after each battle if you have enough global ammunition."
+        es = "Un carcaj grande de virotes con puntas anchas, diseñados para desgarrar la carne, pero que la armadura detiene con facilidad. Se recarga automáticamente después de cada batalla si tienes suficiente munición en reserva."
     }
     // FILE: scripts\items\armor\ancient\legend_mummy_bandages.nut
     // context: legend_mummy_bandages.create.m.Name
@@ -90138,6 +90384,10 @@ local pairs = [
         en = "Fatigue penalty of wearing body armor is <verb:str>d by <val:val_tag>"
         es = "La penalización de Fatiga por llevar armadura corporal varía en <val>"
     }
+    // en = "Corpse<p>Front"
+    // nombre de capa
+    // en = "Corpse<p + s>"
+    // nombre de capa
     // FILE: scripts\items\legend_armor\legend_cloth_named.nut
     // context: legend_cloth_named.onEquip.setName()
     // en = "<this.getContainer().getActor().getName()>'s "  // prefijo que setName completa con la NameList; el nombre entero lo cubre el patrón del base <bowyer:str>'s <name:str>
@@ -90637,6 +90887,10 @@ local pairs = [
         en = "Fatigue: <fatigue:str>"
         es = "Fatiga: <fatigue>"
     }
+    // en = "<normal>Corpse"
+    // nombre de capa
+    // en = "<lower>Corpse"
+    // nombre de capa
     // FILE: scripts\items\legend_helmets\legendary\legend_emperors_countenance.nut
     // en = "The Emperor's Countenance"
     // en base_es
@@ -92141,6 +92395,39 @@ local pairs = [
         // El extractor lo dejó solo como clave o ID interno, que Rosetta no toca.
         en = "Scroll"
         es = "Pergamino"
+    }
+    // context: legend_scroll_item.::inherit().gainTrainingPoint.format()
+    {
+        // return format(_actor.getName() + " gains free [color=%s]3[/color] towards [color=%s]Intensive Training[/color].", ::Const.UI.Color.PositiveValue, ::Const.UI.Color.Status);
+        mode = "pattern"
+        en = "<name:str> gains free [color=<c1:str>]3[/color] towards [color=<c2:str>]Intensive Training[/color]."
+        es = "<name> obtiene [color=<c1>]3[/color] puntos gratis de [color=<c2>]Entrenamiento intensivo[/color]."
+    }
+    // context: legend_scroll_item.::inherit().gainGiftedEffect.format()
+    {
+        // return format(_actor.getName() + " gains free [color=%s]Gifted[/color] perk worth amount of level-up stats.", ::Const.UI.Color.NegativeValue);
+        mode = "pattern"
+        en = "<name:str> gains free [color=<color:str>]Gifted[/color] perk worth amount of level-up stats."
+        es = "<name> obtiene gratis la ventaja [color=<color>]Dotado[/color], equivalente a una subida de nivel de atributos."
+    }
+    // context: legend_scroll_item.::inherit().gainExperience.format()
+    {
+        // return format(_actor.getName() + " gains [color=%s]" + xp + "[/color] experience.", ::Const.UI.Color.PositiveValue);
+        mode = "pattern"
+        en = "<name:str> gains [color=<color:str>]<xp:int>[/color] experience."
+        es = "<name> obtiene [color=<color>]<xp>[/color] de experiencia."
+    }
+    // context: legend_scroll_item.::inherit().gainTrainingEffect.format()
+    {
+        // return format(_actor.getName() + " gains [color=%s]%s[/color] effect that lasts for at least 3 battles.", ::Const.UI.Color.NegativeValue, trained.getName());
+        mode = "pattern"
+        en = "<name:str> gains [color=<color:str>]<effect:str>[/color] effect that lasts for at least 3 battles."
+        es = "<name> obtiene el efecto [color=<color>]<effect:t>[/color], que dura al menos 3 batallas."
+    }
+    // context: legend_scroll_item.::inherit().getDescription
+    {
+        en = "Use the scroll on a character to gain 3 points in extensive training."
+        es = "Usa el pergamino en un personaje para que gane 3 puntos de entrenamiento intensivo."
     }
     // FILE: scripts\items\misc\legend_skill_book.nut
     // context: legend_skill_book.::inherit().getTooltip.result.text
@@ -94207,6 +94494,10 @@ local pairs = [
         en = "Inflicts additional stacking [color=%damage%]2[/color] bleeding damage per turn, for 2 turns"
         es = "Inflige [color=%damage%]2[/color] de daño de sangrado acumulable adicional por turno, durante 2 turnos"
     }
+    // en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Block<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "[color=%positive%]+<_item.m.EffectChanceOrBonus>%[/color] to apply Bleeding to the Target on Hit <::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\items\weapons\named\legend_named_gladius.nut
     // context: legend_named_gladius.create.m.Description
     {
@@ -94342,6 +94633,10 @@ local pairs = [
         en = "A beautiful lute with a ornate body and strong neck. The artisan who made this instrument certainly knew what they were doing."
         es = "Un hermoso laúd con el cuerpo ornamentado y un mástil resistente. Quien hizo este instrumento sabía sin duda lo que hacía."
     }
+    // en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Hitpoints<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<_item.m.EffectChanceOrBonus>[/color] Fatigue<::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\items\weapons\named\legend_named_military_goedendag.nut
     // context: legend_named_military_goedendag.create.m.Description
     {
@@ -94714,7 +95009,7 @@ local pairs = [
     // context: legends_assassin_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_51.png[/img][/p][p] An assassin down on their luck with limited supplies. \n\n[color=#bcad8c]Dirty Deeds:[/color] You will grant the Backstabber perk to anyone who joins you. \n[color=#bcad8c]Underworld:[/color] You have a small chance of finding other Assassins for hire. Outlaws are 50% cheaper to hire and maintain, all other backgrounds are the same cost.\n[color=#bcad8c]Avatar:[/color] Begin alone. If you die, it is game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_51.png[/img][/p][p] Te dedicas al asesinato, pero la suerte te ha dado la espalda y apenas tienes provisiones. \n\n[color=#dda21f]Trabajos sucios:[/color] Concederás la ventaja Oportunista a todo el que se te una. \n[color=#dda21f]Bajos fondos:[/color] Tienes una pequeña probabilidad de encontrar otros Asesinos a sueldo. Los Proscritos cuestan un [color=%positive%]50%[/color] menos de contratar y mantener; los demás trasfondos cuestan lo mismo.\n[color=#dda21f]Avatar:[/color] Empiezas en solitario. Si mueres, se acaba la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_51.png[/img][/p][p]Te dedicas al asesinato, pero la suerte te ha dado la espalda y apenas tienes provisiones. \n\n[color=#dda21f]Trabajos sucios:[/color] Concederás la ventaja [color=#1e861e]Oportunista[/color] a todo el que se te una. \n[color=#dda21f]Bajos fondos:[/color] Tienes una pequeña probabilidad de encontrar otros Asesinos a sueldo. Los Proscritos cuestan un [color=#1e861e]50%[/color] menos de contratar y mantener; los demás trasfondos cuestan lo mismo.\n[color=#dda21f]Avatar:[/color] Empiezas en solitario. Si mueres, se acaba la partida.[/p]"
     }
     // context: legends_assassin_scenario.onHiredByScenario._bro.worsenMood()
     {
@@ -94756,7 +95051,7 @@ local pairs = [
     // context: legends_berserker_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_139.png[/img][/p][p]You are a barbarian berserker, driven by an unbound rage. Watching your family be slaughtered drove you into a self-destructive frenzy of violence and revenge.\n\n[color=#bcad8c]Berserker Madness:[/color] Unlock powerful abilities that allow you to fight naked and bare-handed.\n[color=#bcad8c]Infectious Rage:[/color] Only the insane, violent or desperate will join you. You will grant the Berserk perk to anyone who joins you in battle. You have a tiny chance of finding other berserkers for hire.\n[color=#bcad8c]Avatar:[/color] Begin alone. If you die, it is game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_139.png[/img][/p][p]Eres un berserker bárbaro movido por una furia sin límites. Ver cómo masacraban a tu familia te arrojó a un frenesí autodestructivo de violencia y venganza.\n\n[color=#dda21f]Locura berserker:[/color] Desbloqueas capacidades poderosas para luchar desnudo y a mano limpia.\n[color=#dda21f]Furia contagiosa:[/color] Solo se te unirán dementes, violentos o desesperados. Todo el que se te una en batalla obtiene la ventaja Berserker. Hay una probabilidad ínfima de encontrar otros berserkers a sueldo.\n[color=#dda21f]Avatar:[/color] Empiezas en solitario. Si mueres, se acaba la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_139.png[/img][/p][p]Eres un berserker bárbaro movido por una furia sin límites. Ver cómo masacraban a tu familia te arrojó a un frenesí autodestructivo de violencia y venganza.\n\n[color=#dda21f]Locura berserker:[/color] Desbloqueas capacidades poderosas para luchar desnudo y a mano limpia.\n[color=#dda21f]Furia contagiosa:[/color] Solo se te unirán dementes, violentos o desesperados. Todo el que se te una en batalla obtiene la ventaja [color=#1e861e]Berserker[/color]. Hay una probabilidad ínfima de encontrar otros berserkers a sueldo.\n[color=#dda21f]Avatar:[/color] Empiezas en solitario. Si mueres, se acaba la partida.[/p]"
     }
     // context: legends_berserker_scenario.onSpawnPlayer.houses[i].Faction.addPlayerRelation()
     {
@@ -94782,7 +95077,7 @@ local pairs = [
     // context: legends_crusader_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]Sent on a holy quest to rid the world of undead, you walk a righteous path. \n\n[color=#bcad8c]Pure of Heart:[/color] You cannot recruit outlaw backgrounds, while pious recruits and squires cost less.\n[color=#bcad8c]Strict Sermons:[/color] You will grant the Fortified Mind perk to any pious background that joins you. Find Pilgrims to aid you on your journey.\n[color=#bcad8c]Avatar:[/color] If your crusader dies, the campaign ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]Te enviaron en una misión sagrada para librar al mundo de los no muertos, y recorres una senda justa. \n\n[color=#dda21f]Pureza de corazón:[/color] No puedes reclutar trasfondos proscritos, y los reclutas piadosos y los escuderos cuestan menos.\n[color=#dda21f]Sermones estrictos:[/color] Concederás la ventaja Mentalidad fuerte a cualquier trasfondo piadoso que se te una. Encuentra Peregrinos que te ayuden en tu viaje.\n[color=#dda21f]Avatar:[/color] Si mueres, la campaña termina.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_35.png[/img][/p][p]Te enviaron en una misión sagrada para librar al mundo de los no muertos, y recorres una senda justa. \n\n[color=#dda21f]Pureza de corazón:[/color] No puedes reclutar trasfondos proscritos, y los reclutas piadosos y los escuderos cuestan menos.\n[color=#dda21f]Sermones estrictos:[/color] Concederás la ventaja [color=#1e861e]Mentalidad fuerte[/color] a cualquier trasfondo piadoso que se te una. Encuentra Peregrinos que te ayuden en tu viaje.\n[color=#dda21f]Avatar:[/color] Si mueres, la campaña termina.[/p]"
     }
     // context: legends_crusader_scenario.onHiredByScenario._bro.improveMood()
     {
@@ -94838,7 +95133,7 @@ local pairs = [
     // context: legends_escaped_slaves_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_166.png[/img][/p][p]You lead a group of slaves trying to escape their cruel fate, but you cannot run forever. Can you keep your band intact and start a new life as mercenaries?\n\n[color=#bcad8c]Escapees:[/color] Start with five escaped Indebted and find others held in captivity.\n[color=#bcad8c]Brothers in Chains:[/color] Your newfound family of Indebted are stronger together and gain skill based on how many you field.\n[color=#bcad8c]Downtrodden and Discarded:[/color] Good relations with any faction decay 15% faster and bad relations recover 15% slower.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_166.png[/img][/p][p]Lideras a un grupo de esclavos que intenta escapar de su cruel destino, pero no puedes huir para siempre. ¿Lograrás mantener unida a tu banda y empezar una nueva vida como mercenarios?\n\n[color=#dda21f]Fugitivos:[/color] Empiezas con cinco Endeudados fugados y encuentras a otros en cautiverio.\n[color=#dda21f]Hermanos encadenados:[/color] Tu nueva familia de Endeudados es más fuerte unida y gana destreza según cuántos despliegues.\n[color=#dda21f]Oprimidos y desechados:[/color] Las buenas relaciones con cualquier facción se deterioran un [color=%negative%]15%[/color] más rápido y las malas se recuperan un [color=%negative%]15%[/color] más despacio.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_166.png[/img][/p][p]Lideras a un grupo de esclavos que intenta escapar de su cruel destino, pero no puedes huir para siempre. ¿Lograrás mantener unida a tu banda y empezar una nueva vida como mercenarios?\n\n[color=#dda21f]Fugitivos:[/color] Empiezas con cinco Endeudados fugados y encuentras a otros en cautiverio.\n[color=#dda21f]Hermanos encadenados:[/color] Tu nueva familia de Endeudados es más fuerte unida y gana destreza según cuántos despliegues.\n[color=#dda21f]Oprimidos y desechados:[/color] Las buenas relaciones con cualquier facción se deterioran un [color=#a22424]15%[/color] más rápido y las malas se recuperan un [color=#a22424]15%[/color] más despacio.[/p]"
     }
     // context: legends_escaped_slaves_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -94937,7 +95232,7 @@ local pairs = [
     // context: legends_free_company_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_65.png[/img][/p][p]No desperate circumstances or fates to be rewritten. Take control of a successful mercenary company on the brink of becoming famous. \n[color=#bcad8c]Professional Army:[/color] Start with a roster of 5 experienced fighters in a well rounded company.\n[color=#bcad8c]Almost famous:[/color] Start with a larger roster size and professional renown.\n[color=#bcad8c]Soldiers of fortune:[/color] Can recruit everyone except unique backgrounds from other origins. No effect on trade, recruiting or upkeep.\n[color=#bcad8c]Recommended for newer players fresh from vanilla or who want a jump start.[/color][/p]"
-        es = "[p=c][img]gfx/ui/events/event_65.png[/img][/p][p]Ni circunstancias desesperadas ni destinos que reescribir. Toma el mando de una compañía mercenaria de éxito a punto de hacerse famosa. \n[color=#dda21f]Ejército profesional:[/color] Empiezas con 5 combatientes con experiencia en una compañía equilibrada.\n[color=#dda21f]Casi famosos:[/color] Empiezas con una plantilla más amplia y renombre de nivel profesional.\n[color=#dda21f]Soldados de fortuna:[/color] Puedes reclutar a cualquiera salvo los trasfondos únicos de otros orígenes. Sin efecto en el comercio, el reclutamiento ni la manutención.\n[color=#dda21f]Recomendado para quienes llegan del juego base o quieren empezar con ventaja.[/color][/p]"
+        es = "[p=c][img]gfx/ui/events/event_65.png[/img][/p][p]Ni circunstancias desesperadas ni destinos que reescribir. Toma el mando de una compañía mercenaria de éxito a punto de hacerse famosa. \n\n[color=#dda21f]Ejército profesional:[/color] Empiezas con 5 combatientes con experiencia en una compañía equilibrada.\n[color=#dda21f]Casi famosos:[/color] Empiezas con una plantilla más amplia y renombre de nivel profesional.\n[color=#dda21f]Soldados de fortuna:[/color] Puedes reclutar a cualquiera salvo los trasfondos únicos de otros orígenes. Sin efecto en el comercio, el reclutamiento ni la manutención.\n[color=#dda21f]Recomendado para quienes llegan del juego base o quieren empezar con ventaja.[/color][/p]"
     }
     // FILE: scripts\scenarios\world\legends_horse_scenario.nut
     // context: legends_horse_scenario.create.m.Name
@@ -94948,13 +95243,13 @@ local pairs = [
     // context: legends_horse_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_41.png[/img][/p][p]You are running a small trading caravan and have most of your crowns invested into trading goods. But the roads have become dangerous - brigands and greenskins lay in ambush, and there are rumors of even worse things out there.\n\n[color=#bcad8c]Caravan:[/color] Start with a trader and a donkey.\n[color=#bcad8c]Trader:[/color] Get 10% better prices for buying and selling.\n[color=#bcad8c]Not a Warrior:[/color] Start with no renown, and gain renown at half the normal rate.\n[color=#bcad8c]Bribery:[/color] Pay off human enemies instead of fighting them[/p]"
-        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p][p]Diriges una pequeña caravana comercial y tienes casi todas tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pielesverdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n[color=#dda21f]Caravana:[/color] Empiezas con tu comerciante y un burro.\n[color=#dda21f]Comerciante:[/color] Obtienes precios un [color=%positive%]10%[/color] mejores al comprar y vender.\n[color=#dda21f]Sin madera de guerrero:[/color] Empiezas sin renombre y ganas renombre a la mitad del ritmo normal.\n[color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de combatirlos[/p]"
+        es = "[p=c][img]gfx/ui/events/event_41.png[/img][/p][p]Diriges una pequeña caravana comercial y tienes casi todas tus coronas invertidas en mercancías. Pero los caminos se han vuelto peligrosos: bandidos y pieles verdes acechan emboscados, y se rumorea que ahí fuera hay cosas aún peores.\n\n[color=#dda21f]Caravana:[/color] Empiezas con tu comerciante y un burro.\n[color=#dda21f]Comerciante:[/color] Obtienes precios un [color=#1e861e]10%[/color] mejores al comprar y vender.\n[color=#dda21f]Sin madera de guerrero:[/color] Empiezas sin renombre y ganas renombre a [color=#a22424]la mitad[/color] del ritmo normal.\n[color=#dda21f]Soborno:[/color] Paga a los enemigos humanos en lugar de combatirlos[/p]"
     }
     // FILE: scripts\scenarios\world\legends_inquisition_scenario.nut
     // context: legends_inquisition_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_40.png[/img][/p]There is a great evil in the world, the undead walk the earth and cultists hide in every town. The holy must purge the filth.\n\n[color=#bcad8c]Endless Dead:[/color] Begins with the Undead Crisis already underway, and it can repeat \n\n[color=#bcad8c]Righteous Cause:[/color] Can't recruit outlaw backgrounds but more holy backgrounds available to hire\n[color=#bcad8c]Penitence:[/color] Anyone you hire gains the Mind over Body perk.\n"
-        es = "[p=c][img]gfx/ui/events/event_40.png[/img][/p]Hay un gran mal en el mundo: los no muertos caminan sobre la tierra y hay cultistas escondidos en cada pueblo. Los santos deben purgar la inmundicia.\n\n[color=#dda21f]Muertos sin fin:[/color] Empieza con la crisis de los no muertos ya en marcha, y puede repetirse \n\n[color=#dda21f]Causa justa:[/color] No puedes reclutar trasfondos de forajido, pero hay más trasfondos sagrados disponibles para contratar\n[color=#dda21f]Penitencia:[/color] Todo el que contrates obtiene la ventaja Mente sobre cuerpo.\n"
+        es = "[p=c][img]gfx/ui/events/event_40.png[/img][/p]Hay un gran mal en el mundo: los no muertos caminan sobre la tierra y hay cultistas escondidos en cada pueblo. Los santos deben purgar la inmundicia.\n\n[color=#dda21f]Muertos sin fin:[/color] Empieza con la crisis de los no muertos ya en marcha, y puede repetirse \n[color=#dda21f]Causa justa:[/color] No puedes reclutar trasfondos de forajido, pero hay más trasfondos sagrados disponibles para contratar\n[color=#dda21f]Penitencia:[/color] Todo el que contrates obtiene la ventaja [color=#1e861e]Mente sobre cuerpo[/color].\n"
     }
     // context: legends_inquisition_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -94985,12 +95280,12 @@ local pairs = [
     // context: legends_necro_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] Death is no barrier, others flee from its yawning abyss, but we embrace the other side. \n\n[color=#bcad8c]Dark Arts:[/color] Start with three apprentice necromancers, each with their own strengths and weaknesses. Killed fighters in your employ have a chance to survive as undead.\n[color=#bcad8c]Blood magic:[/color] Cultists, gravediggers and similar  backgrounds will cost 25% less to maintain and gain +10 melee skill. Gravediggers and graverobbers will aid you more in gathering corpses. Cannot hire pious backgrounds. Everyone else costs 20% more to upkeep.\n[color=#bcad8c]Avatars:[/color] If all three necromancers die, the spell is broken and the story ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#bcad8c]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#bcad8c]Magia de sangre:[/color] Los cultistas, sepultureros y trasfondos similares cuestan un 25% menos de mantener y obtienen +10 de Habilidad cuerpo a cuerpo. Los sepultureros y ladrones de tumbas te ayudarán más a reunir cadáveres. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un 20% más.\n[color=#bcad8c]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p]La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#dda21f]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#dda21f]Magia de sangre:[/color] Los cultistas, sepultureros y trasfondos similares cuestan un [color=#1e861e]25%[/color] menos de mantener y obtienen [color=#1e861e]+10[/color] de Habilidad cuerpo a cuerpo. Los sepultureros y ladrones de tumbas te ayudarán más a reunir cadáveres. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un [color=#a22424]20%[/color] más.\n[color=#dda21f]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
     }
     // context: legends_necro_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] Death is no barrier, others flee from its yawning abyss, but we embrace the other side. \n\n[color=#bcad8c]Dark arts:[/color] Start with three apprentice necromancers, each with their own strengths and weaknesses. Killed fighters in your employ have a chance to survive as undead.\n[color=#bcad8c]Gruesome harvest:[/color] Collect human corpses to fashion new minions, maintain them with medical supplies.\n[color=#bcad8c]Blood magic:[/color] Cultists and other macabre backgrounds will flock to join you and cost 25% less to maintain. Cannot hire pious backgrounds. Everyone else costs 50% more to upkeep.\n[color=#bcad8c]Avatars:[/color] If all three necromancers die, the spell is broken and the story ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#dda21f]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#dda21f]Cosecha macabra:[/color] Recoge cadáveres humanos para fabricar nuevos esbirros y mantenlos con medicina.\n[color=#dda21f]Magia de sangre:[/color] Los cultistas y otros trasfondos macabros acudirán en masa a unirse a ti y su mantenimiento costará un [color=%positive%]25%[/color] menos. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un [color=%negative%]50%[/color] más.\n[color=#dda21f]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p]La muerte no es ninguna barrera; otros huyen de su abismo insondable, pero nosotros abrazamos el otro lado. \n\n[color=#dda21f]Artes oscuras:[/color] Empiezas con tres aprendices de nigromante, cada uno con sus propias virtudes y defectos. Los combatientes a tu servicio que mueran tienen una probabilidad de sobrevivir como no muertos.\n[color=#dda21f]Cosecha macabra:[/color] Recoge cadáveres humanos para fabricar nuevos esbirros y mantenlos con medicina.\n[color=#dda21f]Magia de sangre:[/color] Los cultistas y otros trasfondos macabros acudirán en masa a unirse a ti y su mantenimiento costará un [color=#1e861e]25%[/color] menos. No puedes contratar trasfondos piadosos. El mantenimiento de todos los demás cuesta un [color=#a22424]50%[/color] más.\n[color=#dda21f]Avatares:[/color] Si los tres nigromantes mueren, el hechizo se rompe y la historia termina.[/p]"
     }
     // context: legends_necro_scenario.onSpawnAssets.bros[3].getBackground().m.RawDescription
     {
@@ -95026,7 +95321,7 @@ local pairs = [
     // context: legends_noble_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_96.png[/img][/p][p] You are a noble on the run from your house with your retainers. \n\n[color=#bcad8c]Usurper:[/color] Can unlock noble contracts from the start.\n[color=#bcad8c]Highborn:[/color] Nobles will cost 25% less, lowborns will cost 50% more, can't hire outlaws\n[color=#bcad8c]Trained leader:[/color] Your studies at the academy gave tactical skills, everyone begins with Tactical Maneuvers and future hires have Tactical Maneuvers as well.\n[color=#bcad8c]Avatar:[/color] if your character dies, it is game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_96.png[/img][/p][p] Perteneces a la nobleza y huyes de tu casa junto a tus vasallos. \n\n[color=#dda21f]Usurpación:[/color] Puedes desbloquear contratos de nobles desde el principio.\n[color=#dda21f]De alta cuna:[/color] Los nobles costarán un [color=%positive%]25%[/color] menos y los de baja cuna un [color=%negative%]50%[/color] más; no puedes contratar forajidos\n[color=#dda21f]Formación de mando:[/color] Tus estudios en la academia te dieron conocimientos tácticos: todos empiezan con la ventaja Maniobras tácticas, y los futuros reclutas también la tendrán.\n[color=#dda21f]Avatar:[/color] si tu personaje muere, se acaba la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_96.png[/img][/p][p]Perteneces a la nobleza y huyes de tu casa junto a tus vasallos. \n\n[color=#dda21f]Usurpación:[/color] Puedes desbloquear contratos de nobles desde el principio.\n[color=#dda21f]De alta cuna:[/color] Los nobles costarán un [color=#1e861e]25%[/color] menos y los de baja cuna un [color=#a22424]50%[/color] más; no puedes contratar forajidos\n[color=#dda21f]Formación de mando:[/color] Tus estudios en la academia te dieron conocimientos tácticos: todos empiezan con la ventaja [color=#1e861e]Maniobras tácticas[/color], y los futuros reclutas también la tendrán.\n[color=#dda21f]Avatar:[/color] si tu personaje muere, se acaba la partida.[/p]"
     }
     // context: legends_noble_scenario.onSpawnAssets.bros[1].getBackground().m.RawDescription
     {
@@ -95077,12 +95372,12 @@ local pairs = [
     // context: legends_nomad_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States will start and remain hostile. Northern Nobles will have a cold relationship with you but will not decline. Other Nomads are friendly to you.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Steppe settlements may contain Nomads displaced from their lands willing to fight for you. Nomads, Muladis, Indebted and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Indebted gain 'Colossus'.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta en el desierto. \n[color=#bcad8c]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado empiezan siendo hostiles y lo seguirán siendo. Los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Los demás nómadas te son amistosos.\n[color=#bcad8c]Vida nómada:[/color] El radio de visión aumenta un 30% en el mapa del mundo. En los asentamientos de la estepa puede haber nómadas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes, endeudados y danzarines de cuchillas cuestan un 25% menos de contratar y mantener.\n[color=#bcad8c]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «Esquivar». Los endeudados obtienen «Coloso».[/p]"
+        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta en el desierto. \n\n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado empiezan siendo hostiles y lo seguirán siendo. Los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Los demás nómadas te son amistosos.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=#1e861e]30%[/color] en el mapa del mundo. En los asentamientos de la estepa puede haber nómadas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes, endeudados y danzarines de cuchillas cuestan un [color=#1e861e]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «[color=#1e861e]Lector del viento[/color]» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «[color=#1e861e]Esquivar[/color]». Los endeudados obtienen «[color=#1e861e]Coloso[/color]».[/p]"
     }
     // context: legends_nomad_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Displaced from your land, take control of 4 nomads and a conscript hunted in the desert. \n[color=#bcad8c]Hunted:[/color] Start in the desert away from civilisation. City States are hostile and will always decline in favour with you while Northern Nobles will have a cold relationship with you but will not decline. The more nomads in your party the stronger this effect will be.\n[color=#bcad8c]Nomadic:[/color] Vision radius is increased by 30% on the world map. Settlements may contain Nomads and Bladedancers displaced from their lands willing to fight for you. Nomads, Muladis and Bladedancers cost 25% less to hire and upkeep.\n[color=#bcad8c]The Path of the Interloper:[/color] Nomads and Muladis gain the 'Wind Reader' perk when recruited. Bladedancers gain the 'Dodge' perk. Other Nomads are friendly to you.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta perseguidos en el desierto. \n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado son hostiles y su favor hacia ti no dejará de caer, mientras que los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Cuantos más nómadas haya en tu grupo, más fuerte será este efecto.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=%positive%]30%[/color] en el mapa del mundo. En los asentamientos puede haber nómadas y danzarines de cuchillas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes y danzarines de cuchillas cuestan un [color=%positive%]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «Lector del viento» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «Esquivar». Los demás nómadas te son amistosos.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_170.png[/img][/p][p]Lejos de la tierra que te arrebataron, toma el mando de 4 nómadas y un recluta perseguidos en el desierto. \n\n[color=#dda21f]Perseguidos:[/color] Empiezas en el desierto, lejos de la civilización. Las Ciudades Estado son hostiles y su favor hacia ti no dejará de caer, mientras que los nobles del norte mantendrán contigo una relación fría, pero no irá a peor. Cuantos más nómadas haya en tu grupo, más fuerte será este efecto.\n[color=#dda21f]Vida nómada:[/color] El radio de visión aumenta un [color=#1e861e]30%[/color] en el mapa del mundo. En los asentamientos puede haber nómadas y danzarines de cuchillas desplazados de sus tierras y dispuestos a luchar por ti. Los nómadas, muladíes y danzarines de cuchillas cuestan un [color=#1e861e]25%[/color] menos de contratar y mantener.\n[color=#dda21f]La senda del intruso:[/color] Los nómadas y muladíes obtienen la ventaja «[color=#1e861e]Lector del viento[/color]» al ser reclutados. Los danzarines de cuchillas obtienen la ventaja «[color=#1e861e]Esquivar[/color]». Los demás nómadas te son amistosos.[/p]"
     }
     // context: legends_nomad_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -95227,7 +95522,7 @@ local pairs = [
     // context: legends_rangers_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_115.png[/img][/p][p]Originally hailing from far afield, the rangers are sworn to protect their ancestral woodlands. Increasing intrusions have led the rangers to these lands. \n\n[color=#bcad8c]Outdoorsmen:[/color] Not everyone is cut out for the Rangers, some love nature and are eager to join, others will need more coin to convince. Outdoor recruits gain Pathfinder.\n[color=#bcad8c]Expert Scouts:[/color] You move faster on the campaign map and can always get a scouting report for any enemies near you.\n[color=#bcad8c]Guardians:[/color] If your ranger and druid die, its game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_115.png[/img][/p][p]Originarios de tierras lejanas, los guardabosques han jurado proteger los bosques de sus ancestros. Las crecientes intrusiones los han traído a estas tierras. \n\n[color=#dda21f]Gente de campo:[/color] No todo el mundo vale para los Guardabosques: a algunos les encanta la naturaleza y están deseando unirse, y a otros hará falta convencerlos con más monedas. Los reclutas acostumbrados a la vida al aire libre obtienen Rastreador.\n[color=#dda21f]Batidores expertos:[/color] Te mueves más rápido en el mapa de campaña y siempre puedes obtener un informe de exploración de cualquier enemigo cercano.\n[color=#dda21f]Guardianes:[/color] Si tu guardabosques y tu druida mueren, se acaba la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_115.png[/img][/p][p]Originarios de tierras lejanas, los guardabosques han jurado proteger los bosques de sus ancestros. Las crecientes intrusiones los han traído a estas tierras. \n\n[color=#dda21f]Gente de campo:[/color] No todo el mundo vale para los Guardabosques: a algunos les encanta la naturaleza y están deseando unirse, y a otros hará falta convencerlos con más monedas. Los reclutas acostumbrados a la vida al aire libre obtienen [color=#1e861e]Rastreador[/color].\n[color=#dda21f]Batidores expertos:[/color] Te mueves más rápido en el mapa de campaña y siempre puedes obtener un informe de exploración de cualquier enemigo cercano.\n[color=#dda21f]Guardianes:[/color] Si tu guardabosques y tu druida mueren, se acaba la partida.[/p]"
     }
     // context: legends_rangers_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -95278,7 +95573,7 @@ local pairs = [
     // context: legends_risen_legion_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_73.png[/img][/p]An ancient legion risen from the dead with orders to reclaim the world.\n\n[color=#bcad8c]Dreaded:[/color] All towns will begin and stay hostile to you.\n[color=#bcad8c]Fighting Legion:[/color] Higher than average marching speed across difficult terrain, begin with 8 fighters and field up to 25.\n[color=#bcad8c]Dead Walking:[/color] You cannot hire in towns, but you may find recruits by patrolling near Mass graves, Sunken Castles and The Monolith. Ancient dead are allied to you.\n"
-        es = "[p=c][img]gfx/ui/events/event_73.png[/img][/p]Una antigua legión alzada de entre los muertos con órdenes de reconquistar el mundo.\n\n[color=#dda21f]Temidos:[/color] Todas las ciudades te serán hostiles desde el principio y para siempre.\n[color=#dda21f]Legión combatiente:[/color] Velocidad de marcha superior a la media en terreno difícil; empiezas con 8 combatientes y puedes desplegar hasta [color=%positive%]25[/color].\n[color=#dda21f]Muertos andantes:[/color] No puedes contratar en las ciudades, pero puedes encontrar reclutas patrullando cerca de fosas comunes, castillos hundidos y el Monolito. Los antiguos muertos son tus aliados.\n"
+        es = "[p=c][img]gfx/ui/events/event_73.png[/img][/p]Una antigua legión alzada de entre los muertos con órdenes de reconquistar el mundo.\n\n[color=#dda21f]Temidos:[/color] Todas las ciudades te serán hostiles desde el principio y para siempre.\n[color=#dda21f]Legión combatiente:[/color] Velocidad de marcha superior a la media en terreno difícil; empiezas con 8 combatientes y puedes desplegar hasta [color=#1e861e]25[/color].\n[color=#dda21f]Muertos andantes:[/color] No puedes contratar en las ciudades, pero puedes encontrar reclutas patrullando cerca de fosas comunes, castillos hundidos y el Monolito. Los antiguos muertos son tus aliados.\n"
     }
     // context: legends_risen_legion_scenario.onSpawnPlayer.n.addPlayerRelation()
     {
@@ -95289,7 +95584,7 @@ local pairs = [
     // context: legends_seer_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]After studying alchemy and mystic secrets for years, you have set out to confront the evils of the world \n\n[color=#bcad8c]Bookworm:[/color] Educated people want to work for you, the uneducated find you boring to be around.\n[color=#bcad8c]Teacher[/color] Anyone you fight with gains the Student perk.\n[color=#bcad8c]Avatar:[/color] If your seer dies, the campaign ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]Tras estudiar alquimia y secretos místicos durante años, te has puesto en marcha para enfrentarte a los males del mundo \n\n[color=#dda21f]Ratón de biblioteca:[/color] La gente instruida quiere trabajar para ti; a la que no lo es le aburre tu compañía.\n[color=#dda21f]Mentor[/color] Todo el que luche contigo obtiene la ventaja Estudiante.\n[color=#dda21f]Avatar:[/color] Si tu vidente muere, la campaña termina.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]Tras estudiar alquimia y secretos místicos durante años, te has puesto en marcha para enfrentarte a los males del mundo \n\n[color=#dda21f]Ratón de biblioteca:[/color] La gente instruida quiere trabajar para ti; a la que no lo es le aburre tu compañía.\n[color=#dda21f]Mentor[/color] Todo el que luche contigo obtiene la ventaja [color=#1e861e]Estudiante[/color].\n[color=#dda21f]Avatar:[/color] Si tu vidente muere, la campaña termina.[/p]"
     }
     // context: legends_seer_scenario.onHiredByScenario._bro.improveMood()
     {
@@ -95322,7 +95617,7 @@ local pairs = [
         // this.m.Description = "[p=c][img]gfx/ui/events/event_91.png[/img][/p][p]Born into a world dominated by kings and bishops, you have studied the old ways of the wise women. Now you lead a band of powerful women shaping their own destinies. \n\n[color=#bcad8c]Sisterhood:[/color] You can only hire women and each gains the [color=" + this.Const.UI.Color.Perk + "]Resillient[/color] perk.\n[color=#bcad8c]Threads of fate:[/color] Your chants and trances alter the minds of your allies and enemies.\n[color=#bcad8c]Rune stones:[/color] You can craft powerful items imbued with ancient runes.\n[color=#bcad8c]Avatar:[/color] If you die, it is game over.[/p]";
         mode = "pattern"
         en = "[p=c][img]gfx/ui/events/event_91.png[/img][/p][p]Born into a world dominated by kings and bishops, you have studied the old ways of the wise women. Now you lead a band of powerful women shaping their own destinies. \n\n[color=#bcad8c]Sisterhood:[/color] You can only hire women and each gains the [color=<color:str>]Resillient[/color] perk.\n[color=#bcad8c]Threads of fate:[/color] Your chants and trances alter the minds of your allies and enemies.\n[color=#bcad8c]Rune stones:[/color] You can craft powerful items imbued with ancient runes.\n[color=#bcad8c]Avatar:[/color] If you die, it is game over.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_91.png[/img][/p][p]Nacida en un mundo dominado por reyes y obispos, has estudiado las viejas costumbres de las mujeres sabias. Ahora lideras a un grupo de mujeres poderosas que forjan su propio destino. \n\n[color=#dda21f]Las Hermanas:[/color] Solo puedes contratar mujeres y cada una obtiene la ventaja [color=<color>]Resiliente[/color].\n[color=#dda21f]Hilos del destino:[/color] Tus cánticos y trances alteran la mente de tus aliados y enemigos.\n[color=#dda21f]Piedras rúnicas:[/color] Puedes fabricar objetos poderosos imbuidos de runas antiguas.\n[color=#dda21f]Avatar:[/color] Si mueres, se acaba la partida.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_91.png[/img][/p][p]Nacida en un mundo dominado por reyes y obispos, has estudiado las viejas costumbres de las mujeres sabias. Ahora lideras a un grupo de mujeres poderosas que forjan su propio destino. \n\n[color=#dda21f]Las Hermanas:[/color] Solo puedes contratar mujeres y cada una obtiene la ventaja [color=#1e861e]Resiliente[/color].\n[color=#dda21f]Hilos del destino:[/color] Tus cánticos y trances alteran la mente de tus aliados y enemigos.\n[color=#dda21f]Piedras rúnicas:[/color] Puedes fabricar objetos poderosos imbuidos de runas antiguas.\n[color=#dda21f]Avatar:[/color] Si mueres, se acaba la partida.[/p]"
     }
     // context: legends_sisterhood_scenario.onHiredByScenario._bro.improveMood()
     {
@@ -95333,12 +95628,12 @@ local pairs = [
     // context: legends_solo_necro_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] What is there to do when you have reached the top? Perhaps more dangers and intrigue await? \n\n[color=#bcad8c]Dark Sway:[/color] Start with a master necromancer, two undead and three mortals. The master necromancer gains experience faster, but the story ends if he dies. Puppets under your control gain bonus health..\n[color=#bcad8c]Morbid Company:[/color] Cultists, Gravediggers, Graverobbers and Anatomists will flock to join you and gain the 'Siphon' skill. Cannot hire pious backgrounds and other mortals will get sick under your command.There is a chance mortals in your party will be risen again as undead if killed.\n[color=#bcad8c]A Terrible Reputation:[/color] Recruits cannot hate undead, relationships are poor with all factions and degrade slowly each day. Undead are passive towards you, and will steadily gain in relationship over time if betrayed.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] ¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#bcad8c]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos no muertos y tres mortales. Tu nigromante gana experiencia más rápido, pero la historia termina si muere. Las marionetas bajo tu control obtienen una bonificación de salud.\n[color=#bcad8c]Compañía morbosa:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad «Absorber». No puedes contratar trasfondos piadosos, y los demás mortales enfermarán bajo tu mando. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#bcad8c]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son traicionados.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p]¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#dda21f]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos no muertos y tres mortales. Tu nigromante gana experiencia más rápido, pero la historia termina si muere. Las marionetas bajo tu control obtienen una bonificación de salud.\n[color=#dda21f]Compañía morbosa:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad «[color=#1e861e]Absorber[/color]». No puedes contratar trasfondos piadosos, y los demás mortales enfermarán bajo tu mando. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#dda21f]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son traicionados.[/p]"
     }
     // context: legends_solo_necro_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] What is there to do when you have reached the top? Perhaps more dangers and intrigue await? \n\n[color=#bcad8c]Dark sway:[/color] Start with a master necromancer, two puppets and three mortals.\n[color=#bcad8c]Not a fighter:[/color] The master necromancer gains martial perks later into their development, but gains experience faster. If the master necromancer dies, the binds are broken and the journey ends. Puppets under your control gain bonuses to health, while mortals wither away from sickness. There is a chance mortals in your party will be risen again as undead if killed.\n[color=#bcad8c]Dark company:[/color] Cultists, Gravediggers, Graverobbers and Anatomists will flock to join you and gain the 'Siphon' skill. Most other backgrounds cost 20% more to recruit and maintain. Cannot hire pious backgrounds.\n[color=#bcad8c]A terrible reputation:[/color] Recruits cannot hate the undead, relationships are poor with all factions and degrade slowly each day. Undead are passive towards you, and will steadily gain in relationship over time if attacked.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p] ¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#dda21f]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos marionetas y tres mortales.\n[color=#dda21f]Sin madera de luchador:[/color] Tu nigromante obtiene ventajas marciales más adelante en su desarrollo, pero gana experiencia más rápido. Si tu nigromante muere, los lazos se rompen y el viaje termina. Las marionetas bajo tu control obtienen bonificaciones de salud, mientras que los mortales se consumen por la enfermedad. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#dda21f]Compañía oscura:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad «Absorber». La mayoría de los demás trasfondos cuestan un [color=%negative%]20%[/color] más de reclutar y mantener. No puedes contratar trasfondos piadosos.\n[color=#dda21f]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son atacados.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_29.png[/img][/p][p]¿Qué queda por hacer cuando has llegado a la cima? ¿Quizá te esperan más peligros e intrigas? \n\n[color=#dda21f]Dominio oscuro:[/color] Empiezas con tu nigromante, ya en plena maestría, dos marionetas y tres mortales.\n[color=#dda21f]Sin madera de luchador:[/color] Tu nigromante obtiene ventajas marciales más adelante en su desarrollo, pero gana experiencia más rápido. Si tu nigromante muere, los lazos se rompen y el viaje termina. Las marionetas bajo tu control obtienen bonificaciones de salud, mientras que los mortales se consumen por la enfermedad. Hay una probabilidad de que los mortales de tu grupo se levanten de nuevo como no muertos si mueren.\n[color=#dda21f]Compañía oscura:[/color] Los cultistas, sepultureros, ladrones de tumbas y anatomistas acudirán en masa a unirse a ti y obtendrán la habilidad «[color=#1e861e]Absorber[/color]». La mayoría de los demás trasfondos cuestan un [color=#a22424]20%[/color] más de reclutar y mantener. No puedes contratar trasfondos piadosos.\n[color=#dda21f]Una reputación terrible:[/color] Los reclutas no pueden odiar a los no muertos, las relaciones con todas las facciones son malas y empeoran poco a poco cada día. Los no muertos se muestran pasivos contigo y su relación mejorará de forma constante con el tiempo si son atacados.[/p]"
     }
     // context: legends_solo_necro_scenario.onSpawnAssets.bros[1].getBackground().m.RawDescription
     {
@@ -95384,7 +95679,7 @@ local pairs = [
     // context: legends_troupe_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_26.png[/img][/p]The life of an artist is not an easy one, misunderstood and under appreciated. Perhaps performers will have more luck together, find an audience, travel the world, or at least stop having things thrown at you. \n\n[color=#bcad8c]Acrobatics:[/color] Anyone you hire gains the Leap ability \n[color=#bcad8c]Exposure:[/color] You will encounter more performers, and they will be cheaper to hire.\n[color=#bcad8c]Busking:[/color] You gain 10 crowns each day for each member of the troupe. Tavern rumors and drinks are cheaper."
-        es = "[p=c][img]gfx/ui/events/event_26.png[/img][/p]La vida de artista no es fácil: incomprendida e infravalorada. Quizá los intérpretes tengan más suerte juntos: encontrar público, recorrer el mundo o, al menos, dejar de recibir cosas lanzadas a la cabeza. \n\n[color=#dda21f]Acrobacias:[/color] Todo el que contrates obtiene la habilidad Salto \n[color=#dda21f]Notoriedad:[/color] Te encontrarás con más artistas, y serán más baratos de contratar.\n[color=#dda21f]Actuar en la calle:[/color] Ganas [color=%positive%]10[/color] coronas al día por cada miembro de la compañía. Los rumores y las bebidas de la taberna son más baratos."
+        es = "[p=c][img]gfx/ui/events/event_26.png[/img][/p]La vida de artista no es fácil: incomprendida e infravalorada. Quizá los intérpretes tengan más suerte juntos: encontrar público, recorrer el mundo o, al menos, dejar de recibir cosas lanzadas a la cabeza. \n\n[color=#dda21f]Acrobacias:[/color] Todo el que contrates obtiene la habilidad [color=#1e861e]Salto[/color] \n[color=#dda21f]Notoriedad:[/color] Te encontrarás con más artistas, y serán más baratos de contratar.\n[color=#dda21f]Actuar en la calle:[/color] Ganas [color=#1e861e]10[/color] coronas al día por cada miembro de la compañía. Los rumores y las bebidas de la taberna son más baratos."
     }
     // context: legends_troupe_scenario.onSpawnAssets.bros[0].getBackground().m.RawDescription
     {
@@ -96355,7 +96650,7 @@ local pairs = [
     // context: legend_flagellate_skill.create.m.KilledString
     {
         en = "Flaggelated to death"
-        es = "Flagelado hasta la muerte"
+        es = "Flagelado"
     }
     // context: legend_flagellate_skill.getTooltip.ret.push().text
     {
@@ -97509,7 +97804,7 @@ local pairs = [
     // context: legend_song_of_life_skill.getTooltip.ret.text
     {
         // text = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]",
-        // «Song of War» es errata de Legends: el código da la mitad a quien ya tiene LegendSongOfLife.
+        // «Song of War» es errata de Legends, corregida en la 20.0.10: el código da la mitad a quien ya tiene LegendSongOfLife.
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Hitpoints to allies within 8 tiles and [color=%positive%]%_bonusHalf%[/color] to allies who have already been affected by [color=%skill%]Song of War[/color]"
         es = "Restaura [color=%positive%]%_bonus%[/color] Puntos de vida a los aliados en un radio de 8 casillas y [color=%positive%]%_bonusHalf%[/color] a los aliados que ya hayan recibido el efecto de [color=%skill%]Canción de vida[/color]"
@@ -97883,6 +98178,11 @@ local pairs = [
         // text = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]",
         mode = "pattern"
         en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]Warchant[/color]"
+        es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas que ya hayan recibido el efecto de [color=%skill%]Canto de guerra[/color]"
+    }
+    // context: legend_war_chant_skill.getTooltip.ret.text
+    {
+        en = "Restores [color=%positive%]%_bonus%[/color] Fatigue to allies within 8 tiles that have already been affected by [color=%skill%]War Chant[/color]"
         es = "Recupera [color=%positive%]%_bonus%[/color] de Fatiga a los aliados en un radio de 8 casillas que ya hayan recibido el efecto de [color=%skill%]Canto de guerra[/color]"
     }
     // FILE: scripts\skills\actives\legend_warfork_disarm_skill.nut
@@ -100668,7 +100968,7 @@ local pairs = [
     // context: legend_curseofyears_effect.create.m.KilledString
     {
         en = "Died over time"
-        es = "Murió con el paso del tiempo"
+        es = "Muerto de vejez"
     }
     // context: legend_curseofyears_effect.getDescription
     {
@@ -100767,7 +101067,7 @@ local pairs = [
     // context: legend_disintegrating_effect.create.m.KilledString
     {
         en = "Disintegrated"
-        es = "Se desintegró"
+        es = "Desintegrado"
     }
     // context: legend_disintegrating_effect.applyDamage.::Tactical.EventLog.log()
     {
@@ -101389,8 +101689,9 @@ local pairs = [
     {
         // return ::Legends.Text.inlineIcons("immunity") + " to Zone of Control if " + ::Legends.Text.inlineIcons("health") + " < [color=%positive%]50%[/color]";
         mode = "pattern"
-        en = "<i1:str> to Zone of Control if <i2:str> < [color=%positive%]50%[/color]"
-        es = "<i1> a la Zona de Control si <i2> < [color=%positive%]50%[/color]"
+        // el «<» va como captura: Rosetta no admite uno literal en un patrón
+        en = "<i1:str> to Zone of Control if <i2:str> <menor:word> [color=%positive%]50%[/color]"
+        es = "<i1> a la Zona de Control si <i2> <menor> [color=%positive%]50%[/color]"
     }
     // FILE: scripts\skills\effects\legend_orc_behemoth_potion_effect.nut
     // context: legend_orc_behemoth_potion_effect.create.m.Description
@@ -101668,7 +101969,7 @@ local pairs = [
     // context: legend_redback_spider_poison_effect.create.m.KilledString
     {
         en = "Died from redback poison"
-        es = "Murió por veneno de araña de espalda roja"
+        es = "Envenenado"
     }
     // context: legend_redback_spider_poison_effect.getTooltip.tooltip.extend().text
     {
@@ -102453,6 +102754,8 @@ local pairs = [
         en = "[color=%negative%]-10%[/color] <i1:str>, [color=%negative%]-1[/color] <i2:str>, [color=%negative%]-10[/color] <i3:str> of surrounding enemies"
         es = "[color=%negative%]-10%[/color] <i1>, [color=%negative%]-1[/color] <i2>, [color=%negative%]-10[/color] <i3> de los enemigos circundantes"
     }
+    // en = "[color=%negative%]-10[/color] Resolve of any opponent engaged in melee"
+    // cubierto por el patrón «<v:int_tag> Resolve of any opponent engaged in melee»
     // FILE: scripts\skills\injury_permanent\legend_infected_injury.nut
     // context: legend_infected_injury.create.m.Name
     {
@@ -103571,6 +103874,13 @@ local pairs = [
     // en = "Current: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 0)*100>%[/color]"  // cubierto por el patrón "Current: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
     // context: profession_legend_alchemy.getDynamicTooltip.ret.push().text
     // en = "Next: [color=%positive%]<::Legends.Professions.getProfessionEffect(_def, 1)*100>%[/color]"  // cubierto por el patrón "Next: [color=%positive%]<v:str>[/color]" de este lote (la captura se lleva el %)
+    // context: profession_legend_alchemy.getDynamicTooltip.ret.text
+    {
+        // text = "Current level: " + ::Legends.Professions.getCurrentProfessionLevel(_def)
+        mode = "pattern"
+        en = "Current level: <n:int>"
+        es = "Nivel actual: <n>"
+    }
     // FILE: scripts\skills\professions\profession_legend_ammo_scrounger.nut
     // context: profession_legend_ammo_scrounger.getDynamicTooltip.ret.text
     {
@@ -103811,6 +104121,10 @@ local pairs = [
     }
     // context: profession_legend_favoured_enemy.getDynamicTooltip.tooltip.push().text
     // en = " XP"  // trozo final de la barra de progreso ("" + n + " / " + m + " XP"); el texto completo nunca es solo esto
+    // en = "<format(This character has already made ::Legends.Text.highlightForLightBackground(stats.Kills) favored enemy kills for a total of ::Legends.Text.highlightForLightBackground(stats.XP) XP)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<format(This character has not made any favored enemy kills yet)>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\skills\professions\profession_legend_ferret_it_out.nut
     // context: profession_legend_ferret_it_out.getDynamicTooltip.ret.text
     {
@@ -105517,6 +105831,10 @@ local pairs = [
         en = "Give various camp tasks to your mercenaries while taking a break from marching."
         es = "Asigna diversas tareas del campamento a tus mercenarios mientras descansan de la marcha."
     }
+    // en = "<names[0]> moves<text>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
+    // en = "<names.len()> brothers move<text>"
+    // cubierto por un patrón del corpus: el mismo texto con otro código
     // FILE: scripts\ui\screens\world\camp_screen.nut
     // context: camp_screen.m.ModuleConfig.[::Legends.Camp.CampBuildings.Commander].name
     // en = "Commander"  // nombre interno del módulo: forma la ruta camp_commander_dialog_module y la llamada JS showCommanderDialog; no se muestra
@@ -105959,6 +106277,13 @@ local pairs = [
         mode = "pattern"
         en = "<text:str> [color=%negative%]x<stacks:int>[/color]"
         es = "<text> [color=%negative%]x<stacks>[/color]"
+    }
+    // context: pushSection.itemRow.text
+    {
+        // la suma entera de jimmys_tooltips.nut, con el icono de munición detrás
+        mode = "pattern"
+        en = "<text:str> Ammo: <ammo:int> / <ammomax:int> <icon:str>"
+        es = "<text> Munición: <ammo> / <ammomax> <icon>"
     }
     // context: ::ModJimmysTooltips.modTacticalTooltip.pushSection.tooltip.push().text
     {
@@ -106646,7 +106971,7 @@ local pairs = [
     // context: legends_mage_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]You have always been different from those around you. By training your spirit, you discovered that you could concentrate the magic that normally only exists as a whisper in the background. Bring together those who would support you and make good use of your power.\n\n[color=#bcad8c]Sage:[/color] Educated people want to work for you, the uneducated fear you.\n[color=#bcad8c]Teacher[/color] Anyone you fight with gains the Student perk.\n[color=#bcad8c]Avatar:[/color] If your mage dies, the campaign ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]Siempre te has diferenciado de quienes te rodean. Al entrenar tu espíritu, descubriste que podías concentrar la magia que normalmente solo existe como un susurro de fondo. Reúne a quienes estén dispuestos a apoyarte y haz buen uso de tu poder.\n\n[color=#dda21f]Sabiduría:[/color] La gente instruida quiere trabajar para ti; la que no lo es te teme.\n[color=#dda21f]Mentor[/color] Todo el que luche contigo obtiene la ventaja Estudiante.\n[color=#dda21f]Avatar:[/color] Si tu personaje muere, la campaña termina.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_120.png[/img][/p][p]Siempre te has diferenciado de quienes te rodean. Al entrenar tu espíritu, descubriste que podías concentrar la magia que normalmente solo existe como un susurro de fondo. Reúne a quienes estén dispuestos a apoyarte y haz buen uso de tu poder.\n\n[color=#dda21f]Sabiduría:[/color] La gente instruida quiere trabajar para ti; la que no lo es te teme.\n[color=#dda21f]Mentor[/color] Todo el que luche contigo obtiene la ventaja [color=#1e861e]Estudiante[/color].\n[color=#dda21f]Avatar:[/color] Si tu personaje muere, la campaña termina.[/p]"
     }
     // context: legends_mage_scenario.onHiredByScenario._bro.improveMood()
     {
@@ -106677,7 +107002,7 @@ local pairs = [
     // context: legends_scaling_beggar_scenario.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_70.png[/img][/p][p]A lowly unskilled beggar, you witnessed something in an alley and now a noble house wants you dead. This is a challenge run with a very weak starting character. Can you awaken the true power of your avatar? \n\n[color=#bcad8c]Knows Too Much:[/color] All noble houses hate you.\n[color=#bcad8c]Learning in battles[/color]:  The beggar can gain stats and perks by defeating enemies.\n[color=#bcad8c]Begin alone Avatar[/color]: If the beggar dies, the campaign ends.\n[color=#bcad8c]Dirty Peasant[/color]: You can only hire lowerborn backgrounds.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_70.png[/img][/p][p]Malvives mendigando sin oficio alguno; presenciaste algo en un callejón y ahora una casa noble quiere acabar contigo. Es una partida de desafío con un personaje inicial muy débil. ¿Lograrás despertar el verdadero poder de tu avatar? \n\n[color=#dda21f]Sabe demasiado:[/color] Todas las casas nobles te odian.\n[color=#dda21f]Aprender en batalla[/color]:  Tu personaje puede ganar atributos y ventajas derrotando enemigos.\n[color=#dda21f]Avatar en solitario[/color]: Si tu personaje muere, la campaña termina.\n[color=#dda21f]Mugre campesina[/color]: Solo puedes contratar trasfondos de baja cuna.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_70.png[/img][/p][p]Malvives mendigando sin oficio alguno; presenciaste algo en un callejón y ahora una casa noble quiere acabar contigo. Es una partida de desafío con un personaje inicial muy débil. ¿Lograrás despertar el verdadero poder de tu avatar? \n\n[color=#dda21f]Sabe demasiado:[/color] Todas las casas nobles te odian.\n[color=#dda21f]Aprender en batalla[/color]: Tu personaje puede ganar atributos y ventajas derrotando enemigos.\n[color=#dda21f]Avatar en solitario[/color]: Si tu personaje muere, la campaña termina.\n[color=#dda21f]Mugre campesina[/color]: Solo puedes contratar trasfondos de baja cuna.[/p]"
     }
     // FILE: scripts\skills\actives\legend_albedo_skill.nut
     // context: legend_albedo_skill.create.m.Description
@@ -109834,6 +110159,151 @@ local pairs = [
         en = "Not affected by mood. Experience is gained at 75% normal rate."
         es = "No le afecta el estado de ánimo. Gana experiencia a un 75% del ritmo normal."
     }
+    // Textos nuevos de la 20 en ficheros que el repositorio de Legends no trae
+    // (los genera al compilar): solo se ven en el zip publicado.
+    // FILE: scripts\items\legend_armor\chain\legend_armor_nomad_mail.nut
+    // context: legend_armor_nomad_mail.create.m.Name
+    {
+        en = "Nomad Mail"
+        es = "Malla nómada"
+    }
+    // context: legend_armor_nomad_mail.create.m.Description
+    {
+        en = "A set of short chain mail worn by nomads, adapted to serve in hotter climates."
+        es = "Una cota de malla corta que llevan los nómadas, adaptada a climas más calurosos."
+    }
+    // FILE: scripts\items\legend_armor\chain\legend_armor_rusty_mail_shirt.nut
+    // context: legend_armor_rusty_mail_shirt.create.m.Description
+    {
+        en = "A light mail shirt which has seen better times, but still grants decent protection."
+        es = "Una camisa de malla ligera que ha conocido tiempos mejores, pero que aún ofrece una protección decente."
+    }
+    // FILE: scripts\items\legend_armor\cloak\legend_armor_cloak_vala.nut
+    // context: legend_armor_cloak_vala.create.m.ArmorDescription
+    {
+        en = "Includes a light, rugged cloak."
+        es = "Incluye una capa ligera y resistente."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_diviner_jacket.nut
+    // context: legend_armor_diviner_jacket.create.m.NameList
+    {
+        en = "Empyrean Coat"
+        es = "Cota empírea"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_horn_plate_named.nut
+    // context: legend_armor_horn_plate_named.create.m.NameList
+    {
+        en = "Showstopper"
+        es = "Fin del espectáculo"
+    }
+    // context: legend_armor_horn_plate_named.create.m.NameList
+    {
+        en = "Impasse"
+        es = "Punto muerto"
+    }
+    // context: legend_armor_horn_plate_named.create.m.Description
+    {
+        en = "A sturdy breastplate with a matching set of greaves made of a material harvested from a great beast."
+        es = "Una robusta coraza con grebas a juego, hecha con un material arrancado a una gran bestia."
+    }
+    // context: legend_armor_horn_plate_named.create.m.ArmorDescription
+    {
+        en = "Includes a sturdy breastplate with greaves."
+        es = "Incluye una robusta coraza con grebas."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_plate_chest.nut
+    // context: legend_armor_plate_chest.create.m.Name
+    {
+        en = "Breastplate"
+        es = "Coraza"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_rotten_plate_chest.nut
+    // context: legend_armor_rotten_plate_chest.create.m.Name
+    {
+        en = "Decayed Breastplate"
+        es = "Coraza deteriorada"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_segmented_breastplate.nut
+    // context: legend_armor_segmented_breastplate.create.m.Name
+    {
+        en = "Segmented Breastplate"
+        es = "Coraza segmentada"
+    }
+    // context: legend_armor_segmented_breastplate.create.m.Description
+    {
+        en = "A heavy breastplate comprised of small steel plates, which allow good movement range and protection."
+        es = "Una pesada coraza de pequeñas placas de acero que ofrece libertad de movimiento y buena protección."
+    }
+    // context: legend_armor_segmented_breastplate.create.m.ArmorDescription
+    {
+        en = "Includes a breastplate of small steel plates."
+        es = "Incluye una coraza de pequeñas placas de acero."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_southern_leather_scale.nut
+    // context: legend_armor_southern_leather_scale.create.m.Name
+    {
+        en = "Nomad Leather Scale Armor"
+        es = "Armadura nómada de cuero con escamas"
+    }
+    // context: legend_armor_southern_leather_scale.create.m.Description
+    {
+        en = "A worn-down, heavy armor made of leather scales grafted onto a tunic."
+        es = "Una armadura pesada y gastada, hecha de escamas de cuero cosidas sobre una túnica."
+    }
+    // context: legend_armor_southern_leather_scale.create.m.ArmorDescription
+    {
+        en = "Includes a heavy leather scale armor."
+        es = "Incluye una pesada armadura de escamas de cuero."
+    }
+    // FILE: scripts\items\legend_helmets\hood\legend_helmet_demon_alp_hood.nut
+    // context: legend_helmet_demon_alp_hood.create.m.Name
+    {
+        en = "Demon Alp Hood"
+        es = "Capucha de Alp demoníaco"
+    }
+    // context: legend_helmet_demon_alp_hood.create.m.Description
+    {
+        en = "A hood stitched from the skin of a demon that hunts in the night."
+        es = "Una capucha cosida con la piel de un demonio que caza de noche."
+    }
+    // FILE: scripts\items\legend_helmets\hood\legend_helmet_mountain_hood.nut
+    // context: legend_helmet_mountain_hood.create.m.Name
+    {
+        en = "Mountain Hood"
+        es = "Capucha de montaña"
+    }
+    // context: legend_helmet_mountain_hood.create.m.Description
+    {
+        en = "A hood cut from the hide and jaw of a rock unhold."
+        es = "Una capucha cortada de la piel y la mandíbula de un trol de roca."
+    }
+    // FILE: scripts\items\legend_helmets\vanity\legend_helmet_demon_alp_mask.nut
+    // context: legend_helmet_demon_alp_mask.create.m.Name
+    {
+        en = "Demon Alp Mask"
+        es = "Máscara de Alp demoníaco"
+    }
+    // context: legend_helmet_demon_alp_mask.create.m.Description
+    {
+        en = "A mask made from the grinning face of a demon that hunts in the night."
+        es = "Una máscara hecha con la cara sonriente de un demonio que caza de noche."
+    }
+    // context: legend_helmet_demon_alp_mask.create.m.ArmorDescription
+    {
+        en = "Includes a grinning demon mask."
+        es = "Incluye una máscara de demonio sonriente."
+    }
+    // FILE: scripts\items\legend_helmets\vanity\legend_helmet_mountain_mask.nut
+    // context: legend_helmet_mountain_mask.create.m.Description
+    {
+        en = "A face plate carved from the stone-like skull of a rock unhold."
+        es = "Una placa facial tallada en el cráneo pétreo de un trol de roca."
+    }
+    // context: legend_helmet_mountain_mask.create.m.ArmorDescription
+    {
+        en = "Includes a stone-like face plate."
+        es = "Incluye una placa facial de aspecto pétreo."
+    }
     // FILE: scripts\items\legend_armor\chain\legend_armor_ancient_double_mail.nut
     // Scripts que trae el zip de Legends 19.4.22 y no su fuente pública (armaduras y cascos por capas).
     // context: legend_armor_ancient_double_mail.create.m.Description
@@ -109884,6 +110354,12 @@ local pairs = [
         en = "Heavy chain mail that offers good protection, but is very fatiguing to wear."
         es = "Una cota de malla pesada que ofrece buena protección, pero es muy fatigante de llevar."
     }
+    // en = "hauberk_<variant>"
+    // nombre de sprite
+    // en = "hauberk_<variant>_damaged"
+    // nombre de sprite
+    // en = "hauberk_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\chain\legend_armor_hauberk_full.nut
     // context: legend_armor_hauberk_full.create.m.Name
     {
@@ -110134,6 +110610,12 @@ local pairs = [
         en = "Includes a rustic wool cloak."
         es = "Incluye una capa rústica de lana."
     }
+    // en = "cloak_<variant>"
+    // nombre de sprite
+    // en = "cloak_<variant>_damaged"
+    // nombre de sprite
+    // en = "cloak_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloak\legend_armor_cloak_cowl_ragged.nut
     // context: legend_armor_cloak_cowl_ragged.create.m.Name
     {
@@ -110358,6 +110840,12 @@ local pairs = [
         en = "Includes a flowing cloth sash."
         es = "Incluye una faja de tela vaporosa."
     }
+    // en = "sash_<variant>"
+    // nombre de sprite
+    // en = "sash_<variant>_damaged"
+    // nombre de sprite
+    // en = "sash_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloak\legend_armor_shoulder_cloth.nut
     // context: legend_armor_shoulder_cloth.create.m.Name
     {
@@ -110445,12 +110933,24 @@ local pairs = [
         en = "A heavy leather apron of withstanding intense heat and stray sparks. Favored by blacksmiths."
         es = "Un pesado delantal de cuero que resiste el calor intenso y las chispas sueltas. Preferido por los herreros."
     }
+    // en = "apron_<variant>"
+    // nombre de sprite
+    // en = "apron_<variant>_damaged"
+    // nombre de sprite
+    // en = "apron_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_bandages.nut
     // context: legend_armor_bandages.create.m.Description
     {
         en = "Normally used for dressing wounds rather than preventing new ones."
         es = "Suelen usarse para vendar heridas, no para evitar otras nuevas."
     }
+    // en = "bandages_<variant>"
+    // nombre de sprite
+    // en = "bandages_<variant>_damaged"
+    // nombre de sprite
+    // en = "bandages_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_fleshcultist_tunic.nut
     // context: legend_armor_fleshcultist_tunic.create.m.Name
     {
@@ -110479,6 +110979,12 @@ local pairs = [
         en = "A heavy, padded tunic that offers decent protection."
         es = "Una túnica pesada y acolchada que ofrece una protección decente."
     }
+    // en = "gambeson_<variant>"
+    // nombre de sprite
+    // en = "gambeson_<variant>_damaged"
+    // nombre de sprite
+    // en = "gambeson_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_gambeson_named.nut
     // context: legend_armor_gambeson_named.create.m.NameList
     {
@@ -110589,6 +111095,12 @@ local pairs = [
         en = "A thin cloth sack that offers a touch of protection."
         es = "Un fino saco de tela que ofrece un mínimo de protección."
     }
+    // en = "sackcloth_<variant>"
+    // nombre de sprite
+    // en = "sackcloth_<variant>_damaged"
+    // nombre de sprite
+    // en = "sackcloth_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_sackcloth_patched.nut
     // context: legend_armor_sackcloth_patched.create.m.Description
     {
@@ -110685,6 +111197,12 @@ local pairs = [
         en = "A simple cloth tunic that offers limited protection."
         es = "Una sencilla túnica de tela que ofrece una protección limitada."
     }
+    // en = "tunic_<variant>"
+    // nombre de sprite
+    // en = "tunic_<variant>_damaged"
+    // nombre de sprite
+    // en = "tunic_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\cloth\legend_armor_tunic_collar_deep.nut
     // context: legend_armor_tunic_collar_deep.create.m.Name
     {
@@ -111477,6 +111995,12 @@ local pairs = [
         en = "Includes a body vest of overlapping metal scales."
         es = "Incluye un chaleco de escamas de metal superpuestas."
     }
+    // en = "scale_<variant>"
+    // nombre de sprite
+    // en = "scale_<variant>_damaged"
+    // nombre de sprite
+    // en = "scale_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\plate\legend_armor_scale_coat.nut
     // context: legend_armor_scale_coat.create.m.Description
     {
@@ -111830,6 +112354,12 @@ local pairs = [
         en = "A flowing cloth covering for armor that displays some colors or heraldry. It provides a layer of protection and a sense of belonging."
         es = "Una holgada cubierta de tela para la armadura que luce unos colores o una heráldica. Da una capa de protección y sentido de pertenencia."
     }
+    // en = "tabard_<variant>"
+    // nombre de sprite
+    // en = "tabard_<variant>_damaged"
+    // nombre de sprite
+    // en = "tabard_<variant>_dead"
+    // nombre de sprite
     // FILE: scripts\items\legend_armor\tabard\legend_armor_tabard_noble.nut
     // context: legend_armor_tabard_noble.create.m.Name
     {
@@ -116627,5 +117157,36 @@ local pairs = [
         en = "Double Tongued"
         es = "Lengua bífida"
     }
+    // FILE: scripts\items\legend_armor\cloth\legend_armor_robes.nut
+    // en = "robes_<variant>"
+    // nombre de sprite
+    // en = "robes_<variant>_damaged"
+    // nombre de sprite
+    // en = "robes_<variant>_dead"
+    // nombre de sprite
+    // FILE: mod_legends\hooks\ui\screens\tactical\tactical_screen.nut
+    // en = "TACTICAL SCREEN ShowOverlayStats RACING: Visible=<this.m.Visible> Animating=<this.m.Animating>"
+    // solo va al log
+    // en = "TACTICAL SCREEN SHOW SENT"
+    // solo va al log
+    // en = "TACTICAL SCREEN SHOW SKIPPED"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE RACING: Visible=<this.m.Visible> Animating=<this.m.Animating>"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE SENT"
+    // solo va al log
+    // en = "TACTICAL SCREEN HIDE SKIPPED"
+    // solo va al log
+    // FILE: mod_legends\hooks\skills\racial\grand_diviner_racial.nut
+    // context: grand_diviner_racial.o.getActorHoverTooltip
+    {
+        // return "[color=%negative%]-2[/color] " + ::Legends.Text.inlineIcons("action_points") + " cost of all attacks";
+        mode = "pattern"
+        en = "[color=%negative%]-2[/color] <icon:str> cost of all attacks"
+        es = "[color=%negative%]-2[/color] <icon> al coste de todos los ataques"
+    }
+    // FILE: mod_legends\hooks\items\shields\named\named_undead_heater_shield.nut
+    // en = "[color=%negative%]-<this.m.ThreatBonus>[/color] Resolve of any opponent engaged in melee"
+    // cubierto por el patrón «<v:int_tag> Resolve of any opponent engaged in melee»
 ]
 ::Rosetta.add(rosetta, pairs);

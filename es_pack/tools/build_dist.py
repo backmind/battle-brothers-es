@@ -109,14 +109,14 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTE
 # (bb03839). DUP_VECINO se mide sobre base_es.nut y sigue al del base.
 # - TOKENS 735: los 235 nuevos son todos tokens castellanos de género (%o_x%, %art_x%,
 #   %hombre_x%...) que el inglés no lleva; entre ellos, los de la visir.
-# - RECORTE 1010: de los 362 nuevos, 353 son pronombres ingleses de Legends (%they%,
+# - RECORTE 1011: de los 363 nuevos, 354 son pronombres ingleses de Legends (%they%,
 #   %their%, %person%, %partner%...) que el castellano no necesita, y 9 son sustantivos
 #   con género (%noble%, %offspring%, %swordsman%, %viscount%) que van con los tokens
 #   castellanos. Ninguno es un texto recortado.
 # - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
 #   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1010, "TILDES": 13, "TOKENS": 735},
+    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1011, "TILDES": 13, "TOKENS": 735},
     # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
     # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
     "mod_stronghold": {"DUP_VECINO": 23},

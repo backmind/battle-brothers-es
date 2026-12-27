@@ -1855,6 +1855,46 @@ def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_sonda_de_los_anchos_del_juego_base():
+    """Corre js_probe_anchos.js con node: con el módulo real del puerto y
+    anchos_es.js, los destinos van en una sola línea y los largos con la letra
+    menor. Necesita node; sin él, se salta."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_anchos.js"),
+                        str(SRC / "ui/screens/world/modules/world_town_screen/world_town_screen_travel_dialog_module.js"),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js")], capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_el_rotulo_del_coste_es_el_de_cada_pantalla():
+    """«Up Front», lo que se paga por delante en el desglose de costes, es
+    «Inicial» al contratar en la ciudad, donde después viene el pago diario, y
+    «Total» donde se paga una sola vez. Con Legends lo comprueba
+    js_probe_legends_ui.js sobre sus JS."""
+    import re
+
+    from build_dist import SRC
+
+    rotulos = {f.name: re.findall(r'"costs-label [^"]*">([^<]*)<', f.read_text(encoding="utf-8"))
+               for f in (SRC / "ui/screens/world").rglob("*.js")}
+    assert {n: r for n, r in rotulos.items() if r} == {
+        "world_town_screen_hire_dialog_module.js": ["Inicial", "Diario"],
+        "world_town_screen_travel_dialog_module.js": ["Total"],
+        "world_town_screen_taxidermist_dialog_module.js": ["Total"],
+        "world_campfire_screen_hire_dialog_module.js": ["Total"],
+    }
+
+
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
     """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
     zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
@@ -1996,6 +2036,29 @@ def test_sonda_de_los_enganches_de_reforged(tmp_path):
                        capture_output=True, env=env)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_los_origenes_llevan_todos_el_mismo_formato():
+    """Los orígenes con cabeceras doradas van como en el juego base: entradilla,
+    línea en blanco, y un salto simple antes de cada cabecera siguiente. Legends
+    mezcla formatos, y al copiarlos se veían distintos unos de otros."""
+    import re
+
+    from build_dist import REPO
+
+    vistos, mal = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        texto = (REPO / "es_pack" / "corpus" / nombre).read_text(encoding="utf-8")
+        for n, linea in enumerate(texto.split("\n"), 1):
+            m = re.match(r'\s*es = "\[p=c\]\[img\][^"]*?\[/img\]\[/p\](?:\[p\])?(.*)"$', linea)
+            saltos = m and re.findall(r"((?:\\n)+) *\[color=#dda21f\]", m[1])
+            if not saltos:
+                continue
+            vistos += 1
+            if (saltos != ["\\n\\n"] + ["\\n"] * (len(saltos) - 1) or m[1].startswith(" ")
+                    or "\\n " in m[1] or "  " in m[1] or m[1].endswith("\\n\\n")):
+                mal.append("%s:%d" % (nombre, n))
+    assert vistos > 50 and mal == []
 
 
 def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
@@ -2499,6 +2562,63 @@ def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
+    """La causa de muerte tiene que caber en su columna con el nombre del
+    matador detrás. Cada verbo del base tiene dos pares, el suelto y el patrón
+    con « by <killed:str>», y los dos dicen lo mismo."""
+    from build_dist import CORPUS
+
+    texto = CORPUS.read_text(encoding="utf-8")
+    pares = dict(re.findall(r'^\s*en = "(.*)"\r?\n\s*es = "(.*)"', texto, re.M))
+    cola = " by <killed:str>"
+    verbos = {en[:-len(cola)]: es for en, es in pares.items() if en.endswith(cola)}
+    assert len(verbos) > 30
+    sueltos = {en: es for en, es in verbos.items() if en in pares}
+    assert len(sueltos) > 30
+    assert [(en, pares[en], es) for en, es in sueltos.items() if es != pares[en] + " por <killed>"] == []
+    assert [es for es in verbos.values() if len(es) > len("Muerto a martillazos por <killed>")] == []
+
+
+def test_la_causa_del_obituario_cabe_en_su_columna(tmp_path):
+    """Corre js_probe_obituario.js con node sobre la pantalla del pack. Sin
+    node, se salta."""
+    _sonda_obituario(tmp_path, con_legends=False)
+
+
+def test_la_causa_del_obituario_cabe_en_la_columna_de_legends(tmp_path):
+    """Lo mismo sobre la pantalla real de Legends, de su zip en DATA_DIR. Sin
+    node o sin el zip, se salta."""
+    _sonda_obituario(tmp_path, con_legends=True)
+
+
+def _sonda_obituario(tmp_path, con_legends):
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    pantalla = SRC / "ui/screens/world/world_obituary_screen.js"
+    if con_legends:
+        zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+        if not zip_legends.is_file():
+            pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+        pantalla = tmp_path / "world_obituary_screen.js"
+        with zipfile.ZipFile(zip_legends) as z:
+            pantalla.write_bytes(z.read("ui/screens/world/world_obituary_screen.js"))
+    r = subprocess.run([node, str(REPO / "es_pack/tools/js_probe_obituario.js"), str(pantalla),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js"), "34.9" if con_legends else "32"],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp_path):
     """La causa de muerte se guarda como verbo + " by " + matador. Hasta Rosetta
     0.5.x el verbo llegaba en inglés; desde la 0.6.0 llega ya traducido
@@ -2745,6 +2865,20 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
     assert "FALLOS: 0" in salida, salida[-3000:]
 
 
+def test_las_casas_que_no_cambian_llevan_su_von_escrito():
+    """Rosetta, después de la 0.6.0, da por traducido un par idéntico: la regla
+    «von <name:t>» sacaría «de Kaltenborn» para las casas que conservan su
+    nombre y lo tienen como par en el base. Cada una necesita su literal."""
+    from build_dist import CORPUS, REPO
+
+    tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
+    pares = dict(re.findall(r'\ben = "([^"\n]*)"\n\s*es = "([^"\n]*)"', CORPUS.read_text(encoding="utf-8")))
+    iguales = [en for en, es in (l.split("\t")[:2] for l in tabla.splitlines()[1:])
+               if en == es and pares.get(en) == en]
+    assert iguales
+    assert [en for en in iguales if pares.get("von " + en) != "von " + en] == []
+
+
 def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
     """Las casas nobles se nombran con literales que a veces son también un arma
     o un pueblo. Corre sq_probe_casas.nut con el runtime real, los packs como en
@@ -2789,3 +2923,57 @@ def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
                        capture_output=True, env=env, timeout=120)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "CASAS: %d\n" % len(casas) in salida.replace("\r", "") and "FALLOS: 0" in salida, salida[-3000:]
+
+
+def _fallos_resaltado(es):
+    """Lo que incumple la regla de resaltado en la descripción de un origen."""
+    fallos = ["color %s" % c for c in re.findall(r"\[color=([^\]]*)\]", es)
+              if c not in ("#dda21f", "#1e861e", "#a22424")]
+    # El dorado es de las cabeceras: solo al empezar una línea.
+    fallos += ["dorado a mitad de línea: " + m[1] for m in re.finditer(r"\[color=#dda21f\](.*?)\[/color\]", es)
+               if not re.search(r"(^|\n|\[p\])\s*$", es[:m.start()])]
+    # Los datos van en verde o rojo: aquí se quitan y no debe quedar ninguno.
+    resto = re.sub(r"\[color=#(1e861e|a22424)\].*?\[/color\]", "", es)
+    fallos += ["sin marcar: " + m for m in re.findall(r"\d+ ?%|\+\d+", resto)]
+    fallos += ["ventaja sin marcar: " + m for m in re.findall(r"\bla ventaja «?[A-ZÁÉÍÓÚÑ]\w*", resto)]
+    return fallos
+
+
+def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
+    """Descripciones de los orígenes (decisión de Yass del 22/12): cabeceras en
+    dorado, y en verde o rojo la cifra o la ventaja que favorece o perjudica.
+    Si el color es el que toca, o si falta un dato sin cifra, no lo ve el test."""
+    from build_dist import CORPUS
+    from lotes import bloques
+
+    assert _fallos_resaltado("[p][color=#dda21f]Uno:[/color] Un [color=#1e861e]5%[/color] más.[/p]") == []
+    for malo in ("[color=%positive%]5%[/color]", "Hay [color=#dda21f]brutos[/color]", "un 5% más",
+                 "obtiene la ventaja Berserker", "obtiene la ventaja «Esquivar»", "obtienen +10"):
+        assert _fallos_resaltado(malo), malo
+
+    vistos, malos = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
+            if ("scenarios\\world\\" not in b.file or not b.es or "[color=" not in b.es
+                    or (b.contexto and not b.contexto.endswith("m.Description"))):
+                continue
+            vistos += 1
+            malos += [(nombre, b.file.split("\\")[-1], f) for f in _fallos_resaltado(b.es)]
+    assert vistos > 50, vistos
+    assert malos == []
+
+
+def test_las_marcas_de_color_de_legends_solo_van_donde_el_ingles_las_lleva():
+    """%positive%, %perk% y las demás las sustituye Legends al montar el texto con
+    ::Legends.tooltip. Si el inglés no lleva ninguna, su texto no pasa por ahí:
+    la marca llega tal cual al BBCode, que pinta en negro el color que no
+    entiende (lo vio un jugador en las descripciones de los orígenes)."""
+    from build_dist import CORPUS
+    marcas = re.compile(r"\[color=%\w+%\]")
+    malos = []
+    for corpus in sorted(CORPUS.parent.glob("*.nut")):
+        for bloque in load_blocks(corpus):
+            en, es = get_field(bloque, "en"), get_field(bloque, "es")
+            if en and es and marcas.search(es) and not marcas.search(en):
+                malos.append((corpus.name, en[:80]))
+    assert malos == []

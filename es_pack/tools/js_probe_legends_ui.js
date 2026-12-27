@@ -23,6 +23,8 @@ const { comprueba, fallos } = comprobador();
 const contexto = {
 	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
 	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
+	WorldScreenTopbarDatasourceIdentifier: { TimeInformation: { Updated: 'topbar.time-information.updated' } },
+	Asset: {},
 	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } },
 	// La pantalla del menú, que Legends no trae en JS: setLMOTD guarda lo que recibe.
 	MainMenuScreen: function () {}
@@ -36,11 +38,38 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'mods/screens/world/modules/camp/camp_screen_crafting_dialog_module.js',
 	'screens/world/modules/world_screen_topbar/world_screen_topbar_daytime_module.js',
 	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
+	'screens/character/modules/character_screen_right_panel/character_screen_profession_module.js',
 	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
-	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
+	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js',
+	'screens/tooltip/tooltip_identifier.js',
+	'screens/world/modules/world_town_screen/world_town_screen_hire_dialog_module.js',
+	'screens/world/modules/world_town_screen/world_town_screen_taxidermist_dialog_module.js',
+	'screens/world/modules/world_campfire_screen/world_campfire_screen_hire_dialog_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
-carga(legendsEs);
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
+
+// Lo que en el juego ya existe cuando llega legends_es.js: screens.js construye
+// las pantallas (y sus módulos registran sus manejadores con jQuery.proxy en el
+// constructor) y el menú principal pinta los orígenes al conectarse.
+const alConstruir = {};
+const datosBarra = { addListener: (_canal, _f) => { alConstruir[_canal] = _f; } };
+const campaniaPintada = nuevo('NewCampaignMenuModule', {
+	mScenariosRow: $('<div class="row"/>'),
+	mContainer: $('<div/>'),
+	mDialogContainer: dialogo()
+});
+campaniaPintada.mBannerListButton = campaniaPintada.mContainer.createTextButton('Choose Banner');
+campaniaPintada.mCancelButton = campaniaPintada.mContainer.createTextButton('Cancel');
+[0, 3, 4, 98, 99, 5].forEach((g) =>
+{
+	campaniaPintada.addScenarioHeader(g, campaniaPintada.mScenariosRow, ['Submod Origins']);
+	campaniaPintada.mScenariosRow.append($('<div class="control">Special</div>'));
+});
+contexto.Screens = {
+	MainMenuScreen: { mNewCampaignModule: campaniaPintada },
+	WorldScreen: { mTopbarDayTimeModule: new contexto.WorldScreenTopbarDayTimeModule(datosBarra) }
+};
+carga(legendsEs);
 
 // --- Casos ------------------------------------------------------------------
 console.log('=== fabricación: los filtros salen con el título traducido ===');
@@ -59,9 +88,16 @@ console.log('=== fabricación: los filtros salen con el título traducido ===');
 
 console.log('=== barra del mapa: el día ===');
 {
-	const m = nuevo('WorldScreenTopbarDayTimeModule', { mDayTimeText: $('<div/>'), mDayTimeImage: $('<div/>') });
-	m.onTimeInformation(null, { day: 12, time: 'Mediodía', degree: 90 });
+	// El módulo se construyó antes de cargar legends_es.js y se dibuja después, al
+	// entrar en el mapa. La hora llega por el manejador registrado al construirlo.
+	const m = contexto.Screens.WorldScreen.mTopbarDayTimeModule;
+	const registrados = Object.values(alConstruir);
+	comprueba('el constructor registra un manejador', registrados.length, 1);
+	m.createDIV($('<div/>'));
+	registrados[0](null, { day: 12, time: 'Mediodía', degree: 90 });
 	comprueba('día y hora', m.mDayTimeText.html(), 'Día 12<br/>Mediodía');
+	registrados[0](null, { day: 13, time: 'Noche', degree: 180 });
+	comprueba('al cambiar de día', m.mDayTimeText.html(), 'Día 13<br/>Noche');
 }
 
 console.log('=== ficha: pestañas del panel derecho ===');
@@ -105,6 +141,24 @@ console.log('=== campaña nueva: cabeceras de la lista de orígenes ===');
 	comprueba('la de un submod no se toca', titulos[5], 'Submod Origins');
 }
 
+console.log('=== campaña nueva: cabeceras pintadas antes de cargar legends_es.js ===');
+{
+	const pintado = campaniaPintada.mScenariosRow.children().nodos.map((n) => n.interior);
+	comprueba('dificultad', pintado[0], 'Dificultad: <img src="coui://gfx/ui/images/difficulty_easy.png"/>');
+	comprueba('las demás', [2, 4, 6, 8, 10].map((i) => pintado[i]).join(' | '), 'Con avatar | Especiales | A medida | Aleatorios | Submod Origins');
+	comprueba('los orígenes no se tocan', pintado[1], 'Special');
+}
+
+console.log('=== campaña nueva: lista de estandartes (20.0.10) ===');
+{
+	const texto = (_b) => campaniaPintada[_b].find('.label').text();
+	comprueba('botón', texto('mBannerListButton'), 'Elegir estandarte');
+	campaniaPintada.mCancelButton.changeButtonText('Back');
+	comprueba('volver de la lista', texto('mCancelButton'), 'Volver');
+	campaniaPintada.mCancelButton.changeButtonText('Previous');
+	comprueba('volver al origen', texto('mCancelButton'), 'Volver');
+}
+
 console.log('=== campamento: configuración de la recolección ===');
 {
 	const pulsados = [];
@@ -124,6 +178,65 @@ console.log('=== campamento: configuración de la recolección ===');
 	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
 	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
 	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
+}
+
+console.log('=== anchos: lo que no cabe con la letra del original ===');
+{
+	// El botón de la tienda: 17.5rem con su marco. Los nombres largos bajan de
+	// letra y los cortos recuperan la suya.
+	const hueco = $('<div class="l-tent-button-175-43"/>');
+	const boton = hueco.createTextButton('Building');
+	const letra = (_b) => parseFloat(_b.find('.label').css('font-size') || '1.8');
+	boton.changeButtonText('Campo de entrenamiento');
+	comprueba('tienda: nombre largo', letra(boton) >= 1.2 && letra(boton) <= 1.3, true);
+	comprueba('tienda: el nombre no cambia', boton.find('.label').text(), 'Campo de entrenamiento');
+	boton.changeButtonText('Cocina');
+	comprueba('tienda: nombre corto', letra(boton), 1.8);
+	const otro = $('<div class="l-button"/>').createTextButton('x');
+	otro.changeButtonText('Campo de entrenamiento');
+	comprueba('otros botones no se tocan', letra(otro), 1.8);
+
+	const ajustes = $('<div class="msu-settings-screen"/>');
+	const barra = $('<div class="l-tab-button"/>');
+	ajustes.append(barra);
+	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.38, true);
+	comprueba('pestaña de ajustes corta', letra(barra.createTabTextButton('Obituario')), 1.8);
+
+	const ficha = nuevo('CharacterScreenProfessionModule', { mCampPanel: $('<div class="profession-camp-panel"/>') });
+	ficha.updateCampPanel({ CampWorkSpeeds: [
+		{ Name: 'Fabricación de flechas', Speed: 100, Icon: 'a.png' }, { Name: 'Encantamiento', Speed: 90, Icon: 'b.png' }] });
+	const nombres = ficha.mCampPanel.find('.name'), veloz = ficha.mCampPanel.find('.speed');
+	comprueba('velocidades: dos líneas', nombres.eq(0).css('white-space') + ' ' + veloz.eq(0).css('top'), 'normal 2.7rem');
+	comprueba('velocidades: una línea', nombres.eq(1).css('white-space') + ' ' + nombres.eq(1).css('font-size'), 'undefined 1.2rem');
+}
+
+console.log('=== desglose de costes: el rótulo de cada pantalla ===');
+{
+	// Al contratar hay además un pago diario; en el taxidermista, uno solo. El
+	// séquito de Legends no lleva rótulo. createDIV es el de Legends.
+	$.fn.createDialog = function ()
+	{
+		const d = dialogo();
+		['Tab', 'Content', 'Footer'].forEach((z) =>
+		{
+			const zona = $('<div/>');
+			d.append(zona);
+			d['findDialog' + z + 'Container'] = () => zona;
+		});
+		this.append(d);
+		return d;
+	};
+	$.fn.createInput = function () { return $('<input/>'); };
+	$.fn.createImage = function () { const img = $('<img/>'); this.append(img); return img; };
+	const rotulos = (_clase) =>
+	{
+		const m = nuevo(_clase, { mDetailsPanel: {}, mCraftingFilters: {}, mSearch: {}, mAssets: { createDIV: () => {} } });
+		m.createDIV($('<div/>'));
+		return m.mContainer.find('.costs-label').nodos.map((n) => n.interior).join(', ');
+	};
+	comprueba('contratar', rotulos('WorldTownScreenHireDialogModule'), 'Inicial, Diario');
+	comprueba('taxidermista', rotulos('WorldTownScreenTaxidermistDialogModule'), 'Total');
+	comprueba('séquito', rotulos('WorldCampfireScreenHireDialogModule'), '');
 }
 
 console.log('=== menú: aviso de DLC que faltan ===');

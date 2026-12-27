@@ -110,6 +110,15 @@ local ajustesJimmy = {};
     return ajustesJimmy[_id];
 }}};
 local original = ::Legends.tooltip;
+// Las profesiones reales de Legends 20: legends.nut envuelve Branches.getNames.
+dofile(fuente + "!!config/profession_strings.nut", true);
+::Legends.Professions <- {ProfessionDefObjects = [], Trees = {}, ProfessionsTreeTemplate = {Map = {}}, Branches = {}};
+::Legends.Professions.Branches.getNames <- function (_professions, _last) {
+    local text = "";
+    foreach (i, p in _professions)
+        text += (i == 0 ? "" : i == _professions.len() - 1 ? _last : ", ") + ::Legends.Professions.ProfessionDefObjects[p].Name;
+    return text;
+}
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 // legends.nut pone su propio color a los nombres de ventaja (%perk%).
@@ -560,8 +569,184 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
+    // El pergamino: la frase montada con format y el nombre del personaje.
+    {
+        local q = {};
+        q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+        enganches["scripts/items/misc/legend_scroll_item"](q);
+        comprueba("pergamino: experiencia", q.applyScrollEffect(@(_r, _a) "Hans gains [color=#135213]125[/color] experience.")(3, null),
+            "Hans obtiene [color=#135213]125[/color] de experiencia.");
+        local efecto = q.applyScrollEffect(@(_r, _a) "Hans gains [color=#8f1e1e]Dodge[/color] effect that lasts for at least 3 battles.")(2, null);
+        comprueba("pergamino: el efecto, con su nombre", efecto, "Hans obtiene el efecto [color=#8f1e1e]" + ::Rosetta._("Dodge") + "[/color], que dura al menos 3 batallas.");
+        comprueba("pergamino: nada", q.applyScrollEffect(@(_r, _a) "Nothing happens.")(0, null) != "Nothing happens.", true);
+    }
+    // Las habilidades del caído (20.0.10): Legends quita los «%» de la descripción.
+    {
+        local habilidades = {
+            ["scripts/skills/injury_permanent/brain_damage_injury"] = "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.",
+            ["scripts/skills/traits/legend_arena_invictus_trait"] = "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.",
+            ["scripts/skills/traits/sin_par"] = "Untouched text."};
+        local habia = "new" in getroottable() ? ::new : null;
+        ::new <- @(_s) {m = {Description = habilidades[_s]}, getID = @() _s};
+        local ob = {onQueryUIElementTooltipData = @(_e, _s, _o) [{id = 1, type = "title", text = "Dodge"},
+            {id = 2, type = "description", text = ::std.Str.replace(habilidades[_s], "%", "")}]};
+        enganches["ui/screens/tooltip/tooltip_events"](ob);
+        local da = @(_s) ob.onQueryUIElementTooltipData(null, _s, null)[1].text;
+        local cerebro = da("scripts/skills/injury_permanent/brain_damage_injury");
+        comprueba("obituario: lesión con género neutro", cerebro.find("demasiado estúpido para darse cuenta") != null, true);
+        local invicto = da("scripts/skills/traits/legend_arena_invictus_trait");
+        comprueba("obituario: rasgo sin nombre", invicto.find("este personaje acalla") != null && invicto.find("a él en la arena") != null
+            && invicto.find("%") == null, true);
+        comprueba("obituario: sin «%» no se toca", da("scripts/skills/traits/sin_par"), "Untouched text.");
+        if (habia != null) ::new <- habia; else delete ::new;
+    }
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
     comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
+
+    // Las 89 descripciones, con la línea del árbol que les suma el fichero real
+    // de afterHooks: en la ficha (professionTree) y en la consulta del tooltip.
+    local P = ::Legends.Professions, defs = [];
+    foreach (k, d in ::Const.Strings.ProfessionDescription)
+        defs.push({Const = k, ID = "profession." + k, Name = "Dodge", Tooltip = d, Script = ""});
+    P.ProfessionDefObjects = defs;
+    local todos = [];
+    foreach (i, d in defs) todos.push(i);
+    P.Trees = {DefaultProfessionTree = [todos], OrganizedProfessionTree = [[0]], TrainerProfessionTree = [[1]], SweetTalkerProfessionTree = [[1]]};
+    ::Legends.DefsHelpers <- {tokenizeConst = @(_k) [{Default = "Default", Organized = "Organized", Trainer = "Trainer", Sweet = "Sweet"}[
+        Str.startswith(_k, "Sweet") ? "Sweet" : _k.slice(0, _k.find("Profession"))]]};
+    local crudas = clone ::Const.Strings.ProfessionDescription;
+    foreach (vuelta in [1, 2]) {   // Legends rehace la línea en cada paso por el menú
+        dofile(fuente + "afterHooks/profession_tooltips.nut", true);
+        foreach (d in defs) d.Tooltip = ::Const.Strings.ProfessionDescription[d.Const];
+        profesiones = [defs];
+        local fila = o.convertEntityToUIData(null, null).professionTree[0], bien = 0;
+        foreach (i, d in defs) {
+            local cab = esDe(crudas[d.Const]);
+            if (comprueba("profesión " + d.Const + " tiene par", cab != null, true, true)
+                && comprueba("profesión " + d.Const, fila[i].Tooltip.find(strip(cab)) == 0 && fila[i].Tooltip.find("profession tree") == null, true, true)) bien++;
+        }
+        comprueba("profesiones en castellano, vuelta " + vuelta, bien + "/" + defs.len(), defs.len() + "/" + defs.len());
+        local cola = function (_i) { local t = fila[_i].Tooltip; return t.slice(t.find("[color=#0b0084]")); }
+        comprueba("un árbol", cola(2), "[color=#0b0084]Del árbol de profesiones Básico[/color]");
+        comprueba("dos árboles, con «u»", cola(0), "[color=#0b0084]De los árboles de profesiones Básico u Organizado[/color]");
+        local tres = cola(1);
+        comprueba("tres árboles", tres.find("Básico") != null && tres.find("Entrenador") != null && tres.find("Zalamero") != null
+            && tres.find(" o ") != null && tres.find(", ") != null, true);
+    }
+    local crudo = defs[0].Tooltip, visto = null;
+    ::Tactical <- {getEntityByID = @(_id) {getBackground = @() {getProfession = @(_p) defs[0]}}};
+    local consulta = {general_queryUIProfessionTooltipData = function (_e, _p) {
+        if (_p == "falla") throw "fallo de Legends";
+        return [{id = 2, type = "description", text = defs[0].Tooltip}];
+    }};
+    enganches["ui/screens/tooltip/tooltip_events"](consulta);
+    comprueba("consulta de profesión", consulta.general_queryUIProfessionTooltipData(1, "x")[0].text,
+              o.convertEntityToUIData(null, null).professionTree[0][0].Tooltip);
+    comprueba("consulta de profesión: el original no cambia", defs[0].Tooltip, crudo);
+    try { consulta.general_queryUIProfessionTooltipData(1, "falla"); } catch (e) { visto = e; }
+    comprueba("consulta de profesión: el fallo de Legends sale igual", visto, "fallo de Legends");
+    comprueba("consulta de profesión: y el original tampoco cambia", defs[0].Tooltip, crudo);
+    // Al contratar, una profesión de rama que el personaje no tiene en su árbol
+    // sale de Branches.getProfession (la función real de Legends), que clona el
+    // compartido en cada llamada: la consulta no recibe el objeto del pack.
+    {
+        local B = P.Branches, nombres = B.getNames;
+        dofile(fuente + "helper/skills/profession_branches.nut", true);
+        B.getNames = nombres;
+        P.ProfessionDefs <- {}; P.LookupMap <- {}; B.Depth <- {};
+        foreach (i, d in defs) { P.ProfessionDefs[d.Const] <- i; P.LookupMap[d.ID] <- d; }
+        local pide = function (_id) { return ::Tactical.getEntityByID(1).getBackground().getProfession(_id); }
+        ::Tactical.getEntityByID = @(_id) {getBackground = @() {m = {ProfessionTreeMap = {}}, getProfession = function (_p) {
+            return _p in this.m.ProfessionTreeMap ? this.m.ProfessionTreeMap[_p] : ::Legends.Professions.Branches.getProfession(_p);
+        }}};
+        local rama = {general_queryUIProfessionTooltipData = function (_e, _p) {
+            local p = pide(_p);
+            if (_e == "falla") throw "fallo de Legends";
+            return [{id = 2, type = "description", text = p.Tooltip}];
+        }};
+        enganches["ui/screens/tooltip/tooltip_events"](rama);
+        local real = B.getProfession, id = defs[0].ID;
+        comprueba("profesión de rama: Legends da un clon", pide(id) != pide(id), true);
+        comprueba("profesión de rama: descripción en castellano", rama.general_queryUIProfessionTooltipData(1, id)[0].text,
+                  o.convertEntityToUIData(null, null).professionTree[0][0].Tooltip);
+        comprueba("profesión de rama: el compartido no cambia", defs[0].Tooltip, crudo);
+        comprueba("profesión de rama: Legends recupera su función", B.getProfession == real, true);
+        visto = null;
+        try { rama.general_queryUIProfessionTooltipData("falla", id); } catch (e) { visto = e; }
+        comprueba("profesión de rama: el fallo de Legends sale igual", visto, "fallo de Legends");
+        comprueba("profesión de rama: y también recupera su función", B.getProfession == real && pide(id).Tooltip == crudo, true);
+    }
+    // El obituario con el código real de Legends: obituary_tooltips.nut saca la
+    // descripción y tooltip_events.nut la pasa entera por ::Legends.tooltip
+    // (patchTooltip), que resuelve los colores antes de que el pack la vea.
+    {
+        local ganchos = [], hook = ::mods_hookNewObject, nuevo = "new" in getroottable() ? ::new : null, tipos = {};
+        ::mods_hookNewObject = @(_c, _f) ganchos.push(_f);
+        foreach (f in ["obituary_tooltips", "tooltip_events"]) dofile(fuente + "hooks/ui/screens/tooltip/" + f + ".nut", true);
+        ::mods_hookNewObject = hook;
+        // ::String.replace es del motor y cambia todas las apariciones.
+        local habiaTipos = "SkillType" in ::Const, cadenas = ::String;
+        if (!habiaTipos) ::Const.SkillType <- {Background = 1, PermanentInjury = 2, TemporaryInjury = 4, Trait = 8, Perk = 16, Profession = 32};
+        ::String <- {replace = @(_t, _a, _b) ::std.Str.replace(_t, _a, _b)};
+        if (!("Obituary" in ::Legends)) ::Legends.Obituary <- {Tooltip = {}};
+        local caidos = {}, TIPO = ::Const.SkillType;
+        ::new <- @(_s) caidos[_s];
+        local anade = function (_id, _tipo, _texto) {
+            caidos["scripts/skills/" + _id] <- {m = {ID = _id, Description = _texto}, isType = @(_t) _t == _tipo,
+                getID = @() _id, getName = @() "Dodge"};
+        }
+        P.LookupMap <- {};
+        foreach (d in defs) { P.LookupMap[d.ID] <- d; anade(d.ID, TIPO.Profession, ""); }
+        anade("cerebro", TIPO.PermanentInjury, "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.");
+        anade("invicto", TIPO.Trait, "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.");
+        // Las consultas del juego base: las que Legends pisa tienen que existir.
+        local ob = {}.setdelegate({_get = function (_k) { if (_k.find("ooltip") == null) throw null; return @(...) null; }});
+        foreach (f in ["onQueryTile", "onQueryEntity", "onQueryRosterEntity", "onQuerySkill", "onQueryStatusEffect", "onQuerySettlementStatusEffect",
+                       "onQueryUIItem", "onQueryUIPerk", "onQueryUIElement", "onQueryFollower", "general_queryUIElement", "general_queryUIPerk",
+                       "strategic_queryTile", "strategic_queryUIItem", "tactical_queryUIItem"]) ob[f + "TooltipData"] <- @(...) null;
+        foreach (f in ["addHintsToTooltip", "getEntityTooltip"]) ob["tactical_helper_" + f] <- @(...) null;
+        foreach (f in ganchos) f.call(ob, ob);
+        enganches["ui/screens/tooltip/tooltip_events"](ob);
+        local da = @(_id) ob.onQueryUIElementTooltipData(null, "scripts/skills/" + _id, null)[1].text, bien = 0;
+        // Con línea de árbol y sin ella; lo esperado es lo que enseña la ficha viva.
+        foreach (linea in [true, false]) {
+            foreach (d in defs) d.Tooltip = linea ? ::Const.Strings.ProfessionDescription[d.Const] : crudas[d.Const];
+            local fila = o.convertEntityToUIData(null, null).professionTree[0];
+            foreach (i, d in defs)
+                if (comprueba("obituario: profesión " + d.Const, da(d.ID) == ::Legends.tooltip(fila[i].Tooltip)
+                    && da(d.ID).find(strip(::Legends.tooltip(esDe(crudas[d.Const])))) == 0, true, true)) bien++;
+        }
+        comprueba("obituario: profesiones en castellano", bien, defs.len() * 2);
+        foreach (d in defs) d.Tooltip = ::Const.Strings.ProfessionDescription[d.Const];
+        comprueba("obituario real: lesión", da("cerebro").find("demasiado estúpido para darse cuenta") != null, true);
+        comprueba("obituario real: rasgo", da("invicto").find("este personaje acalla") != null, true);
+        if (nuevo != null) ::new <- nuevo; else delete ::new;
+        if (!habiaTipos) delete ::Const.SkillType;
+        ::String <- cadenas;
+    }
+    foreach (i, n in ["Meal Preparation", "Alcohol Preparation", "Hunting"]) defs[i].Name = n;
+    local tr = @(_s) ::Rosetta.translate(_s);
+    comprueba("ramas de una profesión", tr("Leads to " + P.Branches.getNames([0, 1], " and ")), "Conduce a Preparación de comidas y Preparación de alcohol");
+    comprueba("requisitos de una profesión", tr("Locked until " + P.Branches.getNames([2, 0, 1], " or ") + " is learned"),
+              "Bloqueado hasta aprender Caza, Preparación de comidas o Preparación de alcohol");
+
+    // Factores de acierto que modGetHitFactors (hooks/skills/skill.nut) compone
+    // con el efecto de la noche o del pantano (night_effect, swamp_effect).
+    local resta = @(_n, _que) "[color=%negative%]-" + _n + "%[/color] " + _que;
+    foreach (que in ["Fast Adaptation", "Underdog"]) comprueba("acierto: " + que, tr("30% " + que), "30% " + ::Rosetta._(que));
+    comprueba("acierto: de noche", tr("Nighttime\n(" + resta(30, "Ranged Skill") + ")"), "De noche\n(" + tr(resta(30, "Ranged Skill")) + ")");
+    foreach (que in ["Melee Skill", "Melee Defense", "Ranged Defense"]) {
+        comprueba("acierto: " + que + " tiene par", tr(resta(25, que)) != resta(25, que), true);
+        comprueba("acierto: en mal terreno, " + que, tr("On bad terrain (" + resta(25, que) + ")"), "En mal terreno (" + tr(resta(25, que)) + ")");
+        comprueba("acierto: objetivo en mal terreno, " + que, tr("Target on bad terrain (" + resta(25, que) + ")"),
+                  "Objetivo en mal terreno (" + tr(resta(25, que)) + ")");
+    }
+
+    // Las ventajas de un libro son un nombre suelto en color.
+    comprueba("libro: ventaja en color", ::Legends.tooltip("[color=%perk%]Dodge[/color]"), "[color=" + PERK + "]Esquivar[/color]");
+    comprueba("nombre en color sin par", ::Legends.tooltip("[color=%perk%]Xyzzy[/color]"), "[color=" + PERK + "]Xyzzy[/color]");
+    comprueba("dos trozos en color no son un nombre", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
+              "[color=" + PERK + "]Dodge[/color] [color=" + PERK + "]Dodge[/color]");
 
     // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
     // el juego es la del preload (deja tal cual los textos de Hechos), no con
@@ -668,6 +853,45 @@ foreach (caso in [
         "El rasgo entrenado ha cambiado a " + ve + "Frugal[/color].");
 }
 
+print("=== barbero y taxidermista, con los módulos reales de Legends ===\n");
+{
+    // Cada enganche tiene que traducir la función de su módulo. Se registraban en
+    // un foreach y la variable se comparte entre vueltas, así que todos acababan
+    // con la función del último: el taxidermista salía en inglés.
+    local antes = {World = ::World, hook = ::mods_hookExactClass, MSU = ::MSU, defs = ::Legends.Professions.ProfessionDefObjects};
+    ::World <- {
+        State = {getCurrentTown = @() {getBuilding = @(_id) {m = {TaxidermistSpecialization = 0}}}},
+        Crafting = {getQualifiedBlueprintsForUI = @(_filtro) []}
+    };
+    ::MSU <- {isKindOf = @(_o, _clase) false};
+    ::Legends.Professions.ProfessionDefObjects = [{Name = "Woodworking"}];
+    local real = null;
+    ::mods_hookExactClass <- function ( _src, _f ) { real = _f; };
+    local MODULOS = "ui/screens/world/modules/world_town_screen/";
+    local abre = function ( _modulo, _funcion ) {
+        // onUpdateAppearance y onCraft son del juego, y Legends las sustituye.
+        local o = {m = {}, onUpdateAppearance = null, onCraft = null};
+        o[_funcion] <- @() {Title = "", SubTitle = "", Blueprints = []};
+        dofile(fuente + "hooks/" + MODULOS + _modulo + ".nut", true);
+        real(o);
+        enganches[MODULOS + _modulo](o);
+        return o[_funcion]();
+    };
+    local barbero = "Customize the appearance of your mercenaries at the barber";
+    local taxidermista = "A taxidermist can create useful items from all kinds of beast trophies that you bring";
+    local subtitulo = abre("town_barber_dialog_module", "queryRosterInformation").SubTitle;
+    comprueba("barbero: subtítulo", subtitulo, ::Rosetta.translate(barbero));
+    comprueba("barbero: subtítulo traducido", subtitulo != barbero, true);
+    local r = abre("town_taxidermist_dialog_module", "queryBlueprints");
+    comprueba("taxidermista: subtítulo", r.SubTitle, ::Rosetta.translate(taxidermista));
+    comprueba("taxidermista: subtítulo traducido", r.SubTitle != taxidermista, true);
+    comprueba("taxidermista: título", r.Title, "Taxidermista (Carpintería)");
+    ::World <- antes.World;
+    ::MSU <- antes.MSU;
+    ::mods_hookExactClass <- antes.hook;
+    ::Legends.Professions.ProfessionDefObjects = antes.defs;
+}
+
 print("=== pantallas que Legends rehace o añade ===\n");
 {
     local o = {queryData = @() {RightInfo = "Pay a round for your mercenaries to get their spirits up ([img]gfx/ui/tooltips/money.png[/img]35)."}};
@@ -746,6 +970,46 @@ print("=== pantallas que Legends rehace o añade ===\n");
               "Mod Foo(mod_foo)<br>NO es compatible y hará que el juego falle.");
     comprueba("compat: otras versiones", t("Mod Foo(mod_foo)<br>is NOT compatible, but has different version(s) that might work, check 1.2,1.3,"),
               "Mod Foo(mod_foo)<br>NO es compatible, pero tiene otras versiones que podrían funcionar; consulta 1.2,1.3,");
+}
+
+{
+    // Textos que Legends monta por trozos y llegan enteros a Rosetta
+    // (prueba del 21/12: salían en inglés con los trozos traducidos).
+    local t = @(_s) ::Rosetta.translate(_s), ICONO = "[leg_img](x)[/leg_img]";
+    foreach (caso in [
+        ["Haggling [color=%positive%]+3%[/color]", "Regateo [color=%positive%]+3%[/color]"],
+        ["Cooking [color=%positive%]+3%[/color]", "Cocina [color=%positive%]+3%[/color]"],
+        ["Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance",
+         "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"],
+        ["Injuries Treated ... 3 of 5\n33.5% of Brazo roto healed", "Heridas tratadas ... 3 de 5\nTratamiento de Brazo roto: 33.5%"],
+        ["Ballesta Ammo: 3 / 10 " + ICONO, "Ballesta Munición: 3 / 10 " + ICONO],
+        ["[color=%negative%]-35%[/color] " + ICONO + ", unable to move, [color=%negative%]10-20[/color] " + ICONO + " every turn",
+         "[color=%negative%]-35%[/color] " + ICONO + ", no puede moverse, [color=%negative%]10-20[/color] " + ICONO + " cada turno"],
+        [ICONO + " to Zone of Control if " + ICONO + " < [color=%positive%]50%[/color]",
+         ICONO + " a la Zona de Control si " + ICONO + " < [color=%positive%]50%[/color]"],
+    ]) comprueba("suma: " + caso[1].slice(0, 30), t(caso[0]), caso[1]);
+    local s = "Assorted tools and supplies to keep your weapons, armor, helmets, and shields in good condition. Running out of supplies may result in weapons breaking during combat and will leave your armor damaged and useless. More tools can be purchased in town or salvaged from equipment while camping."
+        + "\n\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro."
+        + "\n\nYou can carry [color=%positive%]150[/color] units at most."
+        + "\n\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color].";
+    comprueba("suma: suministros", t(s).find("Herramientas y suministros") == 0 && t(s).find("150") != null && t(s).find("Tool efficiency") == null, true);
+
+    // «Desert»: sufijo en las armas, terreno en la ficha y en la plantilla.
+    comprueba("Desert en un arma", t("Desert"), "del desierto");
+    local q = {};
+    q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/states/world/asset_manager"](q);
+    comprueba("Desert en la plantilla", q.getRosterDescription(@() {TerrainModifiers = [["Desert", 76], ["Plains", 50]]})().TerrainModifiers[0][0], "Desierto");
+    q = {};
+    q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/skills/backgrounds/character_background"](q);
+    comprueba("Desert en el trasfondo", q.getBackgroundDescriptionTooltip(@(_d) [{icon = "ui/icons/tracking_disabled.png", text = "Desert [color=#1]+1%[/color]"}])("")[0].text,
+              "Desierto [color=#1]+1%[/color]");
+    local r = {};
+    r.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/entity/world/camp/buildings/gatherer_building"](r);
+    comprueba("recolección permitida", r.getInfo(@() ["Allowed gathering: <span style=\"color:#1;\">Caza y Forrajeo</span>"])()[0],
+              "Recolección permitida: <span style=\"color:#1;\">Caza y Forrajeo</span>");
 }
 
 print("FALLOS: " + ::probe.fallos + "\n");

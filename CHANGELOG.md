@@ -13,19 +13,19 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - **La base crece por niveles**: Puesto avanzado, Fuerte, Castillo y Bastión. Su nombre sigue el orden castellano, «Fuerte de los Halcones Negros», y lo mismo los grupos que salen de ella: guardias, patrullas, caravanas y portadores de regalos.
 - **Sus ajustes en la pantalla de mods**, con los nombres acortados para que quepan en su columna. La pestaña conserva el nombre del mod, Stronghold.
 
-## [5.2.0] - 2026-12-20
+## [5.2.0] - 2026-12-27
 
 **Legends 20, en castellano.** La versión 20 de Legends, *Profesiones y Protectores*, se juega ya en castellano: unas 3900 frases nuevas o cambiadas, con sus profesiones y unos 240 términos nuevos. Si te sale algo en inglés y sabes cómo decirlo, ahora puedes mandarlo con una incidencia en cinco minutos, sin instalar nada, y saldrá en la próxima versión. Además, todo el texto, el del juego base y el de Legends, se ha repasado contra el inglés.
 
 ### Legends 20
 
-- **Todo lo nuevo, traducido.** La traducción de Legends llega a unas 19.300 frases y cubre el 99 % de las que trae la 20.0.9. Las de Legends 19 que la versión 20 ha quitado siguen en el pack.
+- **Todo lo nuevo, traducido.** La traducción de Legends llega a unas 19.400 frases y cubre el 99 % de las que trae la 20.0.10. Las de Legends 19 que la versión 20 ha quitado siguen en el pack.
 - **Sus términos nuevos, con nombre castellano** y fijados en el glosario, para que cada uno se diga igual en todas partes: la Profesión, el Alguacil, Profesiones y Protectores.
 - **Los avisos de mods incompatibles**, en la ventana que Legends abre al arrancar, salen en castellano.
 - **El bioma del edificio de recolección**, que ahora hace también de caza, sale en castellano.
 - **La visir.** Con Legends, quien te contrata en el sur puede ser una mujer, y los contratos decían siempre «el Visir». Ahora dicen «la visir» cuando lo es, en unas cincuenta frases.
 - **Empujones.** La inmunidad que el juego llamaba «Retroceso» dice ahora «Empujones», como el resto de textos: «inmune a los empujones y a los agarres».
-- **La Canción de vida.** Su descripción decía que cura la mitad a quien ya recibió la «Canción de guerra», una errata del original que no existe en el juego. Ahora dice «Canción de vida», que es lo que hace el código, y seguirá bien cuando Legends corrija su inglés.
+- **La Canción de vida.** Su descripción decía que cura la mitad a quien ya recibió la «Canción de guerra», una errata del original que no existe en el juego. Ahora dice «Canción de vida», que es lo que hace el código y lo que dice también el inglés desde la 20.0.10.
 - **Dos nombres.** El campeón de las brujas «The Third Crone» es La Tercera Anciana, por la diosa triple, y el objeto robado «Decorative Jousting Lance» es una Lanza de justa decorativa.
 
 ### Colaborar
@@ -58,6 +58,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 ### Interfaz
 
 - **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.
+- **Lo bueno y lo malo de cada origen, a la vista.** Al empezar una campaña, unas descripciones marcaban en color las cifras que te favorecen o te perjudican y otras no. Ahora todas, las del juego y las de Legends, llevan en verde lo que te favorece y en rojo lo que te perjudica, tanto las cifras como las ventajas que recibe tu gente. Y todas separan igual la presentación de la lista de rasgos, con una línea en blanco.
+- **Los destinos del puerto, enteros.** Los nombres largos se cortaban, y «Navegar a Muelle de la Roca» se quedaba en «Navegar a Muelle de la». Con Legends, le pasaba lo mismo al botón de la tienda en la pantalla del comandante, que decía «Tienda de» en vez de «Tienda de suministros». Además, en el puerto, el precio del pasaje decía «Contratar», pegado al icono de las monedas, y ahora dice «Total», igual que en el taxidermista y en el séquito.
+- **La causa de muerte, dentro de su columna.** En el obituario de Legends, «Golpeado hasta la muerte por un thrall bárbaro» pisaba el nivel. Las causas largas dicen ahora lo mismo en menos («Muerto a golpes», «Hechizado», «Acribillado»), también las de los caídos que ya tienes en la partida. Si el nombre del enemigo es muy largo, la letra baja un poco, y solo si ni así cabe acaba en puntos suspensivos.
+- **Las herramientas y suministros, con Legends.** La descripción que sale al pasar el ratón por ellos estaba entera en inglés, y también la frase bajo el título del taxidermista.
 
 ## [5.1.1] - 2026-12-20
 
