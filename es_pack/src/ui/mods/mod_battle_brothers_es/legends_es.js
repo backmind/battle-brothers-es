@@ -379,7 +379,7 @@
 		'Effects': 'Efectos',
 		'Requirements': 'Requisitos',
 		'Costs': 'Coste',
-		'Up Front': 'Inicial',
+		'Up Front': 'Pago',
 		'Daily': 'Diario',
 		'Variant:': 'Variante:',
 		'New Savegame': 'Nuevo guardado',

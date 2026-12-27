@@ -1699,7 +1699,7 @@ def test_sonda_de_los_anchos_del_juego_base():
 
 
 def test_el_pago_inicial_se_llama_igual_en_todas_las_pantallas():
-    """«Up Front», el pago por adelantado del desglose de costes, decía
+    """«Up Front», lo que se paga por delante en el desglose de costes, decía
     «Contratar» también en el puerto y en el taxidermista, y no cabía antes del
     icono de las monedas. Va como en legends_es.js, que lo pone con Legends."""
     import re
