@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_nested_tooltips", version = "0.5.3"}
+    mod = {id = "mod_nested_tooltips", version = "0.5.7"}
     author = "..."
     lang = "es"
 }
@@ -10,7 +10,7 @@ local pairs = [
     // FILE: mod_nested_tooltips\hooks\skills\skill.nut
     // en = "<v:val_tag> of damage ignores armor"
     // en base_es
-    // context: skill.q.__MSU_getNestedTooltipSafe.::NestedTooltips.Mod.Debug.printWarning().format()
+    // context: skill.q.__MSU_getNestedTooltipSafe.__MSU_getNestedTooltipSafe.::NestedTooltips.Mod.Debug.printWarning().format()
     // en = "Could not fetch nested tooltip for skill <this.getID()>, so returning base skill tooltip. Error: <error>"  // mensaje del registro de depuración
     // FILE: mod_nested_tooltips\hooks\ui\screens\tooltip\tooltip_events.nut
     // en = "entity"
@@ -74,8 +74,6 @@ local pairs = [
         es = "Si está activado, el texto de los enlaces de las descripciones anidadas se muestra subrayado."
     }
     // context: nestedTooltipsPage.addColorPickerSetting()
-    // en = "0,35,65,1.0"  // valor de color por defecto
-    // context: nestedTooltipsPage.addColorPickerSetting()
     {
         en = "Text Color"
         es = "Color del texto"
@@ -104,6 +102,16 @@ local pairs = [
     {
         en = "The time in milliseconds until the tooltip disappears after leaving an element."
         es = "El tiempo en milisegundos hasta que desaparece la descripción emergente al salir de un elemento."
+    }
+    // context: nestedTooltipsPage.addRangeSetting()
+    {
+        en = "Hide Time when locked"
+        es = "Tiempo para ocultar si está fijada"
+    }
+    // context: nestedTooltipsPage.addRangeSetting()
+    {
+        en = "The time in milliseconds until the tooltip disappears after leaving an element when the tooltip is locked."
+        es = "El tiempo en milisegundos hasta que desaparece la descripción emergente al salir de un elemento cuando está fijada."
     }
     // context: nestedTooltipsPage.addRangeSetting()
     {
@@ -157,21 +165,21 @@ local pairs = [
     // context: tooltipImageKeywords.::MSU.QueueBucket.AfterHooks.push().tooltipImageKeywords[perk.Icon]
     // en = "Perk+<filename>"  // cadena interna
     // FILE: msu\systems\tooltips\~nested_tooltips\tooltips_mod_addon.nut
-    // context: ::MSU.Class.TooltipsModAddon.parseString.tag
+    // context: ::MSU.Class.TooltipsModAddon.parseString.parseString.tag
     // en = "tooltip"  // cadena interna
-    // context: ::MSU.Class.TooltipsModAddon.parseString.tag
+    // context: ::MSU.Class.TooltipsModAddon.parseString.parseString.tag
     // en = "imgtooltip"  // cadena interna
-    // context: ::MSU.Class.TooltipsModAddon.parseString.format()
-    // en = "[<tag>=<this.encodeString(modID._prefix + tooltipID)>]<text>[/<tag>]"  // cadena interna
+    // context: ::MSU.Class.TooltipsModAddon.parseString.parseString.format()
+    // en = "[<tag>=<this.encodeString(modID.fullID)>]<text>[/<tag>]"  // cadena interna
     // en = "Name"
     // en base_es
-    // context: ::MSU.Class.TooltipsModAddon.__generateNestedTextFromObj.ret.compilestring().format()
-    // en = "return @(_s) _s.<funcs.pop()>"  // código
+    // context: ::MSU.Class.TooltipsModAddon.__generateNestedTextFromObj.__generateNestedTextFromObj.__fieldFunctionCache[func].compilestring().format()
+    // en = "return @(_s) _s.<func>"  // código
     // FILE: msu\systems\tooltips\~nested_tooltips\tooltips_system.nut
-    // context: ::MSU.Class.TooltipsSystem.setTooltipImageKeywords.imagePath
+    // context: ::MSU.Class.TooltipsSystem.setTooltipImageKeywords.setTooltipImageKeywords.imagePath
     // en = "coui://gfx/<imagePath>"  // ruta
     // FILE: msu\utils\~nested_tooltips\globals.nut
-    // context: ::MSU.__createDummyPlayer.::MSU.DummyPlayer.m.Name
+    // context: ::MSU.__createDummyPlayer.__createDummyPlayer.::MSU.DummyPlayer.m.Name
     // en = "MSU Dummy Player"  // nombre interno de un personaje que no se muestra
     // FILE: scripts\!mods_preload\mod_nested_tooltips.nut
     // context: ::NestedTooltips.Name

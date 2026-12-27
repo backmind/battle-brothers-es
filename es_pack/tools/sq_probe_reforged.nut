@@ -19,12 +19,16 @@
 //
 // Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
 //   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib> NT_DIR=<fuente de Nested Tooltips>
-//   UPD_DIR=<fuente de UPD> SONDA_PACKS=<packs separados por ;> sq.exe <esta sonda>
+//   UPD_DIR=<fuente de UPD> SONDA_PACKS=<packs separados por ;>
+//   SONDA_ORDEN=<ordenaReglas del preload> sq.exe <esta sonda>
 // Al final imprime "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR"), nt = getenv("NT_DIR") + "/", upd = getenv("UPD_DIR") + "/";
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
+if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
+dofile(getenv("SONDA_ORDEN"), true);
+::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 local src = raiz + "/es_pack/src/mod_battle_brothers_es/";
 local Str = ::std.Str;
@@ -172,6 +176,22 @@ foreach (en, es in amap.strs) {
     comprueba("origen con la línea de Reforged: " + en.slice(0, 40), ::Rosetta.translate(en), es);
 }
 comprueba("descripciones de origen con la línea de Reforged", n, 4);
+
+// El espejo mágico del evento de la bruja: Reforged retoca dos pantallas del
+// base. Las claves salen del corpus del base y los trozos, de la fuente real.
+foreach (c in [["You bid the witch adieu", true], ["The witch folds her fingers and nods", false]]) {
+    local en = null;
+    foreach (k, v in amap.strs) if (k.find("event_115.png[/img]{" + c[0]) != null) en = k;
+    comprueba("bruja: la pantalla sigue en el base: " + c[0], en != null, true);
+    if (en == null) continue;
+    local es = amap.strs[en], cab = "115.png[/img]{";
+    local suma = c[1] ? en.slice(0, en.find(cab)) + R.EspejoAntes + en.slice(en.find(cab) + cab.len()) : en + R.EspejoFinal;
+    R.parDelEspejo(suma);
+    local esperado = c[1] ? es.slice(0, es.find(cab)) + ::Rosetta.translate(R.EspejoAntes) + es.slice(es.find(cab) + cab.len())
+                          : es + ::Rosetta.translate(R.EspejoFinal);
+    comprueba("bruja con espejo: " + c[0], suma in amap.strs ? amap.strs[suma] : suma, esperado);
+    comprueba("bruja con espejo, en castellano: " + c[0], esperado.find("espejo") != null, true);
+}
 // Frases que Reforged monta a trozos y que el corpus traduce con patrones
 // escritos desde la fuente (las dudas técnicas del 29/10).
 local t = @(_s) ::Rosetta.translate(_s);
@@ -245,5 +265,38 @@ comprueba("potencial prometido: coletilla de la descripción", t("Gerold mendiga
 comprueba("handgonne: coletilla sobre la línea vanilla",
           ::Rosetta.translate("Has a [color=#ff0000]50%[/color] chance to hit bystanders at the same or lower height level as well. This chance is unaffected by objects or characters in the line of fire"),
           "Tiene una probabilidad del [color=#ff0000]50%[/color] de golpear a adyacentes en el mismo nivel de altura o en uno inferior. Esta probabilidad no se ve afectada por objetos ni personajes en la línea de fuego");
+
+// La guarnición sin explorar, compuesta en castellano (reforged.nut).
+local pinta = @(_s) "<" + _s + ">";
+foreach (c in [["Brigands", "Brigand", null, "<Un> bandido <desconocido>"], ["Beasts", "Beast", null, "<Una> bestia <desconocida>"],
+               ["Beasts", "Beast", "A few", "<Unas pocas> bestias <desconocidas>"], ["Undead", "Undead", "Many", "<Varios> no muertos <desconocidos>"],
+               ["Ancient Dead", "Ancient Dead", null, "<Un> muerto ancestral <desconocido>"],
+               ["Barrowkin", "Barrowkin", "Lots of", "<Muchos> Barrowkin <desconocidos>"],
+               ["Berg", null, null, "<Un enemigo desconocido> de Berg"], ["Berg", null, "Some", "<Algunos enemigos desconocidos> de Berg"],
+               ["Kobolds", "Kobold", null, null], ["Orcs", "Orc", "Zillions of", null]])
+    comprueba("guarnición: " + c[2] + " " + c[0], R.guarnicionDesconocida(c[0], c[1], c[2], pinta), c[3]);
+comprueba("fila con otros tipos", t("<span style=\"color:#8f1e1e\">Varios</span> orcos <span style=\"color:#8f1e1e\">desconocidos</span> and 2 other enemy types"),
+          "<span style=\"color:#8f1e1e\">Varios</span> orcos <span style=\"color:#8f1e1e\">desconocidos</span> y 2 tipos de enemigo más");
+comprueba("fila con otro tipo", t("<span style=\"color:#8f1e1e\">Guarnición desconocida</span> and 1 other enemy type"),
+          "<span style=\"color:#8f1e1e\">Guarnición desconocida</span> y 1 tipo de enemigo más");
+// La vista de probabilidades de acertar.
+comprueba("botón de la vista: opción activa", t(verde("Overlay: Labels next to opponents.")), verde("Capa: etiquetas junto a los oponentes."));
+comprueba("botón de la vista: otra opción", t("Off: No hit chances are shown."), "Desactivada: no se muestra ninguna probabilidad de acertar.");
+comprueba("previstas en su casilla", t("Predicted chances for Ana de Berg at his current tile."), "Probabilidades previstas para Ana de Berg en su casilla actual.");
+comprueba("previstas con habilidad", t("Predicted chances for Ana de Berg at his current tile using Slash."), "Probabilidades previstas para Ana de Berg en su casilla actual al usar Slash.");
+comprueba("previstas al moverse", t("Predicted chances for Ana at the tile he is about to move to."), "Probabilidades previstas para Ana en la casilla a la que está a punto de moverse.");
+local tajo = "[$ $|Skill+slash,entityId:3]", lanza = "[$ $|Skill+thrust,entityId:9]";
+comprueba("movimiento: solo el propio", t(verde("65%") + " with " + tajo), verde("65%") + " con " + tajo);
+comprueba("movimiento: los dos", t(verde("65%") + " with " + tajo + ", " + rojo("40%") + " with " + lanza),
+          verde("65%") + " con " + tajo + ", " + rojo("40%") + " con " + lanza);
+comprueba("movimiento: los dos, siguiente turno", t(verde("65%") + " with " + tajo + ", " + rojo("40%") + " with " + lanza + " (next turn)"),
+          verde("65%") + " con " + tajo + ", " + rojo("40%") + " con " + lanza + " (siguiente turno)");
+comprueba("movimiento: el enemigo, siguiente turno", t(rojo("40%") + " with " + lanza + " (next turn)"), rojo("40%") + " con " + lanza + " (siguiente turno)");
+comprueba("etiqueta: golpe con un ataque", t(rojo("40%") + " to be hit by an attack"), rojo("40%") + " de probabilidad de recibir un golpe con un ataque");
+comprueba("etiqueta: golpe, siguiente turno", t(rojo("40%") + " to be hit by an attack (next turn)"), rojo("40%") + " de probabilidad de recibir un golpe con un ataque (siguiente turno)");
+comprueba("etiqueta: golpe con habilidad", t(rojo("40%") + " to be hit by " + lanza), rojo("40%") + " de probabilidad de recibir un golpe con " + lanza);
+comprueba("etiqueta: golpe con habilidad, siguiente turno", t(rojo("40%") + " to be hit by " + lanza + " (next turn)"),
+          rojo("40%") + " de probabilidad de recibir un golpe con " + lanza + " (siguiente turno)");
+comprueba("etiqueta: acertar con un ataque", t(verde("65%") + " to hit with an attack"), verde("65%") + " de probabilidad de acertar con un ataque");
 
 print("FALLOS: " + ::probe.fallos + "\n");

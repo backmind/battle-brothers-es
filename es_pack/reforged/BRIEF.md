@@ -123,4 +123,5 @@ Lo que fijaron la traducción del juego base y la de Legends, más lo propio de 
 - **Enclíticos, por sus dos lados.** Lleva tilde si queda esdrújula o sobresdrújula (*ignóralo*, *cuéntamelo*) y no la lleva si queda llana (*dime*, *hazlo*, *dilo*).
 - **Formas con dos análisis.** Antes de corregir una forma, mira qué la rige: *jactase* es subjuntivo legítimo, pero tras preposición va el infinitivo («terminó de jactarse»).
 - **Anglicismos.** *Apparently* abriendo oración es «por lo visto» o «al parecer». *Assume* es «suponer». *Eventually* es «al final», no «eventualmente». *Effectively* es «en la práctica», no «efectivamente».
-- **Comillas.** Las del texto narrativo van como en el inglés del par; no cambies `\"` por otras.
+- **Ortografía y estilo.** Mandan las normas de «Estilo» en [CONTRIBUTING.md](../../CONTRIBUTING.md): citas con «», “” y ‘’, nunca con comillas rectas aunque el inglés las use; el punto, detrás de la comilla de cierre; cargos en minúscula y sobrenombres con mayúscula en todas sus palabras; «2000» sin punto, «50%» pegado, y los incisos entre comas o paréntesis, nunca con rayas.
+- **Lo que no esté en esta guía** se dice como en el juego base: *knockback* es «empujones» y el verbo *knock back*, «hacer retroceder».

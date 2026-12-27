@@ -225,7 +225,7 @@ mod.queue(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", functio
 
 // Sellswords Updated es un submod de Legends: su corpus y su enganche van tras
 // él y tras Legends, que ya ha cargado el corpus de Legends y su enganche. Sus
-// ajustes de lista los traduce la capa JS de Legends (legends_es.js).
+// ajustes de lista los traduce la capa JS de MSU (msu_es.js).
 mod.queue(">mod_sellswords", ">mod_legends", ">mod_rosetta", function () {
     if (!::Hooks.hasMod("mod_sellswords") || !::Hooks.hasMod("mod_legends")) return;
     ::include("mod_battle_brothers_es/claves");

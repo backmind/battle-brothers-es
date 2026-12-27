@@ -176,3 +176,85 @@ mod.hook(ruta, function (q) {
         return R.hasta(__original());
     };
 });
+
+// El evento de la bruja del base gana el espejo mágico: Reforged mete un
+// párrafo al principio de una pantalla y otro al final de otra. El texto
+// entero no tiene par, así que se registra el de la suma, y solo si están
+// todos los trozos.
+R.EspejoAntes <- "115.png[/img]{Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n";
+R.EspejoFinal <- "\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while.";
+R.parDelEspejo <- function (_text) {
+    local strs = ::Rosetta.maps.es.strs, cabeza = "115.png[/img]{";
+    local i = _text.find(R.EspejoAntes);
+    if (i != null && R.EspejoAntes in strs) {
+        local limpio = _text.slice(0, i) + cabeza + _text.slice(i + R.EspejoAntes.len());
+        local j = limpio in strs ? strs[limpio].find(cabeza) : null;
+        if (j != null) strs[_text] <- strs[limpio].slice(0, j) + strs[R.EspejoAntes] + strs[limpio].slice(j + cabeza.len());
+    }
+    i = _text.find(R.EspejoFinal);
+    if (i != null && i + R.EspejoFinal.len() == _text.len() && R.EspejoFinal in strs && _text.slice(0, i) in strs)
+        strs[_text] <- strs[_text.slice(0, i)] + strs[R.EspejoFinal];
+};
+mod.hook("scripts/events/events/dlc2/location/witchhut_destroyed_event", function (q) {
+    q.create = @(__original) function () {
+        __original();
+        foreach (screen in this.m.Screens) if (typeof screen.Text == "string") R.parDelEspejo(screen.Text);
+    };
+});
+
+// Lo que se ignora de una guarnición: «An unknown Brigand», «Many unknown
+// Beasts» o «Many unknown units of House X», con la primera parte en color.
+// En castellano el adjetivo va detrás y concuerda, así que se monta aquí. Las
+// claves son los nombres de Reforged.Config.Scouting.FactionInfo y las
+// cantidades del juego (Const.Strings.EngageEnemyNumbers); con cualquier otra
+// se deja el texto de Reforged.
+R.Tropas <- {
+    ["Brigand"] = ["bandido", false], ["Brigands"] = ["bandidos", false],
+    ["Barbarian"] = ["bárbaro", false], ["Barbarians"] = ["bárbaros", false],
+    ["Nomad"] = ["nómada", false], ["Nomads"] = ["nómadas", false],
+    ["Orc"] = ["orco", false], ["Orcs"] = ["orcos", false],
+    ["Goblin"] = ["goblin", false], ["Goblins"] = ["goblins", false],
+    ["Beast"] = ["bestia", true], ["Beasts"] = ["bestias", true]
+};
+// Los que se escriben igual en singular y en plural.
+R.TropasIguales <- {
+    ["Ancient Dead"] = ["muerto ancestral", "muertos ancestrales"],
+    ["Undead"] = ["no muerto", "no muertos"],
+    ["Barrowkin"] = ["Barrowkin", "Barrowkin"]
+};
+R.Cantidades <- {
+    ["A few"] = ["Unos pocos", "Unas pocas"], ["Some"] = ["Algunos", "Algunas"], ["Many"] = ["Varios", "Varias"],
+    ["Lots of"] = ["Muchos", "Muchas"], ["A plethora of"] = ["Una plétora de", "Una plétora de"]
+};
+// _nombre: el de la facción tal como lo da Reforged; _singular: null si es una
+// casa o una ciudad. _color pinta un trozo. Devuelve null si falta algo.
+R.guarnicionDesconocida <- function (_nombre, _singular, _num, _color) {
+    local uno = _num == null;
+    if (!uno && !(_num in R.Cantidades)) return null;
+    if (_singular == null)
+        return _color(uno ? "Un enemigo desconocido" : R.Cantidades[_num][0] + " enemigos desconocidos") + " de " + ::Rosetta.translate(_nombre);
+    local clave = uno ? _singular : _nombre, tropa, fem = false;
+    if (clave in R.TropasIguales) tropa = R.TropasIguales[clave][uno ? 0 : 1];
+    else if (clave in R.Tropas) { tropa = R.Tropas[clave][0]; fem = R.Tropas[clave][1]; }
+    else return null;
+    local cuantos = uno ? (fem ? "Una" : "Un") : R.Cantidades[_num][fem ? 1 : 0];
+    return _color(cuantos) + " " + tropa + " " + _color("desconocid" + (fem ? "a" : "o") + (uno ? "" : "s"));
+};
+mod.hook("scripts/entity/world/location", function (q) {
+    if (q.contains("RF_getUnknownGarrisonText"))
+    q.RF_getUnknownGarrisonText = @(__original) function (_faction, _unrevealedUnitCount, _useHTML = false) {
+        local color = _useHTML ? @(_s) format("<span style=\"color:%s\">%s</span>", ::Const.UI.Color.NegativeValue, _s)
+                               : @(_s) ::MSU.Text.colorNegative(_s);
+        local ret = R.guarnicionDesconocida(_faction.RF_getScoutingName(), _faction.RF_getScoutingNameSingular(),
+            _unrevealedUnitCount <= 1 ? null : ::Reforged.Text.getEngageEnemyNumber(_unrevealedUnitCount), color);
+        return ret != null ? ret : __original(_faction, _unrevealedUnitCount, _useHTML);
+    };
+    // La fila del diálogo de combate; Reforged le suma detrás « and 2 other
+    // enemy types», que cubre un patrón del corpus.
+    if (q.contains("RF_getCombatDialogUnknownRow"))
+    q.RF_getCombatDialogUnknownRow = @(__original) function (_isScouted) {
+        local ret = __original(_isScouted);
+        if (ret != null) ret.Name = ::std.Str.replace(ret.Name, ">Unknown garrison<", ">Guarnición desconocida<");
+        return ret;
+    };
+});

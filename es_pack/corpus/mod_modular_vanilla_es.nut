@@ -2,14 +2,11 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_modular_vanilla", version = "0.9.1"}
+    mod = {id = "mod_modular_vanilla", version = "0.9.4"}
     author = "..."
     lang = "es"
 }
 local pairs = [
-    // FILE: mod_modular_vanilla\hooks\config\character_backgrounds.nut
-    // context: ::MSU.Table.merge().__MV_generateHireableCharacterBackgroundsList.::isKindOf()
-    // en = "<::isKindOf(obj, , , building)||::isKindOf(obj, , , situation)>"  // expresión de código
     // FILE: mod_modular_vanilla\hooks\entity\tactical\actor.nut
     // en = "Suffered an injury"
     // en base_es
@@ -36,6 +33,9 @@ local pairs = [
     // FILE: mod_modular_vanilla\hooks\items\weapons\named\named_weapon.nut
     // context: named_weapon.q.getBaseItemFields.getBaseItemFields
     // en = "Ammo"  // nombre de campo que se copia entre objetos (getBaseItemFields)
+    // FILE: mod_modular_vanilla\hooks\skills\actives\assault_skill.nut
+    // en = "Name"
+    // en base_es
     // FILE: mod_modular_vanilla\hooks\skills\actives\fire_mortar_skill.nut
     // en = "<actor:str_tag> fires a shell high in the air"
     // en base_es
@@ -67,8 +67,6 @@ local pairs = [
         es = "El objeto de destino no se puede cambiar en combate."
     }
     // FILE: mod_modular_vanilla\mod_conflicts.nut
-    // context: ::ModularVanilla.MH.conflictWith()
-    // en = "tnf_modRNG [Overwrites attackEntity and getHitchance vanilla functions]"  // aviso de conflicto que pinta Modern Hooks sin pasar por Rosetta
     // context: conflicts
     // en = "Better Combat Log is incompatible with Modular Vanilla as it overwrites actor.checkMorale and breaks Modular Vanilla functionality. For a compatible mod that shows morale checks in the combat log use MoraleCheck Log by UnauthorizedShell from https://www.nexusmods.com/battlebrothers/mods/663"  // aviso de Hooks.errorAndQuit, que pinta Modern Hooks sin pasar por Rosetta
     // FILE: scripts\!mods_preload\mod_modular_vanilla.nut

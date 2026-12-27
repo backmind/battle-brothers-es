@@ -2,14 +2,14 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_reforged", version = "0.9.3"}
+    mod = {id = "mod_reforged", version = "0.10.0"}
     author = "..."
     lang = "es"
 }
 local pairs = [
     // FILE: mod_reforged\actor_tooltip_functions.nut
     // context: ::Reforged.TacticalTooltip.getTooltipAttributesSmall.formatString.format()
-    // en = "<span class='rf_tacticalTooltipAttributeEntry'><img src='coui://<_img>'/> <span class='rf_tacticalTooltipAttributeValue'><_attributeCurrent></span><span class='rf_tacticalTooltipAttributeDelta'><attributeDeltaText></span></span>"  // solo marcado HTML, icono y valores: no hay texto que traducir
+    // en = "<span class='rf_tacticalTooltipAttributeEntry'><_img> <span class='rf_tacticalTooltipAttributeValue'><_attributeCurrent></span><span class='rf_tacticalTooltipAttributeDelta'><attributeDeltaText></span></span>"  // solo marcado HTML, icono y valores: no hay texto que traducir
     // context: ::Reforged.TacticalTooltip.getReachElement.format()
     {
         // return format("<span class='rf_tacticalTooltipReach'>%s Unaffected</span>", reachImg);
@@ -56,7 +56,7 @@ local pairs = [
         es = "Objetos en el suelo"
     }
     // context: ::Reforged.TacticalTooltip.getGroundItems.itemList.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    // en = "[<groundItem.getName()>|Item+<groundItem.ClassName>,itemId:<groundItem.getInstanceID()>,itemOwner:ground]"  // enlace anidado: el nombre del objeto llega ya traducido y el resto es clave
+    // en = "[<groundItem.getName()>|Item+<groundItem.ClassName>,itemId:<groundItem.getInstanceID()>,itemOwner:ground,entityId:<_actor.getID()>]"  // enlace anidado: el nombre del objeto llega ya traducido y el resto es clave
     // context: ::Reforged.TacticalTooltip.getActiveSkills.::Reforged.TacticalTooltip.pushSectionName()
     {
         en = "Actives"
@@ -66,9 +66,58 @@ local pairs = [
     // en = "<::Reforged.NestedTooltips.getNestedSkillName(skill, extraData)> (<::MSU.Text.colorNegative(skill.getActionPointCost())>, <::MSU.Text.colorPositive(skill.getFatigueCost())>)"  // enlace anidado y dos cifras: no hay texto que traducir
     // context: ::Reforged.TacticalTooltip.getAttributeEntry.entryText
     // en = "[img]gfx/ui/icons/<_icon>[/img] <_currentValue>"  // icono y valor: no hay texto que traducir
+    // FILE: mod_reforged\config\config.nut
+    // en = "Brigands"
+    // en base_es
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Bandits].NameSingular
+    {
+        en = "Brigand"
+        es = "Bandido"
+    }
+    // en = "Barbarians"
+    // en base_es
+    // en = "Barbarian"
+    // en base_es
+    // en = "Nomads"
+    // en base_es
+    // en = "Nomad"
+    // en base_es
+    // en = "Orcs"
+    // en base_es
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Orcs].NameSingular
+    {
+        en = "Orc"
+        es = "orco"
+    }
+    // en = "Goblins"
+    // en base_es
+    // en = "Goblin"
+    // en base_es
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Undead].Name
+    {
+        en = "Ancient Dead"
+        es = "Muertos ancestrales"
+    }
+    // en = "Undead"
+    // en base_es
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.RF_Draugr].Name
+    {
+        en = "Barrowkin"
+        es = "Barrowkin"
+    }
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Beasts].Name
+    {
+        en = "Beasts"
+        es = "Bestias"
+    }
+    // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Beasts].NameSingular
+    {
+        en = "Beast"
+        es = "Bestia"
+    }
     // FILE: mod_reforged\config\globals.nut
-    // context: ::MSU.Table.merge().__toggleDevMode.::Reforged.Mod.ModSettings.getPage()
-    // en = "<::Reforged.Mod.ModSettings.getPage(Debug).getAllElementsAsArray(::MSU.Class.BooleanSetting).filter>"  // expresión de código (id de página de ajustes), no se muestra
+    // en = "Debug"
+    // en base_es
     // FILE: mod_reforged\config\math\math.nut
     // context: ::Reforged.Math.seedRandomString
     // en = "true"  // parte de una semilla aleatoria, no se muestra
@@ -308,9 +357,11 @@ local pairs = [
     // en = "UnitBlock.RF.BanditBoss"
     // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.BanditThug).StartingResourceMax>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.BanditThug"
+    // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.RF_BanditThugTough).StartingResourceMax>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.RF_BanditThugTough"
+    // identificador con puntos
     // context: parties.onBeforeSpawnStart.baron.getSpawnable()
     // en = "Unit.RF.RF_BanditBaron"
     // identificador con puntos
@@ -318,8 +369,6 @@ local pairs = [
     // en = "UnitBlock.RF.BanditDisguisedDirewolf"
     // identificador con puntos
     // FILE: mod_reforged\dynamic_spawns\parties\barbarian_parties.nut
-    // en = "Barbarians"
-    // en base_es
     // context: parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.BarbarianFrontline"
     // identificador con puntos
@@ -401,12 +450,6 @@ local pairs = [
     // context: parties.DynamicDefs.Parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.Hollenhund"
     // identificador con puntos
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.DirewolfHIGH).StartingResourceMin>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Animals).ExclusionChance>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.Direwolf).HardMax>"  // expresión de código (id de unidad), no se muestra
     // en = "Schrats"
     // en base_es
     // context: parties.DynamicDefs.UnitBlocks.BaseID
@@ -424,16 +467,6 @@ local pairs = [
     // identificador con puntos
     // en = "Unholds"
     // en base_es
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.Hexe).HardMax>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.potential
-    // en = "<[>Bandits<, >Spiders<, >Ghouls<, >Direwolves<, >Unholds<, >Schrats<].map>"  // expresión de código (ids de grupos de aparición), no se muestra
-    // context: parties.onBeforeSpawnStart.unholds.getSpawnable()
-    // en = "<unholds.getSpawnable(UnitBlock.RF.UnholdBog).HardMax>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.unholds.getSpawnable()
-    // en = "<unholds.getSpawnable(UnitBlock.RF.Unhold).HardMax>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.Spider).HardMax>"  // expresión de código (id de unidad), no se muestra
     // en = "Hexen"
     // en base_es
     // en = "Hyenas"
@@ -450,11 +483,11 @@ local pairs = [
     // en = "UnitBlock.RF.SandGolem"
     // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.SandGolemHIGH).HardMax>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.SandGolemHIGH"
+    // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.SandGolemMEDIUM).RatioMax>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.SandGolemMEDIUM).HardMax>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.SandGolemMEDIUM"
+    // identificador con puntos
     // FILE: mod_reforged\dynamic_spawns\parties\draugr_parties.nut
     // context: parties.StaticDefs.Units.BaseID
     // en = "Unit.RF.RF_DraugrHuskarl"
@@ -471,8 +504,6 @@ local pairs = [
     // context: parties.DynamicDefs.Units.BaseID
     // en = "Unit.RF.RF_DraugrWarrior"
     // identificador con puntos
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.RF_DraugrHuskarl).StartingResourceMin>"  // expresión de código (id de unidad), no se muestra
     // context: parties.StaticDefs.Units.BaseID
     // en = "Unit.RF.RF_DraugrHero"
     // identificador con puntos
@@ -499,8 +530,6 @@ local pairs = [
     // en = "UnitBlock.RF.GoblinSupport"
     // identificador con puntos
     // FILE: mod_reforged\dynamic_spawns\parties\greenskin_parties.nut
-    // en = "Orcs"
-    // en base_es
     // context: parties.DynamicDefs.Parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.OrcYoung"
     // identificador con puntos
@@ -513,14 +542,6 @@ local pairs = [
     // context: parties.DynamicDefs.Parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.OrcBoss"
     // identificador con puntos
-    // en = "Goblins"
-    // en base_es
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.GoblinFlank).SpawnWeightMult>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.OrcWarrior).SpawnWeightMult>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.OrcYoung).SpawnWeightMult>"  // expresión de código (id de unidad), no se muestra
     // FILE: mod_reforged\dynamic_spawns\parties\human_parties.nut
     // en = "Cultists"
     // en base_es
@@ -629,7 +650,8 @@ local pairs = [
     // en = "UnitBlock.RF.NomadElite"
     // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.NomadArcher).StartingResourceMin>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.NomadArcher"
+    // identificador con puntos
     // FILE: mod_reforged\dynamic_spawns\parties\scourge_parties.nut
     // context: parties.DynamicDefs.Parties.ID
     // en = "Skeletons"  // id de grupo de aparición, no se muestra
@@ -750,9 +772,11 @@ local pairs = [
     // en = "UnitBlock.RF.GhoulLowOnly"
     // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.ZombieKnight).StartingResourceMin>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.ZombieKnight"
+    // identificador con puntos
     // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Unit.RF.RF_ZombieHero).StartingResourceMin>"  // expresión de código (id de unidad), no se muestra
+    // en = "Unit.RF.RF_ZombieHero"
+    // identificador con puntos
     // en = "Necromancer"
     // en base_es
     // context: parties.Variants.::MSU.Class.WeightedContainer().DynamicDefs.UnitBlocks.BaseID
@@ -770,27 +794,16 @@ local pairs = [
     // context: parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.ZombieLight"
     // identificador con puntos
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(Zombies).HardMax>"  // expresión de código (id de unidad), no se muestra
     // context: parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.ZombieBodyguard"
     // identificador con puntos
     // context: parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.ZombieBodyguardOrc"
     // identificador con puntos
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.ZombieBodyguardOrc).HardMax>"  // expresión de código (id de unidad), no se muestra
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.ZombieBodyguard).HardMax>"  // expresión de código (id de unidad), no se muestra
     // context: parties.DynamicDefs.UnitBlocks.BaseID
     // en = "UnitBlock.RF.ZombieBodyguardNomad"
     // identificador con puntos
-    // context: parties.onBeforeSpawnStart.getSpawnable()
-    // en = "<this.getSpawnable(UnitBlock.RF.ZombieBodyguardNomad).HardMax>"  // expresión de código (id de unidad), no se muestra
     // FILE: mod_reforged\dynamic_spawns\unit_blocks\bandit_blocks.nut
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.BanditThug"
-    // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.RF_BanditPillager"
     // identificador con puntos
@@ -798,7 +811,7 @@ local pairs = [
     // en = "Unit.RF.BanditRaider"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.RF_BanditMarauder"
+    // en = "Unit.RF.BanditMarauder"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.RF_BanditVandal"
@@ -808,9 +821,6 @@ local pairs = [
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.RF_BanditHighwayman"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.RF_BanditThugTough"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.RF_BanditPillagerTough"
@@ -915,12 +925,6 @@ local pairs = [
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.SandGolem"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.SandGolemMEDIUM"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.SandGolemHIGH"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.Hexe"
@@ -1060,7 +1064,7 @@ local pairs = [
     // en = "Unit.RF.RF_ArbalesterHeavy"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.::MSU.Class.WeightedContainer()
-    // en = "Unit.RF.RF_ManAtArms"
+    // en = "Unit.RF.ManAtArms"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.::MSU.Class.WeightedContainer()
     // en = "Unit.RF.Greatsword"
@@ -1095,9 +1099,6 @@ local pairs = [
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.NomadSlinger"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.NomadArcher"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.NomadLeader"
@@ -1214,12 +1215,6 @@ local pairs = [
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.ZombieYeoman"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.ZombieKnight"
-    // identificador con puntos
-    // context: unitBlocks.DynamicDefs.Units.BaseID
-    // en = "Unit.RF.RF_ZombieHero"
     // identificador con puntos
     // context: unitBlocks.DynamicDefs.Units.BaseID
     // en = "Unit.RF.ZombieNomad"
@@ -1385,6 +1380,110 @@ local pairs = [
     }
     // en = "Ghost"
     // en base_es
+    // FILE: mod_reforged\hitchance_overlay.nut
+    // context: ::Reforged.HitchanceOverlay.__Modes
+    // en = "Overlay"  // nombre de campo que convertSkill copia entre habilidades
+    // context: ::Reforged.HitchanceOverlay.__Modes.["Overlay"].Description
+    {
+        en = "Labels next to opponents."
+        es = "Etiquetas junto a los oponentes."
+    }
+    // context: ::Reforged.HitchanceOverlay.__Modes
+    // en = "Overlay + Tooltip"  // valor de un ajuste que el código usa como clave de __Modes; se traduce en la capa JS
+    // context: ::Reforged.HitchanceOverlay.__Modes.["Overlay + Tooltip"].Description
+    {
+        en = "Labels next to opponents and a list in the tile tooltip during movement preview."
+        es = "Etiquetas junto a los oponentes y una lista en la descripción emergente de la casilla durante la vista previa de movimiento."
+    }
+    // context: ::Reforged.HitchanceOverlay.__Modes
+    // en = "Tooltip"  // valor de un ajuste que el código usa como clave de __Modes; se traduce en la capa JS
+    // context: ::Reforged.HitchanceOverlay.__Modes.["Tooltip"].Description
+    {
+        en = "A list in the tile tooltip during movement preview."
+        es = "Una lista en la descripción emergente de la casilla durante la vista previa de movimiento."
+    }
+    // context: ::Reforged.HitchanceOverlay.__Modes
+    // en = "Off"  // valor de un ajuste que el código usa como clave de __Modes; se traduce en la capa JS
+    // context: ::Reforged.HitchanceOverlay.__Modes.["Off"].Description
+    {
+        en = "No hit chances are shown."
+        es = "No se muestra ninguna probabilidad de acertar."
+    }
+    // en = "Move"
+    // context: ::Reforged.HitchanceOverlay.__SubjectMode.Skill
+    // en = "Skill"  // clave interna del modo del sujeto, no se muestra
+    // context: ::Reforged.HitchanceOverlay.__SubjectMode.Hover
+    // en = "Hover"  // clave interna del modo del sujeto, no se muestra
+    // context: ::Reforged.HitchanceOverlay.getSubjectKey.format()
+    // en = "<_subject.Entity.getID()>|<_subject.Tile.Coords.X>,<_subject.Tile.Coords.Y>|<_subject.Mode>|"  // clave de comparación, no se muestra
+    // context: ::Reforged.HitchanceOverlay.getSubjectKey.format()
+    // en = "<_subject.Entity.getID()>|<_subject.Tile.Coords.X>,<_subject.Tile.Coords.Y>|<_subject.Mode>|<_subject.Skill.getID()>"  // clave de comparación, no se muestra
+    // context: ::Reforged.HitchanceOverlay.getPositionKey.ret.format()
+    // en = "<_camera.X>,<_camera.Y>,<_camera.Zoom>,<_camera.Level>,<_camera.UIScale>,<_camera.ShowOverlayStats + >"  // clave de comparación, no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelPosition.ret.side
+    // en = "right"  // lado de la etiqueta, lo compara el JS; no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelPosition.ret.side
+    // en = "above"  // lado de la etiqueta, lo compara el JS; no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelPosition.ret.side
+    // en = "left"  // lado de la etiqueta, lo compara el JS; no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelPosition.ret.valign
+    // en = "center"  // alineación de la etiqueta, la compara el JS; no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.where
+    // en = "at the tile he is about to move to"  // trozo que solo se ve dentro de «Predicted chances for...»; pide un par a mano con la frase entera
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.where
+    // en = "at his current tile using <snapshot.SkillName>"  // trozo que solo se ve dentro de «Predicted chances for...»; lo cubre el patrón de abajo
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.where
+    // en = "at his current tile"  // trozo que solo se ve dentro de «Predicted chances for...»; pide un par a mano con la frase entera
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.text.format()
+    {
+        // { id = 2, type = "description", text = format("Predicted chances for %s %s.", subjectName, where) }
+        // El nombre puede tener varias palabras, así que el lugar va literal: este es el caso con habilidad y
+        // los otros dos valores de `where` (sin captura) van a mano.
+        mode = "pattern"
+        en = "Predicted chances for <name:str> at his current tile using <skill:str>."
+        es = "Probabilidades previstas para <name> en su casilla actual al usar <skill>."
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.skillLink
+    {
+        en = "an attack"
+        es = "un ataque"
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.skillLink.::Reforged.NestedTooltips.getNestedSkillName()
+    // en = "entityId:<_owner.getID()>"  // dato interno del enlace anidado (extraData), no se muestra
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("%s to hit with %s", ::MSU.Text.colorPositive(entry.ToHit + "%"), skillLink(entry.ToHitSkill, subject)))
+        mode = "pattern"
+        en = "<chance:val_tag> to hit with <skill:str>"
+        es = "<chance> de probabilidad de acertar con <skill:t>"
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("%s to be hit by %s%s", ::MSU.Text.colorNegative(entry.ToBeHit + "%"), skillLink(entry.ToBeHitSkill, enemy), this.getNextTurnSuffix(enemy)))
+        mode = "pattern"
+        en = "<chance:val_tag> to be hit by <skill:tag><next:str>"
+        es = "<chance> de probabilidad de recibir un golpe con <skill><next:t>"
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("[Attacks on movement|Concept.ZoneOfControl] when %s leaves his tile: %s to hit with %s", subjectName, ::MSU.Text.colorNegative(entry.LeaveAttack.Hitchance + "%"), skillLink(entry.LeaveAttack.Skill, enemy)))
+        mode = "pattern"
+        en = "[Attacks on movement|Concept.ZoneOfControl] when <name:str> leaves his tile: <chance:val_tag> to hit with <skill:str>"
+        es = "[Ataques al moverse|Concept.ZoneOfControl] cuando <name> abandona su casilla: <chance> de probabilidad de acertar con <skill:t>"
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("Attacks on arrival at the previewed tile: %s to hit with %s", ::MSU.Text.colorNegative(entry.ArriveAttack.Hitchance + "%"), skillLink(entry.ArriveAttack.Skill, enemy)))
+        mode = "pattern"
+        en = "Attacks on arrival at the previewed tile: <chance:val_tag> to hit with <skill:str>"
+        es = "Ataques al llegar a la casilla previsualizada: <chance> de probabilidad de acertar con <skill:t>"
+    }
+    // context: ::Reforged.HitchanceOverlay.getNextTurnSuffix
+    {
+        // return _enemy.isTurnDone() ? " (next turn)" : "";
+        en = " (next turn)"
+        es = " (siguiente turno)"
+    }
     // FILE: mod_reforged\hooks\ambitions\ambition.nut
     // context: ambition.q.getButtonTooltip.getButtonTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -4461,6 +4560,8 @@ local pairs = [
         es = "Al atacar, los escudos ahora también anulan la [Superioridad de envergadura|Concept.ReachAdvantage] del objetivo."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This perk ONLY works with melee non-AOE attacks that have a Base Maximum Range of 1 tile, with the exception of [$ $|Skill+lunge_skill].)>"  // lo cubre un patrón escrito a mano
+    // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>This perk ONLY works with melee non-AOE attacks that have a Base Maximum Range of 1 tile, with the exception of [$ $|Skill+lunge_skill].<c:tag>"
@@ -4531,6 +4632,11 @@ local pairs = [
         mode = "pattern"
         en = "[$ $|Skill+round_swing] gains <pct:val_tag> chance to hit."
         es = "[$ $|Skill+round_swing] gana un <pct> de probabilidad de acertar."
+    }
+    // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
+    {
+        en = "The [$ $|Item+longaxe] no longer has a penalty for attacking targets directly adjacent."
+        es = "[$ $|Item+longaxe] ya no sufre penalización al atacar a objetivos directamente adyacentes."
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
@@ -4761,6 +4867,13 @@ local pairs = [
     }
     // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
     {
+        // "[$ $|Skill+assault_skill] and [$ $|Skill+smite_skill] with a [$ $|Item+poleaxe] also have their [Action Point|Concept.ActionPoints] cost reduced to " + ::MSU.Text.colorNegative("5") + ".",
+        mode = "pattern"
+        en = "[$ $|Skill+assault_skill] and [$ $|Skill+smite_skill] with a [$ $|Item+poleaxe] also have their [Action Point|Concept.ActionPoints] cost reduced to <n:int_tag>."
+        es = "[$ $|Skill+assault_skill] y [$ $|Skill+smite_skill] con [$ $|Item+poleaxe] también ven reducido su coste de [Puntos de acción|Concept.ActionPoints] a <n>."
+    }
+    // context: vanillaDescriptions.Description.::UPD.getDescription().Effects.Description
+    {
         en = "Polearms no longer have a penalty for attacking targets directly adjacent."
         es = "Las armas de asta ya no sufren penalización al atacar a objetivos directamente adyacentes."
     }
@@ -4877,6 +4990,8 @@ local pairs = [
         en = "Gain additional <pct:val_tag> experience from battle."
         es = "Ganas un <pct> adicional de experiencia en las batallas."
     }
+    // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This perk cannot be refunded.)>"  // lo cubre un patrón escrito a mano
     // context: vanillaDescriptions.Description.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -5554,6 +5669,8 @@ local pairs = [
         es = "Solo puede activarse una vez por atributo y no puede elevar por encima de 3 el número de estrellas de [talento|Concept.Talent] de un atributo."
     }
     // context: ::MSU.Table.merge().RF_DiscoveredTalent.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.)>"  // lo cubre un patrón escrito a mano
+    // context: ::MSU.Table.merge().RF_DiscoveredTalent.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>This perk cannot be picked after you have spent a perk point elsewhere. This perk cannot be refunded.<c:tag>"
@@ -5659,7 +5776,7 @@ local pairs = [
         // "With less than " + ::MSU.Text.colorNegative("10") + " weight in your offhand, southern swords retain their double grip bonus and use [$ $|Skill+gash_skill] instead of [$ $|Skill+slash] when performing free attacks."
         mode = "pattern"
         en = "With less than <weight:int_tag> weight in your offhand, southern swords retain their double grip bonus and use [$ $|Skill+gash_skill] instead of [$ $|Skill+slash] when performing free attacks."
-        es = "Con menos de <weight> de peso en tu mano secundaria, las espadas sureñas conservan su bonificación por empuñarlas a dos manos y usan [$ $|Skill+gash_skill] en lugar de [$ $|Skill+slash] al realizar ataques de oportunidad."
+        es = "Con menos de <weight> de peso en tu mano secundaria, las espadas sureñas conservan su bonificación de Agarre a dos manos y usan [$ $|Skill+gash_skill] en lugar de [$ $|Skill+slash] al realizar ataques de oportunidad."
     }
     // context: ::MSU.Table.merge().RF_EnGarde.::UPD.getDescription().Effects.Description
     {
@@ -5749,10 +5866,10 @@ local pairs = [
     // en base_es
     // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
     {
-        // "Skills build up " + ::MSU.Text.colorPositive("20%") + " less [Fatigue|Concept.Fatigue] and gain " + ::MSU.Text.colorPositive("+10%") + " chance to hit.",
+        // "[$ $|Skill+lunge_skill] and [$ $|Skill+skewer_skill] gain " + ::MSU.Text.colorPositive("+10%") + " chance to hit.",
         mode = "pattern"
-        en = "Skills build up <fat:val_tag> less [Fatigue|Concept.Fatigue] and gain <hit:val_tag> chance to hit."
-        es = "Las habilidades generan un <fat> menos de [Fatiga|Concept.Fatigue] y ganan un <hit> de probabilidad de acertar."
+        en = "[$ $|Skill+lunge_skill] and [$ $|Skill+skewer_skill] gain <pct:val_tag> chance to hit."
+        es = "[$ $|Skill+lunge_skill] y [$ $|Skill+skewer_skill] ganan un <pct> de probabilidad de acertar."
     }
     // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
     {
@@ -5761,17 +5878,8 @@ local pairs = [
     }
     // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
     {
-        // "When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by " + ::MSU.Text.colorPositive(1) + ".",
-        mode = "pattern"
-        en = "When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by <n:int_tag>."
-        es = "Al usar una espada de esgrima a una mano, los costes en [Puntos de acción|Concept.ActionPoints] de [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] y [$ $|Skill+lunge_skill] se reducen en <n>."
-    }
-    // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
-    {
-        // "When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by " + ::MSU.Text.colorPositive(1) + " tile."
-        mode = "pattern"
-        en = "When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by <n:int_tag> tile."
-        es = "Al usar una espada de esgrima a dos manos, el alcance de [$ $|Skill+lunge_skill] aumenta en <n> casilla."
+        en = "Gain the [$ $|Skill+perforate_skill] skill."
+        es = "Ganas la habilidad [$ $|Skill+perforate_skill]."
     }
     // context: ::MSU.Table.merge().RF_FeralRage.::UPD.getDescription().Fluff
     {
@@ -6717,6 +6825,8 @@ local pairs = [
         es = "[$ $|Skill+rf_passing_step_skill] cuesta <ap> [Puntos de acción|Concept.ActionPoints] menos y genera <fat> menos de [Fatiga|Concept.Fatigue], ambos hasta un mínimo de 0."
     }
     // context: ::MSU.Table.merge().RF_SwordmasterBladeDancer.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(You can only pick ONE perk from the Swordmaster perk group.)>"  // lo cubre un patrón escrito a mano
+    // context: ::MSU.Table.merge().RF_SwordmasterBladeDancer.::UPD.getDescription().Footer.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>You can only pick ONE perk from the Swordmaster perk group.<c:tag>"
@@ -7130,6 +7240,27 @@ local pairs = [
     {
         en = "very far away"
         es = "lejísimos"
+    }
+    // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
+    {
+        // "Skills build up " + ::MSU.Text.colorPositive("20%") + " less [Fatigue|Concept.Fatigue] and gain " + ::MSU.Text.colorPositive("+10%") + " chance to hit.",
+        mode = "pattern"
+        en = "Skills build up <fat:val_tag> less [Fatigue|Concept.Fatigue] and gain <hit:val_tag> chance to hit."
+        es = "Las habilidades generan un <fat> menos de [Fatiga|Concept.Fatigue] y ganan un <hit> de probabilidad de acertar."
+    }
+    // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
+    {
+        // "When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by " + ::MSU.Text.colorPositive(1) + ".",
+        mode = "pattern"
+        en = "When using a one-handed fencing sword, the [Action Point|Concept.ActionPoints] costs of [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] and [$ $|Skill+lunge_skill] are reduced by <n:int_tag>."
+        es = "Al usar una espada de esgrima a una mano, los costes en [Puntos de acción|Concept.ActionPoints] de [$ $|Skill+rf_sword_thrust_skill], [$ $|Skill+riposte] y [$ $|Skill+lunge_skill] se reducen en <n>."
+    }
+    // context: ::MSU.Table.merge().RF_Fencer.::UPD.getDescription().Effects.Description
+    {
+        // "When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by " + ::MSU.Text.colorPositive(1) + " tile."
+        mode = "pattern"
+        en = "When using a two-handed fencing sword, the range of [$ $|Skill+lunge_skill] is increased by <n:int_tag> tile."
+        es = "Al usar una espada de esgrima a dos manos, el alcance de [$ $|Skill+lunge_skill] aumenta en <n> casilla."
     }
     // FILE: mod_reforged\hooks\config\tip_of_the_day.nut
     // context: ::Const.TipOfTheDay[index]
@@ -7937,10 +8068,7 @@ local pairs = [
         es = "Los huesos visten oro y pieles, igual que en vida. Y lo guardan con las mismas manos."
     }
     // FILE: mod_reforged\hooks\contracts\contract.nut
-    {
-        en = "Negotiation"
-        es = "Negociación"
-    }
+    // en = "Negotiation"
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
     // en = "someone"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOfferedByText.RF_getOfferedByText.characterString
@@ -7977,10 +8105,6 @@ local pairs = [
     // en = "here"  // trozo que solo se ve dentro de otra frase
     // context: contract.q.RF_getOriginText.RF_getOriginText.format()
     // en = " about <::Reforged.Text.getDaysAndHalf(this.RF_getDaysRequiredToTravel(this.RF_getTile(origin), this.getHome().getTile())*::World.getTime().SecondsPerDay)> <::Const.Strings.Direction8[this.getHome().getTile().getDirection8To(this.RF_getTile(origin))]> of "  // trozo de RF_getOfferedByText o RF_getOriginText, que reforged.nut rehace en castellano
-    // context: contract.q.RF_getDestinations.RF_getDestinations.::MSU.isIn()
-    // en = "<::MSU.isIn(Destination, this.m, true)&&![this.m.Destination]>"  // expresión de código, no es texto
-    // context: contract.q.RF_getDestinations.RF_getDestinations.::MSU.isIn()
-    // en = "<::MSU.isIn(Destination, this.m, true)&&![this.getOrigin()]>"  // expresión de código, no es texto
     // context: contract.q.RF_getTooltip.RF_getTooltip.ret.text
     {
         // text = daysRemaining < 0 ? "Is likely no longer available" : "Will be available for " + ::Reforged.Text.getDaysRemainingText(daysRemaining)
@@ -8040,8 +8164,6 @@ local pairs = [
     // en = "contentType:settlement-status-effect"  // parámetro de enlace de tooltip, no se muestra
     // context: contract.q.RF_getUICharacterTooltipID.RF_getUICharacterTooltipID
     // en = "WorldEntity+<this.m.Destination.getID()>"  // identificador de tooltip, no se muestra
-    // context: contract.q.RF_getUICharacterTooltipID.RF_getUICharacterTooltipID.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(v, , , actor)&&imagePath.find(, + v.getID() + ,)!=null>"  // expresión de código, no es texto
     // context: contract.q.RF_getUICharacterTooltipID.RF_getUICharacterTooltipID
     // en = "EventActor+<v.getID()>"  // identificador de tooltip, no se muestra
     // context: contract.q.RF_getUICharacterTooltipID.RF_getUICharacterTooltipID
@@ -8050,6 +8172,10 @@ local pairs = [
     // en = "EventActor+<this.m.EmployerID>"  // identificador de tooltip, no se muestra
     // context: contract.q.RF_getUICharacterTooltipID.RF_getUICharacterTooltipID
     // en = "Faction+<::World.FactionManager.getFaction(this.getFaction()).getID()>"  // identificador de tooltip, no se muestra
+    {
+        en = "Negotiation"
+        es = "Negociación"
+    }
     // FILE: mod_reforged\hooks\contracts\contracts\decisive_battle_contract.nut
     // context: decisive_battle_contract.q.RF_getOriginText.RF_getOriginText.::Reforged.Mod.Tooltips.parseString().format()
     {
@@ -8236,12 +8362,80 @@ local pairs = [
     // context: player.q.getProjectedAttributes.getProjectedAttributes.getProjection.propertyName
     // en = "Stamina"  // nombre de propiedad interna (Fatigue se guarda como Stamina), no se muestra
     // context: player.q.getProjectedAttributes.getProjectedAttributes.getProjection.ret
-    // en = "<this[>get<_attributeName>Max<]>"  // nombre de función construido en código, no se muestra
+    // en = "get<_attributeName>Max"  // nombre de función, no se muestra
     // context: player.q.getProjectedAttributes.getProjectedAttributes.getProjection.ret
-    // en = "<properties[>get<_attributeName]>"  // nombre de función construido en código, no se muestra
+    // en = "get<_attributeName>"  // nombre de función, no se muestra
     // FILE: mod_reforged\hooks\entity\world\entity_manager.nut
     // en = "randomname"
     // en = "randomnoble"
+    // FILE: mod_reforged\hooks\entity\world\location.nut
+    // context: location.q.getTooltip.getTooltip.garrisonEntries.push().text
+    {
+        en = "No garrison"
+        es = "Sin guarnición"
+    }
+    // en = "This location has fortifications"
+    // en base_es
+    // context: location.q.getTooltip.getTooltip.scoutingEntry.text
+    {
+        // text = garrisonScore >= 100.0 ? "Scouted" : (isCampingNearby ? "Scouting" : "Camp nearby to scout the garrison")
+        en = "Scouted"
+        es = "Exploración completada"
+    }
+    // context: location.q.getTooltip.getTooltip.scoutingEntry.text
+    {
+        // text = garrisonScore >= 100.0 ? "Scouted" : (isCampingNearby ? "Scouting" : "Camp nearby to scout the garrison")
+        en = "Scouting"
+        es = "Exploración"
+    }
+    // context: location.q.getTooltip.getTooltip.scoutingEntry.text
+    {
+        // text = garrisonScore >= 100.0 ? "Scouted" : (isCampingNearby ? "Scouting" : "Camp nearby to scout the garrison")
+        en = "Camp nearby to scout the garrison"
+        es = "Acampa cerca para explorar la guarnición"
+    }
+    // context: location.q.getTooltip.getTooltip.scoutingEntry.children.text.format()
+    {
+        // text = format("Faction: %i%%", ::Math.floor(factionScore).tointeger())
+        mode = "pattern"
+        en = "Faction: <n:int>%"
+        es = "Facción: <n>%"
+    }
+    // context: location.q.getTooltip.getTooltip.scoutingEntry.children.text.format()
+    {
+        // text = format("Garrison: %i%%", ::Math.floor(garrisonScore).tointeger())
+        mode = "pattern"
+        en = "Garrison: <n:int>%"
+        es = "Guarnición: <n>%"
+    }
+    // context: location.q.RF_getCombatDialogUnknownRow.RF_getCombatDialogUnknownRow.Name.format()
+    // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\">Unknown garrison</span>"  // la traduce reforged.nut (RF_getCombatDialogUnknownRow)
+    // context: location.q.RF_getUnknownGarrisonText.RF_getUnknownGarrisonText.colorNeg.format()
+    // en = "<span style=\"color:<::Const.UI.Color.NegativeValue>\"><_s></span>"  // solo marcado HTML alrededor de un trozo; no hay texto que traducir
+    // context: location.q.RF_getUnknownGarrisonText.RF_getUnknownGarrisonText.colorNeg()
+    // en = "<colorNeg(An unknown)> <singular>"  // la compone reforged.nut (R.guarnicionDesconocida)
+    // context: location.q.RF_getUnknownGarrisonText.RF_getUnknownGarrisonText.colorNeg()
+    {
+        // return singular != null
+        //  ? colorNeg("An unknown") + " " + singular
+        //  : colorNeg("An unknown unit") + " of " + _faction.RF_getScoutingName();
+        // Capturas str en el color para que valga con [color] (tooltip) y con <span> (diálogo de combate).
+        mode = "pattern"
+        en = "<o:str>An unknown unit<c:str> of <faction:str>"
+        es = "<o>Un enemigo desconocido<c> de <faction>"
+    }
+    // context: location.q.RF_getUnknownGarrisonText.RF_getUnknownGarrisonText.colorNeg()
+    // en = "<colorNeg(num +  unknown)> <_faction.RF_getScoutingName()>"  // la compone reforged.nut (R.guarnicionDesconocida)
+    // context: location.q.RF_getUnknownGarrisonText.RF_getUnknownGarrisonText.colorNeg()
+    {
+        // return singular != null
+        //  ? colorNeg(num + " unknown") + " " + _faction.RF_getScoutingName()
+        //  : colorNeg(num + " unknown units") + " of " + _faction.RF_getScoutingName();
+        // Solo cubre el tooltip ([color]); en el diálogo de combate la cantidad va pegada al <span> y no se puede capturar sola.
+        mode = "pattern"
+        en = "<o:tag><num:str> unknown units<c:tag> of <faction:str>"
+        es = "<o><num:t> enemigos desconocidos<c> de <faction>"
+    }
     // FILE: mod_reforged\hooks\entity\world\locations\legendary\black_monolith_location.nut
     // en = "Black Monolith"
     // en base_es
@@ -8271,6 +8465,10 @@ local pairs = [
         en = "Is likely partially resolved by now"
         es = "Probablemente ya se haya resuelto en parte"
     }
+    // context: situation.q.getTooltip.getTooltip.str.format()
+    // en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), last)>"  // lo cubre un patrón escrito a mano
+    // context: situation.q.getTooltip.getTooltip.str.format()
+    // en = "<format(Is expected to %s  + ::Reforged.Text.getDaysRemainingText(d), be partially resolved in)>"  // lo cubre un patrón escrito a mano
     // context: situation.q.getTooltip.getTooltip.str.format()
     {
         mode = "pattern"
@@ -8309,6 +8507,21 @@ local pairs = [
     // en = "Spawned on Day: <0>"  // información de depuración del modo desarrollador
     // context: world_entity.q.RF_addDevSpawnInfo.RF_addDevSpawnInfo._tooltip.push().text
     // en = "Spawnlist: <spawnListID>"  // información de depuración del modo desarrollador
+    // FILE: mod_reforged\hooks\events\events\dlc2\location\witchhut_destroyed_event.nut
+    // context: witchhut_destroyed_event.q.create.screen.Text.::MSU.String.replace()
+    // en = "115.png[/img]{"  // trozo que busca el código para insertar el párrafo del espejo; no se muestra
+    // context: witchhut_destroyed_event.q.create.screen.Text.::MSU.String.replace()
+    {
+        en = "115.png[/img]{Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n"
+        es = "115.png[/img]{Antes de irte, reparas en un viejo espejo que hay en el rincón, cubierto con un paño. La bruja lo mira un largo rato antes de decirte que te lo lleves. No explica por qué.\n\n"
+    }
+    // en = "You gain <item:str>"
+    // en base_es
+    // context: witchhut_destroyed_event.q.create
+    {
+        en = "\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while."
+        es = "\n\nUn último registro de la cabaña revela un espejo en el rincón, cubierto con un paño viejo. El marco es sencillo; la factura, buena, y el cristal, más claro que ninguno que hayas visto en mucho tiempo."
+    }
     // FILE: mod_reforged\hooks\events\special\choose_ambition_event.nut
     // context: choose_ambition_event.q.createOption.createOption
     // en = "Icon"  // clave de la tabla de opción, no se muestra
@@ -8320,15 +8533,13 @@ local pairs = [
     // context: ::Reforged.AgentState.invalidate.::Reforged.Mod.Debug.printWarning().format()
     // en = "AgentState.invalidate() -- <this.Agent.getActor().getName()> (<this.Agent.getActor().getID()>) - Cause: <split(::getstackinfos(2).src, /).top()>.<::getstackinfos(2).func>"  // mensaje de depuración del registro
     // context: ::Reforged.AgentState.__getAttributes.ret[attr]
-    // en = "<actor[>get<attrName]>"  // nombre de función construido en código, no se muestra
-    // context: ::Reforged.AgentState.__getAttributes.ret[attr]
-    // en = "<p[>get<attrName]>"  // nombre de función construido en código, no se muestra
+    // en = "get<attrName>"  // nombre de función, no se muestra
     // context: agent.q.execute.execute.::Reforged.Mod.Debug.printWarning().format()
     // en = "execute -- <this.getActor().getName()> (<this.getActor().getID()>), ActiveBehavior: null"  // mensaje de depuración del registro
     // context: agent.q.execute.execute.::Reforged.Mod.Debug.printWarning().format()
     // en = "execute -- <this.getActor().getName()> (<this.getActor().getID()>), ActiveBehavior: <this.m.ActiveBehavior.getName()>"  // mensaje de depuración del registro
     // context: agent.q.RF_reset.RF_reset.::Reforged.Mod.Debug.printWarning().format()
-    // en = "<{functionRF_reset(){::Reforged.Mod.Debug.printWarning(format(>RF_reset -- %s (%i)<, this.getActor().getName(), this.getActor().getID()), ::Reforged.DebugFlag.AIAgentFixes);this.m.NextBehaviorToEvaluate=-3;this.m.IsEvaluating=true;this.m.ActiveBehavior=null;foreach(binthis.m.Behaviors){b.m.Thread=null;b.onReset();}}}.RF_reset>"  // mensaje de depuración del registro mezclado con código
+    // en = "RF_reset -- <this.getActor().getName()> (<this.getActor().getID()>)"  // mensaje de depuración
     // context: actor.q.onMovementFinish.onMovementFinish.activeEntity.getAIAgent().m.RF_AgentState.invalidate().format()
     // en = "<this.getName()> (<this.getID()>).onMovementFinish"  // causa de invalidación para el registro de depuración
     // context: actor.q.onMovementStart.onMovementStart.activeEntity.getAIAgent().m.RF_AgentState.invalidate().format()
@@ -8341,7 +8552,7 @@ local pairs = [
     // en = "<this.ClassName>.onRemoved"  // causa de invalidación para el registro de depuración
     // FILE: mod_reforged\hooks\experimental_modules\onAnySkillExecutedFully.nut
     // context: getSchedulerInfo.caller
-    // en = "<infos.locals[>this<]>"  // expresión de código, no es texto
+    // en = "this"  // mensaje de depuración
     // context: ::Reforged.QueueBucket.VeryLate.push().::Time.scheduleEvent.scheduleEvent.info.Callback
     // en = "null"  // valor de depuración del registro
     // context: ::Reforged.QueueBucket.VeryLate.push().::Time.scheduleEvent.scheduleEvent.info.Callback
@@ -8350,16 +8561,10 @@ local pairs = [
         en = "unknown"
         es = "desconocido"
     }
-    // context: ::Reforged.QueueBucket.VeryLate.push().::Time.scheduleEvent.scheduleEvent.::isKindOf()
-    // en = "<!::isKindOf(info.Skill, , , skill)||info.Skill.m.RF_Schedules.len()==0>"  // expresión de código, no es texto
     // context: ::Reforged.QueueBucket.VeryLate.push().teleport_6
-    // en = "<::TacticalNavigator[>__sqrat_ol_ teleport_6<]>"  // nombre de función nativa, no se muestra
-    // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.prefix.::isKindOf()
-    // en = "<!>OTHER -- "  // prefijo de mensaje de depuración del registro
-    // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.reason
-    // en = "<!>target tile not empty"  // motivo para un mensaje de depuración del registro
-    // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.reason
-    // en = "<!>navigator already traveling"  // motivo para un mensaje de depuración del registro
+    // en = "__sqrat_ol_ teleport_6"  // mensaje de depuración
+    // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.prefix
+    // en = "OTHER -- "  // mensaje de depuración
     // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.::Reforged.Mod.Debug.printWarning().format()
     // en = "<prefix>Not scheduling due to <reason> -- Caller: <info.Skill.ClassName>.<info.Func> (<info.Src> : <info.Line>), Callback: <info.Callback>"  // mensaje de depuración del registro
     // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.::Reforged.Mod.Debug.printWarning().format()
@@ -8367,7 +8572,7 @@ local pairs = [
     // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator["__sqrat_ol_ teleport_6"].teleport.teleport_6().getWrapper()
     // en = "teleport"  // nombre de función, no se muestra
     // context: ::Reforged.QueueBucket.VeryLate.push().teleport_5
-    // en = "<::TacticalNavigator[>__sqrat_ol_ teleport_5<]>"  // nombre de función nativa, no se muestra
+    // en = "__sqrat_ol_ teleport_5"  // mensaje de depuración
     // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator.switchEntities.switchEntities.::Reforged.Mod.Debug.printWarning().format()
     // en = "<format(%sNot scheduling due to navigator already traveling -- Caller: %s.%s (%s : %i), Callback: %s, prefix, reason, info.Skill.ClassName, info.Func, info.Src, info.Line, info.Callback)>"  // mensaje de depuración del registro
     // context: ::Reforged.QueueBucket.VeryLate.push().::TacticalNavigator.switchEntities.switchEntities.::Reforged.Mod.Debug.printWarning().format()
@@ -8377,6 +8582,8 @@ local pairs = [
         en = "There is important debugging information in the game's log. Please send your log.html to the developers for debugging. You can share the file on the Reforged Discord server. Your log.html is found in C:\\Users\\YourName\\Documents\\Battle Brothers\\log.html"
         es = "Hay información de depuración importante en el registro del juego. Envía tu log.html a los desarrolladores para que puedan depurar el fallo. Puedes compartir el archivo en el servidor de Discord de Reforged. Tu log.html está en C:\\Users\\TuNombre\\Documents\\Battle Brothers\\log.html"
     }
+    // context: tactical_state.q.executeEntitySkill.executeEntitySkill.::Tactical.EventLog.log().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Already executing a skill!)>"  // lo cubre un patrón escrito a mano
     // context: tactical_state.q.executeEntitySkill.executeEntitySkill.::Tactical.EventLog.log().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -8394,10 +8601,10 @@ local pairs = [
     // context: faction.q.RF_getTooltip.RF_getTooltip.ret.push().children.settlements.map().text.::Reforged.Mod.Tooltips.parseString().format()
     // en = "[<_s.getName()>|Obj+<::Reforged.Mod.Tooltips.parseObject(_s)>]"  // enlace con el nombre del asentamiento; sin texto traducible
     // FILE: mod_reforged\hooks\factions\faction_manager.nut
-    // context: faction_manager.q.RF_createDraugr.RF_createDraugr.f.setName()
+    // context: faction_manager.q.RF_createBeckoned.RF_createBeckoned.f.setName()
     {
-        en = "Barrowkin"
-        es = "Barrowkin"
+        en = "Beckoned"
+        es = "Atraído"
     }
     // FILE: mod_reforged\hooks\items\accessory\accessory.nut
     // en = "Maximum Fatigue <mod:val_tag>"
@@ -8444,10 +8651,6 @@ local pairs = [
     // en = "[<_b.getName()>|Item+<_b.m.PreviewCraftable.ClassName>]"  // enlace con el nombre del objeto; sin texto traducible
     // en = "Can be used to craft items"
     // en base_es
-    // context: item.q.getTooltip.getTooltip.identifier
-    // en = "<!>Perk"  // prefijo de la clave de enlace (Perk+...), no se muestra
-    // context: item.q.getTooltip.getTooltip.identifier
-    // en = "<!>Skill"  // prefijo de la clave de enlace (Skill+...), no se muestra
     // context: item.q.getTooltip.getTooltip.suffix.format()
     // en = " (<::MSU.Text.colorPositive(skill.m.ActionPointCost)>, <::MSU.Text.colorNegative(skill.m.FatigueCost)>)"  // trozo con dos cifras; sin texto traducible
     // context: item.q.getTooltip.getTooltip.format()
@@ -8467,6 +8670,12 @@ local pairs = [
         mode = "pattern"
         en = "The effects of [$ $|Skill+bleeding_effect] are <halved:str_tag>"
         es = "Los efectos de [$ $|Skill+bleeding_effect] se reducen a la mitad"
+    }
+    // FILE: mod_reforged\hooks\items\shields\buckler_shield.nut
+    // context: buckler_shield.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Retain the double grip bonus if [engaged in melee|Concept.ZoneOfControl] with a single opponent"
+        es = "Conservas la bonificación de Agarre a dos manos si estás [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl] con un solo oponente"
     }
     // FILE: mod_reforged\hooks\items\shields\named\named_shield.nut
     // en = "<bowyer:str>'s <name:str>"
@@ -8520,6 +8729,9 @@ local pairs = [
         en = "When hit in melee while it is not your [turn|Concept.Turn] and having at least <min:val_tag> durability, spawns a small <schrat:str> on an adjacent tile, losing <loss:val_tag> points of durability"
         es = "Al recibir un golpe cuerpo a cuerpo cuando no es tu [turno|Concept.Turn] y con al menos <min> de durabilidad, hace aparecer un pequeño <schrat> en una casilla adyacente y pierde <loss> puntos de durabilidad"
     }
+    // FILE: mod_reforged\hooks\items\weapons\estoc.nut
+    // en = "Sword, Two-Handed"
+    // en base_es
     // FILE: mod_reforged\hooks\items\weapons\greatsword.nut
     // en = "Zweihander"
     // en base_es
@@ -8530,6 +8742,14 @@ local pairs = [
     {
         en = "Bundle of Spiked Bolas (Empty)"
         es = "Bolsa de bolas con pinchos (vacía)"
+    }
+    // FILE: mod_reforged\hooks\items\weapons\legendary\obsidian_dagger.nut
+    // context: obsidian_dagger.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Applies [$ $|Skill+withered_effect] when inflicting at least " + ::MSU.Text.color(::Const.UI.Color.DamageValue, ::Const.Combat.PoisonEffectMinDamage) + " damage to [Hitpoints|Concept.Hitpoints]")
+        mode = "pattern"
+        en = "Applies [$ $|Skill+withered_effect] when inflicting at least <dmg:val_tag> damage to [Hitpoints|Concept.Hitpoints]"
+        es = "Aplica [$ $|Skill+withered_effect] al causar al menos <dmg> de daño a los [Puntos de vida|Concept.Hitpoints]"
     }
     // FILE: mod_reforged\hooks\items\weapons\named\named_weapon.nut
     // en = "Reach"
@@ -8566,12 +8786,10 @@ local pairs = [
         es = "Nivel <tier>:"
     }
     // FILE: mod_reforged\hooks\mods\mod_dpf\classes\perk_tree.nut
-    // context: ::Reforged.HooksMod.hook().q.setupProjectedAttributesAvg.setupProjectedAttributesAvg
-    // en = "<properties[>Stamina<]>"  // nombre de propiedad interna, no se muestra
     // context: ::Reforged.HooksMod.hook().q.setupProjectedAttributesAvg.setupProjectedAttributesAvg.value
-    // en = "<actor[>get<attributeName>Max<]>"  // nombre de función construido en código, no se muestra
+    // en = "get<attributeName>Max"  // nombre de función, no se muestra
     // context: ::Reforged.HooksMod.hook().q.setupProjectedAttributesAvg.setupProjectedAttributesAvg.value
-    // en = "<properties[>get<attributeName]>"  // nombre de función construido en código, no se muestra
+    // en = "get<attributeName>"  // nombre de función, no se muestra
     // FILE: mod_reforged\hooks\retinue\followers\blacksmith_follower.nut
     // context: blacksmith_follower.q.create.create.m.Effects[0].::MSU.String.replace()
     // en = ", weapons"  // trozo que solo se ve dentro de otra frase
@@ -8580,6 +8798,12 @@ local pairs = [
     {
         en = "Makes your men gain 40% more experience at level 1, with 4% less at each further level"
         es = "Hace que tus hombres ganen un 40% más de experiencia en el nivel 1, y un 4% menos en cada nivel adicional"
+    }
+    // FILE: mod_reforged\hooks\retinue\followers\lookout_follower.nut
+    // context: lookout_follower.q.create.create.m.Effects.push()
+    {
+        en = "Doubles the speed of scouting hidden garrisons while camping"
+        es = "Duplica la velocidad a la que exploras guarniciones ocultas mientras acampas"
     }
     // FILE: mod_reforged\hooks\scenarios\world\beast_hunters_scenario.nut
     // context: beast_hunters_scenario.q.create.create.additionalDesc
@@ -8616,6 +8840,8 @@ local pairs = [
     // en base_es
     // en = "<open:tag>Needs a non-empty quiver of arrows equipped<close:tag>"
     // en base_es
+    // context: aimed_shot.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used because this character is [engaged in melee|Concept.ZoneOfControl])>"  // lo cubre un patrón escrito a mano
     // context: aimed_shot.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -8672,9 +8898,12 @@ local pairs = [
         en = "Will trigger <n:val_tag> [morale checks|Concept.Morale] on the target and if both are successful, the target gains the [$ $|Skill+charmed_effect] effect"
         es = "Provoca <n> [pruebas de moral|Concept.Morale] en el objetivo y, si ambas tienen éxito, el objetivo recibe el efecto [$ $|Skill+charmed_effect]"
     }
+    // context: charm_skill.q.getTooltip.getTooltip.ret.push().text
+    {
+        en = "Used in melee range only"
+        es = "Solo se puede usar cuerpo a cuerpo"
+    }
     // FILE: mod_reforged\hooks\skills\actives\cleave.nut
-    // context: cleave.q.getTooltip.getTooltip.entry.text.find()
-    // en = "<entry.text.find(bleeding damage per turn)!=null>"  // expresión de código que busca un texto, no se muestra
     // context: cleave.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Inflicts stacking [$ $|Skill+bleeding_effect] for additional damage"
@@ -8709,6 +8938,11 @@ local pairs = [
         en = "Transform into a swarm of bats to quickly navigate the field of battle ignoring [Zone of Control|Concept.ZoneOfControl]."
         es = "Transfórmate en un enjambre de murciélagos para recorrer rápidamente el campo de batalla ignorando la [Zona de Control|Concept.ZoneOfControl]."
     }
+    // FILE: mod_reforged\hooks\skills\actives\decapitate.nut
+    // context: decapitate.q.getHitFactors.getHitFactors.ret.push().icon.::Reforged.Mod.Tooltips.parseString().::Reforged.NestedTooltips.getNestedSkillImage()
+    // en = "entityId:<this.getContainer().getActor().getID()>"  // dato interno del enlace anidado (extraData), no se muestra
+    // context: decapitate.q.getHitFactors.getHitFactors.ret.push().text
+    // en = "<::MSU.Text.colorizePct(bonusDamage)> more damage"  // cubierto por el patrón "<dgdmg:val_tag> more damage"
     // FILE: mod_reforged\hooks\skills\actives\drums_of_war_skill.nut
     // context: drums_of_war_skill.q.create.create.m.Description
     {
@@ -8742,6 +8976,8 @@ local pairs = [
     // en base_es
     // en = "<open:tag>Must be reloaded before firing again<close:tag>"
     // en base_es
+    // context: fire_handgonne_skill.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used because this character is [engaged|Concept.ZoneOfControl] in melee)>"  // lo cubre un patrón escrito a mano
     // context: fire_handgonne_skill.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -9060,6 +9296,8 @@ local pairs = [
         es = "Inflige <n> de [Fatiga|Concept.Fatigue] adicional"
     }
     // context: line_breaker.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used while [rooted|Concept.Rooted])>"  // lo cubre un patrón escrito a mano
+    // context: line_breaker.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Cannot be used while [rooted|Concept.Rooted]<c:tag>"
@@ -9082,6 +9320,8 @@ local pairs = [
         en = "Inflicts additional damage, the higher the user's current [Initiative|Concept.Initiative]"
         es = "Inflige daño adicional cuanto mayor sea la [Iniciativa|Concept.Initiative] actual del usuario"
     }
+    // en = "Has <v:val_tag> chance to hit"
+    // en base_es
     // context: lunge_skill.q.getTooltip.getTooltip.ret.push().text
     {
         en = "Requires a clear path and cannot change height levels more than once along the path"
@@ -9152,6 +9392,21 @@ local pairs = [
         en = "Can only be used on [$ $|Skill+sleeping_effect] targets"
         es = "Solo se puede usar contra objetivos en estado [$ $|Skill+sleeping_effect]"
     }
+    // FILE: mod_reforged\hooks\skills\actives\perforate_skill.nut
+    // context: perforate_skill.q.create.create.m.Description
+    {
+        en = "A series of two or more thrusts made in quick succession. The faster you are compared to your opponent, the more times you can attack."
+        es = "Una serie de dos o más estocadas en rápida sucesión. Cuanto más rápido seas en comparación con tu oponente, más veces puedes atacar."
+    }
+    // en = "Will perform two quick thrusts"
+    // en base_es
+    // context: perforate_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Performs an additional attack for every 75 [Initiative|Concept.Initiative] higher than the target"
+        es = "Realiza un ataque adicional por cada 75 de [Iniciativa|Concept.Initiative] por encima de la del objetivo"
+    }
+    // context: perforate_skill.q.getHitFactors.getHitFactors.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<count>x <::Reforged.NestedTooltips.getNestedSkillName(this, entityId: + this.getContainer().getActor().getID())>"  // una cifra y un enlace anidado: no hay texto que traducir
     // FILE: mod_reforged\hooks\skills\actives\possess_undead_skill.nut
     // context: possess_undead_skill.q.create.create.m.Description
     {
@@ -9261,6 +9516,8 @@ local pairs = [
     // en base_es
     // en = "<open:tag>Needs a non-empty quiver of bolts equipped<close:tag>"
     // en base_es
+    // context: shoot_bolt.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Must be reloaded before shooting again)>"  // lo cubre un patrón escrito a mano
     // context: shoot_bolt.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -9516,16 +9773,14 @@ local pairs = [
         es = "Aplica [$ $|Skill+net_effect] al objetivo"
     }
     // FILE: mod_reforged\hooks\skills\actives\throw_smoke_bomb_skill.nut
-    // context: throw_smoke_bomb_skill.q.getTooltip.getTooltip.entry.text.find()
-    // en = "<entry.text.find(Increases Ranged Defense by )!=null>"  // expresión de código que busca un texto, no se muestra
-    // context: throw_smoke_bomb_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // context: throw_smoke_bomb_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("50%") + " less [Ranged Skill|Concept.RangeSkill] for anyone inside")
         mode = "pattern"
         en = "<pct:val_tag> less [Ranged Skill|Concept.RangeSkill] for anyone inside"
         es = "Un <pct> menos de [Habilidad a distancia|Concept.RangeSkill] para quien esté dentro"
     }
-    // context: throw_smoke_bomb_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: throw_smoke_bomb_skill.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+30") + " [Ranged Defense|Concept.RangeDefense] for anyone inside")
         mode = "pattern"
@@ -9679,6 +9934,11 @@ local pairs = [
         en = "The target becomes [$ $|Skill+withered_effect]"
         es = "El objetivo queda [$ $|Skill+withered_effect]"
     }
+    // context: wither_skill.q.getTooltip.getTooltip.ret.push().text
+    {
+        en = "Only affects living targets"
+        es = "Solo afecta a objetivos vivos"
+    }
     // FILE: mod_reforged\hooks\skills\actives\zombie_bite.nut
     // context: zombie_bite.q.create.create.m.Description
     {
@@ -9686,7 +9946,7 @@ local pairs = [
         es = "Usa tus dientes podridos para dar un mordisco doloroso."
     }
     // FILE: mod_reforged\hooks\skills\backgrounds\butcher_background.nut
-    // context: butcher_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: butcher_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10%") + " chance to hit with [$ $|Item+butchers_cleaver]")
         mode = "pattern"
@@ -9720,8 +9980,14 @@ local pairs = [
     // en = "<formatString(gfx/ui/icons/bravery.png, Bravery)>"  // llamada de código con ruta de icono y nombre de atributo interno
     // context: character_background.q.getBaseAttributesTooltip.getBaseAttributesTooltip.formatString()
     // en = "<formatString(gfx/ui/icons/initiative.png, Initiative)>"  // llamada de código con ruta de icono y nombre de atributo interno
+    // FILE: mod_reforged\hooks\skills\backgrounds\executioner_background.nut
+    // context: executioner_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Has the [$ $|Perk+perk_coup_de_grace] perk permanently for free"
+        es = "Tiene la ventaja [$ $|Perk+perk_coup_de_grace] de forma permanente y gratuita"
+    }
     // FILE: mod_reforged\hooks\skills\backgrounds\farmhand_background.nut
-    // context: farmhand_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: farmhand_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10%") + " chance to hit with [$ $|Item+pitchfork] and " + ::MSU.Text.colorPositive("+5%") + " chance to hit with [$ $|Item+hooked_blade]")
         mode = "pattern"
@@ -9735,7 +10001,7 @@ local pairs = [
         es = "Tiene acceso a la [ventaja|Concept.Perk] [$ $|Perk+perk_lone_wolf] en el nivel 1 del árbol de ventajas"
     }
     // FILE: mod_reforged\hooks\skills\backgrounds\lumberjack_background.nut
-    // context: lumberjack_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: lumberjack_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10%") + " chance to hit with [$ $|Item+woodcutters_axe] and [$ $|Item+hatchet]")
         mode = "pattern"
@@ -9743,7 +10009,7 @@ local pairs = [
         es = "<v> de probabilidad de acertar con [$ $|Item+woodcutters_axe] y [$ $|Item+hatchet]"
     }
     // FILE: mod_reforged\hooks\skills\backgrounds\miner_background.nut
-    // context: miner_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: miner_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10%") + " chance to hit with [$ $|Item+pickaxe]")
         mode = "pattern"
@@ -9757,7 +10023,7 @@ local pairs = [
         es = "Tiene la ventaja [$ $|Perk+perk_rf_family_pride] de forma permanente y gratuita"
     }
     // FILE: mod_reforged\hooks\skills\backgrounds\shepherd_background.nut
-    // context: shepherd_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: shepherd_background.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10%") + " chance to hit with slings")
         mode = "pattern"
@@ -9881,7 +10147,7 @@ local pairs = [
         en = "This character has been enthralled. They no longer have any control over their actions and are a puppet that has no choice but to obey his master."
         es = "Este personaje ha sido hechizado. Ya no controla sus actos y es una marioneta que no tiene más remedio que obedecer a su amo."
     }
-    // context: fake_charmed_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: fake_charmed_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorPositive(+20)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
     // FILE: mod_reforged\hooks\skills\effects\gruesome_feast_effect.nut
     // context: gruesome_feast_effect.q.create.create.m.Description
@@ -9889,21 +10155,21 @@ local pairs = [
         en = "Having feasted on a corpse, this monster has grown larger and more powerful."
         es = "Tras darse un festín con un cadáver, este monstruo ha crecido y se ha vuelto más poderoso."
     }
-    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+120") + " [Hitpoints|Concept.Hitpoints]")
         mode = "pattern"
         en = "<v:val_tag> [Hitpoints|Concept.Hitpoints]"
         es = "<v> [Puntos de vida|Concept.Hitpoints]"
     }
-    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+10") + " [Melee Skill|Concept.MeleeSkill]")
         mode = "pattern"
         en = "<v:val_tag> [Melee Skill|Concept.MeleeSkill]"
         es = "<v> [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]"
     }
-    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+5") + " [Melee Defense|Concept.MeleeDefense]")
         mode = "pattern"
@@ -9917,14 +10183,14 @@ local pairs = [
         en = "<v:val_tag> [Ranged Defense|Concept.RangeDefense]"
         es = "<v> [Defensa a distancia|Concept.RangeDefense]"
     }
-    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+15") + " Minimum Damage")
         mode = "pattern"
         en = "<v:val_tag> Minimum Damage"
         es = "<v> de daño mínimo"
     }
-    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: gruesome_feast_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+20") + " Maximum Damage")
         mode = "pattern"
@@ -9997,9 +10263,9 @@ local pairs = [
         en = "Maximum [Action Points|Concept.ActionPoints] are set to <v:val_tag>"
         es = "Los [Puntos de acción|Concept.ActionPoints] máximos pasan a ser <v>"
     }
-    // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorPositive(+10)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
-    // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorPositive(+50)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: possessed_undead_effect.q.getTooltip.getTooltip.ret.extend().text
     // en = "All damage received is reduced by <::MSU.Text.colorNegative(25%)>"  // mismo patrón que otro par de este corpus
@@ -10022,6 +10288,12 @@ local pairs = [
         mode = "pattern"
         en = "Will be lost upon receiving <v:val_tag> damage to [Hitpoints|Concept.Hitpoints] or if the possessed character dies"
         es = "Se pierde al recibir <v> de daño en los [Puntos de vida|Concept.Hitpoints] o si muere el personaje poseído"
+    }
+    // FILE: mod_reforged\hooks\skills\effects\shellshocked_effect.nut
+    // context: shellshocked_effect.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Triggers a negative [morale check|Concept.Morale] when added"
+        es = "Provoca una [prueba de moral|Concept.Morale] negativa al aplicarse"
     }
     // FILE: mod_reforged\hooks\skills\effects\shieldwall_effect.nut
     // context: shieldwall_effect.q.onTurnStart.onTurnStart.::Tactical.EventLog.log()
@@ -10095,8 +10367,6 @@ local pairs = [
         en = "Only same faction members are considered allies for this [perk|Concept.Perk]"
         es = "Para esta [ventaja|Concept.Perk] solo cuentan como aliados los miembros de la misma facción"
     }
-    // context: perk_inspiring_presence.q.isEnabled.isEnabled.weapon.getID().find()
-    // en = "<weapon.getID().find(banner)!=null>"  // expresión de código que busca en un identificador, no se muestra
     // FILE: mod_reforged\hooks\skills\perks\perk_mastery_cleaver.nut
     // context: perk_mastery_cleaver.q.onQueryTooltip.onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -10177,6 +10447,8 @@ local pairs = [
         es = "El daño de los ataques a la armadura se reduce un <v>"
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any benefit from  + this.m.Name)>"  // lo cubre un patrón escrito a mano
+    // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>This character's body and head armor are too heavy to gain any benefit from <name:str>[/color]"
@@ -10188,17 +10460,19 @@ local pairs = [
         es = "Ignoras 1 de [Inferioridad de envergadura|Concept.ReachAdvantage] al atacar a un objetivo con menos [Iniciativa|Concept.Initiative] que tú"
     }
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorPositive()
-    {
-        mode = "pattern"
-        en = "<o:tag>Effective Hitpoints: <c:tag><cur:str> / <max:str>"
-        es = "<o>Puntos de vida efectivos: <c><cur> / <max>"
-    }
+    // en = "<::MSU.Text.colorPositive(Effective Hitpoints: ) + currHPString> / <maxHPString>"  // lo cubre un patrón escrito a mano
     // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.format()
     {
         // text = format("The effectiveness drops above combined head and body armor weight of %i (Current: %i)", this.getStaminaModifierThreshold(), -actor.getItems().getStaminaModifier([::Const.ItemSlot.Body, ::Const.ItemSlot.Head]))
         mode = "pattern"
         en = "The effectiveness drops above combined head and body armor weight of <limit:int> (Current: <current:int>)"
         es = "La eficacia baja cuando el peso combinado de la armadura de cabeza y de cuerpo supera <limit> (actual: <current>)"
+    }
+    // context: perk_nimble.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorPositive()
+    {
+        mode = "pattern"
+        en = "<o:tag>Effective Hitpoints: <c:tag><cur:str> / <max:str>"
+        es = "<o>Puntos de vida efectivos: <c><cur> / <max>"
     }
     // FILE: mod_reforged\hooks\skills\perks\perk_nine_lives.nut
     // context: perk_nine_lives.q.getDescription.getDescription.::Reforged.Mod.Tooltips.parseString()
@@ -10208,25 +10482,22 @@ local pairs = [
         en = "Upon receiving the next killing blow, this character will survive with <range:str_tag> [Hitpoints|Concept.Hitpoints], all damage over time [effects|Concept.StatusEffect] will be removed, and [Melee Skill|Concept.MeleeSkill], [Melee Defense|Concept.MeleeDefense], [Resolve|Concept.Bravery] and [Initiative|Concept.Initiative] will be increased until the start of their next [turn|Concept.Turn]."
         es = "Al recibir el siguiente golpe mortal, este personaje sobrevive con <range> [Puntos de vida|Concept.Hitpoints], se eliminan todos los [efectos|Concept.StatusEffect] de daño continuo, y su [Habilidad cuerpo a cuerpo|Concept.MeleeSkill], su [Defensa cuerpo a cuerpo|Concept.MeleeDefense], su [Resolución|Concept.Bravery] y su [Iniciativa|Concept.Initiative] aumentan hasta el inicio de su siguiente [turno|Concept.Turn]."
     }
-    // FILE: mod_reforged\hooks\skills\perks\perk_shield_expert.nut
-    // context: perk_shield_expert.q.onEquip.onEquip._item.getID().find()
-    // en = "<_item.getID().find(buckler)==null>"  // expresión de código que busca en un identificador, no se muestra
     // FILE: mod_reforged\hooks\skills\racial\alp_racial.nut
-    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("50%") + " less melee piercing damage received"
         mode = "pattern"
         en = "<v:val_tag> less melee piercing damage received"
         es = "Recibe un <v> menos de daño perforante cuerpo a cuerpo"
     }
-    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("66%") + " less ranged piercing and ranged blunt damage received"
         mode = "pattern"
         en = "<v:val_tag> less ranged piercing and ranged blunt damage received"
         es = "Recibe un <v> menos de daño perforante y contundente a distancia"
     }
-    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: alp_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("66%") + " less cutting damage received from dogs and wolves"
         mode = "pattern"
@@ -10258,21 +10529,21 @@ local pairs = [
         es = "Inmune a quedar [$ $|Skill+disarmed_effect]"
     }
     // FILE: mod_reforged\hooks\skills\racial\champion_racial.nut
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorPositive("15%") + " more damage dealt"
         mode = "pattern"
         en = "<v:val_tag> more damage dealt"
         es = "<v> más de daño infligido"
     }
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("15%") + " more [Melee Skill|Concept.MeleeSkill]")
         mode = "pattern"
         en = "<v:val_tag> more [Melee Skill|Concept.MeleeSkill]"
         es = "Un <v> más de [Habilidad cuerpo a cuerpo|Concept.MeleeSkill]"
     }
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("15%") + " more [Ranged Skill|Concept.RangeSkill]")
         mode = "pattern"
@@ -10300,21 +10571,21 @@ local pairs = [
         en = "<v:val_tag> more Maximum [Hitpoints|Concept.Hitpoints]"
         es = "Un <v> más de [Puntos de vida|Concept.Hitpoints] máximos"
     }
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("50%") + " more Maximum [Fatigue|Concept.Fatigue]")
         mode = "pattern"
         en = "<v:val_tag> more Maximum [Fatigue|Concept.Fatigue]"
         es = "Un <v> más de [Fatiga|Concept.Fatigue] máxima"
     }
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("50%") + " more [Resolve|Concept.Bravery]")
         mode = "pattern"
         en = "<v:val_tag> more [Resolve|Concept.Bravery]"
         es = "<v> más de [Resolución|Concept.Bravery]"
     }
-    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: champion_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("15%") + " more [Initiative|Concept.Initiative]")
         mode = "pattern"
@@ -10324,6 +10595,8 @@ local pairs = [
     // FILE: mod_reforged\hooks\skills\racial\flesh_golem_racial.nut
     // en = "Flesh Golem"
     // en base_es
+    // context: flesh_golem_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.InjuryThresholdMult)> [Injury Threshold|Concept.InjuryThreshold]"  // lo cubre un patrón escrito a mano
     // context: flesh_golem_racial.q.getTooltip.getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
@@ -10373,7 +10646,7 @@ local pairs = [
         en = "Golem"
         es = "Gólem"
     }
-    // context: golem_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: golem_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("90%") + " less fire damage received"
         mode = "pattern"
@@ -10409,21 +10682,21 @@ local pairs = [
         en = "<name:str> (Shielded)"
         es = "<name> (con escudo)"
     }
-    // context: schrat_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: schrat_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("75%") + " less ranged piercing damage received"
         mode = "pattern"
         en = "<v:val_tag> less ranged piercing damage received"
         es = "Recibe un <v> menos de daño perforante a distancia"
     }
-    // context: schrat_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorPositive()
+    // context: schrat_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorPositive("100%") + " more burning damage received"
         mode = "pattern"
         en = "<v:val_tag> more burning damage received"
         es = "Recibe un <v> más de daño por quemaduras"
     }
-    // context: schrat_racial.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // context: schrat_racial.q.getTooltip.getTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorNegative("70%") + " reduced damage received while this character is shielded"
         mode = "pattern"
@@ -10436,7 +10709,7 @@ local pairs = [
         en = "This character is a serpent"
         es = "Este personaje es una serpiente"
     }
-    // context: serpent_racial.q.getTooltip.getTooltip.ret.extend().text.::MSU.Text.colorNegative()
+    // context: serpent_racial.q.getTooltip.getTooltip.ret.extend().text
     {
         // text = ::MSU.Text.colorNegative("33%") + " less burning damage received"
         mode = "pattern"
@@ -10546,13 +10819,7 @@ local pairs = [
         es = "Sin probabilidad de acertar a la cabeza"
     }
     // context: skill.q.getHitFactors.getHitFactors.ret.push().text.format()
-    {
-        mode = "pattern"
-        en = "<c:val_tag> chance to hit head for <v:val_tag> more damage"
-        es = "<c> de probabilidad de acertar en la cabeza con un <v> más de daño"
-    }
-    // context: skill.q.contains()
-    // en = "create"  // argumento de q.contains() en el código, no se muestra
+    // en = "<::MSU.Text.colorizeValue(headshotChance, {AddPercent=true})> chance to hit head for <::MSU.Text.colorizeMultWithText(headshotDamageMult)> damage"  // lo cubre un patrón escrito a mano
     // context: skill.q.getTooltip.getTooltip.ret.push().text.format()
     {
         // text = format("Hold %s when selecting to %s",
@@ -10571,27 +10838,33 @@ local pairs = [
         en = "Hold <key:str> when selecting to preview usage"
         es = "Mantén <key> al seleccionarla para previsualizar su uso"
     }
+    // context: skill.q.getHitFactors.getHitFactors.ret.push().text.format()
+    {
+        mode = "pattern"
+        en = "<c:val_tag> chance to hit head for <v:val_tag> more damage"
+        es = "<c> de probabilidad de acertar a la cabeza con un <v> más de daño"
+    }
     // FILE: mod_reforged\hooks\skills\special\double_grip.nut
     // context: double_grip.q.create.create.m.Description
     {
         en = "With the second hand free, this character can adopt a more versatile fighting style or get a firm double grip on his weapon to inflict additional damage."
         es = "Con la segunda mano libre, este personaje puede adoptar un estilo de combate más versátil o agarrar su arma con ambas manos firmemente para infligir daño adicional."
     }
-    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text.::MSU.Text.colorPositive()
+    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorPositive("15%") + " more damage"
         mode = "pattern"
         en = "<dgdmg:val_tag> more damage"
         es = "<dgdmg> más de daño"
     }
-    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text.::MSU.Text.colorPositive()
+    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorPositive("+15%") + " damage ignores armor"
         mode = "pattern"
         en = "<dgpen:val_tag> damage ignores armor"
         es = "<dgpen> del daño ignora la armadura"
     }
-    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text.::MSU.Text.colorPositive()
+    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorPositive("+20%") + " chance to hit the head"
         mode = "pattern"
@@ -10619,7 +10892,7 @@ local pairs = [
         en = "Gain <dgini:val_tag> of your [Initiative|Concept.Initiative] as additional [Melee Defense|Concept.MeleeDefense] and [Ranged Defense|Concept.RangeDefense] against opponents who act after you in a [round|Concept.Round]"
         es = "Ganas un <dgini> de tu [Iniciativa|Concept.Initiative] como [Defensa cuerpo a cuerpo|Concept.MeleeDefense] y [Defensa a distancia|Concept.RangeDefense] adicionales contra los oponentes que actúan después de ti en la [ronda|Concept.Round]"
     }
-    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorPositive()
+    // context: double_grip.q.getBonusTooltip.getBonusTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorPositive("+1") + " [Reach|Concept.Reach]")
         mode = "pattern"
@@ -10654,6 +10927,11 @@ local pairs = [
         en = "<name:str> (<wtype:str>)"
         es = "<name:t> (<wtype:t>)"
     }
+    // context: double_grip.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Will expire when [engaged in melee|Concept.ZoneOfControl] with multiple opponents"
+        es = "Expira al quedar [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl] con varios oponentes"
+    }
     // en = "<actor:str_tag> struck a blow that leaves <victim:str_tag> dazed"
     // en base_es
     // FILE: mod_reforged\hooks\skills\special\night_effect.nut
@@ -10666,6 +10944,8 @@ local pairs = [
         es = "Este personaje es propenso a sangrar y lo hará más que la mayoría de los demás."
     }
     // context: bleeder_trait.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
+    // en = "The effects of [$ $|Skill+bleeding_effect] are <::MSU.Text.colorNegative(doubled)>"  // cubierto por el patrón "The effects of [$ $|Skill+bleeding_effect] are <halved:str_tag>"
+    // context: bleeder_trait.q.getTooltip.getTooltip.entry.text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "The effects of [$ $|Skill+bleeding_effect] are <o:tag>doubled<c:tag>"
@@ -10677,10 +10957,10 @@ local pairs = [
         // entry.text = "Deal " + ::MSU.Text.colorPositive("15%") + " more Melee Damage on a hit to the head";
         mode = "pattern"
         en = "Deal <brute:val_tag> more Melee Damage on a hit to the head"
-        es = "Infliges un <brute> más de daño cuerpo a cuerpo al acertar en la cabeza"
+        es = "Infliges un <brute> más de daño cuerpo a cuerpo al acertar a la cabeza"
     }
     // FILE: mod_reforged\hooks\skills\traits\disloyal_trait.nut
-    // context: disloyal_trait.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // context: disloyal_trait.q.getTooltip.getTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorNegative("100%") + " more chance to desert on low mood"
         mode = "pattern"
@@ -10703,7 +10983,7 @@ local pairs = [
         es = "Pierde un <glutmood> más de ánimo por pasar hambre"
     }
     // FILE: mod_reforged\hooks\skills\traits\greedy_trait.nut
-    // context: greedy_trait.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // context: greedy_trait.q.getTooltip.getTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorNegative("15%") + " more daily wage"
         mode = "pattern"
@@ -10719,7 +10999,7 @@ local pairs = [
         es = "<ini> de [Iniciativa|Concept.Initiative] para el orden de [turno|Concept.Turn]"
     }
     // FILE: mod_reforged\hooks\skills\traits\loyal_trait.nut
-    // context: loyal_trait.q.getTooltip.getTooltip.ret.push().text.::MSU.Text.colorPositive()
+    // context: loyal_trait.q.getTooltip.getTooltip.ret.push().text
     {
         // text = ::MSU.Text.colorPositive("50%") + " less chance to desert on low mood"
         mode = "pattern"
@@ -10742,7 +11022,7 @@ local pairs = [
         es = "Pierde un <spartmood> menos de ánimo por pasar hambre"
     }
     // FILE: mod_reforged\hooks\skills\traits\tiny_trait.nut
-    // context: tiny_trait.q.getTooltip.getTooltip.entry.text.::MSU.Text.colorNegative()
+    // context: tiny_trait.q.getTooltip.getTooltip.entry.text
     {
         // entry.text = ::MSU.Text.colorNegative("10%") + " less melee damage";
         mode = "pattern"
@@ -10769,6 +11049,25 @@ local pairs = [
         en = "(Press <key:str> to unpause)"
         es = "(Pulsa <key> para quitar la pausa)"
     }
+    // FILE: mod_reforged\hooks\states\world_state.nut
+    // en = "Cancel"
+    // en base_es
+    // context: world_state.q.showCombatDialog.showCombatDialog.dialog.show.text
+    {
+        // local text = numOther + " other enemy type" + (numOther == 1 ? "" : "s");
+        mode = "pattern"
+        en = "<n:int> other enemy type"
+        es = "<n> tipo de enemigo más"
+    }
+    // context: world_state.q.showCombatDialog.showCombatDialog.dialog.show.text
+    {
+        // local text = numOther + " other enemy type" + (numOther == 1 ? "" : "s");
+        mode = "pattern"
+        en = "<n:int> other enemy types"
+        es = "<n> tipos de enemigo más"
+    }
+    // context: world_state.q.showCombatDialog.showCombatDialog.dialog.show
+    // en = " and <text>"  // trozo que se suma al nombre de la última fila del diálogo de combate; solo se ve dentro de la fila entera, que pide pares a mano
     // FILE: mod_reforged\hooks\ui\screens\tactical\modules\turn_sequence_bar\turn_sequence_bar.nut
     // context: turn_sequence_bar.q.RF_onWaitTurnAllButtonPressed.RF_onWaitTurnAllButtonPressed.::Tactical.State.showDialogPopup()
     {
@@ -10835,66 +11134,64 @@ local pairs = [
         en = "\n\nEach point of [current|Concept.CurrentAttribute] defense above <softcap:int> counts as half a point."
         es = "\n\nCada punto de defensa [actual|Concept.CurrentAttribute] por encima de <softcap> cuenta como medio punto."
     }
-    // context: tooltip_events.q.RF_getHitchancesForMovementPreview.RF_getHitchancesForMovementPreview.attacks.::Tactical.Entities.getAdjacentActors(_entity.getTile()).filter(@(_,_a)!_a.isAlliedWith(_entity)&&_a.onMovementInZoneOfControl(_entity,false)).map().text
+    // context: tooltip_events.q.tactical_helper_addHintsToTooltip.tactical_helper_addHintsToTooltip.ret.push().text
     {
-        // text = ::MSU.Text.colorNegative(aoo.getHitchance(_entity) + "%") + " chance to hit with " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(aoo, "entityId:" + _a.getID()))
+        // text = "Press " + keys + " to toggle comparison with equipped item"
         mode = "pattern"
-        en = "<aoochance:val_tag> chance to hit with <aooskill:str>"
-        es = "<aoochance> de probabilidad de acertar con <aooskill>"
+        en = "Press <keys:str> to toggle comparison with equipped item"
+        es = "Pulsa <keys> para mostrar u ocultar la comparación con el objeto equipado"
     }
-    // context: tooltip_events.q.RF_getHitchancesForMovementPreview.RF_getHitchancesForMovementPreview.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        en = "Will be [attacked on movement|Concept.ZoneOfControl] by:"
-        es = "Será [atacado al moverse|Concept.ZoneOfControl] por:"
-    }
-    // context: tooltip_events.q.RF_getHitchancesForMovementPreview.RF_getHitchancesForMovementPreview.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        // text = ::Reforged.Mod.Tooltips.parseString("Evading these attacks builds " + ::MSU.Text.colorizeValue(fatigueToDodgeAOO, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
-        mode = "pattern"
-        en = "Evading these attacks builds <evadefat:val_tag> [Fatigue|Concept.Fatigue]"
-        es = "Esquivar estos ataques acumula <evadefat> de [Fatiga|Concept.Fatigue]"
-    }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.spearwallAttacks.::Tactical.Entities.getAdjacentActors(entity.getPreviewMovement().End).filter(@(_,_a)!_a.isAlliedWith(entity)&&_a.onMovementInZoneOfControl(entity,true)).map().text
-    {
-        // text = ::MSU.Text.colorNegative(aoo.getHitchance(entity) + "%") + " chance to hit with " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(aoo, "entityId:" + _a.getID()))
-        mode = "pattern"
-        en = "<swchance:val_tag> chance to hit with <swskill:str>"
-        es = "<swchance> de probabilidad de acertar con <swskill>"
-    }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.::MSU.Text.colorNegative()
-    {
-        mode = "pattern"
-        en = "<o:tag>Will be attacked on arrival by:<c:tag>"
-        es = "<o>Será atacado al llegar por:<c>"
-    }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.extraData
-    // en = "entityId: <entity.getID()>"  // datos internos de un enlace de Nested Tooltips, no se muestran
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.text.format()
+    // context: tooltip_events.q.RF_getMovementPreviewTooltip.RF_getMovementPreviewTooltip.subjectExtraData
+    // en = "entityId:<_entity.getID()>"  // dato interno del enlace anidado (extraData), no se muestra
+    // context: tooltip_events.q.RF_getMovementPreviewTooltip.RF_getMovementPreviewTooltip.text.format()
     {
         // text = format("%s with %s", ::MSU.Text.colorPositive(a.getHitchance(enemy) + "%"), ::Reforged.NestedTooltips.getNestedSkillName(a, extraData));
         mode = "pattern"
         en = "<ownchance:val_tag> with <ownskill:str>"
         es = "<ownchance> con <ownskill>"
     }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.format()
+    // context: tooltip_events.q.RF_getMovementPreviewTooltip.RF_getMovementPreviewTooltip.format()
     {
         // text += format("%s with %s", ::MSU.Text.colorNegative(hitChance + "%"), ::Reforged.NestedTooltips.getNestedSkillName(enemyAttack, "entityId: " + enemy.getID()));
         mode = "pattern"
         en = "<enemychance:val_tag> with <enemyskill:str>"
         es = "<enemychance> con <enemyskill>"
     }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.format()
+    // context: tooltip_events.q.RF_getMovementPreviewTooltip.RF_getMovementPreviewTooltip.ret.push().text.format()
+    // en = "Chances <::MSU.Text.colorPositive(to hit)> and <::MSU.Text.colorNegative(to be hit)>:"  // lo cubre un patrón escrito a mano
+    // context: tooltip_events.q.RF_getMovementPreviewTooltip.RF_getMovementPreviewTooltip.ret.push().text
     {
+        // text = "Opponents with a hit chance of " + ::MSU.Text.colorNegative(collapseThreshold + "%") + " or less"
         mode = "pattern"
-        en = "Chances <o1:tag>to hit<c1:tag> and <o2:tag>to be hit<c2:tag>:"
-        es = "Probabilidades <o1>de acertar<c1> y <o2>de recibir un golpe<c2>:"
+        en = "Opponents with a hit chance of <v:val_tag> or less"
+        es = "Oponentes con una probabilidad de acertar del <v> o menos"
     }
-    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text
+    // context: tooltip_events.q.RF_getZOCAttacksTooltip.RF_getZOCAttacksTooltip.getAttackEntry.text
     {
-        // text = "Opponents with hitchance below " + ::MSU.Text.colorNegative(collapseThreshold + "%")
+        // text = ::MSU.Text.colorNegative(aoo.getHitchance(_entity) + "%") + " chance to hit with " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(aoo, "entityId:" + _a.getID()))
         mode = "pattern"
-        en = "Opponents with hitchance below <collapse:val_tag>"
-        es = "Oponentes con probabilidad de acertar inferior a <collapse>"
+        en = "<aoochance:val_tag> chance to hit with <aooskill:str>"
+        es = "<aoochance> de probabilidad de acertar con <aooskill>"
+    }
+    // context: tooltip_events.q.RF_getZOCAttacksTooltip.RF_getZOCAttacksTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Will be [attacked on movement|Concept.ZoneOfControl] by:"
+        es = "Será [atacado al moverse|Concept.ZoneOfControl] por:"
+    }
+    // context: tooltip_events.q.RF_getZOCAttacksTooltip.RF_getZOCAttacksTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Evading these attacks builds " + ::MSU.Text.colorizeValue(fatigueToDodgeAOO, {InvertColor = true}) + " [Fatigue|Concept.Fatigue]")
+        mode = "pattern"
+        en = "Evading these attacks builds <evadefat:val_tag> [Fatigue|Concept.Fatigue]"
+        es = "Esquivar estos ataques acumula <evadefat> de [Fatiga|Concept.Fatigue]"
+    }
+    // context: tooltip_events.q.RF_getZOCAttacksTooltip.RF_getZOCAttacksTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Will be attacked on arrival by:)>"  // lo cubre un patrón escrito a mano
+    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.::MSU.Text.colorNegative()
+    {
+        mode = "pattern"
+        en = "<o:tag>Will be attacked on arrival by:<c:tag>"
+        es = "<o>Será atacado al llegar por:<c>"
     }
     // context: tooltip_events.q.getBaseAttributesTooltip.getBaseAttributesTooltip.extra.text
     {
@@ -10928,6 +11225,26 @@ local pairs = [
         en = "Modifier: <modv:val_tag>"
         es = "Modificador: <modv>"
     }
+    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.spearwallAttacks.::Tactical.Entities.getAdjacentActors(entity.getPreviewMovement().End).filter(@(_,_a)!_a.isAlliedWith(entity)&&_a.onMovementInZoneOfControl(entity,true)).map().text
+    {
+        // text = ::MSU.Text.colorNegative(aoo.getHitchance(entity) + "%") + " chance to hit with " + ::Reforged.Mod.Tooltips.parseString(::Reforged.NestedTooltips.getNestedSkillName(aoo, "entityId:" + _a.getID()))
+        mode = "pattern"
+        en = "<swchance:val_tag> chance to hit with <swskill:str>"
+        es = "<swchance> de probabilidad de acertar con <swskill>"
+    }
+    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text.format()
+    {
+        mode = "pattern"
+        en = "Chances <o1:tag>to hit<c1:tag> and <o2:tag>to be hit<c2:tag>:"
+        es = "Probabilidades <o1>de acertar<c1> y <o2>de recibir un golpe<c2>:"
+    }
+    // context: tooltip_events.q.RF_getHitchancesAtDestination.RF_getHitchancesAtDestination.ret.push().text
+    {
+        // text = "Opponents with hitchance below " + ::MSU.Text.colorNegative(collapseThreshold + "%")
+        mode = "pattern"
+        en = "Opponents with hitchance below <collapse:val_tag>"
+        es = "Oponentes con probabilidad de acertar inferior a <collapse>"
+    }
     // FILE: mod_reforged\inherit_helper.nut
     // context: ::Reforged.InheritHelper.slingItemSkill.create.m.ID.::MSU.String.replace()
     // en = "throw"  // trozo de ID que se busca y sustituye en el código, no se muestra
@@ -10948,37 +11265,14 @@ local pairs = [
         es = "Tiene un alcance de <slingrange> casillas en terreno llano, más si se lanza con honda cuesta abajo"
     }
     // context: ::Reforged.InheritHelper.slingItemSkill.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Can not be used because this character is [engaged in melee|Concept.ZoneOfControl])>"  // lo cubre un patrón escrito a mano
+    // context: ::Reforged.InheritHelper.slingItemSkill.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Can not be used because this character is [engaged in melee|Concept.ZoneOfControl]<c:tag>"
         es = "<o>No se puede usar porque este personaje está [trabado en combate cuerpo a cuerpo|Concept.ZoneOfControl]<c>"
     }
     // FILE: mod_reforged\mod_conflicts.nut
-    // context: ::Reforged.HooksMod.conflictWith()
-    {
-        en = "mod_betterFencing [Is already included and/or enhanced in Reforged]"
-        es = "mod_betterFencing [Ya está incluido o mejorado en Reforged]"
-    }
-    // context: ::Reforged.HooksMod.conflictWith()
-    {
-        en = "mod_items_recipes [A similar feature is included in Reforged]"
-        es = "mod_items_recipes [Reforged incluye una función parecida]"
-    }
-    // context: ::Reforged.HooksMod.conflictWith()
-    {
-        en = "mod_tactical_hit_factors [A similar feature is included in Reforged]"
-        es = "mod_tactical_hit_factors [Reforged incluye una función parecida]"
-    }
-    // context: ::Reforged.HooksMod.conflictWith()
-    {
-        en = "mod_tactical_tooltip [A similar feature is included in Reforged]"
-        es = "mod_tactical_tooltip [Reforged incluye una función parecida]"
-    }
-    // context: ::Reforged.HooksMod.conflictWith()
-    {
-        en = "tnf_newChampions [Breaks the implementation of champion enemies in Reforged]"
-        es = "tnf_newChampions [Rompe la implementación de los enemigos campeones de Reforged]"
-    }
     // context: ::Reforged.checkConflictWithFilename.checkConflictWithFilename.conflicts
     {
         en = "15 or 27 roster limit for all scenarios is incompatible with Reforged. It overwrites various vanilla files and has not been updated in many years. Use Origin Customizer by NgGH707 instead from https://www.nexusmods.com/battlebrothers/mods/445"
@@ -11028,6 +11322,31 @@ local pairs = [
     {
         en = "You have extra Reforged assets files in your data folder. Delete the extra ones and keep the latest version only."
         es = "Tienes ficheros de recursos de Reforged de más en tu carpeta data. Borra los sobrantes y quédate solo con la versión más reciente."
+    }
+    // context: ::Reforged.HooksMod.conflictWith()
+    {
+        en = "mod_betterFencing [Is already included and/or enhanced in Reforged]"
+        es = "mod_betterFencing [Ya está incluido o mejorado en Reforged]"
+    }
+    // context: ::Reforged.HooksMod.conflictWith()
+    {
+        en = "mod_items_recipes [A similar feature is included in Reforged]"
+        es = "mod_items_recipes [Reforged incluye una función parecida]"
+    }
+    // context: ::Reforged.HooksMod.conflictWith()
+    {
+        en = "mod_tactical_hit_factors [A similar feature is included in Reforged]"
+        es = "mod_tactical_hit_factors [Reforged incluye una función parecida]"
+    }
+    // context: ::Reforged.HooksMod.conflictWith()
+    {
+        en = "mod_tactical_tooltip [A similar feature is included in Reforged]"
+        es = "mod_tactical_tooltip [Reforged incluye una función parecida]"
+    }
+    // context: ::Reforged.HooksMod.conflictWith()
+    {
+        en = "tnf_newChampions [Breaks the implementation of champion enemies in Reforged]"
+        es = "tnf_newChampions [Rompe la implementación de los enemigos campeones de Reforged]"
     }
     // FILE: mod_reforged\msu_systems\mod_settings.nut
     // en = "General"
@@ -11158,6 +11477,18 @@ local pairs = [
     {
         en = "When this condition is met, the minimum and maximum Base Attribute Ranges for backgrounds are displayed, when looking at their tooltips. 'Only New Recruits' stops displaying the info, once you have spent one level-up."
         es = "Cuando se cumple esta condición, al mirar la descripción de un trasfondo se muestran sus rangos mínimo y máximo de atributos base. «Solo reclutas nuevos» deja de mostrar la información en cuanto has gastado una subida de nivel."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "On Keypress"  // valor de un ajuste que compara el código; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Compare With Equipped Item"
+        es = "Comparar con el objeto equipado"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "In the character screen, shows the tooltip of the item that the selected character has equipped in the same slot next to the tooltip of a stash or ground item.\n\nOn Keypress: when you press the 'Compare Item Tooltips' key while the item tooltip is open."
+        es = "En la pantalla de personaje, junto a la descripción emergente de un objeto del alijo o del suelo muestra la del objeto que el personaje seleccionado lleva equipado en el mismo hueco.\n\nAl pulsar la tecla: cuando pulsas la tecla de «Comparar descripciones de objeto» con la descripción emergente del objeto abierta."
     }
     // context: tooltipsPage.addTitle()
     {
@@ -11307,8 +11638,8 @@ local pairs = [
     }
     // context: tooltipsPage.addTitle()
     {
-        en = "Movement Preview"
-        es = "Vista previa de movimiento"
+        en = "Predicted Hit Chances"
+        es = "Probabilidades de acertar previstas"
     }
     // context: tooltipsPage.addEnumSetting()
     {
@@ -11317,8 +11648,54 @@ local pairs = [
     }
     // context: tooltipsPage.addEnumSetting()
     {
-        en = "During movement preview, show predicted chance to hit and to be hit based on the hovered tile."
-        es = "Durante la vista previa de movimiento, muestra la probabilidad prevista de acertar y de recibir un golpe desde la casilla bajo el cursor."
+        en = "Hit Chance Display"
+        es = "Vista de probabilidades de acertar"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "How predicted chances to hit and to be hit are shown in combat: while your character whose turn it is previews a movement (from the tile you clicked) or has an attack selected (that attack, from his current tile), and while you hover one of your characters (from his current tile).\n\nOverlay: small labels next to opponents.\nTooltip: a list in the tooltip of the tile during movement preview.\n\nThe topbar button and the 'Cycle Hit Chance Display' key (default V) cycle through these options."
+        es = "Cómo se muestran en combate las probabilidades previstas de acertar y de recibir un golpe: mientras el personaje al que le toca el turno previsualiza un movimiento (desde la casilla en la que has hecho clic) o tiene un ataque seleccionado (las de ese ataque, desde su casilla actual), y mientras tienes el cursor sobre uno de tus personajes (desde su casilla actual).\n\nCapa: pequeñas etiquetas junto a los oponentes.\nDescripción: una lista en la descripción emergente de la casilla durante la vista previa de movimiento.\n\nEl botón de la barra superior y la tecla de «Alternar la vista de probabilidades de acertar» (V por defecto) recorren estas opciones."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Shown Hit Chances"
+        es = "Probabilidades de acertar mostradas"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Which predicted hit chances are shown in the overlay and the tooltip. Player Only: chances of your character to hit opponents. AI Only: chances of opponents to hit your character."
+        es = "Qué probabilidades de acertar previstas se muestran en la capa y en la descripción emergente. Solo el jugador: las que tiene tu personaje de acertar a los oponentes. Solo la IA: las que tienen los oponentes de acertar a tu personaje."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Follow Display Settings"  // valor de un ajuste (el código compara con el otro, «Always»); se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Attacks on Movement"
+        es = "Ataques al moverse"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Attacks of opponents when your character leaves their zone of control or arrives next to them (e.g. Spearwall) during movement preview.\n\nAlways: listed in the tooltip of the tile, whatever the 'Hit Chance Display' and 'Shown Hit Chances' settings, and marked by a warning icon on overlay labels.\n\nFollow Display Settings: shown only like the chances of opponents to hit your character."
+        es = "Ataques de los oponentes cuando tu personaje abandona su Zona de Control o llega junto a ellos (por ejemplo, Muro de lanzas) durante la vista previa de movimiento.\n\nSiempre: aparecen en la descripción emergente de la casilla, sean cuales sean los ajustes de «Vista de probabilidades de acertar» y «Probabilidades de acertar mostradas», y se marcan con un icono de advertencia en las etiquetas de la capa.\n\nSegún los ajustes de vista: solo se muestran en los mismos casos que las probabilidades de los oponentes de acertar a tu personaje."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Primary Attack"  // valor de un ajuste que compara el código; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Best Hit Chance"  // valor de un ajuste (el código compara con el otro, «Primary Attack»); se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Opponent Attack"
+        es = "Ataque del oponente"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Which attack of an opponent its predicted chance to hit your character is shown for, in the overlay and the tooltip.\n\nPrimary Attack: its first attack in skill bar order that can reach your character, usually the attack of its main weapon.\n\nBest Hit Chance: whichever of its attacks has the highest chance to hit."
+        es = "Con qué ataque de un oponente se calcula la probabilidad prevista de acertar a tu personaje que se muestra en la capa y en la descripción emergente.\n\nAtaque principal: el primero, por orden en la barra de habilidades, que pueda alcanzar a tu personaje; normalmente, el de su arma principal.\n\nMayor probabilidad: el que tenga más probabilidad de acertar de todos sus ataques."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Tooltip Collapse Threshold"
+        es = "Umbral para agrupar en la descripción"
     }
     // context: tooltipsPage.addRangeSetting()
     {
@@ -11327,20 +11704,114 @@ local pairs = [
     }
     // context: tooltipsPage.addRangeSetting()
     {
+        en = "In the tooltip during movement preview, opponents with a predicted hit chance equal to this or less are collapsed into a single tooltip entry."
+        es = "En la descripción emergente que aparece durante la vista previa de movimiento, los oponentes con una probabilidad de acertar prevista igual o inferior a esta se agrupan en una sola entrada."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
         en = "During movement preview, opponents with predicted hitchance equal to this or less are collapsed into a single tooltip entry."
         es = "Durante la vista previa de movimiento, los oponentes con una probabilidad de acertar prevista igual o inferior a esta se agrupan en una sola entrada de la descripción emergente."
     }
-    // en = "Debug"
-    // en base_es
+    // context: tooltipsPage.addTitle()
+    {
+        en = "Hit-Chance Overlay Labels"
+        es = "Etiquetas de la capa de probabilidades de acertar"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Hoverable"  // valor de un ajuste (el JS compara con el otro, «Click-through»); se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Click-through"  // valor de un ajuste que compara el JS; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Overlay Label Interaction"
+        es = "Interacción con las etiquetas de la capa"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Hoverable: hovering an overlay label shows details in a tooltip. While the mouse is over a label, the tile below it can't be hovered, e.g. for movement preview. Hold the 'Hit Chance Overlay Interaction' key (default X) to make the labels click-through.\n\nClick-through: the labels never block the map. Hold the key to make them hoverable."
+        es = "Interactivas: al pasar el cursor por una etiqueta de la capa se muestran los detalles en una descripción emergente. Mientras el cursor está sobre una etiqueta, no se puede señalar la casilla que hay debajo, por ejemplo, para la vista previa de movimiento. Mantén la tecla de «Interacción con la capa de probabilidades de acertar» (X por defecto) para que las etiquetas sean no interactivas.\n\nNo interactivas: las etiquetas nunca bloquean el mapa. Mantén la tecla para que sean interactivas."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Skill Icons"  // valor de un ajuste que compara el JS; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Compact"  // valor de un ajuste (el JS compara con los otros dos); se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Parchment"  // valor de un ajuste que compara el JS; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Overlay Label Style"
+        es = "Estilo de las etiquetas de la capa"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Compact: a sword pointing at the opponent for your character's chance to hit it and a sword pointing back for its chance to hit your character, without a background.\n\nSkill Icons: the icons of the attacking skills instead of the swords, without a background.\n\nParchment: a parchment label with the icons of the attacking skills.\n\nA warning icon marks opponents that attack your character when he moves (zone of control) or arrives (e.g. Spearwall). The label's tooltip shows the details."
+        es = "Compacto: una espada que apunta al oponente para la probabilidad de tu personaje de acertarle y otra que apunta en sentido contrario para la del oponente de acertar a tu personaje, sin fondo.\n\nIconos de habilidad: los iconos de las habilidades de ataque en lugar de las espadas, sin fondo.\n\nPergamino: una etiqueta de pergamino con los iconos de las habilidades de ataque.\n\nUn icono de advertencia marca a los oponentes que atacan a tu personaje cuando se mueve (Zona de Control) o cuando llega (por ejemplo, Muro de lanzas). La descripción emergente de la etiqueta muestra los detalles."
+    }
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Beside"  // valor de un ajuste (el código compara con el otro, «Above»); se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    // en = "Above"  // valor de un ajuste que compara el código; se traduce en la capa JS
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Overlay Label Placement"
+        es = "Posición de las etiquetas de la capa"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "Beside: a vertical label at the outer corner of the unit's hex, at torso height.\n\nAbove: a horizontal label above the unit's head and its health bars. It can cover the unit on the tile above."
+        es = "Al lado: una etiqueta vertical en la esquina exterior de la casilla de la unidad, a la altura del torso.\n\nEncima: una etiqueta horizontal sobre la cabeza de la unidad y sus barras de vida. Puede tapar a la unidad de la casilla de arriba."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Overlay Label Size"
+        es = "Tamaño de las etiquetas de la capa"
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Size multiplier of the overlay labels. They also shrink when you zoom out."
+        es = "Multiplicador del tamaño de las etiquetas de la capa. También encogen cuando alejas el zoom."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Parchment Opacity"
+        es = "Opacidad del pergamino"
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Opacity of the parchment background of overlay labels in the Parchment style."
+        es = "Opacidad del fondo de pergamino de las etiquetas de la capa en el estilo Pergamino."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Overlay Content Opacity"
+        es = "Opacidad del contenido de la capa"
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Opacity of the icons and values of overlay labels in all styles."
+        es = "Opacidad de los iconos y los valores de las etiquetas de la capa en todos los estilos."
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "Overlay Fade Time (ms)"
+        es = "Tiempo de fundido de la capa (ms)"
+    }
+    // context: tooltipsPage.addRangeSetting()
+    {
+        en = "How long overlay labels take to fade in and out. 0 shows and hides them instantly."
+        es = "Cuánto tardan las etiquetas de la capa en aparecer y desvanecerse. Con 0 se muestran y se ocultan al instante."
+    }
     // context: debugPage.::Reforged.Mod.ModSettings.addPage()
     {
         en = "Debug & Dev"
         es = "Depuración y desarrollo"
     }
     // context: debugPage.addBooleanSetting()
-    // en = "<debugPage.addBooleanSetting(Debug_onAnySkillExecutedFully, true, onAnySkillExecutedFully, Enable for debug logging of onAnySkillExecutedFully module).addBeforeChangeCallback>"  // pista del extractor que abarca la llamada entera de un ajuste de depuración; esa cadena no llega nunca al juego
+    // en = "Enable for debug logging of onAnySkillExecutedFully module"  // mensaje de depuración
     // context: debugPage.addBooleanSetting()
-    // en = "<debugPage.addBooleanSetting(Debug_AIAgentFixes, false, AIAgentFixes, Enable for debug logging of AIAgentFixes module).addBeforeChangeCallback>"  // pista del extractor que abarca la llamada entera de un ajuste de depuración; esa cadena no llega nunca al juego
+    // en = "AIAgentFixes"  // nombre de una bandera de depuración, no se muestra
+    // context: debugPage.addBooleanSetting()
+    // en = "Enable for debug logging of AIAgentFixes module"  // mensaje de depuración
     // context: debugPage.addTitle()
     {
         en = "Dev Options"
@@ -11376,6 +11847,30 @@ local pairs = [
         es = "Activa o desactiva la confirmación de las habilidades que normalmente se usan al instante (por ejemplo, Muro de escudos o Reunir a las tropas). Te permite previsualizar los costes de Puntos de acción y de Fatiga o saltarte la confirmación, según tu ajuste de «Confirmar uso de habilidades»."
     }
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
+    // en = "v"  // combinación de teclas por defecto, no es texto
+    // context: ::Reforged.Mod.Keybinds.addSQKeybind()
+    {
+        en = "Cycle Hit Chance Display"
+        es = "Alternar la vista de probabilidades de acertar"
+    }
+    // context: ::Reforged.Mod.Keybinds.addSQKeybind()
+    {
+        en = "Cycles the 'Hit Chance Display' setting: Overlay, Overlay + Tooltip, Tooltip, Off."
+        es = "Recorre las opciones del ajuste «Vista de probabilidades de acertar»: Capa, Capa + descripción, Descripción y Desactivada."
+    }
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    // en = "x"  // combinación de teclas por defecto, no es texto
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    {
+        en = "Hit Chance Overlay Interaction"
+        es = "Interacción con la capa de probabilidades de acertar"
+    }
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    {
+        en = "Hold to invert the 'Overlay Label Interaction' setting: hoverable labels become click-through and vice versa."
+        es = "Mantén pulsada la tecla para invertir el ajuste «Interacción con las etiquetas de la capa»: las etiquetas interactivas pasan a ser no interactivas y viceversa."
+    }
+    // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     // en = "ctrl+tab"  // combinación de teclas por defecto, no es texto
     // context: ::Reforged.Mod.Keybinds.addSQKeybind()
     {
@@ -11386,6 +11881,28 @@ local pairs = [
     {
         en = "Used to toggle Dev mode for Reforged. This enables/disables the various Dev mode settings all at once."
         es = "Activa o desactiva el modo de desarrollo de Reforged. Enciende o apaga a la vez todos los ajustes del modo de desarrollo."
+    }
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    // en = "shift"  // combinación de teclas por defecto, no es texto
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    {
+        en = "Compare Item Tooltips"
+        es = "Comparar descripciones de objeto"
+    }
+    // context: ::Reforged.Mod.Keybinds.addJSKeybind()
+    {
+        en = "While the tooltip of a stash or ground item is open in the character screen, shows or hides the tooltip of the item equipped in the same slot next to it. Needs the setting 'Compare With Equipped Item' to be 'On Keypress'."
+        es = "Mientras la descripción emergente de un objeto del alijo o del suelo está abierta en la pantalla de personaje, muestra u oculta a su lado la del objeto equipado en el mismo hueco. Requiere que el ajuste «Comparar con el objeto equipado» esté en «Al pulsar la tecla»."
+    }
+    // context: tooltipsPage.addTitle()
+    {
+        en = "Movement Preview"
+        es = "Vista previa de movimiento"
+    }
+    // context: tooltipsPage.addEnumSetting()
+    {
+        en = "During movement preview, show predicted chance to hit and to be hit based on the hovered tile."
+        es = "Durante la vista previa de movimiento, muestra la probabilidad prevista de acertar y de recibir un golpe desde la casilla bajo el cursor."
     }
     // FILE: mod_reforged\msu_systems\nested_tooltips.nut
     // context: actor.q.getName.getName.::Reforged.Mod.Tooltips.parseString().format()
@@ -11650,7 +12167,7 @@ local pairs = [
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Surrounding.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString()
     {
         en = "When a character is in the zone of control of multiple hostile characters, he is considered surrounded. Characters attacking a surrounded target in melee gain additional chance to hit. Several perks such as [$ $|Perk+perk_underdog], [$ $|Perk+perk_backstabber] and [$ $|Perk+perk_rf_long_reach] interact with the surrounding mechanic, reducing or increasing its effectiveness."
-        es = "Cuando un personaje está en la zona de control de varios personajes hostiles, se considera rodeado. Quienes atacan cuerpo a cuerpo a un objetivo rodeado ganan probabilidad de acertar adicional. Varias ventajas, como [$ $|Perk+perk_underdog], [$ $|Perk+perk_backstabber] y [$ $|Perk+perk_rf_long_reach], interactúan con la mecánica de rodear y reducen o aumentan su efectividad."
+        es = "Cuando un personaje está en la Zona de Control de varios personajes hostiles, se considera rodeado. Quienes atacan cuerpo a cuerpo a un objetivo rodeado ganan probabilidad de acertar adicional. Varias ventajas, como [$ $|Perk+perk_underdog], [$ $|Perk+perk_backstabber] y [$ $|Perk+perk_rf_long_reach], interactúan con la mecánica de rodear y reducen o aumentan su efectividad."
     }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().FatigueRecovery.::MSU.Class.BasicTooltip()
     {
@@ -11742,6 +12259,18 @@ local pairs = [
         es = "Los personajes pueden tener varios rasgos semipermanentes que representan aspectos de su personalidad. Los rasgos son distintos de las [ventajas|Concept.Perk] y no se aprenden con la [experiencia|Concept.Experience] ni al [subir de nivel|Concept.Level]. Los rasgos pueden dar diversas bonificaciones o penalizaciones, por ejemplo: [$ $|Skill+huge_trait] y [$ $|Skill+tiny_trait]."
     }
     // FILE: mod_reforged\msu_systems\tooltips.nut
+    // context: ::Reforged.Mod.Tooltips.setTooltips().HitchanceOverlay.DisplayButton.::MSU.Class.CustomTooltip().ret.text
+    {
+        en = "How predicted chances to hit and to be hit are shown in combat."
+        es = "Cómo se muestran en combate las probabilidades previstas de acertar y de recibir un golpe."
+    }
+    // context: ::Reforged.Mod.Tooltips.setTooltips().HitchanceOverlay.DisplayButton.::MSU.Class.CustomTooltip().ret.push().text
+    {
+        // ret.push({ id = id++, type = "hint", icon = "ui/icons/mouse_left_button.png", text = "Click or press " + ::Reforged.Mod.Keybinds.getKeybind("Tactical_CycleHitchanceDisplay").getKeyCombinationsCapitalized() + " to cycle" });
+        mode = "pattern"
+        en = "Click or press <keys:str> to cycle"
+        es = "Haz clic o pulsa <keys> para cambiar de opción"
+    }
     // context: ::Reforged.Mod.Tooltips.setTooltips().HireScreen.DescriptionContainer.::MSU.Class.CustomTooltip().states
     {
         en = "Switch to Perk Groups"
@@ -11789,9 +12318,16 @@ local pairs = [
         en = "Have all your characters use [Wait|Concept.Wait] on their [turn|Concept.Turn]."
         es = "Haz que todos tus personajes usen [Esperar|Concept.Wait] en su [turno|Concept.Turn]."
     }
+    // FILE: mod_reforged\scouting_overlay.nut
+    // context: ::Reforged.ScoutingOverlay.getBarUIData.stage
+    // en = "garrison"  // etapa de la barra de exploración, la compara el JS; no se muestra
+    // en = "faction"
+    // context: ::Reforged.ScoutingOverlay.buildStateKey.format()
+    // en = "|<b.id>:<b.stage>:<b.progress>:<1>:<1>"  // clave de comparación, no se muestra
     // FILE: mod_reforged\ui\reforged_js_connection.nut
     // context: reforged_js_connection.::inherit().m.ID
     // en = "ReforgedJSConnection"  // ID interno de la conexión JS, no se muestra
+    // en = "entity"
     // FILE: scripts\!mods_preload\mod_reforged.nut
     // context: ::Reforged.Name
     {
@@ -11800,8 +12336,6 @@ local pairs = [
     }
     // context: ::Reforged.DebugFlag.AI
     // en = "AI"  // nombre de una bandera de depuración, no se muestra
-    // context: ::Reforged.DebugFlag.AIAgentFixes
-    // en = "AIAgentFixes"  // nombre de una bandera de depuración, no se muestra
     // context: ::Reforged.HooksMod.queue().requireSettingValue._setting.lock().format()
     {
         // if (_setting.set(true)) _setting.lock(format("Required by %s (%s)", ::Reforged.Name, ::Reforged.ID));
@@ -11843,33 +12377,22 @@ local pairs = [
     // en base_es
     // FILE: scripts\entity\tactical\enemies\rf_bandit_baron.nut
     // en = "randomtown"
-    // FILE: scripts\entity\tactical\enemies\rf_banshee.nut
-    // en = "head"
-    // en base_es
-    // en = "body"
-    // en base_es
     // FILE: scripts\entity\tactical\enemies\rf_draugr.nut
     // en = "Corpse"
-    // context: rf_draugr.::inherit().spawnTileDetail.spriteName.::String.replace()
-    // en = "<::String.replace(sprite_beard.getBrush().Name, zombie, rf_draugr)>_dead"  // nombre de sprite, no se muestra
-    // context: rf_draugr.::inherit().spawnTileDetail.spriteName.::String.replace()
-    // en = "<::String.replace(sprite_beard_top.getBrush().Name, zombie, rf_draugr)>_dead"  // nombre de sprite, no se muestra
-    // context: rf_draugr.::inherit().spawnTileDetail.spriteName.::String.replace()
-    // en = "<::String.replace(sprite_hair.getBrush().Name, zombie, rf_draugr)>_dead"  // nombre de sprite, no se muestra
     // FILE: scripts\entity\tactical\enemies\rf_zombie_hero.nut
     // en = "Headless <name:str>"
     // en base_es
     // FILE: scripts\entity\tactical\enemies\rf_zombie_orc.nut
     // en = "A <actor:str>"
     // en base_es
-    // context: rf_zombie_orc.::inherit().onActorKilled.isKindOf()
-    // en = "<!this.isKindOf(_actor, , , player)&&!this.isKindOf(_actor, , , human)>"  // condición de código mal extraída, no es texto
     // FILE: scripts\entity\tactical\humans\rf_heralds_bodyguard.nut
     // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.m.Name
     {
         en = "Guard's Repel"
         es = "Repeler del guardia"
     }
+    // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This skill is only available to  + entityNamePlural +  using a  + weapon.getName())>"  // lo cubre un patrón escrito a mano
     // context: rf_heralds_bodyguard.::inherit().onSpawned.weapon.addSkill().::Reforged.new().o.getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -11919,9 +12442,6 @@ local pairs = [
         en = "A stone fortress where elite bandits train, plan their raids and revel in luxury from their plundered treasures."
         es = "Una fortaleza de piedra donde los bandidos de élite entrenan, planean sus incursiones y se regodean en el lujo de los tesoros que han saqueado."
     }
-    // FILE: scripts\entity\world\locations\rf_draugr_crypt_location.nut
-    // context: rf_draugr_crypt_location.::inherit().__guaranteeNamedItem.::isKindOf()
-    // en = "<::isKindOf(item, , , item)&&item.isItemType(::Const.Items.ItemType.Named)>"  // condición de código mal extraída, no es texto
     // FILE: scripts\events\events\location\rf_draugr_location_enter_event.nut
     // en = "As you approach..."
     // en base_es
@@ -12305,8 +12825,6 @@ local pairs = [
         en = "Farewell %champion%! You died too young!"
         es = "¡Adiós, %champion%! ¡Moriste demasiado joven!"
     }
-    // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().onUpdateScore.bro.getBackground().getID().find()
-    // en = "<bro.getBackground().getID().find(swordmaster)!=null||!bro.getPerkTree().hasPerkGroup(pg.rf_swordmaster)>"  // condición de código mal extraída, no es texto
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().onPrepareVariables._vars.push()
     // en = "champion"  // nombre de variable del evento, no se muestra
     // context: rf_old_swordmaster_scenario_student_local_duel_event.::inherit().onPrepareVariables._vars.push()
@@ -12671,6 +13189,35 @@ local pairs = [
     // en base_es
     // en = "<v:int_tag> Maximum Fatigue"
     // en base_es
+    // FILE: scripts\items\consumable\rf_magic_mirror.nut
+    // context: rf_magic_mirror.create.m.Name
+    {
+        en = "Magic Mirror"
+        es = "Espejo mágico"
+    }
+    // context: rf_magic_mirror.create.m.Description
+    {
+        en = "A finely made standing mirror with a simple oak frame and iron fittings, showing little wear despite its age. The glass is unusually clear and seems to hold a depth that is difficult to explain."
+        es = "Un espejo de pie de fina factura, con un sencillo marco de roble y herrajes de hierro, muy poco desgastado para los años que tiene. El cristal es inusualmente claro y parece encerrar una profundidad difícil de explicar."
+    }
+    // context: rf_magic_mirror.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("Creates a copy of the item to its left%s", targetItem == null ? "" : " (" + ::Reforged.NestedTooltips.getNestedItemName(targetItem) + ")")),
+        en = "Creates a copy of the item to its left"
+        es = "Crea una copia del objeto que tiene a su izquierda"
+    }
+    // context: rf_magic_mirror.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("Creates a copy of the item to its left%s", targetItem == null ? "" : " (" + ::Reforged.NestedTooltips.getNestedItemName(targetItem) + ")")),
+        mode = "pattern"
+        en = "Creates a copy of the item to its left (<item:str>)"
+        es = "Crea una copia del objeto que tiene a su izquierda (<item>)"
+    }
+    // context: rf_magic_mirror.getTooltip.ret.push().text
+    {
+        en = "This item will be consumed in the process"
+        es = "Este artículo se consumirá en el proceso"
+    }
     // FILE: scripts\items\helmets\rf_closed_bascinet.nut
     // context: rf_closed_bascinet.::inherit().create.m.Name
     {
@@ -13124,12 +13671,6 @@ local pairs = [
         en = "A long-bladed sword lined with runes from an ancient civilization that despite its age maintains a keen edge. Has a bone handle construction seemingly as much for ornamentation as function."
         es = "Una espada de hoja larga grabada con runas de una civilización antigua que, pese a su edad, conserva un filo agudo. Tiene una empuñadura de hueso que parece tan ornamental como funcional."
     }
-    // FILE: scripts\items\weapons\named\named_rf_estoc.nut
-    // context: named_rf_estoc.::inherit().create.m.Description
-    {
-        en = "A well-forged estoc requires length and strength while remaining light enough to be quick and nimble in the hand. This blade is one of the finest examples you have ever laid eyes on."
-        es = "Un buen estoque necesita longitud y fuerza sin dejar de ser lo bastante ligero para resultar rápido y ágil en la mano. Esta hoja es uno de los mejores ejemplares que has visto nunca."
-    }
     // FILE: scripts\items\weapons\named\named_rf_halberd.nut
     // context: named_rf_halberd.::inherit().create.m.Description
     {
@@ -13259,12 +13800,6 @@ local pairs = [
     {
         en = "A heavy chopping blade on the end of a long pole meant for hacking at a distance."
         es = "Una pesada hoja de tajo en el extremo de un asta larga, pensada para golpear a distancia."
-    }
-    // FILE: scripts\items\weapons\rf_estoc.nut
-    // context: rf_estoc.::inherit().create.m.Description
-    {
-        en = "A long two-handed thrusting blade perfect for lunging strikes."
-        es = "Una hoja larga a dos manos para dar estocadas, perfecta para los golpes a fondo."
     }
     // FILE: scripts\items\weapons\rf_great_khopesh.nut
     // context: rf_great_khopesh.::inherit().create.m.Name
@@ -13520,8 +14055,6 @@ local pairs = [
         en = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! <open:tag>Read the text in the intro event for details on how this origin works!<close:tag>\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to <max:int> total characters and maximum <maxc:int> in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]"
         es = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]¡Eres un maestro espadachín legendario, deseoso de transmitir tu destreza a otros! <open>¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!<close>\n\n[color=#bcad8c]Maestro:[/color] Al subir de nivel, cada recluta tiene una probabilidad de obtener gratis una ventaja de Espada.\n[color=#bcad8c]Solo espadas:[/color] Tu compañía solo puede usar espadas, pero obtiene bonificaciones especiales al usarlas. Se permiten armas a distancia y el estandarte.\n[color=#bcad8c]Selectos:[/color] Limitado a <max> personajes en total y un máximo de <maxc> en batalla.\n[color=#bcad8c]Sangre joven:[/color] No se pueden contratar trasfondos muy diestros en el cuerpo a cuerpo.\n[color=#bcad8c]Camino duro:[/color] La dificultad se dispara pronto y los trabajos que se ofrecen son más duros de lo habitual.\n[color=#bcad8c]Avatar:[/color] Si tu maestro espadachín muere, se acaba la campaña.[/p]"
     }
-    // context: rf_old_swordmaster_scenario.::inherit().MV_onWorldEntitySpawned.::isKindOf()
-    // en = "<::isKindOf(_entity, , , location)&&!_entity.isLocationType(::Const.World.LocationType.Unique)>"  // condición de código mal extraída, no es texto
     // FILE: scripts\scenarios\world\rf_random_solo.nut
     // context: rf_random_solo.create.m.Name
     {
@@ -13645,6 +14178,50 @@ local pairs = [
         en = "<bbuser:str_tag> uses Bearded Blade"
         es = "<bbuser> usa Hoja barbada"
     }
+    // FILE: scripts\skills\actives\rf_beckon_skill.nut
+    // context: rf_beckon_skill.::inherit().create.m.Name
+    {
+        en = "Beckon"
+        es = "Atraer"
+    }
+    // context: rf_beckon_skill.::inherit().create.m.Description.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Beckon your victim, forcing him to give up all thought and come towards you. The higher a character's [Resolve|Concept.Bravery], the higher the chance to resist being beckoned."
+        es = "Atrae a tu víctima para obligarla a abandonar todo pensamiento y acudir a ti. Cuanto mayor sea la [Resolución|Concept.Bravery] del personaje, mayor será su probabilidad de resistirse a ser atraído."
+    }
+    // context: rf_beckon_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("Will trigger " + ::MSU.Text.colorNegative("1") + " [morale checks|Concept.Morale] on the target and if successful, the target gains the [$ $|Skill+rf_beckoned_effect] effect")
+        mode = "pattern"
+        en = "Will trigger <n:val_tag> [morale checks|Concept.Morale] on the target and if successful, the target gains the [$ $|Skill+rf_beckoned_effect] effect"
+        es = "Provoca <n> [prueba de moral|Concept.Morale] en el objetivo y, si tiene éxito, el objetivo recibe el efecto [$ $|Skill+rf_beckoned_effect]"
+    }
+    // context: rf_beckon_skill.::inherit().getTooltip.ret.push().text
+    {
+        en = "Cannot be used against adjacent targets"
+        es = "No se puede usar contra objetivos adyacentes"
+    }
+    // context: rf_beckon_skill.::inherit().onDelayedEffect.::Time.scheduleEvent().::Tactical.EventLog.log()
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " resists being beckoned thanks to his resolve");
+        mode = "pattern"
+        en = "<actor:str_tag> resists being beckoned thanks to his resolve"
+        es = "<actor> resiste ser atraído gracias a su resolución"
+    }
+    // context: rf_beckon_skill.::inherit().onDelayedEffect.::Time.scheduleEvent().::Tactical.EventLog.log()
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " resists being beckoned thanks to his unnatural physiology");
+        mode = "pattern"
+        en = "<actor:str_tag> resists being beckoned thanks to his unnatural physiology"
+        es = "<actor> resiste ser atraído gracias a su fisiología antinatural"
+    }
+    // context: rf_beckon_skill.::inherit().onDelayedEffect.::Time.scheduleEvent().::Tactical.EventLog.log()
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(target) + " is beckoned");
+        mode = "pattern"
+        en = "<actor:str_tag> is beckoned"
+        es = "<actor> es atraído"
+    }
     // FILE: scripts\skills\actives\rf_bestial_vigor_skill.nut
     // context: rf_bestial_vigor_skill.::inherit().create.m.Description
     {
@@ -13665,6 +14242,8 @@ local pairs = [
         en = "Gain <ap:val_tag> [Action Points|Concept.ActionPoints] for this [turn|Concept.Turn]"
         es = "Ganas <ap> [Puntos de acción|Concept.ActionPoints] durante este [turno|Concept.Turn]"
     }
+    // context: rf_bestial_vigor_skill.::inherit().getTooltip.ret.extend().text
+    // en = "Is only usable <::MSU.Text.colorNegative(once)> per battle"  // lo cubre un patrón escrito a mano
     // context: rf_bestial_vigor_skill.::inherit().getTooltip.ret.extend().text
     {
         mode = "pattern"
@@ -13707,6 +14286,8 @@ local pairs = [
         en = "Cannot be used more than once per day (company-wide)"
         es = "No se puede usar más de una vez al día (en toda la compañía)"
     }
+    // context: rf_blitzkrieg_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Has already been used by the company this day)>"  // lo cubre un patrón escrito a mano
     // context: rf_blitzkrieg_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -13822,11 +14403,15 @@ local pairs = [
         es = "Mientras esté bajo tu cobertura, el objetivo actuará el primero en el [turno|Concept.Turn] de la siguiente [ronda|Concept.Round]"
     }
     // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used while [Rooted|Concept.Rooted])>"  // lo cubre un patrón escrito a mano
+    // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Cannot be used while [Rooted|Concept.Rooted]<c:tag>"
         es = "<o>No se puede usar estando [Inmovilizado|Concept.Rooted]<c>"
     }
+    // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used when already [$ $|Skill+rf_covering_ally_effect] to an ally)>"  // lo cubre un patrón escrito a mano
     // context: rf_cover_ally_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -13864,8 +14449,6 @@ local pairs = [
     // en base_es
     // context: rf_deep_impact_skill.::inherit().convertSkill
     // en = "Description"  // nombre de campo que convertSkill copia entre habilidades
-    // context: rf_deep_impact_skill.::inherit().convertSkill
-    // en = "Overlay"  // nombre de campo que convertSkill copia entre habilidades
     // context: rf_deep_impact_skill.::inherit().convertSkill
     // en = "AIBehaviorID"  // nombre de campo que convertSkill copia entre habilidades
     // FILE: scripts\skills\actives\rf_dynamic_duo_select_partner_skill.nut
@@ -13909,11 +14492,7 @@ local pairs = [
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getCostString
     // en = "<::MSU.Text.colorizeValue(this.m.FatigueCost, {AddSign=true, InvertColor=true})> [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
-    {
-        mode = "pattern"
-        en = "<o:tag>Requires a partner<c:tag>"
-        es = "<o>Requiere un compañero<c>"
-    }
+    // en = "<::MSU.Text.colorNegative(Requires a partner)>"  // lo cubre un patrón escrito a mano
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text
     {
         // text = "Partner: " + partner.getName()
@@ -13927,11 +14506,15 @@ local pairs = [
         es = "Intercambias tu posición con la de tu compañero y lo pones el siguiente en el orden de [turnos|Concept.Turn]"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires your partner to be present on the battlefield)>"  // lo cubre un patrón escrito a mano
+    // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Requires your partner to be present on the battlefield<c:tag>"
         es = "<o>Requiere que tu compañero esté en el campo de batalla<c>"
     }
+    // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires your partner to be next to you)>"  // lo cubre un patrón escrito a mano
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -13939,16 +14522,26 @@ local pairs = [
         es = "<o>Requiere que tu compañero esté a tu lado<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used while rooted)>"  // lo cubre un patrón escrito a mano
+    // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Cannot be used while rooted<c:tag>"
         es = "<o>No se puede usar estando inmovilizado<c>"
     }
     // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used more than once per [turn|Concept.Turn])>"  // lo cubre un patrón escrito a mano
+    // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Cannot be used more than once per [turn|Concept.Turn]<c:tag>"
         es = "<o>No se puede usar más de una vez por [turno|Concept.Turn]<c>"
+    }
+    // context: rf_dynamic_duo_shuffle_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    {
+        mode = "pattern"
+        en = "<o:tag>Requires a partner<c:tag>"
+        es = "<o>Requiere un compañero<c>"
     }
     // FILE: scripts\skills\actives\rf_en_garde_toggle_skill.nut
     // context: rf_en_garde_toggle_skill.::inherit().create.m.Name
@@ -13961,6 +14554,10 @@ local pairs = [
         en = "Toggle your [$ $|Perk+perk_rf_en_garde] perk to be enabled or disabled."
         es = "Activa o desactiva tu ventaja [$ $|Perk+perk_rf_en_garde]."
     }
+    // context: rf_en_garde_toggle_skill.::inherit().getTooltip.ret.push().text
+    // en = "Currently <::MSU.Text.colorPositive(enabled)>"  // lo cubre un patrón escrito a mano
+    // context: rf_en_garde_toggle_skill.::inherit().getTooltip.ret.push().text
+    // en = "Currently <::MSU.Text.colorNegative(disabled)>"  // lo cubre un patrón escrito a mano
     // context: rf_en_garde_toggle_skill.::inherit().getTooltip.ret.push().text
     {
         mode = "pattern"
@@ -14056,11 +14653,15 @@ local pairs = [
         es = "El daño infligido se reduce un <first>, y un <step> adicional por cada ataque siguiente, hasta un máximo del <max>"
     }
     // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used while [engaged|Concept.ZoneOfControl] in melee)>"  // lo cubre un patrón escrito a mano
+    // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Cannot be used while [engaged|Concept.ZoneOfControl] in melee<c:tag>"
         es = "<o>No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
+    // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Only usable with Two-Handed Melee weapons)>"  // lo cubre un patrón escrito a mano
     // context: rf_follow_up_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14082,6 +14683,8 @@ local pairs = [
     // en = "Costs +0 [Action Points|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
     // context: rf_gain_ground_skill.::inherit().getCostString.ret
     // en = "Costs <::MSU.Text.colorizeValue(this.m.ActionPointCost, {AddSign=true, InvertColor=true})> [Action Points|Concept.ActionPoints] and builds "  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de getCostString
+    // context: rf_gain_ground_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Can only be used immediately after killing an adjacent target)>"  // lo cubre un patrón escrito a mano
     // context: rf_gain_ground_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14186,6 +14789,8 @@ local pairs = [
         en = "Cannot be used more than once per battle (company-wide)"
         es = "No se puede usar más de una vez por combate (en toda la compañía)"
     }
+    // context: rf_hold_steady_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Has already been used by the company in this battle)>"  // lo cubre un patrón escrito a mano
     // context: rf_hold_steady_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14300,6 +14905,23 @@ local pairs = [
         en = "<user:str_tag> pulls and nets <target:str_tag>"
         es = "<user> atrae a <target> y lo atrapa con la red"
     }
+    // FILE: scripts\skills\actives\rf_obsidian_gash_skill.nut
+    // context: rf_obsidian_gash_skill.::inherit().create.m.Description
+    {
+        en = "A skillful combination of slash and pierce that cripples your target."
+        es = "Una hábil combinación de corte y estocada que lisia a tu objetivo."
+    }
+    // context: rf_obsidian_gash_skill.::inherit().create.m.KilledString
+    {
+        en = "Sacrificed"
+        es = "Sacrificado"
+    }
+    // FILE: scripts\skills\actives\rf_obsidian_stab_skill.nut
+    // context: rf_obsidian_stab_skill.::inherit().create.m.Description
+    {
+        en = "A foul stab with malice that causes your target to wither away."
+        es = "Una puñalada vil y cargada de malicia que hace que tu objetivo se marchite."
+    }
     // FILE: scripts\skills\actives\rf_onslaught_skill.nut
     // context: rf_onslaught_skill.::inherit().create.m.Description
     {
@@ -14342,17 +14964,29 @@ local pairs = [
         es = "<o>Requiere un ataque cortante con una espada a dos manos o con agarre a dos manos<c>"
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Can only be used on an empty tile adjacent to an enemy)>"  // lo cubre un patrón escrito a mano
+    // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Can only be used on an empty tile adjacent to an enemy<c:tag>"
         es = "<o>Solo se puede usar sobre una casilla vacía adyacente a un enemigo<c>"
     }
     // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Can only be used immediately after a successful attack)>"  // lo cubre un patrón escrito a mano
+    // context: rf_passing_step_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Can only be used immediately after a successful attack<c:tag>"
         es = "<o>Solo se puede usar justo después de un ataque con éxito<c>"
     }
+    // FILE: scripts\skills\actives\rf_perforate_sword_thrust_skill.nut
+    // context: rf_perforate_sword_thrust_skill.::inherit().create.m.Name
+    {
+        en = "Perforate Thrust"
+        es = "Punzada perforante"
+    }
+    // en = "Turned into a pincushion"
+    // en base_es
     // FILE: scripts\skills\actives\rf_pocket_sand_skill.nut
     // context: rf_pocket_sand_skill.::inherit().create.m.Name
     {
@@ -14388,6 +15022,8 @@ local pairs = [
         en = "[Staggers|Skill+staggered_effect] the target on a hit"
         es = "Al acertar, [hace tambalear|Skill+staggered_effect] al objetivo"
     }
+    // context: rf_pummel_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used while Rooted)>"  // lo cubre un patrón escrito a mano
     // context: rf_pummel_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14507,6 +15143,8 @@ local pairs = [
     // en base_es
     // FILE: scripts\skills\actives\rf_swordmaster_active_abstract.nut
     // context: rf_swordmaster_active_abstract.::inherit().addEnabledTooltip._tooltip.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires a sword)>"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_active_abstract.::inherit().addEnabledTooltip._tooltip.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Requires a sword<c:tag>"
@@ -14541,17 +15179,23 @@ local pairs = [
         es = "[Hace tambalear|Skill+staggered_effect] a todos los enemigos adyacentes a la casilla objetivo"
     }
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires a two-handed non-fencing sword)>"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Requires a two-handed non-fencing sword<c:tag>"
         es = "<o>Requiere una espada a dos manos que no sea de esgrima<c>"
     }
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Not usable when [engaged|Concept.ZoneOfControl] in melee)>"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Not usable when [engaged|Concept.ZoneOfControl] in melee<c:tag>"
         es = "<o>No se puede usar estando [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo<c>"
     }
+    // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot be used when rooted)>"  // lo cubre un patrón escrito a mano
     // context: rf_swordmaster_charge_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14597,6 +15241,13 @@ local pairs = [
         en = "If the attack is successful, the target is pushed back a tile and loses the [$ $|Skill+shieldwall_effect], [$ $|Skill+spearwall_effect] and [$ $|Skill+riposte_effect] effects"
         es = "Si el ataque tiene éxito, el objetivo retrocede una casilla y pierde los efectos [$ $|Skill+shieldwall_effect], [$ $|Skill+spearwall_effect] y [$ $|Skill+riposte_effect]"
     }
+    // context: rf_swordmaster_kick_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative("Requires an attack that exerts [zone of control|Concept.ZoneOfControl]"))
+        mode = "pattern"
+        en = "<o:tag>Requires an attack that exerts [zone of control|Concept.ZoneOfControl]<c:tag>"
+        es = "<o>Requiere un ataque que ejerza [Zona de Control|Concept.ZoneOfControl]<c>"
+    }
     // context: rf_swordmaster_kick_skill.::inherit().onUse.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has kicked and staggered " + ::Const.UI.getColorizedEntityName(target));
@@ -14616,6 +15267,8 @@ local pairs = [
         es = "Usa tu fuerza y tus técnicas de forcejeo para hacer retroceder a un objetivo y ocupar su lugar, todo en una sola acción."
     }
     // context: rf_swordmaster_push_through_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "Perform a free <::Reforged.NestedTooltips.getNestedSkillName(this.getContainer().getAttackOfOpportunity())> on the target"  // cubierto por el patrón "Perform a free <attack:tag> on the target"
+    // context: rf_swordmaster_push_through_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "If the attack is successful, automatically use [$ $|Skill+line_breaker] for free on the target"
         es = "Si el ataque tiene éxito, usas automáticamente y sin coste [$ $|Skill+line_breaker] sobre el objetivo"
@@ -14629,16 +15282,20 @@ local pairs = [
     }
     // FILE: scripts\skills\actives\rf_swordmaster_stance_abstract_skill.nut
     // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
-    {
-        mode = "pattern"
-        en = "Currently Active: <o:tag>Yes<c:tag>"
-        es = "Activa ahora: <o>Sí<c>"
-    }
+    // en = "Currently Active: <::MSU.Text.colorPositive(Yes)>"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
+    // en = "Currently Active: <::MSU.Text.colorNegative(No)>"  // lo cubre un patrón escrito a mano
     // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
     {
         mode = "pattern"
         en = "Currently Active: <o:tag>No<c:tag>"
         es = "Activa ahora: <o>No<c>"
+    }
+    // context: rf_swordmaster_stance_abstract_skill.::inherit().getTooltip.ret.push().text
+    {
+        mode = "pattern"
+        en = "Currently Active: <o:tag>Yes<c:tag>"
+        es = "Activa ahora: <o>Sí<c>"
     }
     // FILE: scripts\skills\actives\rf_swordmaster_stance_half_swording_skill.nut
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().create.m.Name
@@ -14652,17 +15309,23 @@ local pairs = [
         es = "Cambia a un agarre de media espada para lanzar ataques perforantes precisos a través de la armadura del objetivo."
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Removes)> all attack skills from the currently equipped sword and adds the [$ $|Skill+stab] and [$ $|Skill+puncture] skills. The Stab skill deals <::MSU.Text.colorNegative(50%)> reduced damage"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o1:tag>Removes<c1:tag> all attack skills from the currently equipped sword and adds the [$ $|Skill+stab] and [$ $|Skill+puncture] skills. The Stab skill deals <o2:tag>50%<c2:tag> reduced damage"
         es = "<o1>Retira<c1> todas las habilidades de ataque de la espada equipada y añade las habilidades [$ $|Skill+stab] y [$ $|Skill+puncture]. La habilidad Puñalada inflige un <o2>50%<c2> menos de daño"
     }
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "Lose <::MSU.Text.colorNegative(half)> of your weapon's [Reach|Concept.Reach]"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "Lose <o:tag>half<c:tag> of your weapon's [Reach|Concept.Reach]"
         es = "Pierdes la <o>mitad<c> de la [Envergadura|Concept.Reach] de tu arma"
     }
+    // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires a two-handed sword or a one-handed sword with the offhand free)>"  // lo cubre un patrón escrito a mano
     // context: rf_swordmaster_stance_half_swording_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14702,6 +15365,8 @@ local pairs = [
         es = "Empuña tu espada con un agarre invertido para usarla como una maza."
     }
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Removes)> all skills from the currently equipped sword and <::MSU.Text.colorPositive(adds)> the [$ $|Skill+bash] and [$ $|Skill+knock_out] or the [$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill] skills for one-handed and two-handed swords respectively"  // lo cubre un patrón escrito a mano
+    // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o1:tag>Removes<c1:tag> all skills from the currently equipped sword and <o2:tag>adds<c2:tag> the [$ $|Skill+bash] and [$ $|Skill+knock_out] or the [$ $|Skill+cudgel_skill] and [$ $|Skill+strike_down_skill] skills for one-handed and two-handed swords respectively"
@@ -14731,6 +15396,8 @@ local pairs = [
         en = "Gain the [$ $|Perk+perk_rf_concussive_strikes] perk"
         es = "Obtienes la ventaja [$ $|Perk+perk_rf_concussive_strikes]"
     }
+    // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "Lose <::MSU.Text.colorNegative(one-third)> of your weapon's [Reach|Concept.Reach]"  // lo cubre un patrón escrito a mano
     // context: rf_swordmaster_stance_reverse_grip_skill.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
@@ -14777,6 +15444,8 @@ local pairs = [
         es = "Obtienes el efecto [$ $|Skill+rf_take_aim_effect]"
     }
     // context: rf_take_aim_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires a loaded weapon)>"  // lo cubre un patrón escrito a mano
+    // context: rf_take_aim_skill.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Requires a loaded weapon<c:tag>"
@@ -14820,7 +15489,7 @@ local pairs = [
         // text = "Has " + ::MSU.Text.colorizeValue(this.m.ChanceToHitHeadAdd, {AddSign = true}) + " chance to hit the head"
         mode = "pattern"
         en = "Has <v:val_tag> chance to hit the head"
-        es = "Tiene un <v> de probabilidad de golpear en la cabeza"
+        es = "Tiene un <v> de probabilidad de acertar a la cabeza"
     }
     // FILE: scripts\skills\actives\rf_wail_skill.nut
     // context: rf_wail_skill.::inherit().create.m.Name
@@ -14877,6 +15546,8 @@ local pairs = [
         en = "Any adjacent attacker who misses a melee attack against this character has a <stun:val_tag> chance to be [$ $|Skill+stunned_effect], <daze:val_tag> chance to be [$ $|Skill+dazed_effect] and <stagger:val_tag> chance to be [$ $|Skill+staggered_effect]"
         es = "Cualquier atacante adyacente que falle un ataque cuerpo a cuerpo contra este personaje tiene una probabilidad del <stun> de quedar [$ $|Skill+stunned_effect], del <daze> de quedar [$ $|Skill+dazed_effect] y del <stagger> de quedar [$ $|Skill+staggered_effect]"
     }
+    // context: return_favor_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires being unarmed or armed with a melee weapon)>"  // lo cubre un patrón escrito a mano
     // context: return_favor_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -14970,6 +15641,8 @@ local pairs = [
         es = "No puede estar [Confiado|Concept.Morale]"
     }
     // context: rf_barrow_chant_debuff_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "Deal <::MSU.Text.colorizeMultWithText(1.0 + this.m.DamageMultPerMoraleStateAdd)> damage per [morale|Concept.Morale] state below Confident"  // lo cubre un patrón escrito a mano
+    // context: rf_barrow_chant_debuff_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "Deal <v:val_tag> more damage per [morale|Concept.Morale] state below Confident"
@@ -14993,6 +15666,8 @@ local pairs = [
         en = "Enemies on the battlefield cannot be [Confident|Concept.Morale]"
         es = "Los enemigos en el campo de batalla no pueden estar [Confiados|Concept.Morale]"
     }
+    // context: rf_barrow_chant_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "Affected enemies deal <::MSU.Text.colorizeMultWithText(1.0 + debuff.m.DamageMultPerMoraleStateAdd)> damage for each morale state below [Confident|Concept.Morale]"  // lo cubre un patrón escrito a mano
     // context: rf_barrow_chant_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
@@ -15033,6 +15708,26 @@ local pairs = [
         en = "<actor:str_tag> has disarmed <target:str_tag> for <n:int> turn(s)"
         es = "<actor> ha desarmado a <target> durante <n> turno(s)"
     }
+    // FILE: scripts\skills\effects\rf_beckoned_effect.nut
+    // context: rf_beckoned_effect.::inherit().getDescription.::Reforged.Mod.Tooltips.parseString()
+    {
+        // return ::Reforged.Mod.Tooltips.parseString("This character has been beckoned. He no longer has any control over his actions and will slowly move towards his caller. Wears off in " + ::MSU.Text.colorNegative(this.m.TurnsLeft) + " turn(s) or until he reaches his caller.\n\nThe higher a character\'s [Resolve|Concept.Bravery], the higher the chance to resist being beckoned.");
+        mode = "pattern"
+        en = "This character has been beckoned. He no longer has any control over his actions and will slowly move towards his caller. Wears off in <turnsleft:val_tag> turn(s) or until he reaches his caller.\n\nThe higher a character's [Resolve|Concept.Bravery], the higher the chance to resist being beckoned."
+        es = "Este personaje ha sido atraído. Ya no tiene ningún control sobre sus acciones y se mueve lentamente hacia quien lo llama. El efecto desaparece en <turnsleft> turno(s) o cuando llega hasta quien lo llama.\n\nCuanto mayor sea la [Resolución|Concept.Bravery] de un personaje, mayor será su probabilidad de resistirse a ser atraído."
+    }
+    // context: rf_beckoned_effect.::inherit().getTooltip.ret.push().text
+    {
+        en = "This character is uncontrollable and moves towards his caller, on reaching his destination he will be charmed"
+        es = "Este personaje no se puede controlar y se mueve hacia quien lo llama; al llegar a su destino, quedará encantado"
+    }
+    // context: rf_beckoned_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        en = "Ignores [zone of control|Concept.ZoneOfControl] and moves through enemies"
+        es = "Ignora la [Zona de Control|Concept.ZoneOfControl] y se mueve a través de los enemigos"
+    }
+    // context: rf_beckoned_effect.::inherit().onAdded.logDebug()
+    // en = "<actor.getName()> temporarily changed to faction <beckonedFactionID> from faction <this.m.OriginalFaction>"  // mensaje de logDebug, solo va al registro
     // FILE: scripts\skills\effects\rf_between_the_eyes_effect.nut
     // context: rf_between_the_eyes_effect.::inherit().create.m.Description
     {
@@ -15366,16 +16061,23 @@ local pairs = [
     // FILE: scripts\skills\effects\rf_follow_up_effect.nut
     // context: rf_follow_up_effect.::inherit().create.m.Description
     {
+        en = "Every time an enemy gets hit in this character's attack range by an ally, this character perform a free attack against that enemy with reduced damage."
+        es = "Cada vez que un aliado golpea a un enemigo dentro del alcance de ataque de este personaje, este realiza un ataque gratuito contra ese enemigo con daño reducido."
+    }
+    // context: rf_follow_up_effect.::inherit().create.m.Description
+    {
         en = "Every time an enemy gets hit in this character's attack range by an ally, this character perform a free non-lethal attack against that enemy with reduced damage."
         es = "Cada vez que un aliado golpea a un enemigo dentro del alcance de ataque de este personaje, este realiza un ataque gratuito no letal contra ese enemigo con daño reducido."
     }
     // context: rf_follow_up_effect.::inherit().getTooltip.ret.push().text
     {
-        // text = ::MSU.Text.colorNegative(this.getCurrentMalus() + "%") + " less damage inflicted"
+        // text = "Currently " + ::MSU.Text.colorNegative(this.getCurrentMalus() + "%") + " less damage inflicted"
         mode = "pattern"
-        en = "<v:val_tag> less damage inflicted"
-        es = "<v> menos de daño infligido"
+        en = "Currently <v:val_tag> less damage inflicted"
+        es = "Actualmente, <v> menos de daño infligido"
     }
+    // context: rf_follow_up_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Cannot follow up when [engaged|Concept.ZoneOfControl] in melee)>"  // lo cubre un patrón escrito a mano
     // context: rf_follow_up_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -15391,6 +16093,13 @@ local pairs = [
     }
     // context: rf_follow_up_effect.::inherit().proc.::logDebug()
     // en = "[<user.getName()>] is Following Up with skill [<attack.getName()>] on target [<_targetEntity.getName()>]"  // mensaje de logDebug, solo va al registro
+    // context: rf_follow_up_effect.::inherit().getTooltip.ret.push().text
+    {
+        // text = ::MSU.Text.colorNegative(this.getCurrentMalus() + "%") + " less damage inflicted"
+        mode = "pattern"
+        en = "<v:val_tag> less damage inflicted"
+        es = "<v> menos de daño infligido"
+    }
     // FILE: scripts\skills\effects\rf_from_all_sides_effect.nut
     // context: rf_from_all_sides_effect.::inherit().create.m.Description
     {
@@ -15485,15 +16194,17 @@ local pairs = [
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorizeMultWithText(initiativeMult)> [Initiative|Concept.Initiative]"  // mismo patrón que otro par de este corpus
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "Build <v:val_tag> more [Fatigue|Concept.Fatigue]"
-        es = "Acumulas un <v> más de [Fatiga|Concept.Fatigue]"
-    }
+    // en = "Build <::MSU.Text.colorizeMultWithText(fatigueEffectMult, {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // lo cubre un patrón escrito a mano
     // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Has a chance to be removed at the start of every [turn|Concept.Turn] upon a successful [morale check|Concept.Morale]"
         es = "Tiene una probabilidad de desaparecer al comienzo de cada [turno|Concept.Turn] si se supera una [prueba de moral|Concept.Morale]"
+    }
+    // context: rf_grieving_malaise_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "Build <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "Acumulas un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // FILE: scripts\skills\effects\rf_hold_steady_effect.nut
     // context: rf_hold_steady_effect.::inherit().create.m.Name
@@ -15565,6 +16276,14 @@ local pairs = [
     {
         en = "Will expire upon using any skill or starting a new [turn|Concept.Turn]"
         es = "Expira al usar cualquier habilidad o al empezar un nuevo [turno|Concept.Turn]"
+    }
+    // context: rf_hooked_shield_effect.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative().format()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(::MSU.Text.colorNegative(format("Disabled due to %s", ::Reforged.NestedTooltips.getNestedSkillName(this, "entityId:" + this.getContainer().getActor().getID()))))
+        // Sale en el tooltip de la ventaja Escarmiento (perk.rf_rebuke): «Disabled» no es aquí el estado Incapacitado.
+        mode = "pattern"
+        en = "<o:tag>Disabled due to <skill:tag><c:tag>"
+        es = "<o>Desactivada por <skill><c>"
     }
     // FILE: scripts\skills\effects\rf_inspired_by_champion_effect.nut
     // context: rf_inspired_by_champion_effect.::inherit().create.m.Name
@@ -15650,11 +16369,7 @@ local pairs = [
         es = "Este personaje tiene las extremidades entumecidas."
     }
     // context: rf_numbness_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "<v:val_tag> more damage inflicted"
-        es = "<v> más de daño infligido"
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.DamageTotalMult)> damage inflicted"  // lo cubre un patrón escrito a mano
     // context: rf_numbness_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         // text = ::Reforged.Mod.Tooltips.parseString("Will expire in " + this.m.TurnsLeft + " [turns|Concept.Turn]")
@@ -15675,6 +16390,12 @@ local pairs = [
         en = "<actor:str_tag> resists being numbed thanks to his unnatural physiology"
         es = "<actor> resiste el entumecimiento gracias a su fisiología antinatural"
     }
+    // context: rf_numbness_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "<v:val_tag> more damage inflicted"
+        es = "<v> más de daño infligido"
+    }
     // FILE: scripts\skills\effects\rf_old_swordmaster_scenario_avatar_effect.nut
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().create.m.Name
     {
@@ -15686,6 +16407,8 @@ local pairs = [
         en = "This character is a renowned swordmaster - literally the stuff of legends. This effect becomes stronger with each level. However, as time passes by, old age may cause some attributes to suffer."
         es = "Este personaje es un maestro espadachín renombrado, literalmente un personaje de leyenda. Este efecto se fortalece con cada nivel. Sin embargo, con el paso del tiempo, la vejez puede hacer que algunos atributos se resientan."
     }
+    // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorRed()
+    // en = "<::MSU.Text.colorRed(Requires a Sword to be equipped)>"  // lo cubre un patrón escrito a mano
     // context: rf_old_swordmaster_scenario_avatar_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorRed()
     {
         mode = "pattern"
@@ -15742,11 +16465,7 @@ local pairs = [
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Ranged Defense|Concept.RangeDefense]"  // mismo patrón que otro par de este corpus
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "<v:val_tag> more [Maximum Fatigue|Concept.Fatigue]"
-        es = "<v> más de [Fatiga máxima|Concept.Fatigue]"
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(exhaustionMult)> [Maximum Fatigue|Concept.Fatigue]"  // cubierto por el patrón "<v:val_tag> [Maximum Fatigue|Concept.Fatigue]"
     // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
     {
         // text = ::Reforged.Mod.Tooltips.parseString(format("These effects only apply during battle. Will expire %s", daysRemaining == 0 ? "soon" : "in " + daysRemaining + " days"))
@@ -15759,6 +16478,12 @@ local pairs = [
         mode = "pattern"
         en = "These effects only apply during battle. Will expire in <n:int> days"
         es = "Estos efectos solo se aplican en combate. Expirarán dentro de <n> días"
+    }
+    // context: rf_old_swordmaster_scenario_exhausted_effect.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "<v:val_tag> more [Maximum Fatigue|Concept.Fatigue]"
+        es = "<v> más de [Fatiga máxima|Concept.Fatigue]"
     }
     // FILE: scripts\skills\effects\rf_old_swordmaster_scenario_recruit_effect.nut
     // context: rf_old_swordmaster_scenario_recruit_effect.::inherit().create.m.Name
@@ -15906,15 +16631,17 @@ local pairs = [
         es = "<v> [Puntos de acción|Concept.ActionPoints] gastados por casilla recorrida"
     }
     // context: rf_sprint_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "<v:val_tag> more [Fatigue|Concept.Fatigue] built per tile traveled"
-        es = "<v> más de [Fatiga|Concept.Fatigue] acumulada por casilla recorrida"
-    }
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.FatigueMult, {InvertColor=true})> [Fatigue|Concept.Fatigue] built per tile traveled"  // cubierto por el patrón "<v:val_tag> [Fatigue|Concept.Fatigue] built per tile traveled"
     // context: rf_sprint_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon using any skill or [waiting|Concept.Wait] or ending the [turn|Concept.Turn]"
         es = "Expira al usar cualquier habilidad, al [esperar|Concept.Wait] o al terminar el [turno|Concept.Turn]"
+    }
+    // context: rf_sprint_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "<v:val_tag> more [Fatigue|Concept.Fatigue] built per tile traveled"
+        es = "<v> más de [Fatiga|Concept.Fatigue] acumulada por casilla recorrida"
     }
     // FILE: scripts\skills\effects\rf_take_aim_effect.nut
     // context: rf_take_aim_effect.::inherit().create.m.Name
@@ -15961,6 +16688,8 @@ local pairs = [
         es = "El primer ataque cuerpo a cuerpo de cada [turno|Concept.Turn] contra un objetivo adyacente aplica el efecto [$ $|Skill+staggered_effect] al acertar"
     }
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "When wielding a weapon with a [Reach|Concept.Reach] of less than 4, <::MSU.Text.colorPositive(gain)> the difference in [Reach|Concept.Reach] up to 4"  // lo cubre un patrón escrito a mano
+    // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "When wielding a weapon with a [Reach|Concept.Reach] of less than 4, <o:tag>gain<c:tag> the difference in [Reach|Concept.Reach] up to 4"
@@ -15971,6 +16700,8 @@ local pairs = [
         en = "Requires an equipped net"
         es = "Requiere una red equipada"
     }
+    // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires an equipped net)>"  // lo cubre un patrón escrito a mano
     // context: rf_trip_artist_effect.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -16044,6 +16775,13 @@ local pairs = [
     {
         en = "Mourn with me."
         es = "Llora conmigo."
+    }
+    // context: rf_whimpering_veil_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString("To inflict damage, melee attackers must pass [morale checks|Concept.Morale] equal to the number of [morale|Concept.Morale] states they are below " + ::Const.MoraleStateName[this.m.MoraleStateRequired])
+        mode = "pattern"
+        en = "To inflict damage, melee attackers must pass [morale checks|Concept.Morale] equal to the number of [morale|Concept.Morale] states they are below <state:str>"
+        es = "Para infligir daño, los atacantes cuerpo a cuerpo deben superar tantas [pruebas de moral|Concept.Morale] como niveles de [moral|Concept.Morale] estén por debajo de <state:t>"
     }
     // context: rf_whimpering_veil_effect.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -16142,6 +16880,8 @@ local pairs = [
     // en = "<::MSU.Text.colorizeMult(this.m.FatigueEffectMult, {InvertColor=true})> more [Fatigue|Concept.Fatigue] built"  // mismo patrón que otro par de este corpus
     // FILE: scripts\skills\perks\perk_rf_angler.nut
     // context: perk_rf_angler.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "When used at a distance of <this.m.MaxDistanceForAPCostMult> or fewer tiles the target must spend <::MSU.Text.colorizeMultWithText(this.m.BreakFreeAPCostMult)> [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]"  // lo cubre un patrón escrito a mano
+    // context: perk_rf_angler.::inherit().onQueryTooltip._tooltip.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "When used at a distance of <n:int> or fewer tiles the target must spend <v:val_tag> more [Action Points|Concept.ActionPoints] to [$ $|Skill+break_free_skill]"
@@ -16236,6 +16976,11 @@ local pairs = [
     }
     // context: perk_rf_combo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
+        en = "Will expire upon using a skill that costs [Action Points|Concept.ActionPoints], [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
+        es = "Expira al usar una habilidad que cueste [Puntos de acción|Concept.ActionPoints], al [esperar|Concept.Wait] o al terminar tu [turno|Concept.Turn]"
+    }
+    // context: perk_rf_combo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
         en = "Will expire upon using a non-free skill, [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
         es = "Expira al usar una habilidad que no sea gratuita, al [esperar|Concept.Wait] o al terminar tu [turno|Concept.Turn]"
     }
@@ -16306,6 +17051,8 @@ local pairs = [
         es = "Estos ataques también infligen [$ $|Skill+bleeding_effect] al causar al menos <dmg> de daño a los [Puntos de vida|Concept.Hitpoints]"
     }
     // context: perk_rf_deep_cuts.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Will expire upon attacking another target, moving, swapping an item, [waiting|Concept.Wait] or ending a [turn|Concept.Turn], or using any skill except a cutting attack)>"  // lo cubre un patrón escrito a mano
+    // context: perk_rf_deep_cuts.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>Will expire upon attacking another target, moving, swapping an item, [waiting|Concept.Wait] or ending a [turn|Concept.Turn], or using any skill except a cutting attack<c:tag>"
@@ -16351,9 +17098,6 @@ local pairs = [
         en = "<v:val_tag> [Melee Defense|Concept.MeleeDefense] this [turn|Concept.Turn] against:"
         es = "<v> [Defensa cuerpo a cuerpo|Concept.MeleeDefense] este [turno|Concept.Turn] contra:"
     }
-    // FILE: scripts\skills\perks\perk_rf_en_garde.nut
-    // context: perk_rf_en_garde.::inherit().isWeaponValid.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(_weapon, , , weapon)&&_weapon.isWeaponType(::Const.Items.WeaponType.Sword)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
     // FILE: scripts\skills\perks\perk_rf_entrenched.nut
     // context: perk_rf_entrenched.::inherit().create.m.Description
     {
@@ -16397,12 +17141,6 @@ local pairs = [
         en = "<v:val_tag> more [Resolve|Concept.Bravery] against negative [morale checks|Concept.Morale]"
         es = "<v> más de [Resolución|Concept.Bravery] contra las [pruebas de moral|Concept.Morale] negativas"
     }
-    // FILE: scripts\skills\perks\perk_rf_fencer.nut
-    // context: perk_rf_fencer.::inherit().onAfterUpdate.skill.m.Description
-    {
-        en = "A swift lunge towards a target up to 3 tiles away, followed by a precise thrusting attack to catch them unprepared. The faster you are, the more damage you do."
-        es = "Una rápida estocada hacia un objetivo situado a 3 casillas o menos, seguida de un ataque preciso para atraparlo desprevenido. Cuanto más rápido eres, más daño haces."
-    }
     // FILE: scripts\skills\perks\perk_rf_feral_rage.nut
     // context: perk_rf_feral_rage.::inherit().create.m.Description
     {
@@ -16443,14 +17181,14 @@ local pairs = [
         en = "<user:str_tag> is Spinning the Flail"
         es = "<user> hace girar el mayal"
     }
-    // context: perk_rf_flail_spinner.::inherit().isSkillValid.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(weapon, , , weapon)&&weapon.isWeaponType(::Const.Items.WeaponType.Flail)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
     // FILE: scripts\skills\perks\perk_rf_fresh_and_furious.nut
     // context: perk_rf_fresh_and_furious.::inherit().create.m.Description
     {
         en = "This character is exceptionally fast when not fatigued."
         es = "Este personaje es excepcionalmente rápido cuando no está fatigado."
     }
+    // context: perk_rf_fresh_and_furious.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Disabled until this character uses [$ $|Skill+recover_skill])>"  // lo cubre un patrón escrito a mano
     // context: perk_rf_fresh_and_furious.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -16523,9 +17261,6 @@ local pairs = [
         en = "Has <v:val_tag> chance to hit due to [<name:str>|Perk+<cls:word>]"
         es = "Tiene un <v> de probabilidad de acertar gracias a [<name:t>|Perk+<cls>]"
     }
-    // FILE: scripts\skills\perks\perk_rf_iron_sights.nut
-    // context: perk_rf_iron_sights.::inherit().isSkillValid.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(weapon, , , weapon)&&weapon.isWeaponType(::Const.Items.WeaponType.Crossbow)||weapon.isWeaponType(::Const.Items.WeaponType.Firearm)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
     // FILE: scripts\skills\perks\perk_rf_king_of_all_weapons.nut
     // context: perk_rf_king_of_all_weapons.::inherit().create.m.Description
     {
@@ -16553,6 +17288,8 @@ local pairs = [
         es = "El daño que atraviesa la armadura de cabeza se reduce un <v>"
     }
     // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This character's Head Armor is too damaged)>"  // lo cubre un patrón escrito a mano
+    // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
         en = "<o:tag>This character's Head Armor is too damaged<c:tag>"
@@ -16565,6 +17302,8 @@ local pairs = [
         en = "Armor penetrating damage through Body Armor is reduced by <v:val_tag>"
         es = "El daño que atraviesa la armadura corporal se reduce un <v>"
     }
+    // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This character's Body Armor is too damaged)>"  // lo cubre un patrón escrito a mano
     // context: perk_rf_man_of_steel.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -16579,8 +17318,6 @@ local pairs = [
         en = "Inflicts additional [$ $|Skill+bleeding_effect] due to <perk:tag>"
         es = "Inflige [$ $|Skill+bleeding_effect] adicional gracias a <perk>"
     }
-    // context: perk_rf_mauler.::inherit().isSkillValid.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(weapon, , , weapon)&&weapon.isWeaponType(this.m.RequiredWeaponType)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
     // FILE: scripts\skills\perks\perk_rf_offhand_training.nut
     // context: perk_rf_offhand_training.::inherit().create.m.Description
     {
@@ -16657,14 +17394,14 @@ local pairs = [
         en = "Ignore the defense malus from being [surrounded|Concept.Surrounding] by up to <n:val_tag> opponents"
         es = "Ignoras la penalización a la defensa por estar [rodeado|Concept.Surrounding] por hasta <n> oponentes"
     }
-    // context: perk_rf_phalanx.::inherit().isShieldValid._shield.getID().find()
-    // en = "<_shield.getID().find(buckler)==null>"  // expresión de código que el extractor tomó por texto; "buckler" es parte de un identificador
     // FILE: scripts\skills\perks\perk_rf_poise.nut
     // context: perk_rf_poise.::inherit().create.m.Description
     {
         en = "This character moves lithely, turning incoming attacks into somewhat glancing hits."
         es = "Este personaje se mueve con agilidad y convierte los ataques que recibe en golpes que le dan de refilón."
     }
+    // context: perk_rf_poise.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(This character's body and head armor are too heavy to gain any damage reduction from  + this.m.Name)>"  // lo cubre un patrón escrito a mano
     // context: perk_rf_poise.::inherit().getTooltip.ret.push().text.::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -16697,6 +17434,8 @@ local pairs = [
         en = "The attack will build [Fatigue|Concept.Fatigue] unless you pass a [morale check|Concept.Morale]"
         es = "El ataque acumula [Fatiga|Concept.Fatigue] salvo que superes una [prueba de moral|Concept.Morale]"
     }
+    // context: perk_rf_rebuke.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
+    // en = "<::MSU.Text.colorNegative(Requires a melee attack that exerts [Zone of Control|Concept.ZoneOfControl])>"  // lo cubre un patrón escrito a mano
     // context: perk_rf_rebuke.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().::MSU.Text.colorNegative()
     {
         mode = "pattern"
@@ -16853,9 +17592,28 @@ local pairs = [
         en = "This character has successfully found an opening in the target's armor and can quickly deliver several deadly stabs."
         es = "Este personaje ha encontrado un hueco en la armadura del objetivo y puede asestar rápidamente varias puñaladas mortales."
     }
+    // context: perk_rf_swift_stabs.::inherit().getTooltip.attacksString
+    {
+        // local startString = this.m.RequiredWeaponType == null ? "Attacks" : ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType) + " attacks";
+        en = "Attacks"
+        es = "Ataques"
+    }
+    // context: perk_rf_swift_stabs.::inherit().getTooltip.attacksString
+    // en = " attacks"  // trozo que solo se ve dentro de la frase siguiente
     // context: perk_rf_swift_stabs.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString().format()
-    // text = ::Reforged.Mod.Tooltips.parseString(format("[Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i", damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor = true, AddSign = true}), this.m.ActionPointCostMin))
-    // en = "<format([Action Point|Concept.ActionPoints] costs of%s%s attacks are %s by %s to a minimum of %i, damageTypeString, weaponTypeString, ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor=true, AddSign=true}), this.m.ActionPointCostMin)>"  // nunca llega a pantalla: format() con cinco huecos y cuatro argumentos lanza «not enough paramters» en Reforged 0.9.3; si lo arreglan, el extractor dará la frase nueva
+    {
+        // text = ::Reforged.Mod.Tooltips.parseString(format("%s%s%s cost %s [Action Point(s)|Concept.ActionPoints] to a minimum of %i",
+        //            damageTypeString,
+        //            weaponTypeString,
+        //            attacksString,
+        //            ::MSU.Text.colorizeValue(this.m.ActionPointCostModifier, {InvertColor = true, AddSign = true}),
+        //            this.m.ActionPointCostMin))
+        // La frase entera con los valores de la ventaja (Piercing, Dagger), los únicos que usa Reforged. <pre> llega vacía:
+        // la conversión pide una captura en el primer tramo.
+        mode = "pattern"
+        en = "<pre:str> piercing dagger attacks cost <v:val_tag> [Action Point(s)|Concept.ActionPoints] to a minimum of <min:int>"
+        es = "<pre>Los ataques perforantes con daga cuestan <v> [Punto(s) de acción|Concept.ActionPoints], hasta un mínimo de <min>"
+    }
     // context: perk_rf_swift_stabs.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon killing the target, switching targets, missing an attack, using any non-attack skill, swapping your weapon, or [waiting|Concept.Wait] or ending your [turn|Concept.Turn]"
@@ -16903,22 +17661,12 @@ local pairs = [
     }
     // context: perk_rf_tempo.::inherit().getTooltip.startString
     {
-        // local startString = this.m.RequiredWeaponType == null ? "Attacks" : ::Const.Items.getWeaponTypeName(this.m.RequiredWeaponType) + " attacks";
-        en = "Attacks"
-        es = "Ataques"
-    }
-    // context: perk_rf_tempo.::inherit().getTooltip.startString
-    {
         mode = "pattern"
         en = "<type:str> attacks"
         es = "Ataques con <type:t>"
     }
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "<who:str> build up <v:val_tag> more [Fatigue|Concept.Fatigue]"
-        es = "<who:t> acumulan un <v> más de [Fatiga|Concept.Fatigue]"
-    }
+    // en = "<startString> build up <::MSU.Text.colorizeMultWithText(this.m.FatBonusThisTurn, {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // lo cubre un patrón escrito a mano
     // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "The [Initiative|Concept.Initiative] bonus has been carried over from the previous [turn|Concept.Turn] and will expire after using a skill or upon [waiting|Concept.Wait] or ending this [turn|Concept.Turn]"
@@ -16932,6 +17680,12 @@ local pairs = [
     {
         en = "In the next [turn|Concept.Turn]:"
         es = "En el siguiente [turno|Concept.Turn]:"
+    }
+    // context: perk_rf_tempo.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "<who:str> build up <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "<who:t> acumulan un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // FILE: scripts\skills\perks\perk_rf_terrifying_visage.nut
     // en = "<actor:str_tag> is horrified"
@@ -16992,6 +17746,8 @@ local pairs = [
         es = "¡Tras acabar con un oponente, este personaje está ansioso por enfrentarse a otro!"
     }
     // context: perk_rf_vanquisher.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "The next skill used costs <::MSU.Text.colorPositive(half)> [Action Points|Concept.ActionPoints]"  // lo cubre un patrón escrito a mano
+    // context: perk_rf_vanquisher.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
         en = "The next skill used costs <o:tag>half<c:tag> [Action Points|Concept.ActionPoints]"
@@ -17032,15 +17788,17 @@ local pairs = [
         es = "El siguiente ataque cuesta <v> [Punto(s) de acción|Concept.ActionPoints]"
     }
     // context: perk_rf_vigorous_assault.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
-    {
-        mode = "pattern"
-        en = "The next attack builds up <v:val_tag> more [Fatigue|Concept.Fatigue]"
-        es = "El siguiente ataque acumula un <v> más de [Fatiga|Concept.Fatigue]"
-    }
+    // en = "The next attack builds up <::MSU.Text.colorizeMultWithText(this.getFatigueCostMultMult(), {InvertColor=true})> [Fatigue|Concept.Fatigue]"  // lo cubre un patrón escrito a mano
     // context: perk_rf_vigorous_assault.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire upon [waiting|Concept.Wait] or ending the [turn|Concept.Turn], using any skill, or swapping any item except to/from a throwing weapon"
         es = "Expira al [esperar|Concept.Wait] o terminar el [turno|Concept.Turn], al usar cualquier habilidad o al cambiar cualquier objeto salvo a o desde un arma arrojadiza"
+    }
+    // context: perk_rf_vigorous_assault.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    {
+        mode = "pattern"
+        en = "The next attack builds up <v:val_tag> more [Fatigue|Concept.Fatigue]"
+        es = "El siguiente ataque acumula un <v> más de [Fatiga|Concept.Fatigue]"
     }
     // FILE: scripts\skills\perks\perk_rf_weapon_master.nut
     // context: perk_rf_weapon_master.::inherit().create.m.Description
@@ -17076,7 +17834,7 @@ local pairs = [
         // text = ::Reforged.Mod.Tooltips.parseString("Receive " + ::MSU.Text.colorizePct(this.m.DamageReductionPerMoraleState) + " less melee damage per [morale|Concept.Morale] state the attacker is below Steady")
         mode = "pattern"
         en = "Receive <v:val_tag> less melee damage per [morale|Concept.Morale] state the attacker is below Steady"
-        es = "Recibes un <v> menos de daño cuerpo a cuerpo por cada estado de [moral|Concept.Morale] que el atacante esté por debajo de Firme"
+        es = "Recibes un <v> menos de daño cuerpo a cuerpo por cada nivel de [moral|Concept.Morale] que el atacante esté por debajo de Firme"
     }
     // context: rf_draugr_racial.::inherit().getTooltip.ret.extend().text.::Reforged.Mod.Tooltips.parseString()
     {
@@ -17089,8 +17847,6 @@ local pairs = [
         es = "Inmune al veneno"
     }
     // FILE: scripts\skills\racial\rf_goblin_racial.nut
-    // en = "Goblin"
-    // en base_es
     // context: rf_goblin_racial.::inherit().create.m.Description
     {
         en = "This character is a goblin."
@@ -17120,11 +17876,6 @@ local pairs = [
         es = "Las habilidades de arma cuestan <v> [Punto de acción|Concept.ActionPoints]"
     }
     // FILE: scripts\skills\racial\rf_orc_racial.nut
-    // context: rf_orc_racial.::inherit().create.m.Name
-    {
-        en = "Orc"
-        es = "orco"
-    }
     // context: rf_orc_racial.::inherit().create.m.Description
     {
         en = "This character is an orc."
@@ -17172,13 +17923,8 @@ local pairs = [
     // en = "Not affected by nighttime penalties"
     // en base_es
     // FILE: scripts\skills\special\rf_direct_damage_limiter.nut
-    // context: rf_direct_damage_limiter.::inherit().onQueryTooltip.entry.text.find()
-    // en = "<entry.text.find(of which)!=null&&entry.text.find(can ignore armor)!=null>"  // expresión de código que el extractor tomó por texto; busca subcadenas, no se muestra
     // context: rf_direct_damage_limiter.::inherit().onQueryTooltip
     // en = ", with a <::MSU.Text.colorPositive(this.m.FullArmorIgnoreChance + %)> chance of completely ignoring armor"  // trozo que solo se ve dentro de otra frase; lo cubren los pares a mano de la línea de daño
-    // FILE: scripts\skills\special\rf_free_dagger_swap.nut
-    // context: rf_free_dagger_swap.::inherit().getItemActionCost.::MSU.isKindOf()
-    // en = "<::MSU.isKindOf(item, , , weapon)&&item.isWeaponType(::Const.Items.WeaponType.Dagger, true, true)>"  // expresión de código que el extractor tomó por texto; el literal "weapon" es un nombre de clase
     // FILE: scripts\skills\special\rf_inspiring_presence_buff_effect.nut
     // context: rf_inspiring_presence_buff_effect.::inherit().create.m.Name
     {
@@ -17205,6 +17951,8 @@ local pairs = [
     }
     // context: rf_naked.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     // en = "<::MSU.Text.colorizeMultWithText(this.m.BraveryMult)> [Resolve|Concept.Bravery]"  // mismo patrón que otro par de este corpus
+    // context: rf_naked.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.BraveryMult)> [Resolve|Concept.Bravery] during battle"  // lo cubre un patrón escrito a mano
     // context: rf_naked.::inherit().getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         mode = "pattern"
@@ -17300,10 +18048,30 @@ local pairs = [
     }
     // FILE: scripts\skills\special\rf_undead_injury_receiver.nut
     // context: rf_undead_injury_receiver.::inherit().onQueryTooltip.entry.text.::Reforged.Mod.Tooltips.parseString().format()
+    // en = "<::MSU.Text.colorizeMultWithText(this.m.ThresholdToReceiveInjuryMult, {Text=[higher, lower]})> [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"  // lo cubre un patrón escrito a mano
+    // context: rf_undead_injury_receiver.::inherit().onQueryTooltip.entry.text.::Reforged.Mod.Tooltips.parseString().format()
     {
         mode = "pattern"
         en = "<v:val_tag> higher [threshold|Concept.InjuryThreshold] to receive [injuries|Concept.InjuryTemporary]"
         es = "[Umbral|Concept.InjuryThreshold] <v> más alto para recibir [lesiones|Concept.InjuryTemporary]"
+    }
+    // FILE: scripts\items\weapons\named\named_rf_estoc.nut
+    // context: named_rf_estoc.::inherit().create.m.Description
+    {
+        en = "A well-forged estoc requires length and strength while remaining light enough to be quick and nimble in the hand. This blade is one of the finest examples you have ever laid eyes on."
+        es = "Un buen estoque necesita longitud y fuerza sin dejar de ser lo bastante ligero para resultar rápido y ágil en la mano. Esta hoja es uno de los mejores ejemplares que has visto nunca."
+    }
+    // FILE: scripts\items\weapons\rf_estoc.nut
+    // context: rf_estoc.::inherit().create.m.Description
+    {
+        en = "A long two-handed thrusting blade perfect for lunging strikes."
+        es = "Una hoja larga a dos manos para dar estocadas, perfecta para los golpes a fondo."
+    }
+    // FILE: scripts\skills\perks\perk_rf_fencer.nut
+    // context: perk_rf_fencer.::inherit().onAfterUpdate.skill.m.Description
+    {
+        en = "A swift lunge towards a target up to 3 tiles away, followed by a precise thrusting attack to catch them unprepared. The faster you are, the more damage you do."
+        es = "Una rápida estocada hacia un objetivo situado a 3 casillas o menos, seguida de un ataque preciso para atraparlo desprevenido. Cuanto más rápido eres, más daño haces."
     }
     // FILE: (a mano) coletillas que Reforged pega a textos del base; Rosetta ve el texto compuesto
     // mod_reforged/hooks/scenarios/world/beast_hunters_scenario.nut: create() suma una línea a la descripción
@@ -17416,22 +18184,22 @@ local pairs = [
     {
         mode = "pattern"
         en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v:val_tag> more damage on a such a hit"
-        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar en la cabeza y causa un <v> más de daño con ese golpe"
+        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar a la cabeza y causa un <v> más de daño con ese golpe"
     }
     {
         mode = "pattern"
         en = "The next melee attack has a chance equal to <p:val_tag> of [Melee Skill|Concept.MeleeSkill] to hit the head and deals <v:val_tag> less damage on a such a hit"
-        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar en la cabeza y causa un <v> menos de daño con ese golpe"
+        es = "El siguiente ataque cuerpo a cuerpo tiene una probabilidad igual al <p> de la [Habilidad cuerpo a cuerpo|Concept.MeleeSkill] de acertar a la cabeza y causa un <v> menos de daño con ese golpe"
     }
     {
         mode = "pattern"
         en = "The next melee attack has a <c:val_tag> chance to hit the head and deals <v:val_tag> more damage on a such a hit"
-        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar en la cabeza y causa un <v> más de daño con ese golpe"
+        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar a la cabeza y causa un <v> más de daño con ese golpe"
     }
     {
         mode = "pattern"
         en = "The next melee attack has a <c:val_tag> chance to hit the head and deals <v:val_tag> less damage on a such a hit"
-        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar en la cabeza y causa un <v> menos de daño con ese golpe"
+        es = "El siguiente ataque cuerpo a cuerpo tiene un <c> de probabilidad de acertar a la cabeza y causa un <v> menos de daño con ese golpe"
     }
     {
         en = "Costs +0 [Action Points|Concept.ActionPoints] and builds +0 [Fatigue|Concept.Fatigue] compared to the movement costs of the starting tile"
@@ -17474,7 +18242,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "<c:val_tag> chance to hit head for <v:val_tag> less damage"
-        es = "<c> de probabilidad de acertar en la cabeza con un <v> menos de daño"
+        es = "<c> de probabilidad de acertar a la cabeza con un <v> menos de daño"
     }
     {
         mode = "pattern"
@@ -17718,6 +18486,94 @@ local pairs = [
         mode = "pattern"
         en = "<desc:str> Once a dreg of society, with your help, <name:str> has grown into a full-fledged mercenary."
         es = "<desc> Antes era la escoria de la sociedad; con tu ayuda, <name> se ha convertido en un mercenario hecho y derecho."
+    }
+    // mod_reforged/hooks/entity/world/location.nut y hooks/states/world_state.nut: la última fila del diálogo de
+    // combate; la primera parte ya llega en castellano (reforged.nut), por eso va sin `:t`
+    {
+        mode = "pattern"
+        en = "<row:str> and <n:int> other enemy type"
+        es = "<row> y <n> tipo de enemigo más"
+    }
+    {
+        mode = "pattern"
+        en = "<row:str> and <n:int> other enemy types"
+        es = "<row> y <n> tipos de enemigo más"
+    }
+    // mod_reforged/hitchance_overlay.nut: el sitio va en `where`, y skillLink da «an attack» si no hay habilidad
+    {
+        mode = "pattern"
+        en = "Predicted chances for <name:str> at his current tile."
+        es = "Probabilidades previstas para <name> en su casilla actual."
+    }
+    {
+        mode = "pattern"
+        en = "Predicted chances for <name:str> at the tile he is about to move to."
+        es = "Probabilidades previstas para <name> en la casilla a la que está a punto de moverse."
+    }
+    {
+        mode = "pattern"
+        en = "<chance:val_tag> to be hit by an attack"
+        es = "<chance> de probabilidad de recibir un golpe con un ataque"
+    }
+    {
+        mode = "pattern"
+        en = "<chance:val_tag> to be hit by an attack (next turn)"
+        es = "<chance> de probabilidad de recibir un golpe con un ataque (siguiente turno)"
+    }
+    // mod_reforged/msu_systems/tooltips.nut: el botón de la vista junta el valor del ajuste y su descripción, y
+    // pinta la opción activa. Los nombres son los de la lista de ajustes de msu_es.js
+    {
+        en = "Overlay: Labels next to opponents."
+        es = "Capa: etiquetas junto a los oponentes."
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Overlay: Labels next to opponents.<c:tag>"
+        es = "<o>Capa: etiquetas junto a los oponentes.<c>"
+    }
+    {
+        en = "Overlay + Tooltip: Labels next to opponents and a list in the tile tooltip during movement preview."
+        es = "Capa + descripción: etiquetas junto a los oponentes y una lista en la descripción emergente de la casilla durante la vista previa de movimiento."
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Overlay + Tooltip: Labels next to opponents and a list in the tile tooltip during movement preview.<c:tag>"
+        es = "<o>Capa + descripción: etiquetas junto a los oponentes y una lista en la descripción emergente de la casilla durante la vista previa de movimiento.<c>"
+    }
+    {
+        en = "Tooltip: A list in the tile tooltip during movement preview."
+        es = "Descripción: una lista en la descripción emergente de la casilla durante la vista previa de movimiento."
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Tooltip: A list in the tile tooltip during movement preview.<c:tag>"
+        es = "<o>Descripción: una lista en la descripción emergente de la casilla durante la vista previa de movimiento.<c>"
+    }
+    {
+        en = "Off: No hit chances are shown."
+        es = "Desactivada: no se muestra ninguna probabilidad de acertar."
+    }
+    {
+        mode = "pattern"
+        en = "<o:tag>Off: No hit chances are shown.<c:tag>"
+        es = "<o>Desactivada: no se muestra ninguna probabilidad de acertar.<c>"
+    }
+    // mod_reforged/hooks/ui/screens/tooltip/tooltip_events.nut: la vista previa de movimiento junta el ataque
+    // propio y el del enemigo, que lleva « (next turn)» si ya ha actuado
+    {
+        mode = "pattern"
+        en = "<own:val_tag> with <skill:str>, <enemy:val_tag> with <attack:str> (next turn)"
+        es = "<own> con <skill>, <enemy> con <attack> (siguiente turno)"
+    }
+    {
+        mode = "pattern"
+        en = "<own:val_tag> with <skill:str>, <enemy:val_tag> with <attack:str>"
+        es = "<own> con <skill>, <enemy> con <attack>"
+    }
+    {
+        mode = "pattern"
+        en = "<enemy:val_tag> with <attack:str> (next turn)"
+        es = "<enemy> con <attack> (siguiente turno)"
     }
 ]
 ::Rosetta.add(rosetta, pairs);

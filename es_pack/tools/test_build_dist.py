@@ -2,6 +2,8 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_dist import classify, get_field, load_blocks
 
@@ -1937,29 +1939,47 @@ def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
-def test_los_valores_de_las_listas_de_ajustes_de_legends_tienen_traduccion():
+@pytest.mark.parametrize("ruta", ["legends/fuente/mod_legends/register/modsettings.nut",
+                                  "reforged/fuente/mod_reforged/msu_systems/mod_settings.nut"])
+def test_los_valores_de_las_listas_de_ajustes_tienen_traduccion(ruta):
     """Los botones de los ajustes de lista enseñan el valor en inglés, y
-    legends_es.js solo lo traduce si todos los valores del ajuste están en su
-    mapa `ajustes`. Cada EnumSetting de modsettings.nut tiene que estar entero."""
+    msu_es.js solo lo traduce si todos los valores del ajuste están en su
+    mapa `ajustes`. Cada EnumSetting del mod tiene que estar entero."""
     import ast
-
-    import pytest
 
     from build_dist import REPO, SRC
 
-    fuente = REPO / "es_pack" / "legends" / "fuente" / "mod_legends" / "register" / "modsettings.nut"
+    fuente = REPO / "es_pack" / ruta
     if not fuente.is_file():
-        pytest.skip("sin la fuente de Legends (lotes.py extraer)")
-    js = (SRC / "ui" / "mods" / "mod_battle_brothers_es" / "legends_es.js").read_text(encoding="utf-8")
+        pytest.skip("sin la fuente del mod (lotes.py extraer)")
+    js = (SRC / "ui" / "mods" / "mod_battle_brothers_es" / "msu_es.js").read_text(encoding="utf-8")
     bloque = re.search(r"var ajustes = \{(.*?)\};", js, re.S).group(1)
     traducidos = {ast.literal_eval(m) for m in re.findall(r"^\s*('(?:[^'\\]|\\.)*'):", bloque, re.M)}
-    faltan = []
+    vistos, faltan = 0, []
     for linea in fuente.read_text(encoding="utf-8").split("\n"):
         if linea.lstrip().startswith("//"):
             continue
         for valores in re.findall(r"EnumSetting\(\"\w+\", \"[^\"]*\", \[([^\]]*)\]", linea):
+            vistos += 1
             faltan += [v for v in re.findall(r"\"([^\"]*)\"", valores) if v not in traducidos]
-    assert not faltan, faltan
+    assert vistos
+    assert not faltan, sorted(set(faltan))
+
+
+def test_el_espejo_del_evento_de_la_bruja_se_escribe_como_en_reforged():
+    """reforged.nut copia los dos párrafos que Reforged suma al evento de la
+    bruja. Si Reforged los cambia, el par de la suma deja de registrarse."""
+    from build_dist import REPO, SRC
+
+    ruta = "reforged/fuente/mod_reforged/hooks/events/events/dlc2/location/witchhut_destroyed_event.nut"
+    fuente = REPO / "es_pack" / ruta
+    if not fuente.is_file():
+        pytest.skip("sin la fuente de Reforged (lotes.py extraer)")
+    codigo = (SRC / "mod_battle_brothers_es" / "reforged.nut").read_text(encoding="utf-8")
+    trozos = re.findall(r'^R\.Espejo\w+ <- ("(?:[^"\\]|\\.)*");', codigo, re.M)
+    assert len(trozos) == 2
+    for t in trozos:
+        assert t in fuente.read_text(encoding="utf-8"), t
 
 
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
@@ -2042,8 +2062,12 @@ def test_sonda_de_los_enganches_de_reforged(tmp_path):
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs += [p] if c["id"] == "vanilla" else [claves, p]
     packs.insert(1, IDS)
+    preload = (REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    orden = tmp_path / "orden.nut"
+    orden.write_bytes(re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+                      .group(0).encode("utf-8"))
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), NT_DIR=str(nt), UPD_DIR=str(upd),
-               SONDA_PACKS=";".join(str(p) for p in packs))
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(orden))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_reforged.nut")],
                        capture_output=True, env=env)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")

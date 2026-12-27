@@ -252,4 +252,98 @@
 		envuelve(ModernHooksConnection.prototype, 'forceQuit', function () { retocaMH(this); });
 		try { retocaMH(pantallaRegistrada('ModernHooksConnection')); } catch (e) {}
 	}
+
+	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
+	// valor tal cual, que es inglés y es también lo que Legends compara (por
+	// ejemplo "Enabled"). Solo se cambia lo que se pinta, nunca el valor, y
+	// solo si todos los valores del ajuste tienen traducción: así no se mezclan
+	// idiomas dentro de un mismo botón.
+	var ajustes = {
+		'Disabled': 'Desactivado',
+		'Enabled': 'Activado',
+		'Enabled (Cosmetic)': 'Activado (estético)',
+		'Disabled (Cosmetic)': 'Desactivado (estético)',
+		'Random': 'Aleatorio',
+		'Male': 'Hombre',
+		'Female': 'Mujer',
+		'Perks': 'Ventajas',
+		'Professions': 'Profesiones',
+		'Traits': 'Rasgos',
+		'Left': 'Izquierda',
+		'Middle': 'Centro',
+		'Right': 'Derecha',
+		'Below': 'Debajo',
+		'All Ingredients Available': 'Todos los ingredientes disponibles',
+		'One Ingredient Available': 'Un ingrediente disponible',
+		'Always': 'Siempre',
+		'Default': 'Por defecto',
+		'Limited': 'Limitado',
+		// Reforged. Los nombres son los que usan las descripciones de esos
+		// ajustes en su corpus.
+		'Vanilla': 'Original',
+		'Negotiation': 'Negociación',
+		'Overview': 'Descripción general',
+		'Only New Recruits': 'Solo reclutas nuevos',
+		'Never': 'Nunca',
+		'On Keypress': 'Al pulsar la tecla',
+		'All': 'Todos',
+		'AI Only': 'Solo la IA',
+		'Player Only': 'Solo el jugador',
+		'None': 'Ninguno',
+		'Overlay': 'Capa',
+		'Overlay + Tooltip': 'Capa + descripción',
+		'Tooltip': 'Descripción',
+		'Off': 'Desactivada',
+		'Follow Display Settings': 'Según los ajustes de vista',
+		'Primary Attack': 'Ataque principal',
+		'Best Hit Chance': 'Mayor probabilidad',
+		'Hoverable': 'Interactivas',
+		'Click-through': 'No interactivas',
+		'Compact': 'Compacto',
+		'Skill Icons': 'Iconos de habilidad',
+		'Parchment': 'Pergamino',
+		'Beside': 'Al lado',
+		'Above': 'Encima',
+		// Sellswords: compañías hostiles y la ventaja de su origen. Su código
+		// compara el valor inglés (mod_sellswords.nut, sellswords_scenario.nut).
+		'Enabled until destroyed': 'Activado hasta su destrucción',
+		'Back to Basics': 'Volver a lo básico',
+		'Backstabber': 'Oportunista',
+		'Berserker': 'Berserker',
+		'Dodge': 'Esquivar',
+		'Escape Artist': 'Escapista',
+		'Footwork': 'Juego de pies',
+		'Fortified Mind': 'Mentalidad fuerte',
+		'Mind Over Body': 'Mente sobre cuerpo',
+		'Nine Lives': 'Nueve vidas',
+		'Pathfinder': 'Rastreador',
+		'Quick Hands': 'Manos ágiles',
+		'Rotation': 'Rotación',
+		'Steel Brow': 'Cabeza dura',
+		'Student': 'Estudiante',
+		'Thrives in Chaos': 'Prosperar en el caos',
+		'Underdog': 'Desvalido'
+	};
+
+	var traduceBoton = function (_ajuste)
+	{
+		var valores = _ajuste.data.array;
+		if (!valores.every(function (_v) { return Object.prototype.hasOwnProperty.call(ajustes, _v); })) return;
+		_ajuste.button.changeButtonText(ajustes[_ajuste.data.value]);
+	};
+
+	if (typeof EnumSetting !== 'undefined')
+	{
+		envuelve(EnumSetting.prototype, 'cycle', function () { traduceBoton(this); });
+		envuelve(EnumSetting.prototype, 'updateValue', function () { traduceBoton(this); });
+
+		if (typeof ModSettingsScreen !== 'undefined')
+			envuelve(ModSettingsScreen.prototype, 'switchToPage', function ()
+			{
+				this.mActiveSettings.forEach(function (_ajuste)
+				{
+					if (_ajuste instanceof EnumSetting) traduceBoton(_ajuste);
+				});
+			});
+	}
 })();

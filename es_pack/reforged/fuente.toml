@@ -1,8 +1,8 @@
-# Reforged de Battle-Modders, última versión estable (release «Latest» del 28/08/2026).
+# Reforged de Battle-Modders, última versión estable (release «Latest» del 26/12/2026).
 # El repo no trae fichero de licencia y GitHub no le detecta ninguna (consultado el 28/10/2026).
 repo = "https://github.com/Battle-Modders/mod-reforged.git"
-etiqueta = "0.9.3"
-commit = "af24b82b6f731e0fab83f8f901b2c59867d0a38d"
+etiqueta = "0.10.0"
+commit = "e3f461472f45663b2d03e937e3ff2f429ea49cad"
 # Solo los .nut: la interfaz (ui/) va aparte, como en Legends.
 rutas = ["scripts", "mod_reforged", "mod_reforged_AfterHooks"]
 mod_id = "mod_reforged"

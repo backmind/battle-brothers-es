@@ -1,6 +1,6 @@
 # Modular Vanilla, dependencia de Reforged con texto propio. Sin licencia declarada (28/10/2026).
 repo = "https://github.com/Battle-Modders/mod_modular_vanilla.git"
-etiqueta = "0.9.1"
-commit = "fcd587f212e2569a52eeba5d0ccc147a79630723"
+etiqueta = "0.9.4"
+commit = "32de2142bb8063227e15649d45e0146d51412222"
 rutas = ["scripts", "mod_modular_vanilla"]
 mod_id = "mod_modular_vanilla"

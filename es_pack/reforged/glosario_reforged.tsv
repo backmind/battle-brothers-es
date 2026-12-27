@@ -41,6 +41,7 @@ Return Stolen Item	Recuperar el objeto robado	contrato	mod_reforged\hooks\contra
 Barrowkin	Barrowkin	entidad	mod_reforged	propietario, 29/10: el pueblo y sus criaturas se quedan Barrowkin
 Guard's Repel	Repeler del guardia	entidad	scripts\entity\tactical\humans\rf_heralds_bodyguard.nut	
 Thane	thane	entidad	mod_reforged	propietario, 29/10: no «jarl»
+Ancient Dead	Muertos ancestrales	general	mod_reforged\config\config.nut	
 Angler	Pescador	general	mod_reforged\hooks\config\strings.nut	
 Battle Fervor	Fervor de batalla	general	mod_reforged\hooks\config\strings.nut	
 Bear Down	Presión implacable	general	mod_reforged\hooks\config\strings.nut	
@@ -142,6 +143,7 @@ Ancestral Summons	Llamada ancestral	habilidad	scripts\skills\actives\rf_ancestra
 Arrow to the Knee	Flechazo en la rodilla	habilidad	scripts\skills\actives\rf_arrow_to_the_knee_skill.nut	
 Barrow Chant	Canto del túmulo	habilidad	scripts\skills\effects\rf_barrow_chant_effect.nut	
 Bearded Blade	Hoja barbada	habilidad	scripts\skills\actives\rf_bearded_blade_skill.nut	
+Beckon	Atraer	habilidad	scripts\skills\actives\rf_beckon_skill.nut	
 Centurion Command	Orden del centurión	habilidad	scripts\skills\effects\rf_centurion_command_effect.nut	
 Cleaving Split	Dividir con cuchilla	habilidad	scripts\skills\actives\rf_cleaving_split_skill.nut	base: Split = Dividir
 Cleaving Swing	Corte amplio con cuchilla	habilidad	scripts\skills\actives\rf_cleaving_swing_skill.nut	base: Swing = Corte amplio
@@ -183,6 +185,7 @@ Move Under Cover	Avanzar a cubierto	habilidad	scripts\skills\actives\rf_move_und
 Naked	Desnudo	habilidad	scripts\skills\special\rf_naked.nut	
 Net Pull	Tirar de la red	habilidad	scripts\skills\actives\rf_net_pull_skill.nut	
 Numbness	Entumecimiento	habilidad	scripts\skills\effects\rf_numbness_effect.nut	
+Perforate Thrust	Punzada perforante	habilidad	scripts\skills\actives\rf_perforate_sword_thrust_skill.nut	
 Push Through	Abrirse paso	habilidad	scripts\skills\actives\rf_swordmaster_push_through_skill.nut	
 Rattled	Zarandeado	habilidad	scripts\skills\effects\rf_rattled_effect.nut	DUDA 5
 Restless	Inquieto	habilidad	scripts\skills\effects\rf_draugr_restless_effect.nut	
@@ -268,6 +271,7 @@ Heraldic Cape	Capa heráldica	objeto	scripts\items\armor_upgrades\rf_heraldic_ca
 Hollenhund Bones	Huesos de hollenhund	objeto	scripts\items\loot\rf_hollenhund_bones_item.nut	
 Hounskull Bascinet with Mail	Bascinete de hocico de perro con malla	objeto	scripts\items\helmets\rf_hounskull_bascinet_with_mail.nut	contiene: Bascinet with Mail; Legends: hounskull = hocico de perro
 Kastenbrust Plate Harness	Arnés con placas Kastenbrust	objeto	scripts\items\armor\rf_kastenbrust_plate_harness.nut	contiene: Plate Harness
+Magic Mirror	Espejo mágico	objeto	scripts\items\consumable\rf_magic_mirror.nut	
 Necrosavant Lord Chestpiece	Peto del señor necrosavante	objeto	scripts\items\armor\rf_vampire_lord_armor.nut	contiene: Necrosavant; Legends: Necrosavant Lord = Señor necrosavante
 Necrosavant Lord Crown	Corona del señor necrosavante	objeto	scripts\items\helmets\rf_vampire_lord_helmet.nut	contiene: Necrosavant
 Open Faced Sallet Helmet	Yelmo celada de cara abierta	objeto	mod_reforged\hooks\items\helmets\sallet_helmet.nut	contiene: Sallet Helmet; base: Sallet Helmet = Yelmo celada
@@ -310,3 +314,10 @@ Vigorous	Vigoroso	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_vigorous.nut
 Wildling	Salvaje	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_wildling.nut	DUDA 4
 Old Swordmaster	Viejo maestro espadachín	trasfondo	scripts\skills\backgrounds\rf_old_swordmaster_background.nut	base: Swordmaster = Maestro espadachín
 Renowned Swordmaster	Maestro espadachín renombrado	trasfondo	scripts\skills\backgrounds\rf_renowned_swordmaster_background.nut	
+Beckoned	Atraído	habilidad	mod_reforged\hooks\factions\faction_manager.nut	0.10.0; como Charmed = Encantado
+Hit Chance Display	Vista de probabilidades de acertar	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Hit Chance Overlay	Capa de probabilidades de acertar	general	mod_reforged\hitchance_overlay.nut	0.10.0; overlay = capa
+Shown Hit Chances	Probabilidades de acertar mostradas	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Attacks on Movement	Ataques al moverse	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Scouted	Exploración completada	general	mod_reforged\hooks\entity\world\location.nut	0.10.0
+Compare Item Tooltips	Comparar descripciones de objeto	general	mod_reforged\msu_systems\mod_settings.nut	0.10.0
