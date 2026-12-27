@@ -66806,6 +66806,41 @@ local pairs = [
         en = "<description:str>\n(<chance:str> Total hit chance)"
         es = "<description:t>\n(<chance> a la probabilidad total de acertar)"
     }
+    // context: skill.o.getHitFactors.ret.push().text
+    {
+        // text = (perk.m.Stacks * 10) + "% " + perk.m.Name
+        mode = "pattern"
+        en = "<pct:int>% Fast Adaptation"
+        es = "<pct>% Adaptación rápida"
+    }
+    // context: skill.o.getHitFactors.ret.push().text
+    {
+        // text = (perk.m.Stacks * 10) + "% " + perk.m.Name
+        mode = "pattern"
+        en = "<pct:int>% Underdog"
+        es = "<pct>% Desvalido"
+    }
+    // context: skill.o.modGetHitFactors.modifier["Target on bad terrain"].row.text
+    {
+        // row.text = description + " (" + terrainFactor + ")";
+        mode = "pattern"
+        en = "Target on bad terrain (<factor:str>)"
+        es = "Objetivo en mal terreno (<factor:t>)"
+    }
+    // context: skill.o.modGetHitFactors.modifier["On bad terrain"].row.text
+    {
+        // row.text = description + " (" + terrainFactor + ")";
+        mode = "pattern"
+        en = "On bad terrain (<factor:str>)"
+        es = "En mal terreno (<factor:t>)"
+    }
+    // context: skill.o.modGetHitFactors.modifier.Nighttime.row.text
+    {
+        // row.text = description + "\n(" + r.text + ")";
+        mode = "pattern"
+        en = "Nighttime\n(<efecto:str>)"
+        es = "De noche\n(<efecto:t>)"
+    }
     // context: skill.o.modGetHitFactors
     // en = "<modifier[>Resistance against ranged weapons<]>"  // clave de la tabla modifier[...] con la que el código localiza la fila del tooltip; no se muestra
     // context: skill.o.modGetHitFactors.modifier["Resistance against ranged weapons"].row.text

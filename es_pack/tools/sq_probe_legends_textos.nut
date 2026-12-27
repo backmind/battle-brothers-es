@@ -730,6 +730,18 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     comprueba("requisitos de una profesión", tr("Locked until " + P.Branches.getNames([2, 0, 1], " or ") + " is learned"),
               "Bloqueado hasta aprender Caza, Preparación de comidas o Preparación de alcohol");
 
+    // Factores de acierto que modGetHitFactors (hooks/skills/skill.nut) compone
+    // con el efecto de la noche o del pantano (night_effect, swamp_effect).
+    local resta = @(_n, _que) "[color=%negative%]-" + _n + "%[/color] " + _que;
+    foreach (que in ["Fast Adaptation", "Underdog"]) comprueba("acierto: " + que, tr("30% " + que), "30% " + ::Rosetta._(que));
+    comprueba("acierto: de noche", tr("Nighttime\n(" + resta(30, "Ranged Skill") + ")"), "De noche\n(" + tr(resta(30, "Ranged Skill")) + ")");
+    foreach (que in ["Melee Skill", "Melee Defense", "Ranged Defense"]) {
+        comprueba("acierto: " + que + " tiene par", tr(resta(25, que)) != resta(25, que), true);
+        comprueba("acierto: en mal terreno, " + que, tr("On bad terrain (" + resta(25, que) + ")"), "En mal terreno (" + tr(resta(25, que)) + ")");
+        comprueba("acierto: objetivo en mal terreno, " + que, tr("Target on bad terrain (" + resta(25, que) + ")"),
+                  "Objetivo en mal terreno (" + tr(resta(25, que)) + ")");
+    }
+
     // Las ventajas de un libro son un nombre suelto en color.
     comprueba("libro: ventaja en color", ::Legends.tooltip("[color=%perk%]Dodge[/color]"), "[color=" + PERK + "]Esquivar[/color]");
     comprueba("nombre en color sin par", ::Legends.tooltip("[color=%perk%]Xyzzy[/color]"), "[color=" + PERK + "]Xyzzy[/color]");
