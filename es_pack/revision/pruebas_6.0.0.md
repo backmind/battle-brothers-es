@@ -1,0 +1,82 @@
+# Pruebas en el juego de la 6.0.0
+
+Para el propietario. Las sondas ya comprueban los textos contra el código de cada mod; aquí va solo lo que hay que ver en el juego. Las combinaciones salen de lo que declara el código de cada mod (`require`, `conflictWith` y la lista de Legends), mirado el 27/12/2026.
+
+## Qué se puede juntar
+
+| | Legends 20 | Stronghold | Sellswords 9 | Fantasy Brothers 7.2b | Reforged 0.10.0 |
+|---|---|---|---|---|---|
+| **Sin nada más** | sí | sí | no, exige Legends | sí | sí, con sus dependencias |
+| **Con Legends 20** | | sí | sí, desde la 20.0.9 | sí, con su añadido para Legends, que avisa al arrancar | no |
+| **Con Stronghold** | sí | | sin conflicto declarado | sin conflicto declarado | sí, Reforged cuenta con él |
+| **Con Sellswords 9** | sí | sin conflicto declarado | | no | no |
+| **Con Reforged 0.10.0** | no | sí | no | sí, con su añadido para Reforged | |
+
+Reforged 0.10.0 pide Modern Hooks 0.4.10, MSU 1.9.0, Modular Vanilla 0.9.4, Nested Tooltips 0.5.7, Dynamic Perks 0.5.0, Dynamic Spawns 0.6.0, Item Tables 0.1.3, Stack Based Skills 0.5.1, UPD, sus assets 0.1.5 y los cinco DLC grandes. Sellswords pide además Modern Hooks 0.5.4.
+
+## En todas las partidas
+
+- [ ] Arranca sin ventana de error, y `log.html` no trae errores de `mod_battle_brothers_es`.
+- [ ] Con el zip de depuración puesto, buscar `es-depuracion` en el log al terminar: es lo que se ha visto en inglés.
+- [ ] Ajustes de mods: los botones de lista salen en castellano, el valor cambia al pulsarlos y se conserva al guardar y volver a entrar.
+- [ ] Guardar, salir y cargar la partida.
+
+## 1. Legends 20 + Stronghold
+
+Stronghold solo se ha probado con Legends 19.
+
+- [ ] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
+- [ ] El almacén. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
+- [ ] Aceptar la defensa de la base y ver una patrulla o una caravana en el mapa («Guardias del Fuerte de…»).
+
+## 2. Legends 20 + Sellswords 9
+
+- [ ] Campaña nueva: las descripciones de los orígenes, sobre todo el nómada (lleva dos frases de Sellswords) y «La Hoja».
+- [ ] La Hoja: el primer evento con su alumno y la elección de ventaja.
+- [ ] Ficha de personaje: ventajas de Sellswords con cifras de color, y una de Legends que Sellswords cambia (Ligero, con maza).
+- [ ] Un combate con arma de fuego: recarga, Apuntar y los mensajes del registro («Obtienes…», el nombre de la ventaja traducido dentro de la frase).
+- [ ] Contratos: rebeliones, infección y búsqueda de tesoros. En este último, el objetivo tiene que decir «de tipo arma», «escudo», «armadura» o «casco», nunca «weapon».
+- [ ] El evento del alce destruido, si se llega: el párrafo del final en castellano.
+
+## 3. Legends 20 + Fantasy Brothers 7.2b
+
+Con el principal, el añadido para Legends y la guía de habilidades (skillbooklist). Al arrancar, Legends avisa de que no son del todo compatibles: el aviso tiene que salir en castellano.
+
+- [ ] Abrir la guía de habilidades: títulos, filtros y descripciones.
+- [ ] Una criatura de Fantasy Brothers en combate y sus tooltips.
+- [ ] Terminar la campaña o retirarse: la puntuación y la última línea de la pantalla final.
+
+## 4. Fantasy Brothers 7.2b sin Legends
+
+Aquí 20 reglas del corpus no funcionaban y ahora sí.
+
+- [ ] Tooltips con cifras de color a mitad de frase (daño, bloqueo, duración).
+- [ ] La guía de habilidades, igual que con Legends.
+
+## 5. Reforged 0.10.0 y sus dependencias
+
+- [ ] Vista de probabilidades de acertar: mover el cursor en combate con la etiqueta encima de los enemigos, probar los tres estilos y pasar el ratón por la etiqueta.
+- [ ] Ajustes de esa vista: los botones y la descripción usan las mismas palabras.
+- [ ] Una localización enemiga sin explorar: la línea de la guarnición, en singular y en plural.
+- [ ] Mercado: comparar un objeto con el equipado (tecla de comparar).
+- [ ] Descripciones anidadas: que se fijen y dejen entrar con el ratón.
+- [ ] La cabaña de la bruja: el párrafo del espejo, en las dos salidas (irse y matarla).
+- [ ] Pantalla de contratos: origen, distancia y quién lo ofrece.
+
+## 6. Reforged + Stronghold
+
+- [ ] Abrir un contrato de Stronghold: la línea de origen y distancia que añade Reforged.
+
+## 7. Reforged + Fantasy Brothers 7.2b
+
+Con el añadido para Reforged, que es de la 7.1: no hay prueba de que vaya con la 0.10.0. Si falla al arrancar, repetirlo sin el pack.
+
+- [ ] Ficha de un personaje con un libro de habilidades: la ventaja en el árbol de Reforged y su tooltip.
+
+## 8. Stronghold sin Legends
+
+- [ ] Los puntos de la partida 1, con el almacén, que aquí tiene que funcionar.
+
+## Si solo hay tiempo para tres
+
+La 2, la 5 y la 3, por ese orden: es lo que más texto nuevo lleva y lo que nunca se ha visto en el juego.

@@ -4,7 +4,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
-**Stronghold, en castellano.** El mod de TaroEld para fundar y gestionar una base propia viene traducido en el mismo pack y se carga solo si Stronghold está instalado, igual que Legends. Funciona con Legends o sin él.
+**Cuatro mods más, en castellano.** Stronghold, Sellswords, Fantasy Brothers y Reforged vienen traducidos en el mismo pack, y cada uno se carga solo si está instalado, igual que Legends. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él.
 
 ### Stronghold
 
@@ -12,6 +12,24 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - **Los contratos y eventos propios del mod**: la defensa de la base, la receta del agua de la vida, el rescate de los mercenarios y el instructor legendario de los Campos de Guerra, además del evento que explica qué hace falta para fundar la base.
 - **La base crece por niveles**: Puesto avanzado, Fuerte, Castillo y Bastión. Su nombre sigue el orden castellano, «Fuerte de los Halcones Negros», y lo mismo los grupos que salen de ella: guardias, patrullas, caravanas y portadores de regalos.
 - **Sus ajustes en la pantalla de mods**, con los nombres acortados para que quepan en su columna. La pestaña conserva el nombre del mod, Stronghold.
+
+### Sellswords
+
+- **Sellswords Updated 9.1.5, para Legends 20**: las ventajas rehechas, las armas y los objetos legendarios, las compañías rivales, los contratos y los eventos.
+- **El origen La Hoja, entero**, con sus alumnos y las ventajas que se eligen. Los maestros pueden ser hombre o mujer, y los textos concuerdan.
+- **Los mensajes que el mod monta por piezas** salen enteros en castellano, también con el nombre de una ventaja o de un objeto dentro.
+
+### Fantasy Brothers
+
+- **Fantasy Brothers 7.2b**, con sus añadidos para Legends y para Reforged: el pueblo de fantasía, las razas jugables, los enemigos, los libros de habilidades y los objetos.
+- **La guía de habilidades**, que es un mod aparte con su propia ventana, también en castellano.
+- **El final de campaña** con la puntuación y la frase que lo cierra.
+
+### Reforged
+
+- **Reforged 0.10.0 y los mods que necesita**: Modular Vanilla, Nested Tooltips, Dynamic Perks, Stack Based Skills y Unified Perk Descriptions.
+- **La vista de probabilidades de acertar**, con sus etiquetas sobre los enemigos, y **la exploración de guarniciones**: «Varios bandidos desconocidos», «Una bestia desconocida».
+- **Los botones de los ajustes de lista** salen en castellano también sin Legends.
 
 ## [5.2.0] - 2026-12-27
 
