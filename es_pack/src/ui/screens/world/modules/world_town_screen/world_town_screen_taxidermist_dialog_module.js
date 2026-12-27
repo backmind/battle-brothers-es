@@ -172,7 +172,7 @@ WorldTownScreenTaxidermistDialogModule.prototype.createDIV = function (_parentDi
     costsHeader.append(costsHeaderLabel);
     var costsInitial = $('<div class="row is-initial-costs"/>');
     detailsRow.append(costsInitial);
-    var costsLabel = $('<div class="costs-label title-font-normal font-bold font-bottom-shadow font-color-title">Contratar</div>');
+    var costsLabel = $('<div class="costs-label title-font-normal font-bold font-bottom-shadow font-color-title">Total</div>');
     costsInitial.append(costsLabel);
     var costsContainer = $('<div class="l-costs-container"/>');
     costsInitial.append(costsContainer);

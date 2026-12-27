@@ -7,7 +7,7 @@
 [![Battle Brothers y sus expansiones: 100 %](https://img.shields.io/badge/juego%20base%20%2B%20DLC-100%20%25-2e7d32)](#qué-se-traduce)
 [![Descargas](https://img.shields.io/github/downloads/backmind/battle-brothers-es/total?label=descargas&color=555)](https://github.com/backmind/battle-brothers-es/releases)
 
-[![Verificada en Legends 19.4.22](https://img.shields.io/badge/verificada%20en-Legends%2019.4.22-2e7d32)](#qué-se-traduce)
+[![Verificada en Legends 20.0.10](https://img.shields.io/badge/verificada%20en-Legends%2020.0.10-2e7d32)](#qué-se-traduce)
 [![Última versión de Legends](https://img.shields.io/github/v/release/Battle-Brothers-Legends/Legends-public?label=%C3%BAltima%20de%20Legends&color=1565c0)](https://github.com/Battle-Brothers-Legends/Legends-public/releases/latest)
 [![Legends: 99 %](https://img.shields.io/badge/Legends-99%20%25-2e7d32)](#qué-se-traduce)
 <!-- INSIGNIAS:FIN -->
@@ -19,7 +19,7 @@
 
 Traducción al español de Battle Brothers, de todas sus expansiones y de [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), el mod más grande del juego: eventos, contratos, combate, interfaz y tooltips, en español neutro para todo el ámbito hispanohablante. No toca ningún archivo del juego, así que un parche no la rompe.
 
-**Novedad en la 5.0.0: Legends, traducido.** Unas 15.800 frases y más de 380.000 palabras del original, dentro del mismo pack, que además pasa a ser un solo archivo.
+**Novedad en la 5.2.0: Legends 20, traducido.** Unas 3900 frases nuevas o cambiadas de *Profesiones y Protectores*, con lo que la traducción de Legends llega a unas 19.400 frases. Y si ves algo en inglés, puedes [traducirlo tú en cinco minutos](CONTRIBUTING.md#traduce-una-frase-en-cinco-minutos).
 
 ![Negociación de un contrato, en español](es_pack/media/contrato.png)
 
@@ -37,7 +37,7 @@ Este pack toma aquel texto, lo revisa entero, establece una línea editorial hom
 | Qué | Estado | Verificada en | Frases cubiertas |
 |---|---|---|---|
 | Battle Brothers y sus expansiones | Disponible | Battle Brothers 1.5.2.3 | 100 % |
-| Legends | Disponible | Legends 19.4.22 | 99 % |
+| Legends | Disponible | Legends 20.0.10 | 99 % |
 <!-- OBJETIVOS:FIN -->
 
 Las traducciones de mods se van sumando a esta tabla, cada una con su cobertura. La primera es la de [Legends](https://github.com/Battle-Brothers-Legends/Legends-public), desde la 5.0.0: va dentro del mismo pack y solo se carga si Legends está instalado. El pack traduce además la pantalla de ajustes de [MSU](https://github.com/MSUTeam/MSU) y los ajustes de Jimmy's Tooltips (que viene con Legends) y de [Swifter](https://www.nexusmods.com/battlebrothers/mods/542). Lo que viene después está en la [hoja de ruta](ROADMAP.md). La cobertura se mide contra el juego instalado con `measure_coverage.py`: cuenta las frases que el jugador puede leer y descarta las claves internas y las trazas de depuración. Los restos que el extractor toma por texto sin serlo (condiciones de código, trozos de frases que en partida llegan enteras, etcétera) están revisados uno a uno y listados en la propia herramienta.
@@ -56,7 +56,7 @@ Copia estos seis archivos `.zip` en la carpeta `data` del juego, tal cual, sin d
 | 4 | stdlib, 2.5 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/676) |
 | 5 | Rosetta, 0.5.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/802) |
 | 6 | `mod_battle_brothers_es_<versión>.zip`, la traducción, con los menús y pantallas que el juego dibuja en JavaScript | [Nexus](https://www.nexusmods.com/battlebrothers/mods/640?tab=files) o [Releases](https://github.com/backmind/battle-brothers-es/releases/latest) |
-| 7 | Opcional: Legends, 19.4.22, con sus dos zips (el mod y sus recursos) | [GitHub](https://github.com/Battle-Brothers-Legends/Legends-public/releases) |
+| 7 | Opcional: Legends, 20.0.10, con sus dos zips (el mod y sus recursos, que siguen siendo los de la 20.0.9) | [GitHub](https://github.com/Battle-Brothers-Legends/Legends-public/releases) |
 
 Para jugar con Legends, instálalo según sus instrucciones. Su traducción ya va en el zip del pack y se activa sola cuando Legends está en `data`; sin él, el pack traduce el juego base como siempre.
 
@@ -74,28 +74,28 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 **¿Necesito las expansiones?** No. El pack las traduce todas, pero no las pide: si te falta una, sus textos simplemente no aparecen.
 
-**¿Puedo jugar con Legends?** Sí, desde la 5.0.0, verificada en Legends 19.4.22. Instala Legends según sus instrucciones; su traducción va en el zip del pack y se activa sola. Legends, eso sí, cuenta con todas las expansiones del juego y avisa al arrancar si falta alguna: es requisito suyo, no del pack.
+**¿Puedo jugar con Legends?** Sí, desde la 5.0.0, verificada en Legends 20.0.10. Instala Legends según sus instrucciones; su traducción va en el zip del pack y se activa sola. Legends, eso sí, cuenta con todas las expansiones del juego y avisa al arrancar si falta alguna: es requisito suyo, no del pack.
 
 **¿Y con otros mods?** Rosetta traduce los textos por coincidencia exacta, así que lo que un mod reutilice del juego base sale en español y lo que añada de su cosecha se queda en inglés. Las traducciones de mods que entran en el pack aparecen en [Qué se traduce](#qué-se-traduce); Legends está traducido desde la 5.0.0. Con otros mods grandes, como Reforged, no se ha probado a fondo; si encuentras algo raro, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new/choose).
 
 **¿Por qué seis archivos?** Cinco son el andamiaje que comparten muchos mods del juego, y probablemente ya tengas alguno. El sexto es el pack, con el texto y las pantallas que el juego dibuja en JavaScript. Hasta la 4.0.1 estas iban en un segundo archivo; si vienes de ahí, bórralo al actualizar.
 
-**Ha salido una versión del juego y el pack dice otra. ¿Funciona?** Con total probabilidad: lo que la actualización cambie saldrá en inglés y el resto en español. Los badges de arriba comparan la versión verificada con la última publicada, y en cuanto se verifica la nueva se actualizan.
+**Ha salido una versión del juego o de Legends y el pack dice otra. ¿Funciona?** Con total probabilidad: lo que la actualización cambie saldrá en inglés y el resto en español. Los badges de arriba comparan la versión verificada con la última publicada, y en cuanto se verifica la nueva se actualizan. Lo que salga en inglés puedes traducirlo tú en cinco minutos: mira [Colaborar](#colaborar).
 
 ## El corpus en cifras
 
-Las cifras del juego base y sus expansiones salen del corpus de este repositorio, y la CI comprueba en cada cambio que siguen al día. La traducción de Legends suma otros 15.783 pares, con unas 384.000 palabras del original (408.000 en castellano), frente a las 558.000 del juego base. Entre los dos suman cerca de un millón.
+Las cifras del juego base y sus expansiones salen del corpus de este repositorio, y la CI comprueba en cada cambio que siguen al día. La traducción de Legends 20 suma otros 19.423 pares, con unas 513.000 palabras del original (544.000 en castellano), frente a las 558.000 del juego base. Entre los dos pasan del millón.
 
 <!-- METRICAS:INICIO (autogenerado por es_pack/tools/update_readme_metrics.py; no editar a mano) -->
 | | |
 |---|---|
-| Pares distribuidos | 16.171 |
-| De ellos, patrones con variables | 1.321 |
+| Pares distribuidos | 16.233 |
+| De ellos, patrones con variables | 1.332 |
 | De ellos, nacidos fuera de la extracción (composición, MSU, QA) | 969 |
 | Pares por id (homógrafos) | 28 |
 | En cuarentena de patrones | 0 |
 | Sin traducir | 0 |
-| Claves internas adjudicadas | 765 |
+| Claves internas adjudicadas | 768 |
 | Módulos de interfaz traducidos | 39 |
 <!-- METRICAS:FIN -->
 
@@ -110,7 +110,9 @@ El detalle está en [KNOWN_ISSUES.md](es_pack/corpus/KNOWN_ISSUES.md).
 
 ## Colaborar
 
-Si ves un texto en inglés, una errata o una traducción mejorable, [abre una incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose) con una captura. No hace falta saber programar ni traer la corrección hecha. Para corregirlo tú, la guía está en [CONTRIBUTING.md](CONTRIBUTING.md), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
+**No esperes al pack.** Cuando sale una versión nueva de Legends o del juego, el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado. Que eso pase al castellano depende de quien juega: si ves una frase en inglés y sabes traducirla, [mándala](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml) y saldrá en la próxima versión. Lleva cinco minutos y solo pide una cuenta de GitHub.
+
+Si ves una errata o una traducción mejorable, [abre una incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose) con una captura. No hace falta saber programar ni traer la corrección hecha. Para traducir un lote entero de frases nuevas desde la web, o para corregir tú el corpus, la guía está en [CONTRIBUTING.md](CONTRIBUTING.md), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
 
 ## Créditos
 

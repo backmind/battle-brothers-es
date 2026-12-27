@@ -1,0 +1,37 @@
+name: Traduce una frase
+description: Has visto un texto en inglés y sabes cómo traducirlo. Sin GitHub por medio ni ficheros que tocar.
+labels: ["aporte"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por echar una mano. Con esto basta: alguien lo copia a la traducción y sale en la próxima versión del pack.
+  - type: textarea
+    id: ingles
+    attributes:
+      label: El texto en inglés
+      description: Tal como se lee en el juego. Si tiene partes que cambian (un nombre, una cifra), escríbelas como salgan; ya se encarga alguien de convertirlas.
+    validations:
+      required: true
+  - type: textarea
+    id: traduccion
+    attributes:
+      label: Tu traducción
+      description: Tutea al jugador y usa los nombres que ya usa el pack para las cosas del juego. Si dudas entre dos opciones, pon las dos.
+    validations:
+      required: true
+  - type: textarea
+    id: donde
+    attributes:
+      label: Dónde sale
+      description: La pantalla, el evento, el contrato o la situación en que apareció.
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura
+      description: Opcional, pero ayuda a ver el contexto. Arrastra aquí la imagen.
+  - type: input
+    id: version
+    attributes:
+      label: Versión del juego, del pack y de los mods
+      placeholder: "juego 1.5.2.3, pack 5.2.0, Legends 20.0.10"

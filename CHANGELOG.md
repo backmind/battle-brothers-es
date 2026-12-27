@@ -2,7 +2,55 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El pack numera sus versiones con [versionado semántico](https://semver.org/lang/es/), independiente de la versión del juego.
 
-## [Sin publicar]
+## [5.2.0] - 2026-12-27
+
+**Legends 20, en castellano.** La versión 20 de Legends, *Profesiones y Protectores*, se juega ya en castellano: unas 3900 frases nuevas o cambiadas, con sus profesiones y unos 240 términos nuevos. Si te sale algo en inglés y sabes cómo decirlo, ahora puedes mandarlo con una incidencia en cinco minutos, sin instalar nada, y saldrá en la próxima versión. Además, todo el texto, el del juego base y el de Legends, se ha repasado contra el inglés.
+
+### Legends 20
+
+- **Todo lo nuevo, traducido.** La traducción de Legends llega a unas 19.400 frases y cubre el 99 % de las que trae la 20.0.10. Las de Legends 19 que la versión 20 ha quitado siguen en el pack.
+- **Sus términos nuevos, con nombre castellano** y fijados en el glosario, para que cada uno se diga igual en todas partes: la Profesión, el Alguacil, Profesiones y Protectores.
+- **Los avisos de mods incompatibles**, en la ventana que Legends abre al arrancar, salen en castellano.
+- **El bioma del edificio de recolección**, que ahora hace también de caza, sale en castellano.
+- **La visir.** Con Legends, quien te contrata en el sur puede ser una mujer, y los contratos decían siempre «el Visir». Ahora dicen «la visir» cuando lo es, en unas cincuenta frases.
+- **Empujones.** La inmunidad que el juego llamaba «Retroceso» dice ahora «Empujones», como el resto de textos: «inmune a los empujones y a los agarres».
+- **La Canción de vida.** Su descripción decía que cura la mitad a quien ya recibió la «Canción de guerra», una errata del original que no existe en el juego. Ahora dice «Canción de vida», que es lo que hace el código y lo que dice también el inglés desde la 20.0.10.
+- **Dos nombres.** El campeón de las brujas «The Third Crone» es La Tercera Anciana, por la diosa triple, y el objeto robado «Decorative Jousting Lance» es una Lanza de justa decorativa.
+
+### Colaborar
+
+- **Traduce una frase en cinco minutos.** Hay una plantilla de incidencia nueva, «Traduce una frase»: pegas el texto en inglés y tu traducción, y solo hace falta una cuenta de GitHub. No hay que esperar a que el pack se ponga al día con cada versión de Legends o del juego, porque cada frase que llega deja de salir en inglés para todo el mundo.
+- **Lotes que se traducen desde la web.** Cuando salga una versión nueva de un mod traducido, sus frases nuevas se repartirán en lotes de unas 60 en la carpeta `traducir/`. Cada frase lleva al lado las ya traducidas que se le parecen y el glosario de sus términos, y unas comprobaciones automáticas avisan, con la línea y cómo arreglarlo, de lo que no cuadre. La guía está en [CONTRIBUTING.md](CONTRIBUTING.md).
+
+### El texto, repasado
+
+- **Una revisión entera contra el inglés.** 772 correcciones en el juego base y 9 en Legends: faltas de ortografía y tildes, concordancias rotas, formas de vosotros, sentidos invertidos, frases que se habían quedado fuera e inglés sin traducir.
+- **«Prueba de moral»** en todas partes. La misma mecánica salía como «chequeo», «tirada» o «comprobación de moral», y su nombre como habilidad decía «Estado Moral».
+- **«Alijo» en todas partes.** El inventario de la compañía se llamaba «alijo» en su botón, pero «inventario» o «almacén» en una cincuentena de textos: la ventana de despedir a un hermano, los avisos al mover objetos, las provisiones de Legends, los espacios que dan los accesorios y los burros… Ahora es siempre «alijo».
+- **«Probabilidad de acertar» en todas partes.** La misma cifra se llamaba «probabilidad de impactar», «de acierto», «de impacto» o «de golpear» según el texto. Ahora dice siempre lo que el aviso de combate y la hoja del personaje: «probabilidad de acertar».
+- **El Guardián de la Vala.** El espíritu que la acompaña se llamaba «Guardia» en su nombre y en el vínculo, y «Guardián» en las ventajas. Ahora es siempre el Guardián.
+- **Un nombre para cada cosa.** *The Untoward*, el ejército de muertos del rey bárbaro, son siempre los Desventurados, y no a veces «La Gran Calamidad». Las armas con nombre que se llaman *Oathbreaker* son Rompejuramentos, como el personaje del evento. Y las criaturas que el alquimista no sabe pronunciar son los «rechinadientes», no los «gnashslashers».
+- **Comillas españolas.** Las citas y los nombres de habilidades salían entre comillas simples o rectas, como en el inglés, en unas novecientas traducciones. Ahora van «así», y una cita dentro de otra, con las inglesas: «Solo hay un dios, la Muerte. Y hay una sola cosa que se le dice a la muerte: “Hoy no”».
+- **Ortografía de 2010.** El punto va ahora detrás de la comilla de cierre («…sus manos».) en unas cincuenta citas, «rio» y «crio» pierden la tilde, y los prefijos se escriben como pide la RAE: «exmendigo», «antiguerra», pero «ex cazador furtivo».
+- **Cargos en minúscula y sin rayas.** El visir, el emperador o el burgomaestre van en minúscula, como pide la norma; el Falso Rey, el Dorado y el Rey Bárbaro, que hacen de nombre, siguen en mayúscula. Las cifras de cuatro dígitos se escriben sin punto («2000 coronas»), y los incisos que iban entre guiones o rayas van ahora entre comas o paréntesis.
+
+### Nombres y lugares
+
+- **Los castillos y torres, en castellano.** Siguen ahora la regla de los pueblos de la 5.1.0: el nombre alemán que un jugador inglés entiende a medias se traduce. *Kronland* es el Castillo de Realengo; *Starkland*, el de Tierrafuerte; y *Heimwart*, la Torre de Guardahogar. Los que guiñan a otra obra toman su nombre castellano: *Sturmwind* es Ventormenta, y *Hornburg*, Cuernavilla. En Legends, *Rot Keep* es el Torreón Rojo; *Castle Sangfroid*, el Castillo Sangrefría; y *Steinadler*, Peñáguila. Se quedan los nombres que no significan nada, los ingleses y los de Warhammer, como Drakenhof.
+- **Los campeones, con el título en castellano.** El juego pega el título al nombre de algunos campeones al crearlos, y en combate salían en inglés: «Mukhtar the Desert Raider». Ahora salen «Mukhtar el Asaltante del Desierto», y lo mismo los nobles, los jefes nómadas y el campeón bárbaro de su contrato.
+- **Casi trescientos nombres, repasados uno a uno.** Armas, sobrenombres, compañías, campamentos y perros de las listas del juego y de Legends se han comparado con su inglés. Muchos decían otra cosa, y ahora la maza *Pillar* es Pilar y no «Machacagigantes», *Manslayer* es Matahombres y no «Destino», y la *King's End Company* es la Compañía del Fin del Rey y no la «Hermandad de la Rosa Llameante». Los guiños que tienen una obra detrás siguen, como El Espadachín Negro de *Berserk*, y los que tapaban un nombre propio sin más se han quitado: la ciudad de Dahab ya no se llama «Calimport».
+- **Las casas nobles, enteras en castellano.** *House Grey* salía a medias, «Casa Grey», y en los avisos de relaciones se quedaba en inglés. Ahora es la Casa Gris en todas partes, y lo mismo las demás que tienen traducción, como la Casa Puentenegro o la Casa Cuerno. Sus nobles se apellidan «de Gris», y los de las casas que conservan su nombre alemán siguen con «von». Con Legends, el lema y los rasgos de la casa salen también en castellano al pasar el ratón por un pueblo o por un grupo del mapa.
+- **Mayúsculas con una sola regla.** Los sobrenombres llevan en mayúscula todas sus palabras con significado, como «el Cazador de Cabezas», y lo que acompaña al nombre de un arma va en minúscula, como en «del desierto» o «del capitán», salvo que sea un nombre propio, como el Dorado o el Imperio.
+- **El epíteto, detrás del nombre.** Los jefes de bandidos que salían como «Sangriento Otto» o «Gran Otto» son ahora «Otto el Sangriento» y «Otto el Grande».
+- **Los caballeros errantes de Legends, en masculino.** Una parte de sus títulos estaba siempre en femenino, «la Valerosa». Ahora dicen «El Valeroso», y pasan al femenino cuando los lleva una mujer.
+
+### Interfaz
+
+- **Los objetivos de la compañía, sin etiquetas a la vista.** Diez objetivos enseñaban en su botón el código del color de la cifra, «Tener al menos [color=#bcad8c]2.000[/color] coronas». Ahora la cifra va en texto normal, y los que iban en imperativo («Gana una batalla…») pasan al infinitivo de los demás.
+- **Lo bueno y lo malo de cada origen, a la vista.** Al empezar una campaña, unas descripciones marcaban en color las cifras que te favorecen o te perjudican y otras no. Ahora todas, las del juego y las de Legends, llevan en verde lo que te favorece y en rojo lo que te perjudica, tanto las cifras como las ventajas que recibe tu gente. Y todas separan igual la presentación de la lista de rasgos, con una línea en blanco.
+- **Los destinos del puerto, enteros.** Los nombres largos se cortaban, y «Navegar a Muelle de la Roca» se quedaba en «Navegar a Muelle de la». Con Legends, le pasaba lo mismo al botón de la tienda en la pantalla del comandante, que decía «Tienda de» en vez de «Tienda de suministros». Además, en el puerto, el precio del pasaje decía «Contratar», pegado al icono de las monedas, y ahora dice «Total», igual que en el taxidermista y en el séquito.
+- **La causa de muerte, dentro de su columna.** En el obituario de Legends, «Golpeado hasta la muerte por un thrall bárbaro» pisaba el nivel. Las causas largas dicen ahora lo mismo en menos («Muerto a golpes», «Hechizado», «Acribillado»), también las de los caídos que ya tienes en la partida. Si el nombre del enemigo es muy largo, la letra baja un poco, y solo si ni así cabe acaba en puntos suspensivos.
+- **Las herramientas y suministros, con Legends.** La descripción que sale al pasar el ratón por ellos estaba entera en inglés, y también la frase bajo el título del taxidermista.
 
 ## [5.1.1] - 2026-12-20
 
@@ -137,6 +185,7 @@ Primera versión publicada. Verificada contra Battle Brothers 1.5.2.3 con todas 
 - **La pantalla de ajustes de MSU en español**, con una página propia del pack: versión, estado de verificación, créditos y enlaces.
 - **Seis pasadas de verificación en partida**, con el registro del juego revisado en cada una.
 
+[5.2.0]: https://github.com/backmind/battle-brothers-es/releases/tag/5.2.0
 [5.1.1]: https://github.com/backmind/battle-brothers-es/releases/tag/5.1.1
 [5.1.0]: https://github.com/backmind/battle-brothers-es/releases/tag/5.1.0
 [5.0.0]: https://github.com/backmind/battle-brothers-es/releases/tag/5.0.0

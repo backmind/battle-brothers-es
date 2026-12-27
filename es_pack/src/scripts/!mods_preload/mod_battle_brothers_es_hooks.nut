@@ -36,10 +36,21 @@ local SONDA_CASO3 = false;
 local def = {
     ID = "mod_battle_brothers_es_hooks"
     Name = "Battle Brothers en Español (hooks)"
-    Version = "5.1.1"
+    Version = "5.2.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
+
+// Modern Hooks aplica los enganches de cada clase en orden de registro, y
+// Legends registra los suyos en su cola, que va después de esta. Donde Legends
+// sustituye la función sin llamar al original, o la llama y luego reescribe en
+// inglés lo traducido, el enganche tiene que registrarse después que el suyo:
+// porFueraDeLegends lo guarda y la cola del final del fichero, que pide
+// >mod_legends, lo registra. Sin Legends, las dos colas quedan a la misma
+// altura en el grafo de MH y corren en el orden en que se encolan, así que el
+// juego base no cambia. La sonda sq_probe_cadena_legends.nut vigila la lista.
+local tardios = [];
+local porFueraDeLegends = function (_src, _f) { tardios.push([_src, _f]); };
 
 mod.queue(">mod_rosetta", function () {
     local _ = ::Rosetta._;
@@ -154,8 +165,9 @@ mod.queue(">mod_rosetta", function () {
         }
     })
     // El título y el subtítulo del panel principal del séquito van
-    // incrustados en el propio módulo de la pantalla.
-    mod.hook("scripts/ui/screens/world/modules/world_campfire_screen/campfire_main_dialog_module", function (q) {
+    // incrustados en el propio módulo de la pantalla. Legends 20 los reescribe
+    // en inglés después del original («Camping Tools»), así que va por fuera.
+    porFueraDeLegends("scripts/ui/screens/world/modules/world_campfire_screen/campfire_main_dialog_module", function (q) {
         q.queryData = @(__original) function () {
             local ret = __original();
             if (ret != null) {
@@ -419,7 +431,8 @@ mod.queue(">mod_rosetta", function () {
         local tr = _(intro);
         return tr == intro ? _t : tr + _t.slice(i);
     }
-    mod.hook("scripts/entity/world/settlements/buildings/tavern_building", function (q) {
+    // Legends 20 sustituye getRumor sin llamar al original: va por fuera.
+    porFueraDeLegends("scripts/entity/world/settlements/buildings/tavern_building", function (q) {
         q.getRumor = @(__original) function (_isPaidFor = false) {
             traducirRumores();
             local ret = __original(_isPaidFor);
@@ -524,7 +537,9 @@ mod.queue(">mod_rosetta", function () {
     // descripción NO se toca a propósito: llega ya en castellano por el
     // wrapper de generación de mundo (o fundida en inglés dentro del save) y
     // re-pasarla por las reglas es el modo de fallo del re-render.
-    mod.hook("scripts/ui/screens/world/world_relations_screen", function (q) {
+    // Legends 20 sustituye la función sin llamar al original (va por fuera) y
+    // añade los rasgos de cada casa noble (Traits[].Name, «Ambitious»...).
+    porFueraDeLegends("scripts/ui/screens/world/world_relations_screen", function (q) {
         q.convertFactionsToUIData = @(__original) function () {
             local ret = __original();
             if (ret == null) return ret;
@@ -548,6 +563,9 @@ mod.queue(">mod_rosetta", function () {
                     // relleno. La regla golosa que motivaba aquel miedo (la
                     // del " by " del obituario) ya no existe.
                     if ("Description" in f) f.Description = _(f.Description);
+                    if ("Traits" in f && typeof f.Traits == "array")
+                        foreach (t in f.Traits)
+                            if (typeof t == "table" && "Name" in t) t.Name = _(t.Name);
                 }
             }
             return ret;
@@ -645,8 +663,27 @@ mod.queue(">mod_rosetta", function () {
     // Hay valores que llegan coloreados enteros ("[color=#6f91c9]Direwolves[/color]",
     // con Const.UI.getColorized en los contratos de Legends) y así no casan con
     // el par del nombre: si el valor entero no traduce, se traduce lo de dentro.
+    // Y los que son nombre + título compuestos ("%barbarianname%", el caso 44).
+    // El nombre de una casa noble llega a veces suelto (getNameOnly), y suelto es el
+    // literal de otra cosa: «Lance» es también un arma. Se pregunta como "House X", que
+    // tiene sus propias reglas, y se devuelve lo que sigue a «Casa ». El noble que se
+    // escapa de la caravana llega compuesto, "Ulrich von X", y
+    // la partícula la pone la regla: «Ulrich de Gris», «Ulrich von Kaltenborn».
+    local deCasa = {
+        noblehouse = true, noblehouse1 = true, noblehouse2 = true, noblehousename = true,
+        othernoblehouse = true, randomnoblehouse = true, enemynoblehouse = true
+    };
+    local function traduceCasa(_v) {
+        if (_v.find("House ") == 0) return _(_v);
+        local t = _("House " + _v);
+        return t.find("Casa ") == 0 ? t.slice(5) : _v;
+    }
     local function traduceValor(_v) {
+        local von = _v.find(" von ");
+        if (von != null && _v.find(" ") == von) return _v.slice(0, von + 1) + _(_v.slice(von + 1));
         local t = _(_v);
+        if (t == _v && "BattleBrothersEs" in getroottable() && "traduceTitulo" in ::BattleBrothersEs)
+            t = ::BattleBrothersEs.traduceTitulo(_v);
         if (t != _v || _v.find("[color=") != 0 || _v.len() < 16 || _v.slice(-8) != "[/color]") return t;
         local i = _v.find("]"), dentro = _v.slice(i + 1, -8);
         local td = _(dentro);
@@ -659,7 +696,7 @@ mod.queue(">mod_rosetta", function () {
         foreach (v in _vars) {
             if (typeof v == "array" && v.len() == 2 && typeof v[1] == "string"
                     && v[1] != "" && !(v[0] in crudas))
-                vars.push([v[0], traduceValor(v[1])]);
+                vars.push([v[0], v[0] in deCasa ? traduceCasa(v[1]) : traduceValor(v[1])]);
             else
                 vars.push(v);
         }
@@ -689,6 +726,65 @@ mod.queue(">mod_rosetta", function () {
     mod.hook("scripts/ui/screens/menu/tactical_menu_screen", function (q) {
         q.show = @(__original) function (_isRetreatAllowed, _isQuitAllowed, _quitText) {
             return __original(_isRetreatAllowed, _isQuitAllowed, typeof _quitText == "string" ? _(_quitText) : _quitText);
+        }
+    })
+
+    // Caso 44: los nombres de campeón con el título pegado. Casi todos los
+    // títulos del juego van aparte, en m.Title, y se traducen al leerlos. Pero
+    // hay nombres que el juego compone en inglés y guarda en m.Name, que nadie
+    // traduce: salía "Mukhtar the Desert Raider" en combate (QA 29/10). Son:
+    //   - los campeones de las tablas de aparición: world_entity_common
+    //     (addTroop y addUnitsToCombat, y sus copias en Legends) los nombra
+    //     generateName(NameList) + " " + TitleList[...], y setupEntity se lo
+    //     pasa al personaje con setName (tactical_entity_manager.nut:2146);
+    //   - el jefe nómada (nombre + NomadChampionTitles) y el noble
+    //     (NobleTitles + nombre), que se lo ponen ellos mismos en create;
+    //   - los valores de plantilla %randomvizier% (character_background) y
+    //     %barbarianname% (drive_away_barbarians_contract), que van por el
+    //     caso 28.
+    // Todos los títulos tienen par; no lo tiene la suma. Se traduce en
+    // setupEntity, por donde pasa todo personaje que entra en combate, en vez
+    // de en cada generateName: Legends sustituye entero el del noble y se
+    // llevaría el enganche. Las listas se leen de Const.Strings al primer uso
+    // (todas las "*Titles", con las de Legends), no de una tabla fija.
+    local titulos = null;
+    local function traduceTitulo(_s) {
+        if (typeof _s != "string" || _s == "") return _s;
+        if (titulos == null) {
+            titulos = [];
+            foreach (k, v in ::Const.Strings)
+                if (typeof v == "array" && k.len() > 6 && k.slice(-6) == "Titles")
+                    foreach (x in v)
+                        if (typeof x == "string" && x != "") titulos.push(x);
+        }
+        foreach (x in titulos) {
+            local n = x.len();
+            if (_s.len() <= n + 1) continue;
+            if (_s.slice(-n - 1) == " " + x) {
+                local tx = _(x);
+                if (tx != x) return _(_s.slice(0, -n - 1)) + " " + tx;
+            }
+            else if (_s.slice(0, n + 1) == x + " ") {
+                local tx = _(x);
+                if (tx != x) return tx + " " + _(_s.slice(n + 1));
+            }
+        }
+        return _s;
+    }
+    if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
+    ::BattleBrothersEs.traduceTitulo <- traduceTitulo;
+    mod.hook("scripts/entity/tactical/tactical_entity_manager", function (q) {
+        q.setupEntity = @(__original) function (_e, _t) {
+            __original(_e, _t);
+            try {
+                // El nombre de tropa (un campeón) puede ser también un nombre
+                // suelto de la lista con par propio ("The Sandstorm"); el del
+                // personaje común no se toca: es su tipo ("Brigand Raider"),
+                // que se traduce al leerlo y que hay código que compara.
+                local n = _e.getNameOnly(), t = traduceTitulo(n);
+                if (t == n && ("Name" in _t) && _t.Name != "") t = _(n);
+                if (t != n) _e.setName(t);
+            } catch (e) {}
         }
     })
 
@@ -764,6 +860,34 @@ mod.queue(">mod_rosetta", function () {
     // conducto genérico de tooltips, y el patrón se encuentra el trabajo
     // hecho: "Desde Ciudad estado de Al-Anwar" en vez de "Desde City State of
     // Al-Anwar" (QA 30/08). Vale igual para "Hired by X" de los mercenarios.
+    //
+    // Legends pega al nombre de una casa noble su lema y sus rasgos, en la misma
+    // fila ("House Grey\n[i]\"I soar\"[/i]\nAmbitious, ..."), y en el tooltip de
+    // los asentamientos, a la de "Relations: Friendly". Como hookTree corre después que su enganche,
+    // aquí llega todo junto: se traduce línea a línea, y cada rasgo por su par.
+    local function traduceFaccion(_s) {
+        local lineas = split(_s, "\n"), ret = _(lineas[0]);
+        for (local i = 1; i < lineas.len(); i++) {
+            local l = lineas[i];
+            if (l.len() > 7 && l.slice(0, 3) == "[i]" && l.slice(-4) == "[/i]")
+                l = "[i]" + _(l.slice(3, -4)) + "[/i]";
+            else
+                l = ::std.Str.join(", ", ::std.Str.split(", ", l).map(@(x) traduceValor(x)));
+            ret += "\n" + l;
+        }
+        return ret;
+    }
+    mod.hookTree("scripts/entity/world/settlement", function (q) {
+        q.getTooltip = @(__original) function () {
+            local ret = __original();
+            if (typeof ret != "array") return ret;
+            foreach (fila in ret)
+                if (typeof fila == "table" && "text" in fila && typeof fila.text == "string"
+                        && fila.text.find("Relations: ") == 0 && fila.text.find("\n") != null)
+                    fila.text = traduceFaccion(fila.text);
+            return ret;
+        }
+    })
     local PREFIJOS = ["From ", "Hired by "];
     mod.hookTree("scripts/entity/world/party", function (q) {
         q.getTooltip = @(__original) function () {
@@ -775,7 +899,7 @@ mod.queue(">mod_rosetta", function () {
                 if (typeof t != "string") continue;
                 foreach (p in PREFIJOS) {
                     if (t.len() <= p.len() || t.slice(0, p.len()) != p) continue;
-                    fila.text = p + _(t.slice(p.len()));
+                    fila.text = p + traduceFaccion(t.slice(p.len()));
                     break;
                 }
             }
@@ -792,7 +916,8 @@ mod.queue(">mod_rosetta", function () {
     // punto donde la tabla está en Squirrel y ya completa. Un solo hook cubre
     // los tres efectos y los que añada cualquier mod, porque todos entran por
     // aquí. Los tres pares llevaban en el corpus desde el principio.
-    mod.hook("scripts/states/tactical_state", function (q) {
+    // Legends 20 sustituye spawnEffectOnTile sin llamar al original: va por fuera.
+    porFueraDeLegends("scripts/states/tactical_state", function (q) {
         q.spawnEffectOnTile = @(__original) function (_tile, _effectType, _effect, _particles) {
             if (typeof _effect == "table" && "Tooltip" in _effect
                     && typeof _effect.Tooltip == "string")
@@ -1046,8 +1171,43 @@ mod.queue(">mod_rosetta", function () {
     // juego en inglés: "Asaltado by un bandido". Esa cabeza no tiene par
     // inglés, pero es el valor de uno nuestro, y entonces basta con cambiar el
     // conector. El conjunto de valores se arma una vez, al abrir la pantalla.
+    //
+    // Los verbos tienen que caber en la columna con el nombre del matador
+    // detrás, así que en la 5.2.0 se acortaron los largos ("Golpeado hasta la
+    // muerte" es "Muerto a golpes"). Los caídos de antes llevan la forma larga
+    // guardada en la partida; VIEJAS la cambia al enseñarla.
     mod.hook("scripts/ui/screens/world/world_obituary_screen", function (q) {
         local POR = " by ";
+        local VIEJAS = {
+            ["Apaleado hasta la muerte"] = "Apaleado",
+            ["Mordido en pedazos"] = "Muerto a bocados",
+            ["Murió desangrado"] = "Desangrado",
+            ["Volado en pedazos"] = "Hecho pedazos",
+            ["Talado"] = "Descuartizado",
+            ["Degollado"] = "Hendido",
+            ["Golpeado hasta la muerte"] = "Muerto a golpes",
+            ["Aporreado hasta la muerte"] = "Aporreado",
+            ["Tajeado"] = "Acuchillado",
+            ["Murió por un hechizo"] = "Hechizado",
+            ["Murió envenenado"] = "Envenenado",
+            ["Murió mientras dormía"] = "Muerto en sueños",
+            ["Asustado de muerte"] = "Muerto de miedo",
+            ["Martillado hasta la muerte"] = "Muerto a martillazos",
+            ["Muerto a mazazos"] = "Muerto a martillazos",
+            ["Machacado hasta la muerte"] = "Machacado",
+            ["Desgarrado en pedazos"] = "Hecho trizas",
+            ["Elegantemente tajeado"] = "Rebanado",
+            ["Convertido en un alfiletero"] = "Acribillado",
+            ["Azotado hasta la muerte"] = "Azotado",
+            ["Aporreado como un tambor"] = "Muerto a tamborazos",
+            ["A tamborazos"] = "Muerto a tamborazos",
+            ["A laudazos"] = "Muerto a laudazos",
+            ["Aplastado por enredaderas"] = "Aplastado entre lianas",
+            ["Flagelado hasta la muerte"] = "Flagelado",
+            ["Murió con el paso del tiempo"] = "Muerto de vejez",
+            ["Murió por veneno de araña de espalda roja"] = "Envenenado",
+            ["Se desintegró"] = "Desintegrado"
+        };
         local traducidos = null;
         local esTraduccion = function (_s) {
             if (traducidos == null) {
@@ -1060,6 +1220,7 @@ mod.queue(">mod_rosetta", function () {
             if (typeof _s != "string" || _s == "") return _s;
             local t = _(_s);
             if (t != _s) return t;
+            if (_s in VIEJAS) return VIEJAS[_s];
             local corte = null, i = 0;
             while (true) {
                 local j = _s.find(POR, i);
@@ -1069,7 +1230,7 @@ mod.queue(">mod_rosetta", function () {
             }
             if (corte == null) return _s;
             local verbo = _s.slice(0, corte), matador = _s.slice(corte + POR.len());
-            local tv = _(verbo);
+            local tv = verbo in VIEJAS ? VIEJAS[verbo] : _(verbo);
             if (tv == verbo && !esTraduccion(verbo)) return _s;
             // El matador ya viene en castellano en las partidas jugadas con el
             // pack; se pasa igualmente por si el caído es de antes de ponerlo.
@@ -1251,4 +1412,10 @@ mod.queue(">mod_rosetta", function () {
             }
         })
     }
+})
+
+// Los enganches que tienen que ir por fuera de los de Legends (ver
+// porFueraDeLegends, arriba).
+mod.queue(">mod_rosetta", ">mod_legends", function () {
+    foreach (h in tardios) mod.hook(h[0], h[1]);
 })

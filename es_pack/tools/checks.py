@@ -133,6 +133,23 @@ no vuelva a pasar inadvertida:
              llaves y no lo que cada rama abre y cierra. Se evalúan todas las
              ramas, con anidamiento, y el orden dentro de cada una. El
              recuento tiene que ser 0.
+  COMILLAS   cita entre comillas rectas, simples o dobles. La norma del pack
+             (CONTRIBUTING, «Estilo») es «» y, dentro de una cita, “” y luego
+             ‘’. Se busca la pareja completa, una comilla que abre tras un
+             espacio o un signo de apertura y otra igual que cierra antes de
+             un espacio o una puntuación, así que el apóstrofo de un nombre
+             (Barad' Dur) o de una elisión (pa') no cuenta. El recuento tiene
+             que ser 0.
+  ORTOGRAFIA lo que la ortografía académica de 2010 escribe de otra manera:
+             monosílabos con tilde («rió», «crió», «guión», «truhán»); prefijo
+             con guion («ex-asesino») o separado de una base de una sola
+             palabra («ex mendigo» seguido de puntuación o de una palabra
+             gramatical; «ex prisionero de guerra» es correcto y no salta); y
+             el punto delante de la comilla de cierre, que va detrás («…».).
+             Y lo demás de la norma de CONTRIBUTING: rayas, guion de inciso
+             entre minúsculas («tu - aparente - reputación»), millar de cuatro
+             cifras con punto («2.000») y cargo con mayúscula en texto
+             corrido («el Visir»). El recuento tiene que ser 0.
 
 Salida: recuento por chequeo y unos pocos ejemplos. Código de salida siempre 0.
 """
@@ -149,10 +166,33 @@ from build_dist import CORPUS, get_field, load_blocks  # noqa: E402
 EJEMPLOS = 4
 
 IMG_RE = re.compile(r"\[img\]([^\[]+)\[/img\]")
+CITA_RECTA_RE = re.compile(r"""(?:^|(?<=[\s(¡¿{|]))(['"])[^\s'"][^'"\n]{0,400}?(?<=\S)\1(?=$|[\s.,;:!?)}|…])""")
+# ORTOGRAFIA: ver la cabecera. \b ya entiende las vocales con tilde en str.
+MONOSILABO_TILDE_RE = re.compile(
+    r"\b(?:rió|crió|frió|lió|guió|fió|pió|guión|truhán|huí|fié|lié|rié|crié|guié)\b", re.I)
+PREFIJO_GUION_RE = re.compile(
+    r"\b(?:ex|anti|pre|post|mini|super|vice|semi|sub|ultra|archi|hiper|mega|pseudo|seudo)-"
+    r"[a-záéíóúüñ]", re.I)
+EX_SUELTO_RE = re.compile(
+    r"\bex [a-záéíóúüñ]+(?=$|[\s]*[,.;:!?»)]|\s+(?:y|e|o|u|que|se|le|les|lo|la|como|en|a|al|"
+    r"con|por|no|ni|sin|es|era|fue)\b)", re.I)
+PUNTO_COMILLA_RE = re.compile(r"(?<![.…])\.[»”’]")
+# Sin rayas en el corpus (la regla de estilo del pack): los incisos van con
+# comas o paréntesis, y un guion entre espacios con minúscula a los dos lados
+# es un inciso. Los rangos (15 - 40) y las etiquetas («Obituario - Mostrar
+# ventajas») llevan cifra o mayúscula y no saltan.
+RAYA_RE = re.compile("[\u2014\u2013]")
+GUION_INCISO_RE = re.compile(r"[a-záéíóúüñ,!?] - [a-záéíóúüñ¡¿(]")
+# Cuatro cifras sin separador («2000»); las de cinco o más quedan con punto.
+MILLAR_RE = re.compile(r"(?<![\d.,])[1-9]\.\d{3}(?![\d.,]\d)")
+# Cargo con mayúscula detrás de una palabra, en un texto que no es un nombre
+# (los nombres de objeto, como «La Capa del Emperador», son cortos).
+CARGO_MAYUSCULA_RE = re.compile(r"(?<=[a-záéíóúüñ] )(?:Visir|Visires|Emperador|Emperatriz|Burgomaestre)\b")
 # Los %token% los sustituye el juego en marcha y tienen que coincidir
 # literalmente con los del ingles. Si el espaniol pierde uno, esa parte del
 # texto se queda sin rellenar; si lo deforma, el jugador ve el marcador crudo.
 TOKEN_RE = re.compile(r"%[A-Za-z_][A-Za-z0-9_]*%")
+COLOR_VALOR_RE = re.compile(r"^%(?:positive|negative)%$")
 # Un token deformado ya no encaja con el patron de arriba, asi que sin esto solo
 # se veria como "falta el bueno" y no se sabria que hay uno roto al lado. Exige
 # empezar por letra ASCII para no confundirse con un porcentaje del texto.
@@ -279,7 +319,9 @@ PROTEGIDAS = {"asesino", "disparo", "perdida", "perdidas", "ultimo", "publico",
               "sabia", "sabias", "continua", "continuas",
               # "canon" es palabra, y ademas sostiene un chiste: el ladron pide
               # que su ejecucion "no sea canon", que es 'cañón' escrito con una-
-              "canon"}
+              "canon",
+              # pretéritos de reír y criar, sin tilde desde 2010; no son «río»
+              "rio", "crio"}
 
 # La subordinada delata al subjuntivo. "dondequiera que los encontraran" es
 # correcto sin tilde; "los encontraran maniana" seria futuro y la llevaria. Sin
@@ -653,7 +695,11 @@ def revisar(datos, corpus=CORPUS):
         if deformados:
             avisos["TOKENS"].append("deformado %s en: %s"
                                     % (sorted(set(deformados)), es[:60]))
-        te, ts = Counter(TOKEN_RE.findall(en)), Counter(TOKEN_RE.findall(es))
+        # El color de valor sigue al efecto y no al ingles (regla del propietario
+        # del 29/10: verde lo que beneficia a quien lo lleva), asi que
+        # %positive% y %negative% cuentan como el mismo token.
+        te = Counter(COLOR_VALOR_RE.sub("%valor%", t) for t in TOKEN_RE.findall(en))
+        ts = Counter(COLOR_VALOR_RE.sub("%valor%", t) for t in TOKEN_RE.findall(es))
         faltan, sobran = te - ts, ts - te
         # Si ademas faltan ramas, los tokens que faltan se fueron con la rama:
         # es el mismo defecto que ya cuenta VARIANTES, no uno nuevo. Y si hay
@@ -685,6 +731,28 @@ def revisar(datos, corpus=CORPUS):
             union = base | palabras
             if union and len(base & palabras) / len(union) < 0.3:
                 avisos["DUP_ES"].append("%r comparte es con %r" % (listado[0][:40], otro[:40]))
+                break
+
+    # COMILLAS: los marcadores fuera, para que %SPEECH_ON% o [/img] pegados a
+    # la comilla cuenten como un borde y el interior de <...> no se mire.
+    for en, es in datos:
+        m = CITA_RECTA_RE.search(sin_marcadores(es))
+        if m:
+            avisos["COMILLAS"].append("%s en: %s" % (m.group(0)[:30], es[:50]))
+
+    # ORTOGRAFIA
+    for en, es in datos:
+        limpio = sin_marcadores(es)
+        reglas = [MONOSILABO_TILDE_RE, PREFIJO_GUION_RE, EX_SUELTO_RE, PUNTO_COMILLA_RE,
+                  RAYA_RE, GUION_INCISO_RE, MILLAR_RE]
+        if len(limpio.split()) > 6:
+            reglas.append(CARGO_MAYUSCULA_RE)
+        for rx in reglas:
+            m = rx.search(limpio)
+            if m:
+                i = m.start()
+                avisos["ORTOGRAFIA"].append("%r en: ...%s..."
+                                            % (m.group(0), limpio[max(0, i - 30):i + 20]))
                 break
 
     # PUNTUACION
@@ -787,7 +855,8 @@ def main(argv=None):
     print("pares con traduccion revisados: %d" % len(datos))
     total = 0
     for nombre in ("IMG", "VARIANTES", "TOKENS", "RECORTE", "DUP_ES", "DUP_VECINO",
-                   "PUNTUACION", "TILDES", "REGISTRO", "CONTROL", "ANCHO", "ETIQUETAS"):
+                   "PUNTUACION", "TILDES", "REGISTRO", "CONTROL", "ANCHO", "ETIQUETAS",
+                   "COMILLAS", "ORTOGRAFIA"):
         items = avisos.get(nombre, [])
         total += len(items)
         print("\n%-11s %d" % (nombre, len(items)))

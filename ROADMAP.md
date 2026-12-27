@@ -6,7 +6,7 @@ Hacia dónde va el pack. El detalle de cada tarea está en las [issues](https://
 
 La traducción del juego base y sus expansiones está completa desde la 1.0.0. La numeración salta de la 1.0.1 a la 4.0.0 para continuar la de la traducción anterior en Nexus, que llegó a la 3.0.5.
 
-[Legends](https://github.com/Battle-Brothers-Legends/Legends-public), el mod más grande de Battle Brothers, está traducido desde la 5.0.0: unas 15.800 frases, dentro del mismo pack, que se cargan solo si Legends está instalado. Se probó en varias partidas y con una auditoría de su código fuente, en busca de las pantallas que el juego enseña poco.
+[Legends](https://github.com/Battle-Brothers-Legends/Legends-public), el mod más grande de Battle Brothers, está traducido desde la 5.0.0, y desde la 5.2.0 en su versión 20: unas 19.400 frases, dentro del mismo pack, que se cargan solo si Legends está instalado. Se probó en varias partidas y con una auditoría de su código fuente, en busca de las pantallas que el juego enseña poco.
 
 ## Ahora: mantener los dos
 
@@ -20,9 +20,8 @@ El pack se apoya en [Rosetta](https://github.com/Suor/battle-brothers-rosetta), 
 
 | Propuesta en Rosetta | Qué cambiaría en el pack |
 |---|---|
-| [#19](https://github.com/Suor/battle-brothers-rosetta/pull/19): el tooltip de entidad se engancha dos veces (aceptada; falta que salga en una release) | El texto de los tooltips del mapa dejará de pasar dos veces por el traductor. |
-| [#18](https://github.com/Suor/battle-brothers-rosetta/pull/18): el extractor no lee las cadenas `@"..."` | Sobraría el paso propio que las convierte antes de extraer el texto de Legends. |
-| [#11](https://github.com/Suor/battle-brothers-rosetta/pull/11) y [#10](https://github.com/Suor/battle-brothers-rosetta/issues/10): `:t` que conserva el hueco sin traducir | Algunas reglas podrían dejar de fallar cuando un hueco no tiene traducción. |
+| [#18](https://github.com/Suor/battle-brothers-rosetta/pull/18): el extractor no lee las cadenas `@"..."` (resuelta; falta que salga en una release) | Sobraría el paso propio que las convierte antes de extraer el texto de Legends. |
+| [#11](https://github.com/Suor/battle-brothers-rosetta/pull/11) y [#10](https://github.com/Suor/battle-brothers-rosetta/issues/10): `:t` que conserva el hueco sin traducir (resuelta con `:t?`; falta que salga en una release) | Algunas reglas podrían dejar de fallar cuando un hueco no tiene traducción. |
 | [#15](https://github.com/Suor/battle-brothers-rosetta/issues/15): probar el texto sin espacios en los bordes | Sobrarían los arreglos de bordes, como el enganche de `::Legends.tooltip`. |
 | [#16](https://github.com/Suor/battle-brothers-rosetta/issues/16): las reglas con la misma clave se prueban por orden de carga | Sobraría reordenar en el build las reglas genéricas detrás de las concretas. |
 | [#13](https://github.com/Suor/battle-brothers-rosetta/issues/13): una regla sin palabra fija se archiva bajo una clave imposible | Algunas reglas podrían escribirse sin rodeos. |

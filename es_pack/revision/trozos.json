@@ -1,0 +1,403 @@
+{
+ "base": [
+  {
+   "desde": 1,
+   "hasta": 452,
+   "secciones": 82,
+   "tokens": 86678
+  },
+  {
+   "desde": 453,
+   "hasta": 2307,
+   "secciones": 6,
+   "tokens": 94515
+  },
+  {
+   "desde": 2308,
+   "hasta": 4392,
+   "secciones": 7,
+   "tokens": 113205
+  },
+  {
+   "desde": 4393,
+   "hasta": 4694,
+   "secciones": 5,
+   "tokens": 87101
+  },
+  {
+   "desde": 4695,
+   "hasta": 4778,
+   "secciones": 3,
+   "tokens": 60683
+  },
+  {
+   "desde": 4779,
+   "hasta": 4941,
+   "secciones": 3,
+   "tokens": 86068
+  },
+  {
+   "desde": 4942,
+   "hasta": 5075,
+   "secciones": 5,
+   "tokens": 113832
+  },
+  {
+   "desde": 5076,
+   "hasta": 5244,
+   "secciones": 5,
+   "tokens": 95893
+  },
+  {
+   "desde": 5245,
+   "hasta": 5343,
+   "secciones": 3,
+   "tokens": 100434
+  },
+  {
+   "desde": 5344,
+   "hasta": 5550,
+   "secciones": 9,
+   "tokens": 109032
+  },
+  {
+   "desde": 5551,
+   "hasta": 5656,
+   "secciones": 4,
+   "tokens": 104143
+  },
+  {
+   "desde": 5657,
+   "hasta": 5827,
+   "secciones": 5,
+   "tokens": 104026
+  },
+  {
+   "desde": 5828,
+   "hasta": 5948,
+   "secciones": 5,
+   "tokens": 99932
+  },
+  {
+   "desde": 5949,
+   "hasta": 6094,
+   "secciones": 4,
+   "tokens": 107625
+  },
+  {
+   "desde": 6095,
+   "hasta": 7967,
+   "secciones": 199,
+   "tokens": 115863
+  },
+  {
+   "desde": 7968,
+   "hasta": 8865,
+   "secciones": 91,
+   "tokens": 110545
+  },
+  {
+   "desde": 8866,
+   "hasta": 9163,
+   "secciones": 26,
+   "tokens": 110765
+  },
+  {
+   "desde": 9164,
+   "hasta": 9378,
+   "secciones": 25,
+   "tokens": 113359
+  },
+  {
+   "desde": 9379,
+   "hasta": 9669,
+   "secciones": 38,
+   "tokens": 103477
+  },
+  {
+   "desde": 9670,
+   "hasta": 9991,
+   "secciones": 41,
+   "tokens": 111090
+  },
+  {
+   "desde": 9992,
+   "hasta": 10296,
+   "secciones": 45,
+   "tokens": 110215
+  },
+  {
+   "desde": 10297,
+   "hasta": 10612,
+   "secciones": 32,
+   "tokens": 109567
+  },
+  {
+   "desde": 10613,
+   "hasta": 10917,
+   "secciones": 33,
+   "tokens": 105872
+  },
+  {
+   "desde": 10918,
+   "hasta": 11256,
+   "secciones": 40,
+   "tokens": 110319
+  },
+  {
+   "desde": 11257,
+   "hasta": 11625,
+   "secciones": 44,
+   "tokens": 110904
+  },
+  {
+   "desde": 11626,
+   "hasta": 11943,
+   "secciones": 54,
+   "tokens": 108106
+  },
+  {
+   "desde": 11944,
+   "hasta": 12563,
+   "secciones": 169,
+   "tokens": 110786
+  },
+  {
+   "desde": 12564,
+   "hasta": 13726,
+   "secciones": 519,
+   "tokens": 110690
+  },
+  {
+   "desde": 13727,
+   "hasta": 14540,
+   "secciones": 265,
+   "tokens": 107333
+  },
+  {
+   "desde": 14541,
+   "hasta": 14820,
+   "secciones": 50,
+   "tokens": 101423
+  },
+  {
+   "desde": 14821,
+   "hasta": 15190,
+   "secciones": 88,
+   "tokens": 104544
+  },
+  {
+   "desde": 15191,
+   "hasta": 15999,
+   "secciones": 235,
+   "tokens": 99994
+  },
+  {
+   "desde": 16000,
+   "hasta": 16580,
+   "secciones": 8,
+   "tokens": 57492
+  }
+ ],
+ "legends": [
+  {
+   "desde": 1,
+   "hasta": 1619,
+   "secciones": 12,
+   "tokens": 109850
+  },
+  {
+   "desde": 1620,
+   "hasta": 2167,
+   "secciones": 1,
+   "tokens": 186561
+  },
+  {
+   "desde": 2168,
+   "hasta": 3228,
+   "secciones": 12,
+   "tokens": 90543
+  },
+  {
+   "desde": 3229,
+   "hasta": 3837,
+   "secciones": 34,
+   "tokens": 61869
+  },
+  {
+   "desde": 3838,
+   "hasta": 6216,
+   "secciones": 1,
+   "tokens": 131823
+  },
+  {
+   "desde": 6217,
+   "hasta": 7076,
+   "secciones": 9,
+   "tokens": 93372
+  },
+  {
+   "desde": 7077,
+   "hasta": 7441,
+   "secciones": 11,
+   "tokens": 52469
+  },
+  {
+   "desde": 7442,
+   "hasta": 7496,
+   "secciones": 4,
+   "tokens": 89919
+  },
+  {
+   "desde": 7497,
+   "hasta": 7632,
+   "secciones": 9,
+   "tokens": 99304
+  },
+  {
+   "desde": 7633,
+   "hasta": 7788,
+   "secciones": 16,
+   "tokens": 84905
+  },
+  {
+   "desde": 7789,
+   "hasta": 7972,
+   "secciones": 7,
+   "tokens": 85175
+  },
+  {
+   "desde": 7973,
+   "hasta": 8205,
+   "secciones": 75,
+   "tokens": 93393
+  },
+  {
+   "desde": 8206,
+   "hasta": 8331,
+   "secciones": 38,
+   "tokens": 100212
+  },
+  {
+   "desde": 8332,
+   "hasta": 8462,
+   "secciones": 39,
+   "tokens": 98184
+  },
+  {
+   "desde": 8463,
+   "hasta": 8570,
+   "secciones": 37,
+   "tokens": 99519
+  },
+  {
+   "desde": 8571,
+   "hasta": 8723,
+   "secciones": 37,
+   "tokens": 97900
+  },
+  {
+   "desde": 8724,
+   "hasta": 9024,
+   "secciones": 114,
+   "tokens": 97868
+  },
+  {
+   "desde": 9025,
+   "hasta": 9426,
+   "secciones": 104,
+   "tokens": 92015
+  },
+  {
+   "desde": 9427,
+   "hasta": 9550,
+   "secciones": 35,
+   "tokens": 90740
+  },
+  {
+   "desde": 9551,
+   "hasta": 9815,
+   "secciones": 95,
+   "tokens": 78294
+  },
+  {
+   "desde": 9816,
+   "hasta": 10311,
+   "secciones": 21,
+   "tokens": 87476
+  },
+  {
+   "desde": 10312,
+   "hasta": 10478,
+   "secciones": 10,
+   "tokens": 87993
+  },
+  {
+   "desde": 10479,
+   "hasta": 10762,
+   "secciones": 60,
+   "tokens": 98146
+  },
+  {
+   "desde": 10763,
+   "hasta": 11273,
+   "secciones": 57,
+   "tokens": 95850
+  },
+  {
+   "desde": 11274,
+   "hasta": 11557,
+   "secciones": 34,
+   "tokens": 88904
+  },
+  {
+   "desde": 11558,
+   "hasta": 11800,
+   "secciones": 43,
+   "tokens": 93963
+  },
+  {
+   "desde": 11801,
+   "hasta": 12561,
+   "secciones": 271,
+   "tokens": 97672
+  },
+  {
+   "desde": 12562,
+   "hasta": 13147,
+   "secciones": 219,
+   "tokens": 98787
+  },
+  {
+   "desde": 13148,
+   "hasta": 13606,
+   "secciones": 164,
+   "tokens": 93727
+  },
+  {
+   "desde": 13607,
+   "hasta": 13799,
+   "secciones": 41,
+   "tokens": 88756
+  },
+  {
+   "desde": 13800,
+   "hasta": 14273,
+   "secciones": 153,
+   "tokens": 95733
+  },
+  {
+   "desde": 14274,
+   "hasta": 15101,
+   "secciones": 301,
+   "tokens": 99320
+  },
+  {
+   "desde": 15102,
+   "hasta": 15787,
+   "secciones": 228,
+   "tokens": 68933
+  }
+ ],
+ "sistema": 61352
+}

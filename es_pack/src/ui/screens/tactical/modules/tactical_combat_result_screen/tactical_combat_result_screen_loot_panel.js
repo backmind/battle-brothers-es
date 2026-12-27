@@ -50,7 +50,7 @@ TacticalCombatResultScreenLootPanel.prototype.createDIV = function (_parentDiv)
     // create stash
     var leftColumn = $('<div class="column is-left"/>');
     this.mContainer.append(leftColumn);
-    var headerRow = $('<div class="row is-header title-font-normal font-bold font-color-title">Inventario</div>');
+    var headerRow = $('<div class="row is-header title-font-normal font-bold font-color-title">Alijo</div>');
     leftColumn.append(headerRow);
     var contentRow = $('<div class="row is-content"/>');
     leftColumn.append(contentRow);

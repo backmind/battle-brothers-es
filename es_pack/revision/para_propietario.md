@@ -1,0 +1,9 @@
+# Revisión de los corpus: lo que queda para el propietario
+
+Revisión del 28/10/2026 de `base_es.nut` y `mod_legends_es.nut` contra el inglés con Fable 5.1 (`es_pack/tools/revisar_corpus.py`), con una segunda pasada de verificación. El detalle está en `hallazgos_<corpus>.jsonl` (primera pasada) y `verificacion_<corpus>.jsonl` (veredicto y corrección mínima).
+
+Aplicado el 29/10 en la rama `revision-corpus`, con las decisiones del propietario: añadidos y variantes copiadas de la clave gemela, sentido dudoso (Gimp como «Sumiso»), registro y crudeza, y las omisiones y errores de sentido de grado medio.
+
+## Colores cambiados en Legends (pendiente, 88 pares)
+
+En 88 pares de `mod_legends_es.nut` (ninguno en base) el castellano cambia el token de color del inglés: casi siempre `%negative%` por `%positive%` en reducciones que benefician al jugador (por ejemplo, #6305: «reduced by [color=%negative%]90%[/color]» con «se reduce un [color=%positive%]90%[/color]»), y en #9072 un `#135213` fijo en lugar de `%positive%`. No se tocan ahora: el propietario fijó el 29/10 una regla nueva, verde lo que beneficia y rojo lo que perjudica a quien lleva el efecto, que se aplicará en una pasada posterior sobre estos pares y los que la regla alcance. Pares (número de orden en el corpus, el `// #N` de `revisar_corpus.py`): 1855, 1861, 1863, 1865, 1874, 1918, 1920, 1934, 1939, 1940, 1999, 2003, 2015, 2017, 2034, 2039, 2090, 2148, 2154, 3444, 3445, 3447, 3448, 3469, 3470, 6305, 6307, 6308, 6309, 6323, 6328, 6336, 6353, 8861, 8970, 9072, 9073, 9082, 9083, 9084, 9085, 9103, 9160, 9166, 9186, 9187, 9188, 9189, 9190, 9215, 9216, 9240, 9575, 9609, 9610, 9621, 10854, 12022, 12121, 12127, 12779, 12865, 12921, 12970, 12984, 13090, 13092, 13093, 13097, 13101, 13102, 13103, 13157, 13158, 13160, 13259, 13299, 13300, 13304, 13376, 13390, 13391, 13459, 13926, 13927, 13970, 14026, 14219.

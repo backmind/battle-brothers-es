@@ -231,6 +231,62 @@ def test_checks_no_avisa_de_puntuacion_correcta():
     assert revisar(datos)["PUNTUACION"] == []
 
 
+def test_checks_avisa_de_cita_con_comillas_rectas():
+    from checks import revisar
+    datos = [("He said 'no'", "Dijo 'no' y se fue"),
+             ('Read "this"', 'Lee "esto".'),
+             ("%SPEECH_ON%'Me'", "%SPEECH_ON%'Yo' no voy")]
+    assert len(revisar(datos)["COMILLAS"]) == 3
+
+
+def test_checks_no_avisa_de_apostrofos_ni_de_comillas_espanolas():
+    from checks import revisar
+    datos = [("He said 'no'", "Dijo «no», y luego “sí”"),
+             ("Barad' Dur", "Barad' Dur"),
+             ("Off to town", "¿Van pa' %settlement%? No se molesten, 'tá bien"),
+             ("<pre>Ruthless<mid>; font-size: 16px;'>Now", "<pre>Despiadado<mid>; font-size: 16px;'>Actual")]
+    assert revisar(datos)["COMILLAS"] == []
+
+
+def test_checks_avisa_de_ortografia_anterior_a_2010():
+    from checks import revisar
+    datos = [("He laughed", "Se rió de él"),
+             ("The ex-hunter", "El ex-cazador"),
+             ("The former beggar left", "El ex mendigo se fue"),
+             ("'Go.'", "«Vete.»")]
+    assert len(revisar(datos)["ORTOGRAFIA"]) == 4
+
+
+def test_checks_avisa_de_rayas_incisos_millares_y_cargos():
+    from checks import revisar
+    datos = [("A", "Las criaturas \u2014gelatinosas\u2014 salen"),
+             ("B", "Difunde tu - aparente - reputación"),
+             ("C", "Reúne 2.000 coronas"),
+             ("D", "Encuentras al Visir sentado en su trono con sus sirvientes")]
+    assert len(revisar(datos)["ORTOGRAFIA"]) == 4
+
+
+def test_checks_no_avisa_de_rangos_etiquetas_ni_nombres():
+    from checks import revisar
+    datos = [("A", "Inflige 15 - 40 de daño"),
+             ("B", "Obituario - Mostrar ventajas"),
+             ("C", "Reúne 10.000 coronas y 2000 más"),
+             ("D", "La Capa del Emperador"),
+             ("E", "Encuentras al visir sentado en su trono con sus sirvientes")]
+    assert revisar(datos)["ORTOGRAFIA"] == []
+
+
+def test_checks_no_avisa_de_la_ortografia_vigente():
+    from checks import revisar
+    datos = [("He laughed by the river", "Se rio junto al río"),
+             ("A former prisoner of war", "Un ex prisionero de guerra y un exmendigo"),
+             ("'Go...'", "«Vete...» y «ya»."),
+             ("Extra pay", "Un extra por eso")]
+    avisos = revisar(datos)
+    assert avisos["ORTOGRAFIA"] == []
+    assert avisos["TILDES"] == []
+
+
 def test_checks_participio_con_token_de_genero_no_es_vosotros():
     from checks import revisar
     datos = [("Plant the banner", "Plantar el estandarte"),
@@ -1299,17 +1355,22 @@ def test_feminizar_titulos():
         "el Charlatán": "la Charlatana",       # -án
         "el Bailarín": "la Bailarina",         # -ín
         "el Lobo Solitario": "la Loba Solitaria",
-        "el Cazador de brujas": "la Cazadora de brujas",  # corta en la preposición
-        "el Hijo secreto": "la Hija secreta",
-        "el Que no muere": "la Que no muere",
-        "el Sin techo": "la Sin techo",
+        "el Cazador de Brujas": "la Cazadora de Brujas",  # corta en la preposición
+        "el Hijo Secreto": "la Hija Secreta",
+        "el Secreto": "la Secreto",            # sustantivo, invariable
+        "El Torbellino": "La Torbellino",
+        "el Que no Muere": "la Que no Muere",
+        "el Sin Techo": "la Sin Techo",
         "el Príncipe del Desierto": "la Princesa del Desierto",  # irregular
         "el Barón Ladrón": "la Baronesa Ladrona",
-        "el Hombre cabra": "la Mujer cabra",
+        "el Hombre Cabra": "la Mujer Cabra",
         "el Mayor": "la Mayor",                # invariable
         "el Martillo": "la Martillo",
         "el Buitre Dorado": "la Buitre Dorado",  # tras una invariable, se corta
         "el Águila": "el Águila",              # a tónica: no cambia
+        "El Lobo Solitario": "La Loba Solitaria",  # «The X» de las listas
+        "El Titán": "La Titán",
+        "El Águila": "El Águila",
     }
     for masc, fem in casos.items():
         assert feminizar(masc) == fem, masc
@@ -1320,7 +1381,9 @@ def test_feminizar_titulos():
 def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     """Cada excepción tiene que corresponder a un título que existe: si el
     corpus cambia y deja de usarla, sobra; y la tabla no recoge pares que no
-    sean «the X» → «el X»."""
+    sean «the X» → «el X» o «The X» → «El X». Los 27 títulos de caballero
+    errante que Legends toma de LadyTitles entran en masculino y salen en
+    femenino (duda 4 de la revisión de listas)."""
     from build_dist import corpus_del_pack
     from titulos import EXCEPCIONES, INVARIABLES, tabla
 
@@ -1329,7 +1392,13 @@ def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     t = tabla(pares)
     assert t["el Valiente"] == "la Valiente"
     assert t["el Penitente"] == "la Penitente"
-    assert all(m.startswith("el ") and f.startswith("la ") for m, f in t.items())
+    assert t["el Blanco"] == "la Blanca"  # «the White», de la vidente de Legends
+    assert t["El Centinela"] == "La Centinela"
+    assert t["El Misericordioso"] == "La Misericordiosa"
+    assert t["El Unicornio"] == "La Unicornio"
+    assert all((m.startswith("el ") and f.startswith("la ")) or (m.startswith("El ") and f.startswith("La "))
+               for m, f in t.items())
+    assert not any("." in m for m in t)  # las frases que empiezan por «El» no entran
     palabras = {p for m in t for p in m.split(" ")}
     assert set(EXCEPCIONES) - palabras == set()
     assert INVARIABLES <= {es for _, es in pares}
@@ -1359,10 +1428,35 @@ def test_sonda_del_enganche_con_legends(tmp_path):
         pytest.skip("sin la fuente de Legends (lotes.py extraer)")
     nut = tmp_path / "titulos_es.nut"
     nut.write_bytes(emite(tabla([("the Brave", "el Valiente"),
-                                 ("the Old Wolf", "el Viejo Lobo")])).encode("utf-8"))
+                                 ("the Old Wolf", "el Viejo Lobo"),
+                                 ("the White", "el Blanco")])).encode("utf-8"))
     env = dict(os.environ, ROSETTA_DIR=str(REPO), LEGENDS_DIR=str(legends), TITULOS_NUT=str(nut))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_legends.nut")],
                        capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida
+
+
+def test_los_enganches_de_clase_base_aceptan_clases_sin_m():
+    """Corre sq_probe_legends_herencia.nut. Legends 20 tiene hijas de skill que
+    no declaran m, y los ::mods_hookBaseClass de legends.nut leían o.m al subir
+    por la herencia: el error impedía cargar esos scripts de Legends
+    (legend_demon_hound_aura_source_effect, legend_rss_radiance_effect). No
+    necesita la fuente de Legends; sin intérprete Squirrel, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    env = dict(os.environ, ROSETTA_DIR=str(REPO))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_legends_herencia.nut")],
+                       capture_output=True, env=env, timeout=300)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida
 
@@ -1384,6 +1478,298 @@ def _stdlib_descomprimido(destino):
     with zipfile.ZipFile(z) as f:
         f.extractall(destino)
     return destino
+
+
+def test_sonda_de_los_nombres_con_titulo(tmp_path):
+    """Corre sq_probe_titulos.nut con el runtime real de Rosetta y los pares que
+    irían al zip: los nombres que el juego compone con el título pegado (caso
+    44 de los hooks) salen con el título en castellano. Necesita un intérprete
+    Squirrel y stdlib; sin ellos, se salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        if c["id"] != "vanilla":
+            continue
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.append(IDS)
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_titulos.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
+    """Corre sq_probe_msu_avisos.nut con el runtime real de Rosetta, los pares
+    que irían al zip y el compat.nut real de Legends 20: los avisos de mods
+    incompatibles de la ventana de MSU salen en castellano, también con la
+    frase de recambio detrás, aunque se manden antes de instalar el enganche.
+    El popup es el popup.nut real de MSU, una tabla y no una instancia.
+    Necesita la fuente de Legends 20, mod_msu.zip en DATA_DIR, un intérprete
+    Squirrel y stdlib."""
+    import os
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+    from measure_coverage import _valor_env
+
+    sq = localiza_interprete()
+    legends = REPO / "es_pack" / "legends" / "fuente"
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    if not (legends / "mod_legends" / "compat.nut").is_file():
+        pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    msu = Path(_valor_env("DATA_DIR") or ".") / "mod_msu.zip"
+    if not msu.is_file():
+        pytest.skip("sin mod_msu.zip en DATA_DIR")
+    popup = tmp_path / "popup.nut"
+    with zipfile.ZipFile(msu) as z:
+        popup.write_bytes(z.read("scripts/mods/msu/popup.nut"))
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = []
+    for c in corpus_del_pack():
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    packs.insert(1, IDS)
+    packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), LEGENDS_DIR=str(legends),
+               MSU_POPUP=str(popup), SONDA_PACKS=";".join(str(p) for p in packs))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_msu_avisos.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_sonda_de_la_cadena_de_enganches_con_legends():
+    """Corre sq_probe_cadena_legends.nut: con el fichero de hooks real del pack
+    y los .nut reales de Legends 20 que tocan sus clases, en el orden de
+    registro de Modern Hooks, ninguna función del pack queda debajo de una
+    sustitución de Legends ni envuelta por Legends sin un motivo anotado en la
+    sonda. Necesita la fuente de Legends 20 y un intérprete Squirrel."""
+    import os
+    import re
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    legends = REPO / "es_pack" / "legends" / "fuente" / "mod_legends"
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    if not (legends / "load.nut").is_file():
+        pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
+    hooks = REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battle_brothers_es_hooks.nut"
+    clases = set(re.findall(r'"scripts/([\w/]+)"', hooks.read_text(encoding="utf-8")))
+    # Los directorios en el orden de mod_legends/load.nut; load.nut al final,
+    # que registra su enganche de main_menu_screen después de incluirlos.
+    ficheros, vistos = [], set()
+    for d in ["!!config", "!config/outfit", "!config", "config", "helper", "system", "register", "hooks"]:
+        for f in sorted((legends / d).rglob("*.nut"), key=lambda p: p.as_posix().lower()):
+            if f in vistos:
+                continue
+            vistos.add(f)
+            texto = f.read_text(encoding="utf-8", errors="replace")
+            if any(f'"{c}"' in texto for c in clases):
+                ficheros.append(f)
+    ficheros.append(legends / "load.nut")
+    assert len(ficheros) > 30, ficheros
+    env = dict(os.environ, HOOKS_NUT=str(hooks), LEGENDS_HOOKS=";".join(str(f) for f in ficheros))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_cadena_legends.nut")],
+                       capture_output=True, env=env)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+    assert "AVISO" not in salida, salida[-6000:]
+
+
+def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
+    """Corre js_probe_msu_ajustes.js con node: con el msu_new_campaign_dialog.js
+    real de Legends (de su zip en DATA_DIR), la pantalla de ajustes dice
+    «Ajustes de mods» y «Aceptar», y la página de campaña nueva «Nueva campaña»
+    y «Empezar campaña» con la lista de mods oculta, en los dos órdenes de carga
+    de los JS. Necesita node y el zip de Legends; sin ellos, se salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    if not zip_legends.is_file():
+        pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+    dialogo = tmp_path / "msu_new_campaign_dialog.js"
+    with zipfile.ZipFile(zip_legends) as z:
+        dialogo.write_bytes(z.read("ui/mods/msu_new_campaign_dialog.js"))
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_msu_ajustes.js"),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "msu_es.js"), str(dialogo)],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
+    """Corre js_probe_popups.js con node sobre popup.js y msu_connection.js de
+    MSU y fps_module.js de Modern Hooks (de sus zips en DATA_DIR) y msu_es.js:
+    la ventana de avisos de MSU (título, botón, recuento y actualizaciones) y la
+    de errores de MH salen en castellano, estén dibujadas antes o después de
+    cargar msu_es.js. Necesita node y los dos zips; sin ellos, se salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    data = Path(_valor_env("DATA_DIR") or ".")
+    piezas = {
+        "popup.js": (data / "mod_msu.zip", "ui/mods/msu/popup.js"),
+        "msu_connection.js": (data / "mod_msu.zip", "ui/mods/msu/msu_connection.js"),
+        "fps_module.js": (data / "mod_modern_hooks.zip", "ui/screens/root/modules/fps_module.js"),
+    }
+    rutas = []
+    for nombre, (zip_, dentro) in piezas.items():
+        if not zip_.is_file():
+            pytest.skip("sin %s en DATA_DIR" % zip_.name)
+        destino = tmp_path / nombre
+        with zipfile.ZipFile(zip_) as z:
+            destino.write_bytes(z.read(dentro))
+        rutas.append(str(destino))
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_popups.js"), *rutas,
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "msu_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_sonda_de_los_anchos_del_juego_base():
+    """Corre js_probe_anchos.js con node: con el módulo real del puerto y
+    anchos_es.js, los destinos van en una sola línea y los largos con la letra
+    menor. Necesita node; sin él, se salta."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_anchos.js"),
+                        str(SRC / "ui/screens/world/modules/world_town_screen/world_town_screen_travel_dialog_module.js"),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js")], capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_el_rotulo_del_coste_es_el_de_cada_pantalla():
+    """«Up Front», lo que se paga por delante en el desglose de costes, es
+    «Inicial» al contratar en la ciudad, donde después viene el pago diario, y
+    «Total» donde se paga una sola vez. Con Legends lo comprueba
+    js_probe_legends_ui.js sobre sus JS."""
+    import re
+
+    from build_dist import SRC
+
+    rotulos = {f.name: re.findall(r'"costs-label [^"]*">([^<]*)<', f.read_text(encoding="utf-8"))
+               for f in (SRC / "ui/screens/world").rglob("*.js")}
+    assert {n: r for n, r in rotulos.items() if r} == {
+        "world_town_screen_hire_dialog_module.js": ["Inicial", "Diario"],
+        "world_town_screen_travel_dialog_module.js": ["Total"],
+        "world_town_screen_taxidermist_dialog_module.js": ["Total"],
+        "world_campfire_screen_hire_dialog_module.js": ["Total"],
+    }
+
+
+def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
+    """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
+    zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
+    actualización sale en castellano, y lo que decide por un texto que el pack
+    traduce sigue funcionando. Necesita node y el zip de Legends; sin ellos, se
+    salta."""
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    if not zip_legends.is_file():
+        pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+    with zipfile.ZipFile(zip_legends) as z:
+        z.extractall(tmp_path, [n for n in z.namelist() if n.startswith("ui/") and n.endswith(".js")])
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_legends_ui.js"), str(tmp_path / "ui"),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "legends_es.js")],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
+def test_los_valores_de_las_listas_de_ajustes_de_legends_tienen_traduccion():
+    """Los botones de los ajustes de lista enseñan el valor en inglés, y
+    legends_es.js solo lo traduce si todos los valores del ajuste están en su
+    mapa `ajustes`. Cada EnumSetting de modsettings.nut tiene que estar entero."""
+    import ast
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    fuente = REPO / "es_pack" / "legends" / "fuente" / "mod_legends" / "register" / "modsettings.nut"
+    if not fuente.is_file():
+        pytest.skip("sin la fuente de Legends (lotes.py extraer)")
+    js = (SRC / "ui" / "mods" / "mod_battle_brothers_es" / "legends_es.js").read_text(encoding="utf-8")
+    bloque = re.search(r"var ajustes = \{(.*?)\};", js, re.S).group(1)
+    traducidos = {ast.literal_eval(m) for m in re.findall(r"^\s*('(?:[^'\\]|\\.)*'):", bloque, re.M)}
+    faltan = []
+    for linea in fuente.read_text(encoding="utf-8").split("\n"):
+        if linea.lstrip().startswith("//"):
+            continue
+        for valores in re.findall(r"EnumSetting\(\"\w+\", \"[^\"]*\", \[([^\]]*)\]", linea):
+            faltan += [v for v in re.findall(r"\"([^\"]*)\"", valores) if v not in traducidos]
+    assert not faltan, faltan
 
 
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
@@ -1431,6 +1817,29 @@ def test_sonda_de_los_textos_que_monta_legends(tmp_path):
         assert bien == total > 30, salida[-6000:]
 
 
+def test_los_origenes_llevan_todos_el_mismo_formato():
+    """Los orígenes con cabeceras doradas van como en el juego base: entradilla,
+    línea en blanco, y un salto simple antes de cada cabecera siguiente. Legends
+    mezcla formatos, y al copiarlos se veían distintos unos de otros."""
+    import re
+
+    from build_dist import REPO
+
+    vistos, mal = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        texto = (REPO / "es_pack" / "corpus" / nombre).read_text(encoding="utf-8")
+        for n, linea in enumerate(texto.split("\n"), 1):
+            m = re.match(r'\s*es = "\[p=c\]\[img\][^"]*?\[/img\]\[/p\](?:\[p\])?(.*)"$', linea)
+            saltos = m and re.findall(r"((?:\\n)+) *\[color=#dda21f\]", m[1])
+            if not saltos:
+                continue
+            vistos += 1
+            if (saltos != ["\\n\\n"] + ["\\n"] * (len(saltos) - 1) or m[1].startswith(" ")
+                    or "\\n " in m[1] or "  " in m[1] or m[1].endswith("\\n\\n")):
+                mal.append("%s:%d" % (nombre, n))
+    assert vistos > 50 and mal == []
+
+
 def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
     """Las descripciones de las tiendas del campamento y dos intros de eventos se
     montan sumando literales; Rosetta ve la suma, así que el corpus tiene que
@@ -1456,8 +1865,11 @@ def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
     sumas = {}
     for t in ["commander", "crafting", "enchanter", "fletcher", "gatherer", "healer", "rest", "scout", "training", "workshop"]:
         texto = (fuente / "entity/world/camp/buildings" / (t + "_building.nut")).read_text(encoding="utf-8")
-        cuerpo = re.search(r"function getDescription\(\)\s*\{(.*?)return desc;", texto, re.S).group(1)
-        sumas[t] = "".join(cadena(m.group(1)) for m in re.finditer(r"desc\s*(?:\+=|=\s*desc\s*\+)\s*" + lit, cuerpo))
+        cuerpo = re.search(r"function getDescription\(\)\s*\{(.*?)return desc;", texto, re.S)
+        if cuerpo is None:
+            continue  # Legends 20 devuelve un solo literal, que el extractor ya ve
+        sumas[t] = "".join(cadena(m.group(1)) for m in re.finditer(r"desc\s*(?:\+=|=\s*desc\s*\+)\s*" + lit,
+                                                                   cuerpo.group(1)))
     for rel, img, nombre, n in [("legend_escaped_slaves_intro_event.nut", "event_161", "introText", 5),
                                 ("escaped_slaves/legend_slave_recovers_event.nut", "event_05", "EventText", 6)]:
         texto = (fuente / "events/events/legends/scenario" / rel).read_text(encoding="utf-8")
@@ -1929,6 +2341,63 @@ def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
+    """La causa de muerte tiene que caber en su columna con el nombre del
+    matador detrás. Cada verbo del base tiene dos pares, el suelto y el patrón
+    con « by <killed:str>», y los dos dicen lo mismo."""
+    from build_dist import CORPUS
+
+    texto = CORPUS.read_text(encoding="utf-8")
+    pares = dict(re.findall(r'^\s*en = "(.*)"\r?\n\s*es = "(.*)"', texto, re.M))
+    cola = " by <killed:str>"
+    verbos = {en[:-len(cola)]: es for en, es in pares.items() if en.endswith(cola)}
+    assert len(verbos) > 30
+    sueltos = {en: es for en, es in verbos.items() if en in pares}
+    assert len(sueltos) > 30
+    assert [(en, pares[en], es) for en, es in sueltos.items() if es != pares[en] + " por <killed>"] == []
+    assert [es for es in verbos.values() if len(es) > len("Muerto a martillazos por <killed>")] == []
+
+
+def test_la_causa_del_obituario_cabe_en_su_columna(tmp_path):
+    """Corre js_probe_obituario.js con node sobre la pantalla del pack. Sin
+    node, se salta."""
+    _sonda_obituario(tmp_path, con_legends=False)
+
+
+def test_la_causa_del_obituario_cabe_en_la_columna_de_legends(tmp_path):
+    """Lo mismo sobre la pantalla real de Legends, de su zip en DATA_DIR. Sin
+    node o sin el zip, se salta."""
+    _sonda_obituario(tmp_path, con_legends=True)
+
+
+def _sonda_obituario(tmp_path, con_legends):
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    pantalla = SRC / "ui/screens/world/world_obituary_screen.js"
+    if con_legends:
+        zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+        if not zip_legends.is_file():
+            pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+        pantalla = tmp_path / "world_obituary_screen.js"
+        with zipfile.ZipFile(zip_legends) as z:
+            pantalla.write_bytes(z.read("ui/screens/world/world_obituary_screen.js"))
+    r = subprocess.run([node, str(REPO / "es_pack/tools/js_probe_obituario.js"), str(pantalla),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js"), "34.9" if con_legends else "32"],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp_path):
     """La causa de muerte se guarda como verbo + " by " + matador. Hasta Rosetta
     0.5.x el verbo llegaba en inglés; desde la 0.6.0 llega ya traducido
@@ -1975,3 +2444,257 @@ def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
         ui = sorted(n for n in z.namelist() if n.startswith("ui/"))
     assert ui == sorted(arco for _, arco in ficheros())
     assert "ui/mods/mod_battle_brothers_es/legends_es.js" in ui
+
+
+# Const.Strings.ShipNames: los 43 del juego base (scripts/config/strings.nut) y
+# los 20 que Legends añade al redefinir la lista (mod_legends/hooks/config/strings.nut).
+BARCOS_BASE = (
+    "Summer Daze", "Merry Mist", "Howl of the Sea", "Coral Secret", "Sandy Bay",
+    "Lady of the Sea", "Solitaire", "Brunhild", "Mathilda", "Comet", "Tetrarch",
+    "Lofjord", "Autumn Wind", "Poundmaker", "Brakel", "Seven Stars", "Dark Omen",
+    "Concord", "Albatros", "Golden Horse", "Sea Nymph", "Twisted Fate",
+    "King's Bounty", "Bald Monk", "Golden Sun", "Vanity", "Brazen", "Tiger's Claw",
+    "Sycamore", "Noble Runner", "Bleak Moon", "Clansman", "Whale's Voyage",
+    "Quickmatch", "Blackfly", "Ejnar Erikson", "Lindwurm", "Supreme", "Griffon",
+    "Axford", "Bertha", "Seagull", "Belzebub",
+)
+BARCOS_LEGENDS = (
+    "Wanderlust", "Kelvin", "The Aldenham", "Dauntless", "The Upright",
+    "Admiral Adam", "Seaskipper", "Indomitable", "Loyal Express", "Madam Alberta",
+    "Tancred", "Mimic", "Prosperity", "Waukin", "Final Saga", "Gilded Oars",
+    "Cheerful Sturgeon", "Mistpiercer", "Pequod", "Oceanroad",
+)
+
+
+def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
+    """El juego mete el nombre en «un barco llamado '%shipname%'», y el inglés
+    no lleva artículo: el «El» de navío que se añadía sobraba. Solo lo lleva
+    el que en inglés empieza por «The». Tampoco queda un «'s» inglés, que
+    además casa con la regla del posesivo cuando un tooltip ya traducido
+    vuelve a pasar por el traductor («El King's Bounty» salía «Recompensa de
+    El King»). Todos los nombres de la lista tienen par."""
+    from build_dist import CORPUS
+
+    pares = {}
+    for ruta in (CORPUS, CORPUS.parent / "mod_legends_es.nut"):
+        for b in load_blocks(ruta):
+            if classify(b) == "dist":
+                pares.setdefault(get_field(b, "en"), get_field(b, "es"))
+    assert len(BARCOS_BASE) == 43 and len(BARCOS_LEGENDS) == 20
+    sin_par = [en for en in BARCOS_BASE + BARCOS_LEGENDS if en not in pares]
+    assert sin_par == []
+    malos = [(en, pares[en]) for en in BARCOS_BASE + BARCOS_LEGENDS
+             if (pares[en].startswith("El ") and not en.startswith("The "))
+             or "'s" in pares[en]]
+    assert malos == []
+
+
+def _packs_como_en_el_zip(tmp_path):
+    """Los packs del base y de Legends como van al zip, en el orden del preload,
+    y al lado orden.nut y memo.nut, el orden de reglas y la memoria de
+    translate() que el preload lleva dentro."""
+    from build_dist import (CORPUS, IDS, REPO, SRC, cabecera, corpus_del_pack, emit,
+                            es_golosa, literalizar)
+
+    base = tmp_path / "base_es.nut"
+    dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
+    emit(base, [literalizar(b) for b in dist])
+    packs = [base, IDS, SRC / "mod_battle_brothers_es" / "claves.nut"]
+    for c in corpus_del_pack()[1:]:
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs.append(p)
+    preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
+    orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
+    memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", preload, re.S)
+    assert orden and memo, "el preload perdió ordenaReglas o la memoria de translate()"
+    (tmp_path / "orden.nut").write_bytes(
+        ('if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};\n'
+         + orden.group(0)).encode("utf-8"))
+    (tmp_path / "memo.nut").write_bytes(memo.group(0).encode("utf-8"))
+    return packs
+
+
+def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
+    """Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._, y en Legends 20
+    cada línea de tooltip ya traducida vuelve a pasar por ahí: si un «es» casa
+    con otro par o con una regla, el jugador lee la segunda traducción («El
+    King's Bounty» salía «Recompensa de El King»). Corre
+    sq_probe_doble_pasada.nut con el runtime real, los packs como en el zip y
+    el orden y la memoria del preload: ningún valor literal ni por id del base
+    o de Legends cambia, pasa del tope de llamadas o lanza un error, salvo las
+    excepciones anotadas en la sonda. Sin intérprete Squirrel o sin stdlib, se
+    salta."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs),
+               SONDA_ORDEN=str(tmp_path / "orden.nut"), SONDA_MEMO=str(tmp_path / "memo.nut"),
+               SONDA_TOPE="3000")
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_doble_pasada.nut")],
+                       capture_output=True, env=env, timeout=600)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    # sq.exe vuelca la pila de cada excepción, también de las que la sonda
+    # captura: las líneas de la sonda son las que empiezan por dos espacios.
+    propias = "\n".join(l for l in salida.splitlines() if l.startswith(("  ", "FALLOS")))
+    print(propias[-3000:])
+    assert "FALLOS: 0" in salida, propias[-6000:] or salida[-6000:]
+
+
+def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
+    """Grim, Violent y Cord son nombres de personaje en Legends y piezas de los
+    nombres de arma. Corre sq_probe_nombres_de_pila.nut con el runtime real y
+    los packs como en el zip: el nombre suelto se queda y «Grim Sword» sale
+    «Espada recta de mal gesto». Sin intérprete Squirrel o sin stdlib, se
+    salta; que no hay par suelto se comprueba siempre."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, corpus_del_pack
+    from check_syntax import localiza_interprete
+
+    sueltos = {get_field(b, "en") for c in corpus_del_pack() for b in load_blocks(c["ruta"])}
+    assert not {"Grim", "Violent", "Cord"} & sueltos
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_nombres_de_pila.nut")],
+                       capture_output=True, env=env, timeout=120)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-3000:]
+
+
+def test_las_casas_que_no_cambian_llevan_su_von_escrito():
+    """Rosetta, después de la 0.6.0, da por traducido un par idéntico: la regla
+    «von <name:t>» sacaría «de Kaltenborn» para las casas que conservan su
+    nombre y lo tienen como par en el base. Cada una necesita su literal."""
+    from build_dist import CORPUS, REPO
+
+    tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
+    pares = dict(re.findall(r'\ben = "([^"\n]*)"\n\s*es = "([^"\n]*)"', CORPUS.read_text(encoding="utf-8")))
+    iguales = [en for en, es in (l.split("\t")[:2] for l in tabla.splitlines()[1:])
+               if en == es and pares.get(en) == en]
+    assert iguales
+    assert [en for en in iguales if pares.get("von " + en) != "von " + en] == []
+
+
+def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
+    """Las casas nobles se nombran con literales que a veces son también un arma
+    o un pueblo. Corre sq_probe_casas.nut con el runtime real, los packs como en
+    el zip y el fichero de hooks: cada casa de casas_nobles.tsv sale con su
+    castellano en todas las formas en que el juego la compone. Si están las
+    fuentes del juego o de Legends, comprueba además que no falta ninguna. Sin
+    intérprete Squirrel o sin stdlib, se salta la parte de la sonda."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+    from rutas import ARBOLES
+
+    tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
+    casas = [l.split("\t")[:2] for l in tabla.splitlines()[1:]]
+    nombres = [c[0] for c in casas]
+    assert len(set(nombres)) == len(nombres) and all(len(c) == 2 and all(c) for c in casas)
+    for fuente in (REPO / "es_pack/legends/fuente/mod_legends/hooks/config/strings.nut",
+                   ARBOLES / "original_current/scripts/config/strings.nut"):
+        if fuente.is_file():
+            m = re.search(r"NobleHouseNames\s*(?:<-|=)\s*\[(.*?)\]",
+                          fuente.read_text(encoding="utf-8", errors="replace"), re.S)
+            assert m, fuente
+            assert set(re.findall(r'"([^"]+)"', m.group(1))) - set(nombres) == set()
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = _packs_como_en_el_zip(tmp_path)
+    (tmp_path / "casas.nut").write_bytes(
+        ("return [\n" + "".join('["%s", "%s"],\n' % tuple(c) for c in casas) + "];\n").encode("utf-8"))
+    env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"),
+               SONDA_CASAS=str(tmp_path / "casas.nut"))
+    r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_casas.nut")],
+                       capture_output=True, env=env, timeout=120)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "CASAS: %d\n" % len(casas) in salida.replace("\r", "") and "FALLOS: 0" in salida, salida[-3000:]
+
+
+def _fallos_resaltado(es):
+    """Lo que incumple la regla de resaltado en la descripción de un origen."""
+    fallos = ["color %s" % c for c in re.findall(r"\[color=([^\]]*)\]", es)
+              if c not in ("#dda21f", "#1e861e", "#a22424")]
+    # El dorado es de las cabeceras: solo al empezar una línea.
+    fallos += ["dorado a mitad de línea: " + m[1] for m in re.finditer(r"\[color=#dda21f\](.*?)\[/color\]", es)
+               if not re.search(r"(^|\n|\[p\])\s*$", es[:m.start()])]
+    # Los datos van en verde o rojo: aquí se quitan y no debe quedar ninguno.
+    resto = re.sub(r"\[color=#(1e861e|a22424)\].*?\[/color\]", "", es)
+    fallos += ["sin marcar: " + m for m in re.findall(r"\d+ ?%|\+\d+", resto)]
+    fallos += ["ventaja sin marcar: " + m for m in re.findall(r"\bla ventaja «?[A-ZÁÉÍÓÚÑ]\w*", resto)]
+    return fallos
+
+
+def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
+    """Descripciones de los orígenes (decisión de Yass del 22/12): cabeceras en
+    dorado, y en verde o rojo la cifra o la ventaja que favorece o perjudica.
+    Si el color es el que toca, o si falta un dato sin cifra, no lo ve el test."""
+    from build_dist import CORPUS
+    from lotes import bloques
+
+    assert _fallos_resaltado("[p][color=#dda21f]Uno:[/color] Un [color=#1e861e]5%[/color] más.[/p]") == []
+    for malo in ("[color=%positive%]5%[/color]", "Hay [color=#dda21f]brutos[/color]", "un 5% más",
+                 "obtiene la ventaja Berserker", "obtiene la ventaja «Esquivar»", "obtienen +10"):
+        assert _fallos_resaltado(malo), malo
+
+    vistos, malos = 0, []
+    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+        for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
+            if ("scenarios\\world\\" not in b.file or not b.es or "[color=" not in b.es
+                    or (b.contexto and not b.contexto.endswith("m.Description"))):
+                continue
+            vistos += 1
+            malos += [(nombre, b.file.split("\\")[-1], f) for f in _fallos_resaltado(b.es)]
+    assert vistos > 50, vistos
+    assert malos == []
+
+
+def test_las_marcas_de_color_de_legends_solo_van_donde_el_ingles_las_lleva():
+    """%positive%, %perk% y las demás las sustituye Legends al montar el texto con
+    ::Legends.tooltip. Si el inglés no lleva ninguna, su texto no pasa por ahí:
+    la marca llega tal cual al BBCode, que pinta en negro el color que no
+    entiende (lo vio un jugador en las descripciones de los orígenes)."""
+    from build_dist import CORPUS
+    marcas = re.compile(r"\[color=%\w+%\]")
+    malos = []
+    for corpus in sorted(CORPUS.parent.glob("*.nut")):
+        for bloque in load_blocks(corpus):
+            en, es = get_field(bloque, "en"), get_field(bloque, "es")
+            if en and es and marcas.search(es) and not marcas.search(en):
+                malos.append((corpus.name, en[:80]))
+    assert malos == []

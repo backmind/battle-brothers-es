@@ -6,7 +6,7 @@ Instrucciones para quien traduzca un lote de `es_pack/legends/lotes/`, sea una p
 
 Recibes `NNNN.nut`. Lo editas en el sitio y no tocas nada fuera de él: ni el corpus, ni el `NNNN.orig.nut`, ni otros lotes.
 
-La cabecera trae el número de lote, la versión de Legends y, bajo `// GLOSARIO:`, los términos que aparecen en el lote con la traducción fijada. Cada par lleva encima su `// FILE:` (el fichero de Legends del que sale) y su `// context:` (la ruta de código que lo usa: `create.m.Name` es un nombre, `Options.Text` un botón de evento, `m.Description` una descripción). Si Legends retocó un texto del juego base, el par lleva además `// base: en="..." es="..."` con el texto original y su traducción de la 1.0: parte de ella, cambia lo que cambió el inglés y corrige lo que la 1.0 tenga mal frente al inglés (sentido, añadidos que el inglés no tiene, crudeza rebajada, erratas). Cada corrección se anota dentro del bloque, antes del `en`, con una línea `        // corrige base: ...` que diga qué y por qué, para llevarla después a la 1.0.
+La cabecera trae el número de lote, la versión de Legends y, bajo `// GLOSARIO:`, los términos que aparecen en el lote con la traducción fijada. Cada par lleva encima su `// FILE:` (el fichero de Legends del que sale) y su `// context:` (la ruta de código que lo usa: `create.m.Name` es un nombre, `Options.Text` un botón de evento, `m.Description` una descripción). Si Legends retocó un texto del juego base, el par lleva además `// base: en="..." es="..."` con el texto original y su traducción de la 1.0: parte de ella, cambia lo que cambió el inglés y corrige lo que la 1.0 tenga mal frente al inglés (sentido, añadidos que el inglés no tiene, crudeza rebajada, erratas). Cada corrección se anota dentro del bloque, antes del `en`, con una línea `        // corrige base: ...` que diga qué y por qué, para llevarla después a la 1.0. Si el par retoca un texto que ya estaba traducido en la versión anterior del mod, lleva encima `// antes: en="..." es="..."` con el inglés viejo y su traducción: parte de ella y cambia solo lo que cambió el inglés. Esa línea no se toca; la fusión la quita.
 
 Con cada par puedes hacer cuatro cosas, y nada más:
 
@@ -26,7 +26,9 @@ Las reglas que no se pueden romper, los textos con variables y el estilo están 
 - Los términos del glosario de la cabecera se usan tal cual, sin sinónimos. Si un término aparece como `(pendiente)`, deja una duda.
 - En textos de interfaz (botones, nombres, etiquetas), longitud parecida a la del inglés: el hueco es el mismo.
 - Respeta el registro del personaje que habla. La voz del corpus es americana (tuteo y "ustedes", nunca "vosotros") y se conserva la crudeza del original sin rebajarla.
-- Los nombres de pila y los topónimos inventados (Ottmar, Wiesendorf, Urug Wargash) se dejan como están. Lo que tiene significado transparente en inglés se traduce: epítetos ("the Pious", "el Piadoso"), lugares descriptivos ("Dark Vault", "Cripta oscura"), nombres de objetos ("Warblade", "Cuchilla de guerra").
+- Los nombres de pila y los topónimos opacos (Ottmar, Kravlund, Urug Wargash) se dejan como están, igual que los de Warhammer que trae Legends (Altdorf, Drakenhof). Lo que tiene significado transparente en inglés se traduce: epítetos ("the Pious", "el Piadoso"), lugares descriptivos ("Dark Vault", "Cripta oscura"), nombres de objetos ("Warblade", "Cuchilla de guerra"). Los topónimos alemanes con sentido también, como los pueblos del base (Finsterwalde, «Bosque Tenebroso»; Rot Keep, «Torreón Rojo»); el criterio completo está en `es_pack/corpus/VACIOS.md`.
+- Ortografía académica vigente y comillas «», con “” dentro de una cita y ‘’ en un tercer nivel; nunca comillas rectas para citar, aunque el inglés las use. El punto, detrás de la comilla de cierre; «rio» y «guion» sin tilde; «exmendigo» junto, pero «ex cazador furtivo» separado. Cargos en minúscula («el visir», «el emperador»), salvo las antonomasias como el Falso Rey o el Dorado. «2000» sin punto, «50%» pegado, y los incisos entre comas o paréntesis, nunca con rayas ni guiones. Detalle en «Estilo» de CONTRIBUTING.
+- El visir que te contrata puede ser mujer en Legends: va con los tokens del empleador, «%art_employer% visir» («el visir» o «la visir»), «%Art_employer% visir» en inicio de frase, «%del_employer% visir» y «%al_employer% visir», y lo que concuerde con él también lleva su token («agobiad%o_employer%»).
 
 ## Vocabulario de mecánica
 
@@ -59,6 +61,10 @@ Lo que la 1.0 fijó y el glosario automático no recoge, porque el juego lo escr
 | perk tree | árbol de ventajas |
 | talent (estrellas de atributo) | talento |
 | skill | habilidad |
+| hit chance, chance to hit | probabilidad de acertar ("una probabilidad adicional de 10% de acertar"); en el aviso de combate, "prob. de acertar" |
+| Knockback | empujones ("inmune a los empujones y a los agarres"); el verbo *knock back* es "hacer retroceder" |
+| Warden (el espíritu de la Vala) | Guardián |
+| Lance | Lanzón como arma suelta; en los compuestos, "lanza" (Lanza de fuego, Lanza de justa decorativa) |
 
 **"perk" es "ventaja"**, nunca "habilidad", "talento", "pericia" ni "beneficio": "habilidad" es "skill" y "talento" son las estrellas de atributo, como en la 1.0 ("estrellas de talento", "Sin talento"). En Legends los tres conviven en el mismo tooltip.
 
@@ -86,6 +92,10 @@ Omite los tokens ingleses que en castellano no hacen falta ("%their% sword" es "
 | `%del%`, `%Del%` | del | de la | `las manos %del% erudit%o%` |
 | `%al%`, `%Al%` | al | a la | `mira %al% erudit%o%` |
 | `%ese%`, `%Ese%` | ese | esa | `%ese% %hombre%` |
+| `%pareja%`, `%Pareja%` | esposa | esposo | «%their% %partner% died»: `su %pareja% murió` |
+| `%vizconde%`, `%Vizconde%` | vizconde | vizcondesa | «A %viscount% of the realm»: `%Un% %vizconde% del reino` |
+
+`%pareja%` es la pareja del personaje, así que va al revés que los demás: el hombre tiene esposa. Sin género, el juego pone «pareja». Sustituyen a `%partner%` y `%viscount%` del inglés.
 
 Solo valen si el inglés del par lleva un token de pronombre del mismo personaje: si el inglés usa `%their_bro%`, el castellano usa `%o_bro%`; si usa `%their%`, `%o%`. No hay `%El%`: el juego no sabe poner en mayúscula la «é», y en castellano el sujeto casi siempre se omite. La fusión rechaza cualquier otro token que no esté en el inglés.
 

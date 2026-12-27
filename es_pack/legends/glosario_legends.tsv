@@ -12,9 +12,11 @@ Hissing Sands	Arenas sibilantes	contrato	mod_legends\hooks\contracts\contracts\h
 Horror In The Woods	Horror en el bosque	contrato	scripts\contracts\contracts\legend_spider_abductions_contract.nut	
 Hunger Pangs (Legendary)	Punzadas de hambre (Legendario)	contrato	scripts\contracts\contracts\legend_hunting_skin_ghouls_contract.nut	
 Hunt: Nobles	Caza: nobles	contrato	scripts\contracts\contracts\legend_camp_legion_hunt_nobles_contract.nut	
+Hunt: Northmen	Caza: norteños	contrato	scripts\contracts\contracts\legend_camp_legion_hunt_barbarians_contract.nut	como Hunt: Nobles=Caza: nobles
 Hunting Redback Webknechts (Legendary)	Caza a los Webknechts de lomo rojo (Legendario)	contrato	scripts\contracts\contracts\legend_hunting_redback_webknechts_contract.nut	contiene: Webknechts
 Hunting Stollwurms (Legendary)	Caza a los Stollwurms (Legendario)	contrato	scripts\contracts\contracts\legend_hunting_stollwurms_contract.nut	
 Hunting a Mountain (Legendary)	Caza a una montaña (Legendario)	contrato	scripts\contracts\contracts\legend_hunting_rock_unholds_contract.nut	
+Intercept City State Supplies	Intercepta suministros de la ciudad estado	contrato	scripts\contracts\contracts\legend_camp_nomads_raid_caravan_contract.nut	imperativo como los demás contratos; ciudad-estado como en el corpus
 Intimidation	Intimidación	contrato	mod_legends\hooks\contracts\contracts\raze_attached_location_contract.nut	
 King of Knives (Legendary)	El Rey de los Cuchillos (Legendario)	contrato	scripts\contracts\contracts\legend_bandit_army_contract.nut	contiene: King
 Laying Siege	Poner sitio	contrato	mod_legends\hooks\contracts\contracts\siege_fortification_contract.nut	
@@ -24,6 +26,7 @@ Purge the Undead	Purga a los no muertos	contrato	mod_legends\hooks\contracts\con
 Relic Hunt	Caza de reliquias	contrato	mod_legends\hooks\contracts\contracts\find_artifact_contract.nut	
 Rescue Mission	Misión de rescate	contrato	mod_legends\hooks\contracts\contracts\free_greenskin_prisoners_contract.nut	
 Scuttling Horrors	Horrores correteantes	contrato	mod_legends\hooks\contracts\contracts\hunting_webknechts_contract.nut	
+Siege	Asedio	contrato	scripts\contracts\contracts\legend_camp_legion_siege_contract.nut	
 Smuggle item	Contrabando	contrato	scripts\contracts\contracts\legend_camp_smuggle_contract.nut	
 Southern Raids	Incursiones sureñas	contrato	mod_legends\hooks\contracts\contracts\intercept_raiding_parties_contract.nut	
 Taking Action	Pasar a la acción	contrato	scripts\contracts\contracts\legend_preemptive_beasts_contract.nut	
@@ -149,7 +152,7 @@ Threads of Fate	Hilos del destino	efecto	mod_legends\!!config\effects_defs.nut
 Threw Sand	Lanzó arena	efecto	mod_legends\!!config\effects_defs.nut	
 Tipsy	Alegre	efecto	mod_legends\!!config\effects_defs.nut	
 Vengeance!	¡Venganza!	efecto	mod_legends\!!config\effects_defs.nut	contiene: Vengeance
-Warden Damage Scaling	Escalado de daño del guardián	efecto	mod_legends\!!config\effects_defs.nut	
+Warden Damage Scaling	Escalado de daño del Guardián	efecto	mod_legends\!!config\effects_defs.nut	
 Warmth	Calidez	efecto	mod_legends\!!config\effects_defs.nut	
 Well Tended	Bien atendido	efecto	mod_legends\!!config\effects_defs.nut	
 Wolfsbane Scent	Olor a acónito	efecto	mod_legends\!!config\effects_defs.nut	
@@ -157,6 +160,8 @@ Ancient Gladiator	Gladiador ancestral	entidad	mod_legends\!!config\_global.nut
 Ancient Gladiators	Gladiadores ancestrales	entidad	mod_legends\!!config\_global.nut	contiene: Gladiators
 Ancient Pyramid	Pirámide Antigua	entidad	scripts\entity\world\locations\legendary\legend_mummy_location.nut	
 Armored Sighthound	Lebrel con armadura	entidad	mod_legends\!!config\_global.nut	
+Bandit Executioner	Verdugo bandido	entidad	mod_legends\!!config\_global.nut	Executioner=Verdugo en el base; orden como Bandit Outrider=Batidor bandido
+Bandit Executioners	Verdugos bandidos	entidad	mod_legends\!!config\_global.nut	
 Bandit Outrider	Batidor bandido	entidad	mod_legends\!!config\_global.nut	
 Bandit Outriders	Batidores bandidos	entidad	mod_legends\!!config\_global.nut	
 Bandit Rabble	Chusma bandida	entidad	mod_legends\!!config\_global.nut	
@@ -174,6 +179,7 @@ Basilisk Sentries	Basiliscos centinela	entidad	mod_legends\!!config\_global.nut
 Basilisk Sentry	Basilisco centinela	entidad	mod_legends\!!config\_global.nut	
 Bear	Oso	entidad	mod_legends\!!config\_global.nut	
 Bears	Osos	entidad	mod_legends\!!config\_global.nut	
+Beast Den	Guarida de bestias	entidad	scripts\entity\world\locations\legend_beast_den_location.nut	nombre de ubicación
 Blacksmith	Herrero	entidad	mod_legends\!!config\_global.nut	
 Blacksmiths	Herreros	entidad	mod_legends\!!config\_global.nut	
 Building Effort	Obras de construcción	entidad	scripts\entity\world\settlements\situations\legend_building_effort_situation.nut	
@@ -203,6 +209,9 @@ Embalmed Soldiers	Soldados embalsamados	entidad	mod_legends\!!config\_global.nut
 Enchanter	Encantador	entidad	scripts\entity\world\camp\buildings\enchanter_building.nut	
 Enraged Hyena	Hiena enfurecida	entidad	mod_legends\!!config\_global.nut	contiene: Hyena
 Enraged Hyenas	Hienas enfurecidas	entidad	mod_legends\!!config\_global.nut	contiene: Hyenas
+Escaped Gladiator	Gladiador fugado	entidad	mod_legends\!!config\_global.nut	
+Escaped Gladiators	Gladiadores fugados	entidad	mod_legends\!!config\_global.nut	contiene: Gladiators
+Executioners	Verdugos	entidad	mod_legends\!!config\_global.nut	Nomad Executioners=Verdugos nómadas en el base
 Farmhands	Peones de granja	entidad	mod_legends\!!config\_global.nut	
 Fencer	Esgrimista	entidad	mod_legends\!!config\_global.nut	
 Fencers	Esgrimistas	entidad	mod_legends\!!config\_global.nut	
@@ -229,6 +238,8 @@ Free Company Spearman	Lancero de compañía libre	entidad	mod_legends\!!config\_
 Free Company Spearmen	Lanceros de compañía libre	entidad	mod_legends\!!config\_global.nut	
 Goblin Berserker	Berserker goblin	entidad	mod_legends\!!config\_global.nut	contiene: Goblin
 Goblin Berserkers	Berserkers goblins	entidad	mod_legends\!!config\_global.nut	contiene: Goblin
+Goblin Fiend	Engendro goblin	entidad	mod_legends\!!config\_global.nut	contiene: Goblin; fiends=engendros en el corpus
+Goblin Fiends	Engendros goblins	entidad	mod_legends\!!config\_global.nut	contiene: Goblin; plural goblins como Goblin Harriers
 Goblin Harrier	Hostigador goblin	entidad	mod_legends\!!config\_global.nut	contiene: Goblin
 Goblin Harriers	Hostigadores goblins	entidad	mod_legends\!!config\_global.nut	contiene: Goblin
 Goblin Tribe Defender	Defensor tribal goblin	entidad	mod_legends\!!config\_global.nut	contiene: Goblin
@@ -248,6 +259,7 @@ Horses	Caballos	entidad	mod_legends\!!config\_global.nut
 Höllenhund	Höllenhund	entidad	mod_legends\!!config\_global.nut	
 Höllenhunds	Höllenhunds	entidad	mod_legends\!!config\_global.nut	
 Infected Bandit	Bandido infectado	entidad	mod_legends\!!config\_global.nut	
+Kitchen	Cocina	entidad	scripts\entity\world\camp\buildings\kitchen_building.nut	edificio del campamento; Camp Kitchen=Cocina del campamento
 Manhunter Handgonner	Cañonero cazahombres	entidad	mod_legends\!!config\_global.nut	
 Manhunter Handgonners	Cañoneros cazahombres	entidad	mod_legends\!!config\_global.nut	
 Manhunter Veteran	Cazahombres veterano	entidad	mod_legends\!!config\_global.nut	contiene: Veteran
@@ -263,11 +275,14 @@ Necrosavant Lord	Señor necrosavante	entidad	mod_legends\!!config\_global.nut	co
 Necrosavant Lords	Señores necrosavantes	entidad	mod_legends\!!config\_global.nut	contiene: Necrosavant
 Orc Behemoth	Behemot orco	entidad	mod_legends\!!config\_global.nut	
 Orc Behemoths	Behemots orcos	entidad	mod_legends\!!config\_global.nut	
+Orc Dreadnought	Orco acorazado	entidad	mod_legends\!!config\_global.nut	es el antiguo Orc Elite=Orco de élite renombrado; como Armored Unhold=Trol acorazado
+Orc Dreadnoughts	Orcos acorazados	entidad	mod_legends\!!config\_global.nut	
 Orc Elite	Orco de élite	entidad	mod_legends\!!config\_global.nut	
 Orc Elites	Orcos de élite	entidad	mod_legends\!!config\_global.nut	
 Orc Mad Berserker	Berserker orco enloquecido	entidad	mod_legends\!!config\_global.nut	
 Orc Mad Berserkers	Berserkers orcos enloquecidos	entidad	mod_legends\!!config\_global.nut	
 Orc Tyrant	Tirano orco	entidad	mod_legends\!!config\_global.nut	
+Orc Tyrants	Tiranos orcos	entidad	mod_legends\!!config\_global.nut	Orc Tyrant=Tirano orco
 Painting Tent	Tienda de pintura	entidad	scripts\entity\world\camp\buildings\painter_building.nut	
 Patrol Station	Puesto de patrulla	entidad	scripts\entity\world\camp\buildings\scout_building.nut	
 Poachers	Cazadores furtivos	entidad	mod_legends\!!config\_global.nut	
@@ -279,7 +294,7 @@ Repair Tent	Tienda de reparaciones	entidad	scripts\entity\world\camp\buildings\r
 Rest	Descanso	entidad	scripts\entity\world\camp\buildings\rest_building.nut	
 Robber Barons	Barones ladrones	entidad	mod_legends\!!config\_global.nut	
 Rock Unhold	Trol de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unhold
-Rock Unholds	Trols de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unholds
+Rock Unholds	Troles de roca	entidad	mod_legends\!!config\_global.nut	contiene: Unholds
 Royal Guard	Guardia real	entidad	mod_legends\!!config\_global.nut	
 Royal Guards	Guardias reales	entidad	mod_legends\!!config\_global.nut	
 Salvage Tent	Tienda de recuperación	entidad	scripts\entity\world\camp\buildings\workshop_building.nut	
@@ -319,29 +334,206 @@ Witch Hunters	Cazadores de brujas	entidad	mod_legends\!!config\_global.nut
 Woodcutter	Leñador	entidad	mod_legends\!!config\_global.nut	
 Woodsfolk	Gente del bosque	entidad	mod_legends\!!config\_global.nut	
 Word of Mouth	Boca a boca	entidad	scripts\entity\world\settlements\situations\legend_word_of_mouth_situation.nut	
+Arrogant	Arrogante	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; masculino como Ambitious=Ambicioso
+Bog Unholds	Troles de pantano	faccion	mod_legends\hooks\factions\actions\send_beast_roamers_action.nut	contiene: Unholds; Frost Unhold=Trol de escarcha
+Bureaucratic	Burocrático	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Collector	Coleccionista	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; The Collector=El Coleccionista
+Cosmopolitan	Cosmopolita	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Courageous	Valeroso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; The Courageous=la Valerosa
+Cultured	Culto	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble (mecenas de las artes). DUDA: «Culto» puede leerse como el sustantivo; alternativas «Refinado» o «Ilustrado»
+Cursed	Maldito	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Cursed=el Maldito
+Decadent	Decadente	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Destitute	Arruinado	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: Ruin has come to this family
+Diplomatic	Diplomático	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Distrustful	Desconfiado	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Frost Unholds	Troles de escarcha	faccion	mod_legends\hooks\factions\actions\send_beast_roamers_action.nut	contiene: Unholds; Frost Unhold=Trol de escarcha
+Generous	Generoso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Generous=el Generoso
+Inbred	Endogámico	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: obsesión por la pureza de sangre
+Industrious	Laborioso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Man of the People	Hombre del pueblo	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: popular entre el pueblo llano
+Marauder	Merodeador	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Marauder=el Merodeador
+Mercantile	Mercantil	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Merciful	Misericordioso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Merciful=el Misericordioso
+Mystical	Místico	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Parsimonious	Parsimonioso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: escatima recursos aunque el pueblo pase hambre
+Peaceful	Pacífico	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Pious	Piadoso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Pious=el Piadoso
+Prosperous	Próspero	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Ruthless	Desalmado	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Ruthless=el Desalmado en el base
+Schemer	Intrigante	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; the Schemer=el Intrigante
+Scholarly	Estudioso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble; no Erudito para no chocar con Scholar=Erudito
+Sheriff	Alguacil	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: hace cumplir la ley de forma justa. DUDA: alternativa «Alguacil», más literal pero es oficio y no rasgo
+Spiteful	Rencoroso	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Stewardly	Administrador	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble: buenos administradores de tierras y recursos
+Traditionalist	Tradicionalista	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Tyrant	Tirano	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Unstable	Inestable	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Vigilant	Vigilante	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Visionary	Visionario	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Warmonger	Belicista	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Wise	Sabio	faccion	mod_legends\config\z_mod_factions.nut	rasgo de casa noble
+Alcohol Preparation	Preparación de alcohol	general	mod_legends\!!config\professions_defs.nut	profesión; como Meal Preparation=Preparación de comidas
+Ammo Scrounger	Rapiñador de munición	general	mod_legends\!!config\professions_defs.nut	profesión: recupera munición de los cadáveres
+Amusing Ourselves to Death	Divertirse hasta morir	general	mod_legends\!!config\professions_defs.nut	profesión; guiño al libro de Neil Postman, título de su edición en castellano
+Ancient Knowledge	Saber antiguo	general	mod_legends\!!config\professions_defs.nut	profesión; como Herbcraft=Saber herbario
+Armored Warhound	Mastín de guerra con armadura	general	scripts\crafting\blueprints\unused\legend_armored_hound_blueprint.nut	contiene: Warhound; como Armored Sighthound=Lebrel con armadura
 Armors	Armaduras	general	mod_legends\config\world_entity_common.nut	
+Backstab	Puñalada trapera	general	mod_legends\!!config\actives_defs.nut	habilidad: puñalada a un objetivo distraído; Stab=Puñalada
+Ballade in the Making	Balada en ciernes	general	mod_legends\!!config\professions_defs.nut	profesión
+Bandage Bales	Fardos de vendas	general	mod_legends\!!config\professions_defs.nut	profesión; como Ammunition Bundles=Fardos de munición y Bandages=Vendas
 Basilisks	Basiliscos	general	mod_legends\config\spawnlist_beasts.nut	
+Black Book	Libro negro	general	mod_legends\!!config\professions_defs.nut	profesión: libro de deudas y recompensas; no el objeto The Black Book=El Libro Negro del base
+Bog Iron	Hierro de pantano	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Bog Unhold Passive	Pasiva de trol de pantano	general	mod_legends\!!config\trait_defs.nut	contiene: Unhold Passive; como Rock Unhold Passive=Pasiva de trol de roca
+Bracing for Impact	Preparándose para el impacto	general	mod_legends\!!config\effects_defs.nut	efecto de ¡A cubierto!; gerundio como Holding the Line
+Braggart	Fanfarrón	general	mod_legends\!!config\professions_defs.nut	profesión; the Braggart=el Fanfarrón
+Brutal Savage	Salvaje brutal	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Butcher Barber	Barbero carnicero	general	mod_legends\!!config\professions_defs.nut	profesión: el barbero cirujano que amputa
+Cacophony	Cacofonía	general	mod_legends\!!config\actives_defs.nut	habilidad
+Cactus Stems	Tallos de cactus	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Carouser	Juerguista	general	mod_legends\!!config\professions_defs.nut	profesión
+Cartographer	Cartógrafo	general	mod_legends\!!config\professions_defs.nut	profesión
+Charlatan	Charlatán	general	mod_legends\!!config\professions_defs.nut	profesión: fabrica aceite de serpiente
+Chosen Berserker	Berserker elegido	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo de comandante
+Coal	Carbón	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
 Company Heater Shield	Escudo triangular de la compañía	general	scripts\crafting\blueprints\shields\legend_heater_shield_blueprint.nut	contiene: Heater Shield
 Company Kite Shield	Escudo lágrima de la compañía	general	scripts\crafting\blueprints\shields\legend_kite_shield_blueprint.nut	contiene: Kite Shield
 Company Tower Shield	Escudo de torre de la compañía	general	scripts\crafting\blueprints\shields\legend_tower_shield_blueprint.nut	
 Contract Categories	Categorías de contrato	general	mod_legends\system\debug_logging.nut	
 Contract Categories (Verbose)	Categorías de contrato (detallado)	general	mod_legends\system\debug_logging.nut	
+Coordinating Volleys	Coordinando descargas	general	mod_legends\!!config\effects_defs.nut	efecto; Coordinated Volleys=Descargas coordinadas
+Copper Ore	Mineral de cobre	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección; gold ore=mineral de oro en el base
+Core	Básico	general	mod_legends\afterHooks\profession_tooltips.nut	nombre del árbol de profesiones por defecto; se concatena en From the + nombre + profession tree. DUDA: alternativas «Principal» o «Común»; la frase concatenada necesitará patrón
+Cornered	Acorralado	general	mod_legends\!!config\trait_defs.nut	rasgo racial del hombre lobo
+Crownlings	Cuentacoronas	general	mod_legends\patch\bdplus\bdp_spawnlist.nut	nombre de grupo de la lista de aparición; crownlings=cuentacoronas en el corpus
+Crucified	Crucificado	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo; sustituye al Converted Crusader=Cruzado convertido del base
+Cull	Sacrificar	general	mod_legends\!!config\actives_defs.nut	habilidad de hacha contra enemigos con la moral rota. DUDA: alternativas «Diezmar» o «Rematar»
+Cut to the Chase	Ir al grano	general	mod_legends\!!config\professions_defs.nut	profesión
+Death Inducement	Inducción de la muerte	general	mod_legends\!!config\effects_defs.nut	efecto de poción (recuperación de fatiga)
+Diplomacy	Diplomacia	general	mod_legends\!!config\professions_defs.nut	profesión
+Draining Touch	Toque drenante	general	mod_legends\!!config\actives_defs.nut	habilidad; como Death Touch=Toque mortal y Drain Life=Drenar vida
+Driftwood	Madera de deriva	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Drill Sergeant	Instructor	general	mod_legends\!!config\professions_defs.nut	contiene: Sergeant; profesión; The Drill Sergeant=El Instructor en el seguidor del base. DUDA: «Sargento instructor» respeta Sergeant=Sargento pero rompe con el base
+Dry Herbs	Hierbas secas	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Dustmourn Coating	Recubrimiento de polvo fúnebre	general	mod_legends\!!config\effects_defs.nut	efecto de poción; como Kinetic Coating=Recubrimiento cinético. DUDA: Dustmourn es un compuesto inventado; alternativa dejarlo como nombre propio, «Recubrimiento de Dustmourn»
+Enchanter's Assistant	Ayudante del encantador	general	mod_legends\!!config\professions_defs.nut	profesión; Enchanter=Encantador
 Exotic	Exótico	general	mod_legends\config\world_entity_common.nut	
+Exsanguinate	Desangrar	general	mod_legends\!!config\actives_defs.nut	habilidad; Exsanguination=Desangramiento
+Eye for Talent	Ojo para el talento	general	mod_legends\!!config\professions_defs.nut	profesión: muestra las estrellas de talento de los reclutas
+Ferret It Out	Huronear	general	mod_legends\!!config\professions_defs.nut	profesión: encontrar botín escondido
+Field Surgery	Cirugía de campaña	general	mod_legends\!!config\professions_defs.nut	profesión; como Field Repairs=Reparaciones de campaña
+Firewood	Leña	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Flowing Slash	Corte fluido	general	mod_legends\!!config\actives_defs.nut	habilidad; Slash=Corte
+Food Preservation	Conservación de alimentos	general	mod_legends\!!config\professions_defs.nut	profesión; el corpus ya dice conservación de alimentos
 Foods	Comida	general	mod_legends\config\world_entity_common.nut	
+Forceful Swings	Golpes contundentes	general	mod_legends\!!config\effects_defs.nut	efecto; Forceful Swing=Golpe contundente
+Friends in Right Places	Amigos bien situados	general	mod_legends\!!config\professions_defs.nut	profesión
+Full Draw	Tensión máxima	general	mod_legends\!!config\actives_defs.nut	habilidad de arco: tensar a fondo
 Ghosts	Fantasmas	general	mod_legends\hooks\config\spawnlist_zombies.nut	
+Gold Ore	Mineral de oro	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Grain	Grano	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Grand Resilience	Gran resiliencia	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Granite	Granito	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Greased Palms	Manos untadas	general	mod_legends\!!config\professions_defs.nut	profesión: sobornar a los guardias de caravana
+Gut	Destripar	general	mod_legends\!!config\actives_defs.nut	habilidad
+Hammer Them Out	A golpe de martillo	general	mod_legends\!!config\professions_defs.nut	contiene: Hammer; profesión: velocidad de reparación
+Hardwood	Madera dura	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Headhunter's Focus	Concentración del cazador de cabezas	general	mod_legends\!!config\effects_defs.nut	efecto de poción; Head Hunter=Cazador de cabezas, Heartwood Focus=Concentración del duramen
+Hexe Ichor	Icor de Hexe	general	mod_legends\!!config\effects_defs.nut	contiene: Hexe; efecto; Hexe Ichor Potion=Poción de icor de Hexe
+Highwayman	Salteador	general	mod_legends\!!config\professions_defs.nut	profesión; Highwayman's Rest=Descanso del Salteador
+Horse Courser	Corcel	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo de caballo; Courser=Corcel; se omite Horse por redundante
+Horse Destrier	Destrero	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo de caballo; Destrier=Destrero; se omite Horse por redundante
+Horse Rouncey	Rocín	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo de caballo; Rouncey=Rocín; se omite Horse por redundante
+Horserider	Jinete	general	mod_legends\!!config\effects_defs.nut	efecto especial; Horse Rider=Jinete
+House Guard	Guardia de la casa	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo: guerreros de casa noble
+Hyper-Mutated Circulatory System	Sistema circulatorio hipermutado	general	mod_legends\!!config\effects_defs.nut	contiene: Mutated Circulatory System; efecto de poción; el base escribe Sistema circulatorio Mutado con mayúscula, que parece errata
+Immobilized	Inmovilizado	general	mod_legends\!!config\effects_defs.nut	efecto
+Iron Ore	Mineral de hierro	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Kraken Horn Plate	Placa de cuerno de Kraken	general	scripts\crafting\blueprints\legend_horn_plate_blueprint.nut	contiene: Kraken; Horn Plate; Horn Plate=Placa de cuerno
+Lay of the Land	Reconocer el terreno	general	mod_legends\!!config\professions_defs.nut	profesión; el corpus traduce getting a lay of the land como reconociendo el terreno
+Leatherworking	Peletería	general	mod_legends\!!config\professions_defs.nut	profesión: fabricar equipo de cuero
 Legends Mod	Mod Legends	general	scripts\!mods_preload\register_legends.nut	
+Lightning Reflexes	Reflejos relámpago	general	mod_legends\!!config\effects_defs.nut	efecto
 Lindwurm's Helmet	Yelmo de Lindwurm	general	scripts\crafting\blueprints\armor\helmet\legend_lindwurm_helmet_blueprint.nut	contiene: Lindwurm's; Helmet
+Malice Unguis	Garra de malicia	general	mod_legends\!!config\effects_defs.nut	efecto de poción; unguis es latín por uña o garra. DUDA: alternativa dejarlo como latinismo, «Malice Unguis»
+Master Assassin	Maestro asesino	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo de comandante
+Materialist	Materialista	general	mod_legends\!!config\professions_defs.nut	profesión
+Mead Warmth	Calidez del hidromiel	general	mod_legends\!!config\effects_defs.nut	efecto; Warmth=Calidez
+Metalworking	Metalistería	general	mod_legends\!!config\professions_defs.nut	profesión: fabricar equipo de metal
 Misc	Miscelánea	general	mod_legends\config\world_entity_common.nut	
 Mountain Armor	Armadura de montaña	general	scripts\crafting\blueprints\armor\chest\legend_mountain_armor_blueprint.nut	
 Mummies	Momias	general	mod_legends\config\spawnlist_undead.nut	
+Mutated Muscles	Músculos mutados	general	mod_legends\!!config\effects_defs.nut	efecto de poción; como Mutated Glands=Glándulas mutadas
+Negotiator	Negociante	general	mod_legends\!!config\professions_defs.nut	profesión; The Negotiator=El Negociante en el seguidor del base
+Nightwatch	Guardia nocturno	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo; Night Watch=Guardia nocturno en Legends 19
+On the Grapevine	De oídas	general	mod_legends\!!config\professions_defs.nut	profesión: rumores de asentamientos cercanos
+One Man's Trash	La basura de otros	general	mod_legends\!!config\professions_defs.nut	profesión (desguace). DUDA: juego con el refrán; alternativa «Basura ajena»
+Paralyze	Paralizar	general	mod_legends\!!config\actives_defs.nut	habilidad
+Peat	Turba	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Personal Seal	Sello personal	general	mod_legends\!!config\professions_defs.nut	profesión
+Petardry	Artificiería	general	mod_legends\!!config\professions_defs.nut	profesión: bombas y granadas
+Petrified Wood	Madera petrificada	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Piercing Javelin	Jabalina perforante	general	mod_legends\!!config\actives_defs.nut	habilidad; como Piercing Bolt=Virote perforante
+Poisoned (basilisk)	Envenenado (basilisco)	general	mod_legends\!!config\effects_defs.nut	contiene: Poisoned; efecto
+Poisoned (goblin)	Envenenado (goblin)	general	mod_legends\!!config\effects_defs.nut	contiene: Poisoned; efecto
+Poisoned (redback)	Envenenado (lomo rojo)	general	mod_legends\!!config\effects_defs.nut	contiene: Poisoned; efecto
+Poisoned (rune)	Envenenado (runa)	general	mod_legends\!!config\effects_defs.nut	contiene: Poisoned; efecto
+Poisoned (spider)	Envenenado (araña)	general	mod_legends\!!config\effects_defs.nut	contiene: Poisoned; efecto
+Predator's Agility	Agilidad del depredador	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Prepared to Inflict Knockback	Listo para hacer retroceder	general	mod_legends\!!config\effects_defs.nut	efecto; Prepared to Inflict Knockback.=Listo para hacer retroceder.
+Prosthetics	Prótesis	general	mod_legends\!!config\professions_defs.nut	profesión
+Rat	Rata	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección (caza)
+Rationing	Racionamiento	general	mod_legends\!!config\professions_defs.nut	profesión
+Reanimator	Reanimador	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo; The Reanimator=El Reanimador
+Redback Spider Bite	Mordida de araña de lomo rojo	general	mod_legends\!!config\actives_defs.nut	habilidad; Redback Spider=Araña de lomo rojo
 Repairs	Reparaciones	general	scripts\ui\screens\world\modules\camp_screen\camp_repair_dialog_module.nut	
+Reserve Bundles	Fardos de reserva	general	mod_legends\!!config\professions_defs.nut	profesión: capacidad de munición
+Retaliation	Represalia	general	mod_legends\!!config\effects_defs.nut	efecto de Devolver el favor; Barbarian Retaliation=Represalia bárbara
+Rotten Wood	Madera podrida	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Sandstone	Arenisca	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Schrat Wood	Madera de schrat	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Scrap Wood	Restos de madera	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Seaweed	Algas	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Serum of Resentment	Suero de resentimiento	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Shady Deals	Tratos turbios	general	mod_legends\!!config\professions_defs.nut	profesión; Shady=Turbio
+Silver Ore	Mineral de plata	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	contiene: Silver; recolección
+Silver Tongued	Lengua de plata	general	mod_legends\!!config\professions_defs.nut	contiene: Silver; profesión; respeta Silver=Plata. DUDA: el modismo castellano es «Pico de oro»
+Size Them Up	Tomarles la medida	general	mod_legends\!!config\professions_defs.nut	profesión: atributos de los reclutas
 Skinghoul Armor	Armadura de necrófago desollado	general	scripts\crafting\blueprints\armor\chest\legend_skin_armor_blueprint.nut	
+Skinning	Desuello	general	mod_legends\!!config\professions_defs.nut	profesión
+Slave	Esclavo	general	mod_legends\!!config\backgrounds_defs.nut	trasfondo; the Slave=el Esclavo
 Slaves	Esclavos	general	mod_legends\hooks\config\spawnlist_southern.nut	
+Slumber	Sopor	general	mod_legends\!!config\actives_defs.nut	habilidad: adormecer a un enemigo
+Spot the Tells	Detectar las señales	general	mod_legends\!!config\professions_defs.nut	profesión: rasgos de los reclutas
+Tailoring	Sastrería	general	mod_legends\!!config\professions_defs.nut	profesión; tailoring=sastrería en el corpus
+The Third Eye	El tercer ojo	general	mod_legends\!!config\effects_defs.nut	contiene: Third Eye; efecto de poción; Third Eye=Tercer ojo
+Thick Skin	Piel gruesa	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Thorny Dragonhide	Piel de dragón espinosa	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Thrifty	Ahorrador	general	mod_legends\!!config\professions_defs.nut	profesión
 Tips	Consejos	general	scripts\encounters\camp\_legend_tips_encounter.nut	
+Titan's Power	Poder del titán	general	mod_legends\!!config\effects_defs.nut	efecto de poción
 Tournament competitors	Competidores del torneo	general	mod_legends\config\spawnlist_tournament.nut	
 Tournament partipants	Participantes del torneo	general	mod_legends\config\spawnlist_tournament.nut	
+Tradesman	Comerciante	general	mod_legends\!!config\professions_defs.nut	profesión: renombre al vender mercancías. DUDA: el corpus tiene el título the Tradesman=el Artesano
+Trailblazer	Abrecaminos	general	mod_legends\!!config\professions_defs.nut	profesión: velocidad en terreno difícil
+Trophy Carving	Tallado de trofeos	general	mod_legends\!!config\professions_defs.nut	profesión
+Tundra Moss	Musgo de tundra	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Unchained Fury	Furia desatada	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Unflagging Energy	Energía incansable	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Uplifting Touch	Toque alentador	general	mod_legends\!!config\effects_defs.nut	efecto de poción
+Use Redback Poison	Usar veneno de lomo rojo	general	mod_legends\!!config\actives_defs.nut	habilidad; Redback Poison=Veneno de lomo rojo
+Vala Trance Malevolent	Trance malévolo de la vala	general	mod_legends\!!config\effects_defs.nut	efecto; Vala Trance=Trance de la vala
+Volley	Descarga	general	mod_legends\!!config\actives_defs.nut	habilidad; Coordinated Volleys=Descargas coordinadas
+Vulture	Buitre	general	mod_legends\!!config\professions_defs.nut	profesión; The Vulture=El Buitre
+Warfork Disarm	Desarmar con horca de guerra	general	mod_legends\!!config\actives_defs.nut	habilidad; Warfork=Horca de guerra
 Warlock Cloak	Capa de brujo	general	scripts\crafting\blueprints\armor\chest\cloaks\legend_warlock_cloak_blueprint.nut	
 Warlock Skull Faceplate	Máscara de calavera de brujo	general	scripts\crafting\blueprints\armor\helmet\legend_warlock_skull_blueprint.nut	
+Weapon Coated with Poison	Arma recubierta con veneno	general	mod_legends\!!config\effects_defs.nut	efecto; el base ya dice Weapon coated with poison=Arma recubierta con veneno
+Whip Them Into Shape	Ponerlos en forma	general	mod_legends\!!config\professions_defs.nut	profesión; Whip them in Shape=Ponerlos en forma en Legends 19
+White Wolf Bite	Mordida de lobo blanco	general	mod_legends\!!config\actives_defs.nut	habilidad
+Wild Herbs	Hierbas silvestres	general	mod_legends\config\z_legends_camp_gathering_target_defs.nut	recolección
+Wine Tipsy	Alegre por el vino	general	mod_legends\!!config\effects_defs.nut	efecto; Tipsy=Alegre
+Witchhunters	Cazadores de brujas	general	mod_legends\hooks\config\spawnlist_humans.nut	nombre de grupo de la lista de aparición; Witch Hunters=Cazadores de brujas
 Zombies	Zombis	general	mod_legends\hooks\config\spawnlist_zombies.nut	
 Albedo	Albedo	habilidad	mod_legends\!!config\actives_defs.nut	
 Banshee Scream	Grito de banshee	habilidad	mod_legends\!!config\actives_defs.nut	
@@ -489,7 +681,7 @@ Run Through	Atravesar	habilidad	mod_legends\!!config\actives_defs.nut
 Rust	Oxidar	habilidad	mod_legends\!!config\actives_defs.nut	
 Scry	Escrutar	habilidad	mod_legends\!!config\actives_defs.nut	
 Scry Area (Trance)	Escrutar zona (Trance)	habilidad	mod_legends\!!config\actives_defs.nut	
-Second Wind	Segundo aire	habilidad	mod_legends\!!config\actives_defs.nut	
+Second Wind	Segundo aliento	habilidad	mod_legends\!!config\actives_defs.nut	
 Shadow Mist	Niebla de sombras	habilidad	mod_legends\!!config\actives_defs.nut	
 Shatter Shield	Destrozar escudo	habilidad	mod_legends\hooks\skills\actives\split_shield.nut	
 Shoot Dart	Disparar dardo	habilidad	mod_legends\!!config\actives_defs.nut	
@@ -589,6 +781,9 @@ Armor Rune Sigil: Resilience	Sello rúnico de armadura: Resiliencia	objeto	mod_l
 Armor Rune Sigil: Safety	Sello rúnico de armadura: Seguridad	objeto	mod_legends\config\runes_armor.nut	
 Art of War	El arte de la guerra	objeto	scripts\items\misc\legend_class_skill_book_item.nut	
 Bag of Darts	Bolsa de dardos	objeto	scripts\items\ammo\legend_darts.nut	
+Balanced Rucksack	Mochila equilibrada	objeto	scripts\items\misc\legend_balanced_rucksack_item.nut	
+Bandage	Venda	objeto	mod_legends\hooks\items\accessory\bandage_item.nut	objeto; Bandages=Vendas
+Bandage (Used)	Venda (usada)	objeto	mod_legends\hooks\items\accessory\bandage_item.nut	como Holy Water (Used)=Agua bendita (usada)
 Banshee Essence	Esencia de banshee	objeto	scripts\items\misc\legend_banshee_essence_item.nut	
 Barbarian Drum	Tambor bárbaro	objeto	mod_legends\hooks\items\weapons\barbarians\drum_item.nut	
 Basilisk Cloak	Capa de basilisco	objeto	scripts\items\legend_armor\cloak\legend_basilisk_cloak.nut	
@@ -622,6 +817,7 @@ Broad Head Bolts	Virotes de punta ancha	objeto	scripts\items\ammo\legend_broad_h
 Broken Ancient Decorated Sword	Espada decorada antigua rota	objeto	scripts\items\weapons\ancient\legend_broken_decorated_sword.nut	
 Broken Ancient Royal Sword	Espada real antigua rota	objeto	scripts\items\weapons\ancient\legend_broken_spatha.nut	
 Broken Throwing Net	Red arrojadiza rota	objeto	mod_legends\hooks\items\tools\reinforced_throwing_net.nut	contiene: Throwing Net
+Bronze Ingots	Lingotes de bronce	objeto	scripts\items\trade\legend_bronze_ingots_item.nut	como Iron Ingots=Lingotes de hierro
 Brutal Chain	Cadena brutal	objeto	scripts\items\weapons\named\legend_named_orc_flail_2h.nut	
 Bufo Bufo	Bufo Bufo	objeto	mod_legends\!!config\item_names.nut	
 Bug Meat	Carne de insecto	objeto	scripts\items\supplies\legend_bug_meat_item.nut	
@@ -662,19 +858,31 @@ Decorated Crypt Cleaver	Cuchilla de cripta decorada	objeto	scripts\items\weapons
 Decorated Frogmouth Helm	Yelmo de boca de rana decorado	objeto	scripts\items\helmets\named\legend_frogmouth_helm_decorated.nut	
 Decorated Rhomphaia	Rhomphaia decorada	objeto	scripts\items\weapons\ancient\legend_decorated_rhomphaia.nut	
 Deer	Ciervo	objeto	mod_legends\config\z_legends_camp_hunt_target_defs.nut	
+Demon Alp Crest	Cresta de Alp demoníaco	objeto	scripts\items\legend_helmets\vanity\legend_helmet_demon_alp_crest.nut	contiene: Alp; Demon Alp=Alp demoníaco
 Demon Alp Helm	Yelmo de Alp demoníaco	objeto	scripts\items\legend_helmets\vanity\legend_helmet_demon_alp_helm.nut	contiene: Alp
 Demon Alp Skin	Piel de Alp demoníaco	objeto	scripts\items\misc\legend_demon_alp_skin_item.nut	contiene: Alp
 Demon Alp Trophy Necklace	Trofeo de Alp demoníaco	objeto	scripts\items\accessory\legend_demonalp_trophy_item.nut	contiene: Alp Trophy Necklace
 Demon Hound Bones	Huesos de sabueso demoníaco	objeto	scripts\items\misc\legend_demon_hound_bones_item.nut	
 Demonic Banshee Trophy	Trofeo de banshee demoníaca	objeto	scripts\items\accessory\legend_demon_banshee_trophy_item.nut	
 Diabolica	Diabólica	objeto	mod_legends\!!config\item_names.nut	
+Dilapidated Sling	Honda desvencijada	objeto	scripts\items\weapons\legend_dilapidated_sling.nut	Dilapitated Sling=Honda desvencijada
 Dilapitated Sling	Honda desvencijada	objeto	scripts\items\weapons\legend_dilapitated_sling.nut	
 Dishonour	Deshonra	objeto	mod_legends\!!config\item_names.nut	
 Dog Meat	Carne de perro	objeto	scripts\items\supplies\legend_dog_meat_item.nut	
 Doloris Capere	Doloris Capere	objeto	mod_legends\!!config\item_names.nut	
+Draft of Paranoia	Brebaje de paranoia	objeto	scripts\items\misc\anatomist\legend_demon_alp_potion_item.nut	Draft y Draught=Brebaje como en el base
+Draught of Grace	Brebaje de gracia	objeto	scripts\items\misc\anatomist\legend_white_direwolf_potion_item.nut	
+Draught of Tenacity	Brebaje de tenacidad	objeto	scripts\items\misc\anatomist\legend_greenwood_schrat_potion_item.nut	
 Dried Dates	Dátiles secos	objeto	mod_legends\hooks\items\supplies\dates_item.nut	
 Dried Roots and Berries	Raíces y bayas secas	objeto	mod_legends\hooks\items\supplies\roots_and_berries_item.nut	contiene: Roots and Berries
 Earrings	Pendientes	objeto	scripts\items\helmets\legend_earings.nut	
+Edible Moss	Musgo comestible	objeto	scripts\items\supplies\legend_edible_moss_item.nut	
+Elixir of Agility	Elixir de agilidad	objeto	scripts\items\misc\anatomist\legend_raging_hyena_potion_item.nut	
+Elixir of Greed	Elixir de codicia	objeto	scripts\items\misc\anatomist\legend_conqueror_potion_item.nut	
+Elixir of Guilt	Elixir de culpa	objeto	scripts\items\misc\anatomist\legend_fallen_betrayer_potion_item.nut	
+Elixir of Obsession	Elixir de obsesión	objeto	scripts\items\misc\anatomist\legend_basilisk_drone_potion_item.nut	
+Elixir of Steel Dome	Elixir de cráneo de acero	objeto	scripts\items\misc\anatomist\legend_skin_ghoul_potion_item.nut	dome por cabeza; el original usa el mismo nombre para la poción del stollwurm
+Elixir of Vitality	Elixir de vitalidad	objeto	scripts\items\misc\anatomist\legend_demon_hound_potion_item.nut	
 Embalmed Headress	Tocado embalsamado	objeto	scripts\items\helmets\ancient\legend_mummy_crown_king.nut	
 Enchanter's Tent	Tienda del encantador	objeto	scripts\items\tents\legend_tent_enchant.nut	
 Engraving	Grabado	objeto	mod_legends\!!config\item_names.nut	
@@ -716,6 +924,7 @@ Gladiator's Golden Cestus	Cesto dorado de gladiador	objeto	scripts\items\accesso
 Glutton	Gula	objeto	mod_legends\!!config\item_names.nut	
 Gnarled Staff	Bastón nudoso	objeto	scripts\items\weapons\legend_staff_gnarled.nut	
 Goblin Harrier Axe	Hacha de hostigador goblin	objeto	scripts\items\weapons\greenskins\legend_goblin_infantry_axe.nut	contiene: Goblin
+Goblin Poison (Used)	Veneno Goblin (usado)	objeto	mod_legends\hooks\items\accessory\poison_item.nut	contiene: Goblin Poison; Goblin Poison=Veneno Goblin en el base
 God's Bane	Ruina de los dioses	objeto	mod_legends\!!config\item_names.nut	contiene: Bane
 Gold Dust	Polvo de oro	objeto	scripts\items\trade\legend_gold_dust_item.nut	
 Gold Ingots	Lingotes de oro	objeto	scripts\items\trade\legend_gold_ingots_item.nut	
@@ -735,6 +944,7 @@ Handsaw	Serrucho	objeto	scripts\items\weapons\legend_saw.nut
 Hardpoint	Punto fuerte	objeto	mod_legends\!!config\item_names.nut	
 Healer's Tent	Tienda del sanador	objeto	scripts\items\tents\legend_tent_heal.nut	
 Heavy Pauldrons	Espaldares pesados	objeto	scripts\items\legend_armor\armor_upgrades\legend_pauldron_heavy_upgrade.nut	
+Heavy Rusty Battleaxe	Hacha de batalla oxidada pesada	objeto	scripts\items\weapons\legend_barbdiche.nut	como Heavy Rusty Axe=Hacha oxidada pesada
 Helmet Rune Sigil: Bravery	Sello rúnico de yelmo: Valentía	objeto	mod_legends\config\runes_helmet.nut	contiene: Helmet
 Helmet Rune Sigil: Clarity	Sello rúnico de yelmo: Claridad	objeto	mod_legends\config\runes_helmet.nut	contiene: Helmet
 Helmet Rune Sigil: Luck	Sello rúnico de yelmo: Suerte	objeto	mod_legends\config\runes_helmet.nut	contiene: Helmet
@@ -755,20 +965,23 @@ Human Bones	Huesos humanos	objeto	scripts\items\spawns\legend_skeleton_item.nut
 Human Carrion	Carroña humana	objeto	scripts\items\spawns\legend_zombie_item.nut	
 Human Parts	Despojos humanos	objeto	scripts\items\supplies\legend_human_parts.nut	
 Hunter's Cap	Gorro de cazador	objeto	scripts\items\legend_helmets\vanity\legend_helmet_hunter_cap.nut	
+Ichor of Patience	Icor de paciencia	objeto	scripts\items\misc\anatomist\legend_hexe_leader_potion_item.nut	
 Infantry Axe	Hacha de infantería	objeto	scripts\items\weapons\legend_infantry_axe.nut	
 Insurmountability	Insuperable	objeto	mod_legends\!!config\item_names.nut	
 Iron Ingots	Lingotes de hierro	objeto	scripts\items\trade\legend_iron_ingots_item.nut	
 Iron Pauldrons	Espaldares de hierro	objeto	scripts\items\legend_armor\armor_upgrades\legend_pauldron_upgrade.nut	
 Jolly Folly	Alegre locura	objeto	mod_legends\!!config\item_names.nut	
+Juggernaut's Elixir	Elixir del coloso	objeto	scripts\items\misc\anatomist\legend_orc_elite_potion_item.nut	poción del orco acorazado. DUDA: juggernaut no tiene equivalente fijo; alternativa «Elixir de la apisonadora»
 Katar	Katar	objeto	scripts\items\weapons\legend_katar.nut	
-Kettle Sallet	Sallet capelina	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_03.nut	
-Kettle Sallet With Bevor	Sallet capelina con babera	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_01.nut	
-Kettle Sallet With Coif	Sallet capelina con cofia	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_02.nut	
+Kettle Sallet	Celada capelina	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_03.nut	
+Kettle Sallet With Bevor	Celada capelina con babera	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_01.nut	
+Kettle Sallet With Coif	Celada capelina con cofia	objeto	scripts\items\helmets\legend_enclave_vanilla_kettle_sallet_02.nut	
 King's Bane	Ruina del rey	objeto	mod_legends\!!config\item_names.nut	contiene: Bane
 Kingslayer	Matarreyes	objeto	mod_legends\!!config\item_names.nut	
 Kitchen Tent	Tienda de cocina	objeto	scripts\items\tents\legend_tent_hunter.nut	
 Knighthood	Caballería	objeto	mod_legends\!!config\item_names.nut	
 Kopis	Kopis	objeto	scripts\items\weapons\ancient\legend_kopis.nut	
+Kraken Pauldrons	Espaldares de Kraken	objeto	scripts\items\legend_armor\armor_upgrades\legend_armor_pauldrons_kraken.nut	contiene: Kraken; como Heavy Pauldrons=Espaldares pesados y Kraken Shield=Escudo de Kraken
 Large Cart	Carro grande	objeto	scripts\items\spawns\legend_cart_large_item.nut	
 Last Gasp	Último aliento	objeto	mod_legends\!!config\item_names.nut	
 Legend Arena Collar	Collar de la Arena	objeto	scripts\items\accessory\special\legend_arena_collar_item.nut	contiene: Arena Collar
@@ -806,6 +1019,7 @@ Monolith	Monolito	objeto	mod_legends\!!config\item_names.nut
 Mother's Loss	Pérdida de una madre	objeto	mod_legends\!!config\item_names.nut	
 Mountain Goat	Cabra montés	objeto	mod_legends\config\z_legends_camp_hunt_target_defs.nut	
 Mountain Helm	Yelmo de montaña	objeto	scripts\items\legend_helmets\vanity\legend_helmet_mountain_helm.nut	
+Mountain Horns	Cuernos de montaña	objeto	scripts\items\legend_helmets\vanity\legend_helmet_mountain_horns.nut	yelmo decorativo; como Mountain Helm=Yelmo de montaña
 Mutton	Carne de carnero	objeto	scripts\items\supplies\legend_mutton_item.nut	
 Mystic staff	Bastón místico	objeto	scripts\items\weapons\legend_mystic_staff.nut	
 Newt	Tritón	objeto	mod_legends\!!config\item_names.nut	
@@ -832,8 +1046,12 @@ Pie	Pastel	objeto	scripts\items\supplies\legend_pie_item.nut
 Pimp's hat	Sombrero de proxeneta	objeto	scripts\items\legend_helmets\vanity\legend_helmet_pimp_hat.nut	
 Plague Bringer	Portador de la peste	objeto	mod_legends\!!config\item_names.nut	
 Play	Juego	objeto	mod_legends\!!config\item_names.nut	
+Poisoned Oil (Used)	Aceite envenenado (usado)	objeto	mod_legends\hooks\items\accessory\spider_poison_item.nut	contiene: Poisoned Oil; Poisoned Oil=Aceite envenenado
 Pole Flail	Mayal de asta	objeto	scripts\items\weapons\legend_ranged_flail.nut	contiene: Flail
 Poorly Cured Rations	Raciones mal curadas	objeto	scripts\items\supplies\legend_cured_rations_item.nut	
+Potion of Bloodflow	Poción de flujo sanguíneo	objeto	scripts\items\misc\anatomist\legend_orc_behemoth_potion_item.nut	
+Potion of Elusiveness	Poción de evasividad	objeto	scripts\items\misc\anatomist\legend_necrosavant_lord_potion_item.nut	
+Potion of Imperviousness	Poción de impenetrabilidad	objeto	scripts\items\misc\anatomist\legend_rock_unhold_potion_item.nut	
 Predator	Depredador	objeto	mod_legends\!!config\item_names.nut	
 Profit	Ganancia	objeto	mod_legends\!!config\item_names.nut	
 Prosthetic Ear	Oreja protésica	objeto	scripts\items\misc\legend_prosthetic_ear_item.nut	
@@ -858,12 +1076,14 @@ Raw Wood	Madera en bruto	objeto	scripts\items\trade\legend_raw_wood_item.nut
 Reaper's Mirth	Regocijo de la Parca	objeto	mod_legends\!!config\item_names.nut	
 Redback Dagger	Daga de lomo rojo	objeto	scripts\items\weapons\legend_redback_dagger.nut	
 Redback Helm	Yelmo de lomo rojo	objeto	scripts\items\legend_helmets\vanity\legend_helmet_redback_helm.nut	
+Redback Poison (Used)	Veneno de lomo rojo (usado)	objeto	scripts\items\accessory\legend_redback_poison_item.nut	Redback Poison=Veneno de lomo rojo
 Redback Poison Gland	Glándula venenosa de lomo rojo	objeto	scripts\items\misc\legend_redback_poison_gland_item.nut	contiene: Poison Gland
 Redback Silk Cloak	Capa de seda de lomo rojo	objeto	scripts\items\legend_armor\cloak\legend_redback_cloak.nut	
 Redemption	Redención	objeto	mod_legends\!!config\item_names.nut	
 Reign	Reinado	objeto	mod_legends\!!config\item_names.nut	
 Reinforced Improvised Warflail	Mayal de guerra improvisado reforzado	objeto	scripts\items\weapons\legend_reinforced_flail.nut	
 Reinforced Pauldrons	Espaldares reforzados	objeto	scripts\items\legend_armor\armor_upgrades\legend_pauldron_strong_upgrade.nut	
+Resin	Resina	objeto	scripts\items\trade\legend_resin_item.nut	
 Ribbon	Cinta	objeto	mod_legends\!!config\item_names.nut	
 Rise	Ascenso	objeto	mod_legends\!!config\item_names.nut	
 Rock Unhold Bones	Huesos de trol de roca	objeto	scripts\items\misc\legend_rock_unhold_bones_item.nut	contiene: Unhold
@@ -872,6 +1092,7 @@ Royal Lance	Lanzón real	objeto	scripts\items\weapons\ancient\legend_royal_lance
 Sacred Shield	Escudo sagrado	objeto	scripts\items\legend_armor\armor_upgrades\legend_armor_sacred_shield_upgrade.nut	
 Saint's Rib	Costilla del santo	objeto	scripts\items\accessory\special\legend_oms_rib_item.nut	
 Sanctity	Santidad	objeto	mod_legends\!!config\item_names.nut	
+Sausages	Salchichas	objeto	scripts\items\supplies\legend_yummy_sausages.nut	Yummy Sausages=Salchichas deliciosas
 Scout report	Informe de exploración	objeto	scripts\items\misc\legend_map_named_item.nut	
 Scout's station	Puesto del explorador	objeto	scripts\items\tents\legend_tent_scout.nut	
 Scrap Tent	Tienda de chatarra	objeto	scripts\items\tents\legend_tent_scrap.nut	
@@ -895,7 +1116,7 @@ Skills for Dummies	Habilidades para torpes	objeto	scripts\items\misc\legend_prof
 Skin Flayer	Desollador	objeto	scripts\items\weapons\greenskins\legend_skin_flayer.nut	
 Skin Ghoul Helmet	Yelmo de necrófago desollado	objeto	scripts\items\legend_helmets\vanity\legend_helmet_nach_helm.nut	contiene: Helmet
 Skull Breaker	Quiebracráneos	objeto	scripts\items\weapons\greenskins\legend_skullbreaker.nut	
-Skull Cap	Cervellera	objeto	scripts\items\helmets\legend_enclave_vanilla_skullcap_01.nut	
+Skull Cap	Casquete	objeto	scripts\items\helmets\legend_enclave_vanilla_skullcap_01.nut	
 Skull Chain	Cadena de calavera	objeto	scripts\items\legend_armor\armor_upgrades\legend_armor_skull_chain_upgrade.nut	
 Skull Smasher	Machacacráneos	objeto	scripts\items\weapons\greenskins\legend_skullsmasher.nut	
 Slaying	Matanza	objeto	mod_legends\!!config\item_names.nut	
@@ -955,6 +1176,7 @@ Umbra	Umbra	objeto	mod_legends\!!config\item_names.nut
 Unhold Splitter	Partetroles	objeto	scripts\items\weapons\named\legend_named_orc_axe_2h.nut	contiene: Unhold; Splitter
 Unhold bindings	Ataduras de trol	objeto	scripts\items\tools\legend_unhold_throwing_net.nut	contiene: Unhold
 Unknown Rune Sigil: Error	Sello rúnico desconocido: Error	objeto	mod_legends\hooks\items\item.nut	
+Unleash Cat	Liberar gato	objeto	scripts\items\accessory\legend_cat_item.nut	como Unleash Wolf=Liberar lobo
 Unleash Sighthound	Liberar lebrel	objeto	scripts\items\accessory\legend_sighthound_item.nut	
 Vala Staff	Bastón de vala	objeto	scripts\items\weapons\legend_staff_vala.nut	
 Visorless Great Bascinet	Gran bascinete sin visor	objeto	scripts\items\helmets\legend_enclave_vanilla_great_bascinet_02.nut	
@@ -975,6 +1197,7 @@ White Wolf Helm	Yelmo de lobo blanco	objeto	scripts\items\legend_helmets\vanity\
 White Wolf Pelt	Piel de lobo blanco	objeto	scripts\items\misc\legend_white_wolf_pelt_item.nut	
 White Wolf Pelt Mantle	Manto de piel de lobo blanco	objeto	scripts\items\legend_armor\cloak\legend_armor_white_wolf_pelt_cloak.nut	
 Wicent	Bisonte	objeto	mod_legends\config\z_legends_camp_hunt_target_defs.nut	
+Widow's Venom	Veneno de la viuda	objeto	scripts\items\misc\anatomist\legend_redback_potion_item.nut	
 Wild Helmet	Yelmo salvaje	objeto	scripts\items\legend_helmets\named\legend_named_lindwurm_helmet.nut	contiene: Helmet
 Wild Sling	Honda salvaje	objeto	scripts\items\weapons\barbarians\legend_barbarian_sling.nut	
 Winged Great Helm	Gran yelmo alado	objeto	scripts\items\helmets\legend_helm_wings.nut	
@@ -1016,6 +1239,7 @@ Ammunition Bundles	Fardos de munición	perk	mod_legends\!!config\perk_strings.nu
 Anatomical Studies	Estudios anatómicos	perk	mod_legends\!!config\perk_strings.nut	
 Anchor	Ancla	perk	mod_legends\!!config\perk_strings.nut	
 Apothecary	Boticario	perk	mod_legends\config\z_perks_tree_profession.nut	
+Archer Command	Mando de arqueros	perk	mod_legends\config\z_perks_tree_magic.nut	nombre de árbol; archer command=mando de arqueros en el corpus
 Arrange Bones	Ordenar huesos	perk	mod_legends\!!config\perk_strings.nut	
 Assassinate	Asesinar	perk	mod_legends\!!config\perk_strings.nut	
 Assured Conquest	Conquista asegurada	perk	mod_legends\!!config\perk_strings.nut	
@@ -1071,6 +1295,7 @@ Cutthroat	Degollador	perk	mod_legends\config\z_perks_tree_magic.nut
 Death from Above	Muerte desde lo alto	perk	mod_legends\!!config\perk_strings.nut	
 Dedication	Devoción	perk	mod_legends\!!config\perk_strings.nut	
 Deflect	Desviar	perk	mod_legends\!!config\perk_strings.nut	
+Deflection	Desvío	perk	mod_legends\!!config\perks_defs.nut	bloqueo con bastón; Deflect=Desviar
 Dense Ice	Hielo denso	perk	mod_legends\!!config\perk_strings.nut	
 Desensitization	Desensibilización	perk	mod_legends\!!config\perk_strings.nut	
 Devious	Taimado	perk	mod_legends\config\z_perks_tree_traits.nut	
@@ -1116,6 +1341,7 @@ Greed	Codicia	perk	mod_legends\!!config\perk_strings.nut
 Greenskins	Pieles verdes	perk	mod_legends\config\z_perks_tree_enemy.nut	
 Guide Steps	Guiar los pasos	perk	mod_legends\!!config\perk_strings.nut	
 Hair Splitter	Partecabellos	perk	mod_legends\!!config\perk_strings.nut	contiene: Splitter
+Hammer the Gap	Martillear la brecha	perk	mod_legends\!!config\perks_defs.nut	contiene: Hammer; atacar una y otra vez la misma casilla
 Harvest Swathes	Siega a hileras	perk	mod_legends\!!config\perk_strings.nut	
 Harvest Twist	Giro de cosecha	perk	mod_legends\!!config\perk_strings.nut	
 Hay Baling	Empacar heno	perk	mod_legends\!!config\perk_strings.nut	
@@ -1163,6 +1389,7 @@ Magic Missile Focus	Foco del proyectil mágico	perk	mod_legends\!!config\perk_st
 Magic Missile Mastery	Dominio del Proyectil mágico	perk	mod_legends\!!config\perk_strings.nut	
 Magic Staff Mastery	Dominio del Bastón mágico	perk	mod_legends\!!config\perk_strings.nut	
 Malevolent Spirits (Trance)	Espíritus malévolos (Trance)	perk	mod_legends\!!config\perk_strings.nut	
+Manipulative	Manipulador	perk	mod_legends\!!config\perks_defs.nut	
 Marauder's Edge	Filo del merodeador	perk	mod_legends\!!config\perk_strings.nut	
 Martyr	Mártir	perk	mod_legends\config\z_perks_tree_traits.nut	
 Master Anger	Dominar la ira	perk	mod_legends\!!config\perk_strings.nut	
@@ -1180,6 +1407,7 @@ Mold Carrion	Moldear carroña	perk	mod_legends\!!config\perk_strings.nut
 Mounted Charge	Carga montada	perk	mod_legends\!!config\perk_strings.nut	
 Muscularity	Musculatura	perk	mod_legends\!!config\perk_strings.nut	
 Music Mastery	Dominio de la Música	perk	mod_legends\!!config\perk_strings.nut	
+Near Death Experience	Experiencia cercana a la muerte	perk	mod_legends\!!config\perks_defs.nut	
 Necromancy	Nigromancia	perk	mod_legends\config\z_perks_tree_magic.nut	
 Net Casting	Lanzamiento de red	perk	mod_legends\!!config\perk_strings.nut	
 Net Mastery	Dominio de la Red	perk	mod_legends\!!config\perk_strings.nut	
@@ -1207,6 +1435,7 @@ Poachers Arm	Brazo del furtivo	perk	mod_legends\!!config\perk_strings.nut
 Point Blank	A quemarropa	perk	mod_legends\!!config\perk_strings.nut	
 Poison Immunity	Inmunidad al veneno	perk	mod_legends\!!config\perk_strings.nut	
 Poison Mastery	Dominio del Veneno	perk	mod_legends\!!config\perk_strings.nut	
+Poisoner	Envenenador	perk	mod_legends\!!config\perks_defs.nut	
 Polarized	Polarizado	perk	mod_legends\!!config\perk_strings.nut	
 Possession	Posesión	perk	mod_legends\!!config\perk_strings.nut	
 Potion Brewer	Preparador de pociones	perk	mod_legends\!!config\perk_strings.nut	
@@ -1235,6 +1464,7 @@ Seer	Vidente	perk	mod_legends\config\z_perks_tree_magic.nut
 Shady	Turbio	perk	mod_legends\config\z_perks_tree_enemy_traits.nut	
 Sharpshooter	Tirador de élite	perk	mod_legends\config\z_perks_tree_class.nut	
 Shepherd's Signature	Firma del pastor	perk	mod_legends\!!config\perk_strings.nut	
+Shield Mastery	Dominio del Escudo	perk	mod_legends\!!config\perks_defs.nut	como Sword Mastery=Dominio de la Espada
 Shields Up!	¡Escudos arriba!	perk	mod_legends\!!config\perk_strings.nut	
 Shortbow	Arco corto	perk	mod_legends\config\z_perks_tree_class.nut	
 Siphon	Absorber	perk	mod_legends\!!config\perk_strings.nut	
@@ -1251,7 +1481,7 @@ Spare Parts	Piezas de repuesto	perk	mod_legends\!!config\perk_strings.nut
 Sparring	Práctica de combate	perk	mod_legends\config\z_perks_tree_enemy_traits.nut	
 Spearfisher	Arponero	perk	mod_legends\config\z_perks_tree_class.nut	
 Spearwaller	Experto en muro de lanzas	perk	mod_legends\!!config\perk_strings.nut	
-Special Perks	Talentos especiales	perk	mod_legends\config\z_perks_tree_special.nut	
+Special Perks	Ventajas especiales	perk	mod_legends\config\z_perks_tree_special.nut	
 Sprint	Carrera	perk	mod_legends\!!config\perk_strings.nut	
 Staff Block	Bloqueo con bastón	perk	mod_legends\!!config\perk_strings.nut	
 Staff Defense	Defensa con bastón	perk	mod_legends\config\z_perks_tree_class.nut	contiene: Defense
@@ -1288,6 +1518,7 @@ Tumble	Voltereta	perk	mod_legends\!!config\perk_strings.nut
 Twirl	Vuelta	perk	mod_legends\!!config\perk_strings.nut	
 Unarmed	Sin armas	perk	mod_legends\config\z_perks_tree_weapons.nut	
 Unarmed Mastery	Dominio sin Armas	perk	mod_legends\!!config\perk_strings.nut	
+Unburdened	Libre de cargas	perk	mod_legends\!!config\perks_defs.nut	luchar sin armadura
 Untouchable	Intocable	perk	mod_legends\!!config\perk_strings.nut	
 Vala Chant	Canto de la vala	perk	mod_legends\config\z_perks_tree_magic.nut	
 Vala Rune	Runa de la vala	perk	mod_legends\config\z_perks_tree_magic.nut	
@@ -1297,6 +1528,7 @@ Versatile	Versátil	perk	mod_legends\!!config\perk_strings.nut
 Vicious	Feroz	perk	mod_legends\config\z_perks_tree_traits.nut	
 Wheel Maintenance	Mantenimiento de ruedas	perk	mod_legends\!!config\perk_strings.nut	
 Whip them in Shape	Ponerlos en forma	perk	mod_legends\!!config\perk_strings.nut	
+Wide Swings	Golpes amplios	perk	mod_legends\!!config\perks_defs.nut	swing=golpe como en Forceful Swing=Golpe contundente
 Wind Reader	Lector del viento	perk	mod_legends\!!config\perk_strings.nut	
 Wolf Form	Forma de lobo	perk	mod_legends\!!config\perk_strings.nut	
 Woodsman	Montaraz	perk	mod_legends\config\z_perks_tree_class.nut	
@@ -1348,21 +1580,29 @@ United in Chains	Unidos en cadenas	rasgo	scripts\skills\traits\legend_brothers_i
 Unpredictable	Impredecible	rasgo	scripts\skills\traits\legend_unpredictable_trait.nut	
 Withering Aura	Aura marchitadora	rasgo	scripts\skills\traits\legend_withering_aura_trait.nut	
 Alchemy Tools	Herramientas de alquimia	seguidor	mod_legends\hooks\retinue\followers\alchemist_follower.nut	
+Ammunition Stores	Reservas de munición	seguidor	scripts\retinue\followers\fletcher_upgrade.nut	
 Blacksmith's Tools	Herramientas del herrero	seguidor	mod_legends\hooks\retinue\followers\blacksmith_follower.nut	
 Bounty Board	Tablón de recompensas	seguidor	mod_legends\hooks\retinue\followers\bounty_hunter_follower.nut	
+Cook's Cauldron	Caldero del cocinero	seguidor	scripts\retinue\followers\kitchen_upgrade.nut	
 Cooking Equipment	Utensilios de cocina	seguidor	mod_legends\hooks\retinue\followers\cook_follower.nut	
+Enchanter's Abode	Morada del encantador	seguidor	scripts\retinue\followers\enchanter_upgrade.nut	como Reanimator's Abode=Morada del Reanimador
+Gatherer's Tools	Herramientas del recolector	seguidor	scripts\retinue\followers\gatherer_upgrade.nut	Gatherer's tools=Herramientas del recolector
 Gladiator's Tools	Herramientas del gladiador	seguidor	scripts\retinue\followers\arena_follower.nut	
+Mapping Stand	Atril cartográfico	seguidor	scripts\retinue\followers\scout_upgrade.nut	como Mapping Supplies=Material cartográfico
 Mapping Supplies	Material cartográfico	seguidor	mod_legends\hooks\retinue\followers\cartographer_follower.nut	
 Meeting Point	Punto de encuentro	seguidor	mod_legends\hooks\retinue\followers\negotiator_follower.nut	
 Messenger's Rest	Descanso del mensajero	seguidor	mod_legends\hooks\retinue\followers\agent_follower.nut	
 Minstrel's Tent	Tienda del juglar	seguidor	mod_legends\hooks\retinue\followers\minstrel_follower.nut	
 Ordered Inventory	Inventario ordenado	seguidor	mod_legends\hooks\retinue\followers\quartermaster_follower.nut	
+Organized Inventory	Inventario organizado	seguidor	scripts\retinue\followers\crafting_upgrade.nut	distinto de Ordered Inventory=Inventario ordenado
 Outrider's Post	Puesto del batidor	seguidor	mod_legends\hooks\retinue\followers\lookout_follower.nut	
 Pennypincher's Tools	Herramientas del tacaño	seguidor	mod_legends\hooks\retinue\followers\paymaster_follower.nut	
 Pre-filled Contracts	Contratos ya redactados	seguidor	mod_legends\hooks\retinue\followers\recruiter_follower.nut	
+Salvage Racks	Estantes de recuperación	seguidor	scripts\retinue\followers\workshop_upgrade.nut	como Salvage Tent=Tienda de recuperación
 Scavenger's Cart	Carro del carroñero	seguidor	mod_legends\hooks\retinue\followers\scavenger_follower.nut	
 Secure Chests	Cofres seguros	seguidor	mod_legends\hooks\retinue\followers\trader_follower.nut	
 Stolen Documents	Documentos robados	seguidor	mod_legends\hooks\retinue\followers\brigand_follower.nut	
+Surgeon's Table	Mesa del cirujano	seguidor	scripts\retinue\followers\healer_upgrade.nut	como Triage Table=Mesa de triaje
 Training Dummies	Muñecos de entrenamiento	seguidor	mod_legends\hooks\retinue\followers\drill_sergeant_follower.nut	
 Triage Table	Mesa de triaje	seguidor	mod_legends\hooks\retinue\followers\surgeon_follower.nut	
 Watcher's Totem	Tótem del vigilante	seguidor	mod_legends\hooks\retinue\followers\scout_follower.nut	
@@ -1436,6 +1676,9 @@ Washerwoman	Lavandera	trasfondo	mod_legends\hooks\skills\backgrounds\daytaler_ba
 Weidermancer	Weidermante	trasfondo	scripts\skills\backgrounds\legend_death_summoner_background.nut	
 Widow	Viuda	trasfondo	mod_legends\hooks\skills\backgrounds\beggar_background.nut	
 Wildwoman	Salvaje	trasfondo	mod_legends\hooks\skills\backgrounds\wildman_background.nut	
-Wizard	Hechicero	trasfondo	scripts\skills\backgrounds\mage_background.nut	
+Wizard	Mago	trasfondo	scripts\skills\backgrounds\mage_background.nut	
 Woman-At-Arms	Mujer de armas	trasfondo	scripts\skills\backgrounds\legend_man_at_arms_background.nut	
-Youngblood	Novato	trasfondo	scripts\skills\backgrounds\legend_youngblood_background.nut	
+Youngblood	Novato	trasfondo	scripts\skills\backgrounds\legend_youngblood_background.nut
+Profession	Profesión	general	mod_legends\!!config\professions_defs.nut	decisión de Yass (20/12/2026); «vocation» no es término
+Professions	Profesiones	general	mod_legends\!!config\professions_defs.nut	decisión de Yass (20/12/2026)
+Professions & Protectors	Profesiones y Protectores	general	scripts\!mods_preload\register_legends.nut	nombre de la versión 20 (::Legends.BuildName), como «Bandits & Greenskins» = «Bandidos y pieles verdes»

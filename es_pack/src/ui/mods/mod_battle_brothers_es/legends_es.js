@@ -144,13 +144,20 @@
 	// El aviso de DLC que faltan (setLMOTD) lo monta Squirrel concatenando trozos,
 	// así que llega como una sola cadena que Rosetta no reconoce: se traduce por
 	// trozos. Los apóstrofos sobrantes son los que escribe Legends.
+	// Las claves de Legends 19 van antes que las de la 20: «...North' DLC» (20)
+	// es el principio de «...North' DLC'» (19), y aplicada antes dejaría suelto
+	// el apóstrofo de la 19.
 	var lmotd = {
 		'You are missing critical files!': '¡Te faltan archivos esenciales!',
 		'\nLegends extensively uses features and assets from all official DLC. We would not be able to offer this mod experience without all the awesome work from Overhype.':
 			'\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.',
+		'\nLegends extensively uses features and assets from all official DLCs. We would not be able to offer this mod\'s experience without all the awesome work from Overhype.':
+			'\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.',
 		'\nMissing \'Beasts and Exploration\' DLC': '\nFalta el DLC \'Beasts and Exploration\'',
 		'\nMissing \'Warriors of the North\' DLC\'': '\nFalta el DLC \'Warriors of the North\'',
-		'\nMissing \'Blazing Deserts\' DLC\'': '\nFalta el DLC \'Blazing Deserts\''
+		'\nMissing \'Blazing Deserts\' DLC\'': '\nFalta el DLC \'Blazing Deserts\'',
+		'\nMissing \'Warriors of the North\' DLC': '\nFalta el DLC \'Warriors of the North\'',
+		'\nMissing \'Blazing Deserts\' DLC': '\nFalta el DLC \'Blazing Deserts\''
 	};
 	var traduceLMOTD = function (_texto)
 	{
@@ -206,6 +213,8 @@
 		'Map Seed': 'Semilla de mapa',
 		'Next': 'Siguiente',
 		'Previous': 'Volver',
+		'Back': 'Volver',
+		'Choose Banner': 'Elegir estandarte',
 		'Cancel': 'Cancelar',
 		'Start': 'Empezar'
 	};
@@ -227,7 +236,30 @@
 
 	if (typeof NewCampaignMenuModule !== 'undefined')
 		envuelve(NewCampaignMenuModule.prototype, 'createDIV', function () { traduceCampania(this); });
+
+	// Cabeceras de grupo de la lista de orígenes (Legends 20, addScenarioHeader):
+	// se dibujan al llegar los orígenes, después de createDIV. Las de los
+	// submods traen su propio texto y no se tocan.
+	var gruposOrigen = { 'Solo Avatar': 'Con avatar', 'Special': 'Especiales', 'Custom': 'A medida', 'Random': 'Aleatorios' };
+	var traduceCabecera = function (_cabecera)
+	{
+		if (!_cabecera.hasClass('title')) return;
+		var html = _cabecera.html();
+		if (/^Difficulty: /.test(html)) _cabecera.html(html.replace(/^Difficulty: /, 'Dificultad: '));
+		else if (propio(gruposOrigen, html)) _cabecera.html(gruposOrigen[html]);
+	};
+	if (typeof NewCampaignMenuModule !== 'undefined')
+		envuelve(NewCampaignMenuModule.prototype, 'addScenarioHeader', function (_grupo, _fila)
+		{
+			traduceCabecera(_fila.children().last());
+		});
 	try { traduceCampania(Screens.MainMenuScreen.mNewCampaignModule); } catch (e) {}
+	// El menú principal recibe los orígenes al conectarse, antes de que el juego
+	// cargue este fichero: las cabeceras ya están pintadas y se repasan aquí.
+	try
+	{
+		Screens.MainMenuScreen.mNewCampaignModule.mScenariosRow.children().each(function () { traduceCabecera($(this)); });
+	} catch (e) {}
 
 	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
 	// valor tal cual, que es inglés y es también lo que Legends compara (por
@@ -238,6 +270,13 @@
 		'Disabled': 'Desactivado',
 		'Enabled': 'Activado',
 		'Enabled (Cosmetic)': 'Activado (estético)',
+		'Disabled (Cosmetic)': 'Desactivado (estético)',
+		'Random': 'Aleatorio',
+		'Male': 'Hombre',
+		'Female': 'Mujer',
+		'Perks': 'Ventajas',
+		'Professions': 'Profesiones',
+		'Traits': 'Rasgos',
 		'Left': 'Izquierda',
 		'Middle': 'Centro',
 		'Right': 'Derecha',
@@ -340,12 +379,18 @@
 		'Effects': 'Efectos',
 		'Requirements': 'Requisitos',
 		'Costs': 'Coste',
-		'Up Front': 'Inicial',
+		'Up Front': 'Total',
 		'Daily': 'Diario',
 		'Variant:': 'Variante:',
 		'New Savegame': 'Nuevo guardado',
 		'Add to obituary?': '¿Añadir al obituario?',
 		'Click here to level up!': '¡Sube de nivel!',
+		// Legends 20: relaciones, séquito, pintor y obituario.
+		'Factions & Relations': 'Facciones y relaciones',
+		'Purchase Camp Tools': 'Comprar útiles de acampada',
+		'Mainhand': 'Mano principal',
+		'Offhand': 'Mano secundaria',
+		'Professions': 'Profesiones',
 		'Nothing can be crafted from your combination of trophies.': 'No se puede fabricar nada a partir de tu combinación de trofeos.',
 		'No one has been assigned to this tent.': 'No hay nadie asignado a esta tienda.'
 	};
@@ -355,7 +400,8 @@
 	var variables = [
 		[/^Really dismiss (.*)\?$/, '¿Quieres despedir a $1?'],
 		[/^Really free (.*)\?$/, '¿Quieres liberar a $1?'],
-		[/^(.*) will permanently leave you and place his <br\/?>current equipment in the stash\.$/, '$1 te dejará de forma permanente y colocará <br/>su equipo actual en el inventario.'],
+		[/^(.*) will permanently leave you and place his <br\/?>current equipment in the stash\.$/, '$1 te dejará de forma permanente y colocará <br/>su equipo actual en el alijo.'],
+		[/^(.*) will permanently leave the company\. Current equipment will be placed in the stash\.$/, '$1 dejará la compañía de forma permanente. Su equipo actual irá al alijo.'],
 		[/^Pay (<img[^>]*>)(\d+) Compensation$/, 'Paga $1$2 de compensación'],
 		[/^Pay (<img[^>]*>)(\d+) Reparations$/, 'Paga $1$2 por reparaciones'],
 		[/^Permanently delete the campaign (<span[^>]*>.*<\/span>)\?$/, '¿Eliminar definitivamente la campaña $1?']
@@ -380,6 +426,9 @@
 	{
 		if (!_m || !_m.mContainer || _m.mContainer.data('es_legends')) return;
 		_m.mContainer.data('es_legends', true);
+		// «Up Front» es «Total» donde se paga una vez; al contratar en la ciudad
+		// viene después el pago diario, y ahí es «Inicial».
+		if (_m.mContainer.find('.is-daily-costs').length > 0) retoca(_m.mContainer, '.costs-label', { 'Up Front': 'Inicial' });
 		retoca(_m.mContainer, '*', interfaz);
 	};
 
@@ -420,7 +469,7 @@
 		'CampScreenWorkshopDialogModule', 'WorldObituaryScreen', 'WorldCampfireScreenMainDialogModule',
 		'WorldCampfireScreenHireDialogModule', 'WorldTownScreenBarberDialogModule', 'WorldTownScreenHireDialogModule',
 		'WorldTownScreenMainDialogModule', 'WorldTownScreenShopDialogModule', 'WorldTownScreenTaxidermistDialogModule',
-		'LoadCampaignMenuModule', 'SaveCampaignMenuModule'].forEach(function (_nombre)
+		'LoadCampaignMenuModule', 'SaveCampaignMenuModule', 'WorldRelationsScreen'].forEach(function (_nombre)
 	{
 		var clase = window[_nombre];
 		if (typeof clase !== 'function') return;
@@ -449,6 +498,79 @@
 				if (_nombre === 'showHunterPopupDialog') retoca(this.mPopupDialog, '.label', modosCaza);
 			});
 		});
+
+	// Legends 20: configuración de la recolección. Cada botón dice «<modo>: ON»
+	// u «OFF», y al pulsarlo su callback lo reescribe con data('ID'), que es el
+	// modo en inglés y lo que vuelve a Squirrel. Mientras se crea la ventana,
+	// createTextButton traduce lo pintado y envuelve el callback para volver a
+	// traducirlo después de cada clic; data('ID') no se toca. El título lo pone
+	// fijos («Configuration») y el de la del sanador llega de Squirrel.
+	var modosRecoleccion = { 'Foraging': 'Forrajeo', 'Hunting': 'Caza', 'Mining': 'Minería', 'Woodcutting': 'Tala' };
+	var estadoModo = function (_texto)
+	{
+		var m = /^(.*): (ON|OFF)$/.exec(_texto);
+		return m ? tr(modosRecoleccion, m[1]) + (m[2] === 'ON' ? ': sí' : ': no') : _texto;
+	};
+	if (typeof CampScreenCommanderDialogModule !== 'undefined'
+		&& typeof CampScreenCommanderDialogModule.prototype.showGathererPopupDialog === 'function')
+	{
+		var recoleccion = CampScreenCommanderDialogModule.prototype.showGathererPopupDialog;
+		CampScreenCommanderDialogModule.prototype.showGathererPopupDialog = function ()
+		{
+			var crea = $.fn.createTextButton;
+			$.fn.createTextButton = function (_texto, _callback)
+			{
+				var args = Array.prototype.slice.call(arguments);
+				args[0] = estadoModo(_texto);
+				if (typeof _callback === 'function')
+					args[1] = function (_boton)
+					{
+						var ret = _callback.apply(this, arguments);
+						try { var etiqueta = _boton.find('.label'); etiqueta.text(estadoModo(etiqueta.text())); } catch (e) {}
+						return ret;
+					};
+				return crea.apply(this, args);
+			};
+			try { return recoleccion.apply(this, arguments); }
+			finally { $.fn.createTextButton = crea; }
+		};
+	}
+
+	// Legends 20: los dos umbrales de automatización del inventario (clic
+	// derecho en marcar para reparar o para desguazar).
+	if (typeof CharacterScreenInventoryListModule !== 'undefined'
+		&& typeof CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup === 'function')
+	{
+		var umbral = CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup;
+		var umbrales = {
+			'Gold per 10 durability repaired': 'Coronas por cada 10 de durabilidad reparada',
+			'Gold per tool recovered': 'Coronas por herramienta recuperada'
+		};
+		CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup = function (_titulo)
+		{
+			var args = Array.prototype.slice.call(arguments);
+			args[0] = tr(umbrales, _titulo);
+			return umbral.apply(this, args);
+		};
+	}
+
+	// Tienda de fabricación: loadFromData enseña sus filtros solo si el título es
+	// "Crafting", y Squirrel lo manda traducido (legends.nut, queryLoad). El
+	// inglés viaja en TitleEn: el original recibe una copia con ese título y el
+	// castellano se pinta después.
+	if (typeof CampScreenCraftingDialogModule !== 'undefined'
+		&& typeof CampScreenCraftingDialogModule.prototype.loadFromData === 'function')
+	{
+		var cargaFabricacion = CampScreenCraftingDialogModule.prototype.loadFromData;
+		CampScreenCraftingDialogModule.prototype.loadFromData = function (_data)
+		{
+			if (!_data || typeof _data.TitleEn !== 'string' || _data.TitleEn === _data.Title)
+				return cargaFabricacion.apply(this, arguments);
+			var ret = cargaFabricacion.call(this, $.extend({}, _data, { Title: _data.TitleEn }));
+			try { this.mDialogContainer.findDialogTitle().html(_data.Title); } catch (e) {}
+			return ret;
+		};
+	}
 
 	if (typeof CharacterScreenLeftPanelHeaderModule !== 'undefined')
 		['createDismissDialogContent', 'createChangeNameAndTitleDialogContent', 'createLevelUpDialogContent'].forEach(function (_nombre)
@@ -509,8 +631,43 @@
 		'Perks': 'Ventajas',
 		'Notice': 'Aviso',
 		'Stash Size Changed': 'Cambio de tamaño del inventario',
-		'Change Formation Name': 'Cambiar nombre de la formación'
+		'Change Formation Name': 'Cambiar nombre de la formación',
+		'Stash': 'Alijo',
+		'Professions': 'Profesiones',
+		// Legends 20: ventana de ventajas conocidas, desbloqueo de profesión,
+		// ventanas de configuración del campamento, sanador y séquito.
+		'Perks and Professions': 'Ventajas y profesiones',
+		'Unlock Profession': 'Desbloquear profesión',
+		'Configuration': 'Configuración',
+		'Intensive Care': 'Cuidados intensivos',
+		'Intensive: On': 'Intensivos: sí',
+		'Intensive: Off': 'Intensivos: no',
+		'Purchase': 'Comprar'
 	};
+	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
+	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
+	// Los dos miden unos 17.5rem, pero el marco dibujado en su imagen deja 15.5
+	// por dentro, y no hay sitio para ensancharlos: el texto se queda en 15.
+	// Se baja la letra lo justo, con el ancho del texto calculado por tipos de letra (FreeUniversal, medido con la tipografía del
+	// juego: se desvía menos de un 3 %).
+	var anchoEm = function (_texto)
+	{
+		var total = 0;
+		for (var i = 0; i < _texto.length; ++i)
+		{
+			var c = _texto.charAt(i);
+			total += "iíltfrjI/ .,'()".indexOf(c) >= 0 ? 0.31 : 'mMwW'.indexOf(c) >= 0 ? 0.87
+				: c !== c.toLowerCase() ? 0.67 : 0.56;
+		}
+		return total;
+	};
+	var ajustaLetra = function (_boton, _texto)
+	{
+		if (typeof _texto !== 'string' || _texto === '') return;
+		var letra = Math.min(1.8, Math.floor(1500 / anchoEm(_texto)) / 100);
+		_boton.findButtonText().css('font-size', letra < 1.8 ? letra + 'rem' : '');
+	};
+
 	['createTextButton', 'createTabTextButton', 'changeButtonText', 'createPopupDialog'].forEach(function (_nombre)
 	{
 		var original = $.fn[_nombre];
@@ -519,9 +676,61 @@
 		{
 			var args = Array.prototype.slice.call(arguments);
 			args[0] = tr(fijos, _texto);
-			return original.apply(this, args);
+			var ret = original.apply(this, args);
+			try
+			{
+				if (_nombre === 'changeButtonText' && this.parent().hasClass('l-tent-button-175-43')) ajustaLetra(this, args[0]);
+				else if (_nombre === 'createTabTextButton' && this.closest('.msu-settings-screen').length > 0) ajustaLetra(ret, args[0]);
+			}
+			catch (e) {}
+			return ret;
 		};
 	});
+
+	// Velocidades del campamento en la ficha (Legends 20): cada tienda tiene
+	// unos 8rem para el nombre, en una sola línea, y «Encantamiento» mide 9.7.
+	// Se estrecha el icono, se baja la letra a 1.2rem y los nombres de varias
+	// palabras largas parten en dos líneas.
+	if (typeof CharacterScreenProfessionModule !== 'undefined')
+		envuelve(CharacterScreenProfessionModule.prototype, 'updateCampPanel', function ()
+		{
+			this.mCampPanel.find('.station').each(function ()
+			{
+				var celda = $(this), nombre = celda.find('.name'), dos = nombre.text().length > 14;
+				celda.find('img').css({ 'left': '0.2rem', 'width': '2.6rem', 'height': '2.6rem' });
+				nombre.css({ 'left': '3.1rem', 'font-size': '1.2rem' });
+				if (dos) nombre.css({ 'top': '0.2rem', 'height': '2.6rem', 'line-height': '1.3rem', 'white-space': 'normal' });
+				celda.find('.speed').css(dos ? { 'left': '3.1rem', 'top': '2.7rem' } : { 'left': '3.1rem' });
+			});
+		});
+
+	// Pestañas del panel derecho de la ficha (Legends 20 trae su copia del
+	// módulo). updateButtonsByBrother y updateButtonsByInventoryMode reescriben
+	// su texto con .html() en cada selección de hermano y en cada cambio de modo
+	// de inventario: «Perks (<span>2</span>)», «Ground»... Se traducen después,
+	// conservando el <span> con los puntos.
+	var pestanas = { 'Stash': 'Alijo', 'Ground': 'Suelo', 'Perks': 'Ventajas', 'Professions': 'Profesiones' };
+	var traducePestana = function (_boton)
+	{
+		if (!_boton) return;
+		var texto = _boton.findButtonText();
+		var html = texto.html();
+		var conPuntos = /^(Perks|Professions)( \(.*\))$/.exec(html);
+		if (conPuntos) texto.html(pestanas[conPuntos[1]] + conPuntos[2]);
+		else if (propio(pestanas, html)) texto.html(pestanas[html]);
+	};
+	if (typeof CharacterScreenRightPanelHeaderModule !== 'undefined')
+	{
+		envuelve(CharacterScreenRightPanelHeaderModule.prototype, 'updateButtonsByBrother', function ()
+		{
+			traducePestana(this.mSwitchToPerksButton);
+			traducePestana(this.mSwitchToProfessionsButton);
+		});
+		envuelve(CharacterScreenRightPanelHeaderModule.prototype, 'updateButtonsByInventoryMode', function ()
+		{
+			traducePestana(this.mSwitchToInventoryButton);
+		});
+	}
 
 	// Barbero: los rótulos de cada control llegan como primer argumento.
 	if (typeof WorldTownScreenBarberDialogModule !== 'undefined')
@@ -560,18 +769,18 @@
 			_ret.Text = tr(venta, _ret.Text);
 		});
 
-	// Resultado del combate: cabecera del botín y aviso de inventario reducido.
+	// Resultado del combate: cabeceras del botín y del alijo, y aviso de inventario reducido.
 	if (typeof TacticalCombatResultScreenLootPanel !== 'undefined')
 		envuelve(TacticalCombatResultScreenLootPanel.prototype, 'createDIV', function ()
 		{
-			retoca(this.mContainer, '.is-header', { 'Found Loot': 'Botín encontrado' });
+			retoca(this.mContainer, '.is-header', { 'Found Loot': 'Botín encontrado', 'Stash': 'Alijo' });
 		});
 	if (typeof TacticalCombatResultScreen !== 'undefined')
 		envuelveRet(TacticalCombatResultScreen.prototype, 'createStashResizeHeader', function (_ret)
 		{
 			var e = _ret.find('.header-text');
 			e.html(e.html().replace(/^By continuing you would delete the last (\d+) items in your stash\.$/,
-				'Si continúas, se borrarán los últimos $1 objetos de tu inventario.'));
+				'Si continúas, se borrarán los últimos $1 objetos de tu alijo.'));
 		});
 
 	// Contratar seguidor (séquito): las cajas de descripción y de efectos miden
@@ -598,6 +807,30 @@
 	// (text-align no centra una línea que desborda). Se ensancha la caja y se
 	// centra con margen negativo, (12.8 - ancho) / 2. El salto del encabezado
 	// se hace explícito: en HTML el \n es un espacio.
+	// El día de la barra del mapa. Legends 20 trae su propia copia del módulo, que
+	// gana a la del pack, y onTimeInformation escribe «Day n» en cada cambio de
+	// hora. Envolver onTimeInformation no sirve: el constructor del módulo la
+	// registra con jQuery.proxy, y screens.js construye las pantallas antes de que
+	// el juego cargue este fichero, así que la hora sigue llegando a la función
+	// original. Lo que se cambia es el elemento donde escribe, al dibujarse (la
+	// pantalla del mapa se dibuja al entrar en partida, después de esta carga).
+	var traduceDia = function (_m)
+	{
+		var texto = _m && _m.mDayTimeText;
+		if (!texto || texto.es_legends) return;
+		texto.es_legends = true;
+		texto.html = function (_html)
+		{
+			if (arguments.length === 0) return $.fn.html.call(this);
+			return $.fn.html.call(this, typeof _html === 'string' ? _html.replace(/^Day /, 'Día ') : _html);
+		};
+		var puesto = texto.html();
+		if (puesto) texto.html(puesto);
+	};
+	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
+		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'createDIV', function () { traduceDia(this); });
+	try { traduceDia(Screens.WorldScreen.mTopbarDayTimeModule); } catch (e) {}
+
 	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'showMessage', function ()
 		{
@@ -647,20 +880,6 @@
 		};
 		envuelve(CharacterScreenInventoryListModule.prototype, 'createDIV', filtroArmadura);
 		envuelve(CharacterScreenInventoryListModule.prototype, 'show', filtroArmadura);
-	}
-
-	// Aviso de error de mods (MSU/Legends): título y botón a pelo. «Quit Game»
-	// lo escribe el evento force-quit dentro de showRawText, cuando el error es fatal.
-	if (typeof MSUPopup !== 'undefined')
-	{
-		envuelve(MSUPopup.prototype, 'createDIV', function ()
-		{
-			retoca(this.mContainer, '*', { 'Mod Error': 'Error de mod', 'Ok': 'Aceptar' });
-		});
-		envuelve(MSUPopup.prototype, 'showRawText', function ()
-		{
-			retoca(this.mFooterContainer, '.label', { 'Quit Game': 'Salir del juego' });
-		});
 	}
 
 	// Partidas de otra versión o sin el DLC en cargar y guardar: el rótulo va como

@@ -42,10 +42,11 @@ Los hooks propios del pack están en `src/scripts/!mods_preload/`, con el porqu�
 ## Publicar una versión
 
 1. Subir `PACK_VERSION` en `tools/build_dist.py` y la `Version` de los dos preloads de `src/scripts/!mods_preload/`; un test impide que se separen.
-2. Añadir el apartado de la versión a `CHANGELOG.md`, con la versión del juego contra la que se verificó.
-3. Construir, instalar los dos zips y arrancar el juego una vez antes de etiquetar.
-4. Etiquetar y empujar con `git tag 1.2.3 && git push origin 1.2.3`, sin `v`, porque el aviso de actualizaciones de MSU solo entiende semver puro. La CI pasa las comprobaciones, construye los zips, idénticos byte a byte a los locales, y crea la release de GitHub con las notas del changelog.
-5. Si el pack tiene página en Nexus, subir allí los mismos dos zips como ficheros principales y archivar los de la versión anterior.
+2. Llevar al corpus los aportes de los lotes de `traducir/` con `PYTHONUTF8=1 uv run python es_pack/tools/lotes.py fusionar --publicados` y regenerar el cuadro del README con `update_readme_metrics.py`. La CI de la release falla si queda algún aporte sin fusionar.
+3. Añadir el apartado de la versión a `CHANGELOG.md`, con la versión del juego contra la que se verificó.
+4. Construir, instalar los dos zips y arrancar el juego una vez antes de etiquetar.
+5. Etiquetar y empujar con `git tag 1.2.3 && git push origin 1.2.3`, sin `v`, porque el aviso de actualizaciones de MSU solo entiende semver puro. La CI pasa las comprobaciones, construye los zips, con los mismos ficheros y el mismo contenido que los locales (la compresión puede dejar bytes distintos), y crea la release de GitHub con las notas del changelog.
+6. Si el pack tiene página en Nexus, subir allí los mismos dos zips como ficheros principales y archivar los de la versión anterior.
 
 ## Configurar la máquina
 
