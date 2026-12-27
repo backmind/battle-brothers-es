@@ -40,7 +40,11 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'screens/character/modules/character_screen_right_panel/character_screen_right_panel_header_module.js',
 	'screens/character/modules/character_screen_right_panel/character_screen_profession_module.js',
 	'screens/menu/modules/campaign_menu/new_campaign_menu_module.js',
-	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js'
+	'mods/screens/world/modules/camp/camp_screen_commander_dialog_module.js',
+	'screens/tooltip/tooltip_identifier.js',
+	'screens/world/modules/world_town_screen/world_town_screen_hire_dialog_module.js',
+	'screens/world/modules/world_town_screen/world_town_screen_taxidermist_dialog_module.js',
+	'screens/world/modules/world_campfire_screen/world_campfire_screen_hire_dialog_module.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
 
@@ -204,6 +208,35 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 	const nombres = ficha.mCampPanel.find('.name'), veloz = ficha.mCampPanel.find('.speed');
 	comprueba('velocidades: dos líneas', nombres.eq(0).css('white-space') + ' ' + veloz.eq(0).css('top'), 'normal 2.7rem');
 	comprueba('velocidades: una línea', nombres.eq(1).css('white-space') + ' ' + nombres.eq(1).css('font-size'), 'undefined 1.2rem');
+}
+
+console.log('=== desglose de costes: el rótulo de cada pantalla ===');
+{
+	// Al contratar hay además un pago diario; en el taxidermista, uno solo. El
+	// séquito de Legends no lleva rótulo. createDIV es el de Legends.
+	$.fn.createDialog = function ()
+	{
+		const d = dialogo();
+		['Tab', 'Content', 'Footer'].forEach((z) =>
+		{
+			const zona = $('<div/>');
+			d.append(zona);
+			d['findDialog' + z + 'Container'] = () => zona;
+		});
+		this.append(d);
+		return d;
+	};
+	$.fn.createInput = function () { return $('<input/>'); };
+	$.fn.createImage = function () { const img = $('<img/>'); this.append(img); return img; };
+	const rotulos = (_clase) =>
+	{
+		const m = nuevo(_clase, { mDetailsPanel: {}, mCraftingFilters: {}, mSearch: {}, mAssets: { createDIV: () => {} } });
+		m.createDIV($('<div/>'));
+		return m.mContainer.find('.costs-label').nodos.map((n) => n.interior).join(', ');
+	};
+	comprueba('contratar', rotulos('WorldTownScreenHireDialogModule'), 'Inicial, Diario');
+	comprueba('taxidermista', rotulos('WorldTownScreenTaxidermistDialogModule'), 'Total');
+	comprueba('séquito', rotulos('WorldCampfireScreenHireDialogModule'), '');
 }
 
 console.log('=== menú: aviso de DLC que faltan ===');

@@ -1698,20 +1698,23 @@ def test_sonda_de_los_anchos_del_juego_base():
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
-def test_el_pago_inicial_se_llama_igual_en_todas_las_pantallas():
-    """«Up Front», lo que se paga por delante en el desglose de costes, decía
-    «Contratar» también en el puerto y en el taxidermista, y no cabía antes del
-    icono de las monedas. Va como en legends_es.js, que lo pone con Legends."""
+def test_el_rotulo_del_coste_es_el_de_cada_pantalla():
+    """«Up Front», lo que se paga por delante en el desglose de costes, es
+    «Inicial» al contratar en la ciudad, donde después viene el pago diario, y
+    «Total» donde se paga una sola vez. Con Legends lo comprueba
+    js_probe_legends_ui.js sobre sus JS."""
     import re
 
     from build_dist import SRC
 
-    legends = (SRC / "ui/mods/mod_battle_brothers_es/legends_es.js").read_text(encoding="utf-8")
-    inicial = re.search(r"'Up Front': '([^']+)'", legends)[1]
     rotulos = {f.name: re.findall(r'"costs-label [^"]*">([^<]*)<', f.read_text(encoding="utf-8"))
                for f in (SRC / "ui/screens/world").rglob("*.js")}
-    rotulos = {n: r[0] for n, r in rotulos.items() if r}
-    assert len(rotulos) == 4 and set(rotulos.values()) == {inicial}, rotulos
+    assert {n: r for n, r in rotulos.items() if r} == {
+        "world_town_screen_hire_dialog_module.js": ["Inicial", "Diario"],
+        "world_town_screen_travel_dialog_module.js": ["Total"],
+        "world_town_screen_taxidermist_dialog_module.js": ["Total"],
+        "world_campfire_screen_hire_dialog_module.js": ["Total"],
+    }
 
 
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):

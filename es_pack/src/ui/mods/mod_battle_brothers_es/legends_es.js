@@ -379,7 +379,7 @@
 		'Effects': 'Efectos',
 		'Requirements': 'Requisitos',
 		'Costs': 'Coste',
-		'Up Front': 'Pago',
+		'Up Front': 'Total',
 		'Daily': 'Diario',
 		'Variant:': 'Variante:',
 		'New Savegame': 'Nuevo guardado',
@@ -426,6 +426,9 @@
 	{
 		if (!_m || !_m.mContainer || _m.mContainer.data('es_legends')) return;
 		_m.mContainer.data('es_legends', true);
+		// «Up Front» es «Total» donde se paga una vez; al contratar en la ciudad
+		// viene después el pago diario, y ahí es «Inicial».
+		if (_m.mContainer.find('.is-daily-costs').length > 0) retoca(_m.mContainer, '.costs-label', { 'Up Front': 'Inicial' });
 		retoca(_m.mContainer, '*', interfaz);
 	};
 
