@@ -587,7 +587,7 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
             ["scripts/skills/traits/legend_arena_invictus_trait"] = "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.",
             ["scripts/skills/traits/sin_par"] = "Untouched text."};
         local habia = "new" in getroottable() ? ::new : null;
-        ::new <- @(_s) {m = {Description = habilidades[_s]}};
+        ::new <- @(_s) {m = {Description = habilidades[_s]}, getID = @() _s};
         local ob = {onQueryUIElementTooltipData = @(_e, _s, _o) [{id = 1, type = "title", text = "Dodge"},
             {id = 2, type = "description", text = ::std.Str.replace(habilidades[_s], "%", "")}]};
         enganches["ui/screens/tooltip/tooltip_events"](ob);
@@ -675,6 +675,54 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         try { rama.general_queryUIProfessionTooltipData("falla", id); } catch (e) { visto = e; }
         comprueba("profesión de rama: el fallo de Legends sale igual", visto, "fallo de Legends");
         comprueba("profesión de rama: y también recupera su función", B.getProfession == real && pide(id).Tooltip == crudo, true);
+    }
+    // El obituario con el código real de Legends: obituary_tooltips.nut saca la
+    // descripción y tooltip_events.nut la pasa entera por ::Legends.tooltip
+    // (patchTooltip), que resuelve los colores antes de que el pack la vea.
+    {
+        local ganchos = [], hook = ::mods_hookNewObject, nuevo = "new" in getroottable() ? ::new : null, tipos = {};
+        ::mods_hookNewObject = @(_c, _f) ganchos.push(_f);
+        foreach (f in ["obituary_tooltips", "tooltip_events"]) dofile(fuente + "hooks/ui/screens/tooltip/" + f + ".nut", true);
+        ::mods_hookNewObject = hook;
+        // ::String.replace es del motor y cambia todas las apariciones.
+        local habiaTipos = "SkillType" in ::Const, cadenas = ::String;
+        if (!habiaTipos) ::Const.SkillType <- {Background = 1, PermanentInjury = 2, TemporaryInjury = 4, Trait = 8, Perk = 16, Profession = 32};
+        ::String <- {replace = @(_t, _a, _b) ::std.Str.replace(_t, _a, _b)};
+        if (!("Obituary" in ::Legends)) ::Legends.Obituary <- {Tooltip = {}};
+        local caidos = {}, TIPO = ::Const.SkillType;
+        ::new <- @(_s) caidos[_s];
+        local anade = function (_id, _tipo, _texto) {
+            caidos["scripts/skills/" + _id] <- {m = {ID = _id, Description = _texto}, isType = @(_t) _t == _tipo,
+                getID = @() _id, getName = @() "Dodge"};
+        }
+        P.LookupMap <- {};
+        foreach (d in defs) { P.LookupMap[d.ID] <- d; anade(d.ID, TIPO.Profession, ""); }
+        anade("cerebro", TIPO.PermanentInjury, "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.");
+        anade("invicto", TIPO.Trait, "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.");
+        // Las consultas del juego base: las que Legends pisa tienen que existir.
+        local ob = {}.setdelegate({_get = function (_k) { if (_k.find("ooltip") == null) throw null; return @(...) null; }});
+        foreach (f in ["onQueryTile", "onQueryEntity", "onQueryRosterEntity", "onQuerySkill", "onQueryStatusEffect", "onQuerySettlementStatusEffect",
+                       "onQueryUIItem", "onQueryUIPerk", "onQueryUIElement", "onQueryFollower", "general_queryUIElement", "general_queryUIPerk",
+                       "strategic_queryTile", "strategic_queryUIItem", "tactical_queryUIItem"]) ob[f + "TooltipData"] <- @(...) null;
+        foreach (f in ["addHintsToTooltip", "getEntityTooltip"]) ob["tactical_helper_" + f] <- @(...) null;
+        foreach (f in ganchos) f.call(ob, ob);
+        enganches["ui/screens/tooltip/tooltip_events"](ob);
+        local da = @(_id) ob.onQueryUIElementTooltipData(null, "scripts/skills/" + _id, null)[1].text, bien = 0;
+        // Con línea de árbol y sin ella; lo esperado es lo que enseña la ficha viva.
+        foreach (linea in [true, false]) {
+            foreach (d in defs) d.Tooltip = linea ? ::Const.Strings.ProfessionDescription[d.Const] : crudas[d.Const];
+            local fila = o.convertEntityToUIData(null, null).professionTree[0];
+            foreach (i, d in defs)
+                if (comprueba("obituario: profesión " + d.Const, da(d.ID) == ::Legends.tooltip(fila[i].Tooltip)
+                    && da(d.ID).find(strip(::Legends.tooltip(esDe(crudas[d.Const])))) == 0, true, true)) bien++;
+        }
+        comprueba("obituario: profesiones en castellano", bien, defs.len() * 2);
+        foreach (d in defs) d.Tooltip = ::Const.Strings.ProfessionDescription[d.Const];
+        comprueba("obituario real: lesión", da("cerebro").find("demasiado estúpido para darse cuenta") != null, true);
+        comprueba("obituario real: rasgo", da("invicto").find("este personaje acalla") != null, true);
+        if (nuevo != null) ::new <- nuevo; else delete ::new;
+        if (!habiaTipos) delete ::Const.SkillType;
+        ::String <- cadenas;
     }
     foreach (i, n in ["Meal Preparation", "Alcohol Preparation", "Hunting"]) defs[i].Name = n;
     local tr = @(_s) ::Rosetta.translate(_s);

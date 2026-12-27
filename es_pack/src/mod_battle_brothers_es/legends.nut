@@ -364,14 +364,17 @@ mod.hook("scripts/items/misc/legend_scroll_item", function (q) {
 // lo que ni casan con su par ni conservan los porcentajes ni los colores. Se
 // rehacen desde la descripción entera, con los tokens de género en neutro, que
 // aquí es el masculino, y sin nombre, que ya no hay personaje de donde sacarlo.
-// Las de profesión llevan la línea de su árbol.
+// Lo que llega ha pasado ya por ::Legends.tooltip (patchTooltip), con los colores
+// resueltos: por eso las profesiones se rehacen desde su Tooltip original y las
+// demás se comparan después del mismo paso.
 local CAIDO = [["name", "este personaje"], ["fullname", "este personaje"]];
 foreach (clave, formas in L.PronounTable) CAIDO.push([clave, formas[0]]);
 local caido = function (_t, _script) {
     if (typeof _t != "string") return _t;
-    if (_t.find(" profession tree") != null) return profesion(_t);
-    local d = ::new(_script).m.Description;
-    return d.find("%") != null && ::std.Str.replace(d, "%", "") == _t ? ::Legends.tooltip(d, CAIDO) : _t;
+    local s = ::new(_script), id = s.getID(), d = s.m.Description;
+    if ("Professions" in ::Legends && "LookupMap" in ::Legends.Professions && id in ::Legends.Professions.LookupMap)
+        return ::Legends.tooltip(profesion(::Legends.Professions.LookupMap[id].Tooltip));
+    return d.find("%") != null && ::Legends.tooltip(::std.Str.replace(d, "%", "")) == _t ? ::Legends.tooltip(d, CAIDO) : _t;
 }
 ::mods_hookNewObject("ui/screens/tooltip/tooltip_events", function (o) {
     envuelveSq(o, "onQueryUIElementTooltipData", @(consulta) function (_entityId, _elementId, _elementOwner) {
