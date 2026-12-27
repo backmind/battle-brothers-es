@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El pack numera sus versiones con [versionado semántico](https://semver.org/lang/es/), independiente de la versión del juego.
 
-## [5.2.0] - 2026-12-20
+## [5.2.0] - 2026-12-27
 
 **Legends 20, en castellano.** La versión 20 de Legends, *Profesiones y Protectores*, se juega ya en castellano: unas 3900 frases nuevas o cambiadas, con sus profesiones y unos 240 términos nuevos. Si te sale algo en inglés y sabes cómo decirlo, ahora puedes mandarlo con una incidencia en cinco minutos, sin instalar nada, y saldrá en la próxima versión. Además, todo el texto, el del juego base y el de Legends, se ha repasado contra el inglés.
 
