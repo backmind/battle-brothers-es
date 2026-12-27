@@ -2341,6 +2341,63 @@ def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
+def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
+    """La causa de muerte tiene que caber en su columna con el nombre del
+    matador detrás. Cada verbo del base tiene dos pares, el suelto y el patrón
+    con « by <killed:str>», y los dos dicen lo mismo."""
+    from build_dist import CORPUS
+
+    texto = CORPUS.read_text(encoding="utf-8")
+    pares = dict(re.findall(r'^\s*en = "(.*)"\r?\n\s*es = "(.*)"', texto, re.M))
+    cola = " by <killed:str>"
+    verbos = {en[:-len(cola)]: es for en, es in pares.items() if en.endswith(cola)}
+    assert len(verbos) > 30
+    sueltos = {en: es for en, es in verbos.items() if en in pares}
+    assert len(sueltos) > 30
+    assert [(en, pares[en], es) for en, es in sueltos.items() if es != pares[en] + " por <killed>"] == []
+    assert [es for es in verbos.values() if len(es) > len("Murió de pesadillas por <killed>")] == []
+
+
+def test_la_causa_del_obituario_cabe_en_su_columna(tmp_path):
+    """Corre js_probe_obituario.js con node sobre la pantalla del pack. Sin
+    node, se salta."""
+    _sonda_obituario(tmp_path, con_legends=False)
+
+
+def test_la_causa_del_obituario_cabe_en_la_columna_de_legends(tmp_path):
+    """Lo mismo sobre la pantalla real de Legends, de su zip en DATA_DIR. Sin
+    node o sin el zip, se salta."""
+    _sonda_obituario(tmp_path, con_legends=True)
+
+
+def _sonda_obituario(tmp_path, con_legends):
+    import shutil
+    import subprocess
+    import zipfile
+
+    import pytest
+
+    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from measure_coverage import _valor_env
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("sin node")
+    pantalla = SRC / "ui/screens/world/world_obituary_screen.js"
+    if con_legends:
+        zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+        if not zip_legends.is_file():
+            pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
+        pantalla = tmp_path / "world_obituary_screen.js"
+        with zipfile.ZipFile(zip_legends) as z:
+            pantalla.write_bytes(z.read("ui/screens/world/world_obituary_screen.js"))
+    r = subprocess.run([node, str(REPO / "es_pack/tools/js_probe_obituario.js"), str(pantalla),
+                        str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js"), "34.9" if con_legends else "32"],
+                       capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-6000:]
+
+
 def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp_path):
     """La causa de muerte se guarda como verbo + " by " + matador. Hasta Rosetta
     0.5.x el verbo llegaba en inglés; desde la 0.6.0 llega ya traducido

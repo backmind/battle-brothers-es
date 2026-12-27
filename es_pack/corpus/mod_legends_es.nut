@@ -56493,7 +56493,7 @@ local pairs = [
     // context: killer_vs_others_event.o.create.s.start.::Legends.addFallen()
     {
         en = "Hanged for attempted murder"
-        es = "Murió en la horca por intento de asesinato"
+        es = "Ahorcado por intento de asesinato"
     }
     // en = "Got satisfaction with <killer:str>'s hanging"
     // en base_es
@@ -60275,7 +60275,7 @@ local pairs = [
     // context: bash.o.setItem.m.KilledString
     {
         en = "Banged like a drum"
-        es = "Aporreado como un tambor"
+        es = "A tamborazos"
     }
     // context: bash.o.setItem.m.Name
     {
@@ -65589,7 +65589,7 @@ local pairs = [
     // context: rooted_effect.o.create.m.KilledString
     {
         en = "Crushed by vines"
-        es = "Aplastado por enredaderas"
+        es = "Aplastado entre lianas"
     }
     // context: rooted_effect.o.getTooltip.tooltip.extend().text
     {
@@ -96650,7 +96650,7 @@ local pairs = [
     // context: legend_flagellate_skill.create.m.KilledString
     {
         en = "Flaggelated to death"
-        es = "Flagelado hasta la muerte"
+        es = "Flagelado"
     }
     // context: legend_flagellate_skill.getTooltip.ret.push().text
     {
@@ -100968,7 +100968,7 @@ local pairs = [
     // context: legend_curseofyears_effect.create.m.KilledString
     {
         en = "Died over time"
-        es = "Murió con el paso del tiempo"
+        es = "Muerto de vejez"
     }
     // context: legend_curseofyears_effect.getDescription
     {
@@ -101067,7 +101067,7 @@ local pairs = [
     // context: legend_disintegrating_effect.create.m.KilledString
     {
         en = "Disintegrated"
-        es = "Se desintegró"
+        es = "Desintegrado"
     }
     // context: legend_disintegrating_effect.applyDamage.::Tactical.EventLog.log()
     {
@@ -101969,7 +101969,7 @@ local pairs = [
     // context: legend_redback_spider_poison_effect.create.m.KilledString
     {
         en = "Died from redback poison"
-        es = "Murió por veneno de araña de espalda roja"
+        es = "Envenenado"
     }
     // context: legend_redback_spider_poison_effect.getTooltip.tooltip.extend().text
     {

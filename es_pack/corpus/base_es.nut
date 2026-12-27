@@ -30548,7 +30548,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Battered to death by <killed:str>"
-        es = "Apaleado hasta la muerte por <killed>"
+        es = "Apaleado por <killed>"
     }
     {
         mode = "pattern"
@@ -30563,17 +30563,17 @@ local pairs = [
     {
         mode = "pattern"
         en = "Bitten to bits by <killed:str>"
-        es = "Mordido en pedazos por <killed>"
+        es = "Muerto a bocados por <killed>"
     }
     {
         mode = "pattern"
         en = "Bled to death by <killed:str>"
-        es = "Murió desangrado por <killed>"
+        es = "Desangrado por <killed>"
     }
     {
         mode = "pattern"
         en = "Blown to bits by <killed:str>"
-        es = "Volado en pedazos por <killed>"
+        es = "Hecho pedazos por <killed>"
     }
     {
         mode = "pattern"
@@ -30598,7 +30598,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Clubbed to death by <killed:str>"
-        es = "Golpeado hasta la muerte por <killed>"
+        es = "Muerto a golpes por <killed>"
     }
     {
         mode = "pattern"
@@ -30608,7 +30608,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Cudgeled to death by <killed:str>"
-        es = "Aporreado hasta la muerte por <killed>"
+        es = "Aporreado por <killed>"
     }
     {
         mode = "pattern"
@@ -30623,17 +30623,17 @@ local pairs = [
     {
         mode = "pattern"
         en = "Died from a hex by <killed:str>"
-        es = "Murió por un hechizo por <killed>"
+        es = "Hechizado por <killed>"
     }
     {
         mode = "pattern"
         en = "Died from poison by <killed:str>"
-        es = "Murió envenenado por <killed>"
+        es = "Envenenado por <killed>"
     }
     {
         mode = "pattern"
         en = "Died in his sleep by <killed:str>"
-        es = "Murió mientras dormía por <killed>"
+        es = "Muerto en sueños por <killed>"
     }
     {
         mode = "pattern"
@@ -30653,7 +30653,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Frightened to death by <killed:str>"
-        es = "Asustado de muerte por <killed>"
+        es = "Muerto de miedo por <killed>"
     }
     {
         mode = "pattern"
@@ -30663,7 +30663,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Hammered to death by <killed:str>"
-        es = "Martillado hasta la muerte por <killed>"
+        es = "Muerto a mazazos por <killed>"
     }
     {
         mode = "pattern"
@@ -30678,7 +30678,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Pounded to death by <killed:str>"
-        es = "Machacado hasta la muerte por <killed>"
+        es = "Machacado por <killed>"
     }
     {
         mode = "pattern"
@@ -30693,7 +30693,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Ripped to shreds by <killed:str>"
-        es = "Desgarrado en pedazos por <killed>"
+        es = "Hecho trizas por <killed>"
     }
     {
         mode = "pattern"
@@ -30738,12 +30738,12 @@ local pairs = [
     {
         mode = "pattern"
         en = "Turned into a pincushion by <killed:str>"
-        es = "Convertido en un alfiletero por <killed>"
+        es = "Acribillado por <killed>"
     }
     {
         mode = "pattern"
         en = "Whipped to death by <killed:str>"
-        es = "Azotado hasta la muerte por <killed>"
+        es = "Azotado por <killed>"
     }
     // FILE: scripts\entity\tactical\player_corpse_stub.nut
     // en = "tacticalentity(<this.Math.rand()>,<this.getID()>)"
@@ -62378,7 +62378,7 @@ local pairs = [
     }
     {
         en = "Clubbed to death"
-        es = "Golpeado hasta la muerte"
+        es = "Muerto a golpes"
     }
     {
         // text = "Inflicts [color=" + this.Const.UI.Color.DamageValue + "]" + this.Const.Combat.FatigueReceivedPerHit * 2 + "[/color] extra fatigue"
@@ -62397,7 +62397,7 @@ local pairs = [
     }
     {
         en = "Hammered to death"
-        es = "Martillado hasta la muerte"
+        es = "Muerto a mazazos"
     }
     {
         // text = "Always inflicts at least [color=" + this.Const.UI.Color.DamageValue + "]" + 10 + "[/color] damage to hitpoints, regardless of armor"
@@ -62547,7 +62547,7 @@ local pairs = [
     }
     {
         en = "Pounded to death"
-        es = "Machacado hasta la muerte"
+        es = "Machacado"
     }
     // FILE: scripts\skills\actives\charge.nut
     {
@@ -62598,7 +62598,7 @@ local pairs = [
     }
     {
         en = "Chopped up"
-        es = "Talado"
+        es = "Descuartizado"
     }
     {
         // text = "Inflicts additional [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color] damage on a hit to the head"
@@ -62617,7 +62617,7 @@ local pairs = [
     }
     {
         en = "Cleaved"
-        es = "Degollado"
+        es = "Hendido"
     }
     {
         // text = "Inflicts additional stacking [color=" + this.Const.UI.Color.DamageValue + "]" + dmg + "[/color] bleeding damage per turn, for 2 turns"
@@ -62729,7 +62729,7 @@ local pairs = [
     }
     {
         en = "Cudgeled to death"
-        es = "Aporreado hasta la muerte"
+        es = "Aporreado"
     }
     {
         // text = "Has a [color=" + this.Const.UI.Color.PositiveValue + "]100%[/color] chance to daze on a hit"
@@ -62954,7 +62954,7 @@ local pairs = [
     }
     {
         en = "Blown to bits"
-        es = "Volado en pedazos"
+        es = "Hecho pedazos"
     }
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " fires a shell high in the air");
@@ -63011,7 +63011,7 @@ local pairs = [
     // FILE: scripts\skills\actives\flurry_skill.nut
     {
         en = "Battered to death"
-        es = "Apaleado hasta la muerte"
+        es = "Apaleado"
     }
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(user) + " unleashes a flurry of blows around it");
@@ -63047,7 +63047,7 @@ local pairs = [
     }
     {
         en = "Cut down"
-        es = "Tajeado"
+        es = "Acuchillado"
     }
     {
         // text = "Has a [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] lower threshold to inflict injuries"
@@ -63084,7 +63084,7 @@ local pairs = [
     }
     {
         en = "Frightened to death"
-        es = "Asustado de muerte"
+        es = "Muerto de miedo"
     }
     // FILE: scripts\skills\actives\ghost_overhead_strike.nut
     {
@@ -63134,7 +63134,7 @@ local pairs = [
     }
     {
         en = "Ripped to shreds"
-        es = "Desgarrado en pedazos"
+        es = "Hecho trizas"
     }
     // FILE: scripts\skills\actives\golem_grapple_skill.nut
     {
@@ -63502,7 +63502,7 @@ local pairs = [
     }
     {
         en = "Sliced up"
-        es = "Elegantemente tajeado"
+        es = "Rebanado"
     }
     {
         en = "Moves the user next to the target, ignoring Zone of Control"
@@ -63569,7 +63569,7 @@ local pairs = [
     }
     {
         en = "Turned into a pincushion"
-        es = "Convertido en un alfiletero"
+        es = "Acribillado"
     }
     {
         en = "Will perform two quick thrusts"
@@ -63826,7 +63826,7 @@ local pairs = [
     }
     {
         en = "Bitten to bits"
-        es = "Mordido en pedazos"
+        es = "Muerto a bocados"
     }
     // FILE: scripts\skills\actives\serpent_hook_skill.nut
     {
@@ -64479,7 +64479,7 @@ local pairs = [
     }
     {
         en = "Whipped to death"
-        es = "Azotado hasta la muerte"
+        es = "Azotado"
     }
     // FILE: scripts\skills\actives\whip_slave_skill.nut
     {
@@ -66929,7 +66929,7 @@ local pairs = [
     }
     {
         en = "Bled to death"
-        es = "Murió desangrado"
+        es = "Desangrado"
     }
     {
         // return "This character is bleeding profusely from a recently received wound and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s).";
@@ -67267,7 +67267,7 @@ local pairs = [
     // FILE: scripts\skills\effects\hex_slave_effect.nut
     {
         en = "Died from a hex"
-        es = "Murió por un hechizo"
+        es = "Hechizado"
     }
     {
         // return "This character has been cursed to feel the same pain and receive the same wounds as another character. Be careful, as it could kill him. The effect will persist for another [color=" + this.Const.UI.Color.NegativeValue + "]1[/color] turn(s).";
@@ -67594,7 +67594,7 @@ local pairs = [
     // FILE: scripts\skills\effects\nightmare_effect.nut
     {
         en = "Died in his sleep"
-        es = "Murió mientras dormía"
+        es = "Muerto en sueños"
     }
     {
         // return "This character is consumed by unnatural nightmares and is unable to act. As the horrors eat away at his sanity, he\'ll take [color=" + this.Const.UI.Color.PositiveValue + "]" + this.getDamage() + "[/color] damage based on his resolve each turn. The character can be forcibly awoken from these nightmares by a nearby ally, but he won\'t wake up on his own.";
@@ -68000,7 +68000,7 @@ local pairs = [
     // FILE: scripts\skills\effects\spider_poison_effect.nut
     {
         en = "Died from poison"
-        es = "Murió envenenado"
+        es = "Envenenado"
     }
     {
         // return "This character has a vicious poison running through his veins and will lose [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.Damage + "[/color] hitpoints each turn for [color=" + this.Const.UI.Color.NegativeValue + "]" + this.m.TurnsLeft + "[/color] more turn(s).";

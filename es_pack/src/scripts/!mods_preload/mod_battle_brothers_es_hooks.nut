@@ -1171,8 +1171,40 @@ mod.queue(">mod_rosetta", function () {
     // juego en inglés: "Asaltado by un bandido". Esa cabeza no tiene par
     // inglés, pero es el valor de uno nuestro, y entonces basta con cambiar el
     // conector. El conjunto de valores se arma una vez, al abrir la pantalla.
+    //
+    // Los verbos tienen que caber en la columna con el nombre del matador
+    // detrás, así que en la 5.2.0 se acortaron los largos ("Golpeado hasta la
+    // muerte" es "Muerto a golpes"). Los caídos de antes llevan la forma larga
+    // guardada en la partida; VIEJAS la cambia al enseñarla.
     mod.hook("scripts/ui/screens/world/world_obituary_screen", function (q) {
         local POR = " by ";
+        local VIEJAS = {
+            ["Apaleado hasta la muerte"] = "Apaleado",
+            ["Mordido en pedazos"] = "Muerto a bocados",
+            ["Murió desangrado"] = "Desangrado",
+            ["Volado en pedazos"] = "Hecho pedazos",
+            ["Talado"] = "Descuartizado",
+            ["Degollado"] = "Hendido",
+            ["Golpeado hasta la muerte"] = "Muerto a golpes",
+            ["Aporreado hasta la muerte"] = "Aporreado",
+            ["Tajeado"] = "Acuchillado",
+            ["Murió por un hechizo"] = "Hechizado",
+            ["Murió envenenado"] = "Envenenado",
+            ["Murió mientras dormía"] = "Muerto en sueños",
+            ["Asustado de muerte"] = "Muerto de miedo",
+            ["Martillado hasta la muerte"] = "Muerto a mazazos",
+            ["Machacado hasta la muerte"] = "Machacado",
+            ["Desgarrado en pedazos"] = "Hecho trizas",
+            ["Elegantemente tajeado"] = "Rebanado",
+            ["Convertido en un alfiletero"] = "Acribillado",
+            ["Azotado hasta la muerte"] = "Azotado",
+            ["Aporreado como un tambor"] = "A tamborazos",
+            ["Aplastado por enredaderas"] = "Aplastado entre lianas",
+            ["Flagelado hasta la muerte"] = "Flagelado",
+            ["Murió con el paso del tiempo"] = "Muerto de vejez",
+            ["Murió por veneno de araña de espalda roja"] = "Envenenado",
+            ["Se desintegró"] = "Desintegrado"
+        };
         local traducidos = null;
         local esTraduccion = function (_s) {
             if (traducidos == null) {
@@ -1185,6 +1217,7 @@ mod.queue(">mod_rosetta", function () {
             if (typeof _s != "string" || _s == "") return _s;
             local t = _(_s);
             if (t != _s) return t;
+            if (_s in VIEJAS) return VIEJAS[_s];
             local corte = null, i = 0;
             while (true) {
                 local j = _s.find(POR, i);
@@ -1194,7 +1227,7 @@ mod.queue(">mod_rosetta", function () {
             }
             if (corte == null) return _s;
             local verbo = _s.slice(0, corte), matador = _s.slice(corte + POR.len());
-            local tv = _(verbo);
+            local tv = verbo in VIEJAS ? VIEJAS[verbo] : _(verbo);
             if (tv == verbo && !esTraduccion(verbo)) return _s;
             // El matador ya viene en castellano en las partidas jugadas con el
             // pack; se pasa igualmente por si el caído es de antes de ponerlo.
