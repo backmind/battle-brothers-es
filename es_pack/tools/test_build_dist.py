@@ -2355,7 +2355,7 @@ def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
     sueltos = {en: es for en, es in verbos.items() if en in pares}
     assert len(sueltos) > 30
     assert [(en, pares[en], es) for en, es in sueltos.items() if es != pares[en] + " por <killed>"] == []
-    assert [es for es in verbos.values() if len(es) > len("Murió de pesadillas por <killed>")] == []
+    assert [es for es in verbos.values() if len(es) > len("Muerto a martillazos por <killed>")] == []
 
 
 def test_la_causa_del_obituario_cabe_en_su_columna(tmp_path):

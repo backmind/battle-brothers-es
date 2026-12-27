@@ -69,6 +69,10 @@ foreach (c in [
     ["Muerto a golpes by un thrall bárbaro", "Muerto a golpes por un thrall bárbaro"],
     ["Murió por un hechizo by una bruja", "Hechizado por una bruja"],
     ["Murió desangrado", "Desangrado"],
+    ["Hammered to death by un thrall bárbaro", "Muerto a martillazos por un thrall bárbaro"],
+    ["Muerto a mazazos by un thrall bárbaro", "Muerto a martillazos por un thrall bárbaro"],
+    ["A tamborazos by un thrall bárbaro", "Muerto a tamborazos por un thrall bárbaro"],
+    ["A laudazos by un thrall bárbaro", "Muerto a laudazos por un thrall bárbaro"],
     ["Murió por veneno de araña de espalda roja", "Envenenado"],
 ]) comprueba(c[0], q.convertFallenToUIData(@() {Fallen = [{KilledBy = c[0]}]}).call(q).Fallen[0].KilledBy, c[1]);
 print("FALLOS: " + ::probe.fallos + "\n");

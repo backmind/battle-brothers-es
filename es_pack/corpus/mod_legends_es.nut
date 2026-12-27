@@ -60275,7 +60275,7 @@ local pairs = [
     // context: bash.o.setItem.m.KilledString
     {
         en = "Banged like a drum"
-        es = "A tamborazos"
+        es = "Muerto a tamborazos"
     }
     // context: bash.o.setItem.m.Name
     {
@@ -60290,7 +60290,7 @@ local pairs = [
     // context: bash.o.setItem.m.KilledString
     {
         en = "Luted"
-        es = "A laudazos"
+        es = "Muerto a laudazos"
     }
     // context: bash.o.setItem.m.Name
     {

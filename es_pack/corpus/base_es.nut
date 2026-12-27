@@ -30663,7 +30663,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Hammered to death by <killed:str>"
-        es = "Muerto a mazazos por <killed>"
+        es = "Muerto a martillazos por <killed>"
     }
     {
         mode = "pattern"
@@ -62397,7 +62397,7 @@ local pairs = [
     }
     {
         en = "Hammered to death"
-        es = "Muerto a mazazos"
+        es = "Muerto a martillazos"
     }
     {
         // text = "Always inflicts at least [color=" + this.Const.UI.Color.DamageValue + "]" + 10 + "[/color] damage to hitpoints, regardless of armor"
