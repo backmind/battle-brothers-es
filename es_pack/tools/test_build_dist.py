@@ -2059,7 +2059,7 @@ def test_los_origenes_llevan_todos_el_mismo_formato():
     from build_dist import REPO
 
     vistos, mal = 0, []
-    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut"):
         texto = (REPO / "es_pack" / "corpus" / nombre).read_text(encoding="utf-8")
         for n, linea in enumerate(texto.split("\n"), 1):
             m = re.match(r'\s*es = "\[p=c\]\[img\][^"]*?\[/img\]\[/p\](?:\[p\])?(.*)"$', linea)

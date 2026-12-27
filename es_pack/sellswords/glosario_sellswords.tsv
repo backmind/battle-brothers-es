@@ -416,3 +416,25 @@ Dryad Archer	Arquero dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_arch
 Dryad Avatar	Avatar dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_avatar_background.nut	
 Dryad Warrior	Guerrero dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_warrior_background.nut	
 Veteran Sellsword	Mercenario veterano	trasfondo	scripts\skills\backgrounds\crsellsword_background.nut	contiene: Veteran
+King Gob	Rey Gob	entidad	mod_sellswords\strings.nut	9.1.5; «Gob» se queda como apodo
+King Gob's Big Chukka	Gran Lanzapinchoz del Rey Gob	objeto	mod_sellswords\strings.nut	9.1.5; guiño a los orcos de Warhammer
+Afarit, Desert's Soul	Afarit, Alma del Desierto	entidad	mod_sellswords\strings.nut	9.1.5
+Holy Leader	Líder santo	entidad	mod_sellswords\strings.nut	9.1.5; como Cruzado santo
+Nomad Blessed	Bendecido nómada	entidad	mod_sellswords\strings.nut	9.1.5
+Blessed Ifrit	Ifrit bendecido	entidad	mod_sellswords\strings.nut	9.1.5
+Brigand Pirate	Pirata bandido	entidad	mod_sellswords\strings.nut	9.1.5; como Matón bandido
+Brigand Pirate Captain	Capitán pirata bandido	entidad	mod_sellswords\strings.nut	9.1.5
+Frostbound Madman	Loco escarchado	entidad	mod_sellswords\strings.nut	9.1.5
+Bone Shaman	Chamán de huesos	general	mod_sellswords\strings.nut	9.1.5
+Rebels	Rebeldes	general	mod_sellswords\strings.nut	9.1.5; el contrato dice «rebelión»
+Preservation	Conservación	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Puppetry	Titiritería	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Reanimation	Reanimación	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Shellshocked	Conmocionado	habilidad	mod_sellswords\strings.nut	9.1.5; el verbo, «conmocionar»
+Pecking Order	Orden de picoteo	habilidad	mod_sellswords\strings.nut	9.1.5
+Piercing Beak	Pico perforante	habilidad	mod_sellswords\strings.nut	9.1.5
+Loping Gait	Zancada larga	habilidad	mod_sellswords\strings.nut	9.1.5
+Tearing Bite	Mordida desgarradora	habilidad	mod_sellswords\strings.nut	9.1.5
+Run Down	Dar caza	habilidad	mod_sellswords\strings.nut	9.1.5
+Ageless	Sin edad	habilidad	mod_sellswords\strings.nut	9.1.5
+of Legend	de Leyenda	general	mod_sellswords\strings.nut	9.1.5; serie de armas: El Hacha de Leyenda, La Cuchilla de Leyenda
