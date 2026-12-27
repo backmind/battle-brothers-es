@@ -853,6 +853,45 @@ foreach (caso in [
         "El rasgo entrenado ha cambiado a " + ve + "Frugal[/color].");
 }
 
+print("=== barbero y taxidermista, con los módulos reales de Legends ===\n");
+{
+    // Cada enganche tiene que traducir la función de su módulo. Se registraban en
+    // un foreach y la variable se comparte entre vueltas, así que todos acababan
+    // con la función del último: el taxidermista salía en inglés.
+    local antes = {World = ::World, hook = ::mods_hookExactClass, MSU = ::MSU, defs = ::Legends.Professions.ProfessionDefObjects};
+    ::World <- {
+        State = {getCurrentTown = @() {getBuilding = @(_id) {m = {TaxidermistSpecialization = 0}}}},
+        Crafting = {getQualifiedBlueprintsForUI = @(_filtro) []}
+    };
+    ::MSU <- {isKindOf = @(_o, _clase) false};
+    ::Legends.Professions.ProfessionDefObjects = [{Name = "Woodworking"}];
+    local real = null;
+    ::mods_hookExactClass <- function ( _src, _f ) { real = _f; };
+    local MODULOS = "ui/screens/world/modules/world_town_screen/";
+    local abre = function ( _modulo, _funcion ) {
+        // onUpdateAppearance y onCraft son del juego, y Legends las sustituye.
+        local o = {m = {}, onUpdateAppearance = null, onCraft = null};
+        o[_funcion] <- @() {Title = "", SubTitle = "", Blueprints = []};
+        dofile(fuente + "hooks/" + MODULOS + _modulo + ".nut", true);
+        real(o);
+        enganches[MODULOS + _modulo](o);
+        return o[_funcion]();
+    };
+    local barbero = "Customize the appearance of your mercenaries at the barber";
+    local taxidermista = "A taxidermist can create useful items from all kinds of beast trophies that you bring";
+    local subtitulo = abre("town_barber_dialog_module", "queryRosterInformation").SubTitle;
+    comprueba("barbero: subtítulo", subtitulo, ::Rosetta.translate(barbero));
+    comprueba("barbero: subtítulo traducido", subtitulo != barbero, true);
+    local r = abre("town_taxidermist_dialog_module", "queryBlueprints");
+    comprueba("taxidermista: subtítulo", r.SubTitle, ::Rosetta.translate(taxidermista));
+    comprueba("taxidermista: subtítulo traducido", r.SubTitle != taxidermista, true);
+    comprueba("taxidermista: título", r.Title, "Taxidermista (Carpintería)");
+    ::World <- antes.World;
+    ::MSU <- antes.MSU;
+    ::mods_hookExactClass <- antes.hook;
+    ::Legends.Professions.ProfessionDefObjects = antes.defs;
+}
+
 print("=== pantallas que Legends rehace o añade ===\n");
 {
     local o = {queryData = @() {RightInfo = "Pay a round for your mercenaries to get their spirits up ([img]gfx/ui/tooltips/money.png[/img]35)."}};

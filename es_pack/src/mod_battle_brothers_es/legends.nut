@@ -660,10 +660,15 @@ local WTS = "ui/screens/world/modules/world_town_screen/";
     // El aviso de rasgo entrenado llega compuesto con format() y va directo a JS.
     envuelveSq(o, "showTraitPopup", @(popup) function (_text) { return popup.call(this, ::Rosetta._(_text)); })
 })
-foreach (m, fn in {town_barber_dialog_module = "queryRosterInformation", town_taxidermist_dialog_module = "queryBlueprints"})
-    ::mods_hookNewObject(WTS + m, function (o) {
-        envuelveSq(o, fn, @(f) function () { return tituloES(f.call(this)); })
-    })
+// Cada uno con su enganche escrito entero: en un foreach, las funciones
+// comparten la variable del bucle, y al correr el enganche los dos envolvían la
+// función del último (el taxidermista salía en inglés).
+::mods_hookNewObject(WTS + "town_barber_dialog_module", function (o) {
+    envuelveSq(o, "queryRosterInformation", @(f) function () { return tituloES(f.call(this)); })
+})
+::mods_hookNewObject(WTS + "town_taxidermist_dialog_module", function (o) {
+    envuelveSq(o, "queryBlueprints", @(f) function () { return tituloES(f.call(this)); })
+})
 // La taberna: Legends pisa RightInfo en inglés después del original (caso 19).
 ::mods_hookNewObject(WTS + "town_tavern_dialog_module", function (o) {
     envuelveSq(o, "queryData", @(f) function () {
