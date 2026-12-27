@@ -1600,9 +1600,9 @@ def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
 
 def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
     """Corre sq_probe_sellswords.nut con el runtime real de Rosetta y los pares
-    que irían al zip: las descripciones de ventajas que Sellswords retoca (cola
-    de «Favoured Enemy», frase de las Spec*) salen con el castellano de sus
-    trozos, y los textos que compone a trozos (arena, Muscularity, Sobrecarga)
+    que irían al zip: las descripciones de ventajas que Sellswords retoca (las
+    Spec*, Ligero) salen con el castellano de sus trozos, las plantillas de
+    ::SSU.text se rellenan en castellano, y los textos que compone a trozos (arena, Muscularity, Sobrecarga)
     casan con su patrón. Necesita un intérprete Squirrel y stdlib; sin ellos,
     se salta."""
     import json
@@ -1627,6 +1627,7 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs.append(p)
     packs.insert(1, IDS)
+    packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     bloque = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", preload, re.S)
     assert bloque, "el preload perdió ordenaReglas"
@@ -1636,7 +1637,7 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
     corpus = REPO / "es_pack" / "corpus"
     leg = {b.contexto: b for b in bloques((corpus / "mod_legends_es.nut").read_text(encoding="utf-8")) if b.es}
     sq_str = lambda s: json.dumps(s, ensure_ascii=False)
-    casos, extra = [], []
+    casos = []
     # Spec*: la frase que SSU cambia, en inglés y en el castellano de Legends.
     for spec in ("SpecAxe", "SpecHammer", "SpecMace", "SpecPolearm", "SpecSpear"):
         b = leg["::Const.Strings.PerkDescription." + spec]
@@ -1645,22 +1646,33 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
         es = b.es.replace("ya no tiene penalización", "tiene una penalización reducida").replace(
             "ya no tienen penalización", "tienen una penalización reducida")
         assert en != b.en and es != b.es, spec
+        if spec == "SpecMace":
+            en = en.replace("now has [color=%positive%]75%[/color] to apply",
+                            "now has [color=%positive%]35%[/color] chance to apply")
+            es = es.replace("[color=%skill%]Represalia[/color] ahora tiene un [color=%positive%]75%",
+                            "[color=%skill%]Represalia[/color] ahora tiene un [color=%positive%]35%")
         casos.append([spec + " con la frase de SSU", en, es, "ventaja"])
-    # Cola de «Favoured Enemy»: sus cabezas son de Legends 19.2.51 y no tienen par
-    # en el corpus de 19.4.22, así que el mecanismo se prueba con una cabeza que
-    # sí lo tiene y la cola de SSU, con un castellano de prueba si aún no lo hay.
+    ligero = leg["::Const.Strings.PerkDescription.Nimble"]
+    casos.append(["Ligero con el tope de SSU",
+                  ligero.en.replace("head armor above 15.", "head armor above 15, and is gone at 20."),
+                  ligero.es.replace("por encima de 15.", "por encima de 15, y desaparece al llegar a 20."), "ventaja"])
+    assert casos[-1][1] != ligero.en and casos[-1][2] != ligero.es
     cabeza = leg["::Const.Strings.PerkDescription.SpecAxe"]
-    reembolso = "• When this character reaches a bonus of [color=%positive%]15%[/color], the perk point spent is refunded.\n"
-    ssu = {b.en: b.es for b in bloques((corpus / "mod_sellswords_es.nut").read_text(encoding="utf-8"))}
-    for cola in ("\n\n\n\n" + reembolso, "\n\n\n" + reembolso):
-        assert cola in ssu, "el corpus de Sellswords perdió la cola de Favoured Enemy"
-        es_cola = ssu[cola] or cola.replace(reembolso, "• (prueba) reembolso.\n")
-        if not ssu[cola]:
-            extra.append("{en = %s, es = %s}" % (sq_str(cola), sq_str(es_cola)))
-        casos.append(["Favoured Enemy, cola de %d saltos" % (len(cola) - len(cola.lstrip("\n"))),
-                      cabeza.en + cola + "\n[color=#0b0084]From the X perk group[/color]",
-                      cabeza.es + es_cola + "\n[color=#0b0084]From the X perk group[/color]", "ventaja"])
-    # Sin el par de la cola, el texto sigue entero en inglés, sin mezclar.
+    # Los textos que SSU suma al crear el evento del alce y el origen nómada.
+    ssu = {b.contexto: b for b in bloques((corpus / "mod_sellswords_es.nut").read_text(encoding="utf-8"))}
+    cadena = lambda k: ssu["::SSU.Strings." + k]
+    pista = cadena("tundra_elk_destroyed_event.Hint")
+    viejo, nueva, sucios = (cadena("legends_nomad_scenario." + k)
+                            for k in ("InterloperOld", "InterloperNew", "DirtyFighters"))
+    alce = leg["tundra_elk_destroyed_event.o.create.::Legends.Screens.hook()._screen.Text"]
+    nomada = next(b for b in bloques((corpus / "mod_legends_es.nut").read_text(encoding="utf-8"))
+                  if b.contexto == "legends_nomad_scenario.create.m.Description" and viejo.en in b.en)
+    assert viejo.es in nomada.es, "InterloperOld no es un trozo del origen nómada castellano"
+    monta = lambda x, v, n, s: x.replace(v, n)[:-len("[/p]")] + "\n" + s + "[/p]"
+    casos += [["alce de la tundra con la pista de SSU", alce.en + pista.en, alce.es + pista.es, "alce"],
+              ["origen nómada con las frases de SSU", monta(nomada.en, viejo.en, nueva.en, sucios.en),
+               monta(nomada.es, viejo.es, nueva.es, sucios.es), "nomada"]]
+    # Sin par, el texto sigue entero en inglés, sin mezclar.
     sin_par = cabeza.en + "\n\n\n• Otra cola sin par.\n"
     casos.append(["texto de ventaja sin par se queda igual", sin_par, sin_par, "ventaja"])
     # Patrones de los textos compuestos.
@@ -1680,10 +1692,8 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
         ("Sobrecarga", "Encumbrance%s (-12.5[/color]  %s3[/color]%s)[/color]" % (neg, pos, neg),
          "Sobrecarga%s (-12.5[/color]  %s3[/color]%s)[/color]" % (neg, pos, neg)),
     ]]
-    texto = ""
-    if extra:
-        texto += ('::Rosetta.add({mod = {id = "sonda", version = "0"}, author = "", lang = "es"}, [%s]);\n'
-                  % ", ".join(extra))
+    texto = "::ssuStrings <- {tundra_elk_destroyed_event = {Hint = %s}, legends_nomad_scenario = " % sq_str(pista.en)
+    texto += "{InterloperOld = %s, InterloperNew = %s, DirtyFighters = %s}};\n" % tuple(map(sq_str, (viejo.en, nueva.en, sucios.en)))
     texto += "::casos <- [\n%s\n];\n" % ",\n".join("[%s]" % ", ".join(map(sq_str, c)) for c in casos)
     f_casos = tmp_path / "casos.nut"
     f_casos.write_bytes(texto.encode("utf-8"))
@@ -3023,10 +3033,12 @@ def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
         assert _fallos_resaltado(malo), malo
 
     vistos, malos = 0, []
-    for nombre in ("base_es.nut", "mod_legends_es.nut"):
+    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut"):
         for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
-            if ("scenarios\\world\\" not in b.file or not b.es or "[color=" not in b.es
-                    or (b.contexto and not b.contexto.endswith("m.Description"))):
+            # Sellswords guarda los textos de sus orígenes en strings.nut.
+            de_origen = "scenarios\\world\\" in b.file or "_scenario.Description" in (b.contexto or "")
+            if (not de_origen or not b.es or "[color=" not in b.es
+                    or (b.contexto and not b.contexto.endswith(("m.Description", "_scenario.Description")))):
                 continue
             vistos += 1
             malos += [(nombre, b.file.split("\\")[-1], f) for f in _fallos_resaltado(b.es)]

@@ -116,8 +116,56 @@ Woodland Protector	Protector del bosque	entidad	mod_sellswords\config\a_sellswor
 Yaksha	Yaksha	entidad	mod_sellswords\config\a_sellswords_global.nut	
 Yakshas	Yakshas	entidad	mod_sellswords\config\a_sellswords_global.nut	
 Yggdrasil	Yggdrasil	entidad	scripts\entity\world\locations\dryad_tree_location.nut	
+All Loot Drops	Todo el botín	general	mod_sellswords\strings.nut	
+Arquebus	Arcabuz	general	mod_sellswords\strings.nut	
+Arquebusier	Arcabucero	general	mod_sellswords\strings.nut	
+Arquebusier's Cap	Sombrero de arcabucero	general	mod_sellswords\strings.nut	
+Arquebusiers	Arcabuceros	general	mod_sellswords\strings.nut	
+Brace of Flintlocks	Juego de pistolas de chispa	general	mod_sellswords\strings.nut	
+Brace of Flintlocks (Spent)	Juego de pistolas de chispa (descargadas)	general	mod_sellswords\strings.nut	
+Captain's Tricorn	Tricornio de capitán	general	mod_sellswords\strings.nut	
+Crush Rebellion	Aplasta la rebelión	general	mod_sellswords\strings.nut	
+Dense Fragmentation Bag	Bolsa de fragmentación densa	general	mod_sellswords\strings.nut	
 Dryads	Dríadas	general	mod_sellswords\config\spawnlist_dryad.nut	
+Enable Auto Level	Activar subida automática	general	mod_sellswords\strings.nut	
+Enable SSU Dual-Wield Visuals	Activar aspecto de dos armas de SSU	general	mod_sellswords\strings.nut	
+Fatigue Recovery Rework	Nueva recuperación de Fatiga	general	mod_sellswords\strings.nut	contiene: Fatigue
+Fiery War Axe	Hacha de guerra ardiente	general	mod_sellswords\strings.nut	
+Fire Shell	Disparar proyectil	general	mod_sellswords\strings.nut	
+Fire Shot	Disparar bala	general	mod_sellswords\strings.nut	
+Flintlock Pistol	Pistola de chispa	general	mod_sellswords\strings.nut	
+Flintlock Pistol (Spent)	Pistola de chispa (descargada)	general	mod_sellswords\strings.nut	
+Glorious Agility	Agilidad Gloriosa	general	mod_sellswords\strings.nut	
+Glorious Ferocity	Ferocidad Gloriosa	general	mod_sellswords\strings.nut	
+Glorious Mastery	Dominio Glorioso	general	mod_sellswords\strings.nut	
+Glorious Venom	Veneno Glorioso	general	mod_sellswords\strings.nut	
+Grapeshot Bag	Bolsa de metralla	general	mod_sellswords\strings.nut	
+Lead Shot	Balas de plomo	general	mod_sellswords\strings.nut	
+Level Up Picks	Atributos por nivel	general	mod_sellswords\strings.nut	
+Necromantic Alchemy	Alquimia nigromántica	general	mod_sellswords\strings.nut	
+Oasis Paradise	Paraíso del oasis	general	mod_sellswords\strings.nut	
+Rapid Shots	Disparos rápidos	general	mod_sellswords\strings.nut	
 Sellswords Updated	Sellswords Updated	general	scripts\!mods_preload\mod_sellswords.nut	nombre del mod: se queda en inglés, como Stronghold
+Sequence: Alp	Secuencia: Alp	general	mod_sellswords\strings.nut	contiene: Alp
+Sequence: Basilisk	Secuencia: Basilisco	general	mod_sellswords\strings.nut	
+Sequence: Direwolf	Secuencia: Lobo huargo	general	mod_sellswords\strings.nut	
+Sequence: Ghoul	Secuencia: Necrófago	general	mod_sellswords\strings.nut	
+Sequence: Goblin	Secuencia: Goblin	general	mod_sellswords\strings.nut	contiene: Goblin
+Sequence: Hyena	Secuencia: Hiena	general	mod_sellswords\strings.nut	contiene: Hyena
+Sequence: Lindwurm	Secuencia: Lindwurm	general	mod_sellswords\strings.nut	contiene: Lindwurm
+Sequence: Orc	Secuencia: Orco	general	mod_sellswords\strings.nut	
+Sequence: Schrat	Secuencia: Schrat	general	mod_sellswords\strings.nut	
+Sequence: Snake	Secuencia: Serpiente	general	mod_sellswords\strings.nut	
+Sequence: Spider	Secuencia: Araña	general	mod_sellswords\strings.nut	
+Sequence: Unhold	Secuencia: Trol	general	mod_sellswords\strings.nut	contiene: Unhold
+Sequence: Vampyre	Secuencia: Vampiro	general	mod_sellswords\strings.nut	
+Shoot Bolas	Disparar bolas	general	mod_sellswords\strings.nut	
+Special	Especial	general	mod_sellswords\strings.nut	
+Taking Aim	Apuntando	general	mod_sellswords\strings.nut	
+The Blade	La Hoja	general	mod_sellswords\strings.nut	
+The Old Swordmaster	El viejo maestro espadachín	general	mod_sellswords\strings.nut	
+Tungsten Shot	Balas de tungsteno	general	mod_sellswords\strings.nut	
+Veteran Sellswords	Mercenarios veteranos	general	mod_sellswords\strings.nut	contiene: Veteran
 Bandaged	Vendado	habilidad	scripts\skills\effects\cr_bandage_effect.nut	
 Bleeding from grazes	Sangrando por rozaduras	habilidad	mod_sellswords\hooks\skills\effects\bleeding_effect.nut	
 Blessed	Bendecido	habilidad	scripts\skills\effects\forest_blessing_effect.nut	
@@ -296,8 +344,10 @@ Undead Transformation Potion: Zombie	Poción de transformación en no muerto: Zo
 Unhold Gutter	Destripatroles	objeto	scripts\items\weapons\greenskins\cr_orc_sword.nut	contiene: Unhold
 Dryad	Dríada	origen	scripts\scenarios\world\ssu_dryad_scenario.nut	
 Not So Lone Wolf	Lobo no tan solitario	origen	scripts\scenarios\world\lone_wolf_easy_scenario.nut	contiene: Lone Wolf
+Ablauffen	Ablauffen	perk	mod_sellswords\strings.nut	
 Ancient Dead	Muertos ancestrales	perk	mod_sellswords\config\necro_perk_trees.nut	
 Ancient Knowledge	Saber antiguo	perk	mod_sellswords\config\necro_perk_defs.nut	
+Assistance	Asistencia	perk	mod_sellswords\strings.nut	
 Audacious Charge	Carga audaz	perk	mod_sellswords\config\strings.nut	
 Battle Rhapsody	Rapsodia de batalla	perk	mod_sellswords\config\strings.nut	
 Beckon Woodland Protector	Convocar protector del bosque	perk	mod_sellswords\config\strings.nut	
@@ -305,11 +355,13 @@ Before the Storm	Antes de la tormenta	perk	mod_sellswords\config\strings.nut
 Blessing of the Forest	Bendición del bosque	perk	mod_sellswords\config\strings.nut	contiene: Forest
 Block Training	Entrenamiento de bloqueo	perk	mod_sellswords\config\strings.nut	
 Boneforge Mastery	Dominio de la forja de huesos	perk	mod_sellswords\config\necro_perk_defs.nut	
+Boxstep	Paso en cuadro	perk	mod_sellswords\strings.nut	
 Breath of the Swarm	Aliento del enjambre	perk	mod_sellswords\config\necro_perk_defs.nut	
 Call Verdant Hound	Llamar al sabueso frondoso	perk	mod_sellswords\config\strings.nut	
 Cloth Armor Mastery	Dominio de la Armadura de tela	perk	mod_sellswords\config\strings.nut	
 Complete Obedience	Obediencia absoluta	perk	mod_sellswords\config\necro_perk_defs.nut	
 Conjure Thicket Stalker	Conjurar acechador de la espesura	perk	mod_sellswords\config\strings.nut	
+Crossbow Mastery	Dominio de la Ballesta	perk	mod_sellswords\strings.nut	
 Cursed Body	Cuerpo maldito	perk	mod_sellswords\config\necro_perk_defs.nut	
 Cycled Breathing	Respiración cíclica	perk	mod_sellswords\config\strings.nut	
 Discipline	Disciplina	perk	mod_sellswords\config\strings.nut	
@@ -319,6 +371,7 @@ Etheral Agility	Agilidad etérea	perk	mod_sellswords\config\necro_perk_defs.nut
 Evasive Maneuvers	Maniobras evasivas	perk	mod_sellswords\config\strings.nut	
 Feast On Flesh	Festín de carne	perk	mod_sellswords\config\necro_perk_defs.nut	
 Feral Reawakening	Despertar salvaje	perk	mod_sellswords\config\necro_perk_defs.nut	
+Firearm Mastery	Dominio de las Armas de fuego	perk	mod_sellswords\strings.nut	
 Flurry of Blows	Ráfaga de golpes	perk	mod_sellswords\config\strings.nut	
 Follow-up Maneuver	Maniobra de seguimiento	perk	mod_sellswords\config\strings.nut	
 Furinkazan	Furinkazan	perk	mod_sellswords\config\strings.nut	
@@ -347,6 +400,7 @@ Soul Eater	Devoraalmas	perk	mod_sellswords\config\necro_perk_defs.nut
 Spectral Shift	Cambio espectral	perk	mod_sellswords\config\necro_perk_defs.nut	
 Stoic Focus	Concentración estoica	perk	mod_sellswords\config\strings.nut	
 Summon Forest Avatar	Invocar avatar del bosque	perk	mod_sellswords\config\strings.nut	contiene: Forest
+Take Aim	Apuntar	perk	mod_sellswords\strings.nut	
 The Ace of Aces	El as de ases	perk	mod_sellswords\config\strings.nut	
 Thriving in Chaos	Prosperar en el caos	perk	mod_sellswords\config\strings.nut	
 Too Stubborn to Die	Demasiado terco para morir	perk	mod_sellswords\config\strings.nut	
@@ -356,6 +410,7 @@ Undead Rebirth	Renacer no muerto	perk	mod_sellswords\config\necro_perk_defs.nut
 Undying Resilience	Resistencia imperecedera	perk	mod_sellswords\config\necro_perk_defs.nut	
 Unpredictible Attacker	Atacante impredecible	perk	mod_sellswords\config\strings.nut	
 Vengeful Spirit	Espíritu vengativo	perk	mod_sellswords\config\necro_perk_trees.nut	
+Zornhau	Zornhau	perk	mod_sellswords\strings.nut	
 Ancient Honour Guard	Guardia de honor ancestral	trasfondo	scripts\skills\backgrounds\necro_ancient_honour_guard.nut	
 Dryad Archer	Arquero dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_archer_background.nut	
 Dryad Avatar	Avatar dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_avatar_background.nut	

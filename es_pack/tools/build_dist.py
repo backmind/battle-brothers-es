@@ -126,8 +126,10 @@ LINEA_BASE_MODS = {
     # Sellswords: revisados al fusionar los 25 lotes: tokens de género castellanos y
     # pronombres ingleses omitidos, cifras coloreadas por su efecto (regla del
     # 29/10), los colores fijos que trae el corpus de Legends y «Llevo un
-    # tiempo» (presente, no «llevó»).
-    "mod_sellswords": {"DUP_VECINO": 23, "RECORTE": 45, "TILDES": 1, "TOKENS": 34},
+    # tiempo» (presente, no «llevó»). Suben el 27/12 con la 9.1.5, mirados uno a
+    # uno: lo mismo en los eventos nuevos, el verde fijo de un origen, «campana» (la que suena, no la
+    # campaña) y dos nombres de tropa que dicen «Mercenarios veteranos».
+    "mod_sellswords": {"DUP_ES": 1, "DUP_VECINO": 23, "RECORTE": 69, "TILDES": 3, "TOKENS": 52},
 }
 # Reforged y sus dependencias: los DUP_VECINO son los del base, que el chequeo
 # cuenta junto a cada corpus.

@@ -99,6 +99,10 @@ Sellswords hereda los tokens de pronombre de Legends: `%they%`, `%their%`, `%per
 | `%del%`, `%Del%` | del | de la | `las manos %del% erudit%o%` |
 | `%al%`, `%Al%` | al | a la | `mira %al% erudit%o%` |
 | `%ese%`, `%Ese%` | ese | esa | `%ese% %hombre%` |
+| `%pareja%`, `%Pareja%` | esposa | esposo | «%their% %partner% died»: `su %pareja% murió` |
+| `%vizconde%`, `%Vizconde%` | vizconde | vizcondesa | «A %viscount%»: `%Un% %vizconde%` |
+
+El visir que te contrata puede ser mujer: va con los tokens del empleador («%art_employer% visir», «%del_employer% visir») si el inglés del par lleva alguno suyo.
 
 Solo valen si el inglés del par lleva un token de pronombre del mismo personaje: si el inglés usa `%their_bro%`, el castellano usa `%o_bro%`; si usa `%their%`, `%o%`. No hay `%El%`. La fusión rechaza cualquier otro token que no esté en el inglés. Los tokens con verbo (`%they're%`, `%they are%`) se quitan siempre: el castellano conjuga y omite el sujeto.
 
@@ -113,13 +117,16 @@ La guía de capturas y tipos es la de hackflow (AGENTS_TRANSLATING.md de Rosetta
 - **Enclíticos, por sus dos lados.** Lleva tilde si queda esdrújula o sobresdrújula (*ignóralo*, *míralo*, *cuéntamelo*) y no la lleva si queda llana (*dime*, *hazlo*, *vete*, *dilo*, *dame*).
 - **Formas con dos análisis.** Antes de corregir una forma, mira qué la rige: *jactase* es subjuntivo legítimo («si él se jactase»), pero tras preposición va el infinitivo («terminó de jactarse»).
 - **Anglicismos.** *Apparently* abriendo oración es «por lo visto» o «al parecer»; *aparentemente* solo traduce *seemingly*. *Assume* es «suponer». *Eventually* es «al final», no «eventualmente». *Ignorar* en el sentido de no hacer caso se queda, salvo donde se confunda con desconocer.
-- **Comillas.** Las del texto narrativo van como en el inglés del par; no cambies `\"` por otras.
+- **Ortografía y estilo.** Mandan las normas de «Estilo» en [CONTRIBUTING.md](../../CONTRIBUTING.md): citas con «», “” y ‘’, nunca con comillas rectas aunque el inglés las use; el punto, detrás de la comilla de cierre; cargos en minúscula y sobrenombres con mayúscula en todas sus palabras («el Que no Muere»); «2000» sin punto, «50%» pegado, y los incisos entre comas o paréntesis, nunca con rayas.
+- **Lo que no esté en esta guía** se dice como en Legends (tabla de `es_pack/legends/BRIEF.md`): *knockback* es «empujones», *Lance* es «Lanzón» suelta y «lanza» en los compuestos, *Reaver* es «Asaltante».
 
 ## Cadenas internas y casos especiales
 
 - El extractor mete en el corpus unas cien cadenas que el juego no muestra: flags, ids, rutas de icono, claves de secuencia (`"orc"`, `"wurm"`, `"undead"`), ids de pantalla y trozos sueltos de una concatenación («s», « and »). Márcalas como cadena interna con su motivo.
 - Los valores de las listas de ajustes de MSU («Enabled», «Enabled until destroyed», «Disabled» y los nombres de ventaja de «Sellsword Scenario Perk») los compara el código en inglés: márcalos como cadena interna. Sus nombres y descripciones sí se traducen.
 - Algunas descripciones usan `format()` con `%%`. En partida ese `%%` sale como `%`, así que el patrón tiene que llevar un solo `%`.
+- Desde la 9.0, casi todo el texto vive en `mod_sellswords\strings.nut` y lleva huecos numerados (`{1}`, `{2}`) que rellena `::SSU.text`. El enganche del pack traduce la plantilla antes de rellenarla: el par es un literal, sin `mode` ni capturas, y cada `{n}` se copia igual. Pueden cambiar de orden en la frase, nunca faltar ni inventarse. En los textos de evento, `{1}` no es una llave de variantes.
+- Las ventajas de esgrima del origen del viejo maestro espadachín conservan su nombre alemán, Zornhau y Ablauffen, como «Meisterhau» en Reforged.
 - Los textos que SSU monta pegando trozos (las descripciones de «Favoured Enemy» con su cola común, el temporizador de la arena) los resuelve el enganche del pack: traduce cada trozo por separado tal como viene.
 
 ## Lo que todavía no cubre el corpus

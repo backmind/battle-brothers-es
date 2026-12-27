@@ -30,18 +30,74 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
     local ok = _obtenido == _esperado;
     if (!ok) ::probe.fallos++;
     print((ok ? "  ok     " : "  FALLO  ") + _titulo + (ok ? "" : "\n           obtenido: \""
-          + esc(_obtenido) + "\"\n           esperado: \"" + esc(_esperado) + "\"") + "\n");
+          + esc("" + _obtenido) + "\"\n           esperado: \"" + esc("" + _esperado) + "\"") + "\n");
 }
 
 // ::Legends.tooltip falso: devuelve el texto que le llega, para ver qué le
 // pasa el enganche de Sellswords.
 ::Legends <- {tooltip = function ( _text, ... ) { return _text; }};
 local original = ::Legends.tooltip;
+// ::SSU.text como en mod_sellswords/strings.nut de la 9.1.5.
+dofile(getenv("SONDA_CASOS"), true);
+::SSU <- {
+    Strings = ::ssuStrings,
+    text = function ( _text, ... ) {
+        foreach (i, value in vargv) {
+            local key = "{" + (i + 1) + "}", filler = "" + value, at = _text.find(key);
+            while (at != null) {
+                _text = _text.slice(0, at) + filler + _text.slice(at + key.len());
+                at = _text.find(key, at + filler.len());
+            }
+        }
+        return _text;
+    }
+};
+// Modern Hooks falso: guarda cada enganche para aplicarlo a mano.
+local enganches = {};
+::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }};
+::buildTextFromTemplate <- @(_text, _vars) _vars[0][1] + "/" + _vars[1][1];
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/sellswords.nut", true);
+local ALCE = "scripts/events/events/dlc4/location/tundra_elk_destroyed_event";
+local NOMADA = "scripts/scenarios/world/legends_nomad_scenario";
+local function evento( _src, _m ) {
+    local q = {create = null};
+    enganches[_src](q);
+    q.create(function () {}).call({m = _m});
+}
 comprueba("sellswords.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 
-dofile(getenv("SONDA_CASOS"), true);
+print("=== plantillas de ::SSU.text ===\n");
+local strs = ::Rosetta.maps.es.strs;
+comprueba("dos huecos", ::SSU.text("{1} heals for {2} points", "Hans", 12), "Hans sana 12 puntos de vida");
+comprueba("hueco en un color", ::SSU.text("[color=%positive%]+{1}[/color] Initiative", 5),
+          "[color=%positive%]+5[/color] de Iniciativa");
+comprueba("el valor en crudo se traduce",
+          ::SSU.text("{1}'s {2} is hit for [b]{3}[/b] damage", "Hans", "Head", 7),
+          "Hans ha recibido [b]7[/b] de daño en su " + ::Rosetta._("Head"));
+comprueba("y también con su color puesto",
+          ::SSU.text("{1} repaired for {2} points", "[color=#1e468f]Encumbrance[/color]", 5).find("[color=#1e468f]Sobrecarga[/color]") != null, true);
+comprueba("un hermano con nombre de palabra traducible no", ::SSU.text("{1} has died", "Wolf"), "Wolf ha muerto");
+comprueba("sin el artículo inglés", ::SSU.text("You gain {1}{2}", "an ", "Hacha").find("an ") == null, true);
+comprueba("lo que se guarda sigue en inglés", ::SSU.text("{1}'s Bag", "Hans"), "Hans's Bag");
+comprueba("y se traduce al mostrarlo", ::Rosetta._("Hans's Bag"), "Bolsa de Hans");
+comprueba("una plantilla sin par queda igual", ::SSU.text("Zzz {1} zzz", "Head"), "Zzz Head zzz");
+comprueba("un texto sin huecos", ::SSU.text("Head"), ::Rosetta._("Head"));
+
+comprueba("tipo de premio del contrato", ::buildTextFromTemplate("", [["prizetype", "helmet"], ["prizename", "helmet"]]), "casco/helmet");
+
+print("=== porcentajes que cambia Resistir (perk.hold_out) ===\n");
+foreach (caso in ["-26%[/color] Damage", "-26%[/color] Initiative", "-26%[/color] Block", "-37%[/color] Melee Skill",
+                  "-37%[/color] Ranged Skill", "-37%[/color] Melee Defense", "-37%[/color] Ranged Defense",
+                  "-37%[/color] Initiative", "-37%[/color] Block"]) {
+    local en = "[color=%negative%]" + caso, es = ::Rosetta._(en);
+    comprueba(caso + " -> " + es, es != en && es.find("-" + caso.slice(1, 3) + "%") != null, true);
+}
+
+print("=== textos compuestos ===\n");
+
 foreach (c in ::casos) {
+    if (c[3] == "alce") evento(ALCE, {Screens = [{Text = c[1]}, {Text = null}]});
+    if (c[3] == "nomada") evento(NOMADA, {Description = c[1]});
     local obtenido = c[3] == "ventaja" ? ::Legends.tooltip(c[1]) : ::Rosetta.translate(c[1]);
     comprueba(c[0], obtenido, c[2]);
 }
