@@ -902,7 +902,8 @@ def sobre_corpus(nuevo, viejo, base):
     que trae el mismo código del extractor (una pista ya convertida en patrón)
     o el patrón cuyo texto solo difiere en los huecos (cambió el código de la
     pista, no el texto). Lo que queda pendiente y se parece a un par viejo de
-    su fichero o contexto lleva delante `// antes:` con ese par, que sigue
+    su fichero o contexto (o, si no lo hay, de cualquier otro: Sellswords 9
+    mudó sus carpetas) lleva delante `// antes:` con ese par, que sigue
     justo detrás: a veces es el mismo texto ampliado a mano a un patrón que aún
     hace falta. Los pares viejos sin pareja se conservan al final de su fichero:
     Legends 20 genera en ejecución nombres que ya no están como literal.
@@ -983,12 +984,28 @@ def sobre_corpus(nuevo, viejo, base):
                 r = sm.ratio()
                 if r > r_mejor:
                     mejor, r_mejor = k, r
-        if mejor is None:
-            cuenta["nuevos"] += 1
-        else:
+        if mejor is not None:
             usadas.add(mejor)
             antes[b.inicio] = mejor
             cuenta["cambiados"] += 1
+
+    # Y si no, ¿retocan uno de cualquier otro sitio? En una segunda vuelta, para
+    # que un texto mudado no se lleve el par de otro que sigue en su fichero.
+    # Memoria preselecciona por palabras raras: compararlo todo con todo tarda.
+    fuera = {p.en: k for k, p in enumerate(viejas)
+             if k not in usadas and k not in protegidas and not p.marca and p.es and len(p.en) > 20}
+    memoria = Memoria([(en, viejas[k].es) for en, k in fuera.items()], maximo=10)
+    for b in nuevos:
+        if b.inicio in elegida or b.inicio in cubiertas or b.inicio in antes:
+            continue
+        parecidas = memoria.parecidas(b.en) if len(b.en) > 20 else []
+        k = next((fuera[en] for en, _ in parecidas if fuera[en] not in usadas), None)
+        if k is None:
+            cuenta["nuevos"] += 1
+        else:
+            usadas.add(k)
+            antes[b.inicio] = k
+            cuenta["mudados"] += 1
 
     def entera(p):
         return p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas
