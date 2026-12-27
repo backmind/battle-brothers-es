@@ -71880,11 +71880,11 @@ local pairs = [
     }
     {
         en = "Up Front Costs"
-        es = "Costos iniciales"
+        es = "Coste inicial"
     }
     {
         en = "This fee will have to be paid up front for services to be rendered."
-        es = "Este costo deberá ser pagado inmediatamente para acceder a los servicios de este recluta."
+        es = "Hay que pagarlo por adelantado para recibir el servicio."
     }
     {
         en = "Tryout Fee"
@@ -73162,7 +73162,7 @@ local pairs = [
     }
     {
         en = "Book passage for your company and fast travel to the selected destination."
-        es = "Reserva un pasaje para su empresa y viaje rápido al destino seleccionado."
+        es = "Reserva un pasaje para tu compañía y viaja rápido al destino seleccionado."
     }
     {
         en = "Leave Shop"
