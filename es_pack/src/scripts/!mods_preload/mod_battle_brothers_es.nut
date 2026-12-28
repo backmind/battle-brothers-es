@@ -16,7 +16,7 @@ local def = {
     GameVersion = "1.5.2.3"
     Cobertura = "100 %"
     // Lo mismo para la traducción de Legends, que viaja en el pack.
-    LegendsVersion = "20.0.11"
+    LegendsVersion = "20.0.12"
     CoberturaLegends = "99 %"
     // Y la de Stronghold.
     StrongholdVersion = "2.18.1"

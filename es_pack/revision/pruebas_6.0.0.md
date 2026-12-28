@@ -14,13 +14,13 @@ Para el propietario. Las sondas ya comprueban los textos contra el código de ca
 
 Reforged 0.10.0 pide Modern Hooks 0.4.10, MSU 1.9.0, Modular Vanilla 0.9.4, Nested Tooltips 0.5.7, Dynamic Perks 0.5.0, Dynamic Spawns 0.6.0, Item Tables 0.1.3, Stack Based Skills 0.5.1, UPD, sus assets 0.1.5 y los cinco DLC grandes. Sellswords pide además Modern Hooks 0.5.4.
 
-Legends va en la 20.0.11, con sus assets 20.0.11. La 20.0.12 (28/12/2026) no trae texto nuevo y le faltan 435 ficheros de armaduras y cascos que su propio código pide: no usarla.
+Legends va en la 20.0.12, con sus assets 20.0.11 (no hay otros). Su zip se publicó dos veces el 28/12/2026: el primero, de 5.241.613 bytes, venía sin 435 armaduras y cascos y no sirve; el bueno pesa 5.593.798.
 
 ## Qué zips lleva cada tanda
 
 Están en `D:\git\battle-brothers-es-wt\_qa-6.0.0\mods`, salvo los que ya hay en `data`. Todas llevan el pack 6.0.0-beta.1, Rosetta, Modern Hooks, MSU, stdlib y el zip de depuración.
 
-- **A (partidas 1 y 2 a la vez)**: Legends 20.0.11 y sus assets, Stronghold y Sellswords 9.1.5.
+- **A (partidas 1 y 2 a la vez)**: Legends 20.0.12, los assets 20.0.11, Stronghold y Sellswords 9.1.5.
 - **B (partidas 5 y 6)**: sin Legends ni Sellswords; Reforged 0.10.0, sus assets, Modular Vanilla, Nested Tooltips, Dynamic Perks, Dynamic Spawns, Item Tables, Stack Based Skills, UPD y Stronghold.
 - **C (partida 4)**: Fantasy Brothers 7.2b y su guía de habilidades, sin nada más. Para la 3 se añaden Legends y el añadido de Legends; para la 7, lo de la tanda B y el añadido de Reforged.
 

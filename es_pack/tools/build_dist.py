@@ -115,12 +115,12 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTE
 #   castellanos. Ninguno es un texto recortado.
 #   1036 desde el 28/12 con la 20.0.11: los 25 nuevos son pronombres ingleses (%they_dude%,
 #   %their_dude%, %person_dude%...) en eventos cuyo castellano ya se escribió sin género.
-# - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
+# - DUP_ES 4: Skinghoul Armor y Skin Ghoul Armor (20.0.12), Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
 #   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
     # RECORTE sube 3 y TOKENS 1 el 28/12: las pantallas que Legends completa al
     # abrirlas llevan ahora el par de la suma, que repite los avisos de sus trozos.
-    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1039, "TILDES": 13, "TOKENS": 731},
+    "mod_legends": {"DUP_ES": 4, "DUP_VECINO": 23, "RECORTE": 1039, "TILDES": 13, "TOKENS": 731},
     # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
     # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
     "mod_stronghold": {"DUP_VECINO": 23},

@@ -1,7 +1,7 @@
 # Se extrae del zip publicado, en DATA_DIR, y no del repositorio: al árbol de la
 # 20.0.10 le faltaban ficheros que sí van en el zip.
-zip = "mod_legends-20.0.11.zip"
-sha256 = "b09239737030e720155c360abac57e41558b29f6099ed5683234b461ea2afc6c"
-etiqueta = "20.0.11"
+zip = "mod_legends-20.0.12.zip"
+sha256 = "24e406ab2a28ae3e61ee054d44f3e687505eefb64676091592bc5aff4fb853e6"
+etiqueta = "20.0.12"
 rutas = ["scripts", "mod_legends"]
 mod_id = "mod_legends"

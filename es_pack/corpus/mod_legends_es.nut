@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_legends", version = "20.0.11"}
+    mod = {id = "mod_legends", version = "20.0.12"}
     author = "..."
     lang = "es"
 }
@@ -92547,6 +92547,18 @@ local pairs = [
     {
         en = "Includes hide and bone armor that is decent protection."
         es = "Incluye una armadura de piel y hueso que ofrece una protección decente."
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_lindwurm_scale.nut
+    // context: legend_armor_lindwurm_scale.create.m.Name
+    {
+        en = "Lindwurm Scale Armor"
+        es = "Armadura de escamas de Lindwurm"
+    }
+    // FILE: scripts\items\legend_armor\plate\legend_armor_skin.nut
+    // context: legend_armor_skin.create.m.Name
+    {
+        en = "Skin Ghoul Armor"
+        es = "Armadura de necrófago desollado"
     }
     // FILE: scripts\items\legend_armor\plate\legend_armor_horn_plate_named.nut
     // context: legend_armor_horn_plate_named.create.m.NameList
