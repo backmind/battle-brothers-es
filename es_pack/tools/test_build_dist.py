@@ -1270,7 +1270,8 @@ def test_las_entradas_de_zip_no_dependen_del_sistema():
 
 def test_el_modo_estricto_falla_solo_por_lo_que_debe():
     """La CI pasa --estricto. Tiene que fallar si sube un aviso, si hay
-    cuarentena o si no se pudo comprobar la sintaxis, y nada mas."""
+    cuarentena o pares sin traducir, o si no se pudo comprobar la sintaxis, y
+    nada mas."""
     from build_dist import LINEA_BASE, problemas_estrictos
 
     assert problemas_estrictos(True, dict(LINEA_BASE), 0) == []
@@ -1280,7 +1281,50 @@ def test_el_modo_estricto_falla_solo_por_lo_que_debe():
     assert len(problemas_estrictos(True, dict(LINEA_BASE, CONTROL=1), 0)) == 1
     assert len(problemas_estrictos(False, dict(LINEA_BASE), 0)) == 1
     assert len(problemas_estrictos(True, dict(LINEA_BASE), 3)) == 1
+    assert len(problemas_estrictos(True, dict(LINEA_BASE), 0, vacios=2)) == 1
     assert len(problemas_estrictos(True, None, 0)) == 1
+
+
+def test_ningun_corpus_tiene_pares_vacios():
+    """Un bloque con es = "" es una frase que sale en ingles. Hasta la 6.0.0
+    doce de Legends y tres de Sellswords se quedaron asi, con su duda anotada,
+    porque nada fallaba. Lo que no se muestra va como linea // en = "..."."""
+    from build_dist import corpus_del_pack
+
+    for c in corpus_del_pack():
+        vacios = [b[:300] for b in load_blocks(c["ruta"]) if classify(b) == "drop"]
+        assert vacios == [], c["id"]
+
+
+def test_frases_compuestas(tmp_path):
+    """Las frases que un mod arma por trozos, tal como llegan a la pantalla, con
+    el Rosetta real y el orden de reglas del preload: su nota decia que un patron
+    las cubria y no era asi, o el patron de otra se adelantaba y las dejaba a
+    medias. La lista crece con lo que encuentre barrido_frases.py."""
+    import pytest
+    from barrido_frases import traduce
+    from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    if localiza_interprete() is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs = {}
+    for c in corpus_del_pack():
+        p = tmp_path / c["ruta"].name
+        emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
+        packs[c["id"]] = p
+    lista = (REPO / "es_pack" / "tools" / "frases_compuestas.tsv").read_text(encoding="utf-8")
+    filas = [x.split("\t") for x in lista.splitlines() if x and not x.startswith("#")]
+    for mod in sorted({f[0] for f in filas}):
+        mias = [f for f in filas if f[0] == mod]
+        carga = [packs["vanilla"], IDS] + ([] if mod == "vanilla" else [
+            REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut", packs[mod]])
+        dadas = traduce([f[1].replace("\\n", "\n") for f in mias], carga, tmp_path, stdlib)
+        for (_, en, es), (_, dada) in zip(mias, dadas):
+            assert dada == es, (mod, en)
 
 
 def test_el_modo_estricto_mide_cada_mod_contra_su_linea_base():

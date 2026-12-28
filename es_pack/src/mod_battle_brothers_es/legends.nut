@@ -106,6 +106,48 @@ local coloreado = function (_t) {
     if (i >= n || _t.slice(i, n).find("[") != null) return _t;
     return _t.slice(0, i) + ::Rosetta.translate(_t.slice(i, n)) + "[/color]";
 }
+local porLineas = function (_t) {
+    local ret = [], i = 0;
+    while (true) {
+        local j = _t.find("\n", i);
+        if (j == null) { ret.push(_t.slice(i)); return ret; }
+        ret.push(_t.slice(i, j));
+        i = j + 1;
+    }
+}
+// En las fichas de asentamientos y grupos, Legends pega bajo el nombre de la
+// casa noble su lema en cursiva y sus rasgos en color, separados por comas
+// (config/z_mod_factions.nut). La regla «House <name:str>» casa con la suma
+// entera y dejaba el resto en inglés: se traduce aquí, al montarlo.
+if ("GetFactionNobleFlavorText" in ::Const) {
+    local lema = ::Const.GetFactionNobleFlavorText;
+    ::Const.GetFactionNobleFlavorText = function (_faction) {
+        local ret = lema.call(this, _faction), Str = ::std.Str;
+        if (typeof ret != "string" || ret == "") return ret;
+        return Str.join("\n", porLineas(ret).map(function (l) {
+            if (Str.startswith(l, "[i]") && Str.endswith(l, "[/i]"))
+                return "[i]" + ::Rosetta.translate(l.slice(3, l.len() - 4)) + "[/i]";
+            return Str.join(", ", Str.split(", ", l).map(function (r) {
+                local t = coloreado(r);
+                return t == r ? ::Rosetta.translate(r) : t;
+            }));
+        }));
+    };
+}
+// Con el ajuste ShowPotentialOnItems (activo por defecto), Legends pega el rango
+// posible detrás de las líneas de toda pieza con nombre: «\n[20% to 40]%» o
+// « [100 to 140]» (helper/inventory/items_named.nut). La línea entera no tiene
+// par, así que el rango se aparta, se traduce la línea sola y se vuelve a pegar.
+local RANGO_ARMADURA = regexp(@" \[\d+ to \d+\]$");
+local separaRango = function (_t) {
+    local i = _t.find("\n[color=%positive%][");
+    if (i == null) i = _t.find(" [color=%positiveLighter%][");
+    if (i == null) {
+        local r = RANGO_ARMADURA.search(_t);
+        if (r != null) i = r.begin;
+    }
+    return i;
+}
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -115,8 +157,10 @@ local coloreado = function (_t) {
     if (typeof _text != "string") return tooltip.acall(args);
     local i = _text.find(GRUPO);
     if (i == null) {
-        args[1] = ::Rosetta.translate(_text);
-        if (args[1] == _text) args[1] = coloreado(_text);
+        local n = separaRango(_text), linea = n == null ? _text : _text.slice(0, n);
+        args[1] = ::Rosetta.translate(linea);
+        if (args[1] == linea) args[1] = coloreado(linea);
+        if (n != null) args[1] += ::std.Str.replace(_text.slice(n), " to ", " a ");
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
@@ -1006,15 +1050,6 @@ mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
 // (legend_legendary_locations_check_event) suma la cabecera, un lugar por
 // línea y el cierre, y ninguna regla casa con la suma: se traduce línea a
 // línea. Va a la instancia: la pantalla y su start se crean en create().
-local porLineas = function (_t) {
-    local ret = [], i = 0;
-    while (true) {
-        local j = _t.find("\n", i);
-        if (j == null) { ret.push(_t.slice(i)); return ret; }
-        ret.push(_t.slice(i, j));
-        i = j + 1;
-    }
-}
 ::mods_hookNewObject("events/events/legends/legend_legendary_locations_check_event", function (o) {
     foreach (s in o.m.Screens)
         if (s.ID == "A" && "start" in s) {

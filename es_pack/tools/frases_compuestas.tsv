@@ -1,0 +1,47 @@
+# Frases que el juego arma por trozos y su castellano: mod, inglés tal como se muestra, castellano.
+# Las prueba test_frases_compuestas con el Rosetta real. Los saltos de línea van como \n.
+vanilla	Failed to defend Wiesendorf against undead	Fracasó en defender Wiesendorf contra los no muertos
+vanilla	Raided Wheat Fields	Saqueó Campos de trigo
+vanilla	Raided 2/4 caravans	Asaltar 2/4 caravanas
+vanilla	Raided the enemy lands	Saqueó las tierras enemigas
+vanilla	%sac2% will have the honor to meet Davkul.	%sac2% tendrá el honor de conocer a Davkul.
+vanilla	Has a range of [color=#135213] 6[/color] tiles	Tiene un alcance de [color=#135213]6[/color] casillas
+vanilla	Has a range of [color=#135213]6[/color] tiles	Tiene un alcance de [color=#135213]6[/color] casillas
+vanilla	Will heal in [color=#8f1e1e]3[/color] days	Sanará en [color=#8f1e1e]3[/color] días
+vanilla	Will heal in 3 days	Sanará en 3 días
+vanilla	You gain extra Renown for slaying beasts (3/7).	Obtendrás [color=#1e468f]renombre[/color] adicional por matar bestias (3/7).
+vanilla	You gain [color=#135213]+7[/color] Tools and Supplies.	Obtienes [color=#135213]+7[/color] Herramientas y suministros.
+vanilla	You lose [color=#135213]-7[/color] Tools and Supplies.	Pierdes [color=#135213]-7[/color] Herramientas y suministros
+mod_legends	[color=#111]Hans[/color] has dazed, staggered, and stunned [color=#222]Orc[/color] for one turn	[color=#111]Hans[/color] ha atontado, hecho tambalear y aturdido a [color=#222]Orc[/color] durante un turno
+mod_legends	[color=#111]Hans[/color] has dazed and staggered [color=#222]Orc[/color] for one turn	[color=#111]Hans[/color] ha atontado y hecho tambalear a [color=#222]Orc[/color] durante un turno
+mod_legends	[color=#111]Hans[/color] has staggered and stunned [color=#222]Orc[/color] for one turn	[color=#111]Hans[/color] ha hecho tambalear y aturdido a [color=#222]Orc[/color] durante un turno
+mod_legends	[color=#111]Hans[/color] has dazed and stunned [color=#222]Orc[/color] for one turn	[color=#111]Hans[/color] ha atontado y aturdido a [color=#222]Orc[/color] durante un turno
+mod_legends	[color=#111]Hans[/color] has dazed [color=#222]Orc[/color] for one turn	[color=#111]Hans[/color] ha atontado a [color=#222]Orc[/color] durante un turno
+mod_legends	[color=#111]Hans[/color] is baffled by redback poison	El veneno de lomo rojo desconcierta a [color=#111]Hans[/color]
+mod_legends	[color=#111]Hans[/color] is stunned by redback poison	El veneno de lomo rojo aturde a [color=#111]Hans[/color]
+mod_legends	Hans sharpened a dagger with an intense purpose and  gets angry	Hans afiló una daga con intensa determinación y está enojado
+mod_legends	Hans sharpened a dagger with an intense purpose and  is in good spirit	Hans afiló una daga con intensa determinación y está de buen ánimo
+mod_legends	Loses immunity to Bleeding, Injuries and Poison. Take [color=#f00]5[/color] - [color=#f00]10[/color] damage at the end of each turn.	Pierde la inmunidad al sangrado, las heridas y el veneno. Recibe [color=#f00]5[/color] - [color=#f00]10[/color] de daño al final de cada turno.
+mod_legends	You used [color=%negativeEvent%]3[/color] units of medicine and healed [color=%positiveEvent%]12[/color].	Medicina usada: [color=%negativeEvent%]3[/color]. Puntos de vida recuperados: [color=%positiveEvent%]12[/color].
+mod_legends	You used [color=%negativeEvent%]1[/color] unit of medicine and healed [color=%positiveEvent%]12[/color].	Medicina usada: [color=%negativeEvent%]1[/color]. Puntos de vida recuperados: [color=%positiveEvent%]12[/color].
+mod_legends	[color=%positive%]+20%[/color] Damage to Head	[color=%positive%]+20%[/color] de daño a la cabeza
+mod_legends	[color=%positive%]+20%[/color] Initiative	[color=%positive%]+20%[/color] Iniciativa
+mod_legends	[color=%positive%]+20%[/color] Stun Chance	[color=%positive%]+20%[/color] de probabilidad de aturdir
+mod_legends	[color=%positive%]+20%[/color] Stagger Chance	[color=%positive%]+20%[/color] de probabilidad de hacer tambalear
+mod_legends	[color=%positive%]+20%[/color] Lowered Injury Threshold	Reduce el umbral de lesiones en un [color=%positive%]20%[/color]
+mod_legends	[color=%positive%]+20%[/color] to apply Bleeding to the Target on Hit	[color=%positive%]+20%[/color] de probabilidad de hacer sangrar al objetivo al impactar
+mod_legends	[color=%positive%]+20%[/color] to apply Bleeding to the Target on Hit 	[color=%positive%]+20%[/color] de probabilidad de hacer sangrar al objetivo al impactar
+mod_legends	[color=%positive%]+20%[/color] to apply Parried to the Target on Hit	[color=%positive%]+20%[/color] de probabilidad de aplicar Contrarrestado al objetivo al impactar
+mod_legends	[color=%positive%]+5[/color] Block in melee	[color=%positive%]+5[/color] de Bloqueo cuerpo a cuerpo
+mod_legends	[color=%positive%]+5[/color] Block	[color=%positive%]+5[/color] de Bloqueo
+mod_legends	[color=%skill%]Song of Life[/color] recovers [color=%positive%]+3[/color] Hitpoints	[color=%skill%]Canción de vida[/color] recupera [color=%positive%]+3[/color] Puntos de vida
+mod_legends	[color=%skill%]War Chant[/color] recovers [color=%positive%]+3[/color] Fatigue	[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+3[/color] de Fatiga
+mod_legends	Hans sharpened a dagger with an intense purpose and  gets disgruntled	Hans afiló una daga con intensa determinación y está descontento
+mod_legends	Hans sharpened a dagger with an intense purpose and  gets dissatisfied	Hans afiló una daga con intensa determinación y está insatisfecho
+mod_legends	Hans sharpened a dagger with an intense purpose and  is content	Hans afiló una daga con intensa determinación y está satisfecho
+mod_legends	Hans sharpened a dagger with an intense purpose and  gets eager	Hans afiló una daga con intensa determinación y está entusiasmado
+mod_legends	Hans sharpened a dagger with an intense purpose and  gets euphoric	Hans afiló una daga con intensa determinación y está eufórico
+mod_legends	[color=#111]Hans[/color] is dazed by redback poison	El veneno de lomo rojo atonta a [color=#111]Hans[/color]
+mod_legends	The free Lindwurm DLC adds a challenging new beast, a new player banner, as well as a new famed armor, helmet and shield. \n\n[color=%negative%]This DLC is missing. It's available for free on Steam and GOG! ALL DLC IS NEEDED TO PLAY LEGENDS![/color]	El DLC gratuito «Lindwurm» agrega una nueva bestia desafiante, un nuevo estandarte de jugador, así como una nueva armadura, casco y escudo famosos. \n\n[color=%negative%]Falta este DLC. ¡Está disponible gratis en Steam y GOG! ¡HACEN FALTA TODOS LOS DLC PARA JUGAR A LEGENDS![/color]
+mod_reforged	Resolve represents the willpower and bravery of characters. The higher, the less likely that characters fall to lower morale states at negative events, and the more likely that characters gain confidence from positive events. Resolve also acts as defense against certain mental attacks that inflict panic, fear or mind control. Ver también: [tooltip=x]Moral[/tooltip].	La resolución representa la fuerza de voluntad y la valentía de los personajes. Cuanto más alto, es menos probable que los personajes caigan en estados de moral más bajos ante eventos negativos, y más probable es que los personajes ganen confianza a partir de eventos positivos. Resolución también actúa como defensa contra ciertos ataques mentales que causan pánico, miedo o control mental. Ver también: [tooltip=x]Moral[/tooltip].
+mod_reforged	A higher melee defense reduces the probability of being hit with a melee attack, such as the thrust of a spear. It can be increased as the character gains experience and by equipping a good shield.\n\nCada punto de defensa [tooltip=x]actual[/tooltip] por encima de 50 cuenta como medio punto.	Una defensa cuerpo a cuerpo más alta reduce la probabilidad de ser golpeado con un ataque cuerpo a cuerpo, como el golpe de una lanza. Se puede incrementar a medida que el personaje gana experiencia y equipando un buen escudo.\n\nCada punto de defensa [tooltip=x]actual[/tooltip] por encima de 50 cuenta como medio punto.

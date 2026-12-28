@@ -11,6 +11,15 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 - **Al día con la 20.0.11**, que retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
 - **La ventana previa al combate** sigue en castellano: desde esta versión Legends trae la suya, en inglés, y el pack la traduce.
 
+### Frases que se quedaban en inglés
+
+Algunas frases no están escritas enteras en ningún sitio: el juego las monta por trozos, y varias salían en inglés o a medias. Se han buscado en el juego base, en Legends y en los cuatro mods.
+
+- **Las piezas con nombre de Legends**, cuando la ficha enseña el rango posible de cada valor, que es lo que viene activado, y sus efectos especiales.
+- **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
+- **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
+- **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
+
 ### Stronghold
 
 - **La pantalla de la base, entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.

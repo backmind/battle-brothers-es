@@ -23579,6 +23579,12 @@ local pairs = [
         en = "Defended <obj:str> against undead"
         es = "Defendió <obj> contra los no muertos"
     }
+    {
+        // Failed to defend + ObjectiveName + against undead (last_stand_contract.nut); el mismo nombre propio que arriba
+        mode = "pattern"
+        en = "Failed to defend <obj:str> against undead"
+        es = "Fracasó en defender <obj> contra los no muertos"
+    }
     // FILE: scripts\contracts\contracts\marauding_greenskins_contract.nut
     {
         en = "Marauding Greenskins"
@@ -24159,6 +24165,12 @@ local pairs = [
     {
         en = "Raided the enemy lands"
         es = "Saqueó las tierras enemigas"
+    }
+    {
+        // "Raided " + DestinationName (raze_attached_location_contract.nut): el nombre de la localización, que tiene par
+        mode = "pattern"
+        en = "Raided <dest:str>"
+        es = "Saqueó <dest:t>"
     }
     // FILE: scripts\contracts\contracts\raid_caravan_contract.nut
     {
@@ -43164,6 +43176,12 @@ local pairs = [
         mode = "pattern"
         en = "%sac1% will have the honor to meet Davkul."
         es = "%sac1% tendrá el honor de conocer a Davkul."
+    }
+    {
+        // Text = "%sac2% will have the honor to meet Davkul.",
+        mode = "pattern"
+        en = "%sac2% will have the honor to meet Davkul."
+        es = "%sac2% tendrá el honor de conocer a Davkul."
     }
     {
         // Text = "[img]gfx/ui/events/event_140.png[/img]{%sacrifice% is bound and put to the fire. The smell of burnt pork fills the air and the men around you rejoice with tears in their eyes. You see a face twisting in the smoke of the sacrifice, a knowing visage that approves. The men are emboldened. | %sacrifice% is chopped to pieces until he is but a torso and head. The blood has emptied across the ground and yet there\'s still light in his eyes and a perverse smile upon his face. You take an axehead and run it into his throat until he is no more. Every bodypart is separated and put upon a pole, caked in grease, and lit aflame. You and the men dance beneath the pyres as the night comes and the night goes. | The procession is such: %sacrifice% is flayed alive and pierced with sharpened sticks through each limb and held aloft, spread-eagled over a fire which cooks him until death. The men watch his passing in silence, but as soon as one of his charred limbs breaks and collapses his corpse into the flames the men cheer and hoot and holler, some pray, others roll around in the ashes of %sacrifice%, some licking it off their fingertips like it were sweets. It is a good night. | A long stick is pierced through %sacrifice% from posterior to out the side of his neck. He is tilted up into the sky and held there by one man while others use long spears to stab him through until his corpse is the apex of an uncovered tent. The conical corpse is then covered with grass and mud until there stands a tipi, a torso and head of %sacrifice% all that remains above, and should you enter the tent you would find his legs dangling from its ceiling. The monument should stand as an omen for those to come, and a sign that they should come to accept that which awaits us all.}",
@@ -64070,9 +64088,10 @@ local pairs = [
     }
     {
         // text = "Has a range of [color=" + this.Const.UI.Color.PositiveValue + "] " + this.m.MaxRange + "[/color] tiles"
+        // El juego deja un espacio entre el color y la cifra, y con él las capturas val_tag e int_tag no casan.
         mode = "pattern"
-        en = "Has a range of <maxrange:val_tag> tiles"
-        es = "Tiene un alcance de <maxrange> casillas"
+        en = "Has a range of <open:tag> <maxrange:int><close:tag> tiles"
+        es = "Tiene un alcance de <open><maxrange><close> casillas"
     }
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " uses Split Shield and destroys " + this.Const.UI.getColorizedEntityName(target) + "\'s shield");
@@ -72681,7 +72700,7 @@ local pairs = [
     {
         // text = "Will heal in [color=" + this.Const.UI.Color.NegativeValue + "]" + entity.getDaysWounded() + "[/color] days"
         mode = "pattern"
-        en = "Will heal in <min:int> days"
+        en = "Will heal in <min:int_tag> days"
         es = "Sanará en <min> días"
     }
     {

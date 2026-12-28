@@ -59549,7 +59549,7 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_axe.nut
     // context: named_axe.o.m.EffectTooltip.Text
-    // en = "%[/color] Damage to Head"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo. Sin el ajuste ShowPotentialOnItems lo cubre el patrón "[color=%positive%]+<v:int>%[/color] Damage to Head"
+    // en = "%[/color] Damage to Head"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); lo cubre el patrón de la línea entera, y el rango lo aparta y traduce legends.nut (separaRango)
     // context: named_axe.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] Damage to Head"
@@ -59559,17 +59559,30 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_battle_whip.nut
     // context: named_battle_whip.o.m.EffectTooltip.Text
-    // en = "%[/color] to apply "  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + efecto + " to the Target on Hit" + rango); nunca llega solo
+    // en = "%[/color] to apply "  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + efecto + " to the Target on Hit" + rango); lo cubren los dos patrones de la línea entera, abajo
     // context: named_battle_whip.o.m.EffectTooltip.Text
-    // en = "Bleeding to the Target on Hit<::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"  // trozo final del Text de EffectTooltip; nunca llega solo (el texto entero empieza por "[color=%positive%]+" y el valor)
+    // en = "Bleeding to the Target on Hit<::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"  // trozo final del Text de EffectTooltip; lo cubre el patrón de la línea entera, abajo
     // context: named_battle_whip.o.m.EffectTooltip.Text
-    // en = "Parried to the Target on Hit<::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"  // trozo final del Text de EffectTooltip; nunca llega solo (el texto entero empieza por "[color=%positive%]+" y el valor)
+    // en = "Parried to the Target on Hit<::Legends.Items.Named.getRangeOfSpecialEffect(_item)>"  // trozo final del Text de EffectTooltip; lo cubre el patrón de la línea entera, abajo
     // context: named_battle_whip.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] to Bleed Target on Hit"
         mode = "pattern"
         en = "[color=%positive%]+<v:int>%[/color] to Bleed Target on Hit"
         es = "[color=%positive%]+<v>%[/color] de probabilidad de hacer sangrar al objetivo al impactar"
+    }
+    {
+        // Text = "[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply "+ (_item.m.PossibleEffectIdx == 0 ? "Bleeding" : "Parried") + " to the Target on Hit" + getRangeOfSpecialEffect(_item)
+        // El rango que Legends añade detrás («\n[20% to 40]%») lo aparta y traduce legends.nut (separaRango).
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>%[/color] to apply Bleeding to the Target on Hit"
+        es = "[color=%positive%]+<v>%[/color] de probabilidad de hacer sangrar al objetivo al impactar"
+    }
+    {
+        // Text = "[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply "+ (_item.m.PossibleEffectIdx == 0 ? "Bleeding" : "Parried") + " to the Target on Hit" + getRangeOfSpecialEffect(_item)
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>%[/color] to apply Parried to the Target on Hit"
+        es = "[color=%positive%]+<v>%[/color] de probabilidad de aplicar Contrarrestado al objetivo al impactar"
     }
     // context: named_battle_whip.o.getTooltip.result.push().text
     {
@@ -59586,7 +59599,7 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_estoc.nut
     // context: named_estoc.o.m.EffectTooltip.Text
-    // en = "%[/color] Initiative"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo
+    // en = "%[/color] Initiative"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); lo cubre el patrón de la línea entera, y el rango lo aparta y traduce legends.nut (separaRango)
     // FILE: mod_legends\hooks\items\weapons\named\named_flail.nut
     // context: named_flail.o.m.EffectTooltip.Text
     {
@@ -59603,11 +59616,7 @@ local pairs = [
         es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo"
     }
     // context: named_goblin_falchion.o.m.EffectTooltip.Text
-    {
-        mode = "pattern"
-        en = "[color=%positive%]+<v:int>[/color] Block in melee\n[color=%positive%][<min:int> to <max:int>][/color]"
-        es = "[color=%positive%]+<v>[/color] de Bloqueo cuerpo a cuerpo\n[color=%positive%][<min> a <max>][/color]"
-    }
+    // en = "[color=%positive%]+<v:int>[/color] Block in melee\n[color=%positive%][<min:int> to <max:int>][/color]"  // lo cubre el patrón de arriba: el rango lo aparta y traduce legends.nut (separaRango)
     // FILE: mod_legends\hooks\items\weapons\named\named_goblin_spear.nut
     // context: named_goblin_spear.o.create.m.Description
     {
@@ -59616,7 +59625,7 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_polehammer.nut
     // context: named_polehammer.o.m.EffectTooltip.Text
-    // en = "%[/color] Stun Chance"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo. Sin el ajuste ShowPotentialOnItems lo cubre el patrón "[color=%positive%]+<v:int>%[/color] Stun Chance"
+    // en = "%[/color] Stun Chance"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); lo cubre el patrón de la línea entera, y el rango lo aparta y traduce legends.nut (separaRango)
     // context: named_polehammer.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] Stun Chance"
@@ -59626,7 +59635,7 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_polemace.nut
     // context: named_polemace.o.m.EffectTooltip.Text
-    // en = "%[/color] Stagger Chance"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo. Sin el ajuste ShowPotentialOnItems lo cubre el patrón "[color=%positive%]+<v:int>%[/color] Stagger Chance"
+    // en = "%[/color] Stagger Chance"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); lo cubre el patrón de la línea entera, y el rango lo aparta y traduce legends.nut (separaRango)
     // context: named_polemace.o.getTooltip.result.push().text
     {
         // text = "[color=%positive%]+" + this.m.EffectChanceOrBonus + "%[/color] Stagger Chance"
@@ -59636,12 +59645,19 @@ local pairs = [
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_shamshir.nut
     // context: named_shamshir.o.m.EffectTooltip.Text
-    // en = "%[/color] Lowered Injury Threshold"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); nunca llega solo
+    // en = "%[/color] Lowered Injury Threshold"  // trozo del Text de EffectTooltip ("[color=%positive%]+" + valor + este trozo + getRangeOfSpecialEffect); lo cubre el patrón de la línea entera, y el rango lo aparta y traduce legends.nut (separaRango)
     // context: named_shamshir.o.getTooltip.result.push().text
     {
         // text = "Lowered Injury Threshold by [color=%positive%]" + this.m.EffectChanceOrBonus + "%[/color]"
         mode = "pattern"
         en = "Lowered Injury Threshold by [color=%positive%]<v:int>%[/color]"
+        es = "Reduce el umbral de lesiones en un [color=%positive%]<v>%[/color]"
+    }
+    {
+        // Text = "[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] Lowered Injury Threshold" + getRangeOfSpecialEffect(_item)
+        // El rango que Legends añade detrás («\n[20% to 40]%») lo aparta y traduce legends.nut (separaRango).
+        mode = "pattern"
+        en = "[color=%positive%]+<v:int>%[/color] Lowered Injury Threshold"
         es = "Reduce el umbral de lesiones en un [color=%positive%]<v>%[/color]"
     }
     // FILE: mod_legends\hooks\items\weapons\named\named_spetum.nut
@@ -61341,10 +61357,28 @@ local pairs = [
     // context: knock_out.o.onUse.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has " + effect + " " + ::Const.UI.getColorizedEntityName(target) + " for one turn");
-        // DUDA: <effect> llega en inglés ("dazed", "dazed and staggered", "dazed, staggered, and stunned") y concuerda en género con el objetivo («ha dejado atontada a»); sin pares para esas formas, un <effect:t> dejaría la línea entera en inglés y un <effect> sin traducir la mezclaría. Hace falta decidir cómo traducir esas combinaciones.
+        // Una regla por combinación, en el orden en que knock_out las apila; las de un solo efecto ya tienen la suya.
         mode = "pattern"
-        en = "<user:str_tag> has <effect:str> <target:str_tag> for one turn"
-        es = ""
+        en = "<user:str> has dazed and staggered <target:str> for one turn"
+        es = "<user> ha atontado y hecho tambalear a <target> durante un turno"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has " + effect + " " + ::Const.UI.getColorizedEntityName(target) + " for one turn");
+        mode = "pattern"
+        en = "<user:str> has dazed and stunned <target:str> for one turn"
+        es = "<user> ha atontado y aturdido a <target> durante un turno"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has " + effect + " " + ::Const.UI.getColorizedEntityName(target) + " for one turn");
+        mode = "pattern"
+        en = "<user:str> has staggered and stunned <target:str> for one turn"
+        es = "<user> ha hecho tambalear y aturdido a <target> durante un turno"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(_user) + " has " + effect + " " + ::Const.UI.getColorizedEntityName(target) + " for one turn");
+        mode = "pattern"
+        en = "<user:str> has dazed, staggered, and stunned <target:str> for one turn"
+        es = "<user> ha atontado, hecho tambalear y aturdido a <target> durante un turno"
     }
     // context: knock_out.o.getTooltip.ret.push().text
     {
@@ -70493,6 +70527,12 @@ local pairs = [
         en = "\n\n[color=%negative%]This DLC is missing. It's available for free on Steam and GOG! ALL DLC IS NEEDED TO PLAY LEGENDS![/color]"
         es = "\n\n[color=%negative%]Falta este DLC. ¡Está disponible gratis en Steam y GOG! ¡HACEN FALTA TODOS LOS DLC PARA JUGAR A LEGENDS![/color]"
     }
+    {
+        // El aviso va pegado a la descripción del DLC: ret[1].text += ...
+        mode = "pattern"
+        en = "<desc:str>\n\n[color=%negative%]This DLC is missing. It's available for free on Steam and GOG! ALL DLC IS NEEDED TO PLAY LEGENDS![/color]"
+        es = "<desc:t>\n\n[color=%negative%]Falta este DLC. ¡Está disponible gratis en Steam y GOG! ¡HACEN FALTA TODOS LOS DLC PARA JUGAR A LEGENDS![/color]"
+    }
     // en = "Open store page in browser"
     // en base_es
     // en = "Beasts & Exploration"
@@ -70507,6 +70547,12 @@ local pairs = [
     {
         en = "\n\n[color=%negative%]This DLC is missing. It's available for purchase on Steam and GOG! ALL DLC IS NEEDED TO PLAY LEGENDS![/color]"
         es = "\n\n[color=%negative%]Falta este DLC. ¡Puedes comprarlo en Steam y GOG! ¡HACEN FALTA TODOS LOS DLC PARA JUGAR A LEGENDS![/color]"
+    }
+    {
+        // El aviso va pegado a la descripción del DLC: ret[1].text += ...
+        mode = "pattern"
+        en = "<desc:str>\n\n[color=%negative%]This DLC is missing. It's available for purchase on Steam and GOG! ALL DLC IS NEEDED TO PLAY LEGENDS![/color]"
+        es = "<desc:t>\n\n[color=%negative%]Falta este DLC. ¡Puedes comprarlo en Steam y GOG! ¡HACEN FALTA TODOS LOS DLC PARA JUGAR A LEGENDS![/color]"
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
@@ -73319,13 +73365,7 @@ local pairs = [
         es = "«Salvajes del norte, todos ellos. Los cazahombres los arrastraron desde dondequiera que esté ese sitio donde la nieve nunca se derrite, y desde entonces no han dejado de aullar sobre sus ancestros. Me dicen que creen que morir bien les vale un asiento en alguna mesa helada, así que hazles ese favor, ¿sí? Y hazlo con estruendo, que el público paga por el estruendo»."
     }
     // context: legend_barbarians_low_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.Barbarians) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: los siete «X of Y» de arena se reducen a un único patrón «<name:str> of <title:str>» (golosa, solo segura con «<name:t> de <title:t>»), y el «de» depende de cómo traduzca el lote 0021 los títulos (CompositionTitles, «the Frozen North»): con artículo saldría «de el Norte helado». Decidir junto con esos títulos; un solo par lleva el patrón y los demás se marcan como cubiertos.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Barbarians)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Barbarians)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_basilisk_sentries_arena_composition.nut
     // context: legend_basilisk_sentries_arena_composition.create.m.DisplayText
     {
@@ -73339,13 +73379,7 @@ local pairs = [
         es = "«Es una gallina. No, no te rías. Yo me reí, y luego vi cómo le arrancaba a un hombre el brazo a la altura del hombro. ¡Una gallina del tamaño de un caballo y con el genio de un recaudador de impuestos! Los norteños la llaman “basilisco”, y van en bandadas, así que hay más de una. Que el Dorado guíe tu hoja y te conserve los ojos»."
     }
     // context: legend_basilisks_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.Basilisks) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Basilisks)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Basilisks)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_orcs_arena_composition.nut
     // context: legend_orcs_arena_composition.create.m.DisplayText
     {
@@ -73365,13 +73399,7 @@ local pairs = [
         es = "«¡Pieles verdes! Jóvenes, eso sí, apenas más grandes que un camello y solo el doble de malhumorados. Los cazadores los atrapan antes de que terminen de crecer, que según me dicen es la única vez que alguien consigue atraparlos. No tienen noción del miedo y menos aún de la táctica, así que simplemente correrán hacia ti. Haz con eso lo que quieras»."
     }
     // context: legend_orcs_low_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.Orcs) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Orcs)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.Orcs)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_redback_spider_arena_composition.nut
     // context: legend_redback_spider_arena_composition.create.m.DisplayText
     {
@@ -73379,13 +73407,7 @@ local pairs = [
         es = "«Esas no son higueras, y tampoco son arañas corrientes. ¿Ves el rojo de sus lomos? Los alquimistas dicen que así se distingue a las madres de una camada de sus crías, y que su veneno tumba a un buey antes de que termine de caer. Unas cuantas crías están ahí dentro con ellas. Tráete una bota bien grande»."
     }
     // context: legend_redback_spider_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.RedbackSpider) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.RedbackSpider)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.RedbackSpider)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_rock_unhold_arena_composition.nut
     // context: legend_rock_unhold_arena_composition.create.m.DisplayText
     {
@@ -73393,13 +73415,7 @@ local pairs = [
         es = "«¿Conoces a los gigantes del norte, los “troles”? Estos dos son para ellos lo que ellos son para ti. Tienen el pellejo como piedra de cantera; los cuidadores rompieron nueve lanzas contra uno y ni siquiera se dio la vuelta. Me dicen que sus heridas se cierran mientras luchan, así que mi consejo es que los hieras más rápido de lo que se curan. Sencillo, ¿sí?»"
     }
     // context: legend_rock_unhold_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.RockUnhold) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.RockUnhold)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.RockUnhold)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_skin_ghouls_low_arena_composition.nut
     // context: legend_skin_ghouls_low_arena_composition.create.m.DisplayText
     {
@@ -73407,13 +73423,7 @@ local pairs = [
         es = "«¿Conoces a los “rechinadientes”, esas cosas necrófagas que se comen a los muertos? La mitad de estos son justo eso. La otra mitad, dicen los alquimistas, pasó hambre tanto tiempo que acabó cambiando. Más pálidos. Más crueles. Y no esperan a que estés muerto. Todos crecen a medida que se alimentan, así que te aconsejo que conserves enteros a todos tus hombres»."
     }
     // context: legend_skin_ghouls_low_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.SkinGhouls) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SkinGhouls)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SkinGhouls)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_stollwurm_arena_composition.nut
     // context: legend_stollwurm_arena_composition.create.m.DisplayText
     {
@@ -73421,13 +73431,7 @@ local pairs = [
         es = "«Llevo treinta años al frente de estos fosos y nunca había tenido que ensanchar la puerta. Sacaron esta cosa de las entrañas de una montaña. Es como los wurms verdes que temen los norteños, solo que más viejo, más grande y mucho más furioso por estar aquí. Los canteros lo quieren muerto antes de que eche abajo las gradas, así que la bolsa es generosa. Que el Dorado vele por ti, porque yo estaré mirando desde mucho más lejos»."
     }
     // context: legend_stollwurm_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = "The " + ::MSU.Array.rand(::BDP.Arena.CompositionNames.Stollwurm) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: patrón «The <name:str> of <title:str>» → «El <name:t> de <title:t>»; el «de» depende de los títulos del lote 0021, como en legend_barbarians_low.
-        mode = "pattern"
-        en = "The <::MSU.Array.rand(::BDP.Arena.CompositionNames.Stollwurm)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "The <::MSU.Array.rand(::BDP.Arena.CompositionNames.Stollwurm)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\legend_white_direwolf_arena_composition.nut
     // context: legend_white_direwolf_arena_composition.create.m.DisplayText
     {
@@ -73435,13 +73439,7 @@ local pairs = [
         es = "«Los perros del norte tienen reyes, ¿lo sabías? Blancos como el hueso y casi tan grandes como un poni. Al visir le costó una fortuna y dos docenas de cazadores traer aquí a una pareja, y no han comido desde que llegaron, y no será porque no se les ofrezca. Su manada vino con ellos. Creo que han estado guardando el apetito para ti»."
     }
     // context: legend_white_direwolf_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.WhiteDirewolf) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que legend_barbarians_low; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.WhiteDirewolf)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.WhiteDirewolf)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Legends para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\contracts\contracts\legend_bandit_army_contract.nut
     // context: legend_bandit_army_contract.create.m.Name
     {
@@ -76316,6 +76314,12 @@ local pairs = [
         en = "{Say what you want about %peddler%, but %they_peddler% somehow managed to pull it off. You quickly pick the coins off the outstretched palms of the very confused-looking poachers before they change their minds. | As the befuddled-looking poachers hand over their precious crowns, you wonder why %peddler% even needed to turn to a life of mercenary work. | To the astonishment of everyone except %peddler%, the poachers hand over a bag of crowns and eagerly fall in line with the %companyname%.}"
         es = "{Di lo que quieras de %peddler%, pero de algún modo se ha salido con la suya. Recoges rápidamente las monedas de las palmas extendidas de los cazadores furtivos, que parecen muy confundidos, antes de que cambien de opinión. | Mientras los desconcertados cazadores furtivos te entregan sus preciadas coronas, te preguntas qué necesidad tenía %peddler% de meterse a mercenari%o_peddler%. | Para asombro de todos menos de %peddler%, los cazadores furtivos entregan una bolsa de coronas y se suman con entusiasmo a las filas de la %companyname%.}"
     }
+    {
+        // @composicion: this.Text += (imagen de Peddler2 + trato que consigue el buhonero).
+        // La suma llega entera a Rosetta; los trozos no llegan nunca solos.
+        en = "[img]gfx/ui/events/event_10.png[/img]{Say what you want about %peddler%, but %they_peddler% somehow managed to pull it off. You quickly pick the coins off the outstretched palms of the very confused-looking poachers before they change their minds. | As the befuddled-looking poachers hand over their precious crowns, you wonder why %peddler% even needed to turn to a life of mercenary work. | To the astonishment of everyone except %peddler%, the poachers hand over a bag of crowns and eagerly fall in line with the %companyname%.}"
+        es = "[img]gfx/ui/events/event_10.png[/img]{Di lo que quieras de %peddler%, pero de algún modo se ha salido con la suya. Recoges rápidamente las monedas de las palmas extendidas de los cazadores furtivos, que parecen muy confundidos, antes de que cambien de opinión. | Mientras los desconcertados cazadores furtivos te entregan sus preciadas coronas, te preguntas qué necesidad tenía %peddler% de meterse a mercenari%o_peddler%. | Para asombro de todos menos de %peddler%, los cazadores furtivos entregan una bolsa de coronas y se suman con entusiasmo a las filas de la %companyname%.}"
+    }
     // en = "You gain <v:val_tag> Crowns"
     // en base_es
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().start.Contract.m.Peddler.improveMood()
@@ -76333,6 +76337,12 @@ local pairs = [
         en = "{The poachers look to each other as they consider %peddler%'s offer. Out of the corner of your eye you see %peddler% licking %their_peddler% lips in anticipation. They eventually come to a decision.%SPEECH_ON%Fine, we will pay you, but only after the contract is completed, so you better make sure we make it back safely!%SPEECH_OFF%}"
         es = "{Los cazadores furtivos se miran entre sí mientras sopesan la oferta de %peddler%. Por el rabillo del ojo ves a %peddler% relamerse de expectación. Al final toman una decisión.%SPEECH_ON%Está bien, les pagaremos, pero solo cuando el contrato esté cumplido, ¡así que más les vale asegurarse de que volvamos sanos y salvos!%SPEECH_OFF%}"
     }
+    {
+        // @composicion: this.Text += (imagen de Peddler2 + trato que consigue el buhonero).
+        // La suma llega entera a Rosetta; los trozos no llegan nunca solos.
+        en = "[img]gfx/ui/events/event_10.png[/img]{The poachers look to each other as they consider %peddler%'s offer. Out of the corner of your eye you see %peddler% licking %their_peddler% lips in anticipation. They eventually come to a decision.%SPEECH_ON%Fine, we will pay you, but only after the contract is completed, so you better make sure we make it back safely!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_10.png[/img]{Los cazadores furtivos se miran entre sí mientras sopesan la oferta de %peddler%. Por el rabillo del ojo ves a %peddler% relamerse de expectación. Al final toman una decisión.%SPEECH_ON%Está bien, les pagaremos, pero solo cuando el contrato esté cumplido, ¡así que más les vale asegurarse de que volvamos sanos y salvos!%SPEECH_OFF%}"
+    }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().start.Options.Text
     {
         en = "{No promises. | Watch your step.}"
@@ -76342,6 +76352,12 @@ local pairs = [
     {
         en = "{You rub your temples as the poachers end up haggling with %peddler%. After an eternity and no shortage of groans from various members of the company, %peddler% walks back over cheerfully and announces that they have arrived at a suitable compromise - the poachers will join your hunt for free.\n\nYou turn to the poachers and are met with faces of sheer exhaustion and weariness.}"
         es = "{Te masajeas las sienes mientras los cazadores furtivos acaban regateando con %peddler%. Tras una eternidad y no pocos gruñidos de varios miembros de la compañía, %peddler% vuelve muy alegre y anuncia que han llegado a un acuerdo razonable: los cazadores furtivos se unirán a la cacería gratis.\n\nTe vuelves hacia los cazadores furtivos y te encuentras con caras de puro agotamiento y hastío.}"
+    }
+    {
+        // @composicion: this.Text += (imagen de Peddler2 + trato que consigue el buhonero).
+        // La suma llega entera a Rosetta; los trozos no llegan nunca solos.
+        en = "[img]gfx/ui/events/event_10.png[/img]{You rub your temples as the poachers end up haggling with %peddler%. After an eternity and no shortage of groans from various members of the company, %peddler% walks back over cheerfully and announces that they have arrived at a suitable compromise - the poachers will join your hunt for free.\n\nYou turn to the poachers and are met with faces of sheer exhaustion and weariness.}"
+        es = "[img]gfx/ui/events/event_10.png[/img]{Te masajeas las sienes mientras los cazadores furtivos acaban regateando con %peddler%. Tras una eternidad y no pocos gruñidos de varios miembros de la compañía, %peddler% vuelve muy alegre y anuncia que han llegado a un acuerdo razonable: los cazadores furtivos se unirán a la cacería gratis.\n\nTe vuelves hacia los cazadores furtivos y te encuentras con caras de puro agotamiento y hastío.}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().start.Options.Text
     {
@@ -76389,6 +76405,12 @@ local pairs = [
     {
         en = "{%SPEECH_ON%We'll be sure to let the town know of the good work you've done.%SPEECH_OFF%}"
         es = "{%SPEECH_ON%Nos aseguraremos de que todo el pueblo sepa del buen trabajo que has hecho.%SPEECH_OFF%}"
+    }
+    {
+        // @composicion: this.Text += (reparto de la bolsa + promesa de correr la voz).
+        // La suma llega entera a Rosetta; los trozos no llegan nunca solos.
+        en = "[img]gfx/ui/events/event_10.png[/img]{The poachers excitedly recount to each other the adventure they'd had, happily handing over a bag of crowns to you before parting ways.}{%SPEECH_ON%We'll be sure to let the town know of the good work you've done.%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_10.png[/img]{Los cazadores furtivos se cuentan unos a otros, entusiasmados, la aventura que han vivido, y te entregan alegremente una bolsa de coronas antes de despedirse.}{%SPEECH_ON%Nos aseguraremos de que todo el pueblo sepa del buen trabajo que has hecho.%SPEECH_OFF%}"
     }
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().start.List.push().text.::Const.LegendMod.Language.arrayToText()
     // en = "<::Const.LegendMod.Language.arrayToText(poachers, and, ::Const.UI.Color.getHighlightDarkBackgroundValue()) + ::Const.LegendMod.Language.pluralize(poachers.len(),  leaves,  leave)> your party"  // cubierto por los patrones "<names:str> leaves your party" y "<names:str> leave your party" que ya están traducidos en el corpus; convertirlo los duplicaría
@@ -76678,6 +76700,12 @@ local pairs = [
     {
         en = "{\n\nAs you leave the employer's chambers, the townsfolk you rescued gather around.%SPEECH_ON%They saved all of us! We thought we were all done for, but they kept us safe.\"\n\n\"And not a single one of us was left behind either!\"\n\n\"All shall hear of the %companyname%!\"\n\n\"Hear, hear!%SPEECH_OFF%}"
         es = "{\n\nAl salir de los aposentos de tu empleador, los vecinos que rescataste se congregan a tu alrededor.%SPEECH_ON%¡Nos salvaron a todos! Creíamos que estábamos perdidos, pero nos mantuvieron a salvo».\n\n«¡Y no dejaron atrás ni a uno solo de nosotros!»\n\n«¡Todos oirán hablar de la %companyname%!»\n\n«¡Eso, eso!%SPEECH_OFF%}"
+    }
+    {
+        // @composicion: this.Text += (texto de Success1 + agradecimiento de todos los rescatados).
+        // La suma llega entera a Rosetta; los trozos no llegan nunca solos.
+        en = "[img]gfx/ui/events/event_43.png[/img]{The townsfolk of %townname% offer their gratitude, but %employer% barely registers your presence. %They_employer% paces the length of %their_employer% chambers, dictating a response to some fresh crisis to a scribe, who dutifully jots it all down on a lengthy roll of parchment. The steward quietly pulls you aside and presses a heavy purse into your hands, with no unnecessary words exchanged.\n\n Today's threat may be dealt with, but tomorrow will yield another. But that's just as well - without monsters to kill there'd be no coin to earn.}{\n\nAs you leave the employer's chambers, the townsfolk you rescued gather around.%SPEECH_ON%They saved all of us! We thought we were all done for, but they kept us safe.\"\n\n\"And not a single one of us was left behind either!\"\n\n\"All shall hear of the %companyname%!\"\n\n\"Hear, hear!%SPEECH_OFF%}"
+        es = "[img]gfx/ui/events/event_43.png[/img]{Los vecinos de %townname% te muestran su gratitud, pero %employer% apenas repara en tu presencia. Recorre de punta a punta sus aposentos dictándole a un escriba la respuesta a alguna nueva crisis, y el escriba lo anota todo con diligencia en un largo rollo de pergamino. El mayordomo te lleva aparte en silencio y te pone en las manos una bolsa pesada, sin cruzar una palabra de más.\n\n Puede que la amenaza de hoy esté resuelta, pero mañana traerá otra. Y mejor así: sin monstruos que matar, no habría monedas que ganar.}{\n\nAl salir de los aposentos de tu empleador, los vecinos que rescataste se congregan a tu alrededor.%SPEECH_ON%¡Nos salvaron a todos! Creíamos que estábamos perdidos, pero nos mantuvieron a salvo».\n\n«¡Y no dejaron atrás ni a uno solo de nosotros!»\n\n«¡Todos oirán hablar de la %companyname%!»\n\n«¡Eso, eso!%SPEECH_OFF%}"
     }
     // context: legend_spider_abductions_contract.createScreens.m.Screens.push().Text
     {
@@ -78043,13 +78071,7 @@ local pairs = [
     // en base_es
     // FILE: scripts\entity\tactical\legends_player_horserider.nut
     // context: legends_player_horserider.setScenarioValues.newName
-    {
-        // local newName = riderName + " and " + horseName;
-        // DUDA: el patrón natural sería "<rider:str> and <horse:str>" → "<rider> y <horse>", pero "and" es palabra vacía para Rosetta, así que la regla quedaría sin clave y se probaría contra cualquier cadena sin traducir con " and " (p. ej. "Bows and arrows" saldría "Bows y arrows"); hace falta decidir si se acepta ese riesgo o se deja el nombre del jinete en inglés
-        mode = "pattern"
-        en = "<riderName> and <horseName>"
-        es = ""
-    }
+    // en = "<riderName> and <horseName>"  // lo traduce el enganche de legends_player_horserider en src/mod_battle_brothers_es/legends.nut; como patrón casaría cualquier frase con «and»
     // FILE: scripts\entity\tactical\objective\legend_cart.nut
     // en = "Caravan Donkey"
     // en base_es
@@ -79257,10 +79279,46 @@ local pairs = [
     // context: rest_building.getRested.m.Results.push().text
     {
         // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
-        // DUDA: la conversión natural, "<act:str> and <mood:str>" con es "<act:t> y<mood:t>", no deja más clave de regla que la vacía («and» es palabra vacía de Rosetta), así que se probaría contra toda cadena sin traducir que lleve « and » y traduciría mal cosas como "Hitpoints and Fatigue". Propuesta: siete patrones, uno por estado de ánimo, con el texto de MoodStateEvent (que trae espacio inicial, de ahí los dos espacios): "<act:str> and  gets angry" → "<act:t> y está enojado", "and  gets disgruntled" → "y está descontento", "and  gets dissatisfied" → "y está insatisfecho", "and  is content" → "y está satisfecho", "and  is in good spirit" → "y está de buen ánimo", "and  gets eager" → "y está entusiasmado", "and  gets euphoric" → "y está eufórico" (las formas del base). Ninguno sale de esta pista, porque el tramo de una pista convertida tiene que llevar una captura.
+        // Una regla por estado de ánimo: «and» es palabra vacía de Rosetta y un patrón único se probaría contra cualquier frase. MoodStateEvent trae un espacio delante, de ahí los dos.
         mode = "pattern"
-        en = "<activities[::Math.rand(0, activities.len()-1)]> and <::Const.MoodStateEvent[bro.getMoodState()]>"
-        es = ""
+        en = "<act:str> and  gets angry"
+        es = "<act:t> y está enojado"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  gets disgruntled"
+        es = "<act:t> y está descontento"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  gets dissatisfied"
+        es = "<act:t> y está insatisfecho"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  is content"
+        es = "<act:t> y está satisfecho"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  is in good spirit"
+        es = "<act:t> y está de buen ánimo"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  gets eager"
+        es = "<act:t> y está entusiasmado"
+    }
+    {
+        // text = activities[::Math.rand(0, activities.len() - 1)] + " and " + ::Const.MoodStateEvent[bro.getMoodState()]
+        mode = "pattern"
+        en = "<act:str> and  gets euphoric"
+        es = "<act:t> y está eufórico"
     }
     // context: rest_building.create.m.Description
     {
@@ -101727,20 +101785,14 @@ local pairs = [
         es = "El flamberge tiene una longitud y un peso parecidos a los de otros mandobles, pero lo que lo hace especial es su filo ondulado, capaz de dejar tajos feos en el cuerpo de la víctima imprudente."
     }
     // context: legend_named_flamberge.m.EffectTooltip.Text.(_item)()
-    {
-        // Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
-        // getRangeOfSpecialEffect da "\n[color=%positive%][min to max][/color]" con el ajuste ShowPotentialOnItems (activo por defecto); el patrón lo lleva escrito porque el rango tiene corchetes y una captura str no lo casa. Con el ajuste apagado lo cubre el patrón del corpus "[color=%positive%]<block:val>[/color] Block".
-        mode = "pattern"
-        en = "[color=%positive%]+<v:int>[/color] Block\n[color=%positive%][<min:int> to <max:int>][/color]"
-        es = "[color=%positive%]+<v>[/color] de Bloqueo\n[color=%positive%][<min> a <max>][/color]"
-    }
+    // en = "[color=%positive%]+<v:int>[/color] Block\n[color=%positive%][<min:int> to <max:int>][/color]"  // lo cubre el patrón "[color=%positive%]<block:val>[/color] Block": el rango lo aparta y traduce legends.nut (separaRango)
     // context: legend_named_flamberge.m.EffectTooltip.Text.(_item)()
     {
-        // Text = @(_item) (_item.m.PossibleEffectIdx == 0 ? ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] Block" + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)) : ("[color=%positive%]+" + _item.m.EffectChanceOrBonus + "%[/color] to apply Bleeding to the Target on Hit " + ::Legends.Items.Named.getRangeOfSpecialEffect(_item))),
-        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min% to max][/color]%". Con el ajuste apagado el texto acaba en "on Hit " y este patrón no lo casa.
+        // El texto de este mandoble acaba en espacio.
+        // El rango que Legends añade detrás («\n[20% to 40]%») lo aparta y traduce legends.nut (separaRango).
         mode = "pattern"
-        en = "[color=%positive%]+<v:int>%[/color] to apply Bleeding to the Target on Hit \n[color=%positive%][<min:int>% to <max:int>][/color]%"
-        es = "[color=%positive%]+<v>%[/color] de probabilidad de hacer sangrar al objetivo al impactar\n[color=%positive%][<min>% a <max>][/color]%"
+        en = "[color=%positive%]+<v:int>%[/color] to apply Bleeding to the Target on Hit "
+        es = "[color=%positive%]+<v>%[/color] de probabilidad de hacer sangrar al objetivo al impactar"
     }
     // context: legend_named_flamberge.create.m.Description
     {
@@ -101880,19 +101932,17 @@ local pairs = [
     }
     // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
     {
-        // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
-        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min to max][/color]". Con el ajuste apagado este patrón no lo casa.
+        // El rango que Legends añade detrás («\n[20% to 40]%») lo aparta y traduce legends.nut (separaRango).
         mode = "pattern"
-        en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<v:int>[/color] Hitpoints\n[color=%positive%][<min:int> to <max:int>][/color]"
-        es = "[color=%skill%]Canción de vida[/color] recupera [color=%positive%]+<v>[/color] Puntos de vida\n[color=%positive%][<min> a <max>][/color]"
+        en = "[color=%skill%]Song of Life[/color] recovers [color=%positive%]+<v:int>[/color] Hitpoints"
+        es = "[color=%skill%]Canción de vida[/color] recupera [color=%positive%]+<v>[/color] Puntos de vida"
     }
     // context: legend_named_lute.m.EffectTooltip.Text.(_item)()
     {
-        // Text = @(_item) ("[color=%skill%]" + (_item.m.PossibleEffectIdx == 0 ? "Song of Life" : "War Chant") + "[/color] recovers [color=%positive%]+" + _item.m.EffectChanceOrBonus + "[/color] " + (_item.m.PossibleEffectIdx == 0 ? "Hitpoints" : "Fatigue") + ::Legends.Items.Named.getRangeOfSpecialEffect(_item, false)),
-        // Rango con el ajuste ShowPotentialOnItems (activo por defecto): "\n[color=%positive%][min to max][/color]". Con el ajuste apagado este patrón no lo casa.
+        // El rango que Legends añade detrás («\n[20% to 40]%») lo aparta y traduce legends.nut (separaRango).
         mode = "pattern"
-        en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<v:int>[/color] Fatigue\n[color=%positive%][<min:int> to <max:int>][/color]"
-        es = "[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+<v>[/color] de Fatiga\n[color=%positive%][<min> a <max>][/color]"
+        en = "[color=%skill%]War Chant[/color] recovers [color=%positive%]+<v:int>[/color] Fatigue"
+        es = "[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+<v>[/color] de Fatiga"
     }
     // FILE: scripts\items\weapons\named\legend_named_military_goedendag.nut
     // context: legend_named_military_goedendag.create.m.Description
@@ -108178,6 +108228,12 @@ local pairs = [
         en = "Loses immunity to Bleeding, Injuries and Poison. Take <min:int_tag> - <max:int_tag> damage at the end of each turn. Lasts [color=%negative%]<turns:int>[/color] more turns."
         es = "Pierde la inmunidad al sangrado, las heridas y el veneno. Recibe <min> - <max> de daño al final de cada turno. Dura [color=%negative%]<turns>[/color] turnos más."
     }
+    {
+        // El mismo texto cuando TurnsLeft ha bajado a 0 y el afectado sigue sobre el fuego sagrado: sin la frase de los turnos.
+        mode = "pattern"
+        en = "Loses immunity to Bleeding, Injuries and Poison. Take <min:int_tag> - <max:int_tag> damage at the end of each turn."
+        es = "Pierde la inmunidad al sangrado, las heridas y el veneno. Recibe <min> - <max> de daño al final de cada turno."
+    }
     // context: legend_consecrated_effect.applyDamage.::Tactical.EventLog.log()
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(actor) + " is burnt by holy flames");
@@ -109295,10 +109351,22 @@ local pairs = [
     // context: legend_redback_spider_poison_effect.onTurnStart.::Tactical.EventLog.log()
     {
         // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " is " + stage.Name.tolower() + " by redback poison");
-        // DUDA: <stage> llega en inglés y en minúscula ("baffled", "dazed", "stunned", de stage.Name.tolower()) y en castellano concordaría con el género del afectado; un <stage:t> necesitaría pares en minúscula para esas tres formas, que hoy no existen. Propuesta si se crean: "<name> queda <stage:t> por el veneno de lomo rojo".
+        // Una regla por fase, con el veneno de sujeto para no concordar con el afectado.
         mode = "pattern"
-        en = "<name:str> is <stage:word> by redback poison"
-        es = ""
+        en = "<name:str> is baffled by redback poison"
+        es = "El veneno de lomo rojo desconcierta a <name>"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " is " + stage.Name.tolower() + " by redback poison");
+        mode = "pattern"
+        en = "<name:str> is dazed by redback poison"
+        es = "El veneno de lomo rojo atonta a <name>"
+    }
+    {
+        // ::Tactical.EventLog.log(::Const.UI.getColorizedEntityName(actor) + " is " + stage.Name.tolower() + " by redback poison");
+        mode = "pattern"
+        en = "<name:str> is stunned by redback poison"
+        es = "El veneno de lomo rojo aturde a <name>"
     }
     // context: legend_redback_spider_poison_effect.getDescription
     {

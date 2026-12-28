@@ -95,6 +95,8 @@ Medir cobertura es buscar ausencias: literales del juego que ningún par captura
 |---|---|
 | `measure_coverage.py` | Cuántos literales del árbol del juego no cubre ningún par del corpus, y de qué familia son. |
 | `sq_probe_coverage.nut` | La sonda de Squirrel que `measure_coverage.py` invoca: ejecuta `::Rosetta.translate()` de verdad sobre cada literal. |
+| `barrido_frases.py` | Qué frases leería el jugador en inglés, enteras o a medias: rellena cada literal con valores plausibles y lo traduce de verdad. |
+| `sq_probe_frases.nut` | La sonda que `barrido_frases.py` y `test_frases_compuestas` invocan, con el orden de reglas y la memoria del preload. |
 | `ids_census.py` | Censo de homógrafos de `m.Name` (una misma palabra inglesa que pide traducciones distintas según el objeto) para los pares por id de `corpus/ids_es.nut` (Rosetta >= 0.5.0). Necesita los dos árboles de comparación, como `gt_align.py`. |
 | `sq_stdlib_load.nut` | El `load.nut` que `test.nut` espera y el zip instalable de stdlib no trae: copiado junto al stdlib descomprimido, la batería completa de upstream corre en local. Instrucciones en su cabecera. |
 
@@ -105,7 +107,14 @@ PYTHONUTF8=1 uv run python es_pack/tools/measure_coverage.py [ruta_scripts]
 PYTHONUTF8=1 uv run python es_pack/tools/measure_coverage.py --mod mod_legends
 ```
 
-Con `--mod` mide la fuente fijada del mod (la de `fuente.toml`, con las cadenas `@"..."` convertidas como en la extracción de su corpus) con el pack base y el del mod cargados a la vez; sin `--mod` carga solo el base, para que un par del mod no infle la cifra del juego.
+**`barrido_frases.py`** existe porque la cobertura no veía las frases que el juego monta por trozos: a un patrón le bastaba con tener alguna regla candidata, y a una nota del corpus que dijera «trozo, nunca llega solo» nadie le pedía cuentas. Lo ya mirado está en `revision/frases_revisadas.tsv`, con su motivo, y el barrido acaba con error si aparece algo que no esté ahí. Tarda alrededor de un minuto, necesita las fuentes de los mods y el árbol del juego (`BB_HERRAMIENTAS`), así que no corre en la CI: hay que pasarlo antes de cada versión y al subir la fuente de un mod. Lo que sí corre en la CI es `test_frases_compuestas`, con las frases reales de `frases_compuestas.tsv`; cada hueco que se arregle se apunta ahí.
+
+```bash
+PYTHONUTF8=1 uv run python es_pack/tools/barrido_frases.py [vanilla | <id_del_mod>...]
+PYTHONUTF8=1 uv run python es_pack/tools/barrido_frases.py <id_del_mod> --apunta
+```
+
+`measure_coverage.py --mod` mide la fuente fijada del mod (la de `fuente.toml`, con las cadenas `@"..."` convertidas como en la extracción de su corpus) con el pack base y el del mod cargados a la vez; sin `--mod` carga solo el base, para que un par del mod no infle la cifra del juego.
 
 Como `check_ui_drift.py` y `gt_align.py`, necesita recursos que no están en cualquier máquina: el árbol descompilado del juego, `stdlib.zip` descomprimido (`STDLIB_DIR`) y un intérprete Squirrel. Sin argumento busca el árbol en `SCRIPTS_DIR` del `.env` o en la ruta conocida del árbol de herramientas del juego. Escribe en `es_pack/build/` la extracción cruda, los huecos con fichero y familia, los candidatos de patrón sin confirmar del todo y un resumen agregado, sin tocar el corpus ni el pack.
 

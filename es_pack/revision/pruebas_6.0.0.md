@@ -27,6 +27,10 @@ Stronghold solo se ha probado con Legends 19.
 
 - [ ] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
 - [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
+- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»).
+- [ ] La ficha de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
+- [ ] Descansar en el campamento y mirar el resumen de la mañana.
+- [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
 - [ ] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
 - [ ] El almacén. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
 - [ ] Aceptar la defensa de la base y ver una patrulla o una caravana en el mapa («Guardias del Fuerte de…»).
@@ -63,6 +67,8 @@ Aquí 20 reglas del corpus no funcionaban y ahora sí.
 - [ ] Mercado: comparar un objeto con el equipado (tecla de comparar).
 - [ ] Descripciones anidadas: que se fijen y dejen entrar con el ratón.
 - [ ] La cabaña de la bruja: el párrafo del espejo, en las dos salidas (irse y matarla).
+- [ ] Los túmulos y criptas de los draugr: el texto al llegar, entero en castellano.
+- [ ] La ficha de Resolución y las de defensa, en la hoja del personaje: el añadido de Reforged («Ver también», «Cada punto de defensa…») en castellano.
 - [ ] Pantalla de contratos: origen, distancia y quién lo ofrece.
 
 ## 6. Reforged + Stronghold

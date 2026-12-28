@@ -118,7 +118,9 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTE
 # - DUP_ES 3: Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
 #   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
 LINEA_BASE_MODS = {
-    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1036, "TILDES": 13, "TOKENS": 730},
+    # RECORTE sube 3 y TOKENS 1 el 28/12: las pantallas que Legends completa al
+    # abrirlas llevan ahora el par de la suma, que repite los avisos de sus trozos.
+    "mod_legends": {"DUP_ES": 3, "DUP_VECINO": 23, "RECORTE": 1039, "TILDES": 13, "TOKENS": 731},
     # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
     # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
     "mod_stronghold": {"DUP_VECINO": 23},
@@ -402,7 +404,7 @@ def main():
     # linea. La cuarentena es una sola, porque un patron roto de cualquiera
     # aborta la carga igual.
     wip = list(buckets["wip"])
-    avisos_mods = {}
+    avisos_mods, vacios_mods = {}, {}
     dist = list(buckets["dist"])
     mods_rel = []
     for c in corpus_del_pack()[1:]:
@@ -418,6 +420,7 @@ def main():
         wip += mod_buckets["wip"]
         dist += mod_buckets["dist"]
         avisos_mods[c["id"]] = avisar_calidad(mod_buckets["dist"], c["id"])
+        vacios_mods[c["id"]] = len(mod_buckets["drop"])
 
     fem = titulos.tabla((get_field(b, "en"), get_field(b, "es")) for b in dist)
     (BUILD / titulos_rel).write_text(titulos.emite(fem), encoding="utf-8", newline="\n")
@@ -443,24 +446,28 @@ def main():
     sintaxis_ok = avisar_sintaxis()
     avisos = avisar_calidad(blocks)
     if "--estricto" in sys.argv:
-        problemas = problemas_estrictos(sintaxis_ok, avisos, len(wip))
+        problemas = problemas_estrictos(sintaxis_ok, avisos, len(wip), vacios=len(buckets["drop"]))
         for id_, avisos_mod in sorted(avisos_mods.items()):
             problemas += [id_ + ": " + p for p in problemas_estrictos(
-                True, avisos_mod, 0, LINEA_BASE_MODS.get(id_, {}))]
+                True, avisos_mod, 0, LINEA_BASE_MODS.get(id_, {}), vacios_mods[id_])]
         for linea in problemas:
             print("ESTRICTO: " + linea)
         if problemas:
             raise SystemExit(1)
 
 
-def problemas_estrictos(sintaxis_ok, avisos, wip, linea=LINEA_BASE):
+def problemas_estrictos(sintaxis_ok, avisos, wip, linea=LINEA_BASE, vacios=0):
     """Lo que hace fallar el build en la CI: sintaxis sin comprobar o rota,
-    patrones en cuarentena, o un aviso de calidad por encima de su linea base."""
+    patrones en cuarentena, pares con el es vacio (deuda pendiente segun
+    corpus/VACIOS.md: la frase sale en ingles) o un aviso de calidad por
+    encima de su linea base."""
     problemas = []
     if not sintaxis_ok:
         problemas.append("la sintaxis no se ha podido comprobar o falla")
     if wip:
         problemas.append("%d patrones en cuarentena (wip)" % wip)
+    if vacios:
+        problemas.append("%d pares con el es vacio" % vacios)
     if avisos is None:
         problemas.append("los avisos de calidad no se han podido calcular")
     else:

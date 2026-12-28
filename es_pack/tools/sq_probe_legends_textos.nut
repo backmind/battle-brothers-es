@@ -4,6 +4,7 @@
 // ::Legends.tooltip, enganchado en src/mod_battle_brothers_es/legends.nut), la
 // línea «From the X perk group» que les suma afterHooks/perk_tooltips.nut, los
 // mensajes de la tienda de entrenamiento y la descripción de la de reparaciones,
+// las líneas de las piezas con nombre con su rango, el lema de las casas nobles,
 // y que las reglas que antes casaban con cualquier frase ya no lo hacen.
 //
 // El oráculo de cada descripción es el par del corpus, leído del mapa de
@@ -119,6 +120,9 @@ dofile(fuente + "!!config/profession_strings.nut", true);
         text += (i == 0 ? "" : i == _professions.len() - 1 ? _last : ", ") + ::Legends.Professions.ProfessionDefObjects[p].Name;
     return text;
 }
+// Lo que devuelve la función de Legends (config/z_mod_factions.nut) para una casa
+// con lema y dos rasgos; la real necesita una partida en curso.
+::Const.GetFactionNobleFlavorText <- @(_f) _f == null ? "" : "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 // legends.nut pone su propio color a los nombres de ventaja (%perk%).
@@ -1011,5 +1015,50 @@ print("=== pantallas que Legends rehace o añade ===\n");
     comprueba("recolección permitida", r.getInfo(@() ["Allowed gathering: <span style=\"color:#1;\">Caza y Forrajeo</span>"])()[0],
               "Recolección permitida: <span style=\"color:#1;\">Caza y Forrajeo</span>");
 }
+
+print("=== piezas con nombre: el rango posible detrás de cada línea ===\n");
+// Con el código real de Legends (helper/inventory/items_named.nut) y las líneas
+// de arma, escudo, guante, armadura y casco a las que se lo pega.
+if (!("Items" in ::Legends)) ::Legends.Items <- {};
+dofile(fuente + "helper/inventory/items_named.nut", true);
+::Legends.Mod.ModSettings.getSetting = @(_id) {getValue = @() true, Name = _id};
+local rango = function (_en, _es, _cola, _colaEs) {
+    comprueba(_en, ::Legends.tooltip(_en + _cola, []), original(_es + _colaEs, []), true);
+    comprueba(_en + " sin rango", ::Legends.tooltip(_en, []), original(_es, []), true);
+};
+local envuelve = ::Legends.Items.Named.wrapTooltip;
+local efecto = {m = {EffectBounds = [[20, 40]], PossibleEffectIdx = 0}};
+local conPct = ::Legends.Items.Named.getRangeOfSpecialEffect(efecto), sinPct = ::Legends.Items.Named.getRangeOfSpecialEffect(efecto, false);
+local M = "[color=%positive%]+20%[/color] ", B = "[color=%positive%]+5[/color] ";
+foreach (c in [
+    ["Fatigue Weight Penalty: [color=%negative%]-5[/color]", null, envuelve("4 to 8"), envuelve("4 a 8")],
+    ["Damage of [color=%damage%]40[/color] - [color=%damage%]60[/color]", null, envuelve("30-50 to 45-70"), envuelve("30-50 a 45-70")],
+    ["[color=%damage%]30%[/color] of damage ignores armor", null, envuelve("28% - 36%"), envuelve("28% - 36%")],
+    ["Shield damage of [color=%damage%]36[/color]", null, envuelve("30 to 40"), envuelve("30 a 40")],
+    ["72 / 72", "72 / 72", " [100 to 140]", " [100 a 140]"],
+    ["72 / 72", "72 / 72", " [color=%positiveLighter%][100 to 140][/color]", " [color=%positiveLighter%][100 a 140][/color]"],
+    [M + "Damage to Head", M + "de daño a la cabeza", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Stun Chance", M + "de probabilidad de aturdir", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Stagger Chance", M + "de probabilidad de hacer tambalear", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Lowered Injury Threshold", "Reduce el umbral de lesiones en un [color=%positive%]20%[/color]", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "to apply Bleeding to the Target on Hit", M + "de probabilidad de hacer sangrar al objetivo al impactar", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "to apply Parried to the Target on Hit", M + "de probabilidad de aplicar Contrarrestado al objetivo al impactar", conPct, Str.replace(conPct, " to ", " a ")],
+    [B + "Block in melee", B + "de Bloqueo cuerpo a cuerpo", sinPct, Str.replace(sinPct, " to ", " a ")],
+    ["[color=%skill%]War Chant[/color] recovers [color=%positive%]+5[/color] Fatigue", "[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+5[/color] de Fatiga", sinPct, Str.replace(sinPct, " to ", " a ")],
+]) {
+    if (c[1] == null) {
+        c[1] = ::Rosetta.translate(c[0]);
+        comprueba(c[0] + " tiene par", c[1] != c[0], true, true);
+    }
+    rango(c[0], c[1], c[2], c[3]);
+}
+
+print("=== lema y rasgos de la casa noble ===\n");
+// La función de Legends es la de mentira de arriba, que legends.nut envuelve.
+comprueba("lema y rasgos", ::Const.GetFactionNobleFlavorText({}),
+    "\n[i]" + ::Rosetta.translate("\"Virtue under strength\"") + "[/i]\n[color=#8f1e1e]" + esDe("Arrogant") + "[/color], [color=#1e8f1e]" + esDe("Ambitious") + "[/color]");
+comprueba("casa con lema y rasgos", ::Rosetta.translate("House Falk" + ::Const.GetFactionNobleFlavorText({})),
+    "Casa Falk" + ::Const.GetFactionNobleFlavorText({}));
+comprueba("sin lema ni rasgos", ::Const.GetFactionNobleFlavorText(null), "");
 
 print("FALLOS: " + ::probe.fallos + "\n");

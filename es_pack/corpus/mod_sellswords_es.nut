@@ -13868,31 +13868,13 @@ local pairs = [
     }
     // FILE: scripts\arena\compositions\ssu_desperados_arena_composition.nut
     // context: ssu_desperados_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuDesperados) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: misma familia «<name:str> of <title:str>» que los pares de arena de Legends (legend_barbarians_low), que siguen con duda: el patrón es goloso y los títulos ya traducidos llevan artículo, así que «<name:t> de <title:t>» daría «de el Norte helado». Además, los títulos Plain y Forest son de Blazing Deserts+ y no están en ningún corpus.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuDesperados)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuDesperados)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Sellswords para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\ssu_hashshashins_arena_composition.nut
     // context: ssu_hashshashins_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuHashshashins) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que ssu_desperados_arena_composition; ver la duda de ese par.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuHashshashins)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuHashshashins)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Sellswords para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\arena\compositions\ssu_orc_warlock_arena_composition.nut
     // context: ssu_orc_warlock_arena_composition.generateDisplayName.m.DisplayName
-    {
-        // this.m.DisplayName = ::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuOrcWarlock) + " of " + ::MSU.Array.rand(titles);
-        // DUDA: mismo patrón «<name:str> of <title:str>» que ssu_desperados_arena_composition; ver la duda de ese par. Con los títulos propios («the Bone Pile», «el Montón de huesos») saldría «de el Montón de huesos»; los de Steppe son de Blazing Deserts+.
-        mode = "pattern"
-        en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuOrcWarlock)> of <::MSU.Array.rand(titles)>"
-        es = ""
-    }
+    // en = "<::MSU.Array.rand(::BDP.Arena.CompositionNames.SsuOrcWarlock)> of <::MSU.Array.rand(titles)>"  // solo sale con Blazing Deserts+ (los parches de Sellswords para él no se cargan sin el mod), que el pack no traduce
     // FILE: scripts\contracts\contracts\ssu_destroy_rebellions_contract.nut
     // context: ssu_destroy_rebellions_contract.create.m.DescriptionTemplates
     {
