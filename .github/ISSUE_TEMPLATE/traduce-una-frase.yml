@@ -34,4 +34,4 @@ body:
     id: version
     attributes:
       label: Versión del juego, del pack y de los mods
-      placeholder: "juego 1.5.2.3, pack 5.2.0, Legends 20.0.10"
+      placeholder: "juego 1.5.2.3, pack 5.2.0, Legends 20.0.11"

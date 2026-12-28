@@ -803,6 +803,13 @@ def abrir_zips(fuente, carpeta, destino):
         for nombre, sub in zip(zips, carpetas):
             with zipfile.ZipFile(carpeta / nombre) as zf:
                 zf.extractall(sub)
+    # Una fuente que quedó de la versión anterior se extraería como si fuera la
+    # nueva, sin ningún aviso.
+    for nombre, sub in zip(zips, carpetas):
+        with zipfile.ZipFile(carpeta / nombre) as zf:
+            for n in zf.namelist():
+                if not n.endswith("/") and not ((sub / n).is_file() and (sub / n).read_bytes() == zf.read(n)):
+                    sys.exit("%s no es la de %s (difiere %s): apártala y repite" % (sub, nombre, n))
     return carpetas
 
 

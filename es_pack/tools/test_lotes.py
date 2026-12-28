@@ -485,6 +485,17 @@ def test_abrir_zips_un_solo_zip_y_sha_erroneo(tmp_path):
     assert not (tmp_path / "f2").exists()
 
 
+def test_abrir_zips_rechaza_la_fuente_de_otra_version(tmp_path):
+    v1 = _zip(tmp_path / "v1.zip", {"scripts/x.nut": "vieja"})
+    v2 = _zip(tmp_path / "v2.zip", {"scripts/x.nut": "nueva"})
+    abre = lambda z: lotes.abrir_zips({"zip": z[0], "sha256": z[1]}, tmp_path, tmp_path / "f")
+    abre(v1)
+    abre(v1)
+    with pytest.raises(SystemExit):
+        abre(v2)
+    assert (tmp_path / "f" / "scripts" / "x.nut").read_text() == "vieja"
+
+
 ADDON = FIXTURE.replace("scripts\\items\\a.nut", "scripts\\items\\z.nut").replace(
     'en = "A crude axe"', 'en = "Only in addon"')
 

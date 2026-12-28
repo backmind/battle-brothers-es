@@ -6,6 +6,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 **Cuatro mods más, en castellano.** Stronghold, Sellswords, Fantasy Brothers y Reforged vienen traducidos en el mismo pack, y cada uno se carga solo si está instalado, igual que Legends. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él.
 
+### Legends 20.0.11
+
+- **Al día con la 20.0.11**, que retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
+- **La ventana previa al combate** sigue en castellano: desde esta versión Legends trae la suya, en inglés, y el pack la traduce.
+
 ### Stronghold
 
 - **La pantalla de la base, entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.

@@ -28,7 +28,7 @@ local enganche = function (_src, _f) {
 };
 // La versión de Legends, como la compara MH (aquí, un entero por tramo).
 local version = @(_v) split(_v, ".").reduce(@(a, b) a.tointeger() * 1000 + b.tointeger());
-::Hooks <- {getMod = @(_id) {hookTree = enganche, hook = enganche, getVersion = @() version("20.0.10")},
+::Hooks <- {getMod = @(_id) {hookTree = enganche, hook = enganche, getVersion = @() version("20.0.11")},
             SQClass = {ModVersion = version}};
 ::mods_hookNewObject <- @(_src, _f) null;
 ::mods_hookNewObjectOnce <- @(_src, _f) null;

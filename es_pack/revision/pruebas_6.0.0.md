@@ -25,6 +25,8 @@ Reforged 0.10.0 pide Modern Hooks 0.4.10, MSU 1.9.0, Modular Vanilla 0.9.4, Nest
 
 Stronghold solo se ha probado con Legends 19.
 
+- [ ] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
+- [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
 - [ ] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
 - [ ] El almacén. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
 - [ ] Aceptar la defensa de la base y ver una patrulla o una caravana en el mapa («Guardias del Fuerte de…»).

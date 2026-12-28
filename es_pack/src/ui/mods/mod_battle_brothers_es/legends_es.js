@@ -593,7 +593,10 @@
 		'Intensive Care': 'Cuidados intensivos',
 		'Intensive: On': 'Intensivos: sí',
 		'Intensive: Off': 'Intensivos: no',
-		'Purchase': 'Comprar'
+		'Purchase': 'Comprar',
+		// Diálogo previo al combate, que Legends trae desde la 20.0.11.
+		'Engage!': '¡Ataquen!',
+		'To Arms!': '¡A las armas!'
 	};
 	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
 	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
@@ -718,6 +721,21 @@
 			};
 			_ret.Prompt = tr(venta, _ret.Prompt);
 			_ret.Text = tr(venta, _ret.Text);
+		});
+
+	// Diálogo previo al combate: Legends trae su copia desde la 20.0.11, con la
+	// lista de enemigos entera. Los botones los traduce `fijos`.
+	if (typeof WorldCombatDialog !== 'undefined')
+		envuelve(WorldCombatDialog.prototype, 'loadFromData', function ()
+		{
+			var titulo = this.mDialogContainer.findDialogTitle();
+			titulo.html(tr({
+				'Prepare for Combat': '¡Prepárate para el combate!',
+				'You are being attacked': '¡Estás siendo atacado!'
+			}, titulo.html()));
+			retoca(this.mDialogContainer, '.title-label', {
+				'Your scout reports that he has seen the following...': 'Tu explorador informa de lo que ha visto...'
+			});
 		});
 
 	// Resultado del combate: cabeceras del botín y del alijo, y aviso de inventario reducido.
