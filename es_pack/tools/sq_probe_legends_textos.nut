@@ -637,6 +637,12 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         comprueba("tres árboles", tres.find("Básico") != null && tres.find("Entrenador") != null && tres.find("Zalamero") != null
             && tres.find(" o ") != null && tres.find(", ") != null, true);
     }
+    // En la hoja del personaje la ficha llega por ::Legends.tooltip, en inglés.
+    {
+        local fila = o.convertEntityToUIData(null, null).professionTree[0], bien = 0;
+        foreach (i, d in defs) if (::Legends.tooltip(d.Tooltip, []) == original(fila[i].Tooltip, [])) bien++;
+        comprueba("profesiones en la hoja del personaje", bien + "/" + defs.len(), defs.len() + "/" + defs.len());
+    }
     local crudo = defs[0].Tooltip, visto = null;
     ::Tactical <- {getEntityByID = @(_id) {getBackground = @() {getProfession = @(_p) defs[0]}}};
     local consulta = {general_queryUIProfessionTooltipData = function (_e, _p) {

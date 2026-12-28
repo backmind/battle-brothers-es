@@ -3081,9 +3081,9 @@ def test_los_modificadores_de_las_piezas_famosas_estan_todos_y_traducidos():
 
 
 def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
-    """Corre sq_probe_pruebas.nut: todos los botones con un juego de mentira. Y
-    las piezas con nombre que da el botón son piezas acabadas, con su lista de
-    nombres: una plantilla (legend_named_glove) cerró el juego el 28/12."""
+    """Corre sq_probe_pruebas.nut: todos los botones con un juego de mentira. El
+    de las piezas no entrega plantillas (legend_named_glove cerró el juego el
+    28/12) y la batería recorre todos los grupos sin fallos."""
     import os
     import subprocess
 
@@ -3091,20 +3091,6 @@ def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
 
     from build_dist import REPO
     from check_syntax import localiza_interprete
-    from rutas import ARBOLES
-
-    texto = (REPO / "es_pack/depuracion/mod_battle_brothers_es_depuracion/pruebas.nut").read_text(encoding="utf-8")
-    piezas = re.findall(r'"([^"]+)"', re.search(r"local PIEZAS = \[(.*?)\];", texto, re.S).group(1))
-    assert len(piezas) > 10
-    for p in piezas:
-        f = REPO / "es_pack/legends/fuente/scripts/items" / (p + ".nut")
-        if not f.is_file():
-            f = ARBOLES / "original_current/scripts/items" / (p + ".nut")
-            if not ARBOLES.is_dir():
-                continue  # las del juego base, sin sus fuentes a mano
-        fuente = f.read_text(encoding="utf-8", errors="replace")
-        assert re.search(r"NameList = (?:this\.|::)?Const\.Strings|NameList = \[\s*\"", fuente), p
-        assert ".Icon = " in fuente or "updateVariant" in fuente, p
 
     sq = localiza_interprete()
     if sq is None:

@@ -148,6 +148,7 @@ local separaRango = function (_t) {
     }
     return i;
 }
+local profesion = null;  // la descripción de una profesión, más abajo
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -161,6 +162,12 @@ local separaRango = function (_t) {
         args[1] = ::Rosetta.translate(linea);
         if (args[1] == linea) args[1] = coloreado(linea);
         if (n != null) args[1] += ::std.Str.replace(_text.slice(n), " to ", " a ");
+        return tooltip.acall(args);
+    }
+    // Una profesión que llega entera en inglés: su ficha en la hoja del personaje
+    // sale por onQueryStatusEffectTooltipData, sin pasar por la consulta de abajo.
+    if (_text.find(" profession tree", i) != null) {
+        args[1] = profesion(_text);
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
@@ -200,7 +207,7 @@ local enumera = function (_nombres, _union) {
     }
     return texto;
 }
-local profesion = function (_t) {
+profesion = function (_t) {
     if (typeof _t != "string") return _t;
     local i = _t.find(GRUPO), cabeza = strip(i == null ? _t : _t.slice(0, i));
     // Hay descripciones sin la línea del árbol, y otras que ya son castellano.

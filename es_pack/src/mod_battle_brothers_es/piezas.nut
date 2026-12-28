@@ -1,4 +1,5 @@
-// Los nombres de las piezas famosas. El juego los pega en marcha a partir de
+// Los nombres de las piezas famosas (y, abajo, el texto de las ambiciones, que
+// también llega pegado de dos trozos). El juego los pega en marcha a partir de
 // dos listas («Lethal» + «Crescent», «Axe» + «of the North») y los guarda así en
 // la partida, de modo que ningún par los casa enteros. Las dos mitades están en
 // el corpus; aquí se juntan en el orden castellano al mostrarlas, y por eso
@@ -101,6 +102,17 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         if (duenio.find("The ") == 0 && duenio in _strs) duenio = _strs[duenio];
         if (duenio.find("El ") == 0) return nombre + " del " + duenio.slice(3);
         return duenio.find("La ") == 0 || nombre == en ? nombre + " de " + duenio : null;
+    }
+
+    // La ambición de la barra del mapa es un texto con par y, a veces, un
+    // paréntesis que cuenta o califica: «Destroy locations controlled by orcs
+    // (0/4)», «End the war between noble houses (Almost Over)». Va cada parte por
+    // su lado; entero lo cogía la regla de los contratos «Destroy <x:str>».
+    ::BattleBrothersEs.ambicion <- function (_text) {
+        local _ = ::Rosetta._, i = typeof _text == "string" ? _text.find(" (") : null;
+        if (i == null || !acaba(_text, ")")) return _(_text);
+        local en = _text.slice(0, i), es = _(en), estado = _text.slice(i + 2, -1);
+        return es == en ? _(_text) : es + " (" + _(estado) + ")";
     }
 
     // Una cadena @"..." de varias líneas conserva los finales de línea del

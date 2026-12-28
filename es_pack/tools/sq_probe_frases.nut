@@ -8,7 +8,12 @@
 // Salida, una línea por frase: "<índice>\t<OK|HUECO>\t<traducción>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
-foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
+// Como el preload: el corpus del juego base se carga con las claves de Rosetta y
+// los de los mods, con las de claves.nut.
+foreach (p in split(getenv("SONDA_PACKS"), ";")) {
+    if (p.find("base_es") == null) dofile(getenv("ROSETTA_DIR") + "/es_pack/src/mod_battle_brothers_es/claves.nut", true);
+    dofile(p, true);
+}
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 dofile(getenv("SONDA_ORDEN"), true);
 ::Rosetta.activate("es");

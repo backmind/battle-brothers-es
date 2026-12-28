@@ -20,14 +20,17 @@ local comprueba = function (_que, _bien) {
     addButtonSetting = @(_id, ...) {addCallback = function (_f) { botones[_id] <- _f; }}
 }}}}};
 ::Hooks <- {hasMod = @(_id) true};
-::Rosetta <- {translateTooltip = @(_t) _t};
+::Rosetta <- {translateTooltip = @(_t) _t, _ = @(_t) _t, translatePerk = @(_p) _p};
+::BattleBrothersEs <- {};
+::Legends <- {tooltip = @(_t, _con) _t};
+::Math <- {rand = @(_a, _b) _a};
 ::Stronghold <- {GeneralSettings = {PriceMult = 1000}, Misc = {RenownCost = 500}};
 
 local cosa = null;
 cosa = @(_nombre) {
     m = {Buildings = [], NameList = ["Hoja"], Name = "", Skills = []},
     getID = @() 7, getName = @() _nombre, getNameOnly = @() _nombre, getTypeID = @() "location.x",
-    getIcon = @() "x.png", getDescription = @() "desc", getMotto = @() "lema", isHidden = @() false,
+    isItemType = @(_t) _nombre.find("named") != null, getIcon = @() "x.png", getDescription = @() "desc", getMotto = @() "lema", isHidden = @() false,
     getTooltip = @() [{id = 1, text = "línea\nde " + _nombre, children = [{text = "hija"}]}, {id = 2}],
     onAddedToStash = function (_id) {}, setContainer = function (_c) {},
     getSkills = @() {m = {Skills = [cosa("efecto")]}}, getSituations = @() [cosa("situación")],
@@ -38,16 +41,25 @@ local bolsa = [], dadas = 0;
 ::new <- function (_f) {
     if (_f == "scripts/items/rota") throw "rota";
     local ret = cosa(_f);
-    if (_f == "scripts/items/weapons/named/named_axe") ret.getIcon = @() "";
+    if (_f == "scripts/items/named_sin_icono") ret.getIcon = @() "";
+    if (_f == "scripts/items/named_sin_id") ret.getID = @() "";
+    if (_f == "scripts/items/named_rota") throw "rota";
     return ret;
 };
-::IO <- {enumerateFiles = @(_d) [_d + "una", _d + "rota"]};
+::IO <- {enumerateFiles = function (_d) {
+    local ret = [_d + "una", _d + "rota"];
+    if (_d == "scripts/items/") {
+        ret.extend([_d + "named_sin_icono", _d + "named_sin_id", _d + "named_rota", _d + "armor/named/coraza"]);
+        for (local i = 0; i < 40; i++) ret.push(_d + "named_" + i);
+    }
+    return ret;
+}};
 local bro = cosa("Hans"), casa = {r = 50.0, getPlayerRelation = @() this.r, addPlayerRelation = function (_n, _t) { this.r += _n; }};
 bro.m.PerkPoints <- 0;
 local pueblo = cosa("Pueblo");
 pueblo.m.Buildings = [null, cosa("Taberna")];
 ::World <- {
-    Assets = {m = {Money = 0, BusinessReputation = 0}, getStash = @() {hasEmptySlot = @() bolsa.len() < 20, add = @(_i) bolsa.push(_i)}},
+    Assets = {m = {Money = 0, BusinessReputation = 0}, getStash = @() {hasEmptySlot = @() bolsa.len() < 30, add = @(_i) bolsa.push(_i)}},
     State = {updateTopbarAssets = function () {}},
     getPlayerRoster = @() {getSize = @() 1, getAll = @() [bro]},
     FactionManager = {getFactionsOfType = @(_t) [casa], getFactions = @() [null, cosa("Casa")]},
@@ -55,7 +67,8 @@ pueblo.m.Buildings = [null, cosa("Taberna")];
     Crafting = {m = {Blueprints = [cosa("Receta")]}}, Retinue = {m = {Followers = [cosa("Cocinero")]}},
     Ambitions = {m = {Ambitions = [cosa("Ambición")]}}
 };
-::Const <- {FactionType = {NobleHouse = 1}, Perks = {PerkDefObjects = [null, {ID = "perk.x"}]},
+::Const <- {FactionType = {NobleHouse = 1}, Perks = {PerkDefObjects = [null, {ID = "perk.x", Name = "Ventaja", Tooltip = "texto"}]},
+    Items = {ItemType = {Named = 1}},
     ScenarioManager = {getScenariosForUI = @() [{ID = "o", Name = "Origen", Description = "d"}]}};
 ::TooltipScreen <- {m = {TooltipEvents = {
     onQueryUIPerkTooltipData = @(_e, _p) [{text = "ventaja"}], onQueryStatusEffectTooltipData = @(_e, _s) [{text = "efecto"}]
@@ -66,10 +79,13 @@ dofile(getenv("ROSETTA_DIR") + "/es_pack/depuracion/mod_battle_brothers_es_depur
 botones.Preparar();
 comprueba("dinero y renombre", ::World.Assets.m.Money > 0 && ::World.Assets.m.BusinessReputation > 0);
 comprueba("los logros quedan anulados", ::updateAchievement("x", 1, 1) == null);
-comprueba("llegan piezas (" + bolsa.len() + ")", bolsa.len() > 10);
-foreach (p in bolsa) comprueba("una pieza sin icono en el inventario", p.getIcon() != "");
+comprueba("llegan veinte piezas (" + bolsa.len() + ")", bolsa.len() == 20);
+foreach (p in bolsa) {
+    comprueba("pieza sin icono o sin id en el inventario", p.getIcon() != "" && p.getID() != "");
+    comprueba("armadura de una pieza con Legends", p.getName().find("items/armor/") == null);
+}
 botones.Piezas();
-comprueba("no se pasa del inventario", bolsa.len() == 20);
+comprueba("no se pasa del inventario", bolsa.len() == 30);
 botones.Casas();
 comprueba("casas enemistadas", casa.r < 25.0);
 botones.Casas();
@@ -82,7 +98,7 @@ local grupos = 0;
 foreach (l in log) {
     if (l.find("[es-bateria] ") == 0 && l.find(" bien, ") != null) {
         grupos++;
-        local fallidos = l.find("objeto") != null ? "1 con fallo" : "0 con fallo";
+        local fallidos = l.find("objeto") != null ? "2 con fallo" : "0 con fallo";
         comprueba(l, l.find(fallidos) != null && l.find(": 0 bien") == null);
     }
     comprueba("salto de línea en el log", l.find("\n") == null);

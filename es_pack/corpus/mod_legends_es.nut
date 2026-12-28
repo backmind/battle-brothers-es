@@ -69834,12 +69834,12 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "Toggle item state visibility"
-        es = "Mostrar u ocultar el estado de los objetos"
+        es = "Mostrar u ocultar las marcas de los objetos"
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "Toggles item state visibility in shop view."
-        es = "Muestra u oculta el estado de los objetos en la vista de la tienda."
+        es = "Muestra u oculta las marcas de vender, reparar y desguazar en los objetos de la tienda."
     }
     // en = "Toggle between showing and hiding the mood of your men."
     // en base_es

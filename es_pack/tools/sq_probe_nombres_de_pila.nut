@@ -77,4 +77,18 @@ foreach (caso in [
         print("  FALLO por " + via + " \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
     }
 }
+// El texto de la ambición en la barra del mapa: con contador o estado, la regla
+// de los contratos («Destroy <x>») se lo quedaba a medias (batería del 28/12).
+foreach (caso in [
+    ["Destroy locations controlled by orcs (0/4)", "Destruir lugares controlados por orcos (0/4)"],
+    ["End the war between noble houses (Almost Over)", "Terminar la guerra entre casas nobles (Casi terminada)"],
+    ["Defeat the Undead Scourge (Winning Slightly)", "Derrotar la Plaga de no muertos (Ganando ligeramente)"],
+    ["(No Ambition)", ::Rosetta._("(No Ambition)")],
+    ["Some unknown text (x)", "Some unknown text (x)"]
+]) {
+    local r = ::BattleBrothersEs.ambicion(caso[0]);
+    if (r == caso[1]) continue;
+    fallos++;
+    print("  FALLO en la ambición \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
+}
 print("FALLOS: " + fallos + "\n");
