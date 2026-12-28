@@ -37,19 +37,20 @@ Stronghold solo se ha probado con Legends 19.
 
 - [ ] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
 - [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
-- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»).
-- [ ] La ficha de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
+- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Con el zip de depuración 1.1.0: Ajustes de mods, «Battle Brothers en Español (depuración)», «Dar piezas con nombre», con la campaña abierta.
+- [ ] En el mapa, con el ratón encima de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
 - [ ] Descansar en el campamento y mirar el resumen de la mañana.
 - [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
+- [ ] Antes, en los ajustes de Stronghold: «Multiplicador global de precios» a 1 y «Renombre por nivel» a 0. Después, en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía.
 - [ ] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
 - [ ] El almacén. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
 - [ ] Aceptar la defensa de la base y ver una patrulla o una caravana en el mapa («Guardias del Fuerte de…»).
 
 ## 2. Legends 20 + Sellswords 9
 
-- [ ] Campaña nueva: las descripciones de los orígenes, sobre todo el nómada (lleva dos frases de Sellswords) y «La Hoja».
-- [ ] La Hoja: el primer evento con su alumno y la elección de ventaja.
-- [ ] Ficha de personaje: ventajas de Sellswords con cifras de color, y una de Legends que Sellswords cambia (Ligero, con maza).
+- [ ] Campaña nueva: las descripciones de los orígenes, sobre todo «Tribu nómada» (lleva dos frases de Sellswords) y los cuatro del grupo Sellswords Updated, al final de la lista.
+- [ ] «El viejo maestro espadachín» (el origen de La Hoja): el primer evento con su alumno y la elección de ventaja.
+- [ ] Ficha de personaje, pestaña de ventajas: Adrenalina, Adaptación rápida, Manos ágiles y Ágil en castellano (el 28/12 las 86 de Sellswords salían en inglés). Que lleven cifras de color, y una de Legends que Sellswords cambia (Ligero, con maza).
 - [ ] Un combate con arma de fuego: recarga, Apuntar y los mensajes del registro («Obtienes…», el nombre de la ventaja traducido dentro de la frase).
 - [ ] Contratos: rebeliones, infección y búsqueda de tesoros. En este último, el objetivo tiene que decir «de tipo arma», «escudo», «armadura» o «casco», nunca «weapon».
 - [ ] El evento del alce destruido, si se llega: el párrafo del final en castellano.

@@ -71,7 +71,7 @@ def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None):
         mias = range(q, len(frases), tandas)
         datos = carpeta / ("frases%d.nut" % q)
         with datos.open("w", encoding="utf-8", newline="\n") as f:
-            f.write("::FRASES <- [\n" + "".join(rosetta.nutstr(frases[i]) + "\n" for i in mias) + "];\n")
+            f.write("::FRASES <- [\n" + "".join(rosetta.nutstr(frases[i]).replace("\r", "\\r") + "\n" for i in mias) + "];\n")
         env = dict(os.environ, ROSETTA_DIR=str(build_dist.REPO), STDLIB_DIR=str(stdlib),
                    SONDA_PACKS=";".join(map(str, packs)), SONDA_ORDEN=str(orden), SONDA_FRASES=str(datos))
         r = subprocess.run([str(sq), str(SONDA)], capture_output=True, text=True,

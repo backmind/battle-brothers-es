@@ -10,17 +10,14 @@ local def = {
     ID = "mod_battle_brothers_es"
     Name = "Battle Brothers en Español"
     Version = "6.0.0-beta.1"
-    // Contra qué build del juego se verificó y qué parte de sus textos cubre,
-    // medida con es_pack/tools/measure_coverage.py. Los tests exigen que
-    // coincidan con build_dist.py.
+    // Contra qué build del juego y de cada mod se verificó. Los tests exigen
+    // que coincidan con build_dist.py y con el fuente.toml de cada mod.
     GameVersion = "1.5.2.3"
-    Cobertura = "100 %"
-    // Lo mismo para la traducción de Legends, que viaja en el pack.
     LegendsVersion = "20.0.12"
-    CoberturaLegends = "99 %"
-    // Y la de Stronghold.
     StrongholdVersion = "2.18.1"
-    CoberturaStronghold = "97 %"
+    SellswordsVersion = "9.1.5"
+    FantasybroVersion = "7.2b"
+    ReforgedVersion = "0.10.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
@@ -57,16 +54,20 @@ mod.queue(">mod_msu", function () {
     local fila = @(html) "<div style='margin: 0.15rem 0;'>" + html + "</div>";
     local pagina = msu.ModSettings.addPage("Informacion", "Información");
     pagina.addTitle("Cabecera", parrafo("<div class='title-font-big font-bold font-color-title'>" + def.Name + " " + def.Version + "</div>"
-        + fila("La traducción al castellano de " + dorado("Battle Brothers") + ", " + dorado("sus expansiones") + " y " + dorado("Legends") + ".")));
+        + fila("La traducción al castellano de " + dorado("Battle Brothers") + ", " + dorado("sus expansiones") + " y " + dorado("cinco de sus mods") + ".")));
     pagina.addTitle("Incluye", seccion("Qué incluye",
-        fila("Battle Brothers " + dorado(def.GameVersion) + " y sus expansiones: " + def.Cobertura + " de las frases.")
-        + fila("Legends " + dorado(def.LegendsVersion) + ": " + def.CoberturaLegends + " de las frases, si está instalado.")
-        + fila("Stronghold " + dorado(def.StrongholdVersion) + ": " + def.CoberturaStronghold + " de las frases, si está instalado.")
-        + fila("Mods: MSU, Jimmy's Tooltips y Swifter.")));
+        fila("Battle Brothers " + dorado(def.GameVersion) + " y sus expansiones.")
+        + fila("Legends " + dorado(def.LegendsVersion) + ".")
+        + fila("Stronghold " + dorado(def.StrongholdVersion) + ".")
+        + fila("Sellswords Updated " + dorado(def.SellswordsVersion) + ".")
+        + fila("Fantasy Brothers " + dorado(def.FantasybroVersion) + ".")
+        + fila("Reforged " + dorado(def.ReforgedVersion) + " y los mods que necesita.")
+        + fila("MSU, Jimmy's Tooltips y Swifter.")
+        + fila("Cada mod sale en castellano solo si está instalado.")));
     pagina.addTitle("Autores", seccion("Autores",
         fila(dorado("AMarauder") + ", " + dorado("MagnusLioncaster") + " y " + dorado("Hjensikk") + ": la traducción original.")
         + fila(dorado("ElGranFoca") + ": la adaptación a los parches y la traducción nueva de la 3.0.4 y la 3.0.5.")
-        + fila(dorado("hda (backmind)") + ": la traducción sobre Rosetta desde la 4.0.0 y la traducción integral de Legends.")
+        + fila(dorado("hda (backmind)") + ": la traducción sobre Rosetta desde la 4.0.0, la de Legends y la de los demás mods.")
         + fila("Framework: " + dorado("Rosetta") + ", de hackflow.")));
     pagina.addTitle("Enlaces", seccion("Enlaces", fila(enlace("Nexus", nexus) + " · " + enlace("GitHub", repo)
         + " · " + enlace("Informar de un error", repo + "/issues/new/choose"))));
@@ -145,12 +146,22 @@ mod.queue(">mod_rosetta", function () {
 // Los textos que el pack monta ya en castellano (los consejos del campamento
 // de Legends) se apuntan en ::BattleBrothersEs.Hechos y salen tal cual: sin
 // par, las reglas golosas los recorrían trozo a trozo hasta agotar la pila.
+//
+// Una cadena @"..." de varias líneas conserva los finales de línea del fichero.
+// El zip de Sellswords los trae de Windows (\r\n) y el corpus los tiene de
+// Unix, así que ninguna de sus descripciones de ventajas casaba: se quita el \r
+// antes de buscar, venga del mod que venga.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.Hechos <- {};
 (function (_def) {
     local translate = _def.translate, memo = null, hechos = ::BattleBrothersEs.Hechos;
     _def.translate <- function (_str, _id = null, _skip_rule = null) {
         if (typeof _str == "string" && _str in hechos) return _str;
+        if (typeof _str == "string" && _str.find("\r") != null) {
+            local limpio = "";
+            foreach (trozo in split(_str, "\r")) limpio += trozo;
+            _str = limpio;
+        }
         if (_id != null || _skip_rule != null || typeof _str != "string")
             return translate.call(this, _str, _id, _skip_rule);
         if (memo != null) {

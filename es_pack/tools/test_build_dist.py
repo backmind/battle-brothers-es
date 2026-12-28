@@ -821,19 +821,22 @@ def test_los_dos_zips_y_los_dos_preloads_declaran_la_misma_version():
     assert m and m.group(1) == PACK_VERSION, ("portada_es.js", m and m.group(1))
 
 
-def test_la_ficha_de_msu_declara_la_build_y_la_cobertura_de_build_dist():
+def test_la_ficha_de_msu_declara_la_version_del_juego_y_de_cada_mod():
     import re as _re
 
-    from build_dist import (COBERTURA_JUEGO, COBERTURA_LEGENDS, COBERTURA_STRONGHOLD, GAME_VERSION,
-                            LEGENDS_VERSION, SRC, STRONGHOLD_VERSION)
+    import tomllib
+
+    from build_dist import GAME_VERSION, MODS, SRC
 
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     assert _re.search(r'GameVersion = "([^"]+)"', t).group(1) == GAME_VERSION
-    assert _re.search(r'Cobertura = "([^"]+)"', t).group(1) == COBERTURA_JUEGO
-    assert _re.search(r'LegendsVersion = "([^"]+)"', t).group(1) == LEGENDS_VERSION
-    assert _re.search(r'CoberturaLegends = "([^"]+)"', t).group(1) == COBERTURA_LEGENDS
-    assert _re.search(r'StrongholdVersion = "([^"]+)"', t).group(1) == STRONGHOLD_VERSION
-    assert _re.search(r'CoberturaStronghold = "([^"]+)"', t).group(1) == COBERTURA_STRONGHOLD
+    # Uno por mod, y ninguno olvidado: la 6.0.0 añadió tres y la ficha seguía
+    # hablando solo de Legends y Stronghold.
+    for mod_id in ("legends", "stronghold", "sellswords", "fantasybro", "reforged"):
+        etiqueta = tomllib.loads(MODS["mod_" + mod_id].read_text(encoding="utf-8"))["etiqueta"]
+        clave = mod_id.capitalize() + "Version"
+        assert _re.search(clave + r' = "([^"]+)"', t).group(1) == etiqueta, mod_id
+        assert "dorado(def.%s)" % clave in t, mod_id
 
 
 RUNTIME_FALSO = r'''::Rosetta <- {
@@ -1325,6 +1328,37 @@ def test_frases_compuestas(tmp_path):
         dadas = traduce([f[1].replace("\\n", "\n") for f in mias], carga, tmp_path, stdlib)
         for (_, en, es), (_, dada) in zip(mias, dadas):
             assert dada == es, (mod, en)
+
+
+def test_los_finales_de_linea_de_windows_no_dejan_textos_en_ingles(tmp_path):
+    """Visto en partida el 28/12: el zip de Sellswords trae strings.nut con
+    finales de línea de Windows y sus descripciones de ventajas, que son cadenas
+    @"..." de varias líneas, llegan con \\r\\n. El corpus las tiene con \\n y
+    salían todas en inglés. El arreglo está en translate(), en el preload."""
+    import pytest
+    from barrido_frases import traduce
+    from build_dist import REPO, cabecera, corpus_del_pack, emit
+    from check_syntax import localiza_interprete
+
+    if localiza_interprete() is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    packs, pares = [], []
+    for c in corpus_del_pack():
+        if c["id"] not in ("vanilla", "mod_legends", "mod_sellswords"):
+            continue
+        dist = [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"]
+        packs.append(tmp_path / c["ruta"].name)
+        emit(packs[-1], dist, cabecera(c["id"], c["version"]))
+        if c["id"] == "mod_sellswords":
+            pares = [(get_field(b, "en"), get_field(b, "es")) for b in dist
+                     if 'mode = "pattern"' not in b and "[u]Passive:[/u]" in b and get_field(b, "en").startswith("\n")]
+    packs.insert(1, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
+    assert len(pares) > 40, len(pares)
+    dadas = traduce([en.replace("\n", "\r\n") for en, _ in pares], packs, tmp_path, stdlib)
+    assert [d[1] for d in dadas] == [es.replace("\n", "\\n") for _, es in pares]
 
 
 def test_el_modo_estricto_mide_cada_mod_contra_su_linea_base():
