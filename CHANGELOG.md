@@ -20,6 +20,12 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 - **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
 - **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
 
+### Términos del juego base
+
+- **«Coste»** en todas partes, donde el juego base decía a ratos «costo», y **«compañía»** en las tres frases que llamaban «empresa» a la tuya.
+- **«Inmune a los empujones y a los agarres»**, en lugar de «derribado», «enganchado» o «retroceso»: es el mismo estado que el registro de combate llama «ha empujado a».
+- **«Costado de Hierro»**, y no «Brazo», en la ventaja de alcance de Legends.
+
 ### Stronghold
 
 - **La pantalla de la base, entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.

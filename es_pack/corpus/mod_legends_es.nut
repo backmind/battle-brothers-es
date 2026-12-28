@@ -39015,7 +39015,7 @@ local pairs = [
         // ::Const.Strings.PerkDescription.ReachAdvantage <- "\nLearn to use the superior reach of large weapons to keep the enemy from getting close enough to land a good hit.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Each hit with a Two-Handed melee weapon adds a stack of [color=%status%]Reach Advantage[/color] which increases your Melee Defense by [color=%positive%]+5[/color], up to a maximum of 5 stacks. Lose up to [color=%negative%]2[/color] stacks at the start of your turn.\n\n• A single attack hitting multiple targets can add several stacks at once.\n\n• If you put away your weapon, you lose all stacks.\n\n• Additionally, while wielding a staff, the defense malus due to being surrounded by opponents is reduced by [color=%negative%]3[/color]. If you have [color=%perk%]Ironside[/color] or [color=%perk%]Battleheart[/color], this perk will instead increase defenses by [color=%positive%]5[/color].\n";
         mode = "pattern"
         en = "\nLearn to use the superior reach of large weapons to keep the enemy from getting close enough to land a good hit.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Each hit with a Two-Handed melee weapon adds a stack of [color=%status%]Reach Advantage[/color] which increases your Melee Defense by [color=%positive%]+5[/color], up to a maximum of 5 stacks. Lose up to [color=%negative%]2[/color] stacks at the start of your turn.\n\n• A single attack hitting multiple targets can add several stacks at once.\n\n• If you put away your weapon, you lose all stacks.\n\n• Additionally, while wielding a staff, the defense malus due to being surrounded by opponents is reduced by [color=%negative%]3[/color]. If you have [color=%perk%]Ironside[/color] or [color=%perk%]Battleheart[/color], this perk will instead increase defenses by [color=%positive%]5[/color].\n"
-        es = "\nAprende a usar el alcance superior de las armas grandes para impedir que el enemigo se acerque lo suficiente para asestar un buen golpe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada impacto con un arma cuerpo a cuerpo a dos manos añade una acumulación de [color=%status%]Ventaja del alcance[/color], que aumenta tu Defensa cuerpo a cuerpo en [color=%positive%]+5[/color], hasta un máximo de 5 acumulaciones. Pierdes hasta [color=%negative%]2[/color] acumulaciones al inicio de tu turno.\n\n• Un solo ataque que impacte a varios objetivos puede añadir varias acumulaciones a la vez.\n\n• Si guardas el arma, pierdes todas las acumulaciones.\n\n• Además, al empuñar un bastón, la penalización a la defensa cuando te rodean oponentes se reduce en [color=%negative%]3[/color]. Si tienes [color=%perk%]Brazo de Hierro[/color] o [color=%perk%]Corazón de batalla[/color], esta ventaja aumenta en su lugar las defensas en [color=%positive%]5[/color].\n"
+        es = "\nAprende a usar el alcance superior de las armas grandes para impedir que el enemigo se acerque lo suficiente para asestar un buen golpe.\n\n[color=%passive%][u]Pasivo:[/u][/color]\n• Cada impacto con un arma cuerpo a cuerpo a dos manos añade una acumulación de [color=%status%]Ventaja del alcance[/color], que aumenta tu Defensa cuerpo a cuerpo en [color=%positive%]+5[/color], hasta un máximo de 5 acumulaciones. Pierdes hasta [color=%negative%]2[/color] acumulaciones al inicio de tu turno.\n\n• Un solo ataque que impacte a varios objetivos puede añadir varias acumulaciones a la vez.\n\n• Si guardas el arma, pierdes todas las acumulaciones.\n\n• Además, al empuñar un bastón, la penalización a la defensa cuando te rodean oponentes se reduce en [color=%negative%]3[/color]. Si tienes [color=%perk%]Costado de Hierro[/color] o [color=%perk%]Corazón de batalla[/color], esta ventaja aumenta en su lugar las defensas en [color=%positive%]5[/color].\n"
     }
     // context: ::Const.Strings.PerkDescription.Recover
     {
@@ -68826,7 +68826,7 @@ local pairs = [
     {
         // corrige base: «y probando que puedes respaldar...» no recoge el sentido del inglés: el pago es por alistarse y sirve de prueba de que respaldas tus palabras con monedas ("for signing up and proving...").
         en = "The hiring fee will be paid immediately on hiring a mercenary for signing up and proving you can back up your words with coin."
-        es = "El costo de reclutamiento se paga de inmediato al contratar a un mercenario, por alistarse y como prueba de que puedes respaldar tus palabras con monedas."
+        es = "El coste de reclutamiento se paga de inmediato al contratar a un mercenario, por alistarse y como prueba de que puedes respaldar tus palabras con monedas."
     }
     // en = "Up Front Costs"
     // en base_es
@@ -68837,7 +68837,7 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "This fee will be paid immediately on giving this recruit a proper inspection to reveal their character traits, if any."
-        es = "Este costo se paga de inmediato al someter a una inspección apropiada a la persona que quieres reclutar, para revelar sus rasgos, de tenerlos."
+        es = "Este coste se paga de inmediato al someter a una inspección apropiada a la persona que quieres reclutar, para revelar sus rasgos, de tenerlos."
     }
     // en = "Daily Wage"
     // en base_es
@@ -70486,7 +70486,7 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "Spare with local swordmasters and use the knowledge of veterans to adjust and perfect your skills. Rerolls trait gained during Training. Requires participating in 5 battles to be ready for next training. Cost increases with each reroll."
-        es = "Entrena con los maestros de espada locales y aprovecha el conocimiento de los veteranos para ajustar y perfeccionar tus habilidades. Vuelve a sortear el rasgo obtenido durante el entrenamiento. Requiere participar en 5 batallas antes del siguiente entrenamiento. El costo aumenta con cada nuevo sorteo."
+        es = "Entrena con los maestros de espada locales y aprovecha el conocimiento de los veteranos para ajustar y perfeccionar tus habilidades. Vuelve a sortear el rasgo obtenido durante el entrenamiento. Requiere participar en 5 batallas antes del siguiente entrenamiento. El coste aumenta con cada nuevo sorteo."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
@@ -70791,7 +70791,7 @@ local pairs = [
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
     {
         en = "Spare with local swordmasters and use the knowledge of veterans to adjust and perfect your skills. Rerols trait gained during Training. Requires participating in 5 battles to be ready for next training. Cost increases with each reroll."
-        es = "Entrena con los maestros de espada locales y aprovecha el conocimiento de los veteranos para ajustar y perfeccionar tus habilidades. Vuelve a sortear el rasgo obtenido durante el entrenamiento. Requiere participar en 5 batallas antes del siguiente entrenamiento. El costo aumenta con cada nuevo sorteo."
+        es = "Entrena con los maestros de espada locales y aprovecha el conocimiento de los veteranos para ajustar y perfeccionar tus habilidades. Vuelve a sortear el rasgo obtenido durante el entrenamiento. Requiere participar en 5 batallas antes del siguiente entrenamiento. El coste aumenta con cada nuevo sorteo."
     }
     // context: tooltip_events.o.general_queryUIElementTooltipData.desc
     {
@@ -72252,7 +72252,7 @@ local pairs = [
     // context: tooltip.addElement().::MSU.Class.BooleanSetting()
     {
         en = "Show the Armor value and Fatigue cost of each Armor/Helmet layer in the Tooltip when the player mouses over a combined Armor/Helmet set.\n\nDisabling this may help reduce the Tooltip length to fit better on lower resolution screens"
-        es = "Muestra en la descripción emergente el valor de armadura y el costo de Fatiga de cada capa de armadura/casco cuando pasas el ratón sobre un conjunto combinado de armadura/casco.\n\nDesactivarlo puede ayudar a acortar la descripción emergente para que quepa mejor en pantallas de baja resolución"
+        es = "Muestra en la descripción emergente el valor de armadura y el coste de Fatiga de cada capa de armadura/casco cuando pasas el ratón sobre un conjunto combinado de armadura/casco.\n\nDesactivarlo puede ayudar a acortar la descripción emergente para que quepa mejor en pantallas de baja resolución"
     }
     // context: tooltip.addElement().::MSU.Class.BooleanSetting()
     {

@@ -15333,7 +15333,7 @@ local pairs = [
     // context: schrat_potion_effect.q.getTooltip.ret.push().text
     {
         en = "Immune to being knocked back or grabbed."
-        es = "Inmune a ser Derribado o agarrado."
+        es = "Inmune a los empujones y a los agarres."
     }
     // FILE: mod_sellswords\hooks\skills\effects\serpent_potion_effect.nut
     // context: serpent_potion_effect.q.create.m.Name
