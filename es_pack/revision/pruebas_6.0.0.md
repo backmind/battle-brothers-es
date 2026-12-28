@@ -30,6 +30,7 @@ Están en `D:\git\battle-brothers-es-wt\_qa-6.0.0\mods`, salvo los que ya hay en
 - [ ] Con el zip de depuración puesto, buscar `es-depuracion` en el log al terminar: es lo que se ha visto en inglés.
 - [ ] Ajustes de mods: los botones de lista salen en castellano, el valor cambia al pulsarlos y se conserva al guardar y volver a entrar.
 - [ ] Guardar, salir y cargar la partida.
+- [ ] Los botones del zip de depuración (Ajustes de mods, «Battle Brothers en Español (depuración)», con la campaña abierta y en una partida de pruebas): «Preparar la compañía» al empezar y «Batería de textos» al final. La batería recorre objetos, ventajas, habilidades, mapa, recetas y demás y lo escribe en el log (`es-bateria`), donde se busca el inglés después. No desbloquean logros.
 
 ## 1. Legends 20 + Stronghold
 
@@ -37,13 +38,13 @@ Stronghold solo se ha probado con Legends 19.
 
 - [ ] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
 - [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
-- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Con el zip de depuración 1.1.0: Ajustes de mods, «Battle Brothers en Español (depuración)», «Dar piezas con nombre», con la campaña abierta.
+- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Y el nombre, también («Creciente letal», «Parapeto del Barón Ladrón»; el 28/12 salían en inglés). Las da el botón «Preparar la compañía».
 - [ ] En el mapa, con el ratón encima de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
 - [ ] Descansar en el campamento y mirar el resumen de la mañana.
 - [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
-- [ ] Antes, en los ajustes de Stronghold: «Multiplicador global de precios» a 1 y «Renombre por nivel» a 0. Después, en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía.
+- [ ] Con los botones «Preparar la compañía» y «Abaratar Stronghold» ya pulsados: en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía. Con el renombre a cero o negativo (el nómada empieza en -50) no deja fundar.
 - [ ] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
-- [ ] El almacén. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
+- [ ] El almacén, que viene construido con la base. Con Legends puede fallar por un cambio de nombre de Legends, también en inglés: si falla, repetirlo sin el pack antes de apuntarlo como nuestro.
 - [ ] Aceptar la defensa de la base y ver una patrulla o una caravana en el mapa («Guardias del Fuerte de…»).
 
 ## 2. Legends 20 + Sellswords 9

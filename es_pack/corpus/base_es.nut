@@ -7942,7 +7942,7 @@ local pairs = [
     }
     {
         en = "Heritage"
-        es = "legado"
+        es = "de abolengo"
     }
     {
         en = "Antique"
@@ -7987,7 +7987,7 @@ local pairs = [
     }
     {
         en = "Relic"
-        es = "reliquia"
+        es = "de relicario"
     }
     {
         en = "Buried"
@@ -8171,7 +8171,7 @@ local pairs = [
     }
     {
         en = "Blood-drenched"
-        es = "empapado en sangre"
+        es = "de sangre fresca"
     }
     {
         en = "Cold-forged"
@@ -8408,8 +8408,7 @@ local pairs = [
     }
     {
         en = "Stalwart"
-        // Sustantivo en aposición, como legado y recuerdo: correcto en minúscula, no es adjetivo variable
-        es = "baluarte"
+        es = "leal"
     }
     {
         en = "Iron Guard's"
@@ -8429,7 +8428,7 @@ local pairs = [
     }
     {
         en = "Imperishable"
-        es = "imperecedero"
+        es = "perdurable"
     }
     {
         en = "Rugged"
@@ -8466,7 +8465,7 @@ local pairs = [
     }
     {
         en = "Masterstroke"
-        es = "golpe maestro"
+        es = "de golpe maestro"
     }
     {
         en = "Monumental"
@@ -73378,93 +73377,9 @@ local pairs = [
         en = "Ok"
         es = "Aceptar"
     }
-    // NOMBRES DE OBJETO FAMOSO, tanda piloto del 24/08/2026 (TAREA-patrones-famosos.md).
-    // El juego compone estos nombres en marcha (named_weapon.nut::createRandomName), así que no tienen fichero fuente
-    // y el bloque va aquí, fuera de item_names, para no desplazar los índices que usa el censo.
-    // Ocho plantillas por sustantivo para verificar en partida que el sustantivo llega en inglés y que el :t resuelve;
-    // la decisión de volumen (por sustantivo frente a genérico) espera a esa verificación en partida.
-    // La forma posesiva queda fuera del piloto: los prefijos con 's dentro (Champion's Blade contra Sir Roderick's Blade)
-    // la hacen sintácticamente ambigua y pide diseño propio.
-    {
-        mode = "pattern"
-        en = "<prefix:word> Sword"
-        es = "Espada recta <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Blade"
-        es = "Hoja <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Axe"
-        es = "Hacha <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Hammer"
-        es = "Martillo <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Bulwark"
-        es = "Reducto <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Sword <suffix:str>"
-        es = "Espada recta <suffix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Scimitar <suffix:str>"
-        es = "Cimitarra <suffix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Axe <suffix:str>"
-        es = "Hacha <suffix:t>"
-    }
-    // Grim, Violent y Cord son también nombres de pila en Legends, y un par suelto
-    // traducía al hermano («de mal gesto»). Por eso no tienen par: los dos prefijos van
-    // con cada sustantivo de las plantillas de arriba, y el arco, con su posesivo.
-    // Lo comprueba tools/sq_probe_nombres_de_pila.nut.
-    {
-        en = "Grim Sword"
-        es = "Espada recta de mal gesto"
-    }
-    {
-        en = "Grim Blade"
-        es = "Hoja de mal gesto"
-    }
-    {
-        en = "Grim Axe"
-        es = "Hacha de mal gesto"
-    }
-    {
-        en = "Grim Hammer"
-        es = "Martillo de mal gesto"
-    }
-    {
-        en = "Violent Sword"
-        es = "Espada recta de furia"
-    }
-    {
-        en = "Violent Blade"
-        es = "Hoja de furia"
-    }
-    {
-        en = "Violent Axe"
-        es = "Hacha de furia"
-    }
-    {
-        en = "Violent Hammer"
-        es = "Martillo de furia"
-    }
-    {
-        en = "Violent Bulwark"
-        es = "Reducto de furia"
-    }
+    // NOMBRES DE OBJETO FAMOSO. El juego los compone en marcha (named_weapon.nut::createRandomName) y los monta en
+    // castellano mod_battle_brothers_es/piezas.nut. Grim, Violent y Cord son también nombres de pila en Legends, y un
+    // par suelto traducía al hermano («de mal gesto»): los dos primeros viven allí, y el arco con dueño, aquí.
     {
         mode = "pattern"
         en = "<bowyer:str>'s Cord"

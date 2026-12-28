@@ -1334,7 +1334,7 @@ def test_los_finales_de_linea_de_windows_no_dejan_textos_en_ingles(tmp_path):
     """Visto en partida el 28/12: el zip de Sellswords trae strings.nut con
     finales de línea de Windows y sus descripciones de ventajas, que son cadenas
     @"..." de varias líneas, llegan con \\r\\n. El corpus las tiene con \\n y
-    salían todas en inglés. El arreglo está en translate(), en el preload."""
+    salían todas en inglés. El arreglo está en la regla de piezas.nut."""
     import pytest
     from barrido_frases import traduce
     from build_dist import REPO, cabecera, corpus_del_pack, emit
@@ -1357,7 +1357,7 @@ def test_los_finales_de_linea_de_windows_no_dejan_textos_en_ingles(tmp_path):
                      if 'mode = "pattern"' not in b and "[u]Passive:[/u]" in b and get_field(b, "en").startswith("\n")]
     packs.insert(1, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     assert len(pares) > 40, len(pares)
-    dadas = traduce([en.replace("\n", "\r\n") for en, _ in pares], packs, tmp_path, stdlib)
+    dadas = traduce([en.replace("\n", "\r\n") for en, _ in pares], packs, tmp_path, stdlib, dos_caminos=True)
     assert [d[1] for d in dadas] == [es.replace("\n", "\\n") for _, es in pares]
 
 
@@ -2688,6 +2688,7 @@ def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
     dist = sorted((b for b in load_blocks(CORPUS) if classify(b) == "dist"), key=es_golosa)
     emit(pack / "base_es.nut", [literalizar(b) for b in dist])
     shutil.copy(IDS, pack / "ids_es.nut")
+    shutil.copy(SRC / "mod_battle_brothers_es" / "piezas.nut", pack / "piezas.nut")
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), SONDA_DATOS=str(datos))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_preload.nut")],
                        capture_output=True, env=env, timeout=300)
@@ -2973,7 +2974,8 @@ def _packs_como_en_el_zip(tmp_path):
     (tmp_path / "orden.nut").write_bytes(
         ('if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};\n'
          + orden.group(0)).encode("utf-8"))
-    (tmp_path / "memo.nut").write_bytes(memo.group(0).encode("utf-8"))
+    piezas = (SRC / "mod_battle_brothers_es" / "piezas.nut").read_text(encoding="utf-8")
+    (tmp_path / "memo.nut").write_bytes((piezas + memo.group(0)).encode("utf-8"))
     return packs
 
 
@@ -3041,9 +3043,77 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
         pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
     packs = _packs_como_en_el_zip(tmp_path)
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib),
-               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"))
+               SONDA_PACKS=";".join(str(p) for p in packs), SONDA_ORDEN=str(tmp_path / "orden.nut"),
+               SONDA_MEMO=str(tmp_path / "memo.nut"))
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_nombres_de_pila.nut")],
                        capture_output=True, env=env, timeout=120)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida[-3000:]
+
+
+def test_los_modificadores_de_las_piezas_famosas_estan_todos_y_traducidos():
+    """piezas.nut monta el nombre de las piezas famosas con los modificadores de
+    config/item_names.nut y los que añaden los mods. Cada uno tiene par (o va en
+    PROPIOS), no cambia de género («empapado») y, si están las fuentes, no falta
+    ninguno."""
+    from build_dist import REPO, SRC, corpus_del_pack
+    from rutas import ARBOLES
+
+    texto = (SRC / "mod_battle_brothers_es" / "piezas.nut").read_text(encoding="utf-8")
+    lista = re.search(r"foreach \(m in \[(.*?)\]\)", texto, re.S).group(1)
+    mios = set(re.findall(r'"([^"]+)"', lista))
+    assert len(mios) > 150
+    pares = {get_field(b, "en"): get_field(b, "es") for c in corpus_del_pack() for b in load_blocks(c["ruta"])
+             if classify(b) == "dist" and 'mode = "pattern"' not in b}
+    assert mios - set(pares) == {"Grim", "Violent"}
+    assert [m for m in mios & set(pares) if " " not in pares[m] and pares[m][-1] in "oa"] == ["Murderous"]  # homicida
+
+    faltan = set()
+    fuentes = [ARBOLES / "original_current/scripts/config/item_names.nut",
+               *(REPO / "es_pack").glob("*/fuente/**/item_names.nut")]
+    for f in fuentes:
+        if not f.is_file():
+            continue
+        t = re.sub(r"(?m)^\s*//.*$", "", f.read_text(encoding="utf-8", errors="replace"))
+        for m in re.finditer(r"Strings\.\w+(?:Prefix|Suffix)(?:\.extend\(\[|\s*(?:<-|=)\s*\[)(.*?)\]", t, re.S):
+            faltan |= {s.replace("\\'", "'") for s in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1))} - mios
+    assert faltan == set()
+
+
+def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
+    """Corre sq_probe_pruebas.nut: todos los botones con un juego de mentira. Y
+    las piezas con nombre que da el botón son piezas acabadas, con su lista de
+    nombres: una plantilla (legend_named_glove) cerró el juego el 28/12."""
+    import os
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
+    from rutas import ARBOLES
+
+    texto = (REPO / "es_pack/depuracion/mod_battle_brothers_es_depuracion/pruebas.nut").read_text(encoding="utf-8")
+    piezas = re.findall(r'"([^"]+)"', re.search(r"local PIEZAS = \[(.*?)\];", texto, re.S).group(1))
+    assert len(piezas) > 10
+    for p in piezas:
+        f = REPO / "es_pack/legends/fuente/scripts/items" / (p + ".nut")
+        if not f.is_file():
+            f = ARBOLES / "original_current/scripts/items" / (p + ".nut")
+            if not ARBOLES.is_dir():
+                continue  # las del juego base, sin sus fuentes a mano
+        fuente = f.read_text(encoding="utf-8", errors="replace")
+        assert re.search(r"NameList = (?:this\.|::)?Const\.Strings|NameList = \[\s*\"", fuente), p
+        assert ".Icon = " in fuente or "updateVariant" in fuente, p
+
+    sq = localiza_interprete()
+    if sq is None:
+        pytest.skip("sin interprete Squirrel disponible")
+    stdlib = _stdlib_descomprimido(tmp_path / "stdlib")
+    if stdlib is None:
+        pytest.skip("sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
+    r = subprocess.run([str(sq), str(REPO / "es_pack/tools/sq_probe_pruebas.nut")], capture_output=True, timeout=60,
+                       env=dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib)))
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-3000:]
 

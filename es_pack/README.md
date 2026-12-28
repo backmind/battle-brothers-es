@@ -55,4 +55,3 @@ El build, los chequeos y los tests funcionan sin configurar nada. Las herramient
 ## Trabajo abierto
 
 - **Las traducciones de mods.** La 1.0.0 sale con un solo corpus. La primera traducción de un mod que entre tiene que enseñar a `build_dist.py` a empaquetar varios corpus en el mismo zip, añadir al preload la carga condicional de cada uno (`mod.queue` con `::Hooks.hasMod`, igual que el registro en MSU) y sumar su fila a `OBJETIVOS` en `tools/update_readme_metrics.py`.
-- **Los nombres de objeto famoso.** Los 62 modificadores están traducidos y al final del corpus hay una tanda piloto de plantillas, pero el juego compone esos nombres en marcha y la vía para traducirlos en volumen está por decidir. Depende en parte de [Suor/battle-brothers-rosetta#6](https://github.com/Suor/battle-brothers-rosetta/issues/6).

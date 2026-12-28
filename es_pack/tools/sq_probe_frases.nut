@@ -14,10 +14,12 @@ dofile(getenv("SONDA_ORDEN"), true);
 ::Rosetta.activate("es");
 dofile(getenv("SONDA_FRASES"), true);
 
-local Str = ::std.Str;
+local Str = ::std.Str, dosCaminos = getenv("SONDA_DOS_CAMINOS") != null;
 local escapa = @(_s) Str.replace(Str.replace(Str.replace(_s, "\n", "\\n"), "\t", " "), "\r", "");
 foreach (i, en in ::FRASES) {
     local es = ::Rosetta.translate(en);
+    // El otro camino del juego: ::Rosetta._ no pasa por la envoltura del preload.
+    if (dosCaminos && ::Rosetta._(en) != es) es = "DISTINTO por _: " + ::Rosetta._(en);
     // Un par cuyo castellano es igual al inglés (un nombre propio) también vale.
     print(i + "\t" + (es != en || en in ::Rosetta.maps.es.strs ? "OK" : "HUECO") + "\t" + escapa(es) + "\n");
 }

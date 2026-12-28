@@ -57,11 +57,13 @@ def bloques_del_preload():
     t = PRELOAD.read_text(encoding="utf-8")
     orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", t, re.S)
     memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", t, re.S)
-    return orden.group(0) + "::BattleBrothersEs.ordenaReglas();\n" + memo.group(0)
+    piezas = (build_dist.SRC / "mod_battle_brothers_es" / "piezas.nut").read_text(encoding="utf-8")
+    return orden.group(0) + piezas + "::BattleBrothersEs.ordenaReglas();\n" + memo.group(0)
 
 
-def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None):
-    """[(clase, traducción)] de cada frase, en su orden."""
+def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None, dos_caminos=False):
+    """[(clase, traducción)] de cada frase, en su orden. dos_caminos comprueba
+    además que ::Rosetta._ da lo mismo que ::Rosetta.translate."""
     carpeta = Path(carpeta)
     orden = carpeta / "orden.nut"
     orden.write_text(bloques_del_preload(), encoding="utf-8", newline="\n")
@@ -73,7 +75,8 @@ def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None):
         with datos.open("w", encoding="utf-8", newline="\n") as f:
             f.write("::FRASES <- [\n" + "".join(rosetta.nutstr(frases[i]).replace("\r", "\\r") + "\n" for i in mias) + "];\n")
         env = dict(os.environ, ROSETTA_DIR=str(build_dist.REPO), STDLIB_DIR=str(stdlib),
-                   SONDA_PACKS=";".join(map(str, packs)), SONDA_ORDEN=str(orden), SONDA_FRASES=str(datos))
+                   SONDA_PACKS=";".join(map(str, packs)), SONDA_ORDEN=str(orden), SONDA_FRASES=str(datos),
+                   **({"SONDA_DOS_CAMINOS": "1"} if dos_caminos else {}))
         r = subprocess.run([str(sq), str(SONDA)], capture_output=True, text=True,
                            encoding="utf-8", errors="replace", env=env)
         filas = [x.split("\t") for x in r.stdout.splitlines() if x.split("\t")[0].isdigit()]

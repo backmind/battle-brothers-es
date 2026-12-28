@@ -75,6 +75,7 @@ mod.queue(">mod_msu", function () {
 
 ::include("mod_battle_brothers_es/base_es");
 ::include("mod_battle_brothers_es/ids_es");
+::include("mod_battle_brothers_es/piezas");
 
 // Orden de las reglas de patrón. Rosetta guarda cada regla bajo su primera
 // palabra y las prueba en orden de carga, así que una con un <x:str> abierto
@@ -87,9 +88,13 @@ mod.queue(">mod_msu", function () {
 // reordenarlas no cambia nada más. Se llama tras cargar cada corpus.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.ordenaReglas <- function () {
+    // La regla propia (piezas.nut) va la primera en todas las claves, para que
+    // se pruebe antes que ninguna otra sea cual sea la palabra con que empiece.
+    local propia = "ReglaPropia" in ::BattleBrothersEs ? ::BattleBrothersEs.ReglaPropia : null;
     foreach (clave, lista in ::Rosetta.maps.es.rules) {
-        local libres = [], golosas = [];
+        local libres = propia == null ? [] : [propia], golosas = [];
         foreach (i, r in lista) {
+            if (r == propia) continue;
             local abierta = false, n = 0;
             if ("parts" in r)
                 foreach (p in r.parts) {
@@ -147,21 +152,16 @@ mod.queue(">mod_rosetta", function () {
 // de Legends) se apuntan en ::BattleBrothersEs.Hechos y salen tal cual: sin
 // par, las reglas golosas los recorrían trozo a trozo hasta agotar la pila.
 //
-// Una cadena @"..." de varias líneas conserva los finales de línea del fichero.
-// El zip de Sellswords los trae de Windows (\r\n) y el corpus los tiene de
-// Unix, así que ninguna de sus descripciones de ventajas casaba: se quita el \r
-// antes de buscar, venga del mod que venga.
+// Ojo: ::Rosetta._ y el «_» de sus hooks quedan enlazados a la función original
+// antes de que cargue este fichero, así que la primera llamada por ese camino
+// NO pasa por aquí (las de dentro, sí). Lo que haya que hacer con todo texto va
+// en la regla de piezas.nut, que ven los dos caminos.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.Hechos <- {};
 (function (_def) {
     local translate = _def.translate, memo = null, hechos = ::BattleBrothersEs.Hechos;
     _def.translate <- function (_str, _id = null, _skip_rule = null) {
         if (typeof _str == "string" && _str in hechos) return _str;
-        if (typeof _str == "string" && _str.find("\r") != null) {
-            local limpio = "";
-            foreach (trozo in split(_str, "\r")) limpio += trozo;
-            _str = limpio;
-        }
         if (_id != null || _skip_rule != null || typeof _str != "string")
             return translate.call(this, _str, _id, _skip_rule);
         if (memo != null) {

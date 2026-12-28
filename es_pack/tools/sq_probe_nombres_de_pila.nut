@@ -4,12 +4,14 @@
 // item_names.nut («Grim Sword», «Violent Axe», «Sir Donatus's Cord»). Rosetta
 // traduce por literal global, así que un par suelto llamaba «de mal gesto» a
 // un hermano. Con el runtime real y los packs del zip, comprueba que el nombre
-// suelto se queda y que dentro del nombre del arma se traduce.
+// suelto se queda y que dentro del nombre del arma se traduce. De paso, los
+// nombres de pieza famosa que el juego monta en marcha (piezas.nut).
 //
 // Uso (lo lanza test_build_dist.py):
 //   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload> sq.exe <esta sonda>
+//   SONDA_ORDEN=<ordenaReglas del preload> SONDA_MEMO=<piezas.nut y translate()
+//   del preload> sq.exe <esta sonda>
 // Al final imprime "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -17,6 +19,7 @@ dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 local packs = split(getenv("SONDA_PACKS"), ";");
 foreach (p in packs) dofile(p, true);
 dofile(getenv("SONDA_ORDEN"), true);
+dofile(getenv("SONDA_MEMO"), true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 
@@ -43,11 +46,35 @@ foreach (caso in [
     ["Grim's Sword", "Espada recta de Grim"],
     ["Cord's Cord", "Cuerda de Cord"],
     // Los demás prefijos siguen por su regla.
-    ["Famed Sword", "Espada recta de renombre"]
+    ["Famed Sword", "Espada recta de renombre"],
+    // Vistos en partida el 28/12, en inglés o a medias.
+    ["Lethal Crescent", "Creciente letal"],
+    ["Well-crafted Beak", "Pico de Cuervo de buena hechura"],
+    ["Bleak Wolf's Treefrog", "Rana arborícola del lobo sombrío"],
+    ["El Barón Ladrón's Rampart", "Parapeto del Barón Ladrón"],
+    // Artículo, plural, sufijo, y las reglas que se quedaban el nombre a medias.
+    ["The Crescent", "El Creciente"],
+    ["The Skin", "La Piel"],
+    ["The Axe", "El Hacha"],
+    ["Lethal Spikes", "Púas letales"],
+    ["The Spikes", "Las Púas"],
+    ["Axe of the North", "Hacha del Norte"],
+    ["Javelins Frozen", "Jabalinas de hielo"],
+    ["Old Crescent", "Creciente de antaño"],
+    ["The Attestor's Skin", "La Piel del atestiguador"],
+    ["Unbreakable Shield", "Escudo inquebrantable"],
+    ["The Robber Baron's Rampart", "Parapeto del Barón Ladrón"],
+    ["Sir Roderick's Ochsenherde", "Ochsenherde de Sir Roderick"],
+    // Lo que no es una pieza sigue igual.
+    ["Hans the Quick", "Hans the Quick"],
+    ["Old Annika", "Vieja Annika"],
+    ["Hans's Bag", "Bolsa de Hans"]
 ]) {
-    local r = ::Rosetta._(caso[0]);
-    if (r == caso[1]) continue;
-    fallos++;
-    print("  FALLO \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
+    // Los dos caminos: «_» es el de los nombres de objeto y no pasa por el preload.
+    foreach (via, r in {_ = ::Rosetta._(caso[0]), translate = ::Rosetta.translate(caso[0])}) {
+        if (r == caso[1]) continue;
+        fallos++;
+        print("  FALLO por " + via + " \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
+    }
 }
 print("FALLOS: " + fallos + "\n");
