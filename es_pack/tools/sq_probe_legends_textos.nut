@@ -123,6 +123,7 @@ dofile(fuente + "!!config/profession_strings.nut", true);
 // Lo que devuelve la función de Legends (config/z_mod_factions.nut) para una casa
 // con lema y dos rasgos; la real necesita una partida en curso.
 ::Const.GetFactionNobleFlavorText <- @(_f) _f == null ? "" : "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 // legends.nut pone su propio color a los nombres de ventaja (%perk%).

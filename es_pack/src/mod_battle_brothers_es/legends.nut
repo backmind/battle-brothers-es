@@ -402,6 +402,12 @@ local traducirTooltip = function (orig) {
         return ::Rosetta.translateTooltip(orig.acall(vargv));
     }
 }
+// Las piezas famosas que añade Legends, como nombre propio (piezas.nut).
+foreach (clase in ["accessory/gloves/legend_named_glove", "accessory/legend_named_accessory", "legend_armor/legend_cloth_named",
+                   "legend_armor/legend_named_armor", "legend_armor/legend_named_armor_upgrade",
+                   "legend_helmets/legend_named_helmet", "legend_helmets/legend_named_helmet_upgrade"])
+    mod.hookTree("scripts/items/" + clase, ::BattleBrothersEs.enganchaPieza);
+
 // El pergamino manda a la ficha, tal cual, la frase de lo que ha hecho. Los
 // avisos de que no se puede usar pasan por ::Legends.tooltip y ya se traducen.
 mod.hook("scripts/items/misc/legend_scroll_item", function (q) {

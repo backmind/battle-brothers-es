@@ -31,6 +31,7 @@ local nada = @(_src, _f) null;
 ::Legends <- {tooltip = @(_t, ...) _t};
 ::Rosetta <- {_ = @(_s, _id = null) _s};
 
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 
 local function comprueba( _titulo, _ok, _detalle = "" ) {

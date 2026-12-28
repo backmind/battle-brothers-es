@@ -33,6 +33,7 @@ local modo = {
     NobleTitles = ["Count", "Baron"],
     BarbarianTitles = ["the Butcher"]
 }};
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(raiz + "/es_pack/src/scripts/!mods_preload/mod_battle_brothers_es_hooks.nut", true);
 
 local fallos = 0;

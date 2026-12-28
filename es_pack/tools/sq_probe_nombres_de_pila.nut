@@ -32,37 +32,37 @@ foreach (caso in [
     ["Amira", "Amira"],
     ["Dahab", "Dahab"],
     // Dentro del nombre del arma.
-    ["Grim Sword", "Espada recta de mal gesto"],
-    ["Grim Blade", "Hoja de mal gesto"],
-    ["Grim Axe", "Hacha de mal gesto"],
-    ["Grim Hammer", "Martillo de mal gesto"],
-    ["Violent Sword", "Espada recta de furia"],
-    ["Violent Blade", "Hoja de furia"],
-    ["Violent Axe", "Hacha de furia"],
-    ["Violent Hammer", "Martillo de furia"],
-    ["Violent Bulwark", "Reducto de furia"],
+    ["Grim Sword", "Espada Recta de Mal Gesto"],
+    ["Grim Blade", "Hoja de Mal Gesto"],
+    ["Grim Axe", "Hacha de Mal Gesto"],
+    ["Grim Hammer", "Martillo de Mal Gesto"],
+    ["Violent Sword", "Espada Recta de Furia"],
+    ["Violent Blade", "Hoja de Furia"],
+    ["Violent Axe", "Hacha de Furia"],
+    ["Violent Hammer", "Martillo de Furia"],
+    ["Violent Bulwark", "Reducto de Furia"],
     ["Sir Donatus's Cord", "Cuerda de Sir Donatus"],
     // El dueño se llama como la pieza.
     ["Grim's Sword", "Espada recta de Grim"],
     ["Cord's Cord", "Cuerda de Cord"],
     // Los demás prefijos siguen por su regla.
-    ["Famed Sword", "Espada recta de renombre"],
+    ["Famed Sword", "Espada Recta de Renombre"],
     // Vistos en partida el 28/12, en inglés o a medias.
-    ["Lethal Crescent", "Creciente letal"],
-    ["Well-crafted Beak", "Pico de Cuervo de buena hechura"],
-    ["Bleak Wolf's Treefrog", "Rana arborícola del lobo sombrío"],
+    ["Lethal Crescent", "Creciente Letal"],
+    ["Well-crafted Beak", "Pico de Cuervo de Buena Hechura"],
+    ["Bleak Wolf's Treefrog", "Rana Arborícola del Lobo Sombrío"],
     ["El Barón Ladrón's Rampart", "Parapeto del Barón Ladrón"],
     // Artículo, plural, sufijo, y las reglas que se quedaban el nombre a medias.
     ["The Crescent", "El Creciente"],
     ["The Skin", "La Piel"],
     ["The Axe", "El Hacha"],
-    ["Lethal Spikes", "Púas letales"],
+    ["Lethal Spikes", "Púas Letales"],
     ["The Spikes", "Las Púas"],
     ["Axe of the North", "Hacha del Norte"],
-    ["Javelins Frozen", "Jabalinas de hielo"],
-    ["Old Crescent", "Creciente de antaño"],
-    ["The Attestor's Skin", "La Piel del atestiguador"],
-    ["Unbreakable Shield", "Escudo inquebrantable"],
+    ["Javelins Frozen", "Jabalinas de Hielo"],
+    ["Old Crescent", "Creciente de Antaño"],
+    ["The Attestor's Skin", "La Piel del Atestiguador"],
+    ["Unbreakable Shield", "Escudo Inquebrantable"],
     ["The Robber Baron's Rampart", "Parapeto del Barón Ladrón"],
     ["Sir Roderick's Ochsenherde", "Ochsenherde de Sir Roderick"],
     // Lo que no es una pieza sigue igual.
@@ -76,6 +76,22 @@ foreach (caso in [
         fallos++;
         print("  FALLO por " + via + " \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
     }
+}
+// Lo que ve el jugador, desde el getName de la pieza: nombre propio, y artículo
+// si es una palabra sola de su lista. Dos pasadas, porque el enganche corre en
+// cada clase de la herencia.
+local lista = ["Alms", "Scales", "Honor", "Faith", "Zweihander", "Triturus", "Steel Countenance", "Treefrog", "Rapture"];
+foreach (caso in [
+    ["Alms", "La Limosna"], ["Scales", "Las Escamas"], ["Honor", "El Honor"], ["Faith", "La Fe"], ["Rapture", "El Éxtasis"],
+    ["Zweihander", "Zweihander"], ["Triturus", "Triturus"], ["Steel Countenance", "Semblante de Acero"],
+    ["Monumental Honor", "Honor Monumental"], ["Hans's Treefrog", "Rana Arborícola de Hans"],
+    ["Heinrich von Falk's Alms", "Limosna de Heinrich von Falk"], ["Sin par", "Sin Par"], ["", ""]
+]) {
+    local r = ::BattleBrothersEs.nombrePropio(::Rosetta._(caso[0]), caso[0], lista);
+    local otra = ::BattleBrothersEs.nombrePropio(r, caso[0], lista);
+    if (r == caso[1] && otra == r) continue;
+    fallos++;
+    print("  FALLO en la pieza \"" + caso[0] + "\": «" + r + "» y «" + otra + "», y tenía que ser «" + caso[1] + "»\n");
 }
 // El texto de la ambición en la barra del mapa: con contador o estado, la regla
 // de los contratos («Destroy <x>») se lo quedaba a medias (batería del 28/12).

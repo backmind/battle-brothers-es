@@ -44,6 +44,7 @@ local registerBase = ::Hooks.register;
 };
 // Lo poco del juego que el fichero de hooks toca fuera de sus enganches.
 ::buildTextFromTemplate <- @(_text, _vars) _text;
+dofile(getenv("ROSETTA_DIR") + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(getenv("SONDA_HOOKS"), true);
 
 // El q de Modern Hooks admite «q.f = @(__original) ...» sobre una función que ya

@@ -9,6 +9,11 @@
 // «letal»). Los de una palabra se ponen en plural con los nombres plurales
 // («Púas letales»). Los nombres con dueño («Sir Roderick's Blade») los hace casi
 // siempre la regla general del corpus.
+//
+// Son nombres propios, así que van con mayúsculas («Creciente Letal»), como los
+// de las piezas únicas («Semblante de Acero»), y con artículo cuando es una
+// palabra sola («La Limosna»). Lo que depende de saber que el texto es de una
+// pieza lo pone nombrePropio, desde el getName de los objetos.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 (function () {
     // Las listas de config/item_names.nut y lo que les añade Legends.
@@ -40,21 +45,25 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     local PROPIOS = {["Grim"] = "de mal gesto", ["Violent"] = "de furia", ["Cord"] = "Cuerda", ["Noble"] = "Noble"};
 
     // El artículo de «The X» sale de la terminación; estas palabras no la siguen.
-    local FEMENINAS = {piel = 1, mano = 1, luz = 1, falange = 1, hoz = 1, serpiente = 1, muerte = 1, pielsierpe = 1};
+    local FEMENINAS = {piel = 1, mano = 1, luz = 1, falange = 1, hoz = 1, serpiente = 1, muerte = 1, pielsierpe = 1, fe = 1, cumbre = 1,
+        ["hinchazón"] = 1};
     local MASCULINAS = {rompearmaduras = 1, oportunista = 1, cometa = 1, hiendecabezas = 1, machacacabezas = 1,
         guardacabezas = 1, buscatripas = 1, lanzaescarchas = 1, lanzafuria = 1, acortadistancias = 1, rompepuertas = 1,
-        salvavidas = 1, lanzarrocas = 1, trituracalaveras = 1, rompetormentas = 1, portaguerras = 1,
+        salvavidas = 1, lanzarrocas = 1, trituracalaveras = 1, rompetormentas = 1, portaguerras = 1, guardacriptas = 1,
+        matamoscas = 1,
         hacha = 1, asta = 1};  // las dos últimas, por la a tónica: «El Hacha»
     local TERMINACIONES = ["a", "as", "ción", "sión", "dad", "tad", "tud"];
 
     local acaba = @(s, fin) s.len() >= fin.len() && s.slice(s.len() - fin.len()) == fin;
 
     // El nombre inglés es plural: «Spikes», «Colossal Fists of X», pero no «Harness» ni «Rod of Prophets».
-    local esPlural = function (_en) {
+    // Y el castellano también: «Alms» es «Limosna».
+    local SINGULARES = {["Gambus"] = 1, ["Triturus"] = 1, ["Madman's Unitatis"] = 1};
+    local esPlural = function (_en, _es) {
         local de = _en.find(" of ");
         if (de != null) _en = _en.slice(0, de);
         if (_en == "Pillager Gaze") return true;  // «Ojos del saqueador»
-        return acaba(_en, "s") && !acaba(_en, "ss") && !acaba(_en, "'s") && _en != "Gambus";
+        return acaba(split(_es, " ")[0], "s") && acaba(_en, "s") && !acaba(_en, "ss") && !acaba(_en, "'s") && !(_en in SINGULARES);
     }
     local articulo = function (_es, _plural) {
         local p = split(_es, " ")[0].tolower(), fem = p in FEMENINAS;
@@ -65,6 +74,41 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         if (_mod.find(" ") != null) return _mod;
         if (acaba(_mod, "z")) return _mod.slice(0, -1) + "ces";
         return _mod + (acaba(_mod, "e") || acaba(_mod, "a") || acaba(_mod, "o") ? "s" : "es");
+    }
+
+    // Mayúscula en todo menos las partículas, también las de los apellidos.
+    local PARTICULAS = {};
+    foreach (p in split("de del la las el los lo y e o u a al en con sin por para que un una von van der den zu ibn bin d'", " ")) PARTICULAS[p] <- 1;
+    local mayusculas = function (_es) {
+        local ret = "", primera = true;
+        foreach (p in split(_es, " ")) {
+            local n = p.len() > 1 && p[0] == 0xC3 ? 2 : 1;  // «éxtasis»: la tilde ocupa dos bytes
+            if (primera || !(p in PARTICULAS)) {
+                if (n == 2 && (p[1] & 0xFF) >= 0xA0) p = p.slice(0, 1) + ((p[1] & 0xFF) - 0x20).tochar() + p.slice(2);
+                else if (n == 1) p = p.slice(0, 1).toupper() + p.slice(1);
+            }
+            ret += (primera ? "" : " ") + p;
+            primera = false;
+        }
+        return ret;
+    }
+    // Palabras que se escriben igual en los dos idiomas y son castellanas: llevan
+    // artículo, al revés que «Zweihander» o «Claymore».
+    local IGUALES = {Honor = 1, Protector = 1, Balista = 1, Candor = 1, Halo = 1, Noble = 1, Berserker = 1};
+    // _visto es lo que da getName; _en, el nombre guardado; _lista, la suya de
+    // nombres. El enganche corre en cada clase de la herencia, así que lo que
+    // sale de aquí vuelve a entrar y tiene que quedarse igual.
+    ::BattleBrothersEs.nombrePropio <- function (_visto, _en, _lista) {
+        if (typeof _visto != "string" || _visto == "") return _visto;
+        local es = _visto == _en ? ::Rosetta._(_visto) : _visto;
+        local solo = (es != _en || es in IGUALES) && es.find(" ") == null && _lista.find(_en) != null;
+        es = mayusculas(es);
+        return solo ? articulo(es, esPlural(_en, es)) + es : es;
+    }
+    ::BattleBrothersEs.enganchaPieza <- function (q) {
+        q.getName = @(__original) function () {
+            return ::BattleBrothersEs.nombrePropio(__original(), this.m.Name, this.m.NameList);
+        }
     }
 
     // El nombre en castellano, o null si _str no es una pieza. Se mira antes que
@@ -78,13 +122,13 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (!delante && !(b in MODIFICADORES)) continue;
             local en = delante ? b : a, mod = delante ? a : b, nombre = par(en);
             if (nombre == null) continue;
-            local plural = esPlural(en);
-            if (mod == "The") return articulo(nombre, plural) + nombre;
+            local plural = esPlural(en, nombre);
+            if (mod == "The") return mayusculas(articulo(nombre, plural) + nombre);
             local es = par(mod);
             if (es == null) continue;
             // «Inquebrantable» comparte par con un rótulo y viene en mayúscula.
             es = es.slice(0, 1).tolower() + es.slice(1);
-            return nombre + " " + (plural ? enPlural(es) : es);
+            return mayusculas(nombre + " " + (plural ? enPlural(es) : es));
         }
         return null;
     }
@@ -99,6 +143,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         local duenio = _str.slice(0, i), en = _str.slice(i + 3);
         local nombre = en in PROPIOS ? PROPIOS[en] : en in _strs && _strs[en] != "" ? _strs[en] : null;
         if (nombre == null) return null;
+        nombre = mayusculas(nombre);
         if (duenio.find("The ") == 0 && duenio in _strs) duenio = _strs[duenio];
         if (duenio.find("El ") == 0) return nombre + " del " + duenio.slice(3);
         return duenio.find("La ") == 0 || nombre == en ? nombre + " de " + duenio : null;

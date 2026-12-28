@@ -327,6 +327,11 @@ mod.queue(">mod_rosetta", function () {
         }
     })
 
+    // Las piezas famosas, como nombre propio (piezas.nut). Las clases de las que
+    // heredan todas; las que añade Legends van en legends.nut.
+    foreach (clase in ["weapons/named/named_weapon", "shields/named/named_shield", "armor/named/named_armor", "helmets/named/named_helmet"])
+        mod.hookTree("scripts/items/" + clase, ::BattleBrothersEs.enganchaPieza);
+
     // Lote 3, escrito el 29/08/2026 con lo que dio la sesión de QA del 28/08.
     // Las pantallas interiores de los edificios del pueblo componen su
     // Title/SubTitle (y más) en el queryData de cada módulo de
