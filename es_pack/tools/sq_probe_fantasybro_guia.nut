@@ -44,14 +44,17 @@ local NOMBRE = "116. Battle Domination Aura";
 local DESCRIPCION = "While active, consumes 3 Fatigue at the start of a new round to grant a buff to all allies within 2 tiles for this round, increasing all their stats by +3.";
 local LINEA = "[color=#8f1e1e]-50%[/color] Chance to Hit.";
 ::Const <- {UI = {Color = {NegativeValue = "#8f1e1e"}}};
+// Como en el juego: los campos son de la clase base, y la hija los hereda.
+local padre = {ID = "actives.sb_prueba", Name = NOMBRE, Description = DESCRIPCION, ActionPointCost = 4, FatigueCost = 15};
 local datos = ::SkillbookRuntime.collect(["scripts/skills/actives/sb_prueba"], @(_path) {
-    m = {ID = "actives.sb_prueba", Name = NOMBRE, Description = DESCRIPCION, ActionPointCost = 4, FatigueCost = 15}
+    m = {}.setdelegate(padre)
     function getTooltip() {
         return [
             {id = 1, type = "title", text = NOMBRE},
             {id = 3, type = "text", text = "[b]Action Points[/b] 4"},
             {id = 3, type = "text", text = "Fatigue cost 15"},
             {id = 3, type = "text", text = "Cooldown left: 2"},
+            {id = 3, type = "text", text = "Cooldown : 8 turn (The summoned creature lasts for 8 turns) \nCooldown left: [color=#8f1e1e]0[/color] turn"},
             {id = 6, type = "text", text = "+3 All Stats. (lasts this round)"},
             {id = 7, type = "text", text = LINEA},
         ];
@@ -67,8 +70,10 @@ igual("descripción", lineas[1], ::Rosetta._(DESCRIPCION));
 igual("descripción traducida", lineas[1] != DESCRIPCION, true);
 igual("coste", lineas[3].find(::SkillbookConfig.LabelAP + " 4") != null, true);
 igual("coste traducido", ::SkillbookConfig.LabelFatigue, "Fatiga");
-igual("solo dos líneas de efecto", lineas.len(), 7);
-igual("efecto", lineas[5], ::Rosetta._("+3 All Stats. (lasts this round)"));
-igual("efecto traducido", lineas[5] != "+3 All Stats. (lasts this round)", true);
-igual("el efecto con color, sin etiquetas", lineas[6], ::SkillbookRuntime.stripBBCode(::Rosetta._(LINEA)));
+igual("solo tres líneas de efecto", lineas.len(), 8);
+igual("el enfriamiento, sin lo que queda", lineas[5], "Enfriamiento: 8 turnos (la criatura invocada dura 8 turnos)");
+igual("el enfriamiento, traducido", lineas[5].find("Cooldown") == null, true);
+igual("efecto", lineas[6], ::Rosetta._("+3 All Stats. (lasts this round)"));
+igual("efecto traducido", lineas[6] != "+3 All Stats. (lasts this round)", true);
+igual("el efecto con color, sin etiquetas", lineas[7], ::SkillbookRuntime.stripBBCode(::Rosetta._(LINEA)));
 print("FALLOS: " + ::probe.fallos + "\n");

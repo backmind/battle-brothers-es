@@ -8,7 +8,7 @@
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
-local pagina = ::MSU.Class.Mod(ID, "1.4.2", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
+local pagina = ::MSU.Class.Mod(ID, "1.4.3", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
 
 local avisa = @(_t) ::logInfo("[es-pruebas] " + _t);
 local boton = function (_id, _nombre, _texto, _hace) {

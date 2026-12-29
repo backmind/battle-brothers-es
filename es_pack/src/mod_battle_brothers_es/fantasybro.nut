@@ -82,6 +82,13 @@ mod.hookTree("scripts/entity/tactical/actor", function ( q ) {
     }
 });
 
+// El portal, que lleva a cualquier ciudad con la ventana del puerto.
+mod.hook("scripts/entity/world/settlements/buildings/xxport_building", function ( q ) {
+    q.getUITravelRoster = @(__original) function () {
+        return ::BattleBrothersEs.destinos(__original());
+    }
+});
+
 // El final de campaña de fantasy_monster_encounter_2_event llama a la pantalla
 // con sus propios datos, sin pasar por getGameFinishData: el epílogo sale en
 // castellano por buildTextFromTemplate, pero la puntuación y la última línea,

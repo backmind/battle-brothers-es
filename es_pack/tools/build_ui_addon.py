@@ -9,7 +9,7 @@ instalación manual.
 Uso:
     PYTHONUTF8=1 uv run python es_pack/tools/build_ui_addon.py
 
-Lee     es_pack/src/ui/**/*.js
+Lee     es_pack/src/ui/**/*.js y *.css
 Escribe es_pack/build/mod_battle_brothers_es_ui_<version>.zip (solo para
         revisarlo suelto: desde la 5.0.0 la release no lo publica, porque
         build_dist mete estos mismos .js en el zip del pack, con la misma
@@ -105,11 +105,11 @@ EXCLUIDOS = {
 
 
 def ficheros():
-    """Los .js a empaquetar, con su ruta dentro del zip, en orden estable."""
+    """Los .js y .css a empaquetar, con su ruta dentro del zip, en orden estable."""
     if not SRC.is_dir():
         raise SystemExit("no encuentro %s" % SRC)
     salida = []
-    for ruta in sorted(SRC.rglob("*.js")):
+    for ruta in sorted(r for r in SRC.rglob("*") if r.suffix in (".js", ".css")):
         arco = ruta.relative_to(SRC.parent).as_posix()
         salida.append((ruta, arco))
     return salida

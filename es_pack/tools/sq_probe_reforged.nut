@@ -109,6 +109,18 @@ comprueba("grupo de ventajas con el nombre ya en castellano",
           addon.parseString("[Entrenado|PerkGroup+pg.rf_trained] perk group"),
           parseOriginal.call(addon, "Grupo de ventajas [Entrenado|PerkGroup+pg.rf_trained]"));
 
+// El nombre de un pergamino de Fantasy Brothers lleva color, que un enlace no
+// admite: «Ganas [Pergamino...|Obj+(table : 0x...)]».
+comprueba("enlace con color dentro del nombre",
+          addon.parseString("[[color=#e61c1c]Skill Scroll:[/color]\n125. Reparación arcana|Obj+(table : 0x418CA5E8),contentType:ui-item]"),
+          parseOriginal.call(addon, "[Pergamino de habilidad: 125. Reparación arcana|Obj+(table : 0x418CA5E8),contentType:ui-item]"));
+comprueba("color delante de un enlace, sin tocar",
+          ::BattleBrothersEs.sinColorEnEnlaces("[[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]"),
+          "[[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]");
+comprueba("color normal seguido de enlace",
+          ::BattleBrothersEs.sinColorEnEnlaces("[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]"),
+          "[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]");
+
 // Las líneas de dentro de una línea, a cualquier profundidad.
 local listas = ::Rosetta.translateTooltip([{id = 1, text = "Effects", children = [{id = 2, icon = "a.png"}, {id = 3, text = "Actives", children = [{id = 4, text = "Effects"}]}]}, {id = 5}]);
 comprueba("tooltip: children", listas[0].text + " " + listas[0].children[1].text + " " + listas[0].children[1].children[0].text + " " + listas[1].id, "Efectos Activas Efectos 5");

@@ -27,6 +27,7 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 
 - **El aviso al vender una pieza única** admite nombres de dos líneas: la segunda caía encima de la descripción.
 - **Las pestañas de Ajustes de mods** con nombre largo bajan de letra en cualquier mod, y no solo con Legends.
+- **La guía de habilidades de Fantasy Brothers** (F8) usa la letra del juego: la suya no trae tildes ni eñes.
 
 ### Términos del juego base
 

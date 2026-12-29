@@ -70,20 +70,20 @@ Con el principal, el añadido para Legends y la guía de habilidades (skillbookl
 
 ## 4. Fantasy Brothers 7.2b sin Legends
 
-Aquí 20 reglas del corpus no funcionaban y ahora sí.
+Aquí 20 reglas del corpus no funcionaban y ahora sí. La misma parte sin Legends se vio el 29/12 junto con Reforged (sección 7).
 
 - [ ] Tooltips con cifras de color a mitad de frase (daño, bloqueo, duración).
 - [ ] La guía de habilidades, igual que con Legends.
 
 ## 5. Reforged 0.10.0 y sus dependencias
 
-Dos partidas el 29/12, con Stronghold. Lo que salió en la segunda está arreglado y sin ver aún en el juego:
+Tres partidas el 29/12, con Stronghold y la última con Fantasy Brothers. Lo que salió en la segunda, visto en la tercera:
 
-- [ ] Al pie de cada ventaja: «Grupo de ventajas Entrenado», y no «Entrenado perk group». El de espadas es «Espada» y el de armas de asta, «Arma de asta».
-- [ ] Vender una pieza única de nombre largo («Capa Nocturna de Oswall el Extraño»): el nombre en dos líneas y la descripción debajo, sin pisarse. Con un nombre corto, todo donde estaba.
-- [ ] Ajustes de mods, Reforged: las pestañas «Descripciones» y «Depuración», enteras, y en la segunda «Registro de habilidades» y «Registro de la IA».
-- [ ] En combate, al previsualizar un movimiento junto a un enemigo: la lista «Será atacado al moverse por:» con «… de probabilidad de acertar con …».
-- [ ] El coste de una habilidad al pasar el ratón: «Cuesta 3 PA para usar y consume 15 Fatiga».
+- [x] Al pie de cada ventaja: «Grupo de ventajas Entrenado», y no «Entrenado perk group». El de espadas es «Espada» y el de armas de asta, «Arma de asta».
+- [x] Vender una pieza única de nombre largo («Capa Nocturna de Oswall el Extraño»): el nombre en dos líneas y la descripción debajo, sin pisarse. Con un nombre corto, todo donde estaba.
+- [x] Ajustes de mods, Reforged: las pestañas «Descripciones» y «Depuración», enteras, y en la segunda «Registro de habilidades» y «Registro de la IA».
+- [x] En combate, al previsualizar un movimiento junto a un enemigo: la lista «Será atacado al moverse por:» con «… de probabilidad de acertar con …».
+- [x] El coste de una habilidad al pasar el ratón: «Cuesta 3 PA para usar y consume 15 Fatiga».
 
 De la segunda partida:
 
@@ -116,8 +116,18 @@ De la primera:
 
 ## 7. Reforged + Fantasy Brothers 7.2b
 
-Con el añadido para Reforged, que es de la 7.1: no hay prueba de que vaya con la 0.10.0. Si falla al arrancar, repetirlo sin el pack.
+Con el añadido para Reforged, que es de la 7.1: arranca y se juega con la 0.10.0 (29/12). Lo que salió está arreglado y sin ver aún en el juego:
 
+- [ ] La guía de habilidades (F8): nombres y descripciones en castellano, también en «Habilidades aprendidas», y las tildes con la misma letra que el resto. Buscar «ácido» encuentra la granada.
+- [ ] El Portal del mapa: su nombre, su descripción y la lista «Viajar a …» con Ciudad Fantasía al final.
+- [ ] El shuriken («Daga/Arma arrojadiza, Una mano») y el rifle Hextech («Arma arrojadiza/Ballesta/Arco, Dos manos») y su efecto de dominio.
+- [ ] Leer un libro de habilidades al azar: «Ganas Pergamino de habilidad: 125. Reparación arcana», sin corchetes ni «Obj+(table …)».
+- [ ] «Tiene un alcance de 7 casillas» en una habilidad de alcance.
+- [ ] En combate, elegir una habilidad o un movimiento y pasar el ratón por otra: «… tras usar …», «… tras moverse».
+
+Visto el 29/12:
+
+- [x] El origen de fantasía, Ciudad Fantasía, su mercado y sus reclutas.
 - [ ] Ficha de un personaje con un libro de habilidades: la ventaja en el árbol de Reforged y su tooltip.
 
 ## 8. Stronghold sin Legends

@@ -629,7 +629,7 @@ def test_ui_addon_lleva_solo_ui_y_ningun_directorio(tmp_path):
         infos = z.infolist()
     assert [i.filename for i in infos] == arcos
     assert all(i.filename.startswith("ui/") for i in infos)
-    assert all(i.filename.endswith(".js") for i in infos)
+    assert all(i.filename.endswith((".js", ".css")) for i in infos)
     assert not any(i.is_dir() for i in infos)
 
 
@@ -2850,6 +2850,21 @@ def test_el_preload_carga_fantasybro_tras_el_mod():
     guia = b.index('::Hooks.hasMod("mod_fantasy_skill_guide")')
     assert b.index('::include("mod_battle_brothers_es/fantasybro_guia")') > guia > corpus
     assert b.index("fantasybro_guia_es.js") > guia
+
+
+def test_lo_que_registra_el_preload_va_en_el_zip():
+    """Un .js o .css registrado que no se empaqueta no da error en el juego: solo
+    deja de hacer efecto."""
+    import re
+
+    from build_dist import SRC
+    from build_ui_addon import ficheros
+
+    registrados = set()
+    for f in (SRC / "scripts" / "!mods_preload").glob("*.nut"):
+        registrados |= set(re.findall(r'register(?:LateJS|JS|CSS)\("(ui/[^"]+)"\)', f.read_text(encoding="utf-8")))
+    assert len(registrados) >= 8
+    assert not registrados - {arco for _, arco in ficheros()}
 
 
 def _guia_de_habilidades():

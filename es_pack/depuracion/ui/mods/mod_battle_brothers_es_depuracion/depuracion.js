@@ -12,13 +12,15 @@ BattleBrothersEsDepuracion.prototype.constructor = BattleBrothersEsDepuracion;
 
 // Palabras que no existen en castellano (ni «a», «has», «no» ni «me», que sí).
 // Las de juego están porque «Entrenado perk group» no lleva ninguna de las otras.
-BattleBrothersEsDepuracion.INGLES = /\b(the|of|and|your|you|with|for|is|are|will|this|that|from|by|to|an|be|can|not|it|its|at|or|more|each|their|they|when|which|was|were|been|into|than|only|perks?|group|damage|chance|hit|skills?|turns?|tiles?|armor|attacks?|against|costs?|builds?|used?|less|level)\b/gi;
+BattleBrothersEsDepuracion.INGLES = /\b(the|of|and|your|you|with|for|is|are|will|this|that|from|by|to|an|be|can|not|it|its|at|or|more|each|their|they|when|which|was|were|been|into|than|only|perks?|group|damage|chance|hit|skills?|turns?|tiles?|armor|attacks?|against|costs?|builds?|used?|less|level|move|gains?|spend|mastery|effect|range)\b/gi;
 
 BattleBrothersEsDepuracion.pareceIngles = function (_t)
 {
-	if (_t.length < 4 || /[áéíóúñ¿¡]/i.test(_t)) return false;
+	if (_t.length < 4) return false;
 	var m = _t.match(BattleBrothersEsDepuracion.INGLES);
 	if (m === null) return false;
+	// Con tildes, solo si hay dos: «Move to Ciudad Fantasía» sí, «Cielo y Tierra the X» no.
+	if (/[áéíóúñ¿¡]/i.test(_t)) return m.length >= 2;
 	return m.length >= 2 || (m.length === 1 && _t.split(/\s+/).length >= 3);
 };
 

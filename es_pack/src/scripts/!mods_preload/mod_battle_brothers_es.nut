@@ -231,6 +231,7 @@ mod.queue(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", functio
     ::include("mod_battle_brothers_es/fantasybro");
     if (!::Hooks.hasMod("mod_fantasy_skill_guide")) return;
     ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/fantasybro_guia_es.js");
+    ::Hooks.registerCSS("ui/mods/mod_battle_brothers_es/fantasybro_guia_es.css");
     ::include("mod_battle_brothers_es/fantasybro_guia");
 });
 

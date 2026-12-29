@@ -208,29 +208,32 @@ mod.queue(">mod_rosetta", function () {
     // plantilla cruda, que es exactamente lo que hacía nuestra copia
     // retirada. port_oriental_building hereda el método sin redefinirlo:
     // hook.
-    mod.hook("scripts/entity/world/settlements/buildings/port_building", function (q) {
-        q.getUITravelRoster = @(__original) function () {
-            local ret = __original();
-            if (ret == null) return ret;
-            if ("Title" in ret) ret.Title = _(ret.Title);
-            if ("SubTitle" in ret) ret.SubTitle = _(ret.SubTitle);
-            if ("Roster" in ret) {
-                foreach (r in ret.Roster) {
-                    if ("ListName" in r) r.ListName = _(r.ListName);
-                    // BackgroundText = descripción del destino + "<br><br>" +
-                    // la descripción del barco, que ya llega en español por
-                    // el wrapper de buildTextFromTemplate del runtime; falta
-                    // la primera mitad, que aquí se usa cruda sin pasar por
-                    // el tooltip del mapa.
-                    if ("BackgroundText" in r) {
-                        local sep = r.BackgroundText.find("<br><br>");
-                        if (sep != null) {
-                            r.BackgroundText = _(r.BackgroundText.slice(0, sep)) + r.BackgroundText.slice(sep);
-                        }
-                    }
+    // El portal de Fantasy Brothers copia el método sin heredar de este edificio:
+    // fantasybro.nut le pone la misma función (::BattleBrothersEs.destinos).
+    local destinos = function (ret) {
+        if (ret == null) return ret;
+        if ("Title" in ret) ret.Title = _(ret.Title);
+        if ("SubTitle" in ret) ret.SubTitle = _(ret.SubTitle);
+        if ("Roster" in ret) {
+            foreach (r in ret.Roster) {
+                if ("ListName" in r) r.ListName = _(r.ListName);
+                // BackgroundText = descripción del destino + "<br><br>" +
+                // la descripción del barco, que ya llega en español por
+                // el wrapper de buildTextFromTemplate del runtime; falta
+                // la primera mitad, que aquí se usa cruda sin pasar por
+                // el tooltip del mapa.
+                if ("BackgroundText" in r) {
+                    local sep = r.BackgroundText.find("<br><br>");
+                    r.BackgroundText = sep == null ? _(r.BackgroundText)
+                        : _(r.BackgroundText.slice(0, sep)) + r.BackgroundText.slice(sep);
                 }
             }
-            return ret;
+        }
+        return ret;
+    };
+    mod.hook("scripts/entity/world/settlements/buildings/port_building", function (q) {
+        q.getUITravelRoster = @(__original) function () {
+            return destinos(__original());
         }
     })
 
@@ -778,6 +781,7 @@ mod.queue(">mod_rosetta", function () {
     }
     if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     ::BattleBrothersEs.traduceTitulo <- traduceTitulo;
+    ::BattleBrothersEs.destinos <- destinos;
     mod.hook("scripts/entity/tactical/tactical_entity_manager", function (q) {
         q.setupEntity = @(__original) function (_e, _t) {
             __original(_e, _t);
@@ -1361,6 +1365,7 @@ mod.queue(">mod_rosetta", function () {
         Firearm = "Arma de fuego", Flail = "Mayal", Hammer = "Martillo", Mace = "Maza",
         ["Musical Instrument"] = "Instrumento musical", Polearm = "Arma de asta", Sling = "Honda",
         Spear = "Lanza", Staff = "Bastón", Sword = "Espada", ["Throwing Weapon"] = "Arma arrojadiza",
+        Throwing = "Arma arrojadiza",  // así lo escribe Fantasy Brothers
         Whip = "Látigo",
         ["Mystic Staff"] = "Bastón místico"  // lo añade Legends (config/weapon_types.nut)
     };

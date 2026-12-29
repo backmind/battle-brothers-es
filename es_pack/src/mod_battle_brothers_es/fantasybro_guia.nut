@@ -37,9 +37,23 @@ local function sobra( _text ) {
         || t.find("Cooldown left") != null || t.find("cooldown left") != null;
 }
 
+// Una línea del tooltip puede traer varias («Cooldown : 8 turn \nCooldown left: ...»):
+// se quitan las mismas que quitaría el mod mirando el original.
+local function limpia( _en, _es ) {
+    local en = split(_en, "\n"), es = split(_es, "\n");
+    if (en.len() != es.len()) return _es;
+    local ret = "";
+    foreach (i, linea in es)
+        if (!sobra(en[i])) ret += (ret == "" ? "" : "\n") + linea;
+    return ret;
+}
+
 local function enCastellano( _skill ) {
+    // Sin `in`: en el juego los dos campos son de la clase base y daría falso.
     foreach (k in ["Name", "Description"])
-        if (k in _skill.m && typeof _skill.m[k] == "string") _skill.m[k] = ::Rosetta._(_skill.m[k]);
+        try {
+            if (typeof _skill.m[k] == "string") _skill.m[k] = ::Rosetta._(_skill.m[k]);
+        } catch (e) {}
     local getTooltip = _skill.getTooltip;
     _skill.getTooltip = function () {
         local ret = getTooltip.call(this);
@@ -48,7 +62,7 @@ local function enCastellano( _skill ) {
         foreach (e in ret) {
             if (typeof e == "table" && "text" in e && typeof e.text == "string") {
                 if (sobra(e.text)) continue;
-                e.text = ::Rosetta._(e.text);
+                e.text = limpia(e.text, ::Rosetta._(e.text));
             }
             lineas.push(e);
         }

@@ -57,10 +57,36 @@ local nombresPorClase = function () {
     return ret + _str.slice(i);
 };
 
+// Un enlace con color dentro del texto visible («[[color=#e61c1c]Skill Scroll:[/color]\n125. X|Obj+y]»)
+// no lo reconoce parseString, que no admite corchetes ahí, y sale en crudo con
+// la clave a la vista. Le pasa a Reforged con los pergaminos de Fantasy
+// Brothers al contar el botín de un evento, también en inglés. Se traduce ese
+// texto entero, que es como casa con su par, y se le quitan color y saltos.
+::BattleBrothersEs.sinColorEnEnlaces <- function (_str) {
+    for (local a = _str.find("[["); a != null; a = _str.find("[[", a + 1)) {
+        local c = _str.find("|", a), color = _str.find("[/color]", a);
+        if (c == null || color == null || color > c) continue;
+        local dentro = _str.slice(a + 1, c), abiertos = 0;
+        foreach (x in dentro) abiertos += x == '[' ? 1 : x == ']' ? -1 : 0;
+        if (abiertos != 0) continue;  // la barra es de otro enlace posterior
+        local es = ::Rosetta.translate(dentro), limpio = "", i = 0;
+        for (local t = es.find("["); t != null; t = es.find("[", i)) {
+            local u = es.find("]", t);
+            if (u == null) break;
+            limpio += es.slice(i, t);
+            i = u + 1;
+        }
+        limpio = ::std.Str.replace(limpio + es.slice(i), "\n", " ");
+        _str = _str.slice(0, a + 1) + limpio + _str.slice(c);
+    }
+    return _str;
+};
+
 if ("parseString" in clase) {
     local parseString = clase.parseString;
     clase.parseString <- function (_string, _prefix = "") {
-        return parseString.call(this, ::BattleBrothersEs.nombresDeEnlaces(::Rosetta.translate(_string)), _prefix);
+        local es = ::Rosetta.translate(::BattleBrothersEs.sinColorEnEnlaces(_string));
+        return parseString.call(this, ::BattleBrothersEs.nombresDeEnlaces(es), _prefix);
     };
 }
 

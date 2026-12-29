@@ -65421,6 +65421,20 @@ local pairs = [
         en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag>[/b][/i]"
         es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2>[/b][/i]"
     }
+    {
+        // Al previsualizar un movimiento o una habilidad, MSU añade tras qué
+        // saldría a ese coste. El nombre ya llega en castellano.
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag> after using <skill:str>[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2> tras usar <skill>[/b][/i]"
+    }
+    {
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag> after moving[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2> tras moverse[/b][/i]"
+    }
     // en = "<user.getName()> uses skill <this.getName()>"
     {
         en = "Surrounded"
