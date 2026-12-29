@@ -38,10 +38,11 @@ Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no t
 
 - [x] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
 - [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
-- [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Y el nombre, como nombre propio («Creciente Letal», «La Limosna», «Parapeto del Barón Ladrón»), también en las piezas que ya se tenían. Las dan los botones «Preparar la compañía» y «Dar piezas con nombre», veinte al azar.
-- [ ] La ficha de una profesión, en la hoja del personaje (sobre su icono), y la ambición de la barra del mapa cuando lleva contador («(0/4)»): el 28/12 salían en inglés o a medias.
+- [x] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Y el nombre, como nombre propio («Creciente Letal», «La Limosna», «Parapeto del Barón Ladrón»), también en las piezas que ya se tenían. Las dan los botones «Preparar la compañía» y «Dar piezas con nombre», veinte al azar.
+- [x] La ficha de una profesión, en la hoja del personaje (sobre su icono), y la ambición de la barra del mapa cuando lleva contador («(0/4)»): el 28/12 salían en inglés o a medias.
 - [x] En el mapa, con el ratón encima de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
-- [ ] En el mapa, la ficha de una situación de un pueblo («Reclutas más probables: …»), con los oficios en castellano, y la de un pueblo hostil («Relaciones: Amenazante»): el 28/12 salían en inglés.
+- [x] En el mapa, la ficha de una situación de un pueblo («Reclutas más probables: …»), con los oficios en castellano, y la de un pueblo hostil («Relaciones: Amenazante»): el 28/12 salían en inglés.
+- [ ] Con el pack del 29/12 por la tarde o posterior, lo que ahora traducen las reglas generales de `piezas.nut` y no se ha visto aún en el juego: la ficha de un grupo de enemigos en el mapa (la cantidad concuerda, «Unos pocos gatos»), la de la probabilidad de acertar en combate, el lema y los rasgos de una casa noble y la ambición con contador.
 - [ ] Descansar en el campamento y mirar el resumen de la mañana.
 - [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
 - [x] Con los botones «Preparar la compañía» y «Abaratar Stronghold» ya pulsados: en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía. Con el renombre a cero o negativo (el nómada empieza en -50) no deja fundar.
