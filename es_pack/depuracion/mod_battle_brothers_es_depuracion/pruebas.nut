@@ -8,7 +8,7 @@
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
-local pagina = ::MSU.Class.Mod(ID, "1.4.0", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
+local pagina = ::MSU.Class.Mod(ID, "1.4.1", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
 
 local avisa = @(_t) ::logInfo("[es-pruebas] " + _t);
 local boton = function (_id, _nombre, _texto, _hace) {
@@ -103,8 +103,8 @@ textosDe = function (_ficha) {
 // tienen por ficha una cadena, y algunos ninguna.
 local _ = ::Rosetta._;
 local compuesto = @(_t, _con = []) "Legends" in getroottable() && "tooltip" in ::Legends ? ::Legends.tooltip(_t, _con) : _t;
-local ficha = function (_que, _conNombre = false) {
-    local ret = _conNombre ? [_(_que.getName())] : [], filas = _que.getTooltip();
+local ficha = function (_que, _conNombre = false, _filas = null) {
+    local ret = _conNombre ? [_(_que.getName())] : [], filas = _filas != null ? _filas : _que.getTooltip();
     if (typeof filas == "string") ret.push(_(filas));
     if (typeof filas != "array") return ret;
     foreach (fila in filas) if (typeof fila == "table" && "text" in fila && typeof fila.text == "string")
@@ -153,7 +153,8 @@ local GRUPOS = [
     })],
     ["ventaja", function (_prueba) {
         // Sin preguntar a la interfaz, que solo sabe de las que tiene el personaje.
-        foreach (p in ::Const.Perks.PerkDefObjects) if (p != null) {
+        // PerkDefObjects es de Legends; en los demás casos están en LookupMap.
+        foreach (p in "PerkDefObjects" in ::Const.Perks ? ::Const.Perks.PerkDefObjects : ::Const.Perks.LookupMap) if (p != null) {
             local v = p;
             _prueba(v.ID, function () {
                 local es = ::Rosetta.translatePerk(clone v);
@@ -211,12 +212,31 @@ local GRUPOS = [
     ["ambición", function (_prueba) {
         foreach (a in ::World.Ambitions.m.Ambitions) {
             local x = a;
-            _prueba(x.getID(), @() [_(x.getButtonText()), "ambicion" in ::BattleBrothersEs ? ::BattleBrothersEs.ambicion(x.getUIText()) : _(x.getUIText()),
-                                    _(x.getTooltipText()), _(x.getSuccessText())]);
+            _prueba(x.getID(), @() [_(x.getButtonText()), _(x.getUIText()), _(x.getTooltipText()), _(x.getSuccessText())]);
         }
     }],
     ["origen", function (_prueba) {
         foreach (o in ::Const.ScenarioManager.getScenariosForUI()) { local x = o; _prueba(x.ID, @() [_(x.Name), _(x.Description)]); }
+    }],
+    // Las descripciones emergentes que los mods registran en MSU: los conceptos de
+    // Reforged y las simples. Las demás piden un personaje o un objeto concreto.
+    ["concepto", function (_prueba) {
+        local recorre = null;
+        recorre = function (_tabla, _ruta) {
+            foreach (k, v in _tabla) {
+                local x = v, ruta = _ruta + "." + k;
+                if (typeof x == "table") recorre(x, ruta);
+                else if (typeof x == "instance" && (x instanceof ::MSU.Class.BasicTooltip || ruta.find(".Concept.") != null))
+                    _prueba(ruta, @() ficha(null, false, x.getUIData({ExtraData = null})));
+            }
+        };
+        foreach (id, tabla in ::MSU.System.Tooltips.Mods) recorre(tabla, id);
+    }],
+    ["ajuste", function (_prueba) {
+        foreach (a in ::MSU.System.ModSettings.getAllElementsAsArray()) {
+            local x = a;
+            _prueba(x.getID(), @() [x.getName() != x.getID() ? _(x.getName()) : "", _(x.getDescription())]);
+        }
     }],
     ["cadenas", function (_prueba) {
         foreach (k, v in ::Const.Strings) { local x = v; _prueba(k, @() sinTraducir(x, [])); }
@@ -240,6 +260,10 @@ local GRUPOS = [
     ["contrato", porFichero("scripts/contracts/contracts/", pantallas), true],
     ["encuentro", porFichero("scripts/encounters/", pantallas), true]
 ];
+if (::Hooks.hasMod("mod_dynamic_perks"))
+    GRUPOS.insert(2, ["grupo de ventajas", function (_prueba) {
+        foreach (g in ::DynamicPerks.PerkGroups.getAll()) { local x = g; _prueba(x.getID(), @() ficha(x)); }
+    }]);
 
 // Un grupo con el tercer valor puesto escribe solo lo que falla: que salga vacío
 // es lo bueno. En los demás, un grupo todo vacío es que no se ha mirado nada.

@@ -16,13 +16,22 @@ local comprueba = function (_que, _bien) {
 ::logInfo <- ::logWarning <- @(_t) log.push(_t);
 ::logError <- function (_t) { log.push(_t); fallos++; print("  FALLO  " + _t + "\n"); };
 ::updateAchievement <- function (...) { throw "logro"; };
-::MSU <- {Class = {Mod = @(...) {ModSettings = {addPage = @(...) {
+class Simple { titulo = null; constructor(_t) { this.titulo = _t; } function getUIData(_d) { return [{text = this.titulo}]; } }
+class Propia { titulo = null; constructor(_t) { this.titulo = _t; } function getUIData(_d) { return [{text = this.titulo}]; } }
+local ajuste = @(_id, _nombre) {getID = @() _id, getName = @() _nombre, getDescription = @() "para " + _id};
+::MSU <- {
+    System = {
+        Tooltips = {Mods = {mod_x = {Concept = {Turno = Propia("Turno"), Dentro = {Otro = Simple("Otro")}}, Skill = Propia("no se pide"), Suelta = Simple("Suelta")}}},
+        ModSettings = {getAllElementsAsArray = @() [ajuste("Uno", "Primero"), ajuste("raya", "raya")]}
+    },
+    Class = {BasicTooltip = Simple, Mod = @(...) {ModSettings = {addPage = @(...) {
     addButtonSetting = @(_id, ...) {addCallback = function (_f) { botones[_id] <- _f; }}
 }}}}};
 ::Hooks <- {hasMod = @(_id) true};
 ::Rosetta <- {translateTooltip = @(_t) _t, _ = @(_t) _t == "Known" ? "Conocido" : _t, translatePerk = @(_p) _p};
 ::BattleBrothersEs <- {};
 ::Legends <- {tooltip = @(_t, _con) _t};
+::DynamicPerks <- {PerkGroups = {getAll = @() {pg_a = {getID = @() "pg_a", getName = @() "Grupo", getTooltip = @() [{text = "ficha"}]}}}};
 ::Math <- {rand = @(_a, _b) _a};
 ::Stronghold <- {GeneralSettings = {PriceMult = 1000}, Misc = {RenownCost = 500}};
 
@@ -109,11 +118,21 @@ foreach (l in log) {
     }
     comprueba("salto de línea en el log", l.find("\n") == null);
 }
-comprueba("grupos recorridos: " + grupos, grupos == 17);
+comprueba("grupos recorridos: " + grupos, grupos == 20);
 local dice = @(_linea) log.find(_linea) != null;
 comprueba("una pieza famosa sortea cuatro nombres", dice("[es-bateria] objeto | scripts/items/named_0 | " + "scripts/items/named_0 | scripts/items/named_0 | scripts/items/named_0 | scripts/items/named_0 | scripts/items/named_0 | línea\\nde scripts/items/named_0 | hija"));
 comprueba("de un evento, solo lo que no tiene traducción", dice("[es-bateria] evento | 7 | Pending &amp; &lt;b> | Option"));
 comprueba("de las cadenas del juego, igual", dice("[es-bateria] cadenas | Dos | Loose") && dice("[es-bateria] cadenas: 1 con texto, 1 sin nada pendiente, 0 con fallo"));
 comprueba("un rótulo sin ficha cuenta como vacío", dice("[es-bateria] interfaz: " + (::BattleBrothersEsInterfaz.len() - 1) + " con texto, 1 vacíos, 0 con fallo"));
 comprueba("los trasfondos escriben su historia", historias == 1);
+comprueba("conceptos, propios y simples", dice("[es-bateria] concepto | mod_x.Concept.Turno | Turno") && dice("[es-bateria] concepto | mod_x.Concept.Dentro.Otro | Otro")
+    && dice("[es-bateria] concepto | mod_x.Suelta | Suelta") && !dice("[es-bateria] concepto | mod_x.Skill | no se pide"));
+comprueba("los ajustes, sin repetir el id de una raya", dice("[es-bateria] ajuste | Uno | Primero | para Uno") && dice("[es-bateria] ajuste | raya | para raya"));
+comprueba("las ventajas de Legends", dice("[es-bateria] ventaja | perk.x | Ventaja | texto"));
+// PerkDefObjects es de Legends: sin él, las ventajas están en LookupMap.
+delete ::Const.Perks.PerkDefObjects;
+::Const.Perks.LookupMap <- {["perk.y"] = {ID = "perk.y", Name = "Otra", Tooltip = "texto"}};
+log.clear();
+botones.Bateria();
+comprueba("las ventajas sin Legends", dice("[es-bateria] ventaja | perk.y | Otra | texto"));
 print("FALLOS: " + fallos + "\n");
