@@ -1545,6 +1545,16 @@ local pairs = [
     // con cualquier posesivo inglés que llegue sin par.
     {
         mode = "pattern"
+        en = "<company:str>'s Hamlet"
+        es = "Aldea de <company>"
+    }
+    {
+        mode = "pattern"
+        en = "<company:str>' Hamlet"
+        es = "Aldea de <company>"
+    }
+    {
+        mode = "pattern"
         en = "<company:str>'s Outpost"
         es = "Puesto avanzado de <company>"
     }

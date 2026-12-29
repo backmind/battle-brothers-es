@@ -100,5 +100,11 @@ local pairs = [
     // ("un Rapido", "un Fuerte") va en base_es.nut, como la de Viejo.
     {id = "scripts/skills/traits/quick_trait.Name", es = "Rápido"}
     {id = "scripts/skills/traits/strong_trait.Name", es = "Fuerte"}
+    // Habilidades de Legends y de Sellswords que repiten el nombre de una del
+    // juego base que ya va por id ("Drag", "Sleep", "Charge") desde un script
+    // propio. Las sacó la batería de textos el 29/12.
+    {id = "scripts/skills/actives/legend_alp_serpent_hook_skill.Name", es = "Arrastrar"}
+    {id = "scripts/skills/actives/legend_super_sleep_skill.Name", es = "Adormecer"}
+    {id = "scripts/skills/actives/ssu_charge.Name", es = "Cargar"}
 ]
 ::Rosetta.add(rosetta, pairs);

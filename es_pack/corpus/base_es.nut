@@ -9753,6 +9753,42 @@ local pairs = [
         es = "veinte"
     }
     {
+        en = "twenty-one"
+        es = "veintiún"
+    }
+    {
+        en = "twenty-two"
+        es = "veintidós"
+    }
+    {
+        en = "twenty-three"
+        es = "veintitrés"
+    }
+    {
+        en = "twenty-four"
+        es = "veinticuatro"
+    }
+    {
+        en = "twenty-five"
+        es = "veinticinco"
+    }
+    {
+        en = "twenty-six"
+        es = "veintiséis"
+    }
+    {
+        en = "twenty-seven"
+        es = "veintisiete"
+    }
+    {
+        en = "twenty-eight"
+        es = "veintiocho"
+    }
+    {
+        en = "twenty-nine"
+        es = "veintinueve"
+    }
+    {
         en = "thirty"
         es = "treinta"
     }

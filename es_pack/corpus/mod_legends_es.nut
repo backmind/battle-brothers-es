@@ -47608,7 +47608,6 @@ local pairs = [
         en = "[img]gfx/ui/events/%illustration%.png[/img]{You figure it's best to man the defenses. It might let an opportunity slip, but it is in part the safest of all available options.%SPEECH_ON%Shoulda went out. We missed something there on that one, captain.%SPEECH_OFF%Looking over you find %randombrother% shrugging. You tell %them_randombrother% to mind %their_randombrother% tongue, or %they_randombrother%'ll be missing something %themselves_randombrother%.}"
         es = "[img]gfx/ui/events/%illustration%.png[/img]{Decides que lo mejor es guarnecer las defensas. Quizá se escape alguna oportunidad, pero en parte es la más segura de todas las opciones disponibles.%SPEECH_ON%Deberíamos haber salido. Ahí se nos escapó algo, capitán.%SPEECH_OFF%Al volverte, ves a %randombrother% encogiéndose de hombros. Le dices que se muerda la lengua o será %el_randombrother% quien pierda algo.}"
     }
-    // en = "Success"
     // context: defend_holy_site_southern_contract.o.createScreens.::Legends.Screens.hook()._screen.Text
     {
         // corrige base: «templo» por «priorato» ("priory", como en el resto del corpus)
@@ -62458,7 +62457,24 @@ local pairs = [
         // return "Background: Cultist " + this.m.Name;
         mode = "pattern"
         en = "Background: Cultist <name:str>"
-        es = "Trasfondo: <name> cultista"
+        es = "Trasfondo: <name:t> cultista"
+    }
+    // context: character_background.o.getName
+    // Si el nombre ya viene en castellano, <name:t> no lo cambia y la regla de arriba falla entera.
+    {
+        mode = "pattern"
+        en = "Background: Cultist <oficio:str>"
+        es = "Trasfondo: <oficio> cultista"
+    }
+    // context: character_background.o.getName
+    {
+        en = "Background: Cultist Cultist"
+        es = "Trasfondo: Cultista"
+    }
+    // context: character_background.o.getName
+    {
+        en = "Background: Cultist Converted Cultist"
+        es = "Trasfondo: Cultista por conversión"
     }
     // en = "Background: <name:str>"
     // en base_es
@@ -73532,6 +73548,16 @@ local pairs = [
         es = "Fuerte de los Asaltantes"
     }
     // FILE: scripts\contracts\contracts\legend_camp_legion_defend_cemetery_contract.nut
+    // context: legend_camp_legion_defend_cemetery_contract.createScreens.m.Screens.push().Title
+    {
+        en = "Success"
+        es = "Éxito"
+    }
+    // context: legend_camp_legion_defend_cemetery_contract.createScreens.m.Screens.push().Title
+    {
+        en = "FailedDestroyed"
+        es = "Fracaso"
+    }
     // context: legend_camp_legion_defend_cemetery_contract.::inherit().create.m.Name
     {
         en = "Defend burial site"
@@ -75784,7 +75810,6 @@ local pairs = [
     // context: legend_preemptive_beasts_contract.createStates.m.States.push().update.Contract.setScreen()
     // en = "Poachers1"
     // identificador de pantalla
-    // en = "Humans"
     // context: legend_preemptive_beasts_contract.createScreens.m.Screens.push().Text
     {
         en = "[img]gfx/ui/events/event_43.png[/img]{%employer% greets you with a worried expression on %their_employer% face.%SPEECH_ON%I'm glad you're here, sellsword. We've been receiving reports of dangerous beasts appearing around the outskirts of our town. A hunter followed their tracks back to their den.%SPEECH_OFF%You look around you, noticing the townsfolk going about their business completely oblivious to the precarious situation their lives are in.%SPEECH_ON%Thankfully, nothing terrible has happened... yet. With your help, we can make sure that it stays that way.%SPEECH_OFF% | %SPEECH_ON%Oi, sellsword! Come, quickly!%SPEECH_OFF%%employer% beckons to you, %their_employer% voice in hushed and hurried tones. You note the urgency in %their_employer% tone as you follow %them_employer% around an isolated corner. %They_employer% looks around agitatedly, as if to ensure you are alone. Preparing for the worst, you reach for your weapon - a move which immediately alarms %them_employer%.%SPEECH_ON%Stop! What are you doing?%SPEECH_OFF%You reply that you'd ask the same of them.%SPEECH_ON%I needed to speak with you in private. Now put that thing away before one of us gets hurt!%SPEECH_OFF%You raise an eyebrow as you rest your hand on the hilt of your weapon, wondering almost out loud just who exactly would be hurt. %employer% barely notices.%SPEECH_ON%Dangerous beasts have been spotted outside of town, and they have made a den nearby. Most folks in this town are blissfully unaware of it so far, and I would like to keep it that way. I want you to raid that den before they cause any trouble.%SPEECH_OFF% | You are greeted by %employer%, who cuts to the chase.%SPEECH_ON%A few days ago, some children claimed they heard strange sounds while they were playing near the edge of town. I had my guards investigate, and they came back saying they found monstrous tracks leading to a den outside town.%SPEECH_OFF%You turn to look at the guards. One of them is lazily leaning into a makeshift polearm in a manner that makes you fear for the safety of their right eye. Another is staring in awe at %randombrother%, dreamily confessing their desire to become a hero like %them_randombrother% someday. You refocus your attention on %employer%.%SPEECH_ON%Frankly, I wouldn't trust even my dog's life to any of my guards. I want you to head out to that den and kill these beasts before they cause any trouble for us, you hear?%SPEECH_OFF%Before %they_employer% could finish %their_employer% sentence, the guard who was resting against their polearm fell asleep standing, tipping over and stabbing the other guard who was fawning over %randombrother% in their left buttock. The %companyname% will never be left wanting for work in this town, it seems.}"
@@ -86176,6 +86201,11 @@ local pairs = [
     {
         en = "The Undead"
         es = "Los no muertos"
+    }
+    // context: legend_tournament_enter_event.create.m.Screens.push().Options.Text
+    {
+        en = "Humans"
+        es = "Humanos"
     }
     // en = "L"
     // context: legend_tournament_enter_event.create.m.Screens.push().Options.getResult
@@ -102864,14 +102894,14 @@ local pairs = [
         // local logString = this.Const.UI.getColorizedEntityName(_user) + " tries to stupefy " + this.Const.UI.getColorizedEntityName(targetEntity) + " (Chance: " + chance + ", Rolled: " + roll + ")\n";
         mode = "pattern"
         en = "<user:str> tries to stupefy <target:str> (Chance: <chance:int>, Rolled: <roll:int>)\n"
-        es = "<user> intenta atontar a <target> (Probabilidad: <chance>, Tirada: <roll>)\n"
+        es = "<user> intenta pasmar a <target> (Probabilidad: <chance>, Tirada: <roll>)\n"
     }
     // context: legend_cacophony_skill.onUse.::Tactical.EventLog.log()
     {
         // this.Tactical.EventLog.log(logString + this.Const.UI.getColorizedEntityName(_user) + " stupefied " + this.Const.UI.getColorizedEntityName(targetEntity));
         mode = "pattern"
         en = "<log:str> stupefied <target:str_tag>"
-        es = "<log> atonta a <target>"
+        es = "<log> pasma a <target>"
     }
     // context: legend_cacophony_skill.onUse.::Tactical.EventLog.log()
     {
@@ -102885,7 +102915,7 @@ local pairs = [
         // this.Tactical.EventLog.log(logString + this.Const.UI.getColorizedEntityName(_user) + " failed to stupefy " + this.Const.UI.getColorizedEntityName(targetEntity));
         mode = "pattern"
         en = "<log:str> failed to stupefy <target:str>"
-        es = "<log> no logra atontar a <target>"
+        es = "<log> no logra pasmar a <target>"
     }
     // FILE: scripts\skills\actives\legend_cat_bite_skill.nut
     // en = "Mangled"
@@ -104949,7 +104979,7 @@ local pairs = [
         // this.Tactical.EventLog.log(logString + this.Const.UI.getColorizedEntityName(_user) + " stupefied " + this.Const.UI.getColorizedEntityName(targetEntity) + ".");
         mode = "pattern"
         en = "<user:str> stupefied <target:str_tag>."
-        es = "<user> embotó los sentidos de <target>."
+        es = "<user> pasma a <target>."
     }
     // FILE: scripts\skills\actives\legend_summon_familiar_skill.nut
     // context: legend_summon_familiar_skill.m.EntityName
@@ -108844,14 +108874,14 @@ local pairs = [
     {
         // text = "[color=%positive%]+" + this.getBonus() + "[/color] Ranged Damage"
         mode = "pattern"
-        en = "[color=%positive%]+<bonus:int>[/color] Ranged Damage"
+        en = "[color=%positive%]+<bonus:val>[/color] Ranged Damage"
         es = "[color=%positive%]+<bonus>[/color] Daño a distancia"
     }
     // context: legend_prepare_bullet_effect.getTooltip.ret.text
     {
         // text = "[color=%positive%]" + this.getBonus() + "%[/color] Armor Penetration"
         mode = "pattern"
-        en = "[color=%positive%]<bonus:int>%[/color] Armor Penetration"
+        en = "[color=%positive%]<bonus:str>%[/color] Armor Penetration"
         es = "[color=%positive%]<bonus>%[/color] Penetración de armadura"
     }
     // context: legend_prepare_bullet_effect.getTooltip.ret.text
@@ -117195,7 +117225,23 @@ local pairs = [
     // en = "Named Lifesong"  // oculto (m.IsHidden)
     // FILE: mod_legends\!!config\backgrounds_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
-    // en = "Muladi"  // el script pone su propio m.Name
+    // context: backgrounds_defs.LegendMuladi.Name
+    // El script pone su propio m.Name; este lo enseña la lista de reclutas más probables.
+    {
+        en = "Muladi"
+        es = "Muladí"
+    }
+    // context: perks_defs.LegendDarkflight.Name
+    // Las habilidades del mismo nombre van por id (ids_es.nut); la ventaja no tiene id.
+    {
+        en = "Darkflight"
+        es = "Vuelo oscuro"
+    }
+    // context: perks_defs.LegendWither.Name
+    {
+        en = "Wither"
+        es = "Marchitar"
+    }
     // FILE: mod_legends\!!config\trait_defs.nut
     // Nombres que Legends monta al cargar desde la constante del def (lotes.py nombres).
     // en = "Lone Wolf Relationship"  // oculto (m.IsHidden)

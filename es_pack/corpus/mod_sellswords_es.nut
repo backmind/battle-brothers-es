@@ -11160,7 +11160,11 @@ local pairs = [
         en = "Trapped in a realm between the living and the dead, %name% lingers in eternal torment, its spectral form twisted by the weight of unresolved anguish. Haunting the halls of its former abode, it became a malevolent force, feeding off the fear it instills in the hearts of the living. As its presence grew more malevolent with each passing day, %name%'s legacy became one of perpetual despair, a grim reminder of the dangers of lingering in the realm of the living long after one's time has passed."
         es = "Atrapado en un reino entre los vivos y los muertos, %name% permanece en un tormento eterno, con su forma espectral retorcida por el peso de una angustia sin resolver. Rondando los salones de su antigua morada, se convirtió en una fuerza malévola que se alimenta del miedo que siembra en el corazón de los vivos. A medida que su presencia se volvía más malévola con cada día que pasaba, el legado de %name% se convirtió en uno de desesperación perpetua, un sombrío recordatorio de los peligros de quedarse en el reino de los vivos mucho después de que haya pasado la hora."
     }
-    // en = "Lorekeeper"
+    // context: ::SSU.Strings.ssu_necro_lorekeeper.Name
+    {
+        en = "Lorekeeper"
+        es = "Cronista"
+    }
     // context: ::SSU.Strings.ssu_necro_lorekeeper.BackgroundDescription
     {
         en = "Once a respected librarian in a grand archive of knowledge, the Lorekeeper's existence was forever changed by a dark and ancient curse. In life, they were known for their insatiable thirst for knowledge and their unwavering dedication to preserving the accumulated wisdom of ages past. However, their obsession with forbidden tomes and arcane secrets led them down a path of no return."
