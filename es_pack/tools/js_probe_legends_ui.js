@@ -197,12 +197,6 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 	otro.changeButtonText('Campo de entrenamiento');
 	comprueba('otros botones no se tocan', letra(otro), 1.8);
 
-	const ajustes = $('<div class="msu-settings-screen"/>');
-	const barra = $('<div class="l-tab-button"/>');
-	ajustes.append(barra);
-	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.38, true);
-	comprueba('pestaña de ajustes corta', letra(barra.createTabTextButton('Obituario')), 1.8);
-
 	const ficha = nuevo('CharacterScreenProfessionModule', { mCampPanel: $('<div class="profession-camp-panel"/>') });
 	ficha.updateCampPanel({ CampWorkSpeeds: [
 		{ Name: 'Fabricación de flechas', Speed: 100, Icon: 'a.png' }, { Name: 'Encantamiento', Speed: 90, Icon: 'b.png' }] });

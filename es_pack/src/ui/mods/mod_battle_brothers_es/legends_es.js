@@ -598,12 +598,11 @@
 		'Engage!': '¡Ataquen!',
 		'To Arms!': '¡A las armas!'
 	};
-	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
-	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
-	// Los dos miden unos 17.5rem, pero el marco dibujado en su imagen deja 15.5
-	// por dentro, y no hay sitio para ensancharlos: el texto se queda en 15.
-	// Se baja la letra lo justo, con el ancho del texto calculado por tipos de letra (FreeUniversal, medido con la tipografía del
-	// juego: se desvía menos de un 3 %).
+	// El botón de la tienda en la pantalla del comandante mide unos 17.5rem,
+	// pero el marco dibujado en su imagen deja 15.5 por dentro, y no hay sitio
+	// para ensancharlo: el texto se queda en 15. Se baja la letra lo justo, con
+	// el ancho del texto calculado por tipos de letra, como en anchos_es.js, que
+	// hace lo mismo con las pestañas de Ajustes de mods.
 	var anchoEm = function (_texto)
 	{
 		var total = 0;
@@ -634,7 +633,6 @@
 			try
 			{
 				if (_nombre === 'changeButtonText' && this.parent().hasClass('l-tent-button-175-43')) ajustaLetra(this, args[0]);
-				else if (_nombre === 'createTabTextButton' && this.closest('.msu-settings-screen').length > 0) ajustaLetra(ret, args[0]);
 			}
 			catch (e) {}
 			return ret;

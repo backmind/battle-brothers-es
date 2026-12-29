@@ -1968,9 +1968,10 @@ def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
 
 
 def test_sonda_de_los_anchos_del_juego_base():
-    """Corre js_probe_anchos.js con node: con el módulo real del puerto y
-    anchos_es.js, los destinos van en una sola línea y los largos con la letra
-    menor. Necesita node; sin él, se salta."""
+    """Corre js_probe_anchos.js con node: con los módulos reales del puerto y de
+    la tienda y anchos_es.js, los destinos van en una sola línea, el aviso de
+    venta admite nombres de dos y las pestañas largas bajan de letra. Necesita
+    node; sin él, se salta."""
     import shutil
     import subprocess
 
@@ -1982,7 +1983,7 @@ def test_sonda_de_los_anchos_del_juego_base():
     if node is None:
         pytest.skip("sin node")
     r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_anchos.js"),
-                        str(SRC / "ui/screens/world/modules/world_town_screen/world_town_screen_travel_dialog_module.js"),
+                        *(str(SRC / "ui/screens/world/modules/world_town_screen" / f"world_town_screen_{m}_dialog_module.js") for m in ("travel", "shop")),
                         str(SRC / "ui/mods/mod_battle_brothers_es/anchos_es.js")], capture_output=True)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
     assert "FALLOS: 0" in salida, salida[-6000:]
