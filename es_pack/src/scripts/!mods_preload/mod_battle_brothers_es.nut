@@ -13,9 +13,9 @@ local def = {
     // Contra qué build del juego y de cada mod se verificó. Los tests exigen
     // que coincidan con build_dist.py y con el fuente.toml de cada mod.
     GameVersion = "1.5.2.3"
-    LegendsVersion = "20.0.12"
+    LegendsVersion = "20.0.13"
     StrongholdVersion = "2.18.1"
-    SellswordsVersion = "9.1.5"
+    SellswordsVersion = "9.1.6"
     FantasybroVersion = "7.2b"
     ReforgedVersion = "0.10.0"
 }

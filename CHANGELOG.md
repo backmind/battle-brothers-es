@@ -6,9 +6,9 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 **Cuatro mods más, en castellano.** Stronghold, Sellswords, Fantasy Brothers y Reforged vienen traducidos en el mismo pack, y cada uno se carga solo si está instalado, igual que Legends. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él.
 
-### Legends 20.0.12
+### Legends 20.0.13
 
-- **Al día con la 20.0.12**. La 20.0.11 retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
+- **Al día con la 20.0.13**. La 20.0.11 retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
 - **La ventana previa al combate** sigue en castellano: desde la 20.0.11 Legends trae la suya, en inglés, y el pack la traduce.
 
 ### Frases que se quedaban en inglés
@@ -35,7 +35,7 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 
 ### Sellswords
 
-- **Sellswords Updated 9.1.5, para Legends 20**: las ventajas rehechas, las armas y los objetos legendarios, las compañías rivales, los contratos y los eventos.
+- **Sellswords Updated 9.1.6, para Legends 20**: las ventajas rehechas, las armas y los objetos legendarios, las compañías rivales, los contratos y los eventos.
 - **El origen La Hoja, entero**, con sus alumnos y las ventajas que se eligen. Los maestros pueden ser hombre o mujer, y los textos concuerdan.
 - **Los mensajes que el mod monta por piezas** salen enteros en castellano, también con el nombre de una ventaja o de un objeto dentro.
 

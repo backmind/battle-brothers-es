@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_sellswords", version = "9.1.5"}
+    mod = {id = "mod_sellswords", version = "9.1.6"}
     author = "..."
     lang = "es"
 }
@@ -11585,6 +11585,11 @@ local pairs = [
     {
         en = "Seared by holy light for [color=%negative%]{1}[/color] more turns. Skeletons lose [color=%negative%]1[/color] Action Point while it lasts."
         es = "La luz sagrada abrasa a este personaje durante [color=%negative%]{1}[/color] turnos más. Los esqueletos pierden [color=%negative%]1[/color] Punto de acción mientras dura."
+    }
+    // context: ::SSU.Strings.legend_consecrated_effect.Tooltip
+    {
+        en = "[color=%negative%]-1[/color] Action Point"
+        es = "[color=%negative%]-1[/color] Punto de acción"
     }
     // context: ::SSU.Strings.ssu_sequence_direwolf_effect.Name
     {

@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_legends", version = "20.0.12"}
+    mod = {id = "mod_legends", version = "20.0.13"}
     author = "..."
     lang = "es"
 }
@@ -98509,10 +98509,9 @@ local pairs = [
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll
     {
-        // return _actor.getName() + "has had enough of such scrolls for a lifetime.";
-        // El original no deja espacio tras el nombre; el castellano lo pone.
+        // return _actor.getName() + " has had enough of such scrolls for a lifetime.";
         mode = "pattern"
-        en = "<name:str>has had enough of such scrolls for a lifetime."
+        en = "<name:str> has had enough of such scrolls for a lifetime."
         es = "<name> ya ha tenido pergaminos de estos para toda una vida."
     }
     // context: legend_ancient_scroll_item.::inherit().isAbleToUseScroll

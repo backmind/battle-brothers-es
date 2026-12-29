@@ -7,7 +7,7 @@
 [![Battle Brothers y sus expansiones: 100 %](https://img.shields.io/badge/juego%20base%20%2B%20DLC-100%20%25-2e7d32)](#qué-se-traduce)
 [![Descargas](https://img.shields.io/github/downloads/backmind/battle-brothers-es/total?label=descargas&color=555)](https://github.com/backmind/battle-brothers-es/releases)
 
-[![Verificada en Legends 20.0.12](https://img.shields.io/badge/verificada%20en-Legends%2020.0.12-2e7d32)](#qué-se-traduce)
+[![Verificada en Legends 20.0.13](https://img.shields.io/badge/verificada%20en-Legends%2020.0.13-2e7d32)](#qué-se-traduce)
 [![Última versión de Legends](https://img.shields.io/github/v/release/Battle-Brothers-Legends/Legends-public?label=%C3%BAltima%20de%20Legends&color=1565c0)](https://github.com/Battle-Brothers-Legends/Legends-public/releases/latest)
 [![Legends: 99 %](https://img.shields.io/badge/Legends-99%20%25-2e7d32)](#qué-se-traduce)
 
@@ -41,7 +41,7 @@ Este pack toma aquel texto, lo revisa entero, establece una línea editorial hom
 | Qué | Estado | Verificada en | Frases cubiertas |
 |---|---|---|---|
 | Battle Brothers y sus expansiones | Disponible | Battle Brothers 1.5.2.3 | 100 % |
-| Legends | Disponible | Legends 20.0.12 | 99 % |
+| Legends | Disponible | Legends 20.0.13 | 99 % |
 | Stronghold | Disponible | Stronghold 2.18.1 | 97 % |
 <!-- OBJETIVOS:FIN -->
 
@@ -61,7 +61,7 @@ Copia estos seis archivos `.zip` en la carpeta `data` del juego, tal cual, sin d
 | 4 | stdlib, 2.5 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/676) |
 | 5 | Rosetta, 0.5.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/802) |
 | 6 | `mod_battle_brothers_es_<versión>.zip`, la traducción, con los menús y pantallas que el juego dibuja en JavaScript | [Nexus](https://www.nexusmods.com/battlebrothers/mods/640?tab=files) o [Releases](https://github.com/backmind/battle-brothers-es/releases/latest) |
-| 7 | Opcional: Legends, 20.0.12, con sus dos zips (el mod y sus recursos, que son los de la 20.0.11) | [GitHub](https://github.com/Battle-Brothers-Legends/Legends-public/releases) |
+| 7 | Opcional: Legends, 20.0.13, con sus dos zips (el mod y sus recursos, que son los de la 20.0.11) | [GitHub](https://github.com/Battle-Brothers-Legends/Legends-public/releases) |
 | 8 | Opcional: Stronghold, 2.18.1 | [Nexus](https://www.nexusmods.com/battlebrothers/mods/324) |
 
 Para jugar con Legends o con Stronghold, instálalos según sus instrucciones. Su traducción ya va en el zip del pack y se activa sola cuando el mod está en `data`; sin ellos, el pack traduce el juego base como siempre.
@@ -80,7 +80,7 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 **¿Necesito las expansiones?** No. El pack las traduce todas, pero no las pide: si te falta una, sus textos simplemente no aparecen.
 
-**¿Puedo jugar con Legends?** Sí, desde la 5.0.0, verificada en Legends 20.0.12. Instala Legends según sus instrucciones; su traducción va en el zip del pack y se activa sola. Legends, eso sí, cuenta con todas las expansiones del juego y avisa al arrancar si falta alguna: es requisito suyo, no del pack.
+**¿Puedo jugar con Legends?** Sí, desde la 5.0.0, verificada en Legends 20.0.13. Instala Legends según sus instrucciones; su traducción va en el zip del pack y se activa sola. Legends, eso sí, cuenta con todas las expansiones del juego y avisa al arrancar si falta alguna: es requisito suyo, no del pack.
 
 **¿Y con otros mods?** Rosetta traduce los textos por coincidencia exacta, así que lo que un mod reutilice del juego base sale en español y lo que añada de su cosecha se queda en inglés. Las traducciones de mods que entran en el pack aparecen en [Qué se traduce](#qué-se-traduce); Legends está traducido desde la 5.0.0. Con otros mods grandes, como Reforged, no se ha probado a fondo; si encuentras algo raro, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new/choose).
 
