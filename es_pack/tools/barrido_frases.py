@@ -7,12 +7,17 @@ Sin argumentos mira el juego base y todos los mods. La medida de cobertura
 cada literal del código se rellena con valores plausibles (un número, un nombre,
 los dos con color) y se pasa por el Rosetta real con el orden de reglas del
 preload, así que una nota del corpus que dé por cubierta una frase que no lo
-está sale a la luz. Mira tres cosas:
+está sale a la luz. Mira cuatro cosas:
 
 - frase: ninguna de las formas probadas se traduce;
 - media: se traduce, pero queda inglés dentro en todas las formas probadas;
+- cifra: con la cifra en color se traduce y con la cifra pelada, que es como la
+  pone el código, no («Has a range of 7 tiles»);
 - suma: una línea del código que alarga un texto ya montado (x.text += ...),
   que ningún extractor ve entera.
+
+Añade además los textos que empiezan por «Palabra/Palabra», que el extractor
+toma por rutas de fichero («Cleaver/Throwing mastery effect: ...»).
 
 Lo ya revisado está en revision/frases_revisadas.tsv con su motivo. Si aparece
 algo que no esté ahí, el programa lo lista y acaba con error: se traduce, o se
@@ -49,6 +54,11 @@ INGLES = set("and the of with for to is are was were by from your you this will 
              "their they that have been on at an in into when after each until all more less any gains "
              "gain attack attacks damage hit".split())
 SUMA = re.compile(r"\b([\w.\[\]]+\.(?:text|Text|Description|Name|Title)) *(?:\+=|= *\1 *\+)")
+
+
+# «Cleaver/Flail, Two-Handed» es un tipo de arma: lo compone el caso 41 de los hooks.
+BARRA = re.compile(r'"((?=[A-Z][\w\' -]*/[A-Z])(?![^"]*(?:-Handed|\.\w{2,3})")(?:[^"\\\n]|\\.)* (?:[^"\\\n]|\\.)*)"')
+NO_SE_VE = re.compile(r"^\s*//|\blog(?:Info|Error|Warning|Debug)\b|\bthrow\b")
 
 
 def bloques_del_preload():
@@ -141,6 +151,17 @@ def formas(modo, en, exhaustivo):
     return list(dict.fromkeys(ret))
 
 
+def cifra_pelada(modo, en):
+    """(frase con las cifras peladas, la misma en color) si todos los huecos
+    parecen cifras que el código pone sin color; si no, None."""
+    ts = trozos(en) if modo == "pattern" else []
+    huecos = [x for t, x in ts if t == "H"]
+    if (not huecos or any("olor" in x or "ame" in x for x in huecos) or "[color=<" in en
+            or re.search(r"[A-Za-z]<|>[A-Za-z]", en)):  # pegado a una letra no es una cifra
+        return None
+    return tuple("".join(x if t == "T" else VALORES[v] for t, x in ts) for v in "nv")
+
+
 def palabras(s):
     s = re.sub(r"\|[^\]\s]*\]", "]", s)  # el destino de un enlace de Reforged
     s = re.sub(r"\[/?(?:color|img|i|b|u|p|size|font)[^\]]*\]|%\w+%|[\w/]+\.(?:png|nut)", " ", s)
@@ -172,6 +193,11 @@ def barre(mod_id, tmp, stdlib):
     raiz, cruda, _ = fuente_de(mod_id, tmp)
     m.EXTRACCION = tmp / "extraccion.nut"
     literales = m.parse_literales(m.extrae(raiz), raiz)
+    for f in sorted(cruda.rglob("*.nut")):
+        for linea in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not NO_SE_VE.search(linea):
+                literales += [(f.relative_to(cruda).as_posix(), "", "literal", re.sub(r"\\(['\"])", r"\1", x).replace("\\n", "\n"))
+                              for x in BARRA.findall(linea)]
     _, packs = m.objetivo(mod_id)
     packs += [m.PACK.parent / (x + "_es.nut") for x in CON.get(mod_id, [])]
     frases, dueno = [], []
@@ -181,13 +207,19 @@ def barre(mod_id, tmp, stdlib):
                 frases.append(f)
                 dueno.append(k)
     limpias, medias = set(), {}
-    for k, en, (clase, es) in zip(dueno, frases, traduce(frases, packs, tmp, stdlib, 1 + len(frases) // 600)):
+    dadas = traduce(frases, packs, tmp, stdlib, 1 + len(frases) // 600)
+    for k, en, (clase, es) in zip(dueno, frases, dadas):
         if clase == "OK":
             if queda_ingles(en, es.replace("\\n", "\n")):
                 medias.setdefault(k, es)
             else:
                 limpias.add(k)
     ret = set()
+    clase_de = {f: c for f, (c, _) in zip(frases, dadas)}
+    for k in limpias:
+        par = cifra_pelada(*literales[k][2:4])
+        if par and clase_de.get(par[0], "OK") != "OK" and clase_de.get(par[1]) == "OK":
+            ret.add(("cifra", literales[k][0], literales[k][3].replace("\n", "\\n").replace("\t", " ")))
     for k in set(dueno) - limpias:
         ret.add(("media" if k in medias else "frase", literales[k][0], literales[k][3].replace("\n", "\\n").replace("\t", " ")))
     for f in sorted(cruda.rglob("*.nut")):

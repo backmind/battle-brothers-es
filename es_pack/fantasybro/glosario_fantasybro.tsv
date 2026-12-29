@@ -85,7 +85,7 @@ Orc Destroyer	Destructor orco	entidad	scripts\!mods_preload\!config\mod_xx_strin
 Orc Overlord	Señor supremo orco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Orc Wild Hunter	Cazador salvaje orco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Overwhelming Strike	Golpe abrumador	entidad	scripts\entity\tactical\enemies\xxmob_ogre.nut	
-Portal Gate	Puerta del portal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Portal Gate	Portal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Pretender	Pretendiente	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
 Prophet	Profeta	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Prophet of Davkul = Profeta de Davkul
 Raksasa	Raksasa	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	

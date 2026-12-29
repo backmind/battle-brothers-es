@@ -95,7 +95,7 @@ local pairs = [
     // context: gt.Const.Strings.FT.PortalGateName
     {
         en = "Portal Gate"
-        es = "Puerta del portal"
+        es = "Portal"
     }
     // context: gt.Const.Strings.FT.PortalGateText
     {
@@ -4778,7 +4778,7 @@ local pairs = [
     // context: xxrecallstone.create.m.Description
     {
         en = "Instantly teleports you to the Portal Gate upon use. Cannot be used during escort or delivery contracts, or while on the town screen."
-        es = "Al usarla, te teletransporta al instante a la Puerta del portal. No se puede usar durante contratos de escolta o de entrega, ni en la pantalla del pueblo."
+        es = "Al usarla, te teletransporta al instante al Portal. No se puede usar durante contratos de escolta o de entrega, ni en la pantalla del pueblo."
     }
     // FILE: scripts\items\misc\xxreforged.nut
     // context: xxreforged.create.m.Name
@@ -5543,6 +5543,50 @@ local pairs = [
     {
         en = "Spear, Polearm mastery effect: +10 Max damage"
         es = "Efecto de dominio de lanza o arma de asta: +10 de daño máximo"
+    }
+    // Los que empiezan por «Palabra/Palabra» no los saca el extractor, que los
+    // toma por rutas; los vigila barrido_frases.py.
+    // context: xxrifle.getTooltip, uq_xxrifle.getTooltip
+    {
+        en = "Throwing/Crossbow/Bow mastery effect: +1 Range, +1 Vision, +10 Max damage"
+        es = "Efecto de dominio de arma arrojadiza, ballesta o arco: +1 de alcance, +1 de visión, +10 de daño máximo"
+    }
+    // context: xxitem_heavylanceaa_skill, xxitem_heavylancebb_skill
+    {
+        mode = "pattern"
+        en = "Polearm/Spear mastery effect: <n:int> Fatigue cost."
+        es = "Efecto de dominio de arma de asta o lanza: <n> al coste de Fatiga."
+    }
+    // context: xxitem_ringbladeaa_skill
+    {
+        en = "Cleaver/Throwing mastery effect: -2 Fatigue cost."
+        es = "Efecto de dominio de cuchilla o arma arrojadiza: -2 al coste de Fatiga."
+    }
+    // context: xxitem_meteoraa_skill
+    {
+        en = "Flail/Mace/Hammer mastery effect: -2 Fatigue cost. +30 Piercing Damage when hitting the head."
+        es = "Efecto de dominio de mayal, maza o martillo: -2 al coste de Fatiga. +30 de daño perforante al acertar en la cabeza."
+    }
+    // context: xxitem_shurikenaa_skill
+    {
+        en = "Dagger/Throwing mastery effect: -20% Fatigue cost. -1 Action point cost."
+        es = "Efecto de dominio de daga o arma arrojadiza: -20% al coste de Fatiga. -1 al coste de PA."
+    }
+    // Las 33 habilidades del mod que dicen su alcance ponen la cifra sin color.
+    {
+        en = "Has a range of 1 tiles"
+        es = "Tiene un alcance de 1 casilla"
+    }
+    {
+        mode = "pattern"
+        en = "Has a range of <n:int> tiles"
+        es = "Tiene un alcance de <n> casillas"
+    }
+    // context: fantasy_monster_encounter_5_event
+    {
+        mode = "pattern"
+        en = "You spend <n:int> Crowns"
+        es = "Gastas <n> coronas"
     }
     // context: xxcrosslance.getTooltip.ret.push().text
     {
