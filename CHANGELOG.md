@@ -19,12 +19,14 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 - **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
 - **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
 - **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
+- **El trasfondo Bárbaro**, que en la ficha del hermano se leía «Trasfondo: de bárbaros».
 - **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
 
 ### Términos del juego base
 
 - **«Coste»** en todas partes, donde el juego base decía a ratos «costo», y **«compañía»** en las tres frases que llamaban «empresa» a la tuya.
 - **«Inmune a los empujones y a los agarres»**, en lugar de «derribado», «enganchado» o «retroceso»: es el mismo estado que el registro de combate llama «ha empujado a».
+- **«¡Sin puntos de acción suficientes!»**, en minúscula, en los avisos del combate.
 - **«Costado de Hierro»**, y no «Brazo», en la ventaja de alcance de Legends.
 
 ### Stronghold
@@ -50,6 +52,8 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 
 - **Reforged 0.10.0 y los mods que necesita**: Modular Vanilla, Nested Tooltips, Dynamic Perks, Stack Based Skills y Unified Perk Descriptions.
 - **La vista de probabilidades de acertar**, con sus etiquetas sobre los enemigos, y **la exploración de guarniciones**: «Varios bandidos desconocidos», «Una bestia desconocida».
+- **Las descripciones que se abren unas dentro de otras**, con el nombre de cada habilidad, objeto o contrato traducido también en los enlaces, y la ventana que compara un objeto con el que llevas puesto.
+- **Los orígenes del mod**, con el mismo formato que los demás: entradilla, cabeceras y los datos que favorecen o perjudican en su color.
 - **Los botones de los ajustes de lista** salen en castellano también sin Legends.
 
 ## [5.2.0] - 2026-12-27

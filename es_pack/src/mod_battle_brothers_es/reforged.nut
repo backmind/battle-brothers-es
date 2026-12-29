@@ -95,6 +95,21 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 };
 local R = ::BattleBrothersEs.Reforged;
 
+// La ventana del objeto equipado, la que se compara con Mayús, la pide el JS a
+// una conexión propia de Reforged que no pasa por los tooltips que engancha
+// Rosetta. El preload llama aquí cuando Reforged ya la ha creado.
+R.traduceComparacion <- function ( _conexion ) {
+    local original = null;
+    for (local o = _conexion; o != null && original == null; o = o.getdelegate())
+        if ("queryItemComparisonTooltip" in o) original = o.queryItemComparisonTooltip;
+    if (original == null) return;
+    _conexion.queryItemComparisonTooltip <- function ( _data ) {
+        local ret = original.call(this, _data);
+        if (ret != null && "Tooltip" in ret) ret.Tooltip = ::Rosetta.translateTooltip(ret.Tooltip);
+        return ret;
+    };
+};
+
 // Los números y los días que Reforged escribe en palabras entran como variable
 // en textos ya traducidos (los plazos de los contratos de entrega y escolta) o
 // como captura de un patrón; aquí salen ya en castellano.

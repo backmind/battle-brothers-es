@@ -6,8 +6,10 @@
 // - parseString traduce la cadena con los enlaces en claro y la codifica ya
 //   traducida, también en una instancia creada antes del enganche;
 // - los "[$ $|...]" salen con el nombre traducido;
-// - UPD compone con las cabeceras en castellano y, al volver a incluir sus
-//   ventajas vanilla, pasa cada trozo por el envoltorio de Rosetta;
+// - UPD compone con las cabeceras en castellano, y sus ventajas vanilla, que
+//   compone antes de que haya envoltorio, se traducen después;
+// - los enlaces montados con un nombre en crudo salen con el nombre traducido, y
+//   la ventana de comparar objetos pasa por Rosetta;
 // - con Reforged, "Reach Advantage" es el concepto y no la ventaja del base;
 // - las descripciones de origen con la línea de Reforged y las coletillas de
 //   tooltips (pelaje de lobo huargo, handgonne) salen enteras;
@@ -87,6 +89,17 @@ comprueba("sin par, parseString deja el texto como estaba",
           parseOriginal.call(addon, "Nothing to see [here|Concept.Turn]"));
 comprueba("[$ $|...] sale con el nombre traducido",
           addon.__generateNestedTextFromObj("Name", "Skill", ""), ::Rosetta.translate("Stunned"));
+comprueba("enlace con el nombre en crudo dentro de una frase",
+          addon.parseString("Can be affected by [Crowded|Skill+rf_polearm_adjacency]"),
+          parseOriginal.call(addon, "Puede verse afectado por [" + ::Rosetta.translate("Crowded") + "|Skill+rf_polearm_adjacency]"));
+comprueba("enlace suelto con el nombre en crudo y texto de color",
+          ::BattleBrothersEs.nombresDeEnlaces("[color=#135213]88%[/color] con [Overhead Strike|Skill+x], [Nadie|Entity+3] y [b]fin[/b]"),
+          "[color=#135213]88%[/color] con [" + ::Rosetta.translate("Overhead Strike") + "|Skill+x], [Nadie|Entity+3] y [b]fin[/b]");
+comprueba("enlace a una habilidad con par por id",
+          ::BattleBrothersEs.nombresDeEnlaces("[Hex|Skill+hex_slave_effect] y [Rally|Skill+rally_the_troops,entityId:3]"),
+          "[Maleficio|Skill+hex_slave_effect] y [Arengar|Skill+rally_the_troops,entityId:3]");
+comprueba("[$ $|...] con par por id", addon.__generateNestedTextFromObj(" ", "Skill", "hex_slave_effect"), "Maleficio");
+comprueba("enlace sin cerrar", ::BattleBrothersEs.nombresDeEnlaces("a [Crowded|x"), "a [Crowded|x");
 comprueba("pelaje de lobo huargo: enlaces y coletilla",
           addon.parseString("Reduces the [Resolve|Concept.Bravery] of any opponent [engaged|Concept.ZoneOfControl] in melee by [color=#ff0000]-5[/color] during [morale checks|Concept.Morale]"),
           parseOriginal.call(addon, "Reduce la [Resolución|Concept.Bravery] de cualquier oponente [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo en [color=#ff0000]-5[/color] durante las [pruebas de moral|Concept.Morale]"));
@@ -96,10 +109,20 @@ comprueba("pelaje de lobo huargo: enlaces y coletilla",
 ::MSU.Table <- {function merge( _a, _b ) { foreach (k, v in _b) _a[k] <- v; return _a; }};
 ::MSU.Exception <- {function InvalidValue( _v ) { return "valor no válido: " + _v; }};
 ::UPD <- {};
+// Lo que toca setDescription: la lista de textos y la ficha de cada ventaja.
+local CLAVES = split("Adrenaline Anticipation Backstabber BagsAndBelts BattleFlow BattleForged Berserk Brawny Bullseye Colossus CoupDeGrace CripplingStrikes Dodge Duelist Fearsome Footwork FortifiedMind Gifted HeadHunter HoldOut Indomitable KillingFrenzy LoneWolf Nimble NineLives Overwhelm Pathfinder QuickHands RallyTheTroops ReachAdvantage Recover Relentless Rotation ShieldBash ShieldExpert SteelBrow Student Taunt Underdog SpecAxe SpecBow SpecCleaver SpecCrossbow SpecDagger SpecFlail SpecHammer SpecMace SpecPolearm SpecSpear SpecSword SpecThrowing", " ");
+::Const.Strings <- {PerkDescription = {}};
+foreach (c in CLAVES) ::Const.Strings.PerkDescription[c] <- "";
+::Const.Perks <- {
+    LookupMap = {}
+    function findById( _id ) {
+        if (!(_id in this.LookupMap)) this.LookupMap[_id] <- {ID = _id, Tooltip = ""};
+        return this.LookupMap[_id];
+    }
+};
 dofile(upd + "upd/config.nut", true);
-::UPD.setDescription = function ( _id, _key, _desc ) { ::probe.upd[_id] <- _desc; };
 dofile(upd + "upd/vanilla_perk_descriptions.nut", true);
-local antes = ::probe.upd["perk.relentless"];
+local antes = ::Const.Perks.findById("perk.relentless").Tooltip;
 // El envoltorio de ::UPD.getDescription de Rosetta 0.5.0 (rosetta/hooks.nut),
 // copiado: en el juego lo pone su cola >mod_upd, que aquí no corre.
 local UPD_getDescription = ::UPD.getDescription;
@@ -112,14 +135,21 @@ local UPD_getDescription = ::UPD.getDescription;
         foreach (effect in _info.Effects) effect.Description.apply(@(s) ::Rosetta.translate(s));
     return UPD_getDescription(_info);
 };
-local include = ::include;
-::include = function ( _p ) {
-    if (_p.find("upd/") == 0) dofile(upd + _p + ".nut", true);
-    else include(_p);
-};
 dofile(src + "upd.nut", true);
-::include = include;
-local despues = ::probe.upd["perk.relentless"];
+local despues = ::Const.Perks.findById("perk.relentless").Tooltip;
+// Traducir la descripción ya compuesta tiene que dar lo mismo que componerla de
+// nuevo por el envoltorio, que es lo que aquí sí se puede hacer y en el juego no
+// (ejecuta cada fichero una sola vez).
+local distintas = "", total = 0;
+local setDescription = ::UPD.setDescription;
+::UPD.setDescription = function ( _id, _key, _desc ) {
+    total++;
+    if (::Const.Perks.findById(_id).Tooltip != _desc) distintas += _id + " ";
+    if (_key in ::Const.Strings.PerkDescription && ::Const.Strings.PerkDescription[_key] != _desc) distintas += _key + " ";
+};
+dofile(upd + "upd/vanilla_perk_descriptions.nut", true);
+::UPD.setDescription = setDescription;
+comprueba("UPD: todas las ventajas, como si se compusieran en castellano", total + " " + distintas, "50 ");
 comprueba("UPD: antes del enganche, en inglés", antes.find("Don't slow down!") != null && antes.find("[u]Passive:[/u]") != null, true);
 comprueba("UPD: cabecera en castellano", despues.find("[u]Pasiva:[/u]") != null && despues.find("Passive") == null, true);
 comprueba("UPD: la frase de ambiente pasa por Rosetta", despues.find("¡No aflojes!") != null, true);
@@ -237,8 +267,8 @@ comprueba("gólem de carne: coletilla ya codificada", t("Moving costs " + rojo("
 comprueba("trol acorazado, del base", t("Armored Unhold"), "Trol acorazado");
 local maestro = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! " + rojo("Read the text in the intro event for details on how this origin works!") + "\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to 12 total characters and maximum 9 in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]";
 local tm = t(maestro);
-comprueba("viejo maestro espadachín: frase en rojo y cifras", tm.find(rojo("¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!")) != null
-          && tm.find("Limitado a 12 personajes en total y un máximo de 9 en batalla") != null, true);
+comprueba("maestro espadachín: el origen, con sus cifras", tm.find("El evento de introducción explica cómo funciona este origen.\n\n") != null
+          && tm.find("más de [color=#a22424]12[/color] luchadores en tu lista ni llevar más de [color=#a22424]9[/color] a la batalla") != null, true);
 comprueba("paso de paso: valores de create()", t(rojo("Requires a cutting attack from a double-gripped or two-handed sword")),
           rojo("Requiere un ataque cortante con una espada a dos manos o con agarre a dos manos"));
 comprueba("paso de paso: sin exigir la mano libre", t(rojo("Requires a cutting attack from a  sword")), rojo("Requiere un ataque cortante con una espada"));
@@ -300,5 +330,17 @@ comprueba("etiqueta: golpe con habilidad", t(rojo("40%") + " to be hit by " + la
 comprueba("etiqueta: golpe con habilidad, siguiente turno", t(rojo("40%") + " to be hit by " + lanza + " (next turn)"),
           rojo("40%") + " de probabilidad de recibir un golpe con " + lanza + " (siguiente turno)");
 comprueba("etiqueta: acertar con un ataque", t(verde("65%") + " to hit with an attack"), verde("65%") + " de probabilidad de acertar con un ataque");
+
+// La ventana de comparar objetos: la función la hereda la conexión.
+local conexion = {propia = true}.setdelegate({
+    function queryItemComparisonTooltip( _data ) {
+        return _data == null ? null : {Tooltip = [{id = 1, type = "text", text = "Modifier: 0"}], TooltipParams = this.propia};
+    }
+});
+R.traduceComparacion(conexion);
+local comparado = conexion.queryItemComparisonTooltip({});
+comprueba("comparar objetos: traducido y con su this", comparado.Tooltip[0].text + " " + comparado.TooltipParams, "Modificador: 0 true");
+comprueba("comparar objetos: sin objeto equipado", conexion.queryItemComparisonTooltip(null), null);
+R.traduceComparacion({});  // otra versión sin esa función: no hace nada
 
 print("FALLOS: " + ::probe.fallos + "\n");

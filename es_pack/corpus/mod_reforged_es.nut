@@ -22,7 +22,11 @@ local pairs = [
     // en = "<span class='rf_tacticalTooltipReach'><reachImg> <reach> (<reachAtkImg> <reachAtk>, <reachDefImg> <reachDef>)</span>"  // solo marcado HTML, iconos y valores: no hay texto que traducir
     // context: ::Reforged.TacticalTooltip.getVisionElement.formatString.format()
     // en = "<span class='rf_tacticalTooltipAttributeEntry rf_tacticalTooltipVision'><img src='coui://<_img>'/> <span class='rf_tacticalTooltipAttributeValue'><_attributeCurrent></span><span class='rf_tacticalTooltipAttributeDelta'><attributeDeltaText></span></span>"  // solo marcado HTML, icono y valores: no hay texto que traducir
-    // en = "Effects"
+    // context: ::Reforged.TacticalTooltip.getTooltipEffects.pushSectionName()
+    {
+        en = "Effects"
+        es = "Efectos"
+    }
     // context: ::Reforged.TacticalTooltip.getTooltipEffects.extraData
     // en = "entityId:<_actor.getID()>"  // dato interno del enlace anidado (extraData), no se muestra
     // context: ::Reforged.TacticalTooltip.getTooltipTraits.pushSectionName()
@@ -69,6 +73,16 @@ local pairs = [
     // FILE: mod_reforged\config\config.nut
     // en = "Brigands"
     // en base_es
+    // Los nombres de estas dos facciones no se ven en el juego base; Reforged
+    // los pone en enlaces (getNestedFactionName).
+    {
+        en = "Bandits"
+        es = "Bandidos"
+    }
+    {
+        en = "Desert Raiders"
+        es = "Saqueadores del desierto"
+    }
     // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Bandits].NameSingular
     {
         en = "Brigand"
@@ -8351,7 +8365,21 @@ local pairs = [
     // en base_es
     // FILE: mod_reforged\hooks\entity\tactical\actor.nut
     // context: actor.q.getTooltip.getTooltip.text.::Reforged.Mod.Tooltips.parseString().::MSU.String.replace()
-    // en = " [again|Concept.Wait] "  // trozo que solo se ve dentro de otra frase
+    // en = " [again|Concept.Wait] "  // trozo que solo se ve dentro de otra frase: las tres de abajo
+    {
+        mode = "pattern"
+        en = "Acts [again|Concept.Wait] in <n:int> turns"
+        es = "[Vuelve a actuar|Concept.Wait] en <n> turnos"
+    }
+    {
+        mode = "pattern"
+        en = "Acts [again|Concept.Wait] in <n:int> turn"
+        es = "[Vuelve a actuar|Concept.Wait] en <n> turno"
+    }
+    {
+        en = "Acting [again|Concept.Wait] right now!"
+        es = "¡[Vuelve a actuar|Concept.Wait] ahora mismo!"
+    }
     // FILE: mod_reforged\hooks\entity\tactical\enemies\kraken.nut
     // en = "Beast of Beasts"
     // en base_es
@@ -14059,14 +14087,14 @@ local pairs = [
     // context: rf_old_swordmaster_scenario.::inherit().create.m.Name
     {
         en = "Reforged - Old Swordmaster"
-        es = "Reforged - Viejo maestro espadachín"
+        es = "Reforged - Maestro espadachín"  // con «Viejo» no cabe en la lista de orígenes
     }
     // context: rf_old_swordmaster_scenario.::inherit().create.m.Description
     {
         // this.m.Description = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! " + ::MSU.Text.colorNegative("Read the text in the intro event for details on how this origin works!") +"\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to " + this.m.BrothersMax + " total characters and maximum " + this.m.BrothersMaxInCombat + " in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]";
         mode = "pattern"
         en = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]You are a legendary swordmaster, eager to pass on your skills to others! <open:tag>Read the text in the intro event for details on how this origin works!<close:tag>\n\n[color=#bcad8c]Teacher:[/color] Upon leveling up, every recruit has a chance to gain a free Sword perk.\n[color=#bcad8c]Swords Only:[/color] Your company can only use swords but gain special bonuses when using them. Ranged Weapons and Banner are allowed.\n[color=#bcad8c]Handpicked:[/color] Limited to <max:int> total characters and maximum <maxc:int> in battle.\n[color=#bcad8c]Young Blood:[/color] Highly proficient melee backgrounds are not available for hire.\n[color=#bcad8c]Hard Road:[/color] Difficulty surges early and work offered is harder than usual.\n[color=#bcad8c]Avatar:[/color] If your swordmaster dies, the campaign ends.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]¡Eres un maestro espadachín legendario, deseoso de transmitir tu destreza a otros! <open>¡Lee el texto del evento de introducción para ver los detalles de cómo funciona este origen!<close>\n\n[color=#bcad8c]Maestro:[/color] Al subir de nivel, cada recluta tiene una probabilidad de obtener gratis una ventaja de Espada.\n[color=#bcad8c]Solo espadas:[/color] Tu compañía solo puede usar espadas, pero obtiene bonificaciones especiales al usarlas. Se permiten armas a distancia y el estandarte.\n[color=#bcad8c]Selectos:[/color] Limitado a <max> personajes en total y un máximo de <maxc> en batalla.\n[color=#bcad8c]Sangre joven:[/color] No se pueden contratar trasfondos muy diestros en el cuerpo a cuerpo.\n[color=#bcad8c]Camino duro:[/color] La dificultad se dispara pronto y los trabajos que se ofrecen son más duros de lo habitual.\n[color=#bcad8c]Avatar:[/color] Si tu maestro espadachín muere, se acaba la campaña.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_17.png[/img][/p][p]Eres un maestro espadachín legendario y quieres transmitir tu destreza a otros. El evento de introducción explica cómo funciona este origen.\n\n[color=#dda21f]Maestro:[/color] Al subir de nivel, cada recluta puede obtener gratis una ventaja de Espada.\n[color=#dda21f]Solo espadas:[/color] Tu compañía solo puede usar espadas, pero con ellas obtiene bonificaciones especiales. Se permiten las armas a distancia y el estandarte.\n[color=#dda21f]Selectos:[/color] Nunca puedes tener más de [color=#a22424]<max>[/color] luchadores en tu lista ni llevar más de [color=#a22424]<maxc>[/color] a la batalla.\n[color=#dda21f]Sangre joven:[/color] No puedes contratar trasfondos muy diestros en el cuerpo a cuerpo.\n[color=#dda21f]Camino duro:[/color] La dificultad sube pronto y los trabajos que te ofrecen son más duros de lo habitual.\n[color=#dda21f]Avatar:[/color] Si tu maestro espadachín muere, se acaba la campaña.[/p]"
     }
     // FILE: scripts\scenarios\world\rf_random_solo.nut
     // context: rf_random_solo.create.m.Name
@@ -14077,7 +14105,7 @@ local pairs = [
     // context: rf_random_solo.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/rf_random_solo_intro.png[/img][/p][p]A random start into the world.\n\n[color=#bcad8c]Random Start:[/color] Start with a single random character.\n[color=#bcad8c]Avatar:[/color] If your starting character dies, the campaign ends.\n[color=#bcad8c]Talented:[/color] Your starting character is level 4 and always has 3 stars in his talents.[/p]"
-        es = "[p=c][img]gfx/ui/events/rf_random_solo_intro.png[/img][/p][p]Un comienzo aleatorio en el mundo.\n\n[color=#bcad8c]Inicio aleatorio:[/color] Comienza con un único personaje aleatorio.\n[color=#bcad8c]Avatar:[/color] Si tu personaje inicial muere, se acaba la campaña.\n[color=#bcad8c]Talentoso:[/color] Tu personaje inicial es de nivel 4 y siempre tiene 3 estrellas en sus talentos.[/p]"
+        es = "[p=c][img]gfx/ui/events/rf_random_solo_intro.png[/img][/p][p]Un comienzo aleatorio en el mundo.\n\n[color=#dda21f]Inicio aleatorio:[/color] Comienzas con un único personaje aleatorio.\n[color=#dda21f]Avatar:[/color] Si tu personaje inicial muere, se acaba la campaña.\n[color=#dda21f]Con talento:[/color] Tu personaje inicial es de nivel [color=#1e861e]4[/color] y siempre tiene [color=#1e861e]3[/color] estrellas en sus talentos.[/p]"
     }
     // context: rf_random_solo.onSpawnAssets.bro.improveMood()
     {
@@ -14093,7 +14121,7 @@ local pairs = [
     // context: rf_random_trio.create.m.Description
     {
         en = "[p=c][img]gfx/ui/events/event_80.png[/img][/p][p]A random start into the world, without any particular advantages or disadvantages.\n\n[color=#bcad8c]Random Start:[/color] Start with a roster of 3 random brothers.\n[color=#bcad8c]Talented:[/color] Your starting characters are level 2 and always have 2 stars in their talents.[/p]"
-        es = "[p=c][img]gfx/ui/events/event_80.png[/img][/p][p]Un comienzo aleatorio en el mundo, sin ventajas ni desventajas particulares.\n\n[color=#bcad8c]Inicio aleatorio:[/color] Comienza con una plantilla de 3 hermanos aleatorios.\n[color=#bcad8c]Talentosos:[/color] Tus personajes iniciales son de nivel 2 y siempre tienen 2 estrellas en sus talentos.[/p]"
+        es = "[p=c][img]gfx/ui/events/event_80.png[/img][/p][p]Un comienzo aleatorio en el mundo, sin ventajas ni desventajas especiales.\n\n[color=#dda21f]Inicio aleatorio:[/color] Comienzas con una lista de tres hermanos aleatorios.\n[color=#dda21f]Con talento:[/color] Tus personajes iniciales son de nivel [color=#1e861e]2[/color] y siempre tienen [color=#1e861e]2[/color] estrellas en sus talentos.[/p]"
     }
     // en = "Joined a mercenary company"
     // en base_es
@@ -15124,6 +15152,48 @@ local pairs = [
     {
         en = "Has a range equal to the range of your equipped sling"
         es = "Tiene el mismo alcance que la honda que llevas equipada"
+    }
+    // Las cinco habilidades de honda cogen el nombre y la descripción de las de
+    // lanzar del juego base y cambian «throw» por «sling» (inherit_helper.nut).
+    {
+        en = "Sling Acid Flask"
+        es = "Lanzar frasco de ácido con honda"
+    }
+    {
+        en = "Sling a flask of acid towards a target, where it will shatter and spray its contents. The acid will slowly corrode away any armor of those hit - friend and foe alike."
+        es = "Lanza con la honda un frasco de ácido hacia un objetivo, donde se romperá y rociará su contenido. El ácido corroerá lentamente cualquier armadura de los afectados, tanto amigos como enemigos."
+    }
+    {
+        en = "Sling Flash Pot"
+        es = "Lanzar bomba aturdidora con honda"
+    }
+    {
+        en = "Sling a pot filled with mysterious powders that react violently on impact to create a bright flash and loud bang, and will daze anyone close by - friend and foe alike"
+        es = "Lanza con la honda un recipiente lleno de polvos misteriosos que reaccionan violentamente al impactar para crear un destello brillante y un fuerte estallido, y aturdirán a cualquiera que esté cerca, tanto amigos como enemigos."
+    }
+    {
+        en = "Sling Fire Pot"
+        es = "Lanzar bomba de fuego con honda"
+    }
+    {
+        en = "Ignite and sling a pot filled with highly flammable liquids towards a target, where it will shatter and set the area ablaze. Anyone ending their turn inside the burning area will catch fire and take damage - friend and foe alike."
+        es = "Enciende y lanza con la honda una olla llena de líquidos altamente inflamables hacia un objetivo, donde se romperá e incendiará el área. Cualquiera que termine su turno dentro del área en llamas se incendiará y sufrirá daños, tanto amigos como enemigos."
+    }
+    {
+        en = "Sling Blessed Water"
+        es = "Lanzar agua bendita con honda"
+    }
+    {
+        en = "Sling a flask of blessed water towards a target, where it will shatter and spray its contents. The blessed water will burn the undead, but will not affect other targets."
+        es = "Lanza con la honda un frasco de agua bendita hacia un objetivo, donde se romperá y rociará su contenido. El agua bendita quemará a los no muertos, pero no afectará a otros objetivos."
+    }
+    {
+        en = "Sling Smoke Pot"
+        es = "Lanzar bomba de humo con honda"
+    }
+    {
+        en = "Sling a pot filled with substances that upon impact will quickly create a dense cloud."
+        es = "Lanza con la honda un recipiente lleno de sustancias que al impactar rápidamente crearán una nube densa."
     }
     // FILE: scripts\skills\actives\rf_sprint_skill.nut
     // context: rf_sprint_skill.::inherit().create.m.Name

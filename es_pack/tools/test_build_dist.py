@@ -1678,6 +1678,26 @@ def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
     assert "FALLOS: 0" in salida, salida
 
 
+def test_la_pausa_de_reforged_sale_en_castellano():
+    """Corre js_probe_reforged.js con node y el JS del mod. Sin node o sin la
+    fuente de Reforged (lotes.py extraer), se salta."""
+    import shutil
+    import subprocess
+
+    import pytest
+
+    from build_dist import REPO, SRC
+
+    node = shutil.which("node")
+    js = REPO / "es_pack" / "reforged" / "fuente" / "ui" / "mods" / "mod_reforged" / "js_hooks" / "screens" / "tactical" / "tactical_screen.js"
+    if node is None or not js.is_file():
+        pytest.skip("sin node o sin la fuente de Reforged (lotes.py extraer)")
+    r = subprocess.run([node, str(REPO / "es_pack" / "tools" / "js_probe_reforged.js"), str(js),
+                        str(SRC / "ui" / "mods" / "mod_battle_brothers_es" / "reforged_es.js")], capture_output=True)
+    salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
+    assert "FALLOS: 0" in salida, salida
+
+
 def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
     """Corre sq_probe_sellswords.nut con el runtime real de Rosetta y los pares
     que irían al zip: las descripciones de ventajas que Sellswords retoca (las
@@ -2163,7 +2183,7 @@ def test_los_origenes_llevan_todos_el_mismo_formato():
     from build_dist import REPO
 
     vistos, mal = 0, []
-    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut"):
+    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut", "mod_reforged_es.nut"):
         texto = (REPO / "es_pack" / "corpus" / nombre).read_text(encoding="utf-8")
         for n, linea in enumerate(texto.split("\n"), 1):
             m = re.match(r'\s*es = "\[p=c\]\[img\][^"]*?\[/img\]\[/p\](?:\[p\])?(.*)"$', linea)
@@ -3223,7 +3243,7 @@ def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
         assert _fallos_resaltado(malo), malo
 
     vistos, malos = 0, []
-    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut"):
+    for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut", "mod_reforged_es.nut"):
         for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
             # Sellswords guarda los textos de sus orígenes en strings.nut.
             de_origen = "scenarios\\world\\" in b.file or "_scenario.Description" in (b.contexto or "")

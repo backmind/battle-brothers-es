@@ -106,5 +106,12 @@ local pairs = [
     {id = "scripts/skills/actives/legend_alp_serpent_hook_skill.Name", es = "Arrastrar"}
     {id = "scripts/skills/actives/legend_super_sleep_skill.Name", es = "Adormecer"}
     {id = "scripts/skills/actives/ssu_charge.Name", es = "Cargar"}
+    // "Barbarian" es también el prefijo de objeto famoso ("de bárbaros"): el
+    // trasfondo salía "Trasfondo: de bárbaros". Lo sacó la batería el 29/12.
+    {id = "scripts/skills/backgrounds/barbarian_background.Name", es = "Bárbaro"}
+    // Los rasgos de raza que Reforged enseña en la ficha del enemigo. "Orc" da
+    // "orco" para las frases y "Spider" es id de tropa en el propio mod.
+    {id = "scripts/skills/racial/rf_orc_racial.Name", es = "Orco"}
+    {id = "scripts/skills/racial/spider_racial.Name", es = "Araña"}
 ]
 ::Rosetta.add(rosetta, pairs);

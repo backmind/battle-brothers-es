@@ -203,6 +203,41 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return null;
     }
 
+    // El rótulo de una casilla con un cadáver: el artículo inglés va dentro del
+    // nombre («A Wiederganger was slain here.») y el participio concuerda. Los
+    // nombres sin par (los de tus hombres) quedan para el patrón del corpus.
+    local cadaver = function (_str, _strs) {
+        local cola = " was slain here.";
+        if (!acaba(_str, cola)) return null;
+        local nombre = _str.slice(0, _str.len() - cola.len()), es = cantidad(nombre, _strs);
+        local fem = es != null && es.find("Una ") == 0;
+        if (es == null) {
+            es = nombre in _strs ? _strs[nombre] : "";
+            if (es == "") return null;
+            fem = esFemenino(es);
+        }
+        return es + " ha sido asesinad" + (fem ? "a" : "o") + " aquí.";
+    }
+
+    // MSU antepone a la descripción de una habilidad sus tipos de daño, cada uno
+    // con su porcentaje si hay más de uno: «[color=...]Inflicts 50% Cutting, 50%
+    // Blunt Damage [/color]\n\n» y la descripción, que ya suele venir traducida.
+    local DANIOS = {Cutting = "cortante", Piercing = "perforante", Blunt = "contundente", Burning = "de fuego", Unknown = "de tipo desconocido"};
+    local danio = function (_str, _strs) {
+        local a = _str.find("]Inflicts "), b = _str.find(" Damage [/color]\n\n");
+        if (a == null || b == null || b < a || _str.find("[color=") != 0 || _str.find("]") != a) return null;
+        local tipos = [], desc = _str.slice(b + 18);
+        foreach (t in split(_str.slice(a + 10, b), ",")) {
+            t = strip(t);
+            local i = t.find("% "), tipo = i == null ? t : t.slice(i + 2);
+            if (!(tipo in DANIOS)) return null;
+            tipos.push(DANIOS[tipo] + (i == null ? "" : " (" + t.slice(0, i) + "%)"));
+        }
+        local ret = _str.slice(0, a + 1) + "Inflige daño ";
+        foreach (i, t in tipos) ret += (i == 0 ? "" : i == tipos.len() - 1 ? " y " : ", ") + t;
+        return ret + "[/color]\n\n" + (desc in _strs && _strs[desc] != "" ? _strs[desc] : desc);
+    }
+
     // Un texto que el juego arma pegando trozos: «texto + aviso», «{a | b | c}»
     // montado con tres variables, una lista con comas, una ficha de dieciséis
     // líneas, «+10%» en color delante de un nombre. Los trozos tienen par y la
@@ -215,7 +250,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     // vale también una regla, porque los avisos con cifras lo son, y lo mismo lo que va delante de un paréntesis final («Win 5
     // battles (3/5)», la ambición de la barra del mapa). Si hay una regla escrita
     // para el texto entero, manda ella.
-    local CORTE = regexp(@"\[img\][^\[]*\[/img\]|\[[^\]]*\]|[{}\n]| ?\| |[.!?:,;] |[.!?][A-Z]| \(|\)");
+    local CORTE = regexp(@"\[img\][^\[]*\[/img\]|\[[^\]]*\]|</?[a-z][^>]*>|[{}\n]| ?\| |[.!?:,;] |[.!?][A-Z]| \(|\)");
     // Una regla para el texto entero manda si dice algo y lo que captura es un dato
     // (un nombre, una cifra) y no más trozos: «<nombre> (Rage)» sí; «House <x:str>»
     // con el lema de la casa dentro del hueco, no; «<nombre> (<tipo>)», tampoco.
@@ -305,9 +340,9 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (fin == null && inicio && !dentro && (lineas || i > 0) && _str[i] != '\n') {
                 local j = _str.find("\n", i), t = _str.slice(i, j == null ? n : j), es = parte(t);
                 if (es == null && j != null) { es = parte(t + "\n"); if (es != null) t += "\n"; }
-                while (es == null && t.len() > 0 && t[t.len() - 1] == ']' && _str[i] != '[') {  // «"lema"[/i]»
-                    local c = null;
-                    for (local k = t.find("[/"); k != null; k = t.find("[/", k + 1)) c = k;
+                while (es == null && t.len() > 0 && (t[t.len() - 1] == ']' || t[t.len() - 1] == '>') && _str[i] != '[' && _str[i] != '<') {  // «"lema"[/i]», «...</div>»
+                    local c = null, abre = t[t.len() - 1] == ']' ? "[/" : "</";
+                    for (local k = t.find(abre); k != null; k = t.find(abre, k + 1)) c = k;
                     if (c == null || c == 0) break;
                     t = t.slice(0, c);
                     es = parte(t);
@@ -351,6 +386,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         local ret = ::BattleBrothersEs.nombrePieza(_str, strs);
         if (ret == null) ret = conDuenio(_str, strs);
         if (ret == null) ret = cantidad(_str, strs);
+        if (ret == null) ret = cadaver(_str, strs);
+        if (ret == null) ret = danio(_str, strs);
         return ret != null ? ret : suma(_str, strs);
     }
 
@@ -360,7 +397,24 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     // Rosetta anotaría un fallo en el log por cada texto. Se recuerda el último
     // texto porque la regla se prueba una vez por cada palabra suya.
     local texto = null, ultimo = null;
+    // MSU colorea la cifra según suba o baje, y la que no hace ni lo uno ni lo
+    // otro la deja sin color: «Modifier: 0», «100% damage». Las capturas de cifra
+    // con etiqueta aceptan también esas dos peladas, y solo esas: para cualquier
+    // otra cifra sin color hay patrones propios.
+    local NEUTRAS = {["0"] = 1, ["+0"] = 1, ["0%"] = 1, ["+0%"] = 1, ["100%"] = 1};
+    local conColorONo = @(_etiqueta, _cifra) {
+        function search( _str, _pos ) {
+            local m = _etiqueta.search(_str, _pos);
+            if (m != null && m.begin == _pos) return m;
+            local c = _pos < _str.len() ? _str[_pos] : 0;
+            local n = c == '0' || c == '1' || c == '+' ? _cifra.search(_str, _pos) : null;
+            return n != null && n.begin == _pos && _str.slice(n.begin, n.end) in NEUTRAS ? n : m;
+        }
+    };
     if ("Rosetta" in getroottable() && "subRes" in ::Rosetta) {
+        local tipos = ::Rosetta.subRes;
+        tipos.int_tag = conColorONo(tipos.int_tag, tipos.int);
+        tipos.val_tag = conColorONo(tipos.val_tag, tipos.val);
         ::Rosetta.subRes.bbes <- {
             function search( _str, _pos ) {
                 if (_pos != 0 || _str.len() == 0) return null;

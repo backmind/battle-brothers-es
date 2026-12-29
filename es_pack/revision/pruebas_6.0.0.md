@@ -77,18 +77,35 @@ Aquí 20 reglas del corpus no funcionaban y ahora sí.
 
 ## 5. Reforged 0.10.0 y sus dependencias
 
+Primera partida el 29/12, con Stronghold. Lo que salió en inglés está arreglado en el pack de después y sin ver aún en el juego: es la lista de «Para la segunda partida».
+
+Para la segunda partida:
+
+- [ ] Los tres orígenes de Reforged: entradilla, cabeceras y colores como los demás, y «Reforged - Maestro espadachín» sin barra de desplazamiento.
+- [ ] Al pie de los tooltips de un atributo: «Base» y «Modificador», también cuando vale 0.
+- [ ] Un arma famosa: «Objeto afamado» bajo el nombre, y la ventana de comparar (Mayús) entera en castellano.
+- [ ] El tooltip de un pueblo con un contrato de mensajero: «Mensajero armado» dentro del enlace.
+- [ ] El tooltip de un enemigo: «Vuelve a actuar en 5 turnos», «Efectos», «Ventajas», y sus rasgos de raza («Orco», «Araña»).
+- [ ] Un cadáver en el campo: «Un wiederganger ha sido asesinado aquí.», y con concordancia en femenino («Una serpiente ha sido asesinada aquí.»).
+- [ ] Pausar un combate en tiempo real: «En pausa» y «(Pulsa … para reanudar)».
+- [ ] Las ventajas de la hoja del personaje, sobre todo Oportunista, Berserker, Coloso, Esquivar, Mentalidad fuerte, Frenesí asesino e Implacable, que salían en inglés.
+- [ ] Un trasfondo Bárbaro, si aparece: «Trasfondo: Bárbaro».
+
+De la primera:
+
 - [ ] Vista de probabilidades de acertar: mover el cursor en combate con la etiqueta encima de los enemigos, probar los tres estilos y pasar el ratón por la etiqueta.
 - [ ] Ajustes de esa vista: los botones y la descripción usan las mismas palabras.
-- [ ] Una localización enemiga sin explorar: la línea de la guarnición, en singular y en plural.
+- [x] Una localización enemiga sin explorar: la línea de la guarnición, en singular y en plural.
 - [ ] Mercado: comparar un objeto con el equipado (tecla de comparar).
-- [ ] Descripciones anidadas: que se fijen y dejen entrar con el ratón.
+- [x] Descripciones anidadas: que se fijen y dejen entrar con el ratón.
 - [ ] La cabaña de la bruja: el párrafo del espejo, en las dos salidas (irse y matarla).
 - [ ] Los túmulos y criptas de los draugr: el texto al llegar, entero en castellano.
 - [ ] La ficha de Resolución y las de defensa, en la hoja del personaje: el añadido de Reforged («Ver también», «Cada punto de defensa…») en castellano.
-- [ ] Pantalla de contratos: origen, distancia y quién lo ofrece.
+- [x] Pantalla de contratos: origen, distancia y quién lo ofrece.
 
 ## 6. Reforged + Stronghold
 
+- [x] Fundar la base, con su almacén (29/12, sin ver contratos).
 - [ ] Abrir un contrato de Stronghold: la línea de origen y distancia que añade Reforged.
 
 ## 7. Reforged + Fantasy Brothers 7.2b

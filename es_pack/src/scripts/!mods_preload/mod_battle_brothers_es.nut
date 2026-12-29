@@ -304,3 +304,9 @@ mod.queue(">mod_reforged", function () {
     if (!::Hooks.hasMod("mod_reforged")) return;
     ::include("mod_battle_brothers_es/reforged");
 });
+
+// Reforged crea su conexión con el JS en esta cola.
+mod.queue(">mod_reforged", function () {
+    if (::Hooks.hasMod("mod_reforged") && "UI" in ::Reforged && "JSConnection" in ::Reforged.UI)
+        ::BattleBrothersEs.Reforged.traduceComparacion(::Reforged.UI.JSConnection);
+}, ::Hooks.QueueBucket.AfterHooks);

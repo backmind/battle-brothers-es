@@ -46,8 +46,12 @@ if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
     }
 };
 
-// El juego resuelve ::include contra su raiz de datos. Aqui hay dos raices.
+// El juego resuelve ::include contra su raiz de datos. Aqui hay dos raices. Y
+// como el juego, cada fichero se ejecuta una sola vez.
+local incluidos = {};
 ::include <- function ( _p ) {
+    if (_p in incluidos) return;
+    incluidos[_p] <- true;
     try { dofile(::SQ_STDLIB + _p + ".nut", true); }
     catch (e) { dofile(::SQ_VENDOR + _p + ".nut", true); }
 };

@@ -71,3 +71,15 @@ mod_legends	[img]gfx/ui/events/event_16.png[/img] These locations are missing:\n
 mod_legends	[color=#111]Hans[/color] tries to stupefy [color=#222]Orc[/color] (Chance: 40, Rolled: 12)\n[color=#111]Hans[/color] stupefied [color=#222]Orc[/color]	[color=#111]Hans[/color] intenta pasmar a [color=#222]Orc[/color] (Probabilidad: 40, Tirada: 12)\n[color=#111]Hans[/color] pasma a [color=#222]Orc[/color]
 mod_legends	Background: Cultist Converted Cultist	Trasfondo: Cultista por conversión
 mod_fantasybro	+1 Hitpoints\n+2 Melee Defense\n+9% Melee Damage\n	+1 Puntos de vida\n+2 de Defensa cuerpo a cuerpo\n+9% de daño cuerpo a cuerpo\n
+vanilla	A Wiederganger was slain here.	Un wiederganger ha sido asesinado aquí.
+vanilla	A Serpent was slain here.	Una serpiente ha sido asesinada aquí.
+vanilla	Hans was slain here.	Hans ha sido asesinado aquí.
+vanilla	[color=#8f1e1e]Inflicts Cutting Damage [/color]\n\nUn golpe.	[color=#8f1e1e]Inflige daño cortante[/color]\n\nUn golpe.
+vanilla	[color=#8f1e1e]Inflicts 20% Cutting, 30% Blunt, 50% Piercing Damage [/color]\n\nUn golpe.	[color=#8f1e1e]Inflige daño cortante (20%), contundente (30%) y perforante (50%)[/color]\n\nUn golpe.
+vanilla	Has [color=#8f1e1e]-4%[/color] chance to hit  per tile of distance	Tiene [color=#8f1e1e]-4%[/color] de prob. de acertar por casilla de distancia
+mod_reforged	Modifier: 0	Modificador: 0
+mod_reforged	Modifier: [color=#135213]+5[/color]	Modificador: [color=#135213]+5[/color]
+mod_reforged	[u][size=15]Effects[/size][/u]	[u][size=15]Efectos[/size][/u]
+mod_reforged	<div class = rf_tacticalTooltipWaitContainer>[img]gfx/ui/icons/initiative.png[/img]Acts in 4 turns</div>	<div class = rf_tacticalTooltipWaitContainer>[img]gfx/ui/icons/initiative.png[/img]Actúa en 4 turnos</div>
+mod_reforged	Acts [again|Concept.Wait] in 5 turns	[Vuelve a actuar|Concept.Wait] en 5 turnos
+mod_reforged	<div class='attributePredictionHeader'>Base Attribute Ranges for this Background:</div><div class='attributePredictionContainer'><span class='attributePredictionRange'>[53 - 63]</span></div>	<div class='attributePredictionHeader'>Rangos de atributos base de este trasfondo:</div><div class='attributePredictionContainer'><span class='attributePredictionRange'>[53 - 63]</span></div>

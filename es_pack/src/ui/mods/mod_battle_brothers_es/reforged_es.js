@@ -37,6 +37,7 @@
 		'Perk Groups': 'Grupos de ventajas',
 		'Perks': 'Ventajas',
 		'PAUSED': 'EN PAUSA',
+		'Paused': 'En pausa',
 		'(Press Spacebar)': '(Pulsa Espacio)',
 		// Dynamic Perks (el título de su pantalla es el nombre del mod)
 		'Filter by name': 'Filtrar por nombre',
@@ -48,7 +49,16 @@
 	if (typeof WorldTownScreenHireDialogModule !== 'undefined')
 		envuelve(WorldTownScreenHireDialogModule.prototype, 'createDIV', function () { retoca(this.mDetailsPanel.Container, textos); });
 	if (typeof TacticalScreen !== 'undefined')
+	{
 		envuelve(TacticalScreen.prototype, 'createDIV', function () { retoca(this.mRF_PausedWrapper, textos); });
+		// Al pausar, Reforged vuelve a escribir los dos rótulos, ya con la tecla de los ajustes.
+		envuelve(TacticalScreen.prototype, 'RF_showMessage', function ()
+		{
+			retoca(this.mRF_PausedWrapper, textos);
+			var tecla = /^\(Press (.+) to unpause\)$/.exec(this.mRF_PausedSpacebarDiv.text());
+			if (tecla !== null) this.mRF_PausedSpacebarDiv.text('(Pulsa ' + tecla[1].replace(/\bSpace\b/g, 'Espacio').replace(/ or /g, ' o ') + ' para reanudar)');
+		});
+	}
 	if (typeof DynamicPerksOverviewScreen !== 'undefined')
 	{
 		envuelve(DynamicPerksOverviewScreen.prototype, 'createDIV', function () { retoca(this.mContainer, textos); });

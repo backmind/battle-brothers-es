@@ -63911,7 +63911,7 @@ local pairs = [
         // ]) + "[/color][/b] required)"
         mode = "pattern"
         en = "Not enough Action Points to change items ([b][color=%negative%]<cost:int>[/color][/b] required)"
-        es = "No hay suficientes Puntos de acción para cambiar de objeto (se requieren [b][color=%negative%]<cost>[/color][/b])"
+        es = "No hay suficientes puntos de acción para cambiar de objeto (se requieren [b][color=%negative%]<cost>[/color][/b])"
     }
     // context: tooltip_events.o.tactical_helper_addHintsToTooltip.tooltip.push().text
     {

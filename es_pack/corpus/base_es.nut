@@ -14006,7 +14006,7 @@ local pairs = [
     }
     {
         en = "Looking for this? Swapping any item in battle except for shields becomes a free action with no Action Point cost once every turn."
-        es = "¿Buscas esto? Cambiar cualquier objeto en la batalla, excepto escudos, se convierte en una acción gratuita sin coste de Puntos de Acción, una vez por turno."
+        es = "¿Buscas esto? Cambiar cualquier objeto en la batalla, excepto escudos, se convierte en una acción gratuita sin coste de Puntos de acción, una vez por turno."
     }
     {
         // Bullseye = "Nailed it! The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=" + this.Const.UI.Color.NegativeValue + "]75%[/color] to [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] for ranged weapons.",
@@ -14024,7 +14024,7 @@ local pairs = [
         // Berserk = "RAAARGH! Once per turn, upon killing an enemy, [color=" + this.Const.UI.Color.PositiveValue + "]4[/color] Action Points are immediately regained. Characters can not regain more than their maximum Action Points and no more than 4 for a single attack.",
         mode = "pattern"
         en = "RAAARGH! Once per turn, upon killing an enemy, <v:int_tag> Action Points are immediately regained. Characters can not regain more than their maximum Action Points and no more than 4 for a single attack."
-        es = "¡RAAARGH! Una vez por turno, al matar a un enemigo, se recuperan inmediatamente <v> Puntos de Acción. Los personajes no pueden recuperar más de sus Puntos de Acción máximos ni más de 4 por un solo ataque."
+        es = "¡RAAARGH! Una vez por turno, al matar a un enemigo, se recuperan inmediatamente <v> Puntos de acción. Los personajes no pueden recuperar más de sus Puntos de acción máximos ni más de 4 por un solo ataque."
     }
     {
         // BattleFlow = "Once per turn, killing an opponent reduces current fatigue by [color=" + this.Const.UI.Color.NegativeValue + "]-25%[/color] of the base maximum fatigue (before penalties due to armor are applied).",
@@ -14112,7 +14112,7 @@ local pairs = [
         // Pathfinder = "Learn to move on difficult terrain. Action Point costs for movement on all terrain is reduced by [color=" + this.Const.UI.Color.NegativeValue + "]-1[/color] to a minimum of 2 Action Points per tile, and Fatigue cost is reduced to half. Changing height levels also has no additional Action Point cost anymore.",
         mode = "pattern"
         en = "Learn to move on difficult terrain. Action Point costs for movement on all terrain is reduced by <v:int_tag> to a minimum of 2 Action Points per tile, and Fatigue cost is reduced to half. Changing height levels also has no additional Action Point cost anymore."
-        es = "Aprende a moverte en terrenos difíciles. Los costes de Puntos de Acción para moverte en cualquier terreno se reducen en <v>, con un mínimo de 2 Puntos de Acción por casilla, y el coste de fatiga se reduce a la mitad. Cambiar de nivel de altura ya no tiene un coste adicional de Puntos de Acción."
+        es = "Aprende a moverte en terrenos difíciles. Los costes de Puntos de acción para moverte en cualquier terreno se reducen en <v>, con un mínimo de 2 Puntos de acción por casilla, y el coste de fatiga se reduce a la mitad. Cambiar de nivel de altura ya no tiene un coste adicional de Puntos de acción."
     }
     {
         // FortifiedMind = "An iron will is not swayed from the true path easily. Resolve is increased by [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color].",
@@ -14177,7 +14177,7 @@ local pairs = [
         // SpecCrossbow = "Master crossbows and firearms, and learn where to aim best. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nAn additional [color=" + this.Const.UI.Color.PositiveValue + "]20%[/color] of damage inflicted with crossbows ignores armor.\n\nHandgonnes now require [color=" + this.Const.UI.Color.NegativeValue + "]6[/color] Action Points to reload and can be fired every turn instead of every other turn.",
         mode = "pattern"
         en = "Master crossbows and firearms, and learn where to aim best. Skills build up <v:val_tag> less Fatigue.\n\nAn additional <v2:val_tag> of damage inflicted with crossbows ignores armor.\n\nHandgonnes now require <v3:val_tag> Action Points to reload and can be fired every turn instead of every other turn."
-        es = "Domina las ballestas y armas de fuego y aprende dónde apuntar mejor. Las habilidades acumulan <v> menos de Fatiga.\n\nUn <v2> adicional del daño infligido con ballestas ignora la armadura.\n\nLos cañones de mano ahora requieren solo <v3> Puntos de Acción para recargar y se pueden disparar cada turno en lugar de cada dos turnos.\n\n«Pocas armas han matado tantos caballeros como la ballesta... y la disentería, claro»."
+        es = "Domina las ballestas y armas de fuego y aprende dónde apuntar mejor. Las habilidades acumulan <v> menos de Fatiga.\n\nUn <v2> adicional del daño infligido con ballestas ignora la armadura.\n\nLos cañones de mano ahora requieren solo <v3> Puntos de acción para recargar y se pueden disparar cada turno en lugar de cada dos turnos.\n\n«Pocas armas han matado tantos caballeros como la ballesta... y la disentería, claro»."
     }
     {
         // SpecThrowing = "Master throwing weapons to wound or kill the enemy before they even get close. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nDamage is increased by [color=" + this.Const.UI.Color.PositiveValue + "]30%[/color] when attacking at 2 tiles of distance.\n\nDamage is increased by [color=" + this.Const.UI.Color.PositiveValue + "]20%[/color] when attacking at 3 tiles of distance.",
@@ -14201,7 +14201,7 @@ local pairs = [
         // SpecDagger = "Master swift and deadly daggers. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nStab, Puncture, Deathblow, Perforate, and Skewer have a reduced Action Point cost, potentially allowing for an additional attack each turn.",
         mode = "pattern"
         en = "Master swift and deadly daggers. Skills build up <open:tag>25%<close:tag> less Fatigue.\n\nStab, Puncture, Deathblow, Perforate, and Skewer have a reduced Action Point cost, potentially allowing for an additional attack each turn."
-        es = "Domina las dagas veloces y letales. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\n«Puñalada», «Punción», «Golpe mortal», «Perforar» y «Espetón» tienen un coste de Puntos de Acción reducido, lo que puede permitir un ataque adicional cada turno.\n\n«A veces basta un palmo de acero bien puesto»."
+        es = "Domina las dagas veloces y letales. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\n«Puñalada», «Punción», «Golpe mortal», «Perforar» y «Espetón» tienen un coste de Puntos de acción reducido, lo que puede permitir un ataque adicional cada turno.\n\n«A veces basta un palmo de acero bien puesto»."
     }
     {
         // SpecSword = "Master the art of swordfighting and using your opponent\'s mistakes to your advantage. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nRiposte no longer has a penalty to hitchance.\n\nGash has a [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] lower threshold to inflict injuries.\n\nSplit and Swing no longer have a penalty to hitchance and gain [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.",
@@ -14219,7 +14219,7 @@ local pairs = [
         // SpecPolearm = "Master polearms and keeping the enemy at bay. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nPolearm skills have their Action Point cost reduced to [color=" + this.Const.UI.Color.NegativeValue + "]5[/color], and no longer have a penalty for attacking targets directly adjacent.",
         mode = "pattern"
         en = "Master polearms and keeping the enemy at bay. Skills build up <open:tag>25%<close:tag> less Fatigue.\n\nPolearm skills have their Action Point cost reduced to <open2:tag>5<close2:tag>, and no longer have a penalty for attacking targets directly adjacent."
-        es = "Domina las armas de asta y mantén al enemigo a distancia. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\nLas habilidades de armas de asta tienen su coste de Puntos de Acción reducido a <open2>5<close2>, y ya no tienen penalización al atacar a objetivos directamente adyacentes.\n\n«La maestría es lo que diferencia a un sucio campesino de un alabardero»."
+        es = "Domina las armas de asta y mantén al enemigo a distancia. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\nLas habilidades de armas de asta tienen su coste de Puntos de acción reducido a <open2>5<close2>, y ya no tienen penalización al atacar a objetivos directamente adyacentes.\n\n«La maestría es lo que diferencia a un sucio campesino de un alabardero»."
     }
     {
         // SpecHammer = "Master hammers and fighting against heavily armored opponents. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nDestroy Armor and Demolish Armor inflict [color=" + this.Const.UI.Color.PositiveValue + "]33%[/color] more damage against armor.\n\nShatter gains [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.\n\nThe Polehammer no longer has a penalty for attacking targets directly adjacent.",
@@ -64619,7 +64619,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]2[/color] Additional Action Point per tile moved"
         mode = "pattern"
         en = "<v:int_tag> Additional Action Point per tile moved"
-        es = "<v> Puntos de Acción adicionales por cada casilla movida"
+        es = "<v> Puntos de acción adicionales por cada casilla movida"
     }
     // FILE: scripts\skills\injury\broken_nose_injury.nut
     {
@@ -64817,7 +64817,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-3[/color] Action Points"
         mode = "pattern"
         en = "<v:int_tag> Action Points"
-        es = "<v> Puntos de Acción máximos"
+        es = "<v> Puntos de acción máximos"
     }
     // FILE: scripts\skills\injury\exposed_ribs_injury.nut
     {
@@ -67741,7 +67741,7 @@ local pairs = [
     }
     {
         en = "Not enough Action Points."
-        es = "No hay suficientes Puntos de acción."
+        es = "No hay suficientes puntos de acción."
     }
     {
         en = "Not enough bag space."
@@ -67787,7 +67787,7 @@ local pairs = [
         // this.Tactical.EventLog.log("[color=" + this.Const.UI.Color.NegativeValue + "]Not enough Action Points![/color]");
         mode = "pattern"
         en = "<open:tag>Not enough Action Points!<close:tag>"
-        es = "<open>¡Sin Puntos de acción suficientes!<close>"
+        es = "<open>¡Sin puntos de acción suficientes!<close>"
     }
     {
         // this.Tactical.EventLog.log("[color=" + this.Const.UI.Color.NegativeValue + "]Too much fatigue![/color]");
@@ -67907,7 +67907,7 @@ local pairs = [
         // ]) + "[/color][/b] required)"
         mode = "pattern"
         en = "Not enough Action Points to change items ([b]<items:val_tag>[/b] required)"
-        es = "No hay suficientes Puntos de acción para cambiar de objeto (se requieren [b]<items>[/b])"
+        es = "No hay suficientes puntos de acción para cambiar de objeto (se requieren [b]<items>[/b])"
     }
     {
         // text = "Equip item ([b][color=" + this.Const.UI.Color.PositiveValue + "]" + _activeEntity.getItems().getActionCost([
@@ -69948,48 +69948,35 @@ local pairs = [
         es = "Muestra en las descripciones emergentes de habilidad información de MSU, como el tipo de daño."
     }
     {
-        // MSU (hooks/skills/skill.nut, getDescription) antepone el tipo de daño a
-        // la descripción ya traducida: "[color=...]Inflicts " + tipos + " Damage [/color]\n\n" + desc.
-        // Los tipos salen de DamageTypeName; con dos, cada uno lleva su porcentaje y
-        // el segundo siempre es Piercing (weighted_container_damage_type.nut).
-        mode = "pattern"
-        en = "<open:tag>Inflicts Cutting Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño cortante<close>\n\n<desc>"
+        // MSU (hooks/config/items.nut) antepone la clase de objeto a su descripción,
+        // en rojo; varias van separadas por comas y las compone MSU con cada nombre
+        // ya traducido. El tipo de daño que antepone a las habilidades lo hace la
+        // función danio() de piezas.nut.
+        en = "Legendary Item"
+        es = "Objeto legendario"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño perforante<close>\n\n<desc>"
+        en = "Famed Item"
+        es = "Objeto afamado"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Blunt Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño contundente<close>\n\n<desc>"
+        en = "Tool"
+        es = "Herramienta"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Burning Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de fuego<close>\n\n<desc>"
+        en = "Crafting Item"
+        es = "Material de elaboración"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Unknown Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de tipo desconocido<close>\n\n<desc>"
+        en = "Trade Good"
+        es = "Mercancía"
     }
     {
+        // MSU (skill.nut, getRangedTooltip), con la precisión a cero: «Has -4%
+        // chance to hit » + « per tile of distance», con dos espacios.
         mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Blunt, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño contundente (<a>%) y perforante (<b>%)<close>\n\n<desc>"
-    }
-    {
-        mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Burning, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de fuego (<a>%) y perforante (<b>%)<close>\n\n<desc>"
-    }
-    {
-        mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Cutting, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño cortante (<a>%) y perforante (<b>%)<close>\n\n<desc>"
+        en = "Has <dist:val_tag> chance to hit  per tile of distance"
+        es = "Tiene <dist> de prob. de acertar por casilla de distancia"
     }
     {
         // @composicion
