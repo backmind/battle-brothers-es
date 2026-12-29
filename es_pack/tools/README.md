@@ -96,6 +96,7 @@ Medir cobertura es buscar ausencias: literales del juego que ningún par captura
 | `measure_coverage.py` | Cuántos literales del árbol del juego no cubre ningún par del corpus, y de qué familia son. |
 | `sq_probe_coverage.nut` | La sonda de Squirrel que `measure_coverage.py` invoca: ejecuta `::Rosetta.translate()` de verdad sobre cada literal. |
 | `barrido_frases.py` | Qué frases leería el jugador en inglés, enteras o a medias: rellena cada literal con valores plausibles y lo traduce de verdad. |
+| `lee_bateria.py` | Lee en el log del juego lo que dejó el botón «Batería de textos» del zip de depuración: grupos sin mirar, inglés dentro de un texto (con el vocabulario del corpus) y textos raros. |
 | `sq_probe_frases.nut` | La sonda que `barrido_frases.py` y `test_frases_compuestas` invocan, con el orden de reglas y la memoria del preload. |
 | `ids_census.py` | Censo de homógrafos de `m.Name` (una misma palabra inglesa que pide traducciones distintas según el objeto) para los pares por id de `corpus/ids_es.nut` (Rosetta >= 0.5.0). Necesita los dos árboles de comparación, como `gt_align.py`. |
 | `sq_stdlib_load.nut` | El `load.nut` que `test.nut` espera y el zip instalable de stdlib no trae: copiado junto al stdlib descomprimido, la batería completa de upstream corre en local. Instrucciones en su cabecera. |

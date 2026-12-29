@@ -30,17 +30,18 @@ Están en `D:\git\battle-brothers-es-wt\_qa-6.0.0\mods`, salvo los que ya hay en
 - [ ] Con el zip de depuración puesto, buscar `es-depuracion` en el log al terminar: es lo que se ha visto en inglés.
 - [ ] Ajustes de mods: los botones de lista salen en castellano, el valor cambia al pulsarlos y se conserva al guardar y volver a entrar.
 - [ ] Guardar, salir y cargar la partida.
-- [ ] Los botones del zip de depuración (Ajustes de mods, «Battle Brothers en Español (depuración)», con la campaña abierta y en una partida de pruebas): «Preparar la compañía» al empezar y «Batería de textos» al final. La batería recorre objetos, ventajas, habilidades, mapa, recetas y demás y lo escribe en el log (`es-bateria`), donde se busca el inglés después. No desbloquean logros.
+- [ ] Los botones del zip de depuración (Ajustes de mods, «Battle Brothers en Español (depuración)», con la campaña abierta y en una partida de pruebas): «Preparar la compañía» al empezar y «Batería de textos» al final. La batería recorre objetos, ventajas, habilidades, interfaz, mapa, eventos, contratos y demás y lo escribe en el log (`es-bateria`), que se lee con `es_pack/tools/lee_bateria.py`. No desbloquean logros.
 
 ## 1. Legends 20 + Stronghold
 
-Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no trae errores del pack ni inglés en pantalla.
+Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no trae errores del pack ni inglés en pantalla. La batería sí encontró textos en inglés que no se habían mirado, ya arreglados: volver a pasarla.
 
 - [x] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
 - [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
 - [ ] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Y el nombre, como nombre propio («Creciente Letal», «La Limosna», «Parapeto del Barón Ladrón»), también en las piezas que ya se tenían. Las dan los botones «Preparar la compañía» y «Dar piezas con nombre», veinte al azar.
 - [ ] La ficha de una profesión, en la hoja del personaje (sobre su icono), y la ambición de la barra del mapa cuando lleva contador («(0/4)»): el 28/12 salían en inglés o a medias.
 - [x] En el mapa, con el ratón encima de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
+- [ ] En el mapa, la ficha de una situación de un pueblo («Reclutas más probables: …»), con los oficios en castellano, y la de un pueblo hostil («Relaciones: Amenazante»): el 28/12 salían en inglés.
 - [ ] Descansar en el campamento y mirar el resumen de la mañana.
 - [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
 - [x] Con los botones «Preparar la compañía» y «Abaratar Stronghold» ya pulsados: en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía. Con el renombre a cero o negativo (el nómada empieza en -50) no deja fundar.

@@ -3104,6 +3104,30 @@ def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
     assert "FALLOS: 0" in salida, salida[-3000:]
 
 
+def test_el_lector_de_la_bateria_avisa_de_lo_que_se_escapaba(tmp_path):
+    """El 28/12 la batería dejó en el log los oficios de una situación en inglés y
+    un grupo entero sin mirar, y ninguna de las dos cosas se vio al leerlo."""
+    import lee_bateria as lb
+
+    corpus = tmp_path / "x_es.nut"
+    corpus.write_text('en = "Witchhunter"\nes = "Cazador de brujas"\nen = "Hans"\nes = "Hans"\n', encoding="utf-8")
+    log = "".join('<div class="info"><div class="text">%s</div></div>' % l for l in [
+        "[es-bateria] situación: empieza",
+        "[es-bateria] situación | x.nut | Reclutas más probables: Witchhunter | Hans vuelve",
+        "[es-bateria] situación | y.nut | Al norte de el pueblo\\n&lt;b>%cifra%&lt;/b> | [color=#1]mal",
+        "[es-bateria] situación: 2 con texto, 0 vacíos, 0 con fallo",
+        "[es-bateria] habilidad: 0 con texto, 1547 vacíos, 1 con fallo",
+        "[es-bateria-fallo] habilidad | skill.nut | the index 'skill' does not exist",
+        "[es-bateria] evento: 0 con texto, 900 sin nada pendiente, 0 con fallo",
+        "[es-depuracion] Buy the thing"])
+    textos, resumenes, fallos, vistos = lb.lee(log)
+    assert len(textos) == 4 and len(fallos) == 1 and vistos == ["Buy the thing"]
+    assert lb.ciegos(textos, resumenes) == ["habilidad"]
+    assert [(t, w) for _, t, w in lb.ingles(textos, lb.vocabulario([corpus]))] == [
+        ("Reclutas más probables: Witchhunter", ["witchhunter"])]
+    assert sorted(que for que, *_ in lb.raros(textos)) == ["contracción", "etiqueta [color] descuadrada", "variable sin rellenar"]
+
+
 def test_las_casas_que_no_cambian_llevan_su_von_escrito():
     """Rosetta, después de la 0.6.0, da por traducido un par idéntico: la regla
     «von <name:t>» sacaría «de Kaltenborn» para las casas que conservan su

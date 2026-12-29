@@ -8,7 +8,7 @@
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
-local pagina = ::MSU.Class.Mod(ID, "1.3.0", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
+local pagina = ::MSU.Class.Mod(ID, "1.4.0", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
 
 local avisa = @(_t) ::logInfo("[es-pruebas] " + _t);
 local boton = function (_id, _nombre, _texto, _hace) {
@@ -70,14 +70,22 @@ if (::Hooks.hasMod("mod_stronghold"))
 // ---- Batería de textos ---------------------------------------------------
 // Pide al juego el nombre y la ficha de todo lo que encuentra, por las mismas
 // funciones que la interfaz, y escribe el resultado en el log, una línea por
-// cosa: «[es-bateria] grupo | id | texto | texto...». No cambia la partida:
-// nada de lo que crea se mete en el inventario ni en un personaje.
+// cosa: «[es-bateria] grupo | id | texto | texto...». De lo que solo se lee en
+// crudo (eventos, contratos, tablas de cadenas) anota lo que no tiene traducción.
+// No cambia la partida: nada de lo que crea se mete en el inventario, en un
+// personaje ni en el mundo. El log se lee con es_pack/tools/lee_bateria.py.
+//
+// Nada de «"getTooltip" in objeto»: con los objetos del juego da falso si la
+// función es heredada, y las 1.547 habilidades salieron vacías el 28/12 sin que
+// nada avisara. Se llama y punto; por eso cada grupo cuenta también los vacíos.
 
-local plano = @(_t) ::std.Str.replace(::std.Str.replace(::std.Str.replace("" + _t, "\r", "(CR)"), "\n", " / "), "<", "(");
+local cambia = @(_t, _de, _a) ::std.Str.replace(_t, _de, _a);
+local plano = @(_t) cambia(cambia(cambia(cambia("" + _t, "\r", "(CR)"), "\n", "\\n"), "&", "&amp;"), "<", "&lt;");
 local anota = function (_grupo, _id, _textos) {
     local linea = "";
     foreach (t in _textos) if (t != null && t != "") linea += " | " + plano(t);
     if (linea != "") ::logInfo("[es-bateria] " + _grupo + " | " + _id + linea);
+    return linea != "";
 };
 local textosDe = null;
 textosDe = function (_ficha) {
@@ -105,23 +113,44 @@ local ficha = function (_que, _conNombre = false) {
     return ret;
 };
 local eventos = @() ::TooltipScreen.m.TooltipEvents;
+// Las cadenas de una tabla, por dentro, que se quedan como estaban al traducirlas.
+local sinTraducir = null;
+sinTraducir = function (_x, _ret, _fondo = 0) {
+    if (typeof _x == "string") { if (_x != "" && _(_x) == _x) _ret.push(_x); }
+    else if ((typeof _x == "table" || typeof _x == "array") && _fondo < 6)
+        foreach (y in _x) sinTraducir(y, _ret, _fondo + 1);
+    return _ret;
+};
+// Las pantallas de un evento, un contrato o un encuentro, en crudo: la plantilla
+// se traduce antes de rellenarla. Lo que suma su start() no está aquí.
+local pantallas = function (_x) {
+    local ret = [];
+    foreach (s in _x.m.Screens) {
+        foreach (k in ["Title", "Text"]) if (k in s) sinTraducir(s[k], ret);
+        if ("Options" in s) foreach (o in s.Options) if ("Text" in o) sinTraducir(o.Text, ret);
+    }
+    return ret;
+};
+local porFichero = @(_carpeta, _hace) function (_prueba) {
+    local rutas = ::IO.enumerateFiles(_carpeta);
+    if (rutas != null) foreach (ruta in rutas) { local f = ruta; _prueba(f, @() _hace(::new(f))); }
+};
 
+// Lo que más código del juego toca (habilidades, contratos) va al final: si algo
+// lo cerrase, lo anterior ya estaría en el log.
 local GRUPOS = [
-    ["objeto", function (_prueba) {
-        foreach (ruta in ::IO.enumerateFiles("scripts/items/")) { local f = ruta; _prueba(f, function () {
-            local it = ::new(f), nombres = [];
-            if (!("getTooltip" in it) || !("getName" in it)) return [];
-            // Las piezas famosas sortean el nombre: cuatro sorteos.
-            if ("isItemType" in it && it.isItemType(::Const.Items.ItemType.Named))
-                for (local i = 0; i < 4; i++) {
-                    it.m.Name = "";
-                    it.onAddedToStash("");
-                    nombres.push(it.getName());
-                }
-            nombres.extend(ficha(it, true));
-            return nombres;
-        }); }
-    }],
+    ["objeto", porFichero("scripts/items/", function (_it) {
+        local nombres = [];
+        // Las piezas famosas sortean el nombre: cuatro sorteos.
+        if (_it.isItemType(::Const.Items.ItemType.Named))
+            for (local i = 0; i < 4; i++) {
+                _it.m.Name = "";
+                _it.onAddedToStash("");
+                nombres.push(_it.getName());
+            }
+        nombres.extend(ficha(_it, true));
+        return nombres;
+    })],
     ["ventaja", function (_prueba) {
         // Sin preguntar a la interfaz, que solo sabe de las que tiene el personaje.
         foreach (p in ::Const.Perks.PerkDefObjects) if (p != null) {
@@ -132,19 +161,6 @@ local GRUPOS = [
             });
         }
     }],
-    ["habilidad", function (_prueba) {
-        // Se le presta el personaje para que calcule sus cifras, sin dársela.
-        local bro = ::World.getPlayerRoster().getAll()[0];
-        foreach (ruta in ::IO.enumerateFiles("scripts/skills/")) { local f = ruta; _prueba(f, function () {
-            local h = ::new(f);
-            if (!("getTooltip" in h) || !("setContainer" in h)) return [];
-            h.setContainer(bro.getSkills());
-            local ret = [_(h.getName()), _(h.getDescription())];
-            try { ret.extend(ficha(h)); } catch (e) { ret.push("(sin ficha: " + e + ")"); }
-            h.setContainer(null);
-            return ret;
-        }); }
-    }],
     ["personaje", function (_prueba) {
         foreach (bro in ::World.getPlayerRoster().getAll()) {
             local id = bro.getID();
@@ -154,15 +170,20 @@ local GRUPOS = [
             }
         }
     }],
+    ["interfaz", function (_prueba) {
+        local id = ::World.getPlayerRoster().getAll()[0].getID();
+        foreach (x in ::BattleBrothersEsInterfaz) { local cual = x; _prueba(cual, @() textosDe(eventos().onQueryUIElementTooltipData(id, cual, null))); }
+    }],
     ["asentamiento", function (_prueba) {
         foreach (s in ::World.EntityManager.getSettlements()) {
             local a = s;
             _prueba(a.getName(), @() ficha(a));
-            foreach (x in a.getSituations()) { local y = x; _prueba(a.getName() + "/situación", @() ficha(y)); }
             foreach (x in a.m.Buildings) if (x != null) { local y = x; _prueba(a.getName() + "/edificio", @() ficha(y, true)); }
             foreach (x in a.getAttachedLocations()) { local y = x; _prueba(a.getName() + "/ubicación", @() ficha(y)); }
         }
     }],
+    // Todas las que existen, no solo las que haya hoy en el mapa.
+    ["situación", porFichero("scripts/entity/world/settlements/situations/", @(_s) ficha(_s, true))],
     ["lugar", function (_prueba) {
         foreach (l in ::World.EntityManager.getLocations()) { local x = l; _prueba("" + x.getTypeID(), @() ficha(x)); }
     }],
@@ -188,23 +209,50 @@ local GRUPOS = [
         }
     }],
     ["ambición", function (_prueba) {
-        foreach (a in ::World.Ambitions.m.Ambitions) { local x = a; _prueba(x.getID(), @() [_(x.getButtonText()), "ambicion" in ::BattleBrothersEs ? ::BattleBrothersEs.ambicion(x.getUIText()) : _(x.getUIText()), _(x.getTooltipText())]); }
+        foreach (a in ::World.Ambitions.m.Ambitions) {
+            local x = a;
+            _prueba(x.getID(), @() [_(x.getButtonText()), "ambicion" in ::BattleBrothersEs ? ::BattleBrothersEs.ambicion(x.getUIText()) : _(x.getUIText()),
+                                    _(x.getTooltipText()), _(x.getSuccessText())]);
+        }
     }],
     ["origen", function (_prueba) {
         foreach (o in ::Const.ScenarioManager.getScenariosForUI()) { local x = o; _prueba(x.ID, @() [_(x.Name), _(x.Description)]); }
     }],
+    ["cadenas", function (_prueba) {
+        foreach (k, v in ::Const.Strings) { local x = v; _prueba(k, @() sinTraducir(x, [])); }
+    }, true],
+    ["evento", function (_prueba) {
+        foreach (e in ::World.Events.m.Events) { local x = e; _prueba(x.getID(), @() pantallas(x)); }
+    }, true],
+    ["habilidad", function (_prueba) {
+        // Se le presta el personaje para que calcule sus cifras, sin dársela.
+        local de = ::World.getPlayerRoster().getAll()[0].getSkills();
+        porFichero("scripts/skills/", function (_h) {
+            _h.setContainer(de);
+            // Un trasfondo escribe su historia al estrenarlo.
+            if (_h.isType(::Const.SkillType.Background)) _h.buildDescription();
+            local ret = [_(_h.getName()), _(_h.getDescription())];
+            try { ret.extend(ficha(_h)); } catch (e) { ret.push("(sin ficha: " + e + ")"); }
+            _h.setContainer(null);
+            return ret;
+        })(_prueba);
+    }],
+    ["contrato", porFichero("scripts/contracts/contracts/", pantallas), true],
+    ["encuentro", porFichero("scripts/encounters/", pantallas), true]
 ];
 
-boton("Bateria", "Batería de textos", "Recorre objetos, ventajas, habilidades, mapa y demás, y lo deja en el log. El juego se queda parado mientras dura.", function () {
+// Un grupo con el tercer valor puesto escribe solo lo que falla: que salga vacío
+// es lo bueno. En los demás, un grupo todo vacío es que no se ha mirado nada.
+boton("Bateria", "Batería de textos", "Recorre objetos, ventajas, habilidades, interfaz, mapa, eventos, contratos y demás, y lo deja en el log. El juego se queda parado mientras dura.", function () {
     foreach (g in GRUPOS) {
-        local grupo = g[0], bien = 0, mal = 0;
+        local grupo = g[0], bien = 0, vacios = 0, mal = 0;
         ::logInfo("[es-bateria] " + grupo + ": empieza");
         local prueba = function (_id, _textos) {
-            try { anota(grupo, _id, _textos()); bien++; }
+            try { if (anota(grupo, _id, _textos())) bien++; else vacios++; }
             catch (e) { mal++; ::logInfo("[es-bateria-fallo] " + grupo + " | " + _id + " | " + e); }
         };
         try { g[1](prueba); }
         catch (e) { ::logError("[es-bateria] " + grupo + " se cortó: " + e); }
-        ::logInfo("[es-bateria] " + grupo + ": " + bien + " bien, " + mal + " con fallo");
+        ::logInfo("[es-bateria] " + grupo + ": " + bien + " con texto, " + vacios + (g.len() > 2 ? " sin nada pendiente, " : " vacíos, ") + mal + " con fallo");
     }
 });
