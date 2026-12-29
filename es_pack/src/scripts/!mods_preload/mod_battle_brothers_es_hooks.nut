@@ -1372,7 +1372,7 @@ mod.queue(">mod_rosetta", function () {
     local MANOS = {["One-Handed"] = "Una mano", ["Two-Handed"] = "Dos manos"};
     local function traduceCategorias(_c) {
         local i = _c.find(", ");
-        if (i == null) return null;
+        if (i == null) return _c in MANOS ? MANOS[_c] : null;  // las armas de los gólems no dicen el tipo
         local manos = _c.slice(i + 2);
         if (!(manos in MANOS)) return null;
         local tipos = [], vistos = {};

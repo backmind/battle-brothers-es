@@ -75,14 +75,10 @@ local pairs = [
     // en base_es
     // Los nombres de estas dos facciones no se ven en el juego base; Reforged
     // los pone en enlaces (getNestedFactionName).
-    {
-        en = "Bandits"
-        es = "Bandidos"
-    }
-    {
-        en = "Desert Raiders"
-        es = "Saqueadores del desierto"
-    }
+    // en = "Bandits"
+    // en base_es
+    // en = "Desert Raiders"
+    // en base_es
     // context: ::Reforged.Config.Scouting.FactionInfo.[::Const.FactionType.Bandits].NameSingular
     {
         en = "Brigand"

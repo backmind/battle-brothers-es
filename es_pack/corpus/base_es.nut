@@ -49973,8 +49973,17 @@ local pairs = [
         es = "de <name>"
     }
     // FILE: scripts\factions\faction_manager.nut
+    {
+        // El nombre de la facción; en los contratos y eventos la misma palabra
+        // es la clave de una pantalla.
+        en = "Bandits"
+        es = "Bandidos"
+    }
     // en = "Enemy"
-    // en = "Desert Raiders"
+    {
+        en = "Desert Raiders"
+        es = "Asaltantes del desierto"
+    }
     // en = "citystatename"
     // en = "regionname"
     // en = "factionfortressname"

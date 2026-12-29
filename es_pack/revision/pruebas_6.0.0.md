@@ -37,13 +37,13 @@ Están en `D:\git\battle-brothers-es-wt\_qa-6.0.0\mods`, salvo los que ya hay en
 Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no trae errores del pack ni inglés en pantalla. La batería sí encontró textos en inglés que no se habían mirado, ya arreglados: volver a pasarla.
 
 - [x] La ventana previa a un combate, al atacar y al ser atacado: título, línea del explorador y botones en castellano, y la lista de enemigos con barra si son muchos. Legends 20.0.11 trae la suya.
-- [ ] Leer un pergamino o un libro de habilidades: ahora pide confirmación, en castellano.
+- [ ] Leer un pergamino o un libro de habilidades de Legends: ahora pide confirmación, en castellano.
 - [x] La ficha de una pieza con nombre de Legends (arma, escudo y armadura): cada línea en castellano, con su rango detrás («[20% a 40]%»). Y el nombre, como nombre propio («Creciente Letal», «La Limosna», «Parapeto del Barón Ladrón»), también en las piezas que ya se tenían. Las dan los botones «Preparar la compañía» y «Dar piezas con nombre», veinte al azar.
 - [x] La ficha de una profesión, en la hoja del personaje (sobre su icono), y la ambición de la barra del mapa cuando lleva contador («(0/4)»): el 28/12 salían en inglés o a medias.
 - [x] En el mapa, con el ratón encima de un asentamiento de una casa noble: el lema en cursiva y los rasgos en castellano.
 - [x] En el mapa, la ficha de una situación de un pueblo («Reclutas más probables: …»), con los oficios en castellano, y la de un pueblo hostil («Relaciones: Amenazante»): el 28/12 salían en inglés.
 - [ ] Con el pack del 29/12 por la tarde o posterior, lo que ahora traducen las reglas generales de `piezas.nut` y no se ha visto aún en el juego: la ficha de un grupo de enemigos en el mapa (la cantidad concuerda, «Unos pocos gatos»), la de la probabilidad de acertar en combate, el lema y los rasgos de una casa noble y la ambición con contador.
-- [ ] Descansar en el campamento y mirar el resumen de la mañana.
+- [x] Descansar en el campamento y mirar el resumen de la mañana.
 - [ ] Si salen, el contrato de los cazadores furtivos con el buhonero y el de los secuestros de las arañas: la última pantalla entera en castellano.
 - [x] Con los botones «Preparar la compañía» y «Abaratar Stronghold» ya pulsados: en el mapa, abrir el Séquito y pulsar el botón de Stronghold, sin contrato activo y en una casilla vacía. Con el renombre a cero o negativo (el nómada empieza en -50) no deja fundar.
 - [x] Fundar la base, mejorarla un nivel y mirar el resumen, los edificios y las ubicaciones.
@@ -64,8 +64,12 @@ Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no t
 
 Con el principal, el añadido para Legends y la guía de habilidades (skillbooklist). Al arrancar, Legends avisa de que no son del todo compatibles: el aviso tiene que salir en castellano.
 
-- [ ] Abrir la guía de habilidades: títulos, filtros y descripciones.
-- [ ] Una criatura de Fantasy Brothers en combate y sus tooltips.
+Partida del 30/12, con Stronghold y Legends 20.0.13: todo bien.
+
+- [x] Abrir la guía de habilidades: títulos, filtros y descripciones, con las tildes de la misma letra.
+- [x] Una criatura de Fantasy Brothers en combate y sus tooltips.
+- [x] El Portal, su lista «Viajar a …» y un viaje. El shuriken y el rifle Hextech. Un libro de habilidades al azar.
+- [x] El coste con «… tras usar …» y «… tras moverse», y «Tiene un alcance de 7 casillas».
 - [ ] Terminar la campaña o retirarse: la puntuación y la última línea de la pantalla final.
 
 ## 4. Fantasy Brothers 7.2b sin Legends
@@ -116,14 +120,14 @@ De la primera:
 
 ## 7. Reforged + Fantasy Brothers 7.2b
 
-Con el añadido para Reforged, que es de la 7.1: arranca y se juega con la 0.10.0 (29/12). Lo que salió está arreglado y sin ver aún en el juego:
+Con el añadido para Reforged, que es de la 7.1: arranca y se juega con la 0.10.0 (29/12). Lo que salió está arreglado y visto el 30/12 con Legends, salvo el pergamino, que solo falla con Reforged:
 
-- [ ] La guía de habilidades (F8): nombres y descripciones en castellano, también en «Habilidades aprendidas», y las tildes con la misma letra que el resto. Buscar «ácido» encuentra la granada.
-- [ ] El Portal del mapa: su nombre, su descripción y la lista «Viajar a …» con Ciudad Fantasía al final.
-- [ ] El shuriken («Daga/Arma arrojadiza, Una mano») y el rifle Hextech («Arma arrojadiza/Ballesta/Arco, Dos manos») y su efecto de dominio.
+- [x] La guía de habilidades (F8): nombres y descripciones en castellano, también en «Habilidades aprendidas», y las tildes con la misma letra que el resto. Buscar «ácido» encuentra la granada.
+- [x] El Portal del mapa: su nombre, su descripción y la lista «Viajar a …» con Ciudad Fantasía al final.
+- [x] El shuriken («Daga/Arma arrojadiza, Una mano») y el rifle Hextech («Arma arrojadiza/Ballesta/Arco, Dos manos») y su efecto de dominio.
 - [ ] Leer un libro de habilidades al azar: «Ganas Pergamino de habilidad: 125. Reparación arcana», sin corchetes ni «Obj+(table …)».
-- [ ] «Tiene un alcance de 7 casillas» en una habilidad de alcance.
-- [ ] En combate, elegir una habilidad o un movimiento y pasar el ratón por otra: «… tras usar …», «… tras moverse».
+- [x] «Tiene un alcance de 7 casillas» en una habilidad de alcance.
+- [x] En combate, elegir una habilidad o un movimiento y pasar el ratón por otra: «… tras usar …», «… tras moverse».
 
 Visto el 29/12:
 

@@ -82,6 +82,10 @@ def ciegos(textos, resumenes):
 
 def ingles(textos, solo_en):
     for t, de in textos.items():
+        # La descripción interna de una profesión, con su marca sin resolver: el
+        # juego enseña la ficha, que la batería recoge aparte.
+        if "[color=%passive%]" in t and de[1].startswith("scripts/skills/professions/"):
+            continue
         suyas = sorted({w.lower() for w in PALABRA.findall(MARCAS.sub(" ", t))} & solo_en)
         if suyas:
             yield de, t, suyas
