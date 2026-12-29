@@ -947,6 +947,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
     // Jimmy's Tooltips: efectos de cada herida en children.
     local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 200, type = "text", text = "Pierced Hand", children = [{id = 1, type = "text", text = "[color=%negative%]-10[/color] Melee Skill"}]}], null, null);
+    filas = ::Rosetta.translateTooltip(filas);  // la envoltura de piezas.nut entra en children
     comprueba("JT: efecto de herida", filas[0].children[0].text, ::Rosetta.translate("[color=%negative%]-10[/color] Melee Skill"));
     comprueba("JT: efecto de herida traducido", filas[0].children[0].text.find("Melee Skill") == null, true);
 }

@@ -104,6 +104,18 @@ comprueba("pelaje de lobo huargo: enlaces y coletilla",
           addon.parseString("Reduces the [Resolve|Concept.Bravery] of any opponent [engaged|Concept.ZoneOfControl] in melee by [color=#ff0000]-5[/color] during [morale checks|Concept.Morale]"),
           parseOriginal.call(addon, "Reduce la [Resolución|Concept.Bravery] de cualquier oponente [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo en [color=#ff0000]-5[/color] durante las [pruebas de moral|Concept.Morale]"));
 
+// El nombre del grupo de ventajas llega ya traducido por dynamic_perks.nut.
+comprueba("grupo de ventajas con el nombre ya en castellano",
+          addon.parseString("[Entrenado|PerkGroup+pg.rf_trained] perk group"),
+          parseOriginal.call(addon, "Grupo de ventajas [Entrenado|PerkGroup+pg.rf_trained]"));
+
+// Las líneas de dentro de una línea, a cualquier profundidad.
+local listas = ::Rosetta.translateTooltip([{id = 1, text = "Effects", children = [{id = 2, icon = "a.png"}, {id = 3, text = "Actives", children = [{id = 4, text = "Effects"}]}]}, {id = 5}]);
+comprueba("tooltip: children", listas[0].text + " " + listas[0].children[1].text + " " + listas[0].children[1].children[0].text + " " + listas[1].id, "Efectos Activas Efectos 5");
+comprueba("tooltip: ajuste bloqueado",
+          ::Rosetta.translate("Show MSU-based information in skill tooltips e.g. Damage Type.\n\n[color=#8f1e1e]Locked[/color]\nRequired by Reforged Mod (mod_reforged)"),
+          "Muestra en las descripciones emergentes de habilidad información de MSU, como el tipo de daño.\n\n[color=#8f1e1e]Bloqueado[/color]\nRequerido por Reforged Mod (mod_reforged)");
+
 // ---------------------------------------------------------------- UPD
 ::MSU.Text <- {function color( _c, _s ) { return "[color=" + _c + "]" + _s + "[/color]"; }};
 ::MSU.Table <- {function merge( _a, _b ) { foreach (k, v in _b) _a[k] <- v; return _a; }};

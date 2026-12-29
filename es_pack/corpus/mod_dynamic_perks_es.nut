@@ -29,7 +29,8 @@ local pairs = [
         // text = ::DynamicPerks.Mod.Tooltips.parseString(format("[%s|PerkGroup+%s] perk group", pg.getName(), perkGroupID))
         mode = "pattern"
         en = "[<name:str>|PerkGroup+<id:str>] perk group"
-        es = "Grupo de ventajas [<name:t>|PerkGroup+<id>]"
+        // Sin :t: el nombre llega ya traducido (dynamic_perks.nut envuelve getName).
+        es = "Grupo de ventajas [<name>|PerkGroup+<id>]"
     }
     // en = "Available, but this character has no perk point to spend"
     // en base_es

@@ -206,6 +206,22 @@ R.parDelEspejo <- function (_text) {
         if (j != null) strs[_text] <- strs[limpio].slice(0, j) + strs[R.EspejoAntes] + strs[limpio].slice(j + cabeza.len());
     }
 };
+// «Desnudo» enumera los trasfondos a los que no afecta con el nombre en crudo,
+// y el literal de «Barbarian» es el prefijo de pieza famosa («de bárbaros»): se
+// pide por el id del trasfondo.
+mod.hook("scripts/skills/special/rf_naked", function (q) {
+    q.getTooltip = @(__original) function () {
+        local ret = __original();
+        foreach (linea in ret) {
+            if (!("children" in linea)) continue;
+            foreach (i, fondo in this.m.ExcludedBackgrounds)
+                if (i < linea.children.len())
+                    linea.children[i].text = ::Rosetta.translate(linea.children[i].text, "scripts/skills/backgrounds/" + fondo + ".Name");
+        }
+        return ret;
+    };
+});
+
 mod.hook("scripts/events/events/dlc2/location/witchhut_destroyed_event", function (q) {
     q.create = @(__original) function () {
         __original();

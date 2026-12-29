@@ -930,10 +930,6 @@ if (jimmy != null && "modTacticalTooltip" in jimmy) {
     jimmy.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
         local ret = original(_tooltip, _targetedWithSkill, _entity);
         foreach (fila in ret) {
-            // Los efectos de cada herida van en children, donde translateTooltip no entra.
-            if ("children" in fila && typeof fila.children == "array")
-                foreach (h in fila.children)
-                    if (typeof h == "table" && "text" in h && typeof h.text == "string") h.text = ::Rosetta._(h.text);
             if (!("text" in fila) || typeof fila.text != "string") continue;
             local t = fila.text;
             if (::std.Str.startswith(t, "[u][size=14]") && ::std.Str.endswith(t, "[/size][/u]")) {

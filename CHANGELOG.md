@@ -19,8 +19,14 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 - **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
 - **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
 - **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
+- **Las líneas que van dentro de otra línea** en una descripción, como las listas de Reforged al pasar el ratón por un enemigo o por una casilla.
 - **El trasfondo Bárbaro**, que en la ficha del hermano se leía «Trasfondo: de bárbaros».
 - **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
+
+### Textos que no cabían
+
+- **El aviso al vender una pieza única** admite nombres de dos líneas: la segunda caía encima de la descripción.
+- **Las pestañas de Ajustes de mods** con nombre largo bajan de letra en cualquier mod, y no solo con Legends.
 
 ### Términos del juego base
 

@@ -432,4 +432,20 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             use = @(_str, _matches) ultimo
         };
     }
+    // Una línea de tooltip puede llevar otras dentro (children), y Rosetta solo
+    // traduce las de arriba. Sus enganches piden translateTooltip a la tabla en
+    // cada llamada, así que basta con cambiarla aquí.
+    if ("Rosetta" in getroottable() && "translateTooltip" in ::Rosetta) {
+        local deArriba = ::Rosetta.translateTooltip;
+        ::Rosetta.translateTooltip = function (_tooltip) {
+            local ret = deArriba.call(this, _tooltip);
+            if (ret == null) return ret;
+            foreach (i, linea in ret) {
+                if (typeof linea != "table" || !("children" in linea) || typeof linea.children != "array") continue;
+                ret[i] = clone linea;
+                ret[i].children = this.translateTooltip(linea.children);
+            }
+            return ret;
+        };
+    }
 })();

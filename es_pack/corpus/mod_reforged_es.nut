@@ -10955,6 +10955,16 @@ local pairs = [
         en = "<name:str> (<wtype:str>)"
         es = "<name:t> (<wtype:t>)"
     }
+    // El par global de «Sword» es el de la espada recta, y aquí es la clase.
+    {
+        en = "Double Grip (Sword)"
+        es = "Agarre a dos manos (Espada)"
+    }
+    {
+        // Tempo, que solo cuenta con espadas.
+        en = "Sword attacks"
+        es = "Los ataques con espada"
+    }
     // context: double_grip.q.getTooltip.getTooltip.ret.push().text.::Reforged.Mod.Tooltips.parseString()
     {
         en = "Will expire when [engaged in melee|Concept.ZoneOfControl] with multiple opponents"
@@ -11471,8 +11481,9 @@ local pairs = [
     }
     // context: tooltipsPage.::Reforged.Mod.ModSettings.addPage()
     {
+        // Es una pestaña de Ajustes de mods: 15 caracteres caben con su letra.
         en = "Tooltips"
-        es = "Descripciones emergentes"
+        es = "Descripciones"
     }
     // context: tooltipsPage.addTitle()
     {
@@ -11845,14 +11856,28 @@ local pairs = [
     // context: debugPage.::Reforged.Mod.ModSettings.addPage()
     {
         en = "Debug & Dev"
-        es = "Depuración y desarrollo"
+        es = "Depuración"
     }
     // context: debugPage.addBooleanSetting()
-    // en = "Enable for debug logging of onAnySkillExecutedFully module"  // mensaje de depuración
+    {
+        en = "onAnySkillExecutedFully"
+        es = "Registro de habilidades"
+    }
     // context: debugPage.addBooleanSetting()
-    // en = "AIAgentFixes"  // nombre de una bandera de depuración, no se muestra
+    {
+        en = "Enable for debug logging of onAnySkillExecutedFully module"
+        es = "Apunta en el registro del juego cada habilidad cuando termina de ejecutarse (módulo onAnySkillExecutedFully). Solo sirve para buscar errores."
+    }
     // context: debugPage.addBooleanSetting()
-    // en = "Enable for debug logging of AIAgentFixes module"  // mensaje de depuración
+    {
+        en = "AIAgentFixes"
+        es = "Registro de la IA"
+    }
+    // context: debugPage.addBooleanSetting()
+    {
+        en = "Enable for debug logging of AIAgentFixes module"
+        es = "Apunta en el registro del juego lo que decide la IA en combate (módulo AIAgentFixes). Solo sirve para buscar errores."
+    }
     // context: debugPage.addTitle()
     {
         en = "Dev Options"
@@ -12013,7 +12038,11 @@ local pairs = [
         en = "A rooted character is stuck in place - unable to move or be moved from their position.\n\nExamples of [effects|Concept.StatusEffect] which can cause a character to become rooted include [$ $|Skill+net_effect] and [$ $|Skill+web_effect]."
         es = "Un personaje inmovilizado queda clavado en su sitio: no puede moverse ni ser movido de su posición.\n\nEntre los [efectos|Concept.StatusEffect] que pueden inmovilizar a un personaje están [$ $|Skill+net_effect] y [$ $|Skill+web_effect]."
     }
-    // en = "Wait"
+    // El título del concepto. En el juego base es solo un comportamiento de la IA.
+    {
+        en = "Wait"
+        es = "Esperar"
+    }
     // context: ::Reforged.NestedTooltips.::Reforged.QueueBucket.FirstWorldInit.push().::MSU.Table.merge().Wait.::MSU.Class.BasicTooltip().::Reforged.Mod.Tooltips.parseString().format()
     {
         // Wait = ::MSU.Class.BasicTooltip("Wait", ::Reforged.Mod.Tooltips.parseString(format("If you are not the last character in the [turn order|Concept.Turn] in a [round|Concept.Round], you may use the Wait action. This moves you to the end of the current [turn order|Concept.Turn], allowing you to act again before the end of the [round|Concept.Round].\n\nYou can only use Wait once per [turn|Concept.Turn].%s", ::Const.CharacterProperties.InitiativeAfterWaitMult == 1.0 ? "" : "\n\nUsing Wait causes your [turn order|Concept.Turn] in the next [round|Concept.Round] to be calculated with " + ::MSU.Text.colorizeMult(::Const.CharacterProperties.InitiativeAfterWaitMult) + " " + (::Const.CharacterProperties.InitiativeAfterWaitMult > 1.0 ? "more" : "less") + " [Initiative|Concept.Initiative]."))),
@@ -17342,7 +17371,7 @@ local pairs = [
     {
         mode = "pattern"
         en = "Has <v:val_tag> chance to hit due to [<name:str>|Perk+<cls:word>]"
-        es = "Tiene un <v> de probabilidad de acertar gracias a [<name:t>|Perk+<cls>]"
+        es = "Tiene un <v> de probabilidad de acertar gracias a [<name>|Perk+<cls>]"
     }
     // FILE: scripts\skills\perks\perk_rf_king_of_all_weapons.nut
     // context: perk_rf_king_of_all_weapons.::inherit().create.m.Description

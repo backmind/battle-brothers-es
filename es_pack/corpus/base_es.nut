@@ -65413,6 +65413,14 @@ local pairs = [
         en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag>[/b][/i]\n"
         es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2>[/b][/i]\n"
     }
+    {
+        // La misma sin el salto final, como llega al pasar el ratón por una
+        // habilidad con Reforged.
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag>[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2>[/b][/i]"
+    }
     // en = "<user.getName()> uses skill <this.getName()>"
     {
         en = "Surrounded"
@@ -69941,6 +69949,12 @@ local pairs = [
         // @composicion
         en = "Logging"
         es = "Registro"
+    }
+    {
+        // @composicion
+        // Un ajuste bloqueado por otro mod: MSU lo añade a la descripción.
+        en = "Locked"
+        es = "Bloqueado"
     }
     {
         // @composicion

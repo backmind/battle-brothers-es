@@ -361,8 +361,6 @@ mod_reforged	frase	mod_reforged/hooks/skills/skill.nut	<::MSU.Text.colorizeValue
 mod_reforged	frase	mod_reforged/hooks/states/world_state.nut	 and <text>	trozo que se suma al nombre de la última fila del diálogo de combate; solo se ve dentro de la fila entera, que pide pares a mano
 mod_reforged	frase	mod_reforged/hooks/ui/screens/tooltip/tooltip_events.nut	Chances <::MSU.Text.colorPositive(to hit)> and <::MSU.Text.colorNegative(to be hit)>:	lo cubre un patrón escrito a mano
 mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	Best Hit Chance	valor de un ajuste (el código compara con el otro, «Primary Attack»); se traduce en la capa JS
-mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	Enable for debug logging of AIAgentFixes module	mensaje de depuración
-mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	Enable for debug logging of onAnySkillExecutedFully module	mensaje de depuración
 mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	Follow Display Settings	valor de un ajuste (el código compara con el otro, «Always»); se traduce en la capa JS
 mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	On Keypress	valor de un ajuste que compara el código; se traduce en la capa JS
 mod_reforged	frase	mod_reforged/msu_systems/mod_settings.nut	Primary Attack	valor de un ajuste que compara el código; se traduce en la capa JS

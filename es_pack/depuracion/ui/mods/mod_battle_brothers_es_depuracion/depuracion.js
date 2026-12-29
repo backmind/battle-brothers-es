@@ -11,7 +11,8 @@ BattleBrothersEsDepuracion.prototype = Object.create(MSUBackendConnection.protot
 BattleBrothersEsDepuracion.prototype.constructor = BattleBrothersEsDepuracion;
 
 // Palabras que no existen en castellano (ni «a», «has», «no» ni «me», que sí).
-BattleBrothersEsDepuracion.INGLES = /\b(the|of|and|your|you|with|for|is|are|will|this|that|from|by|to|an|be|can|not|it|its|at|or|more|each|their|they|when|which|was|were|been|into|than|only)\b/gi;
+// Las de juego están porque «Entrenado perk group» no lleva ninguna de las otras.
+BattleBrothersEsDepuracion.INGLES = /\b(the|of|and|your|you|with|for|is|are|will|this|that|from|by|to|an|be|can|not|it|its|at|or|more|each|their|they|when|which|was|were|been|into|than|only|perks?|group|damage|chance|hit|skills?|turns?|tiles?|armor|attacks?|against|costs?|builds?|used?|less|level)\b/gi;
 
 BattleBrothersEsDepuracion.pareceIngles = function (_t)
 {
