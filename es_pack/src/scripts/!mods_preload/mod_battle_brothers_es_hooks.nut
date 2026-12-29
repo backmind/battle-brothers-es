@@ -302,13 +302,12 @@ mod.queue(">mod_rosetta", function () {
     // ambition_manager empuja getUIText() a TopbarAmbitionModule.setText
     // (ambition_manager.nut:311,319,507) y de ahí va directo a JS: ni los
     // literales de ambición con par ni sus variantes con progreso "(n/8)"
-    // pasaban por Rosetta. Se traduce en la frontera, y el paréntesis final
-    // («(0/4)», «(Almost Over)») aparte: con él dentro, «Destroy locations
-    // controlled by orcs (0/4)» caía antes en la regla de los contratos
-    // «Destroy <destination:str>» y salía a medias. Sin subclases: hook.
+    // pasaban por Rosetta. Se traduce en la frontera; el paréntesis final
+    // («(0/4)», «(Almost Over)») lo separa la regla de las sumas (piezas.nut).
+    // Sin subclases: hook.
     mod.hook("scripts/ui/screens/world/modules/topbar/world_screen_topbar_ambition_module", function (q) {
         q.setText = @(__original) function (_text) {
-            return __original(::BattleBrothersEs.ambicion(_text));
+            return __original(::Rosetta._(_text));
         }
     })
 

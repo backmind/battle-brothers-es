@@ -17,6 +17,7 @@ foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
 // Como el preload: las reglas golosas, al final de su clave.
 ::BattleBrothersEs <- {};
 dofile(getenv("SONDA_ORDEN"), true);
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 local Str = ::std.Str;

@@ -102,7 +102,7 @@ foreach (caso in [
     ["(No Ambition)", ::Rosetta._("(No Ambition)")],
     ["Some unknown text (x)", "Some unknown text (x)"]
 ]) {
-    local r = ::BattleBrothersEs.ambicion(caso[0]);
+    local r = ::Rosetta._(caso[0]);
     if (r == caso[1]) continue;
     fallos++;
     print("  FALLO en la ambición \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");

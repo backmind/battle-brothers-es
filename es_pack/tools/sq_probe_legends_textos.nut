@@ -120,9 +120,6 @@ dofile(fuente + "!!config/profession_strings.nut", true);
         text += (i == 0 ? "" : i == _professions.len() - 1 ? _last : ", ") + ::Legends.Professions.ProfessionDefObjects[p].Name;
     return text;
 }
-// Lo que devuelve la función de Legends (config/z_mod_factions.nut) para una casa
-// con lema y dos rasgos; la real necesita una partida en curso.
-::Const.GetFactionNobleFlavorText <- @(_f) _f == null ? "" : "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 // La regla propia, la primera en todas las claves, como la deja ordenaReglas en el preload.
 foreach (reglas in amap.rules) reglas.insert(0, ::BattleBrothersEs.ReglaPropia);
@@ -323,11 +320,8 @@ foreach (en, es in {Sword = "Espada recta", Polearm = "Alabarda", Sturdy = "de r
     })(filas);
     comprueba("cabeceras y grupos sin par", Str.join("|", filas.slice(1).map(@(f) f.text)),
               "\n[u]Armas[/u]|Entrenado|Espadachín|\n[u]Enemigos[/u]");
-    ::Const.BackgroundTypeName <- {Female = "Female"};
-    ::Const.BackgroundType <- {Female = 1};
-    local fondo = {isBackgroundType = @(_t) true};
-    comprueba("tipo de trasfondo", q.getBackgroundTypes(null).call(fondo),
-              "[color=%negative%]Tipo de trasfondo: " + ::Rosetta._("Female") + "[/color]");
+    comprueba("tipo de trasfondo", ::Rosetta.translate("[color=%negative%]Background Type: Female, Crusader[/color]"),
+              "[color=%negative%]Tipo de trasfondo: " + ::Rosetta._("Female") + ", " + ::Rosetta._("Crusader") + "[/color]");
     local terreno = q.getBackgroundDescriptionTooltip(@(_d) [
         {id = 6, type = "hint", text = "[u]Terrain Movement Modifiers[/u]"},
         {id = 6, type = "hint", icon = "ui/icons/tracking_disabled.png", text = "Swamps [color=#135213]+25%[/color]"}])(false);
@@ -520,13 +514,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
 {
     // Nombres de ventaja con el color legible y lugares legendarios línea a línea.
     comprueba("color de ventaja legible", ::Legends.tooltip("Si tienes [color=%perk%]Implacable[/color]").find("#00594a") != null, true);
-    local o = {m = {Screens = [{ID = "A", Text = "", start = function (_e) {
-        this.Text = "[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.";
-    }}]}};
-    enganches["events/events/legends/legend_legendary_locations_check_event"](o);
-    local pantalla = o.m.Screens[0];
-    pantalla.start(null);
-    comprueba("lugares legendarios en castellano", pantalla.Text.find("missing") == null && pantalla.Text.find("Oracle") == null && pantalla.Text.find("concerned") == null, true);
+    local t = ::Rosetta.translate("[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.");
+    comprueba("lugares legendarios en castellano", t.find("missing") == null && t.find("Oracle") == null && t.find("concerned") == null, true);
 }
 
 // Funciones que Legends rehace en la instancia (mods_hookNewObject y Once):
@@ -761,8 +750,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     // Las ventajas de un libro son un nombre suelto en color.
     comprueba("libro: ventaja en color", ::Legends.tooltip("[color=%perk%]Dodge[/color]"), "[color=" + PERK + "]Esquivar[/color]");
     comprueba("nombre en color sin par", ::Legends.tooltip("[color=%perk%]Xyzzy[/color]"), "[color=" + PERK + "]Xyzzy[/color]");
-    comprueba("dos trozos en color no son un nombre", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
-              "[color=" + PERK + "]Dodge[/color] [color=" + PERK + "]Dodge[/color]");
+    comprueba("dos nombres en color", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
+              "[color=" + PERK + "]Esquivar[/color] [color=" + PERK + "]Esquivar[/color]");
 
     // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
     // el juego es la del preload (deja tal cual los textos de Hechos), no con
@@ -1022,11 +1011,9 @@ print("=== pantallas que Legends rehace o añade ===\n");
     comprueba("Desert en el trasfondo", q.getBackgroundDescriptionTooltip(@(_d) [{icon = "ui/icons/tracking_disabled.png", text = "Desert [color=#1]+1%[/color]"}])("")[0].text,
               "Desierto [color=#1]+1%[/color]");
     // La batería del 28/12 encontró los oficios de la situación en inglés.
-    q = {};
-    q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
-    enganches["scripts/entity/world/settlements/situations/situation"](q);
-    comprueba("reclutas de una situación", q.getTooltip(@() [{id = 1}, {text = "More likely recruits: Witchhunter, Beast Hunter"}])()[1].text,
+    comprueba("reclutas de una situación", ::Rosetta.translate("More likely recruits: Witchhunter, Beast Slayer"),
               "Reclutas más probables: " + t("Witchhunter") + ", " + t("Beast Slayer"));
+    comprueba("un solo recluta", ::Rosetta.translate("More likely recruits: Witchhunter"), "Reclutas más probables: " + t("Witchhunter"));
     comprueba("oficio con par", t("Witchhunter") != "Witchhunter" && t("Beast Slayer") != "Beast Slayer", true);
     local r = {};
     r.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
@@ -1073,11 +1060,8 @@ foreach (c in [
 }
 
 print("=== lema y rasgos de la casa noble ===\n");
-// La función de Legends es la de mentira de arriba, que legends.nut envuelve.
-comprueba("lema y rasgos", ::Const.GetFactionNobleFlavorText({}),
-    "\n[i]" + ::Rosetta.translate("\"Virtue under strength\"") + "[/i]\n[color=#8f1e1e]" + esDe("Arrogant") + "[/color], [color=#1e8f1e]" + esDe("Ambitious") + "[/color]");
-comprueba("casa con lema y rasgos", ::Rosetta.translate("House Falk" + ::Const.GetFactionNobleFlavorText({})),
-    "Casa Falk" + ::Const.GetFactionNobleFlavorText({}));
-comprueba("sin lema ni rasgos", ::Const.GetFactionNobleFlavorText(null), "");
+local lema = "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
+comprueba("casa con lema y rasgos", ::Rosetta.translate("House Falk" + lema),
+    "Casa Falk\n[i]" + ::Rosetta.translate("\"Virtue under strength\"") + "[/i]\n[color=#8f1e1e]" + esDe("Arrogant") + "[/color], [color=#1e8f1e]" + esDe("Ambitious") + "[/color]");
 
 print("FALLOS: " + ::probe.fallos + "\n");

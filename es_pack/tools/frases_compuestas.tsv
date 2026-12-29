@@ -52,3 +52,22 @@ mod_reforged	Resolve represents the willpower and bravery of characters. The hig
 mod_reforged	A higher melee defense reduces the probability of being hit with a melee attack, such as the thrust of a spear. It can be increased as the character gains experience and by equipping a good shield.\n\nCada punto de defensa [tooltip=x]actual[/tooltip] por encima de 50 cuenta como medio punto.	Una defensa cuerpo a cuerpo más alta reduce la probabilidad de ser golpeado con un ataque cuerpo a cuerpo, como el golpe de una lanza. Se puede incrementar a medida que el personaje gana experiencia y equipando un buen escudo.\n\nCada punto de defensa [tooltip=x]actual[/tooltip] por encima de 50 cuenta como medio punto.
 mod_legends	Hans has had enough of such scrolls for a lifetime.	Hans ya ha tenido pergaminos de estos para toda una vida.
 mod_sellswords	[color=%negative%]-1[/color] Action Point	[color=%negative%]-1[/color] Punto de acción
+vanilla	A few Ancient Honor Guards	Unos pocos guardias de honor ancestrales
+vanilla	Lots of Hexen	Muchas hexen
+vanilla	Some Irrlicht	Algunos fuegos fatuos
+vanilla	A plethora of Saplings	Una plétora de árboles jóvenes
+vanilla	An Alp	Un alp
+vanilla	A Webknecht Eggs	Huevos de webknecht
+vanilla	Destroy locations controlled by orcs (0/4)	Destruir lugares controlados por orcos (0/4)
+vanilla	End the war between noble houses (Almost Over)	Terminar la guerra entre casas nobles (Casi terminada)
+mod_legends	Swarm of White Direwolves	Enjambre de lobos huargo blancos
+mod_legends	Several Bandit Rabble	Unos cuantos miembros de la chusma bandida
+mod_legends	More likely recruits: Witchhunter, Beast Slayer	Reclutas más probables: Cazador de brujas, Cazador de Bestias
+mod_legends	[color=%negative%]Background Type: Lowborn, Noble[/color]	[color=%negative%]Tipo de trasfondo: De baja cuna, Noble[/color]
+mod_legends	[color=%negative%]Background Type: Noble[/color]	[color=%negative%]Tipo de trasfondo: Noble[/color]
+mod_legends	[color=%negative%]-15%[/color] Distance of 4	[color=%negative%]-15%[/color] Distancia de 4
+mod_legends	House Falk\n[i]"Virtue under strength"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]	Casa Falk\n[i]«Virtud bajo la fuerza»[/i]\n[color=#8f1e1e]Arrogante[/color], [color=#1e8f1e]Ambicioso[/color]
+mod_legends	[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.	[img]gfx/ui/events/event_16.png[/img] Faltan estos lugares:\nBiblioteca Hundida\nEl Oráculo\n\nSi no te preocupan, puedes seguir jugando.
+mod_legends	[color=#111]Hans[/color] tries to stupefy [color=#222]Orc[/color] (Chance: 40, Rolled: 12)\n[color=#111]Hans[/color] stupefied [color=#222]Orc[/color]	[color=#111]Hans[/color] intenta pasmar a [color=#222]Orc[/color] (Probabilidad: 40, Tirada: 12)\n[color=#111]Hans[/color] pasma a [color=#222]Orc[/color]
+mod_legends	Background: Cultist Converted Cultist	Trasfondo: Cultista por conversión
+mod_fantasybro	+1 Hitpoints\n+2 Melee Defense\n+9% Melee Damage\n	+1 Puntos de vida\n+2 de Defensa cuerpo a cuerpo\n+9% de daño cuerpo a cuerpo\n

@@ -18,6 +18,7 @@ dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 ::BattleBrothersEs <- {TitulosFemeninos = {}, Hechos = {}};
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
 dofile(getenv("SONDA_ORDEN"), true);
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 local Str = ::std.Str;
@@ -57,7 +58,6 @@ local enganches = {};
 ::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }};
 ::buildTextFromTemplate <- @(_text, _vars) _vars[0][1] + "/" + _vars[1][1];
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/sellswords.nut", true);
-local ALCE = "scripts/events/events/dlc4/location/tundra_elk_destroyed_event";
 local NOMADA = "scripts/scenarios/world/legends_nomad_scenario";
 local function evento( _src, _m ) {
     local q = {create = null};
@@ -96,7 +96,6 @@ foreach (caso in ["-26%[/color] Damage", "-26%[/color] Initiative", "-26%[/color
 print("=== textos compuestos ===\n");
 
 foreach (c in ::casos) {
-    if (c[3] == "alce") evento(ALCE, {Screens = [{Text = c[1]}, {Text = null}]});
     if (c[3] == "nomada") evento(NOMADA, {Description = c[1]});
     local obtenido = c[3] == "ventaja" ? ::Legends.tooltip(c[1]) : ::Rosetta.translate(c[1]);
     comprueba(c[0], obtenido, c[2]);

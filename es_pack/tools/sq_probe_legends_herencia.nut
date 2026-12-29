@@ -41,11 +41,10 @@ local function comprueba( _titulo, _ok, _detalle = "" ) {
 
 // La clase que hereda el juego: el padre con m y los métodos que envuelve el
 // pack; la hija, como las de Legends 20, sin m. Cada enganche recibe la hija.
-foreach (src in ["skills/skill", "contracts/contract", "retinue/follower"]) {
+foreach (src in ["contracts/contract", "retinue/follower"]) {
     local llamadas = [];
     local padre = {
         m = {ID = "padre"}
-        function modGetHitFactors( _ret, _tile ) { llamadas.push("modGetHitFactors"); return _ret; }
         function getUIBulletpoints( _o = true, _p = true ) { llamadas.push("getUIBulletpoints"); return []; }
         function getRequirementsForUI() { llamadas.push("getRequirementsForUI"); return []; }
     };
@@ -59,7 +58,6 @@ foreach (src in ["skills/skill", "contracts/contract", "retinue/follower"]) {
     comprueba(src + ": una hija sin m carga sin error", error == null, "error: " + error);
     // El enganche tiene que haber llegado al padre, que es donde vive la función.
     if (error == null) {
-        if (src == "skills/skill") padre.modGetHitFactors([], null);
         if (src == "contracts/contract") padre.getUIBulletpoints(true, false);
         if (src == "retinue/follower") padre.getRequirementsForUI();
         comprueba(src + ": el padre sigue respondiendo", llamadas.len() == 1,

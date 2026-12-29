@@ -126,14 +126,6 @@ if ("Legends" in getroottable() && "tooltip" in ::Legends) {
 // solo si están todos (mejor inglés entero que mezclado).
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 
-// El alce de la tundra: la pista de la cueva de hielo detrás del texto.
-::BattleBrothersEs.parDelAlce <- function (_text) {
-    local strs = ::Rosetta.maps.es.strs, pista = ::SSU.Strings.tundra_elk_destroyed_event.Hint;
-    local i = _text.find(pista);
-    if (i == null || i + pista.len() != _text.len()) return;
-    local antes = _text.slice(0, i);
-    if (antes in strs && pista in strs) strs[_text] <- strs[antes] + strs[pista];
-}
 // El origen nómada: una frase cambiada y otra al final, dentro del párrafo.
 ::BattleBrothersEs.parDelNomada <- function (_text) {
     local strs = ::Rosetta.maps.es.strs, s = ::SSU.Strings.legends_nomad_scenario;
@@ -150,13 +142,6 @@ local mod = ::Hooks.getMod("mod_battle_brothers_es");
 }
 
 if ("SSU" in getroottable() && "Strings" in ::SSU) {
-    if ("tundra_elk_destroyed_event" in ::SSU.Strings)
-        mod.hook("scripts/events/events/dlc4/location/tundra_elk_destroyed_event", function (q) {
-            q.create = @(__original) function () {
-                __original();
-                foreach (screen in this.m.Screens) if (typeof screen.Text == "string") ::BattleBrothersEs.parDelAlce(screen.Text);
-            }
-        });
     if ("legends_nomad_scenario" in ::SSU.Strings)
         mod.hook("scripts/scenarios/world/legends_nomad_scenario", function (q) {
             q.create = @(__original) function () {

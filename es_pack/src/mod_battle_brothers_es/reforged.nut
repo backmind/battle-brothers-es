@@ -178,11 +178,10 @@ mod.hook(ruta, function (q) {
 });
 
 // El evento de la bruja del base gana el espejo mágico: Reforged mete un
-// párrafo al principio de una pantalla y otro al final de otra. El texto
-// entero no tiene par, así que se registra el de la suma, y solo si están
-// todos los trozos.
+// párrafo al final de una pantalla, que traduce la regla de las sumas
+// (piezas.nut), y otro dentro de otra, detrás de la imagen. Ese parte en dos el
+// par del base, así que se registra el del texto entero, si están los trozos.
 R.EspejoAntes <- "115.png[/img]{Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n";
-R.EspejoFinal <- "\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while.";
 R.parDelEspejo <- function (_text) {
     local strs = ::Rosetta.maps.es.strs, cabeza = "115.png[/img]{";
     local i = _text.find(R.EspejoAntes);
@@ -191,9 +190,6 @@ R.parDelEspejo <- function (_text) {
         local j = limpio in strs ? strs[limpio].find(cabeza) : null;
         if (j != null) strs[_text] <- strs[limpio].slice(0, j) + strs[R.EspejoAntes] + strs[limpio].slice(j + cabeza.len());
     }
-    i = _text.find(R.EspejoFinal);
-    if (i != null && i + R.EspejoFinal.len() == _text.len() && R.EspejoFinal in strs && _text.slice(0, i) in strs)
-        strs[_text] <- strs[_text.slice(0, i)] + strs[R.EspejoFinal];
 };
 mod.hook("scripts/events/events/dlc2/location/witchhut_destroyed_event", function (q) {
     q.create = @(__original) function () {

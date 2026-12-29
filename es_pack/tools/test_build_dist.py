@@ -1749,7 +1749,7 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
                   if b.contexto == "legends_nomad_scenario.create.m.Description" and viejo.en in b.en)
     assert viejo.es in nomada.es, "InterloperOld no es un trozo del origen nómada castellano"
     monta = lambda x, v, n, s: x.replace(v, n)[:-len("[/p]")] + "\n" + s + "[/p]"
-    casos += [["alce de la tundra con la pista de SSU", alce.en + pista.en, alce.es + pista.es, "alce"],
+    casos += [["alce de la tundra con la pista de SSU", alce.en + pista.en, alce.es + pista.es, "patron"],
               ["origen nómada con las frases de SSU", monta(nomada.en, viejo.en, nueva.en, sucios.en),
                monta(nomada.es, viejo.es, nueva.es, sucios.es), "nomada"]]
     # Sin par, el texto sigue entero en inglés, sin mezclar.
@@ -2045,8 +2045,8 @@ def test_los_valores_de_las_listas_de_ajustes_tienen_traduccion(ruta):
 
 
 def test_el_espejo_del_evento_de_la_bruja_se_escribe_como_en_reforged():
-    """reforged.nut copia los dos párrafos que Reforged suma al evento de la
-    bruja. Si Reforged los cambia, el par de la suma deja de registrarse."""
+    """reforged.nut y su sonda copian los dos párrafos que Reforged suma al evento
+    de la bruja. Si Reforged los cambia, la suma deja de salir en castellano."""
     from build_dist import REPO, SRC
 
     ruta = "reforged/fuente/mod_reforged/hooks/events/events/dlc2/location/witchhut_destroyed_event.nut"
@@ -2054,7 +2054,9 @@ def test_el_espejo_del_evento_de_la_bruja_se_escribe_como_en_reforged():
     if not fuente.is_file():
         pytest.skip("sin la fuente de Reforged (lotes.py extraer)")
     codigo = (SRC / "mod_battle_brothers_es" / "reforged.nut").read_text(encoding="utf-8")
-    trozos = re.findall(r'^R\.Espejo\w+ <- ("(?:[^"\\]|\\.)*");', codigo, re.M)
+    trozos = re.findall(r'^R\.EspejoAntes <- ("(?:[^"\\]|\\.)*");', codigo, re.M)
+    sonda = (REPO / "es_pack" / "tools" / "sq_probe_reforged.nut").read_text(encoding="utf-8")
+    trozos += re.findall(r'^    local final = ("(?:[^"\\]|\\.)*");', sonda, re.M)
     assert len(trozos) == 2
     for t in trozos:
         assert t in fuente.read_text(encoding="utf-8"), t
@@ -2175,28 +2177,32 @@ def test_los_origenes_llevan_todos_el_mismo_formato():
     assert vistos > 50 and mal == []
 
 
-def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
+def test_las_sumas_estaticas_de_legends_salen_en_castellano(tmp_path):
     """Las descripciones de las tiendas del campamento y dos intros de eventos se
-    montan sumando literales; Rosetta ve la suma, así que el corpus tiene que
-    tenerla entera. Si Legends cambia un trozo, la suma del corpus deja de casar
-    y esto lo dice. Necesita la fuente de Legends; sin ella, se salta."""
+    montan sumando literales, y Rosetta ve la suma: o la tiene el corpus entera o
+    la resuelve la regla de las sumas (piezas.nut). Si Legends cambia un trozo,
+    sale en inglés y esto lo dice. Necesita la fuente de Legends, un intérprete
+    Squirrel y stdlib; sin ellos, se salta."""
     import ast
     import re
 
     import pytest
 
-    from build_dist import REPO, is_rule_pair
+    import barrido_frases
+    from build_dist import REPO
+    from check_syntax import localiza_interprete
 
     fuente = REPO / "es_pack" / "legends" / "fuente" / "scripts"
     if not fuente.is_dir():
         pytest.skip("sin la fuente de Legends (lotes.py extraer)")
+    sq, stdlib = localiza_interprete(), _stdlib_descomprimido(tmp_path / "stdlib")
+    if sq is None or stdlib is None:
+        pytest.skip("sin interprete Squirrel o sin stdlib (STDLIB_DIR o DATA_DIR en .env)")
     lit = r'"((?:[^"\\]|\\.)*)"'
 
     def cadena(s):
         return ast.literal_eval('"' + s.replace("\\'", "'") + '"')
 
-    literales = {get_field(b, "en") for b in load_blocks(REPO / "es_pack" / "corpus" / "mod_legends_es.nut")
-                 if not is_rule_pair(b)}
     sumas = {}
     for t in ["commander", "crafting", "enchanter", "fletcher", "gatherer", "healer", "rest", "scout", "training", "workshop"]:
         texto = (fuente / "entity/world/camp/buildings" / (t + "_building.nut")).read_text(encoding="utf-8")
@@ -2210,7 +2216,9 @@ def test_las_sumas_estaticas_de_legends_estan_enteras_en_el_corpus():
         texto = (fuente / "events/events/legends/scenario" / rel).read_text(encoding="utf-8")
         v = {m.group(1): cadena(m.group(2)) for m in re.finditer(r"local (\w+) = " + lit + ";", texto)}
         sumas[rel] = "[img]gfx/ui/events/%s.png[/img]" % img + "".join(v[nombre + str(i)] for i in range(1, n + 1))
-    assert [k for k, s in sumas.items() if s not in literales] == []
+    packs = [REPO / "es_pack" / "corpus" / (n + ".nut") for n in ("base_es", "ids_es", "mod_legends_es")]
+    salen = barrido_frases.traduce(list(sumas.values()), packs, tmp_path, stdlib, sq=sq)
+    assert [k for k, (clase, _) in zip(sumas, salen) if clase != "OK"] == []
 
 
 # Emulación mínima del índice de reglas del runtime (_ruleKey, _iterKeys y

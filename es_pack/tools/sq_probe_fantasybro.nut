@@ -16,6 +16,7 @@ dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
 ::BattleBrothersEs <- {Hechos = {}};
 dofile(getenv("SONDA_ORDEN"), true);
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 local Str = ::std.Str;
@@ -45,14 +46,12 @@ local function plantilla( _text, _vars ) {
     return _text;
 }
 ::buildTextFromTemplate <- @(_text, _vars) plantilla(::Rosetta._(_text), _vars);
-local delRuntime = ::buildTextFromTemplate;
 // Modern Hooks: se guarda el enganche para aplicarlo a mano a una clase falsa.
 local enganches = {};
 ::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }
                           hookTree = function ( _src, _f ) { enganches[_src] <- _f; }};
 ::Hooks.hasMod <- @(_id) _id == "mod_legends";
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/fantasybro.nut", true);
-igual("fantasybro.nut envuelve ::buildTextFromTemplate", ::buildTextFromTemplate != delRuntime, true);
 
 print("=== recluta de Fantasy Town (xxfantasytown.nut, oneG + twoG) ===\n");
 local uno = "%nam% is a local %job% born and raised right here in Fantasy Town.";
@@ -63,7 +62,6 @@ igual("el segundo fragmento empieza por espacio", dosEs.slice(0, 1), " ");
 local vars = [["nam", "Hans"], ["job", "Farmhand"], ["hom", "Bremen"], ["nmy", "House Ulmen"]];
 local hecho = ::buildTextFromTemplate(uno + dos, vars);
 igual("la plantilla pegada sale de sus dos fragmentos", hecho, plantilla(unoEs + dosEs, vars));
-igual("y queda apuntada como hecha", (unoEs + dosEs) in ::BattleBrothersEs.Hechos, true);
 igual("una plantilla con par entero no se toca",
       ::buildTextFromTemplate(uno, vars), plantilla(unoEs, vars));
 local suelta = "Nothing here. Nothing there.";

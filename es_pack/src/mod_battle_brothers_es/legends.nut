@@ -98,42 +98,6 @@ local PERK = "#00594a";
 // hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
 // también el envoltorio de Rosetta a ::buildTextFromTemplate, que
 // ::Legends.tooltip llama, así que saltarla aquí no la evita.
-// Un nombre suelto en color («[color=%perk%]Dodge[/color]», la lista de ventajas
-// de los libros) no tiene par con sus etiquetas: se traduce lo de dentro.
-local coloreado = function (_t) {
-    if (!::std.Str.startswith(_t, "[color=") || !::std.Str.endswith(_t, "[/color]")) return _t;
-    local i = _t.find("]") + 1, n = _t.len() - 8;
-    if (i >= n || _t.slice(i, n).find("[") != null) return _t;
-    return _t.slice(0, i) + ::Rosetta.translate(_t.slice(i, n)) + "[/color]";
-}
-local porLineas = function (_t) {
-    local ret = [], i = 0;
-    while (true) {
-        local j = _t.find("\n", i);
-        if (j == null) { ret.push(_t.slice(i)); return ret; }
-        ret.push(_t.slice(i, j));
-        i = j + 1;
-    }
-}
-// En las fichas de asentamientos y grupos, Legends pega bajo el nombre de la
-// casa noble su lema en cursiva y sus rasgos en color, separados por comas
-// (config/z_mod_factions.nut). La regla «House <name:str>» casa con la suma
-// entera y dejaba el resto en inglés: se traduce aquí, al montarlo.
-if ("GetFactionNobleFlavorText" in ::Const) {
-    local lema = ::Const.GetFactionNobleFlavorText;
-    ::Const.GetFactionNobleFlavorText = function (_faction) {
-        local ret = lema.call(this, _faction), Str = ::std.Str;
-        if (typeof ret != "string" || ret == "") return ret;
-        return Str.join("\n", porLineas(ret).map(function (l) {
-            if (Str.startswith(l, "[i]") && Str.endswith(l, "[/i]"))
-                return "[i]" + ::Rosetta.translate(l.slice(3, l.len() - 4)) + "[/i]";
-            return Str.join(", ", Str.split(", ", l).map(function (r) {
-                local t = coloreado(r);
-                return t == r ? ::Rosetta.translate(r) : t;
-            }));
-        }));
-    };
-}
 // Con el ajuste ShowPotentialOnItems (activo por defecto), Legends pega el rango
 // posible detrás de las líneas de toda pieza con nombre: «\n[20% to 40]%» o
 // « [100 to 140]» (helper/inventory/items_named.nut). La línea entera no tiene
@@ -160,7 +124,6 @@ local profesion = null;  // la descripción de una profesión, más abajo
     if (i == null) {
         local n = separaRango(_text), linea = n == null ? _text : _text.slice(0, n);
         args[1] = ::Rosetta.translate(linea);
-        if (args[1] == linea) args[1] = coloreado(linea);
         if (n != null) args[1] += ::std.Str.replace(_text.slice(n), " to ", " a ");
         return tooltip.acall(args);
     }
@@ -279,15 +242,6 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
                 if (c in CATEGORIAS) fila.text = "\n[u]" + CATEGORIAS[c] + "[/u]";
             }
         }
-    }
-    // «Background Type: Female, Crusader» se compone con los nombres de
-    // ::Const.BackgroundTypeName; el corpus tiene cada nombre, no la suma.
-    q.getBackgroundTypes = @(__original) function () {
-        local ret = "";
-        foreach (type, name in ::Const.BackgroundTypeName)
-            if (this.isBackgroundType(::Const.BackgroundType[type])) ret += ::Rosetta._(name) + ", ";
-        if (ret.len() == 0) return "";
-        return "[color=%negative%]Tipo de trasfondo: " + ret.slice(0, -2) + "[/color]";
     }
     // Las líneas de terreno son "<Terreno> [color=...]+25%[/color]", con el
     // nombre inglés de una tabla local de la función.
@@ -1047,38 +1001,6 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
         })
     })
 
-// modGetHitFactors (hooks/skills/skill.nut de Legends) reescribe filas de la
-// probabilidad de golpe como "<color>N%</color> <descripción>" y usa la
-// descripción inglesa de clave: se traduce la descripción después.
-::mods_hookBaseClass("skills/skill", function (o) {
-    o = nivelConId(o);
-    if (o == null || !("modGetHitFactors" in o)) return;
-    envuelveSq(o, "modGetHitFactors", @(f) function (_ret, _targetTile) {
-        local ret = f.call(this, _ret, _targetTile);
-        foreach (fila in ret) {
-            if (typeof fila != "table" || !("text" in fila) || typeof fila.text != "string") continue;
-            local s = fila.text, i = s.find("[/color] ");
-            fila.text = s.find("[color=") == 0 && i != null ? s.slice(0, i + 9) + ::Rosetta._(s.slice(i + 9)) : ::Rosetta._(s);
-        }
-        return ret;
-    })
-})
-
-// La ficha de una situación del pueblo suma los oficios que trae: «More likely
-// recruits: Witchhunter, Beast Slayer». La suma no tiene par; cada oficio, sí.
-local RECLUTAS = "More likely recruits: ";
-mod.hookTree("scripts/entity/world/settlements/situations/situation", function (q) {
-    q.getTooltip = @(__original) function () {
-        local ret = __original();
-        foreach (fila in ret) {
-            if (typeof fila != "table" || !("text" in fila) || typeof fila.text != "string" || fila.text.find(RECLUTAS) != 0) continue;
-            local oficios = ::std.Str.split(", ", fila.text.slice(RECLUTAS.len())).map(@(o) ::Rosetta._(o));
-            fila.text = "Reclutas más probables: " + oficios.reduce(@(a, b) a + ", " + b);
-        }
-        return ret;
-    }
-})
-
 // Los libros de habilidad se llaman "<libro> <grupo>" («Astrology and Tarot
 // Readings: Trained»); la suma no casa con ningún par.
 mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
@@ -1087,22 +1009,4 @@ mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
         if (libro == "" || typeof grupo != "string" || ret != libro + " " + grupo) return ret;
         return ::Rosetta._(libro) + " " + (grupo in GRUPOS ? GRUPOS[grupo] : ::Rosetta._(grupo));
     }
-})
-
-// La comprobación de lugares legendarios de Legends
-// (legend_legendary_locations_check_event) suma la cabecera, un lugar por
-// línea y el cierre, y ninguna regla casa con la suma: se traduce línea a
-// línea. Va a la instancia: la pantalla y su start se crean en create().
-::mods_hookNewObject("events/events/legends/legend_legendary_locations_check_event", function (o) {
-    foreach (s in o.m.Screens)
-        if (s.ID == "A" && "start" in s) {
-            local start = s.start;
-            s.start = function (_event) {
-                start.call(this, _event);
-                if (typeof this.Text != "string") return;
-                local t = ::std.Str.join("\n", porLineas(this.Text).map(@(l) l == "" ? l : ::Rosetta._(l)));
-                ::BattleBrothersEs.Hechos[t] <- true;
-                this.Text = t;
-            }
-        }
 })

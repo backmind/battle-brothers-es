@@ -28,6 +28,7 @@ dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 dofile(getenv("SONDA_ORDEN"), true);
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 local src = raiz + "/es_pack/src/mod_battle_brothers_es/";
@@ -185,11 +186,12 @@ foreach (c in [["You bid the witch adieu", true], ["The witch folds her fingers 
     comprueba("bruja: la pantalla sigue en el base: " + c[0], en != null, true);
     if (en == null) continue;
     local es = amap.strs[en], cab = "115.png[/img]{";
-    local suma = c[1] ? en.slice(0, en.find(cab)) + R.EspejoAntes + en.slice(en.find(cab) + cab.len()) : en + R.EspejoFinal;
+    local final = "\n\nA final search of the hut reveals a mirror standing in the corner beneath an old cloth. The frame is plain, the craftsmanship good, and the glass clearer than any you have seen in a long while.";
+    local suma = c[1] ? en.slice(0, en.find(cab)) + R.EspejoAntes + en.slice(en.find(cab) + cab.len()) : en + final;
     R.parDelEspejo(suma);
     local esperado = c[1] ? es.slice(0, es.find(cab)) + ::Rosetta.translate(R.EspejoAntes) + es.slice(es.find(cab) + cab.len())
-                          : es + ::Rosetta.translate(R.EspejoFinal);
-    comprueba("bruja con espejo: " + c[0], suma in amap.strs ? amap.strs[suma] : suma, esperado);
+                          : es + ::Rosetta.translate(final);
+    comprueba("bruja con espejo: " + c[0], ::Rosetta.translate(suma), esperado);
     comprueba("bruja con espejo, en castellano: " + c[0], esperado.find("espejo") != null, true);
 }
 // Frases que Reforged monta a trozos y que el corpus traduce con patrones

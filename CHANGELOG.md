@@ -18,6 +18,7 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 - **Las piezas con nombre de Legends**, cuando la ficha enseña el rango posible de cada valor, que es lo que viene activado, y sus efectos especiales.
 - **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
 - **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
+- **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
 - **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
 
 ### Términos del juego base

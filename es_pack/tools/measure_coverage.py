@@ -312,7 +312,7 @@ def corre_sonda(sq_bin, stdlib_dir, packs=(PACK,)):
 # descuentan por cadena exacta, nunca por regla, para que un texto nuevo de
 # un parche siga saliendo como hueco y baje la cifra.
 REVISADOS = {
-    # progreso de ambicion escrito como codigo: lo cubren los patrones "<text:str> (<n:int>/N)" via el hook de la barra superior (caso 18)
+    # progreso de ambicion escrito como codigo: lo cubre la regla de las sumas (piezas.nut) via el hook de la barra superior (caso 18)
     '<this.m.UIText> (<d>/25)',
     '<this.m.UIText> (<this.Math.min(12, this.World.Statistics.getFlags().get(ItemsCrafted))>/12)',
     '<this.m.UIText> (<this.Math.min(2, this.getBrosWithMastery())>/2)',
