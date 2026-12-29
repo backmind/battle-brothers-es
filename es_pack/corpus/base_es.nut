@@ -31574,14 +31574,23 @@ local pairs = [
         en = "Relations: <playerrelationastext:str>"
         es = "Relaciones: <playerrelationastext>"
     }
-    // La escalera de relaciones como literales (ganan siempre a la regla de arriba); vistos "Open" y "Neutral" crudos en la QA del 24/08
+    // La escalera de relaciones como literales (ganan siempre a la regla de arriba); vistos "Open" y "Neutral" crudos en la QA del 24/08.
+    // Están los nueve de Const.Strings.Relations y con sus mismas palabras: "Threatening" y "Unfriendly" faltaban (batería del 28/12)
     {
         en = "Relations: Hostile"
         es = "Relaciones: Hostil"
     }
     {
+        en = "Relations: Threatening"
+        es = "Relaciones: Amenazante"
+    }
+    {
+        en = "Relations: Unfriendly"
+        es = "Relaciones: Poco amigable"
+    }
+    {
         en = "Relations: Cold"
-        es = "Relaciones: Frío"
+        es = "Relaciones: Distante"
     }
     {
         en = "Relations: Neutral"
@@ -31589,7 +31598,7 @@ local pairs = [
     }
     {
         en = "Relations: Open"
-        es = "Relaciones: Abierto"
+        es = "Relaciones: Cordial"
     }
     {
         en = "Relations: Friendly"
@@ -31601,7 +31610,7 @@ local pairs = [
     }
     {
         en = "Relations: Allied"
-        es = "Relaciones: Aliado"
+        es = "Relaciones: En alianza"
     }
     // FILE: scripts\entity\world\settlements\buildings\alchemist_building.nut
     {

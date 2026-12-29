@@ -1362,7 +1362,8 @@ mod.queue(">mod_rosetta", function () {
         Firearm = "Arma de fuego", Flail = "Mayal", Hammer = "Martillo", Mace = "Maza",
         ["Musical Instrument"] = "Instrumento musical", Polearm = "Arma de asta", Sling = "Honda",
         Spear = "Lanza", Staff = "Bastón", Sword = "Espada", ["Throwing Weapon"] = "Arma arrojadiza",
-        Whip = "Látigo"
+        Whip = "Látigo",
+        ["Mystic Staff"] = "Bastón místico"  // lo añade Legends (config/weapon_types.nut)
     };
     local MANOS = {["One-Handed"] = "Una mano", ["Two-Handed"] = "Dos manos"};
     local function traduceCategorias(_c) {

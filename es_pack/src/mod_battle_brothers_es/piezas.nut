@@ -172,6 +172,9 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             foreach (trozo in split(_str, "\r")) limpio += trozo;
             return ::Rosetta.translate(limpio);
         }
+        // La línea de grupos de ventajas de Legends, que define legends.nut.
+        local linea = "grupos" in ::BattleBrothersEs ? ::BattleBrothersEs.grupos(_str) : null;
+        if (linea != null) return linea;
         local strs = ::Rosetta.maps.es.strs;
         local ret = ::BattleBrothersEs.nombrePieza(_str, strs);
         return ret != null ? ret : conDuenio(_str, strs);

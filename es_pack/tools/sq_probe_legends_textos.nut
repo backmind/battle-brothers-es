@@ -124,6 +124,8 @@ dofile(fuente + "!!config/profession_strings.nut", true);
 // con lema y dos rasgos; la real necesita una partida en curso.
 ::Const.GetFactionNobleFlavorText <- @(_f) _f == null ? "" : "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
+// La regla propia, la primera en todas las claves, como la deja ordenaReglas en el preload.
+foreach (reglas in amap.rules) reglas.insert(0, ::BattleBrothersEs.ReglaPropia);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 // legends.nut pone su propio color a los nombres de ventaja (%perk%).
@@ -295,6 +297,9 @@ foreach (caso in [
     ["Polearm, Shield or Axe perk groups", "De los grupos de ventajas Arma de asta, Escudo o Hacha"],
     ["Shield, Axe, Mace or Sturdy perk groups", "De los grupos de ventajas Escudo, Hacha, Maza o Recio"],
     ["Shield, Berserker or Axe perk groups", "De los grupos de ventajas Escudo, Berserker o Hacha"],
+    // Dos que chocan, y cinco grupos: con las reglas del corpus se quedaban en inglés (28/12).
+    ["Sword or Polearm perk groups", "De los grupos de ventajas Espada o Arma de asta"],
+    ["Sparring, Trained, Fast, Juggler or Agile perk groups", "De los grupos de ventajas Práctica de combate, Entrenado, Rápido, Malabarista o Agilidad"],
 ]) comprueba("línea «" + caso[0] + "»", ::Rosetta.translate(linea + "From the " + caso[0] + "[/color]"),
              linea + caso[1] + "[/color]");
 // Los pares globales no cambian: siguen siendo el objeto y el adjetivo.
@@ -1016,6 +1021,13 @@ print("=== pantallas que Legends rehace o añade ===\n");
     enganches["scripts/skills/backgrounds/character_background"](q);
     comprueba("Desert en el trasfondo", q.getBackgroundDescriptionTooltip(@(_d) [{icon = "ui/icons/tracking_disabled.png", text = "Desert [color=#1]+1%[/color]"}])("")[0].text,
               "Desierto [color=#1]+1%[/color]");
+    // La batería del 28/12 encontró los oficios de la situación en inglés.
+    q = {};
+    q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
+    enganches["scripts/entity/world/settlements/situations/situation"](q);
+    comprueba("reclutas de una situación", q.getTooltip(@() [{id = 1}, {text = "More likely recruits: Witchhunter, Beast Hunter"}])()[1].text,
+              "Reclutas más probables: " + t("Witchhunter") + ", " + t("Beast Slayer"));
+    comprueba("oficio con par", t("Witchhunter") != "Witchhunter" && t("Beast Slayer") != "Beast Slayer", true);
     local r = {};
     r.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/entity/world/camp/buildings/gatherer_building"](r);

@@ -15813,7 +15813,7 @@ local pairs = [
         // this.m.Name = this.Const.Strings.MercenaryCompanyNames[this.Math.rand(0, this.Const.Strings.MercenaryCompanyNames.len() - 1)] + "’s Tower";
         mode = "pattern"
         en = "<merc_company:str>’s Tower"
-        es = "Torre de <merc_company>"
+        es = "Torre de <merc_company:t>"
     }
     // FILE: scripts\events\events\cr_companion_event.nut
     // context: cr_companion_event.create.m.Screens.push().start.bag.m.Name

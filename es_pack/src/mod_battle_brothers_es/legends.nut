@@ -244,6 +244,21 @@ local terreno = @(_n) _n == "Desert" ? "Desierto" : ::Rosetta._(_n);
 // token); van con el nombre que les dan las reglas de la línea de grupo.
 local GRUPOS = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio",
                 Swordsman = "Espadachín", Trained = "Entrenado"};
+// La última línea de cada ventaja: «From the Sparring, Trained, Fast, Juggler or
+// Agile perk groups». El corpus tenía una regla por número de grupos y otra por
+// cada sitio que podía ocupar un nombre de GRUPOS, hasta cuatro: con cinco se
+// quedaba en inglés, o «Sword» salía «Espada recta» (batería del 28/12). La llama
+// la regla propia de piezas.nut. La descripción de delante ya viene en castellano.
+::BattleBrothersEs.grupos <- function (_t) {
+    local i = _t.find(GRUPO);
+    if (i == null || !::std.Str.endswith(_t, "[/color]")) return null;
+    local cola = _t.slice(i + GRUPO.len()), j = cola.find(" perk group");
+    if (j == null) return null;
+    local nombres = ::std.Str.split(", ", ::std.Str.replace(cola.slice(0, j), " or ", ", "))
+        .map(@(g) g in GRUPOS ? GRUPOS[g] : ::Rosetta._(g));
+    return _t.slice(0, i) + "[color=#0b0084]" + (nombres.len() == 1 ? "Del grupo de ventajas " : "De los grupos de ventajas ")
+        + enumera(nombres, "o") + "[/color]";
+};
 // Las cabeceras de categoría llegan como "\n[u]Weapon[/u]", sin par.
 local CATEGORIAS = {Weapon = "Armas", Defense = "Defensa", Traits = "Rasgos", Enemy = "Enemigos",
                     Class = "Clase", Profession = "Profesión", Magic = "Magia", Other = "Otros", Special = "Especial"};
@@ -1047,6 +1062,21 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
         }
         return ret;
     })
+})
+
+// La ficha de una situación del pueblo suma los oficios que trae: «More likely
+// recruits: Witchhunter, Beast Slayer». La suma no tiene par; cada oficio, sí.
+local RECLUTAS = "More likely recruits: ";
+mod.hookTree("scripts/entity/world/settlements/situations/situation", function (q) {
+    q.getTooltip = @(__original) function () {
+        local ret = __original();
+        foreach (fila in ret) {
+            if (typeof fila != "table" || !("text" in fila) || typeof fila.text != "string" || fila.text.find(RECLUTAS) != 0) continue;
+            local oficios = ::std.Str.split(", ", fila.text.slice(RECLUTAS.len())).map(@(o) ::Rosetta._(o));
+            fila.text = "Reclutas más probables: " + oficios.reduce(@(a, b) a + ", " + b);
+        }
+        return ret;
+    }
 })
 
 // Los libros de habilidad se llaman "<libro> <grupo>" («Astrology and Tarot
