@@ -1,12 +1,13 @@
-// Comprueba con el código real de la guía de habilidades de Fantasy Brothers
-// (skillbooklist) y el runtime de Rosetta que fantasybro_guia.nut la entrega en
-// castellano: los rótulos de la ventana, el nombre, la descripción y las líneas
-// de cada habilidad. Los encabezados siguen en inglés, porque su JS los
-// reconoce así, y viajan con su traducción en EncabezadosEs.
+// Checks with the real code of the Fantasy Brothers skill guide (skillbooklist)
+// and the Rosetta runtime that fantasybro_guia.nut delivers it in Spanish: the
+// labels of the window, and the name, description and lines of each skill. The
+// headings stay in English, because its JS recognizes them that way, and travel
+// with their translation in EncabezadosEs.
 //
-// Uso (lo lanza test_build_dist.py): las variables de sq_probe_fantasybro.nut y
-//   GUIA_DIR=<skillbooklist descomprimido>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py): the variables of sq_probe_fantasybro.nut
+// and
+//   GUIA_DIR=<unzipped skillbooklist>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR"), guia = getenv("GUIA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -44,7 +45,8 @@ local NOMBRE = "116. Battle Domination Aura";
 local DESCRIPCION = "While active, consumes 3 Fatigue at the start of a new round to grant a buff to all allies within 2 tiles for this round, increasing all their stats by +3.";
 local LINEA = "[color=#8f1e1e]-50%[/color] Chance to Hit.";
 ::Const <- {UI = {Color = {NegativeValue = "#8f1e1e"}}};
-// Como en el juego: los campos son de la clase base, y la hija los hereda.
+// As in the game: the fields belong to the base class, and the child inherits
+// them.
 local padre = {ID = "actives.sb_prueba", Name = NOMBRE, Description = DESCRIPCION, ActionPointCost = 4, FatigueCost = 15};
 local datos = ::SkillbookRuntime.collect(["scripts/skills/actives/sb_prueba"], @(_path) {
     m = {}.setdelegate(padre)

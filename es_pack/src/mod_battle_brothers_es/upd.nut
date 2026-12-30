@@ -1,18 +1,18 @@
-// Enganche con Unified Perk Descriptions (UPD). Lo incluye el preload desde su
-// cola: después de UPD y de Rosetta, que envuelve ::UPD.getDescription para
-// traducir cada trozo antes de componer, y antes de Reforged, que compone sus
-// descripciones al cargar.
+// Hook for Unified Perk Descriptions (UPD). The preload includes it from its
+// queue: after UPD and after Rosetta, which wraps ::UPD.getDescription to
+// translate each fragment before composing, and before Reforged, which composes
+// its descriptions while loading.
 //
-// Las cabeceras ("Requires:", "Passive:"...) las pone UPD al componer leyendo
-// este array en cada llamada.
+// The headings ("Requires:", "Passive:"...) are added by UPD when composing,
+// reading this array on each call.
 ::UPD.Strings.HeaderString = ["Requiere", "Pasiva", "Activa", "Efecto único"];
 
-// UPD compone las descripciones de sus ventajas vanilla en su propia cola,
-// antes de que exista el envoltorio de Rosetta, así que salen en inglés. Volver
-// a incluir su fichero no vale: el juego solo ejecuta cada fichero una vez (se
-// vio en partida el 29/12, con siete ventajas en inglés). Se traducen ya
-// compuestas, línea a línea, y se guardan donde las dejó UPD. Reforged sustituye
-// después 40 de ellas por las suyas; las otras se quedan estas.
+// UPD composes the descriptions of its vanilla perks in its own queue, before
+// the Rosetta wrapper exists, so they come out in English. Including its file
+// again does not work: the game runs each file only once (seen in play on 29
+// Dec, with seven perks in English). They are translated once composed, line by
+// line, and stored where UPD left them. Reforged later replaces 40 of them with
+// its own. The others keep these.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.descripcionUPD <- function (_texto) {
     local cabeceras = {["Requires"] = "Requiere", ["Passive"] = "Pasiva", ["Active"] = "Activa", ["One-Time Effect"] = "Efecto único"};
@@ -23,7 +23,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         if (linea.find(vineta) == 0) {
             linea = vineta + ::Rosetta.translate(linea.slice(vineta.len()));
         } else if (a != null && b != null && linea.slice(a + 3, b) in cabeceras) {
-            // Tras «Requires:» va el requisito, en su propia etiqueta de color.
+            // After "Requires:" comes the requirement, in its own color tag.
             local resto = linea.slice(b + 13), c = resto.find("] "), d = resto.find("[/color]");
             if (c != null && d != null) resto = resto.slice(0, c + 2) + ::Rosetta.translate(resto.slice(c + 2, d)) + resto.slice(d);
             linea = linea.slice(0, a + 3) + cabeceras[linea.slice(a + 3, b)] + ":[/u][/color]" + resto;

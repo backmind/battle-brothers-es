@@ -1,26 +1,27 @@
-// Enganche con Sellswords Updated (SSU). Lo incluye el preload desde su cola,
-// solo si SSU está y después de él y de Legends.
+// Hook for Sellswords Updated (SSU). The preload includes it from its queue,
+// only if SSU is present and after it and after Legends.
 //
-// SSU retoca en su cola descripciones de ventajas de Legends, y el texto
-// resultante no tiene par. Las descripciones de ventajas pasan por
-// ::Legends.tooltip, que el pack ya envuelve en legends.nut para traducir el
-// texto crudo. Aquí se envuelve otra vez: legends.nut recibe el castellano
-// (Rosetta lo deja como está). Sirve en cualquier orden de los dos envoltorios:
-// si legends.nut queda por fuera, su búsqueda del par falla y el texto llega
-// aquí en inglés; si queda por dentro, la línea «From the X perk group» que
-// añade Legends al volver al menú viene detrás y se conserva.
+// SSU changes Legends perk descriptions in its queue, and the resulting text has
+// no pair. The perk descriptions go through ::Legends.tooltip, which the pack
+// already wraps in legends.nut to translate the raw text. Here it is wrapped
+// again: legends.nut receives the Spanish (Rosetta leaves it as it is). It works
+// with the two wrappers in either order: if legends.nut ends up outside, its
+// search for the pair fails and the text arrives here in English. If it ends up
+// inside, the "From the X perk group" line that Legends adds on returning to the
+// menu comes after and is kept.
 //
-// Lo que SSU monta en otros sitios (el temporizador de la arena, el daño de
-// Muscularity) son patrones del corpus.
+// What SSU builds in other places (the arena timer, the damage of Muscularity)
+// are corpus patterns.
 
-// Ventajas en las que SSU cambia una frase con MSU.String.replace. Se deshace
-// el cambio para dar con el par de Legends y se rehace en castellano, con la
-// frase que usa ese corpus.
+// Perks in which SSU changes a sentence with MSU.String.replace. The change is
+// undone to find the Legends pair and made again in Spanish, with the sentence
+// that that corpus uses.
 local FRASES = [
-    // 5 Spec* de armas de asta.
+    // 5 polearm Spec* perks.
     ["has a reduced penalty", "no longer has a penalty", "ya no tiene penalización", "tiene una penalización reducida"],
     ["have a reduced penalty", "no longer have a penalty", "ya no tienen penalización", "tienen una penalización reducida"],
-    // Desde la 9.0, también la Represalia de la maza y el tope de Ligero.
+    // Since 9.0, also the mace's Represalia (Retaliation) and the cap of Ligero
+    // (Nimble).
     ["now has [color=%positive%]35%[/color] chance to apply", "now has [color=%positive%]75%[/color] to apply",
      "ahora tiene un [color=%positive%]75%[/color] de probabilidad", "ahora tiene un [color=%positive%]35%[/color] de probabilidad"],
     ["body and head armor above 15, and is gone at 20.", "body and head armor above 15.",
@@ -47,18 +48,19 @@ local sustituye = function (_s, _de, _a) {
     return es;
 }
 
-// Sellswords 9 guarda sus textos en ::SSU.Strings y rellena los huecos {1}, {2}
-// con ::SSU.text. El par del corpus es la plantilla, así que se traduce antes de
-// rellenarla; el resultado ya está en castellano y Rosetta lo deja como está.
+// Sellswords 9 keeps its texts in ::SSU.Strings and fills in the gaps {1}, {2}
+// with ::SSU.text. The corpus pair is the template, so it is translated before
+// it is filled in. The result is already in Spanish and Rosetta leaves it as it
+// is.
 //
-// - Los valores llegan casi siempre traducidos (nombres de personajes, objetos y
-//   habilidades) o son números. Los que el mod saca en crudo se traducen según
-//   la plantilla: TRADUCIBLES dice qué huecos. No se traducen todos porque un
-//   hermano puede llamarse como una palabra con par.
-// - El artículo inglés de «You gain {1}{2}» se quita.
-// - Las plantillas que dan nombre a algo que se guarda en la partida (la torre
-//   de una compañía, la bolsa de un compañero) no se tocan: se guarda el inglés
-//   y al mostrarlo casan con su patrón del corpus.
+// - The values almost always arrive translated (names of characters, items and skills) or
+//   are numbers. Those that the mod gives raw are translated depending on the template:
+//   TRADUCIBLES says which gaps. Not all of them are translated because a brother can have
+//   a word with a pair as his name.
+// - The English article of "You gain {1}{2}" is removed.
+// - The templates that name something saved in the campaign (the tower of a company, the
+//   bag of a companion) are not touched: the English is saved and, when shown, it matches
+//   its corpus pattern.
 local TRADUCIBLES = {
     ["{1} Fulfilled"] = [0],
     ["{1} shakes off the stun but loses {2}"] = [1],
@@ -82,7 +84,8 @@ local TRADUCIBLES = {
 local GUARDADAS = {["{1}’s Tower"] = true, ["{1}'s Bag"] = true};
 local ARTICULOS = {["a "] = true, ["an "] = true};
 
-// Un valor puede llegar con su color puesto: [color=#1e468f]Dryad Horns[/color].
+// A value can arrive with its color already on: [color=#1e468f]Dryad
+// Horns[/color].
 local traduceValor = function (_v) {
     local fin = "[/color]";
     if (typeof _v != "string" || _v.find("[color=") != 0 || _v.len() < fin.len() || _v.slice(-fin.len()) != fin)
@@ -101,10 +104,11 @@ local traduceValor = function (_v) {
 }
 
 if ("SSU" in getroottable() && "text" in ::SSU) {
-    // La descripción del origen de mercenarios lleva dentro la ventaja elegida.
+    // The description of the sellswords origin contains the chosen perk.
     if ("ssu_sellswords_scenario" in ::SSU.Strings)
         TRADUCIBLES[::SSU.Strings.ssu_sellswords_scenario.Description] <- [0];
-    // Las armas higgarianas llevan dentro el nombre y la descripción del arma base.
+    // The higgarian weapons contain the name and the description of the base
+    // weapon.
     if ("ssu_higgarian_weapon" in ::SSU.Strings)
         foreach (t in ["Name", "Description"]) TRADUCIBLES[::SSU.Strings.ssu_higgarian_weapon[t]] <- [0];
     local text = ::SSU.text, plantilla = ::BattleBrothersEs.plantillaSellswords;
@@ -124,12 +128,14 @@ if ("Legends" in getroottable() && "tooltip" in ::Legends) {
     }
 }
 
-// Textos que SSU suma a uno de Legends o del juego base al crear el evento o el
-// origen. Los trozos tienen par y la suma no: se apunta el par de la suma, y
-// solo si están todos (mejor inglés entero que mezclado).
+// Texts that SSU adds to one of Legends or of the base game when creating the
+// event or the origin. The fragments have a pair and the concatenation does not:
+// the pair of the concatenation is registered, and only if all of them are there
+// (the whole text in English is better than a mixture).
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 
-// El origen nómada: una frase cambiada y otra al final, dentro del párrafo.
+// The nomad origin: one sentence changed and another at the end, inside the
+// paragraph.
 ::BattleBrothersEs.parDelNomada <- function (_text) {
     local strs = ::Rosetta.maps.es.strs, s = ::SSU.Strings.legends_nomad_scenario;
     foreach (t in [s.InterloperOld, s.InterloperNew, s.DirtyFighters]) if (!(t in strs)) return;
@@ -154,9 +160,9 @@ if ("SSU" in getroottable() && "Strings" in ::SSU) {
         });
 }
 
-// ssu_explore_treasures_contract rellena %prizetype% con una palabra del
-// código: «un objeto afamado de tipo weapon». Suelta no puede llevar par,
-// porque es también el nombre de ranuras y sprites.
+// ssu_explore_treasures_contract fills in %prizetype% with a word from the code:
+// "un objeto afamado de tipo weapon" ("a famed item of type weapon"). On its own
+// it cannot have a pair, because it is also the name of slots and sprites.
 local TIPOS = {weapon = "arma", shield = "escudo", armor = "armadura", helmet = "casco"};
 local previa = ::buildTextFromTemplate;
 ::buildTextFromTemplate = function (_text, _vars) {

@@ -1,10 +1,11 @@
-// La línea del pack bajo el aviso del menú principal (el de abajo a la
-// derecha). Sale con cualquier aviso: el de vanilla (siempre el mismo, los DLC
-// no lo cambian) o el de Legends, que lo sustituye. Se añade DESPUÉS de que el
-// aviso se pinte, así que da igual el orden en que se envuelva setMOTD: si
-// legends_es.js lo traduce antes o después, la línea va siempre al final.
+// The pack's line under the main menu notice (the one at the bottom right). It
+// shows with any notice: the base game one (always the same, the DLCs do not
+// change it) or the Legends one, which replaces it. It is added AFTER the
+// notice is painted, so the order in which setMOTD gets wrapped does not
+// matter: whether legends_es.js translates it before or after, the line always
+// goes at the end.
 //
-// VERSION tiene que coincidir con la del pack: lo comprueba test_build_dist.
+// VERSION has to match the pack's version: test_build_dist checks it.
 (function ()
 {
 	var VERSION = '6.0.0';
@@ -16,8 +17,9 @@
 		if (motd.length === 0) return;
 		motd.find('.es-motd').remove();
 		motd.append($('<div class="es-motd"/>').css({ 'margin-top': '1.0rem' }).text(linea));
-		// Legends da al recuadro un alto fijo (12.4rem) que su bienvenida ya
-		// llena: la línea quedaba fuera. Anclado por abajo, crece hacia arriba.
+		// Legends gives the box a fixed height (12.4rem) that its welcome text
+		// already fills: the line was left outside. As the box is anchored at the
+		// bottom, it grows upwards.
 		motd.closest('.motd-container').css({ 'height': 'auto' });
 	};
 
@@ -32,10 +34,11 @@
 		};
 	}
 
-	// El aviso ya está pintado cuando el juego carga este fichero. Con Legends,
-	// legends_es.js lo repinta traducido al cargarse (y se lleva la línea): por
-	// eso queda a mano para que lo llame tras repintar, y además se repone un
-	// momento después, cargue antes o después que este fichero.
+	// The notice is already painted when the game loads this file. With Legends,
+	// legends_es.js repaints it translated when it loads (and takes the line away
+	// with it): that is why this function is left within reach, so that
+	// legends_es.js calls it after repainting. The line is also put back a moment
+	// later, whether that file loads before or after this one.
 	window.BattleBrothersEsPortada = pon;
 	try { pon(); } catch (e) {}
 	setTimeout(function () { try { pon(); } catch (e) {} }, 500);

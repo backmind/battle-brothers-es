@@ -1,21 +1,23 @@
-// Comprueba contra el runtime real de Rosetta y el pack construido el caso 44
-// de los hooks: los nombres que el juego compone con el título pegado
-// (campeones de las tablas de aparición, jefe nómada, noble, y los valores de
-// plantilla como %barbarianname%) salen con el título en castellano, y el
-// nombre de un personaje común no se toca. Y el caso 41, el tipo de arma.
+// Checks Case 44 of the hooks against the real Rosetta runtime and the built
+// pack: the names that the game composes with the title attached (champions
+// from the spawn tables, nomad leader, noble, and template values such as
+// %barbarianname%) come out with the title in Spanish, and the name of a common
+// character is not touched. And Case 41, the weapon type.
 //
-// Uso (lo lanza test_build_dist.py, que construye el pack en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
-//   SONDA_PACKS=<base_es.nut;ids_es.nut> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py, which builds the pack in a temporary
+// folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
+//   SONDA_PACKS=<base_es.nut;ids_es.nut> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
 ::Rosetta.activate("es");
 
-// Lo poco de Modern Hooks y del juego que toca el fichero de hooks al cargarse:
-// cada enganche se guarda para llamarlo a mano y la cola corre en el acto.
+// The little of Modern Hooks and of the game that the hooks file touches while
+// loading: each hook is stored to be called by hand and the queue runs on the
+// spot.
 local enganches = {}, arboles = {};
 local modo = {
     require = function (...) {}
@@ -50,7 +52,7 @@ local function entidad( _nombre ) {
 local q = {};
 q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
 enganches["scripts/entity/tactical/tactical_entity_manager"](q);
-// El setupEntity del juego: le pasa al personaje el nombre de su tropa.
+// The game's setupEntity: it gives the character the name of its troop.
 local setup = q.setupEntity(function ( _e, _t ) { if ("Name" in _t && _t.Name != "") _e.setName(_t.Name); });
 
 local titulo = ::Rosetta._("the Desert Raider");
@@ -72,7 +74,7 @@ iguales("plantilla con %barbarianname%",
     ::buildTextFromTemplate("%barbarianname%", [["barbarianname", "Grimbold the Butcher"]]),
     "Grimbold " + ::Rosetta._("the Butcher"));
 
-// Caso 41: la fila del tipo de arma, tal como la deja m.Categories.
+// Case 41: the weapon type row, just as m.Categories leaves it.
 q = {};
 q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
 arboles["scripts/items/weapons/weapon"](q);

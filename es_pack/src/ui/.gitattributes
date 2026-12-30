@@ -1,5 +1,6 @@
-# Los .js de esta carpeta se redistribuyen tal como venian de trad303.zip, que
-# los trae con CRLF. Fijarlo aqui hace que el zip del addon salga igual en
-# cualquier maquina: sin esto, core.autocrlf decide, y un checkout en Linux
-# generaria un artefacto distinto del que se verifico en partida.
+# The .js files in this folder have CRLF line endings. Most of them came in
+# trad303.zip, which has them that way, and the ones added later have them too.
+# Fixing it here makes the addon zip come out the same on any machine: without
+# this, core.autocrlf decides, and a checkout on Linux would generate an
+# artifact different from the one verified in play.
 *.js text eol=crlf

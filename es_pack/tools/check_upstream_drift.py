@@ -1,43 +1,46 @@
-"""Avisa de cuándo Rosetta se mueve por debajo de lo que el pack replica.
+"""Warns when Rosetta moves underneath what the pack replicates.
 
-El problema que resuelve: el pack no sólo *usa* Rosetta, en dos sitios la
-**duplica**. `build_dist.py` decide qué par se distribuye y qué par va a
-cuarentena reimplementando el contrato de `validateRule`, y lleva copiado a mano
-el conjunto de tipos de sub que el runtime admite. Si upstream añade un tipo o
-cambia una regla, nada avisa: el build sigue en verde y empieza a mandar a
-cuarentena pares buenos, o al revés, a distribuir pares que el runtime
-rechazará al cargar, y eso último aborta la traducción entera en la partida de
-quien lo instale.
+The problem it solves: the pack does not only *use* Rosetta, in two places it
+**duplicates** it. `build_dist.py` decides which pair is distributed and which pair
+goes to quarantine by reimplementing the contract of `validateRule`, and it has a
+hand-made copy of the set of sub types the runtime accepts. If upstream adds a type
+or changes a rule, nothing warns: the build stays green and starts sending good
+pairs to quarantine, or the other way round, distributing pairs that the runtime
+will reject when loading, and the latter aborts the whole translation in the game
+of whoever installs it.
 
-Vigilar "si upstream se movió" no sirve: se mueve en cada commit y el aviso se
-aprende a ignorar. Esto vigila sólo las piezas concretas de las que dependemos.
+Watching "whether upstream moved" is no use: it moves with every commit and people
+learn to ignore the warning. This watches only the specific pieces we depend on.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/check_upstream_drift.py
     PYTHONUTF8=1 uv run python es_pack/tools/check_upstream_drift.py --ref master
-    PYTHONUTF8=1 uv run python es_pack/tools/check_upstream_drift.py <ruta al .nut>
+    PYTHONUTF8=1 uv run python es_pack/tools/check_upstream_drift.py <path to the .nut>
 
-Sin argumentos usa el runtime del árbol de trabajo. Con `--ref` lo lee de una
-rama, que es lo que permite automatizarlo: `git fetch upstream` y después
-`--ref upstream/master` dice si la versión nueva nos afecta antes de adoptarla.
+With no arguments it uses the runtime of the working tree. With `--ref` it reads it
+from a branch, which is what makes it possible to automate it: `git fetch upstream`
+and then `--ref upstream/master` says whether the new version affects us before
+adopting it.
 
-Devuelve 0 si nada de lo nuestro se ha movido y 1 si hay que mirar algo.
+Returns 0 if nothing of ours has moved and 1 if something has to be looked at.
 
-## Dos clases de vigilancia, porque hay dos clases de acoplamiento
+## Two kinds of watch, because there are two kinds of coupling
 
-**Espejo.** Tenemos una copia de un dato que vive en el runtime, así que no hace
-falta fijar nada: se compara la copia con el original y basta. Es el caso de los
-tipos de sub, que se derivan del `subRes` del runtime y se comparan con la
-constante `SUBS` de `build_dist.py`.
+**Mirror.** We have a copy of data that lives in the runtime, so there is no
+need to pin anything: the copy is compared with the original and that is enough. It
+is the case of the sub types, which are derived from the runtime's `subRes` and
+compared with the `SUBS` constant of `build_dist.py`.
 
-**Contrato.** Hemos reimplementado una lógica, y una copia no se puede comparar
-con su original. Ahí se fija el hash del cuerpo de la función y se avisa cuando
-cambie, para ir a leer qué cambió. Es el caso de `validateRule` y de las dos
-funciones que definen la sintaxis de patrones que `classify()` da por supuesta.
+**Contract.** We have reimplemented some logic, and a copy cannot be compared
+with its original. There the hash of the function body is pinned and a warning is
+given when it changes, so that someone goes and reads what changed. It is the case
+of `validateRule` and of the two functions that define the pattern syntax
+`classify()` takes for granted. `translate` is pinned as well, because the preload
+wraps it with its memo.
 
-Un hash que cambia no significa que algo se haya roto: puede ser un comentario.
-Significa "ve a leerlo". Cuando se lea y no afecte, se actualiza el pin con el
-motivo, igual que `ACEPTADOS` en `check_ui_drift.py`.
+A hash that changes does not mean something is broken: it may be a comment. It
+means "go and read it". Once it has been read and it does not affect us, the pinned
+hash is updated with the reason, like `ACEPTADOS` in `check_ui_drift.py`.
 """
 import hashlib
 import re
@@ -48,18 +51,18 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "es_pack" / "tools"))
 
-# Las rutas dentro del repo de Suor, que son las que valen para --ref; en este
-# repo la copia de trabajo vive en vendor/rosetta con la misma estructura.
-# Desde la 0.6.0 el núcleo (subRes y las funciones fijadas) vive en
-# rosetta/core.nut y !rosetta.nut solo declara la versión e incluye el resto;
-# hasta la 0.5.x todo estaba en !rosetta.nut. Se leen los dos y se juntan.
+# The paths inside Suor's repo, which are the ones that work for --ref. In this
+# repo the working copy lives in vendor/rosetta with the same structure. Since
+# 0.6.0 the core (subRes and the pinned functions) lives in rosetta/core.nut and
+# !rosetta.nut only declares the version and includes the rest; up to 0.5.x
+# everything was in !rosetta.nut. Both are read and joined.
 RUNTIME_REL = "scripts/!mods_preload/!rosetta.nut"
 CORE_REL = "rosetta/core.nut"
 VENDOR = REPO / "vendor" / "rosetta"
 
-# Cuerpos de función fijados, con el ref del que se tomaron y qué nos importa de
-# cada uno. Al adoptar una versión nueva de Rosetta se leen los que hayan
-# cambiado y se actualiza el hash con el motivo.
+# Pinned function bodies, with the ref they were taken from and what matters to us
+# in each one. When adopting a new version of Rosetta, the ones that have changed
+# are read and the hash is updated with the reason.
 PINES = {
     "validateRule": (
         "b35e7ac31d8fccb0",
@@ -82,25 +85,25 @@ PINES = {
         "propia o cambia la firma, el envoltorio sobra o pierde argumentos."),
 }
 PIN_REF = "46c38ea"
-"""Ref de upstream del que salieron los hashes de PINES. En la adopción de la
-0.5.0 (dde98e9) ninguno de los tres contratos se movió: el cambio del runtime
-fue la regex de :val (separador de miles), que no toca ni los nombres de sub
-ni validateRule, así que los hashes se conservan y solo sube la referencia.
-En la de la 0.6.0 (46c38ea) solo se movió parseReplacement (da708b9): la regex
-de la parte traducida ya no captura el flag aparte, se trocea por ":" para que
-no vuelva "" en vez de null cuando falta. La forma sigue siendo <nombre> o
-<nombre:flag>, así que classify() no cambia."""
+"""Upstream ref the hashes in PINES came from. When adopting 0.5.0 (dde98e9) none
+of the three contracts moved: the runtime change was the :val regex (thousands
+separator), which touches neither the sub names nor validateRule, so the hashes are
+kept and only the reference goes up. In 0.6.0 (46c38ea) only parseReplacement moved
+(da708b9): the regex of the translated side no longer captures the flag separately,
+it is split on ":" so that it does not return "" instead of null when it is
+missing. The form is still <nombre> or <nombre:flag>, so classify() does not
+change."""
 
 VERSION_ESPERADA = "0.6.0"
-"""La versión adoptada: la vendorizada, contra la que se han leído los pines. El
-pack sigue exigiendo 0.5.0 en su cabecera y funciona con las dos (desde la 0.6.0
-los pares de base_es se cargan en la cola de Rosetta, y el preload espera a
-ella). Un runtime más nuevo que esto pide revisar qué trae."""
+"""The adopted version: the vendored one, against which the pinned hashes have been
+read. The pack still requires 0.5.0 in its header and works with both (since 0.6.0
+the base_es pairs are loaded in Rosetta's queue, and the preload waits for it). A
+runtime newer than this calls for reviewing what it brings."""
 
 
 def lee_runtime(origen=None, ref=None):
-    """El texto del runtime, del árbol de trabajo o de una rama: !rosetta.nut
-    más rosetta/core.nut si existe (0.6.0 en adelante)."""
+    """The text of the runtime, from the working tree or from a branch:
+    !rosetta.nut plus rosetta/core.nut if it exists (0.6.0 onwards)."""
     if ref:
         def git_show(rel):
             r = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{rel}"],
@@ -117,7 +120,7 @@ def lee_runtime(origen=None, ref=None):
             "no encuentro el runtime en %s. Pásame la ruta al !rosetta.nut, o "
             "--ref <rama> si está en una rama de este repositorio." % ruta)
     texto = ruta.read_text(encoding="utf-8", errors="replace")
-    # El núcleo va junto al !rosetta.nut, dos carpetas por encima.
+    # The core goes next to !rosetta.nut, two folders up.
     nucleo = ruta.parent.parent.parent / CORE_REL
     if nucleo.is_file():
         texto += "\n" + nucleo.read_text(encoding="utf-8", errors="replace")
@@ -125,11 +128,11 @@ def lee_runtime(origen=None, ref=None):
 
 
 def subs_del_runtime(texto):
-    """Los tipos de sub que el runtime admite, derivados de su tabla subRes.
+    """The sub types the runtime accepts, derived from its subRes table.
 
-    Si upstream reestructura ese bloque, esto falla en vez de devolver un
-    conjunto a medias: un espejo que se queda corto en silencio es peor que un
-    error, porque manda pares buenos a cuarentena sin decir nada.
+    If upstream restructures that block, this fails instead of returning a partial
+    set: a mirror that silently falls short is worse than an error, because it
+    sends good pairs to quarantine without saying anything.
     """
     bloque = re.search(r"subRes\s*=\s*\(function\s*\(\)\s*\{(.*?)\n    \}\)\(\)",
                        texto, re.S)
@@ -142,7 +145,7 @@ def subs_del_runtime(texto):
         raise SystemExit("localizo subRes pero no su tabla res: revisar este "
                          "parser contra el runtime nuevo")
     tipos = set(re.findall(r"^\s*(\w+)\s*=", tabla.group(1), re.M))
-    # los derivados: res[key + "_tag"] para cada key de una lista foreach
+    # the derived ones: res[key + "_tag"] for each key of a foreach list
     for sufijo in re.findall(r'res\[key\s*\+\s*"(\w+)"\]', cuerpo):
         for lista in re.findall(r"foreach\s*\(\s*key\s+in\s*\[([^\]]*)\]", cuerpo):
             tipos |= {k + sufijo for k in re.findall(r'"(\w+)"', lista)}
@@ -150,7 +153,7 @@ def subs_del_runtime(texto):
 
 
 def cuerpo_de(texto, nombre):
-    """El cuerpo de una función del runtime, normalizado de espacios."""
+    """The body of a runtime function, with its spaces normalized."""
     m = re.search(r"\n    function %s\b.*?\n    \}" % re.escape(nombre),
                   texto, re.S)
     if not m:
@@ -168,7 +171,7 @@ def version_declarada(texto):
 
 
 def revisa(texto):
-    """Lista de (clase, qué, detalle) con lo que se ha movido."""
+    """List of (class, what, detail) with what has moved."""
     avisos = []
 
     from build_dist import SUBS

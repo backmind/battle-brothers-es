@@ -1,25 +1,26 @@
-// Enganche con Reforged. Lo incluye el preload desde su cola, solo si Reforged
-// está y después de él. El corpus de Reforged se carga antes, en otra cola
-// anterior a Reforged, porque Reforged compone sus descripciones al cargar.
+// Hook for Reforged. The preload includes it from its queue, only if Reforged
+// is present and after it. The Reforged corpus is loaded earlier, in another
+// queue before Reforged, because Reforged composes its descriptions while
+// loading.
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 local _ = @(s) ::Rosetta.translate(s);
 
-// "Reach Advantage" es en el juego base el nombre de una ventaja, que
-// base_es.nut traduce «Ventaja del alcance». Reforged no la da a nadie (se la
-// quita hasta al verdugo) y usa esas mismas palabras para un concepto de su
-// mecánica de envergadura, con su propia descripción emergente. Con Reforged
-// cargado, la cadena suelta es el concepto. Rosetta guarda los pares sin
-// patrón en strs, por su `en`, y el último que se carga manda.
+// "Reach Advantage" is in the base game the name of a perk, which base_es.nut
+// translates as "Ventaja del alcance". Reforged does not give it to anyone (it
+// takes it even from the executioner) and uses those same words for a concept
+// of its reach mechanics, with its own tooltip. With Reforged loaded, the
+// string on its own is the concept. Rosetta keeps the pairs without a pattern
+// in strs, by their `en`, and the last one loaded wins.
 ::Rosetta.maps.es.strs["Reach Advantage"] <- "Superioridad de envergadura";
 
-// Lo que se compone aquí en castellano. Funciones puras, para que la sonda
-// (sq_probe_reforged.nut) las pruebe sin el juego.
+// What is composed here in Spanish. Pure functions, so that the probe
+// (sq_probe_reforged.nut) can test them without the game.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.Reforged <- {
-    // Un entero en palabras, como ::Reforged.Text.getNumberAsText pero en
-    // castellano: centenas irregulares, «mil», «un millón» y «dos millones».
-    // Con _apocope, «uno» final pasa a «un» y «veintiuno» a «veintiún», que es
-    // como va delante de un sustantivo masculino («veintiún días»).
+    // An integer in words, like ::Reforged.Text.getNumberAsText but in Spanish:
+    // irregular hundreds, "mil", "un millón" and "dos millones". With _apocope,
+    // a final "uno" becomes "un" and "veintiuno" becomes "veintiún", which is
+    // the form used before a masculine noun ("veintiún días").
     function numero( _n, _apocope = false ) {
         if (_n == 0) return "cero";
         if (_n < 0) return "menos " + this.numero(-_n, _apocope);
@@ -35,7 +36,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (_s == "uno" || (_s.len() >= 4 && _s.slice(-4) == " uno")) return _s.slice(0, -3) + "un";
             return _s;
         };
-        // De 1 a 999.
+        // From 1 to 999.
         local parte = function ( _p ) {
             if (_p == 100) return "cien";
             local partes = [];
@@ -57,8 +58,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return s;
     }
 
-    // ::Reforged.Text.getDaysAndHalf en castellano, a partir de los días ya
-    // redondeados a la media jornada.
+    // ::Reforged.Text.getDaysAndHalf in Spanish, from the days already rounded
+    // to the half day.
     function diasYMedio( _dias ) {
         if (_dias <= 1.0) return "un día";
         if (_dias == _dias.tointeger()) return _dias.tointeger() + " días";
@@ -66,38 +67,41 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return this.numero(_dias.tointeger(), true) + " días y medio";
     }
 
-    // «Offered by %s%s%s» de RF_getOfferedByText. Las piezas llegan ya con su
-    // enlace; null cuando la pieza no va.
+    // "Offered by %s%s%s" of RF_getOfferedByText. The pieces arrive already
+    // with their link, and null when the piece is left out.
     function ofrecidoPor( _personaje, _faccion, _hogar, _enAlgunSitio ) {
         return "Lo ofrece " + (_personaje == null ? "alguien" : _personaje)
             + (_faccion == null ? "" : " de " + _faccion)
             + (_enAlgunSitio ? " en algún lugar" : (_hogar == null ? "" : " en " + _hogar));
     }
 
-    // «Around the <terreno> region of <nombre>»: el terreno solo si su
-    // traducción es un nombre («Estepa»); la del desierto es «del Desierto».
+    // "Around the <terreno> region of <nombre>" ("<terrain>", "<name>"): the
+    // terrain only if its translation is a noun ("Estepa"). That of the desert
+    // is "del Desierto" ("of the Desert").
     function region( _alrededor, _terreno, _nombre ) {
         local t = _(_terreno);
         local nombre = (_alrededor ? "Alrededor" : "alrededor") + " de la región de " + _(_nombre);
         return t.len() > 0 && t.slice(0, 1) != t.slice(0, 1).tolower() ? nombre + " (" + t + ")" : nombre;
     }
 
-    // « about %s %s of »: a unos <días> al <dirección> de.
+    // " about %s %s of ": a unos <días> al <dirección> de ("some <days> to the
+    // <direction> of").
     function aDistancia( _dias, _direccion ) {
         return " a unos " + _dias + " al " + _(_direccion) + " de ";
     }
 
-    // «To » + la frase de origen genérica (entrega y escolta de caravana): la
-    // frase ya sale en castellano y solo queda el «To » de delante.
+    // "To " + the generic origin sentence (delivery and caravan escort): the
+    // sentence already comes out in Spanish and only the "To " in front is
+    // left.
     function hasta( _texto ) {
         return _texto.len() >= 3 && _texto.slice(0, 3) == "To " ? "Hasta " + _texto.slice(3) : _texto;
     }
 };
 local R = ::BattleBrothersEs.Reforged;
 
-// La ventana del objeto equipado, la que se compara con Mayús, la pide el JS a
-// una conexión propia de Reforged que no pasa por los tooltips que engancha
-// Rosetta. El preload llama aquí cuando Reforged ya la ha creado.
+// The tooltip of the equipped item, the one compared with Shift, is requested
+// by the JS from a connection of Reforged's own that does not go through the
+// tooltips Rosetta hooks. The preload calls this once Reforged has created it.
 R.traduceComparacion <- function ( _conexion ) {
     local original = null;
     for (local o = _conexion; o != null && original == null; o = o.getdelegate())
@@ -110,9 +114,9 @@ R.traduceComparacion <- function ( _conexion ) {
     };
 };
 
-// Los números y los días que Reforged escribe en palabras entran como variable
-// en textos ya traducidos (los plazos de los contratos de entrega y escolta) o
-// como captura de un patrón; aquí salen ya en castellano.
+// The numbers and the days that Reforged writes in words go as a variable into
+// texts already translated (the deadlines of the delivery and escort contracts)
+// or as the capture of a pattern. Here they come out already in Spanish.
 ::Reforged.Text.getNumberAsText = function ( _number ) {
     return R.numero(_number);
 };
@@ -121,13 +125,14 @@ R.traduceComparacion <- function ( _conexion ) {
     return R.diasYMedio(dobles / 2.0);
 };
 
-// Las dos frases que Reforged añade al tooltip de cada contrato, montadas a
-// trozos: Rosetta ve la frase entera, que no tiene par. Se rehacen con la misma
-// lógica que las de Reforged 0.9.3 (hooks/contracts/contract.nut) y las piezas
-// en castellano. Los contratos que redefinen RF_getOriginText con su propio
-// format() (batalla decisiva, asalto a caravana, arrasar, asedio, descubrir
-// lugar, restaurar, corso) los traducen patrones del corpus; entrega y
-// escolta, que anteponen «To » a esta, van en el enganche de más abajo.
+// The two sentences that Reforged adds to the tooltip of each contract, built
+// in fragments: Rosetta sees the whole sentence, which has no pair. They are
+// rebuilt with the same logic as those of Reforged 0.9.3
+// (hooks/contracts/contract.nut) and the pieces in Spanish. The contracts that
+// redefine RF_getOriginText with their own format() (decisive battle, caravan
+// raid, razing, siege, discovering a location, restoring, privateering) are
+// translated by corpus patterns. Delivery and escort, which put "To " before
+// this one, go in the hook further down.
 mod.hook("scripts/contracts/contract", function (q) {
     if (q.contains("RF_getOfferedByText"))
     q.RF_getOfferedByText = @(__original) function () {
@@ -181,9 +186,10 @@ mod.hook("scripts/contracts/contract", function (q) {
     };
 });
 
-// Entrega y escolta de caravana devuelven "To " + la frase genérica de arriba,
-// ya en castellano. Un patrón «To <x:str>» no vale: «to» es palabra vacía
-// para Rosetta y la regla se probaría contra cualquier frase que empiece así.
+// Delivery and caravan escort return "To " + the generic sentence above,
+// already in Spanish. A pattern "To <x:str>" does not work: "to" is a stop word
+// for Rosetta and the rule would be tried against any sentence that starts like
+// that.
 foreach (ruta in ["scripts/contracts/contracts/deliver_item_contract", "scripts/contracts/contracts/escort_caravan_contract"])
 mod.hook(ruta, function (q) {
     if (q.contains("RF_getOriginText"))
@@ -192,10 +198,11 @@ mod.hook(ruta, function (q) {
     };
 });
 
-// El evento de la bruja del base gana el espejo mágico: Reforged mete un
-// párrafo al final de una pantalla, que traduce la regla de las sumas
-// (piezas.nut), y otro dentro de otra, detrás de la imagen. Ese parte en dos el
-// par del base, así que se registra el del texto entero, si están los trozos.
+// The base game event of the witch gets the magic mirror: Reforged puts one
+// paragraph at the end of a screen, which the rule for concatenations
+// translates (piezas.nut), and another inside a different screen, after the
+// image. That one splits the base game pair in two, so the pair of the whole
+// text is registered, if the fragments are there.
 R.EspejoAntes <- "115.png[/img]{Before leaving, you notice an old mirror standing in the corner beneath a cloth. The witch looks at it for a long moment before telling you to take it. She does not explain why.\n\n";
 R.parDelEspejo <- function (_text) {
     local strs = ::Rosetta.maps.es.strs, cabeza = "115.png[/img]{";
@@ -206,9 +213,9 @@ R.parDelEspejo <- function (_text) {
         if (j != null) strs[_text] <- strs[limpio].slice(0, j) + strs[R.EspejoAntes] + strs[limpio].slice(j + cabeza.len());
     }
 };
-// «Desnudo» enumera los trasfondos a los que no afecta con el nombre en crudo,
-// y el literal de «Barbarian» es el prefijo de pieza famosa («de bárbaros»): se
-// pide por el id del trasfondo.
+// "Desnudo" (Naked) lists the backgrounds it does not affect with their raw
+// name, and the literal of "Barbarian" is the famed item prefix ("de bárbaros",
+// "of barbarians"): it is looked up by the id of the background.
 mod.hook("scripts/skills/special/rf_naked", function (q) {
     q.getTooltip = @(__original) function () {
         local ret = __original();
@@ -229,12 +236,12 @@ mod.hook("scripts/events/events/dlc2/location/witchhut_destroyed_event", functio
     };
 });
 
-// Lo que se ignora de una guarnición: «An unknown Brigand», «Many unknown
-// Beasts» o «Many unknown units of House X», con la primera parte en color.
-// En castellano el adjetivo va detrás y concuerda, así que se monta aquí. Las
-// claves son los nombres de Reforged.Config.Scouting.FactionInfo y las
-// cantidades del juego (Const.Strings.EngageEnemyNumbers); con cualquier otra
-// se deja el texto de Reforged.
+// What is not known of a garrison: "An unknown Brigand", "Many unknown Beasts"
+// or "Many unknown units of House X", with the first part in color. In Spanish
+// the adjective goes after the noun and agrees with it, so it is built here.
+// The keys are the names in Reforged.Config.Scouting.FactionInfo and the
+// quantities of the game (Const.Strings.EngageEnemyNumbers). With any other,
+// the Reforged text is left.
 R.Tropas <- {
     ["Brigand"] = ["bandido", false], ["Brigands"] = ["bandidos", false],
     ["Barbarian"] = ["bárbaro", false], ["Barbarians"] = ["bárbaros", false],
@@ -243,7 +250,7 @@ R.Tropas <- {
     ["Goblin"] = ["goblin", false], ["Goblins"] = ["goblins", false],
     ["Beast"] = ["bestia", true], ["Beasts"] = ["bestias", true]
 };
-// Los que se escriben igual en singular y en plural.
+// Those that are written the same in the singular and in the plural.
 R.TropasIguales <- {
     ["Ancient Dead"] = ["muerto ancestral", "muertos ancestrales"],
     ["Undead"] = ["no muerto", "no muertos"],
@@ -253,8 +260,9 @@ R.Cantidades <- {
     ["A few"] = ["Unos pocos", "Unas pocas"], ["Some"] = ["Algunos", "Algunas"], ["Many"] = ["Varios", "Varias"],
     ["Lots of"] = ["Muchos", "Muchas"], ["A plethora of"] = ["Una plétora de", "Una plétora de"]
 };
-// _nombre: el de la facción tal como lo da Reforged; _singular: null si es una
-// casa o una ciudad. _color pinta un trozo. Devuelve null si falta algo.
+// _nombre: that of the faction as Reforged gives it. _singular: null if it is a
+// house or a city. _color colors a fragment. Returns null if something is
+// missing.
 R.guarnicionDesconocida <- function (_nombre, _singular, _num, _color) {
     local uno = _num == null;
     if (!uno && !(_num in R.Cantidades)) return null;
@@ -276,8 +284,8 @@ mod.hook("scripts/entity/world/location", function (q) {
             _unrevealedUnitCount <= 1 ? null : ::Reforged.Text.getEngageEnemyNumber(_unrevealedUnitCount), color);
         return ret != null ? ret : __original(_faction, _unrevealedUnitCount, _useHTML);
     };
-    // La fila del diálogo de combate; Reforged le suma detrás « and 2 other
-    // enemy types», que cubre un patrón del corpus.
+    // The row of the combat dialog. Reforged adds " and 2 other enemy types"
+    // after it, which a corpus pattern covers.
     if (q.contains("RF_getCombatDialogUnknownRow"))
     q.RF_getCombatDialogUnknownRow = @(__original) function (_isScouted) {
         local ret = __original(_isScouted);

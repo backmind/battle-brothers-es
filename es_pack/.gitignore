@@ -1,2 +1,2 @@
-# Todo lo que genera el build se regenera con las herramientas de tools/.
+# Everything the build generates can be regenerated with the tools in tools/.
 build/

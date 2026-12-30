@@ -1,26 +1,27 @@
-"""Revisión de los corpus publicados contra el inglés por la API de lotes.
+"""Review of the published corpora against the English through the batch API.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run --with anthropic python es_pack/tools/revisar_corpus.py
-        [--solo base|legends] [--esfuerzo low|medium|high|xhigh|max] <orden>
+        [--solo base|legends] [--esfuerzo low|medium|high|xhigh|max] <command>
 
-  trozos   parte cada corpus por `// FILE:` y cuenta los tokens de cada trozo
-           (count_tokens es gratis); deja el reparto en revision/trozos.json
-  coste    estima el coste del envío a partir del reparto
-  enviar   manda un lote de la API con un mensaje por trozo; guarda el id en
-           revision/batch.txt
-  estado   dice en qué está el lote de la API
-  recoger  si ha terminado, escribe revision/hallazgos_<corpus>.jsonl con cada
-           hallazgo completado con el par entero y su línea en el corpus
+  trozos   (fragments) splits each corpus by `// FILE:` and counts the tokens of
+           each fragment (count_tokens is free); leaves the split in
+           revision/trozos.json
+  coste    estimates the cost of sending it from that split
+  enviar   (send) sends an API batch with one message per fragment; saves the id
+           in revision/batch.txt
+  estado   says what state the API batch is in
+  recoger  (collect) if it has finished, writes revision/hallazgos_<corpus>.jsonl
+           with each finding completed with the whole pair and its line in the corpus
   verificar enviar [--contar] | verificar recoger
-           segunda pasada sobre las altas y las medias de sentido, omisión y
-           marca: veredicto, corrección mínima y frase inglesa que la sostiene;
-           deja revision/verificacion_<corpus>.jsonl
+           second pass over the high-severity findings and the medium ones about
+           meaning, omission and markup: verdict, minimal correction and the English
+           phrase that supports it; leaves revision/verificacion_<corpus>.jsonl
 
-Cada par del trozo va numerado con `// #N` (N es su orden en el corpus), y el
-modelo devuelve el número, el fragmento exacto del `es` y su sustituto. Las
-líneas `// en = ...` (cadenas internas o ya traducidas en el base) no se mandan.
-La clave sale de ANTHROPIC_API_KEY.
+Each pair of the fragment is numbered with `// #N` (N is its position in the
+corpus), and the model returns the number, the exact excerpt of the `es` and its
+replacement. The `// en = ...` lines (internal strings or already translated in
+the base corpus) are not sent. The key comes from ANTHROPIC_API_KEY.
 """
 import json
 import re
@@ -43,8 +44,8 @@ MODELO = "claude-fable-5-1"
 ESFUERZO = "high"
 MAX_TOKENS = 64000
 TOPE_TROZO = 120000
-# Precio por millón de tokens en lotes (la mitad del estándar): entrada, salida,
-# escritura de caché a 1 h (2x la entrada) y lectura de caché (conservador: 0,1x).
+# Price per million tokens in batches (half the standard price): input, output, 1
+# h cache write (2x the input) and cache read (conservative: 0.1x).
 P_ENTRADA, P_SALIDA, P_CACHE_ESCRITURA, P_CACHE_LECTURA = 5.00, 25.00, 10.00, 0.50
 
 BLOQUE_RE = re.compile(r"```[a-z]*\n(.*?)(?:\n```|\Z)", re.S)
@@ -58,8 +59,8 @@ def leer_lineas(corpus):
 
 
 def pares(lineas):
-    """Cada par: dict con id, inicio y fin (índices de línea del bloque), línea
-    del en y del es, sus textos crudos y si es patrón."""
+    """Each pair: a dict with id, inicio and fin (line indexes of the block), the
+    line of the en and of the es, their raw texts and whether it is a pattern."""
     out, i = [], 0
     while i < len(lineas):
         if lineas[i] == "    {":
@@ -81,7 +82,7 @@ def pares(lineas):
 
 
 def secciones(corpus):
-    """Texto a mandar, partido por `// FILE:`: lista de (texto, primer id, último id)."""
+    """Text to send, split by `// FILE:`: list of (text, first id, last id)."""
     lineas = leer_lineas(corpus)
     inicio_par = {p["inicio"]: p["id"] for p in pares(lineas)}
     secs, actual, ids = [], [], []
@@ -192,7 +193,7 @@ def sistema():
              "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
 
 
-# ---------------------------------------------------------------- reparto
+# ---------------------------------------------------------------- split
 
 def contar(client, texto):
     return client.messages.count_tokens(
@@ -200,8 +201,8 @@ def contar(client, texto):
 
 
 def trozos(client, solo):
-    """Agrupa secciones hasta rozar el tope; comprueba cada trozo con count_tokens
-    y, si se pasa, lo parte por la mitad."""
+    """Groups sections until just under the cap; checks each fragment with
+    count_tokens and, if it goes over, splits it in half."""
     reparto = json.loads(TROZOS.read_text(encoding="utf-8")) if TROZOS.exists() else {}
     for corpus in solo:
         secs = secciones(corpus)
@@ -251,7 +252,7 @@ def coste(solo):
               "%.2f USD sin caché, %.2f con caché" % (n, entrada, sis, salida_media, sin_cache, con_cache))
 
 
-# ---------------------------------------------------------------- lote
+# ---------------------------------------------------------------- batch
 
 def enviar(client, solo):
     reparto = json.loads(TROZOS.read_text(encoding="utf-8"))
@@ -348,7 +349,8 @@ def a_verificar(corpus):
 
 
 def peticiones_verificacion(corpus):
-    """Agrupa los hallazgos por par y los pares en peticiones de unos VERIF_CHARS."""
+    """Groups the findings by pair and the pairs into requests of about
+    VERIF_CHARS."""
     por_par = {}
     for n, h in enumerate(a_verificar(corpus)):
         h["k"] = "%s:%d:%d" % (corpus, h["id"], n)

@@ -1,11 +1,10 @@
-# Fantasy Brothers de cocowing, tal como lo baja Nexus (mods/473). Los zips se
-# buscan en DATA_DIR, que apunta fuera de data (p. ej. "D:/GOG/Battle Brothers/!Downloads").
-# Principal, addon de Legends, addon de Reforged y la guía de habilidades
-# (skillbooklist, un mod aparte): cada uno se extrae por separado y sus pares
-# se unen (gana el primero con cada `en`).
-# Permisos de Nexus: modificar y mejorar sin permiso ni crédito; subir a otros
-# sitios con crédito a cocowing (se le da siempre). Los recursos de otros autores
-# que cita son gráficos, no texto.
+# Fantasy Brothers by cocowing, as downloaded from Nexus (mods/473). The zips are looked up
+# in DATA_DIR, which points outside data (e.g. "D:/GOG/Battle Brothers/!Downloads"). Main
+# file, Legends addon, Reforged addon and the skill guide (skillbooklist, a separate mod):
+# each one is extracted separately and their pairs are joined (the first one with each `en`
+# wins). Nexus permissions: modify and improve without permission or credit; upload to other
+# sites with credit to cocowing (always given). The resources by other authors that it cites
+# are graphics, not text.
 etiqueta = "7.2b"
 rutas = ["scripts"]
 mod_id = "mod_fantasybro"
@@ -21,6 +20,6 @@ sha256 = [
     "0936fd0fc9da51faaba49f1c8040a283d9104e7ecc2a5cca4b0c17729443002e",
     "ec85db4cb0bad425edb24b9b4195f2fac703a21a2966fc9e65fd44e4fc933474",
 ]
-# Su fila en la tabla del README (update_readme_metrics.py).
+# Its row in the README table (update_readme_metrics.py).
 nombre = "Fantasy Brothers"
 pagina = "https://www.nexusmods.com/battlebrothers/mods/473"

@@ -1,15 +1,18 @@
-"""Barrido D: la capa de interfaz en JavaScript.
+"""Sweep D: the interface layer in JavaScript.
 
-Las tres clases de cobertura.py miran el lado Squirrel. Pero una parte de los
-rotulos del juego (botones, titulos de columna, mensajes fijos) esta escrita a
-mano en los .js de la interfaz, que Rosetta NO puede tocar: solo se traducen
-sustituyendo el fichero entero, que es lo que hace el addon de ui del pack.
+The three classes of cobertura.py look at the Squirrel side. But part of the
+game's labels (buttons, column titles, fixed messages) is written by hand in
+the .js files of the interface, which Rosetta 0.6.0 CANNOT touch: the pack's ui
+addon translates the game's by replacing the whole file. The ones of the mods
+are changed without replacing anything, by the files in src/ui/mods/, and this
+sweep does not look at them.
 
-Este barrido saca de cada .js del juego los literales que parecen texto de
-usuario, mira si el pack sustituye ese fichero y, si lo sustituye, si el
-literal sigue en ingles. Lo que salga es rotulo que el jugador ve en ingles.
+This sweep takes from each .js of the game the literals that look like
+user-facing text, checks whether the pack replaces that file and, if it does,
+whether the literal is still in English. Whatever comes out is a label the
+player sees in English.
 
-Uso: PYTHONUTF8=1 uv run python es_pack/tools/cobertura_js.py [-v]
+Usage: PYTHONUTF8=1 uv run python es_pack/tools/cobertura_js.py [-v]
 """
 import re
 import sys
@@ -17,24 +20,24 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import DATA  # noqa: E402  ver rutas.py
+from rutas import DATA  # noqa: E402  see rutas.py
 ADDON = REPO / "es_pack" / "src" / "ui"
 
-# texto entre etiquetas de plantilla: <div ...>Texto</div>
+# text between template tags: <div ...>Texto</div>
 ENTRE = re.compile(r">([A-Z][A-Za-z0-9 ,.:!?'()/-]{2,60})<")
-# literales sueltos con pinta de frase
+# loose literals that look like a sentence
 SUELTO = re.compile(r"['\"]([A-Z][a-z]+(?: [A-Za-z0-9,.:!?'()-]+){1,12})['\"]")
-# lo que no es texto de usuario aunque lo parezca
+# what is not user-facing text even if it looks like it
 RUIDO = re.compile(r"^(Div|Span|Class|Id|Src|Href|Px|Rgb|True|False|Null|Undefined|Function|Object|Array|"
                    r"String|Number|Boolean|Error|Warning|Debug|Info)\b|"
                    r"^[A-Z][a-z]+([A-Z][a-z]+)+$|\.(png|jpg|css|js|html)$|^ui/|^gfx/")
 
 
 def literales(txt):
-    """devuelve (texto, forma) donde forma dice como aparecia: entre etiquetas
-    o entre comillas. Hay que conservarlo: el mismo texto puede ser rotulo en
-    un sitio y clave de datos en otro (if ('Stash' in _data)), y compararlos
-    sin distinguir da falsos positivos."""
+    """returns (text, form) where form says how it appeared: between tags or
+    between quotes. It has to be kept: the same text can be a label in one
+    place and a data key in another (if ('Stash' in _data)), and comparing them
+    without telling them apart gives false positives."""
     out = {}
     for rx, forma in ((ENTRE, "tag"), (SUELTO, "cita")):
         for m in rx.finditer(txt):
@@ -56,7 +59,7 @@ def main():
     tot_lit = tot_sin = ficheros = 0
     sin_cubrir = {}
     for n in sorted(js):
-        rel = n[3:]  # quita "ui/"
+        rel = n[3:]  # removes "ui/"
         txt = z.read(n).decode("utf-8", "replace")
         lits = literales(txt)
         if not lits:

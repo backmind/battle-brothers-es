@@ -1,13 +1,14 @@
-// Comprueba la capa JS de Stronghold (src/ui/mods/mod_battle_brothers_es/
-// stronghold_es.js) contra la tabla de textos real del mod
-// (ui/mods/const/stronghold_text.js): después de cargarla, ninguna hoja de
-// Stronghold.Text sigue en inglés, cada traducción conserva los marcadores del
-// original ({0}, {price}, etiquetas HTML) y la tabla castellana no tiene
-// claves que el mod ya no tenga, que se perderían en silencio.
+// Checks the JS layer of Stronghold
+// (src/ui/mods/mod_battle_brothers_es/stronghold_es.js) against the mod's real
+// text table (ui/mods/const/stronghold_text.js): after loading it, no leaf of
+// Stronghold.Text is still in English, each translation keeps the markers of
+// the original ({0}, {price}, HTML tags) and the Spanish table has no keys
+// that the mod no longer has, which would be silently lost.
 //
-// Uso (lo lanza test_build_dist.py):
+// Usage (test_build_dist.py launches it):
 //   node js_probe_stronghold.js <stronghold_text.js> <stronghold_es.js>
-// Al final imprime "FALLOS: <n>".
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 var fs = require('fs');
 var vm = require('vm');
@@ -15,7 +16,7 @@ var vm = require('vm');
 var fallos = 0;
 var falla = function (_msg) { fallos++; console.log('  FALLO  ' + _msg); };
 
-// Lo poco de jQuery que usa stronghold_es.js al cargarse.
+// The little of jQuery that stronghold_es.js uses when it loads.
 var $ = function () { throw new Error('jQuery no está en la sonda'); };
 $.isArray = Array.isArray;
 $.each = function (_o, _f) { Object.keys(_o).forEach(function (k) { _f(k, _o[k]); }); };
@@ -24,8 +25,8 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(process.argv[2], 'utf8'), ctx);
 var ingles = JSON.parse(JSON.stringify(ctx.Stronghold.Text));
 
-// Las claves que vuelca() ignora: se ven cargando el castellano en una tabla
-// vacía con la misma forma, sin pasar por vuelca.
+// The keys that vuelca() ignores: they are found by loading the Spanish into
+// an empty table with the same shape, without going through vuelca.
 var codigo = fs.readFileSync(process.argv[3], 'utf8');
 var tabla = codigo.slice(codigo.indexOf('vuelca(Stronghold.Text, {') + 'vuelca(Stronghold.Text, '.length);
 tabla = tabla.slice(0, tabla.indexOf('\n\t});') + 3);

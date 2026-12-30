@@ -1,17 +1,18 @@
-# Entorno local
+# Local environment
 .env
 .venv/
 __pycache__/
 .pytest_cache/
 
-# Artefactos de build: se regeneran con las herramientas de es_pack/tools
+# Build artifacts: regenerated with the tools in es_pack/tools
 *.zip
 
-# vendor/ va en el repo aunque un .gitignore global lo excluya: es el Rosetta
-# que usan las herramientas (vendor/rosetta/ORIGEN.md).
+# vendor/ goes in the repo even if a global .gitignore excludes it: it is the
+# Rosetta the tools use (vendor/rosetta/ORIGEN.md).
 !vendor/
 
-# Traducción por lotes de cada mod: la fuente y los lotes se regeneran con lotes.py
+# Batch translation of each mod: the source and the batches are regenerated
+# with lotes.py
 es_pack/legends/fuente/
 es_pack/legends/lotes/
 es_pack/stronghold/fuente/
@@ -22,7 +23,7 @@ es_pack/sellswords/fuente/
 es_pack/sellswords/lotes/
 es_pack/reforged/fuente/
 es_pack/reforged/lotes/
-# Dependencias de Reforged con texto propio
+# Reforged dependencies with text of their own
 es_pack/modular_vanilla/fuente/
 es_pack/modular_vanilla/lotes/
 es_pack/nested_tooltips/fuente/

@@ -1,25 +1,25 @@
-"""Avisa de cuándo una versión de MSU toca algo de lo que el pack depende.
+"""Warns when a version of MSU touches something the pack depends on.
 
-El pack traduce MSU por dos vías, y ninguna sustituye ficheros suyos:
+The pack translates MSU in two ways, and neither replaces any of its files:
 
-- **Sus textos de Squirrel** (tooltips, ajustes, atajos) van por Rosetta como
-  el resto del juego, con pares en el corpus. Si MSU cambia o añade un texto,
-  no se rompe nada: ese texto sale en inglés. Esta herramienta lo detecta antes
-  que un jugador.
-- **Sus textos de JS** (botones y cabecera de la pantalla de ajustes, el botón
-  "Mod Options") los cambia `src/ui/mods/mod_battle_brothers_es/msu_es.js`
-  envolviendo métodos de MSU. Está escrito para que, si MSU renombra algo, los
-  textos vuelvan al inglés sin romper su pantalla. Esta herramienta comprueba
-  que sigue existiendo cada pieza que toca, y también la API de Squirrel que usa
-  el preload para la ficha del pack.
+- **Its Squirrel texts** (tooltips, settings, keybinds) go through Rosetta like
+  the rest of the game, with pairs in the corpus. If MSU changes or adds a text,
+  nothing breaks: that text comes out in English. This tool detects it before a
+  player does.
+- **Its JS texts** (buttons and header of the settings screen, the
+  "Mod Options" button) are changed by
+  `src/ui/mods/mod_battle_brothers_es/msu_es.js`, which wraps MSU methods. It is
+  written so that, if MSU renames something, the texts go back to English without
+  breaking its screen. This tool checks that every piece it touches still exists,
+  and also the Squirrel API the preload uses for the pack's info page.
 
-Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/check_msu_drift.py [mod_msu.zip | carpeta]
+Usage:
+    PYTHONUTF8=1 uv run python es_pack/tools/check_msu_drift.py [mod_msu.zip | folder]
 
-Sin argumento lee `mod_msu.zip` de DATA_DIR (ver `rutas.py`). La CI le pasa la
-última release de MSU cada semana (`.github/workflows/vigilancia.yml`).
+With no argument it reads `mod_msu.zip` from DATA_DIR (see `rutas.py`). CI passes it
+the latest MSU release every week (`.github/workflows/vigilancia.yml`).
 
-Devuelve 0 si todo cuadra y 1 si hay algo que mirar.
+Returns 0 if everything matches and 1 if there is something to look at.
 """
 import re
 import sys
@@ -30,7 +30,7 @@ import rutas
 
 CORPUS = rutas.REPO / "es_pack" / "corpus" / "base_es.nut"
 
-# (fichero de MSU, texto que tiene que seguir estando, quién depende de él)
+# (MSU file, text that has to still be there, who depends on it)
 PIEZAS = [
     ("ui/mods/msu/mod_settings/settings_screen.js", "ModSettingsScreen.prototype.createDIV = function", "msu_es.js"),
     ("ui/mods/msu/mod_settings/settings_screen.js", "ModSettingsScreen.prototype.hide = function", "msu_es.js"),
@@ -55,7 +55,7 @@ PIEZAS = [
     ("msu/systems/registry/registry_mod_addon.nut", "function setUpdateSource( _domain )", "preload"),
 ]
 
-# Ficheros de MSU con textos que ve el jugador.
+# MSU files with texts the player sees.
 FICHEROS_TEXTO = [
     r"msu/msu_mod/[^/]+\.nut",
     r"msu/vanilla_mod/[^/]+\.nut",
@@ -64,9 +64,9 @@ FICHEROS_TEXTO = [
     r"msu/hooks/states/[^/]+\.nut",
 ]
 
-# Literales de esos ficheros con forma de texto que no lo son: ids, claves de
-# flags, trazas del log y nombres de mod (que se quedan sin par a propósito,
-# ver la sección de MSU del corpus). Revisados uno a uno contra MSU 1.9.0.
+# Literals of those files that look like text and are not: ids, flag keys, log traces
+# and mod names (which are left with no pair on purpose, see the MSU section of the
+# corpus). Reviewed one by one against MSU 1.9.0.
 NO_SON_TEXTO = {
     "Abstract", "Calling keybind", "Checking keybind: ", "ClosePopup",
     "Creating Keybind array for key: ", "Element", "ExpandedItemTooltips",
@@ -84,7 +84,7 @@ LINEA_DE_LOG = re.compile(r"(//|::log(Info|Error|Warning)|throw)")
 
 
 class Fuente:
-    """Los ficheros de MSU, desde su zip o desde una carpeta descomprimida."""
+    """The MSU files, from its zip or from an unzipped folder."""
 
     def __init__(self, ruta):
         self.ruta = Path(ruta)
@@ -117,7 +117,7 @@ def piezas_que_faltan(fuente):
 
 
 def textos_de_msu(fuente):
-    """{literal con forma de texto: 'fichero:línea' de su primera aparición}."""
+    """{literal that looks like text: 'file:line' of its first appearance}."""
     vistos = {}
     for nombre in sorted(fuente.nombres):
         if not any(re.fullmatch(p, nombre) for p in FICHEROS_TEXTO):

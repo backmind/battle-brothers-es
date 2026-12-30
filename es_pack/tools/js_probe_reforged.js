@@ -1,15 +1,17 @@
-// Comprueba el rótulo de pausa de Reforged (reforged_es.js) contra el JS real
-// del mod: al pausar, RF_showMessage escribe los dos textos y la capa castellana
-// los cambia, también con la tecla que tenga el jugador en los ajustes.
+// Checks the Reforged pause label (reforged_es.js) against the mod's real JS: on
+// pausing, RF_showMessage writes the two texts and the Spanish layer changes
+// them, also with whatever key the player has in the settings.
 //
-// Uso (lo lanza test_build_dist.py):
-//   node js_probe_reforged.js <tactical_screen.js de Reforged> <reforged_es.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it):
+//   node js_probe_reforged.js <Reforged tactical_screen.js> <reforged_es.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 var fs = require('fs');
 var vm = require('vm');
 
-// Lo poco de jQuery que toca la pausa: hojas con texto dentro de un contenedor.
+// The little of jQuery that the pause touches: leaves with text inside a
+// container.
 var Hoja = function (_t) { this.t = _t; this.length = 1; };
 Hoja.prototype.html = Hoja.prototype.text = function (_v) { if (_v === undefined) return this.t; this.t = _v; return this; };
 Hoja.prototype.children = function () { return {length: 0}; };

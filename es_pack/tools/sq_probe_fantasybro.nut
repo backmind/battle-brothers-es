@@ -1,15 +1,16 @@
-// Comprueba contra el runtime real de Rosetta y los packs construidos que lo que
-// Fantasy Brothers compone en partida sale en castellano: la descripción de un
-// recluta de Fantasy Town (dos fragmentos pegados que pasan por
-// buildTextFromTemplate, el caso de fantasybro.nut), la facción del pueblo
-// (nombre, lema y descripción, que se traducen al pintarse) y las coletillas de
-// los nombres tácticos.
+// Checks against the real Rosetta runtime and the built packs that what Fantasy
+// Brothers composes in play comes out in Spanish: the description of a Fantasy
+// Town recruit (two fragments joined together that go through
+// buildTextFromTemplate, the case of fantasybro.nut), the town's faction (name,
+// motto and description, which are translated when they are drawn) and the tails
+// of the tactical names.
 //
-// Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
+// Usage (run by test_build_dist.py, which builds the packs in a temporary
+// folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;mod_fantasybro_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload, en un .nut> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+//   SONDA_ORDEN=<ordenaReglas from the preload, in a .nut> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -40,13 +41,13 @@ local function traducido( _titulo, _en ) {
     return es;
 }
 
-// La plantilla del juego, y encima el wrapper del runtime, como en partida.
+// The game's template, and on top of it the runtime's wrapper, as in play.
 local function plantilla( _text, _vars ) {
     foreach (v in _vars) _text = Str.replace(_text, "%" + v[0] + "%", "" + v[1]);
     return _text;
 }
 ::buildTextFromTemplate <- @(_text, _vars) plantilla(::Rosetta._(_text), _vars);
-// Modern Hooks: se guarda el enganche para aplicarlo a mano a una clase falsa.
+// Modern Hooks: the hook is stored to apply it by hand to a fake class.
 local enganches = {};
 ::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }
                           hookTree = function ( _src, _f ) { enganches[_src] <- _f; }};
@@ -92,10 +93,10 @@ igual("fuera de los eventos del mod, el par del base",
 print("=== el pasado Vigilante (fantasy_monster_encounter_12_event) ===\n");
 local a = {getTitle = null, getName = null};
 enganches["scripts/entity/tactical/actor"](a);
-// Debajo, los getters de Rosetta (rosetta/hooks.nut).
+// Underneath, Rosetta's getters (rosetta/hooks.nut).
 local getTitle = a.getTitle(function () { return ::Rosetta._(this.m.Title); });
 local getName = a.getName(function () { return ::Rosetta._(this.m.Name) + " " + ::Rosetta._(this.m.Title); });
-strs["Vigilant"] <- "Vigilante";  // el par de Legends, que esta sonda no carga
+strs["Vigilant"] <- "Vigilante";  // the Legends pair, which this probe does not load
 local function hermano( _nombre, _titulo, _genero, _marca ) {
     return {m = {Name = _nombre, Title = _titulo}, getGender = @() _genero,
             getFlags = @() {has = @(_f) _marca && _f == "PastDone"}};
@@ -146,7 +147,7 @@ foreach (en in ["Founding King", "Dread Lord", "Great Hero", "Eternal Legend"]) 
 igual("la pantalla del juego base queda igual", mostrar({Text = "Epílogo.", Score = "3 puntos"}).Text, "Epílogo.");
 
 print("=== porcentaje dentro de color (ai_ddebuff_effect) ===\n");
-// Squirrel imprime 7 * 0.01 * 100 como «7»; el % va dentro de la captura :val_tag.
+// Squirrel prints 7 * 0.01 * 100 as "7"; the % goes inside the :val_tag capture.
 local pct = 7 * 0.01 * 100 + "%";
 igual("daño recibido", ::Rosetta.translate("[color=#8f1e1e]" + pct + "[/color] More Damage Taken"),
       "[color=#8f1e1e]7%[/color] más de daño recibido");

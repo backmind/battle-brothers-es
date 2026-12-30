@@ -1,11 +1,10 @@
-// Modo de depuración del pack, solo para las pruebas (no va en la release).
-// Registra en el log cada texto visible en pantalla que parezca inglés,
-// también los que nunca pasan por Rosetta (rótulos del JS, textos que un mod
-// compone por su cuenta). Las líneas salen como «[es-depuracion] ...».
-// Trae además una página de botones para preparar la partida y recorrer textos
-// (pruebas.nut).
-// Se construye con es_pack/tools/build_depuracion.py; se quita de data para
-// jugar normal.
+// Debug mode of the pack, for testing only (it does not go in the release). It
+// writes to the log every text visible on screen that looks like English,
+// including those that never go through Rosetta (JS labels, texts that a mod
+// composes on its own). The lines come out as "[es-depuracion] ...". It also
+// brings a page of buttons to set up the campaign and go through texts
+// (pruebas.nut). It is built with es_pack/tools/build_depuracion.py. Remove it
+// from data for normal play.
 local mod = ::Hooks.register("mod_battle_brothers_es_depuracion", "1.4.5", "Battle Brothers en Español (depuración)");
 mod.require("mod_msu");
 mod.queue(">mod_msu", function () {

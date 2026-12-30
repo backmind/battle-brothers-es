@@ -1,32 +1,32 @@
-// Sonda de la cadena de enganches con Legends 20.
+// Probe of the hook chain with Legends 20.
 //
-// Modern Hooks aplica los raw hooks de cada clase en orden de registro, y
-// Legends registra los suyos (::mods_hookExactClass desde su cola) después de
-// la cola del fichero de hooks del pack, que solo pide >mod_rosetta. Un
-// enganche del pack queda por tanto DENTRO del de Legends. Si Legends
-// sustituye la función sin llamar al original, el del pack no corre nunca; si
-// la llama y después reescribe lo traducido en inglés, tampoco sirve.
+// Modern Hooks applies the raw hooks of each class in registration order, and
+// Legends registers its own (::mods_hookExactClass from its queue) after the
+// queue of the pack's hooks file, which only asks for >mod_rosetta. So a pack
+// hook ends up INSIDE the Legends one. If Legends replaces the function
+// without calling the original, the pack's hook never runs; if it calls it and
+// then rewrites in English what was translated, it is no use either.
 //
-// La sonda carga el fichero de hooks real del pack con un ::Hooks que guarda
-// las colas, y los .nut reales de mod_legends/hooks que tocan las clases del
-// pack. Registra en el orden de MH: primero las colas del pack sin
-// >mod_legends, luego Legends, luego las colas del pack con >mod_legends.
-// Después aplica los enganches de cada clase sobre una tabla sombra que anota,
-// en cada capa, si la función se leyó antes de reescribirla (captura del
-// original) y dice, para cada función del pack:
-//   - si una capa posterior de Legends la sustituye sin capturarla (pisada);
-//   - si una capa posterior de Legends la envuelve (el pack queda dentro).
-// Las dos cosas fallan salvo que estén en las listas de abajo con su motivo.
-// Una entrada de las listas que ya no ocurra también falla, para que no
-// queden motivos viejos.
+// The probe loads the pack's real hooks file with a ::Hooks that stores the
+// queues, and the real .nut files of mod_legends/hooks that touch the pack's
+// classes. It registers in MH order: first the pack queues without
+// >mod_legends, then Legends, then the pack queues with >mod_legends. After
+// that it applies the hooks of each class to a shadow table that records, at
+// each layer, whether the function was read before being rewritten (capture of
+// the original) and says, for each function of the pack:
+//   - whether a later Legends layer replaces it without capturing it (overridden);
+//   - whether a later Legends layer wraps it (the pack ends up inside).
+// Either of the two counts as a failure unless it is in the lists below with
+// its reason. An entry of the lists that no longer happens also fails, so that
+// no old reasons are left behind.
 //
-// Entorno: HOOKS_NUT (el fichero de hooks del pack) y LEGENDS_HOOKS (rutas de
-// los .nut de Legends separadas por «;», en el orden en que Legends las
-// incluye).
+// Environment: HOOKS_NUT (the pack's hooks file) and LEGENDS_HOOKS (paths of
+// the Legends .nut files separated by ";", in the order in which Legends
+// includes them).
 
-// Funciones que Legends 20 sustituye sin llamar al original y que el pack ya
-// cubre por otro camino que va por fuera (legends.nut corre en la cola de
-// Legends; el JS, en el navegador).
+// Functions that Legends 20 replaces without calling the original and that the
+// pack already covers by another route that goes on the outside (legends.nut
+// runs in the Legends queue; the JS, in the browser).
 local PISADAS_CUBIERTAS = {
     ["ui/screens/menu/main_menu_screen.connect"] = "Legends manda su propio aviso; lo traduce legends_es.js (setMOTD)",
     ["states/main_menu_state.scenario_menu_module_onQueryData"] = "legends.nut lo envuelve en la instancia (scenario_menu_module_onQueryData)",
@@ -37,7 +37,7 @@ local PISADAS_CUBIERTAS = {
     ["states/world/asset_manager.addBrotherEnding"] = "legends.nut pone la marca del caso 39 en la instancia"
 };
 
-// Funciones que Legends 20 envuelve llamando al original, con el pack dentro.
+// Functions that Legends 20 wraps calling the original, with the pack inside.
 local DENTRO_A_PROPOSITO = {
     ["contracts/contract.getUIBulletpoints"] = "Legends busca \"Payment\" y no lo encuentra; legends.nut funde su bloque por fuera",
     ["entity/tactical/tactical_entity_manager.setupEntity"] = "Legends añade escalado y armas; no toca texto",
@@ -55,11 +55,11 @@ local DENTRO_A_PROPOSITO = {
     ["ui/screens/world/modules/world_town_screen/town_temple_dialog_module.onTreatInjury"] = "Legends añade un efecto; no toca texto"
 };
 
-// --- Entorno permisivo -------------------------------------------------
-// Los cuerpos de los enganches leen ::Const, ::Legends, ::MSU... al
-// registrarse. Cualquier global que falte es un comodín que se deja leer,
-// llamar y escribir. Dentro de sus métodos se nombra con ::, porque un nombre
-// suelto se busca antes en la instancia y volvería a entrar en _get.
+// --- Permissive environment --------------------------------------------
+// The bodies of the hooks read ::Const, ::Legends, ::MSU... when they
+// register. Any missing global is a wildcard that can be read, called and
+// written. Inside its methods it is named with ::, because a bare name is
+// looked up first in the instance and would enter _get again.
 class Comodin {
     function _get(_k) { return ::Comodin(); }
     function _set(_k, _v) {}
@@ -110,7 +110,7 @@ class ModFalso {
 ::mods_hookDescendants <- @(_src, _f) apunta("arbol", _src, _f);
 ::mods_hookChildren <- @(_src, _f) apunta("arbol", _src, _f);
 
-// --- Registro en el orden de MH ----------------------------------------
+// --- Registration in MH order ------------------------------------------
 local hooksNut = ::getenv("HOOKS_NUT");
 local ficherosLegends = split(::getenv("LEGENDS_HOOKS"), ";");
 origen = "mod_battle_brothers_es_hooks.nut";
@@ -130,10 +130,10 @@ quienRegistra = "pack";
 origen = "mod_battle_brothers_es_hooks.nut (cola >mod_legends)";
 foreach (c in tardias) c.f();
 
-// --- Aplicación sobre la tabla sombra ----------------------------------
-// Orden de MH por clase: raw hooks (q y o) en orden de registro; luego los de
-// árbol y por último los de instancia, que siempre van por fuera. Solo se
-// vigilan las funciones que el pack engancha con raw hooks.
+// --- Application to the shadow table -----------------------------------
+// MH order per class: raw hooks (q and o) in registration order; then the tree
+// ones and last the instance ones, which always go on the outside. Only the
+// functions that the pack hooks with raw hooks are watched.
 local vigiladas = {};   // src -> {fn -> true}
 foreach (r in registro)
     if (r.quien == "pack" && r.tipo == "q") {
@@ -164,9 +164,9 @@ foreach (src in srcs) {
         foreach (r in aplicables) if (orden[r.tipo] == nivel) porOrden.push(r);
     foreach (r in porOrden) {
         local leidas = {}, escritas = {};
-        // Con ID y Flags, porque Legends sube por la herencia hasta la m que
-        // los tiene; o.m.Payment.Items <- [] y similares caen en tablas
-        // permisivas.
+        // With ID and Flags, because Legends climbs the inheritance up to the
+        // m that has them; o.m.Payment.Items <- [] and the like fall into
+        // permissive tables.
         local m = { ID = "sonda", Flags = null }.setdelegate(permisiva);
         local escribe = function (_k, _v) {
             if (_k in fns) { escritas[_k] <- true; sombra[_k] = _v; }

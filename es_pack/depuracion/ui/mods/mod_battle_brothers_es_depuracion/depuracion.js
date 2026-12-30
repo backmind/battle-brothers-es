@@ -1,6 +1,6 @@
-// Modo de depuración del pack: busca en lo que se ve en pantalla los textos
-// que parecen ingleses y los manda a Squirrel, que los escribe en el log.
-// Cada texto se avisa una sola vez por sesión.
+// Debug mode of the pack: looks through what is visible on screen for texts that
+// look like English and sends them to Squirrel, which writes them to the log.
+// Each text is reported only once per session.
 var BattleBrothersEsDepuracion = function ()
 {
 	MSUBackendConnection.call(this);
@@ -10,8 +10,8 @@ var BattleBrothersEsDepuracion = function ()
 BattleBrothersEsDepuracion.prototype = Object.create(MSUBackendConnection.prototype);
 BattleBrothersEsDepuracion.prototype.constructor = BattleBrothersEsDepuracion;
 
-// Palabras que no existen en castellano (ni «a», «has», «no» ni «me», que sí).
-// Las de juego están porque «Entrenado perk group» no lleva ninguna de las otras.
+// Words that do not exist in Spanish (so not "a", "has", "no" or "me", which do).
+// The game words are there because "Entrenado perk group" has none of the others.
 BattleBrothersEsDepuracion.INGLES = /\b(the|of|and|your|you|with|for|is|are|will|this|that|from|by|to|an|be|can|not|it|its|at|or|more|each|their|they|when|which|was|were|been|into|than|only|perks?|group|damage|chance|hit|skills?|turns?|tiles?|armor|attacks?|against|costs?|builds?|used?|less|level|move|gains?|spend|mastery|effect|range)\b/gi;
 
 BattleBrothersEsDepuracion.pareceIngles = function (_t)
@@ -19,7 +19,8 @@ BattleBrothersEsDepuracion.pareceIngles = function (_t)
 	if (_t.length < 4) return false;
 	var m = _t.match(BattleBrothersEsDepuracion.INGLES);
 	if (m === null) return false;
-	// Con tildes, solo si hay dos: «Move to Ciudad Fantasía» sí, «Cielo y Tierra the X» no.
+	// With accent marks, only if there are two: "Move to Ciudad Fantasía" yes,
+	// "Compañía the X" no.
 	if (/[áéíóúñ¿¡]/i.test(_t)) return m.length >= 2;
 	return m.length >= 2 || (m.length === 1 && _t.split(/\s+/).length >= 3);
 };
@@ -27,7 +28,7 @@ BattleBrothersEsDepuracion.pareceIngles = function (_t)
 BattleBrothersEsDepuracion.prototype.onConnection = function (_handle)
 {
 	MSUBackendConnection.prototype.onConnection.call(this, _handle);
-	// Primera línea en el log: si no aparece, la conexión no llegó a arrancar.
+	// First line in the log: if it is not there, the connection never got to start.
 	SQ.call(this.mSQHandle, 'textoIngles', '(modo de depuración activo)');
 	var self = this;
 	var programa = function ()
@@ -52,7 +53,7 @@ BattleBrothersEsDepuracion.prototype.revisa = function ()
 		var t = nodo.nodeValue.replace(/\s+/g, ' ').trim();
 		if (t in this.mVistos || !BattleBrothersEsDepuracion.pareceIngles(t)) continue;
 		var padre = nodo.parentNode;
-		if (padre === null || padre.offsetParent === null) continue;  // oculto
+		if (padre === null || padre.offsetParent === null) continue;  // hidden
 		this.mVistos[t] = true;
 		SQ.call(this.mSQHandle, 'textoIngles', t);
 	}

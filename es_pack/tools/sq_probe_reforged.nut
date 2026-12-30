@@ -1,29 +1,29 @@
-// Comprueba contra el runtime real de Rosetta, los packs construidos y el
-// código real de Nested Tooltips y de UPD los enganches de Reforged y sus
-// dependencias (src/mod_battle_brothers_es/nested_tooltips.nut, upd.nut y
-// reforged.nut), y que los pares a mano de las coletillas casan:
+// Checks the hooks for Reforged and its dependencies
+// (src/mod_battle_brothers_es/nested_tooltips.nut, upd.nut and reforged.nut)
+// against the real Rosetta runtime, the built packs and the real code of Nested
+// Tooltips and UPD, and that the handwritten pairs of the tails match:
 //
-// - parseString traduce la cadena con los enlaces en claro y la codifica ya
-//   traducida, también en una instancia creada antes del enganche;
-// - los "[$ $|...]" salen con el nombre traducido;
-// - UPD compone con las cabeceras en castellano, y sus ventajas vanilla, que
-//   compone antes de que haya envoltorio, se traducen después;
-// - los enlaces montados con un nombre en crudo salen con el nombre traducido, y
-//   la ventana de comparar objetos pasa por Rosetta;
-// - con Reforged, "Reach Advantage" es el concepto y no la ventaja del base;
-// - las descripciones de origen con la línea de Reforged y las coletillas de
-//   tooltips (pelaje de lobo huargo, handgonne) salen enteras;
-// - las frases que Reforged monta a trozos (orígenes y pagos de contrato,
-//   requisitos con tipo de arma o de daño, HTML alrededor) casan con sus patrones.
+// - parseString translates the string with the links in the clear and encodes it already
+//   translated, also in an instance created before the hook;
+// - the "[$ $|...]" come out with the name translated;
+// - UPD composes with the headers in Spanish, and its vanilla perks, which it
+//   composes before there is a wrapper, are translated afterwards;
+// - links built with a raw name come out with the name translated, and
+//   the item comparison window goes through Rosetta;
+// - with Reforged, "Reach Advantage" is the concept and not the base game perk;
+// - the origin descriptions with the Reforged line and the tooltip tails
+//   (direwolf pelt, handgonne) come out whole;
+// - the sentences that Reforged builds from fragments (contract origins and payments,
+//   requirements with a weapon or damage type, HTML around them) match their patterns.
 //
-// Lo que no prueba: el orden de las colas en el juego, los hookTree de
-// dynamic_perks.nut (necesitan Modern Hooks) ni reforged_es.js.
+// What it does not test: the order of the queues in the game, the hookTree calls
+// of dynamic_perks.nut (they need Modern Hooks) or reforged_es.js.
 //
-// Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib> NT_DIR=<fuente de Nested Tooltips>
-//   UPD_DIR=<fuente de UPD> SONDA_PACKS=<packs separados por ;>
-//   SONDA_ORDEN=<ordenaReglas del preload> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py, which builds the packs in a temporary folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<stdlib> NT_DIR=<Nested Tooltips source>
+//   UPD_DIR=<UPD source> SONDA_PACKS=<packs separated by ;>
+//   SONDA_ORDEN=<ordenaReglas from the preload> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR"), nt = getenv("NT_DIR") + "/", upd = getenv("UPD_DIR") + "/";
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -47,8 +47,9 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
           + esc("" + _obtenido) + "\"\n           esperado: \"" + esc("" + _esperado) + "\"") + "\n");
 }
 
-// Pares de prueba para lo que el corpus aún no traduce (Reforged y UPD están
-// pendientes de la traducción por lotes). Se cargan aparte, con su propio id.
+// Test pairs of Reforged and UPD, from before their corpora existed. They are
+// loaded separately, with their own id, and after the packs, so the checks below
+// expect these translations.
 ::Rosetta.add({mod = {id = "sonda", version = "0"}, author = "sonda", lang = "es"}, [
     {en = "Gain [Resolve|Concept.Bravery] during your [turn|Concept.Turn].",
      es = "Gana [Resolución|Concept.Bravery] durante tu [turno|Concept.Turn]."}
@@ -58,7 +59,7 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
 ]);
 
 // ---------------------------------------------------------------- Nested Tooltips
-// Lo justo de MSU para cargar tooltips_mod_addon.nut tal cual.
+// Just enough of MSU to load tooltips_mod_addon.nut as it is.
 ::MSU <- {
     ID = "mod_msu"
     Class = {}
@@ -73,7 +74,7 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
 };
 dofile(nt + "msu/systems/tooltips/~nested_tooltips/tooltips_mod_addon.nut", true);
 local clase = ::MSU.Class.TooltipsModAddon;
-// El nombre dinámico real lee objetos del juego; aquí devuelve el campo crudo.
+// The real dynamic name reads game objects; here it returns the raw field.
 clase.__generateNestedTextFromObj <- function ( _field, _key, _extraData ) { return "Stunned"; };
 local addon = clase({function getID() { return "mod_reforged"; }});
 local parseOriginal = clase.parseString;
@@ -104,13 +105,13 @@ comprueba("pelaje de lobo huargo: enlaces y coletilla",
           addon.parseString("Reduces the [Resolve|Concept.Bravery] of any opponent [engaged|Concept.ZoneOfControl] in melee by [color=#ff0000]-5[/color] during [morale checks|Concept.Morale]"),
           parseOriginal.call(addon, "Reduce la [Resolución|Concept.Bravery] de cualquier oponente [trabado|Concept.ZoneOfControl] en combate cuerpo a cuerpo en [color=#ff0000]-5[/color] durante las [pruebas de moral|Concept.Morale]"));
 
-// El nombre del grupo de ventajas llega ya traducido por dynamic_perks.nut.
+// The perk group name arrives already translated by dynamic_perks.nut.
 comprueba("grupo de ventajas con el nombre ya en castellano",
           addon.parseString("[Entrenado|PerkGroup+pg.rf_trained] perk group"),
           parseOriginal.call(addon, "Grupo de ventajas [Entrenado|PerkGroup+pg.rf_trained]"));
 
-// El nombre de un pergamino de Fantasy Brothers lleva color, que un enlace no
-// admite: «Ganas [Pergamino...|Obj+(table : 0x...)]».
+// The name of a Fantasy Brothers scroll has color, which a link does not allow:
+// "Ganas [Pergamino...|Obj+(table : 0x...)]".
 comprueba("enlace con color dentro del nombre",
           addon.parseString("[[color=#e61c1c]Skill Scroll:[/color]\n125. Reparación arcana|Obj+(table : 0x418CA5E8),contentType:ui-item]"),
           parseOriginal.call(addon, "[Pergamino de habilidad: 125. Reparación arcana|Obj+(table : 0x418CA5E8),contentType:ui-item]"));
@@ -121,7 +122,7 @@ comprueba("color normal seguido de enlace",
           ::BattleBrothersEs.sinColorEnEnlaces("[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]"),
           "[color=#e61c1c]3[/color] con [Fatiga|Concept.Fatigue]");
 
-// Las líneas de dentro de una línea, a cualquier profundidad.
+// The lines inside a line, at any depth.
 local listas = ::Rosetta.translateTooltip([{id = 1, text = "Effects", children = [{id = 2, icon = "a.png"}, {id = 3, text = "Actives", children = [{id = 4, text = "Effects"}]}]}, {id = 5}]);
 comprueba("tooltip: children", listas[0].text + " " + listas[0].children[1].text + " " + listas[0].children[1].children[0].text + " " + listas[1].id, "Efectos Activas Efectos 5");
 comprueba("tooltip: ajuste bloqueado",
@@ -133,7 +134,7 @@ comprueba("tooltip: ajuste bloqueado",
 ::MSU.Table <- {function merge( _a, _b ) { foreach (k, v in _b) _a[k] <- v; return _a; }};
 ::MSU.Exception <- {function InvalidValue( _v ) { return "valor no válido: " + _v; }};
 ::UPD <- {};
-// Lo que toca setDescription: la lista de textos y la ficha de cada ventaja.
+// What setDescription touches: the list of texts and the entry of each perk.
 local CLAVES = split("Adrenaline Anticipation Backstabber BagsAndBelts BattleFlow BattleForged Berserk Brawny Bullseye Colossus CoupDeGrace CripplingStrikes Dodge Duelist Fearsome Footwork FortifiedMind Gifted HeadHunter HoldOut Indomitable KillingFrenzy LoneWolf Nimble NineLives Overwhelm Pathfinder QuickHands RallyTheTroops ReachAdvantage Recover Relentless Rotation ShieldBash ShieldExpert SteelBrow Student Taunt Underdog SpecAxe SpecBow SpecCleaver SpecCrossbow SpecDagger SpecFlail SpecHammer SpecMace SpecPolearm SpecSpear SpecSword SpecThrowing", " ");
 ::Const.Strings <- {PerkDescription = {}};
 foreach (c in CLAVES) ::Const.Strings.PerkDescription[c] <- "";
@@ -147,8 +148,8 @@ foreach (c in CLAVES) ::Const.Strings.PerkDescription[c] <- "";
 dofile(upd + "upd/config.nut", true);
 dofile(upd + "upd/vanilla_perk_descriptions.nut", true);
 local antes = ::Const.Perks.findById("perk.relentless").Tooltip;
-// El envoltorio de ::UPD.getDescription de Rosetta 0.5.0 (rosetta/hooks.nut),
-// copiado: en el juego lo pone su cola >mod_upd, que aquí no corre.
+// Rosetta 0.5.0's wrapper of ::UPD.getDescription (rosetta/hooks.nut), copied: in
+// the game it is set by its >mod_upd queue, which does not run here.
 local UPD_getDescription = ::UPD.getDescription;
 ::UPD.getDescription = function ( _info ) {
     foreach (key in ["Fluff" "Requirement" "Footer"]) {
@@ -161,9 +162,9 @@ local UPD_getDescription = ::UPD.getDescription;
 };
 dofile(src + "upd.nut", true);
 local despues = ::Const.Perks.findById("perk.relentless").Tooltip;
-// Traducir la descripción ya compuesta tiene que dar lo mismo que componerla de
-// nuevo por el envoltorio, que es lo que aquí sí se puede hacer y en el juego no
-// (ejecuta cada fichero una sola vez).
+// Translating the already composed description has to give the same as composing
+// it again through the wrapper, which is something that can be done here and not
+// in the game (it runs each file only once).
 local distintas = "", total = 0;
 local setDescription = ::UPD.setDescription;
 ::UPD.setDescription = function ( _id, _key, _desc ) {
@@ -183,8 +184,8 @@ comprueba("UPD: el requisito lleva su cabecera",
 
 // ---------------------------------------------------------------- Reforged
 comprueba("sin Reforged, Reach Advantage es la ventaja del base", ::Rosetta.translate("Reach Advantage"), "Ventaja del alcance");
-// Lo justo del juego y de Reforged para cargar reforged.nut: los enganches de
-// contratos se registran pero no corren (necesitan Modern Hooks y el mapa).
+// Just enough of the game and of Reforged to load reforged.nut: the contract hooks
+// are registered but do not run (they need Modern Hooks and the map).
 ::probe.ganchos <- [];
 ::Hooks.getMod <- function ( _id ) {
     return {function hook( _ruta, _f ) { ::probe.ganchos.push(_ruta); }};
@@ -217,12 +218,12 @@ comprueba("región sin terreno que sea nombre", R.region(false, "Desert", "Nowhe
 comprueba("a distancia", R.aDistancia("dos días y medio", "north-east"), " a unos dos días y medio al nordeste de ");
 comprueba("enganches de contratos registrados", ::probe.ganchos.find("scripts/contracts/contract") != null, true);
 
-// Un pie de ventaja entero dentro de color pasa por el envoltorio de UPD con
-// su patrón <o:tag>texto<c:tag> del corpus.
+// A perk footer entirely inside color goes through the UPD wrapper with its
+// <o:tag>texto<c:tag> pattern from the corpus.
 local pie = ::UPD.getDescription({Footer = "[color=#8f1e1e]This perk cannot be refunded.[/color]"});
 comprueba("pie de ventaja entero dentro de color", pie.find("[color=#8f1e1e]Esta ventaja no se puede reembolsar.[/color]") != null, true);
 
-// Las coletillas: el oráculo es el par a mano del corpus, por su `en`.
+// The tails: the oracle is the handwritten pair of the corpus, by its `en`.
 local amap = ::Rosetta.maps.es;
 local n = 0;
 foreach (en, es in amap.strs) {
@@ -232,8 +233,9 @@ foreach (en, es in amap.strs) {
 }
 comprueba("descripciones de origen con la línea de Reforged", n, 4);
 
-// El espejo mágico del evento de la bruja: Reforged retoca dos pantallas del
-// base. Las claves salen del corpus del base y los trozos, de la fuente real.
+// The magic mirror of the witch event: Reforged touches up two screens of the base
+// game. The keys come from the base corpus. The fragments are copied from the real
+// source, and test_build_dist.py checks that they still match it.
 foreach (c in [["You bid the witch adieu", true], ["The witch folds her fingers and nods", false]]) {
     local en = null;
     foreach (k, v in amap.strs) if (k.find("event_115.png[/img]{" + c[0]) != null) en = k;
@@ -248,8 +250,8 @@ foreach (c in [["You bid the witch adieu", true], ["The witch folds her fingers 
     comprueba("bruja con espejo: " + c[0], ::Rosetta.translate(suma), esperado);
     comprueba("bruja con espejo, en castellano: " + c[0], esperado.find("espejo") != null, true);
 }
-// Frases que Reforged monta a trozos y que el corpus traduce con patrones
-// escritos desde la fuente (las dudas técnicas del 29/10).
+// Sentences that Reforged builds from fragments and that the corpus translates
+// with patterns written from the source (the technical doubts of 29 Oct).
 local t = @(_s) ::Rosetta.translate(_s);
 local rojo = @(_s) "[color=#8f1e1e]" + _s + "[/color]", verde = @(_s) "[color=#1e861e]" + _s + "[/color]";
 comprueba("hasta: «To » + frase genérica", R.hasta("To [Berg|WorldEntity+5] a unos dos días al norte de aquí"),
@@ -322,7 +324,7 @@ comprueba("handgonne: coletilla sobre la línea vanilla",
           ::Rosetta.translate("Has a [color=#ff0000]50%[/color] chance to hit bystanders at the same or lower height level as well. This chance is unaffected by objects or characters in the line of fire"),
           "Tiene una probabilidad del [color=#ff0000]50%[/color] de golpear a adyacentes en el mismo nivel de altura o en uno inferior. Esta probabilidad no se ve afectada por objetos ni personajes en la línea de fuego");
 
-// La guarnición sin explorar, compuesta en castellano (reforged.nut).
+// The unscouted garrison, composed in Spanish (reforged.nut).
 local pinta = @(_s) "<" + _s + ">";
 foreach (c in [["Brigands", "Brigand", null, "<Un> bandido <desconocido>"], ["Beasts", "Beast", null, "<Una> bestia <desconocida>"],
                ["Beasts", "Beast", "A few", "<Unas pocas> bestias <desconocidas>"], ["Undead", "Undead", "Many", "<Varios> no muertos <desconocidos>"],
@@ -335,7 +337,7 @@ comprueba("fila con otros tipos", t("<span style=\"color:#8f1e1e\">Varios</span>
           "<span style=\"color:#8f1e1e\">Varios</span> orcos <span style=\"color:#8f1e1e\">desconocidos</span> y 2 tipos de enemigo más");
 comprueba("fila con otro tipo", t("<span style=\"color:#8f1e1e\">Guarnición desconocida</span> and 1 other enemy type"),
           "<span style=\"color:#8f1e1e\">Guarnición desconocida</span> y 1 tipo de enemigo más");
-// La vista de probabilidades de acertar.
+// The hit chance view.
 comprueba("botón de la vista: opción activa", t(verde("Overlay: Labels next to opponents.")), verde("Capa: etiquetas junto a los oponentes."));
 comprueba("botón de la vista: otra opción", t("Off: No hit chances are shown."), "Desactivada: no se muestra ninguna probabilidad de acertar.");
 comprueba("previstas en su casilla", t("Predicted chances for Ana de Berg at his current tile."), "Probabilidades previstas para Ana de Berg en su casilla actual.");
@@ -355,7 +357,7 @@ comprueba("etiqueta: golpe con habilidad, siguiente turno", t(rojo("40%") + " to
           rojo("40%") + " de probabilidad de recibir un golpe con " + lanza + " (siguiente turno)");
 comprueba("etiqueta: acertar con un ataque", t(verde("65%") + " to hit with an attack"), verde("65%") + " de probabilidad de acertar con un ataque");
 
-// La ventana de comparar objetos: la función la hereda la conexión.
+// The item comparison window: the connection inherits the function.
 local conexion = {propia = true}.setdelegate({
     function queryItemComparisonTooltip( _data ) {
         return _data == null ? null : {Tooltip = [{id = 1, type = "text", text = "Modifier: 0"}], TooltipParams = this.propia};
@@ -365,6 +367,6 @@ R.traduceComparacion(conexion);
 local comparado = conexion.queryItemComparisonTooltip({});
 comprueba("comparar objetos: traducido y con su this", comparado.Tooltip[0].text + " " + comparado.TooltipParams, "Modificador: 0 true");
 comprueba("comparar objetos: sin objeto equipado", conexion.queryItemComparisonTooltip(null), null);
-R.traduceComparacion({});  // otra versión sin esa función: no hace nada
+R.traduceComparacion({});  // another version without that function: it does nothing
 
 print("FALLOS: " + ::probe.fallos + "\n");

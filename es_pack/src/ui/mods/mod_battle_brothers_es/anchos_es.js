@@ -1,12 +1,13 @@
-// Retoques de estilo de pantallas del juego base en las que el castellano no
-// cabe. Van aquí y no en la copia traducida de cada .js para que esas copias
-// solo se distingan del juego en el texto (check_ui_drift.py). Se cargan
-// siempre, con Legends o sin él y con MSU o sin ella. Si el juego renombra
-// algo, el retoque no se instala y la pantalla queda como la original.
+// Style adjustments for base game screens where the Spanish does not fit. They
+// go here and not in the translated copy of each .js, so that those copies
+// differ from the game only in their text (check_ui_drift.py). They always
+// load, with or without Legends and with or without MSU. If the game renames
+// something, the adjustment is not installed and the screen stays as in the
+// original.
 (function ()
 {
-	// Ancho del texto por tipos de letra (FreeUniversal, medido con la tipografía
-	// del juego: se desvía menos de un 3 %), como en legends_es.js.
+	// Text width by letter types (FreeUniversal, measured with the game's
+	// typeface: it is off by less than 3%), as in legends_es.js.
 	var anchoEm = function (_texto)
 	{
 		var total = 0;
@@ -19,9 +20,10 @@
 		return total;
 	};
 
-	// Pestañas de Ajustes de mods: miden 17.4rem y el marco dibujado en su
-	// imagen deja 15.5 por dentro. «Depuración y desarrollo» pasaba a una
-	// segunda línea que la pestaña oculta. Se baja la letra lo justo.
+	// Mod settings tabs: they measure 17.4rem and the frame drawn in their image
+	// leaves 15.5 inside. "Depuración y desarrollo" ("Debugging and development")
+	// wrapped to a second line that the tab hides. The font size is lowered just
+	// enough.
 	if (typeof $.fn.createTabTextButton === 'function')
 	{
 		var pestania = $.fn.createTabTextButton;
@@ -41,10 +43,10 @@
 		};
 	}
 
-	// Aviso al vender una pieza única: el nombre tiene sitio para una línea y,
-	// si parte en dos, la segunda cae debajo de la descripción («Capa Nocturna
-	// de Oswall el Extraño»). Con la altura libre, la descripción baja con él;
-	// los que caben en una línea quedan donde estaban.
+	// Popup when selling a unique item: the name has room for one line and, if it
+	// breaks in two, the second one falls behind the description ("Capa Nocturna
+	// de Oswall el Extraño"). With the height left free, the description moves
+	// down with it. Names that fit on one line stay where they were.
 	if (typeof WorldTownScreenShopDialogModule !== 'undefined'
 		&& typeof WorldTownScreenShopDialogModule.prototype.createSwapConfirmationDialogContent === 'function')
 	{
@@ -62,9 +64,10 @@
 		};
 	}
 
-	// Puerto: el nombre del destino tiene el 81 % de la fila. «Navegar a Muelle
-	// de la Roca» pasaba a una segunda línea que la fila oculta. Va en una sola,
-	// que cabe en la fila entera, y los más largos con la letra algo menor.
+	// Harbor: the destination name gets 81% of the row. "Navegar a Muelle de la
+	// Roca" ("Sail to" plus the town name) wrapped to a second line that the row
+	// hides. It goes on a single line, which fits in the full row, and the
+	// longest ones get a slightly smaller font size.
 	if (typeof WorldTownScreenTravelDialogModule !== 'undefined'
 		&& typeof WorldTownScreenTravelDialogModule.prototype.addListEntry === 'function')
 	{
@@ -85,11 +88,12 @@
 		};
 	}
 
-	// Obituario: la causa de muerte no tiene ancho y, con un matador de nombre
-	// largo, pisaba la columna del nivel de Legends. Se le da el de su columna;
-	// si el texto no cabe, la letra baja hasta 1.4rem y lo que aún sobre acaba
-	// en puntos suspensivos. Con Legends hay 35.9rem entre las dos columnas; en
-	// el juego base es la última y le quedan unos 34 hasta el borde de la lista.
+	// Obituary: the cause of death has no width and, with a long killer name, it
+	// ran over the Legends level column. It gets the width of its own column. If
+	// the text does not fit, the font size goes down to 1.4rem and whatever is
+	// still left over ends in an ellipsis. With Legends there are 35.9rem between
+	// the two columns. In the base game it is the last column and has about 34
+	// left up to the edge of the list.
 	if (typeof WorldObituaryScreen !== 'undefined'
 		&& typeof WorldObituaryScreen.prototype.addListEntry === 'function')
 	{
@@ -99,10 +103,10 @@
 			var ret = caido.apply(this, arguments);
 			try
 			{
-				// createIconGroup solo existe en la pantalla de Legends.
+				// createIconGroup only exists in the Legends screen.
 				var ancho = typeof this.createIconGroup === 'function' ? 34.9 : 32;
 				var causa = this.mListScrollContainer.find('.killed-by').last();
-				// El rem de menos es el margen de anchoEm.
+				// The one rem less is the margin for anchoEm.
 				var letra = Math.floor(100 * (ancho - 1) / anchoEm(causa.text())) / 100;
 				causa.css({
 					'width': ancho + 'rem', 'white-space': 'nowrap', 'overflow': 'hidden', 'text-overflow': 'ellipsis',

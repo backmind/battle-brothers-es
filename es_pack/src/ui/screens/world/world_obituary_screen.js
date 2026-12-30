@@ -90,14 +90,14 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv)
     this.mColumnTime = $('<div class="table-header-time title title-font-big font-bold font-color-title">Día</div>');
     headers.append(this.mColumnTime);
 
-    // Las tres ultimas cabeceras llevan su posicion incrustada. El CSS del
-    // juego las pone en 40rem, 53rem y 63rem: diez de holgura para la de
-    // "Kills", que le bastan a esa palabra y no a "Abatidos", que es cuatro
-    // letras mas larga. En partida la "C" de "Causa" caia encima de la "s" de
-    // "Abatidos" (QA 30/08). Se reparte el ancho de nuevo (38 / 51.5 / 65) y se
-    // corrige aqui, no en el CSS, para no anadir otro fichero del juego a la
-    // lista de los que el addon sustituye entero. El dato de la causa se mueve
-    // con su cabecera para que sigan alineados; los demas datos no se tocan.
+    // The last three headers carry their position inline. The CSS of the game
+    // puts them at 40rem, 53rem and 63rem: ten of slack for the "Kills" one,
+    // enough for that word but not for "Abatidos", which is three letters
+    // longer. In play, the "C" of "Causa" landed on top of the "s" of
+    // "Abatidos" (QA of 30 Aug). The width is shared out again (38 / 51.5 / 65)
+    // and fixed here, not in the CSS, to avoid adding another game file to the
+    // list of those the addon replaces whole. The cause value moves with its
+    // header so that they stay aligned; the other values are left alone.
     this.mColumnBattles = $('<div class="table-header-battles title title-font-big font-bold font-color-title" style="left: 38.0rem">Batallas</div>');
     headers.append(this.mColumnBattles);
 

@@ -1,24 +1,21 @@
-// Los textos que el juego arma pegando trozos: los nombres de las piezas famosas,
-// las cantidades de enemigos y, al final, la regla general de las sumas.
+// The texts that the game builds by joining fragments: the names of famed items, the enemy quantities and,
+// at the end, the general rule for concatenations.
 //
-// Los nombres de las piezas famosas. El juego los pega en marcha a partir de
-// dos listas («Lethal» + «Crescent», «Axe» + «of the North») y los guarda así en
-// la partida, de modo que ningún par los casa enteros. Las dos mitades están en
-// el corpus; aquí se juntan en el orden castellano al mostrarlas, y por eso
-// valen también para las piezas de partidas empezadas.
+// The names of famed items. The game joins them on the fly from two lists ("Lethal" + "Crescent", "Axe" +
+// "of the North") and saves them like that in the campaign, so no pair matches them whole. The two halves
+// are in the corpus. Here they are joined in Spanish order when shown, and that is why they also work for
+// the items of campaigns already started.
 //
-// Los modificadores del corpus no varían de género a propósito («de gloria»,
-// «letal»). Los de una palabra se ponen en plural con los nombres plurales
-// («Púas letales»). Los nombres con dueño («Sir Roderick's Blade») los hace casi
-// siempre la regla general del corpus.
+// The modifiers in the corpus do not vary by gender on purpose ("de gloria", "letal"). The one-word ones
+// are put in the plural with plural names ("Púas letales"). Names with an owner ("Sir Roderick's Blade")
+// are almost always done by the general rule of the corpus.
 //
-// Son nombres propios, así que van con mayúsculas («Creciente Letal»), como los
-// de las piezas únicas («Semblante de Acero»), y con artículo cuando es una
-// palabra sola («La Limosna»). Lo que depende de saber que el texto es de una
-// pieza lo pone nombrePropio, desde el getName de los objetos.
+// They are proper names, so they are capitalized ("Creciente Letal"), like those of the unique items
+// ("Semblante de Acero"), and take an article when they are a single word ("La Limosna"). Whatever depends
+// on knowing that the text belongs to an item is added by nombrePropio, from the getName of the items.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 (function () {
-    // Las listas de config/item_names.nut y lo que les añade Legends.
+    // The lists of config/item_names.nut and what Legends adds to them.
     local MODIFICADORES = {};
     foreach (m in [
         "The", "Deadly", "Well-crafted", "Masterwork", "Well-balanced", "Honed", "Grim", "Sellswords's", "Famed",
@@ -43,10 +40,10 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         "of the Bear", "of the Eagle"
     ]) MODIFICADORES[m] <- true;
 
-    // Estos cuatro no pueden tener par suelto: son también nombres de pila o rangos.
+    // These four cannot have a pair of their own: they are also first names or ranks.
     local PROPIOS = {["Grim"] = "de mal gesto", ["Violent"] = "de furia", ["Cord"] = "Cuerda", ["Noble"] = "Noble"};
 
-    // El artículo de «The X» sale de la terminación; estas palabras no la siguen.
+    // The article of "The X" comes from the ending. These words do not follow it.
     local FEMENINAS = {piel = 1, mano = 1, luz = 1, falange = 1, hoz = 1, serpiente = 1, muerte = 1, pielsierpe = 1, fe = 1, cumbre = 1,
         ["hinchazón"] = 1, serpientes = 1, hexe = 1, hexen = 1, matriz = 1, matrices = 1, winselmutter = 1,
         rapidez = 1, gentes = 1, nariz = 1};
@@ -55,18 +52,18 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         salvavidas = 1, lanzarrocas = 1, trituracalaveras = 1, rompetormentas = 1, portaguerras = 1, guardacriptas = 1,
         matamoscas = 1, guardia = 1, guardias = 1, recluta = 1, reclutas = 1, cazarrecompensas = 1, profeta = 1, cabecilla = 1, cabecillas = 1,
         piratas = 1, caminazarzas = 1, escupespinas = 1, invocafieras = 1,
-        hacha = 1, asta = 1};  // las dos últimas, por la a tónica: «El Hacha»
+        hacha = 1, asta = 1};  // the last two, because of the stressed a: "El Hacha"
     local TERMINACIONES = ["a", "as", "ción", "sión", "dad", "tad", "tud", "ciones", "siones", "dades"];
 
     local acaba = @(s, fin) s.len() >= fin.len() && s.slice(s.len() - fin.len()) == fin;
 
-    // El nombre inglés es plural: «Spikes», «Colossal Fists of X», pero no «Harness» ni «Rod of Prophets».
-    // Y el castellano también: «Alms» es «Limosna».
+    // The English name is plural: "Spikes", "Colossal Fists of X", but not "Harness" or "Rod of Prophets".
+    // And so is the Spanish one: "Alms" is "Limosna" (singular).
     local SINGULARES = {["Gambus"] = 1, ["Triturus"] = 1, ["Madman's Unitatis"] = 1};
     local esPlural = function (_en, _es) {
         local de = _en.find(" of ");
         if (de != null) _en = _en.slice(0, de);
-        if (_en == "Pillager Gaze") return true;  // «Ojos del saqueador»
+        if (_en == "Pillager Gaze") return true;  // "Ojos del saqueador" ("eyes of the pillager")
         return acaba(split(_es, " ")[0], "s") && acaba(_en, "s") && !acaba(_en, "ss") && !acaba(_en, "'s") && !(_en in SINGULARES);
     }
     local esFemenino = function (_es) {
@@ -85,13 +82,13 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return _mod + (acaba(_mod, "e") || acaba(_mod, "a") || acaba(_mod, "o") ? "s" : "es");
     }
 
-    // Mayúscula en todo menos las partículas, también las de los apellidos.
+    // Capitals on everything except the particles, including those of surnames.
     local PARTICULAS = {};
     foreach (p in split("de del la las el los lo y e o u a al en con sin por para que un una von van der den zu ibn bin d'", " ")) PARTICULAS[p] <- 1;
     local mayusculas = function (_es) {
         local ret = "", primera = true;
         foreach (p in split(_es, " ")) {
-            local n = p.len() > 1 && (p[0] & 0xFF) == 0xC3 ? 2 : 1;  // «éxtasis»: la tilde ocupa dos bytes
+            local n = p.len() > 1 && (p[0] & 0xFF) == 0xC3 ? 2 : 1;  // "éxtasis": the accented letter takes two bytes
             if (primera || !(p in PARTICULAS)) {
                 if (n == 2 && (p[1] & 0xFF) >= 0xA0) p = p.slice(0, 1) + ((p[1] & 0xFF) - 0x20).tochar() + p.slice(2);
                 else if (n == 1) p = p.slice(0, 1).toupper() + p.slice(1);
@@ -101,12 +98,11 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
         return ret;
     }
-    // Palabras que se escriben igual en los dos idiomas y son castellanas: llevan
-    // artículo, al revés que «Zweihander» o «Claymore».
+    // Words that are written the same in both languages and are Spanish: they take an article, unlike
+    // "Zweihander" or "Claymore".
     local IGUALES = {Honor = 1, Protector = 1, Balista = 1, Candor = 1, Halo = 1, Noble = 1, Berserker = 1};
-    // _visto es lo que da getName; _en, el nombre guardado; _lista, la suya de
-    // nombres. El enganche corre en cada clase de la herencia, así que lo que
-    // sale de aquí vuelve a entrar y tiene que quedarse igual.
+    // _visto is what getName gives, _en is the saved name and _lista is its list of names. The hook runs
+    // in each class of the inheritance, so what comes out of here goes in again and has to stay the same.
     ::BattleBrothersEs.nombrePropio <- function (_visto, _en, _lista) {
         if (typeof _visto != "string" || _visto == "") return _visto;
         local es = _visto == _en ? ::Rosetta._(_visto) : _visto;
@@ -120,9 +116,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
     }
 
-    // El nombre en castellano, o null si _str no es una pieza. Se mira antes que
-    // las reglas porque las generales se lo quedaban a medias («Rana arborícola
-    // de Bleak Wolf», «Vieja Crescent»).
+    // The name in Spanish, or null if _str is not an item. It is checked before the rules because the
+    // general ones took it and left it half done ("Rana arborícola de Bleak Wolf", "Vieja Crescent").
     ::BattleBrothersEs.nombrePieza <- function (_str, _strs) {
         if (_str.len() > 60 || _str.len() < 6) return null;
         local par = @(s) s in PROPIOS ? PROPIOS[s] : s in _strs && _strs[s] != "" ? _strs[s] : null;
@@ -135,18 +130,18 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (mod == "The") return mayusculas(articulo(nombre, plural) + nombre);
             local es = par(mod);
             if (es == null) continue;
-            // «Inquebrantable» comparte par con un rótulo y viene en mayúscula.
+            // "Inquebrantable" shares its pair with a label and comes capitalized.
             es = es.slice(0, 1).tolower() + es.slice(1);
             return mayusculas(nombre + " " + (plural ? enPlural(es) : es));
         }
         return null;
     }
 
-    // El dueño lo pone la regla «<bowyer:str>'s <name:str>» del corpus, menos en
-    // cuatro casos: el dueño de lista sin traducir («The Robber Baron», en partidas
-    // de antes del pack), el que lleva artículo («de El Barón»), el nombre que
-    // es igual en los dos idiomas («Zweihander»), con el que la regla no salta, y
-    // «Helmet of the Wolf», que se lo quedaba la del lobo amaestrado («X the Wolf»).
+    // The owner is handled by the "<bowyer:str>'s <name:str>" rule of the corpus, except in four cases:
+    // the owner from a list that was not translated ("The Robber Baron", in campaigns from before the
+    // pack), the one that has an article ("de El Barón"), the name that is the same in both languages
+    // ("Zweihander"), with which the rule does not fire, and "Helmet of the Wolf", which was taken by the
+    // rule of the tamed wolf ("X the Wolf").
     local conDuenio = function (_str, _strs) {
         local i = _str.len() > 80 ? null : _str.find("'s ");
         if (i == null) return null;
@@ -159,10 +154,9 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return duenio.find("La ") == 0 || nombre == en || en.find(" the ") != null ? nombre + " de " + duenio : null;
     }
 
-    // Lo que se ve de un grupo de enemigos: una cantidad y el nombre en plural
-    // («Some Ancient Honor Guards», «Pack of Direwolves»), o uno solo con su
-    // artículo («An Alp»). El nombre tiene par; la cantidad concuerda con él, y
-    // detrás de ella va en minúscula.
+    // What is seen of a group of enemies: a quantity and the name in the plural ("Some Ancient Honor
+    // Guards", "Pack of Direwolves"), or a single one with its article ("An Alp"). The name has a pair.
+    // The quantity agrees with it, and the name goes in lowercase after it.
     local CANTIDADES = {
         ["A few"] = ["Unos pocos", "Unas pocas"], ["Some"] = ["Algunos", "Algunas"], ["Several"] = ["Unos cuantos", "Unas cuantas"],
         ["Many"] = ["Varios", "Varias"], ["Lots of"] = ["Muchos", "Muchas"], ["A plethora of"] = ["Una plétora de"],
@@ -170,7 +164,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         ["Swarm of"] = ["Enjambre de"], ["Legion of"] = ["Legión de"], ["Myriad of"] = ["Miríada de"],
         ["A"] = ["Un", "Una"], ["An"] = ["Un", "Una"], ["a"] = ["un", "una"], ["an"] = ["un", "una"]
     };
-    // Nombres que en inglés no cambian en plural: su par es el del singular.
+    // Names that do not change in the plural in English: their pair is the singular one.
     local PLURALES = {
         ["Orc Young"] = "orcos jóvenes", ["Militia"] = "milicianos", ["Irrlicht"] = "fuegos fatuos",
         ["Barbarian Chosen"] = "elegidos bárbaros", ["Indebted"] = "endeudados", ["Lorekeeper's Apparition"] = "apariciones del Cronista",
@@ -191,22 +185,22 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (_str.len() <= n || _str.slice(0, n) != en + " ") continue;
             local nombre = _str.slice(n);
             local par = nombre in _strs ? _strs[nombre] : "";
-            if (n > 3) {  // una cantidad, no un artículo
+            if (n > 3) {  // a quantity, not an article
                 if (nombre in PLURALES) par = PLURALES[nombre];
                 else if (par == "") par = ::Rosetta.translate(nombre);
             }
             if (par == "" || par == nombre && !(nombre in _strs) || par.find("El ") == 0) continue;
             local fem = esFemenino(par), p = split(par, " ")[0].tolower(), cuanto = es[fem ? es.len() - 1 : 0];
-            // «a Webknecht Eggs»: el nombre castellano es plural.
+            // "a Webknecht Eggs": the Spanish name is plural.
             if (n <= 3 && acaba(p, "s") && !acaba(p, "ss") && !(p in MASCULINAS)) cuanto = es[0] + (fem ? "as" : "os");
             return cuanto + " " + minuscula(par);
         }
         return null;
     }
 
-    // El rótulo de una casilla con un cadáver: el artículo inglés va dentro del
-    // nombre («A Wiederganger was slain here.») y el participio concuerda. Los
-    // nombres sin par (los de tus hombres) quedan para el patrón del corpus.
+    // The label of a tile with a corpse: the English article is part of the name ("A Wiederganger was
+    // slain here.") and the participle agrees. Names with no pair (those of your men) are left for the
+    // corpus pattern.
     local cadaver = function (_str, _strs) {
         local cola = " was slain here.";
         if (!acaba(_str, cola)) return null;
@@ -220,9 +214,9 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return es + " ha sido asesinad" + (fem ? "a" : "o") + " aquí.";
     }
 
-    // MSU antepone a la descripción de una habilidad sus tipos de daño, cada uno
-    // con su porcentaje si hay más de uno: «[color=...]Inflicts 50% Cutting, 50%
-    // Blunt Damage [/color]\n\n» y la descripción, que ya suele venir traducida.
+    // MSU puts the damage types of a skill before its description, each with its percentage if there is
+    // more than one: "[color=...]Inflicts 50% Cutting, 50% Blunt Damage [/color]\n\n" and the description,
+    // which usually comes already translated.
     local DANIOS = {Cutting = "cortante", Piercing = "perforante", Blunt = "contundente", Burning = "de fuego", Unknown = "de tipo desconocido"};
     local danio = function (_str, _strs) {
         local a = _str.find("]Inflicts "), b = _str.find(" Damage [/color]\n\n");
@@ -239,25 +233,25 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return ret + "[/color]\n\n" + (desc in _strs && _strs[desc] != "" ? _strs[desc] : desc);
     }
 
-    // Un texto que el juego arma pegando trozos: «texto + aviso», «{a | b | c}»
-    // montado con tres variables, una lista con comas, una ficha de dieciséis
-    // líneas, «+10%» en color delante de un nombre. Los trozos tienen par y la
-    // suma no. Se lee de izquierda a derecha y en cada punto se toma el trozo más
-    // largo con par; entre trozo y trozo solo puede haber signos, etiquetas y
-    // cifras, que se copian. O salen todos o no se toca: mejor el inglés entero,
-    // que la batería lo caza, que una mezcla.
+    // A text that the game builds by joining fragments: "text + notice", "{a | b | c}" put together with
+    // three variables, a list with commas, a sixteen-line tooltip, a colored "+10%" in front of a name.
+    // The fragments have a pair and the concatenation does not. It is read from left to right and at each
+    // point the longest fragment with a pair is taken. Between fragments there can only be punctuation,
+    // tags and figures, which are copied. Either all of them come out or nothing is touched: the whole
+    // text in English, which the battery catches, is better than a mixture.
     //
-    // Donde empieza una línea, o detrás de la cifra en color que lleva delante,
-    // vale también una regla, porque los avisos con cifras lo son, y lo mismo lo que va delante de un paréntesis final («Win 5
-    // battles (3/5)», la ambición de la barra del mapa). Si hay una regla escrita
-    // para el texto entero, manda ella.
+    // Where a line starts, or after the colored figure it has in front, a rule is valid too, because the
+    // notices with figures are rules, and the same goes for what comes before a final parenthesis ("Win 5
+    // battles (3/5)", the ambition in the map bar). If there is a rule written for the whole text, that
+    // rule wins.
     local CORTE = regexp(@"\[img\][^\[]*\[/img\]|\[[^\]]*\]|</?[a-z][^>]*>|[{}\n]| ?\| |[.!?:,;] |[.!?][A-Z]| \(|\)");
-    // Una regla para el texto entero manda si dice algo y lo que captura es un dato
-    // (un nombre, una cifra) y no más trozos: «<nombre> (Rage)» sí; «House <x:str>»
-    // con el lema de la casa dentro del hueco, no; «<nombre> (<tipo>)», tampoco.
-    // Si el patrón tiene alguna palabra fuera de etiquetas y capturas. A mano y no
-    // con una expresión regular: las de Squirrel leen más allá del final cuando el
-    // texto acaba en «[», como los trozos de regla, y fallan de vez en cuando.
+    // A rule for the whole text wins if it says something and what it captures is a piece of data (a name,
+    // a figure) and not more fragments: "<nombre> (Rage)" yes; "House <x:str>" with the motto of the house
+    // inside the gap, no; "<nombre> (<tipo>)", no either.
+    //
+    // This tells whether the pattern has any word outside tags and captures. By hand and not with a
+    // regular expression: those of Squirrel read past the end when the text ends in "[", as the rule
+    // fragments do, and fail now and then.
     local dice = function (_en) {
         local nivel = 0, letras = 0;
         foreach (c in _en) {
@@ -272,7 +266,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     local tieneRegla = function (_str) {
         local reglas = ::Rosetta.maps.es.rules, claves;
         if ("_iterKeys" in ::Rosetta) claves = ::Rosetta._iterKeys(_str);
-        else { claves = ::Rosetta._words(_str); claves.push(""); }  // desde la 0.7.0
+        else { claves = ::Rosetta._words(_str); claves.push(""); }  // since 0.7.0
         foreach (clave in claves) {
             if (!(clave in reglas)) continue;
             foreach (r in reglas[clave]) {
@@ -287,8 +281,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
         return false;
     }
-    // Lo que devuelve una regla golosa puede llevar inglés en la captura: quedan
-    // seguidas dos palabras en minúscula que ya iban seguidas en el original.
+    // What a greedy rule returns can have English in the capture: two lowercase words are left together
+    // that were already together in the original.
     local aMedias = function (_en, _es) {
         local previa = null;
         foreach (p in split(_es, " ")) {
@@ -299,15 +293,15 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
         return false;
     }
-    local dentro = false;  // traduciendo ya un trozo: las reglas golosas vuelven a entrar aquí con colas del texto
+    local dentro = false;  // already translating a fragment: the greedy rules enter here again with tails of the text
     local suma = function (_str, _strs) {
-        // Los puntos donde puede acabar un trozo y, por cada separador, dónde acaba él.
+        // The points where a fragment can end and, for each separator, where the separator ends.
         local n = _str.len(), fines = [], salto = {}, m, i = 0;
         while (i < n && (m = CORTE.search(_str, i)) != null) {
             local a = m.begin, b = m.end, dos = _str[a] == ' ' || b - a == 2 && _str[a] != '|';
             fines.push(a);
-            if (dos) fines.push(a + 1);  // el punto, o el espacio de « | », es del trozo o del separador
-            if (dos && _str[a] != ' ' && _str[a + 1] != ' ') { i = a + 1; continue; }  // «...it.While...», pegados sin espacio
+            if (dos) fines.push(a + 1);  // the period, or the space of " | ", belongs to the fragment or to the separator
+            if (dos && _str[a] != ' ' && _str[a + 1] != ' ') { i = a + 1; continue; }  // "...it.While...", joined without a space
             salto[a] <- b;
             if (dos) salto[a + 1] <- b;
             fines.push(b);
@@ -315,8 +309,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
         if (fines.len() == 0) return null;
         fines.push(n);
-        // inicio: de la línea solo se han copiado etiquetas y cifras. Una línea
-        // acaba en \n o en <br>, que el hospital de Legends escribe </br>.
+        // inicio: only tags and figures of the line have been copied so far. A line ends in \n or in <br>,
+        // which the Legends hospital writes as </br>.
         local lineas = _str.find("\n") != null || _str.find("br>") != null, inicio = true, ret = "", trozos = 0;
         local finDeLinea = function (_i) {
             local ret = null;
@@ -326,7 +320,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             }
             return ret;
         }
-        local parte = function (_t) {  // null si se queda igual
+        local parte = function (_t) {  // null if it stays the same
             local es, fallo = null;
             dentro = true;
             try { es = ::Rosetta.translate(_t); } catch (e) { fallo = e; }
@@ -352,7 +346,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             if (fin == null && inicio && !dentro && (lineas || i > 0) && _str[i] != '\n') {
                 local j = finDeLinea(i), t = _str.slice(i, j == null ? n : j), es = t == "" ? null : parte(t);
                 if (es == null && j != null && _str[j] == '\n') { es = parte(t + "\n"); if (es != null) t += "\n"; }
-                while (es == null && t.len() > 0 && (t[t.len() - 1] == ']' || t[t.len() - 1] == '>') && _str[i] != '[' && _str[i] != '<') {  // «"lema"[/i]», «...</div>»
+                while (es == null && t.len() > 0 && (t[t.len() - 1] == ']' || t[t.len() - 1] == '>') && _str[i] != '[' && _str[i] != '<') {  // `"lema"[/i]`, `...</div>`
                     local c = null, abre = t[t.len() - 1] == ']' ? "[/" : "</";
                     for (local k = t.find(abre); k != null; k = t.find(abre, k + 1)) c = k;
                     if (c == null || c == 0) break;
@@ -379,19 +373,18 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return trozos > 0 && !tieneRegla(_str) ? ret : null;
     }
 
-    // Una cadena @"..." de varias líneas conserva los finales de línea del
-    // fichero. El zip de Sellswords los trae de Windows (\r\n) y el corpus los
-    // tiene de Unix, así que ninguna de sus descripciones de ventajas casaba: se
-    // quita el \r y se vuelve a traducir, venga del mod que venga.
+    // A @"..." string of several lines keeps the line endings of the file. The Sellswords zip has the
+    // Windows ones (\r\n) and the corpus the Unix ones, so none of its perk descriptions matched: the \r
+    // is removed and the text is translated again, whatever mod it comes from.
     local traduce = function (_str) {
-        // Lo que el pack monta ya en castellano no se toca (ver translate(), en el preload).
+        // What the pack builds already in Spanish is not touched (see translate(), in the preload).
         if ("Hechos" in ::BattleBrothersEs && _str in ::BattleBrothersEs.Hechos) return _str;
         if (_str.find("\r") != null) {
             local limpio = "";
             foreach (trozo in split(_str, "\r")) limpio += trozo;
             return ::Rosetta.translate(limpio);
         }
-        // La línea de grupos de ventajas de Legends, que define legends.nut.
+        // The perk group line of Legends, defined by legends.nut.
         local linea = "grupos" in ::BattleBrothersEs ? ::BattleBrothersEs.grupos(_str) : null;
         if (linea != null) return linea;
         local strs = ::Rosetta.maps.es.strs;
@@ -403,16 +396,14 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return ret != null ? ret : suma(_str, strs);
     }
 
-    // Todo eso entra en Rosetta como una regla más, con su propia función
-    // («use»), y ordenaReglas la pone la primera. El tipo de captura «bbes» solo
-    // casa si hay traducción: si la regla casara siempre y devolviera null,
-    // Rosetta anotaría un fallo en el log por cada texto. Se recuerda el último
-    // texto porque la regla se prueba una vez por cada palabra suya.
+    // All that goes into Rosetta as one more rule, with its own function ("use"), and ordenaReglas (sort
+    // the rules) puts it first. The capture type "bbes" only matches if there is a translation: if the
+    // rule always matched and returned null, Rosetta would log a failure for each text. The last text is
+    // remembered because the rule is tried once for each of its words.
     local texto = null, ultimo = null;
-    // MSU colorea la cifra según suba o baje, y la que no hace ni lo uno ni lo
-    // otro la deja sin color: «Modifier: 0», «100% damage». Las capturas de cifra
-    // con etiqueta aceptan también esas dos peladas, y solo esas: para cualquier
-    // otra cifra sin color hay patrones propios.
+    // MSU colors the figure depending on whether it goes up or down, and leaves without color the one that
+    // does neither: "Modifier: 0", "100% damage". The captures of a figure with a tag also accept those
+    // two bare ones, and only those: for any other figure without color there are patterns of its own.
     local NEUTRAS = {["0"] = 1, ["+0"] = 1, ["0%"] = 1, ["+0%"] = 1, ["100%"] = 1};
     local conColorONo = @(_etiqueta, _cifra) {
         function search( _str, _pos ) {
@@ -425,8 +416,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     };
     if ("Rosetta" in getroottable() && "subRes" in ::Rosetta) {
         local tipos = ::Rosetta.subRes;
-        // Lo que parece entero en el código sale a veces con decimales: «45.47%»
-        // de lo reparado, «69.12%» de la Fatiga. Las capturas de entero los aceptan.
+        // What looks like an integer in the code sometimes comes out with decimals: "45.47%" of what was
+        // repaired, "69.12%" of Fatigue. The integer captures accept them.
         tipos.int = regexp(@"[+\-]?\d+(?:\.\d+)?");
         tipos.int_tag = regexp(@"\[[^\]]+\][+\-]?\d+(?:\.\d+)?\[/[^\]]+\]");
         tipos.int_tag = conColorONo(tipos.int_tag, tipos.int);
@@ -435,7 +426,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             function search( _str, _pos ) {
                 if (_pos != 0 || _str.len() == 0) return null;
                 if (_str != texto) {
-                    local ret = traduce(_str);  // puede volver a entrar aquí con otro texto
+                    local ret = traduce(_str);  // it can enter here again with another text
                     texto = _str;
                     ultimo = ret;
                 }
@@ -446,11 +437,11 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             modId = "mod_battle_brothers_es", mode = "pattern", en = "<todo:bbes>",
             parts = [{name = "todo", sub = "bbes"}],
             use = @(_str, _matches) ultimo,
-            // Lo que Rosetta 0.7.0 apunta en cada regla: su trozo literal más largo
-            // y cuánto texto propio tiene, que es el orden en que las prueba.
+            // What Rosetta 0.7.0 records in each rule: its longest literal fragment and how much text of
+            // its own it has, which is the order in which it tries them.
             lit = null, own = 0x7FFFFFFF
         };
-        // Y antes de probar una captura mira su primer carácter.
+        // And before trying a capture it looks at its first character.
         if ("_mayStart" in ::Rosetta) {
             local puede = ::Rosetta._mayStart;
             ::Rosetta._mayStart = @(_sub, _char) _sub == "bbes"
@@ -458,8 +449,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
                 || puede.call(this, _sub, _char);
         }
     }
-    // El nombre de una ventaja, con el par por id de su habilidad si lo tiene: en
-    // el árbol «The Guardian» salía «la Guardiana», que es un título de personaje.
+    // The name of a perk, with the id pair of its skill if it has one: in the tree, "The Guardian" came
+    // out as "la Guardiana" (feminine), which is a character title.
     ::BattleBrothersEs.nombreVentaja <- function (_ventaja, _en) {
         return ::Rosetta.translate(_en, "Script" in _ventaja ? _ventaja.Script + ".Name" : null);
     }
@@ -472,9 +463,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             return ret;
         };
     }
-    // Una línea de tooltip puede llevar otras dentro (children), y Rosetta solo
-    // traduce las de arriba. Sus enganches piden translateTooltip a la tabla en
-    // cada llamada, así que basta con cambiarla aquí.
+    // A tooltip line can have others inside (children), and Rosetta only translates the top ones. Its
+    // hooks ask the table for translateTooltip on each call, so changing it here is enough.
     if ("Rosetta" in getroottable() && "translateTooltip" in ::Rosetta) {
         local deArriba = ::Rosetta.translateTooltip;
         ::Rosetta.translateTooltip = function (_tooltip) {

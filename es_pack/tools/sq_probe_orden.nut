@@ -1,13 +1,13 @@
-// Sonda del orden de las reglas (24/10): con el runtime real de Rosetta, los
-// packs y ::BattleBrothersEs.ordenaReglas (el bloque del preload que el test
-// copia aparte), una regla con <x:str> abierto ya no tapa a otra más concreta
-// de la misma clave, tampoco a las que se cargan después (Legends).
+// Probe of the rule order (24 Oct): with the real Rosetta runtime, the packs
+// and ::BattleBrothersEs.ordenaReglas (the preload block that the test copies
+// separately), a rule with an open <x:str> no longer hides a more specific one
+// with the same key, nor the ones that are loaded later (Legends).
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
-//   SONDA_PACKS=<base_es.nut;...> SONDA_ORDEN=<ese bloque, en un .nut>
-//   SONDA_CASOS=<en|es;en|es...> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
+//   SONDA_PACKS=<base_es.nut;...> SONDA_ORDEN=<that block, in a .nut>
+//   SONDA_CASOS=<en|es;en|es...> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);

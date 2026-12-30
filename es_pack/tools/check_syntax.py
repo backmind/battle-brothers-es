@@ -1,17 +1,18 @@
-"""Comprobacion de sintaxis Squirrel del pack generado.
+"""Squirrel syntax check of the generated pack.
 
-El Makefile del proyecto original hace `squirrel -c` sobre cada .nut, pero
-aqui no habia interprete instalado, asi que ese paso se venia saltando. Si
-hay uno disponible se usa; si no, se avisa y no se bloquea nada.
+The Makefile of the original project runs `squirrel -c` on each .nut, but there
+was no interpreter installed here, so that step was being skipped. If one is
+available it is used; if not, it says so and nothing is blocked.
 
-El interprete que sirve es el Squirrel 3.0.7 que acompania a las herramientas
-de descompilado del juego (sq.exe). Se busca en este orden:
-  1. variable de entorno SQ_BIN
-  2. sq.exe / squirrel en el PATH
-  3. rutas conocidas del arbol de herramientas del juego
+The interpreter that works is the Squirrel 3.0.7 that comes with the game's
+decompiling tools (sq.exe). It is looked for in this order:
+  1. environment variable SQ_BIN
+  2. sq.exe / squirrel in the PATH
+  3. known paths of the game's tools tree
 
-Uso directo:  uv run python es_pack/tools/check_syntax.py [fichero.nut ...]
-Sin argumentos comprueba los artefactos que genera build_dist.
+Direct use:  uv run python es_pack/tools/check_syntax.py [file.nut ...]
+
+With no arguments it checks the artifacts that build_dist generates.
 """
 import os
 import shutil
@@ -23,7 +24,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[2]
 BUILD = REPO / "es_pack" / "build"
 
-from rutas import HERRAMIENTAS  # noqa: E402  ver rutas.py
+from rutas import HERRAMIENTAS  # noqa: E402  see rutas.py
 RUTAS_CONOCIDAS = [HERRAMIENTAS / "sq.exe"]
 
 
@@ -41,8 +42,9 @@ def localiza_interprete():
         return Path(ruta)
     for nombre in ("sq", "sq.exe", "squirrel", "squirrel.exe"):
         encontrado = shutil.which(nombre)
-        # Otros programas se llaman igual (el squirrel.exe de los instaladores
-        # de Electron, el sq de Sequoia PGP en Debian): solo vale si dice serlo.
+        # Other programs have the same name (the squirrel.exe of Electron
+        # installers, the sq of Sequoia PGP on Debian): it only counts if it
+        # says it is Squirrel.
         if encontrado and es_squirrel(encontrado):
             return Path(encontrado)
     for ruta in RUTAS_CONOCIDAS:
@@ -52,9 +54,9 @@ def localiza_interprete():
 
 
 def comprueba(ficheros, interprete=None):
-    """Devuelve (interprete, [(fichero, salida_de_error)]).
+    """Returns (interpreter, [(file, error_output)]).
 
-    Si no hay interprete, devuelve (None, []) y el que llama decide.
+    If there is no interpreter, it returns (None, []) and the caller decides.
     """
     interprete = interprete or localiza_interprete()
     if interprete is None:
@@ -75,14 +77,14 @@ def comprueba(ficheros, interprete=None):
 
 
 def artefactos():
-    # Los preloads del build salen de todo lo copiado desde src/scripts, no de
-    # una lista fija: asi los hooks nuevos entran solos en la comprobacion.
+    # The preloads of the build come from everything copied from src/scripts,
+    # not from a fixed list: that way new hooks enter the check on their own.
     if (BUILD / "scripts").is_dir():
         preloads = sorted((BUILD / "scripts").rglob("*.nut"))
     else:
         preloads = [BUILD / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut"]
-    # Lo mismo con lo que el preload incluye: los pares de cada corpus, los
-    # ids, la tabla de títulos y el enganche con cada mod.
+    # The same with what the preload includes: the pairs of each corpus, the
+    # ids, the table of titles and the hooking into each mod.
     incluidos = sorted((BUILD / "mod_battle_brothers_es").glob("*.nut"))
     return (incluidos or [BUILD / "mod_battle_brothers_es" / "base_es.nut"]) + preloads + [
         BUILD / "patterns_wip.nut",

@@ -1,49 +1,48 @@
-"""Saca la cola de trabajo del estrato ciego: lo que `shift_detect.py` no puede juzgar.
+"""Produces the work queue of the blind stratum: what `shift_detect.py` cannot judge.
 
-El problema que resuelve: `shift_detect.py` es exhaustivo pero su juez es
-estadístico, y necesita que una palabra aparezca en otro par para tener con qué
-comparar. Medido sobre el corpus, **el 13,8% de los pares no tiene apoyo léxico
-ni a favor ni en contra**, y la ceguera se concentra justo donde viven los
-corrimientos: el 59,5% de `item_names.nut` y el 50,6% de `character_names.nut`.
-Un corrimiento que caiga entero en zona ciega no lo ve nadie.
+The problem it solves: `shift_detect.py` is exhaustive, but its judge is statistical,
+and it needs a word to appear in another pair to have something to compare with.
+Measured over the corpus, **13.8% of the pairs have no lexical support either for or
+against**, and the blindness is concentrated right where shifts live: 59.5% of
+`item_names.nut` and 50.6% of `character_names.nut`. A shift that falls entirely in the
+blind area is seen by nobody.
 
-Ese estrato pide un juez semántico, o sea una persona o un modelo leyendo. Esto
-prepara el trabajo: lo agrupa en ventanas con contexto, descarta lo que no hay
-que juzgar y lleva la cuenta de lo hecho, para poder ir por lotes.
+That stratum needs a semantic judge, that is, a person or a model reading. This
+prepares the work: it groups it into windows with context, discards what does not have
+to be judged and keeps count of what is done, so that it can be done in batches.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/blind_census.py
-        recalcula la cola (tarda unos tres minutos: entrena el modelo)
+        recomputes the queue (takes about three minutes: it trains the model)
 
     PYTHONUTF8=1 uv run python es_pack/tools/blind_census.py --lote item_names
-        saca las ventanas de un fichero, listas para leer
+        prints the windows of one file, ready to read
 
     PYTHONUTF8=1 uv run python es_pack/tools/blind_census.py --pendiente
-        qué queda por juzgar, según el registro
+        what is left to judge, according to the record
 
-La cola vive en `es_pack/build/censo_ciego.tsv`, que se regenera. Los veredictos
-van en `es_pack/corpus/CENSO_CIEGO.tsv`, que sí se versiona: es el registro de
-lo juzgado y lo que hace que el censo se pueda hacer en tandas.
+The queue lives in `es_pack/build/censo_ciego.tsv`, which is regenerated. The verdicts
+go in `es_pack/corpus/CENSO_CIEGO.tsv`, which is versioned: it is the record of what
+has been judged and what makes it possible to do the census in rounds.
 
-## Qué NO hay que juzgar
+## What does NOT have to be judged
 
-De los 1.586 pares ciegos, sólo se apartan los **470 idénticos al inglés**:
-nombres propios que se dejan tal cual, "Skoll" a "Skoll", donde no hay nada que
-decidir.
+Of the 1,586 blind pairs, only the **470 identical to the English** are set aside:
+proper names left as they are, "Skoll" to "Skoll", where there is nothing to decide.
 
-Las 23 que se parecen sin ser iguales van marcadas `translit` como pista, pero
-entran en el censo. Antes se apartaban, y esa decisión escondió tres defectos
-reales, uno de ellos un corrimiento: ver el comentario de `clase_trivial`.
+The 23 that look alike without being equal are marked `translit` as a hint, but they go
+into the census. They used to be set aside, and that decision hid three real defects,
+one of them a shift: see the comment in `clase_trivial`.
 
-## Advertencia para quien juzgue
+## Warning for whoever judges
 
-`character_names.nut` lleva guiños deliberados del traductor original. Sorrel es
-"Jaskier", el Dandelion de The Witcher. No son defectos y no se arreglan. Ante
-un nombre que parece cambiado sin motivo, la pregunta correcta es si es un guiño
-antes de si es un error.
+`character_names.nut` has deliberate nods by the original translator. Sorrel is
+"Jaskier", the Dandelion of The Witcher. They are not defects and they do not get
+fixed. Faced with a name that seems changed for no reason, the right question is
+whether it is a nod before whether it is an error.
 
-Y la regla que no se rompe: **el lado `en` no se toca nunca**. Es la clave con la
-que Rosetta encuentra el texto en el juego.
+And the rule that is never broken: **the `en` side is never touched**. It is the key
+Rosetta uses to find the text in the game.
 """
 import sys
 import unicodedata
@@ -58,8 +57,8 @@ COLA = REPO / "es_pack" / "build" / "censo_ciego.tsv"
 REGISTRO = REPO / "es_pack" / "corpus" / "CENSO_CIEGO.tsv"
 
 CONTEXTO = 2
-"""Vecinos a cada lado que se muestran con la ventana. Sin contexto no se puede
-decir si un valor pertenece a la entrada de al lado, que es la pregunta."""
+"""Neighbors on each side shown with the window. Without context you cannot tell
+whether a value belongs to the entry next to it, which is the question."""
 
 TAM_VENTANA = 5
 
@@ -70,20 +69,20 @@ def pliega(s):
 
 
 def clase_trivial(en, es):
-    """Los ciegos que no hay que juzgar, y por qué.
+    """The blind ones that do not have to be judged, and why.
 
-    Sólo se aparta del censo lo IDÉNTICO al inglés: un nombre propio que se
-    deja tal cual no admite discusión.
+    Only what is IDENTICAL to the English is set aside from the census: a proper name
+    that is left as it is leaves nothing to discuss.
 
-    Las que se parecen sin ser iguales se marcan `translit` como pista, pero
-    SIGUEN entrando en el censo. La primera versión las apartaba con la regla
-    "uno contiene al otro", y salió mal: entre las 23 apartadas había
-    `Barb` a "Barba", que es un falso amigo y era un corrimiento de verdad;
-    `Parry!` a "¡Parry!", que es un literal inglés sin traducir; y `Tormentor`
-    a "Tormento", que se come el sufijo (es "Atormentador"). La regla vale para
-    `Optimist` a "Optimista", y no sabe distinguir eso de un calco.
+    The ones that look alike without being equal are marked `translit` as a hint, but
+    they STILL go into the census. The first version set them aside with the rule "one
+    contains the other", and it went wrong. Among the 23 set aside were `Barb` to
+    "Barba", a false friend that was a real shift; `Parry!` to "¡Parry!", an
+    untranslated English literal; and `Tormentor` to "Tormento", which swallows the
+    suffix (it is "Atormentador"). The rule holds for `Optimist` to "Optimista", and it
+    cannot tell that from a calque.
 
-    Apartar 23 entradas ahorraba minutos y escondía defectos. No compensa.
+    Setting 23 entries aside saved minutes and hid defects. It does not pay.
     """
     if pliega(en) == pliega(es):
         return "identico"
@@ -94,12 +93,12 @@ def clase_trivial(en, es):
 
 
 def hay_que_juzgar(clase):
-    """Todo menos lo idéntico al inglés."""
+    """Everything except what is identical to the English."""
     return clase != "identico"
 
 
 def calcula_cola():
-    """Recorre el corpus y devuelve los pares ciegos con su clase."""
+    """Goes through the corpus and returns the blind pairs with their class."""
     grupos = sd.pares_por_fichero()
     t, apoyo = sd.modelo(grupos)
     filas = []
@@ -118,16 +117,16 @@ def calcula_cola():
                     if s is not None and s >= sd.ABS_MIN:
                         hay_rival = True
             if hay_rival:
-                continue  # eso lo cubre shift_detect, no es ciego
+                continue  # shift_detect covers that, it is not blind
             en, es = pares[i]
             filas.append((nombre, i, en, es, clase_trivial(en, es)))
     return grupos, filas
 
 
 def escapa(s):
-    """Los valores del corpus llevan saltos de línea de verdad, no la secuencia
-    \\n: get_field los interpreta al leer. Sin escaparlos, un solo par con salto
-    parte la fila del TSV y la cola se vuelve ilegible."""
+    """The corpus values have real line breaks, not the \\n sequence: get_field
+    interprets them when reading. Without escaping them, a single pair with a break
+    splits the TSV row and the queue becomes unreadable."""
     return s.replace("\\", "\\\\").replace("\t", "\\t").replace("\n", "\\n")
 
 
@@ -166,18 +165,18 @@ def lee_cola():
 
 
 def lee_registro():
-    """Veredictos ya emitidos, como {(fichero, en): veredicto}.
+    """Verdicts already given, as {(file, en): verdict}.
 
-    Se reconcilia por el lado `en`, **no por el índice**. El índice es la
-    posición del par dentro del bloque, así que en cuanto alguien añada un par a
-    un fichero, todo lo que va detrás se desplaza y los veredictos apuntan a
-    entradas equivocadas. Y no fallaría a gritos: daría por juzgado lo que no lo
-    está y volvería a sacar lo que ya se vio.
+    They are reconciled by the `en` side, **not by the index**. The index is the
+    position of the pair within the block, so as soon as someone adds a pair to a file,
+    everything after it moves and the verdicts point to the wrong entries. And it would
+    not fail loudly: it would take as judged what is not, and would bring up again what
+    has already been seen.
 
-    No es hipotético: `TAREA-cobertura.md` mide qué literales del juego no cubre
-    el corpus, y su precedente (`d5b9e1f`) añadió 23 pares. El índice se
-    conserva en el fichero porque sirve para leerlo y para hablar de una
-    entrada, pero no manda.
+    It is not hypothetical: `measure_coverage.py` finds the literals of the game that
+    the corpus does not cover, and the first round of that kind added 23 pairs. The
+    index is kept in the file because it helps to read it and to talk about an entry,
+    but it does not decide.
     """
     if not REGISTRO.is_file():
         return {}
@@ -191,7 +190,7 @@ def lee_registro():
 
 
 def ventanas(filas, nombre_fichero, hecho):
-    """Agrupa los pendientes de un fichero en ventanas con sus vecinos."""
+    """Groups the pending ones of a file into windows with their neighbors."""
     objetivos = sorted(i for f, i, en, _, c in filas
                        if f == nombre_fichero and hay_que_juzgar(c)
                        and (f, en) not in hecho)

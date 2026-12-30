@@ -1,39 +1,40 @@
-"""Los títulos que van tras el nombre, en femenino para los personajes mujer.
+"""The titles that go after the name, in the feminine for female characters.
 
-El problema: Legends deja que cualquier personaje sea mujer, pero el título
-(«the Brave», «the Penitent») es un literal sin tokens de género, compartido
-por hombres y mujeres. El corpus lo traduce en masculino («el Valiente») y el
-pack lo pasa a femenino en partida cuando el personaje es mujer: el preload
-engancha getName/getTitle (ver src/mod_battle_brothers_es/legends.nut) y busca
-el título en la tabla que sale de aquí.
+The problem: Legends lets any character be a woman, but the title ("the Brave",
+"the Penitent") is a literal with no gender tokens, shared by men and women.
+The corpus translates it in the masculine ("el Valiente") and the pack turns it
+into the feminine in play when the character is a woman: the preload hooks
+getName/getTitle (see src/mod_battle_brothers_es/legends.nut) and looks up the
+title in the table that comes from here.
 
-La regla (decisión del propietario): «el» pasa a «la», y cada palabra de la
-cabeza del título, hasta la primera preposición, pasa a femenino: -o → -a,
--or → -ora, -ón → -ona, -án → -ana, -ín → -ina. Lo demás no cambia (las
-palabras en -e, en -a o en consonante ya valen para los dos géneros). Las
-palabras que la regla estropea (invariables o con femenino irregular) van en
-EXCEPCIONES, sacadas del barrido de los títulos de los dos corpus; tras una
-invariable, la cabeza se corta. «el Águila» y «el Hacha» no cambian.
+The rule (decision of the maintainer): "el" becomes "la", and each word of the
+head of the title, up to the first preposition, becomes feminine: -o → -a, -or
+→ -ora, -ón → -ona, -án → -ana, -ín → -ina. The rest does not change (words in
+-e, in -a or in a consonant are already valid for both genders). The words the
+rule spoils (invariable ones or with an irregular feminine) go in EXCEPCIONES,
+taken from the sweep of the titles of the two corpora; after an invariable one,
+the head is cut. "el Águila" and "el Hacha" do not change.
 
-Puede dar un falso positivo: la tabla se construye con todos los pares
-«the X» → «el X», sean títulos o no. Es inofensivo, porque solo se consulta
-con el título de un personaje mujer.
+It can give a false positive: the table is built with all the "the X" → "el X"
+pairs, whether they are titles or not. It is harmless, because it is only
+looked up with the title of a female character.
 
-Uso, para revisar la tabla entera:
+Usage, to review the whole table:
     PYTHONUTF8=1 uv run python es_pack/tools/titulos.py
 """
 import re
 
-# Lo que corta la cabeza del título: tras ella, nada concuerda con el personaje
-# («la Cazadora de Brujas», «la Que no Muere», «la Sin Techo»).
+# What cuts the head of the title: after it, nothing agrees with the character
+# ("la Cazadora de Brujas", the Witch Hunter; "la Que no Muere", the One Who
+# Does Not Die; "la Sin Techo", the Homeless).
 CORTES = {"de", "del", "la", "las", "los", "el", "con", "sin", "Sin", "que",
           "Que", "no", "No", "y", "en", "a"}
 
-# Palabra masculina → su forma femenina, cuando la regla no la da. Si el valor
-# es la misma palabra, es invariable: un objeto, un animal epiceno o un
-# extranjerismo, al que solo le cambia el artículo («la Martillo»).
+# Masculine word → its feminine form, when the rule does not give it. If the
+# value is the same word, it is invariable: an object, an epicene animal or a
+# foreign word, where only the article changes ("la Martillo", the Hammer).
 EXCEPCIONES = {
-    # Femeninos irregulares.
+    # Irregular feminines.
     "Barón": "Baronesa",
     "Héroe": "Heroína",
     "Hombre": "Mujer",
@@ -46,17 +47,18 @@ EXCEPCIONES = {
     "Diablo": "Diablesa",
     "Grandote": "Grandota",
     "Gigante": "Giganta",
-    # «titana» y «unicornia» no se usan: el femenino de los dos es el mismo
-    # sustantivo con «la» («la Titán», como el corpus decía antes de la duda 4).
+    # "titana" and "unicornia" are not used: the feminine of both is the same
+    # noun with "la" ("la Titán", as the corpus said before question 4).
     "Titán": "Titán",
     "Unicornio": "Unicornio",
-    # Comparativos, invariables.
+    # Comparatives, invariable.
     "Mayor": "Mayor",
     "Menor": "Menor",
-    # Cosas, ideas, animales y oficios sin femenino propio (o cuyo femenino
-    # es otra cosa: correa, caballa, barda): solo cambia el artículo, y lo que
-    # venga detrás concuerda con la palabra, no con el personaje («la Buitre
-    # Dorado», «la Colmillo Negro»).
+    # Things, ideas, animals and trades with no feminine of their own (or whose
+    # feminine is something else: correa, "strap"; caballa, "mackerel"; barda,
+    # "horse armor"): only the article changes, and whatever comes after agrees
+    # with the word, not with the character ("la Buitre Dorado", the Golden
+    # Vulture; "la Colmillo Negro", the Black Fang).
     "Abismo": "Abismo",
     "Arbusto": "Arbusto",
     "Azor": "Azor",
@@ -76,8 +78,9 @@ EXCEPCIONES = {
     "Toro": "Toro",
     "Verdugo": "Verdugo",
     "Zorrillo": "Zorrillo",
-    # Decisión del propietario: «caballera» no es la mujer caballero,
-    # y «perra» y «zorra» son insultos que el masculino no lleva.
+    # Decision of the maintainer: "caballera" is not the word for a woman
+    # knight, and "perra" and "zorra" are insults that the masculine does not
+    # carry.
     "Caballero": "Caballero",
     "Perro": "Perro",
     "Zorro": "Zorro",
@@ -112,21 +115,24 @@ EXCEPCIONES = {
     "Torbellino": "Torbellino",
     "Trueno": "Trueno",
     "Zumbido": "Zumbido",
-    # «el Largo Alcance»: el adjetivo va con «Alcance», no con el personaje.
+    # "el Largo Alcance" (the Long Reach): the adjective goes with "Alcance",
+    # not with the character.
     "Largo": "Largo",
 }
 
-# Palabras de EXCEPCIONES que tras otra son adjetivo y concuerdan: «el Secreto»
-# es la cosa («la Secreto»), «el Hijo Secreto» da «la Hija Secreta».
+# Words of EXCEPCIONES that after another word are adjectives and agree: "el
+# Secreto" is the thing ("la Secreto"), "el Hijo Secreto" gives "la Hija
+# Secreta".
 ADJETIVOS = {"Secreto": "Secreta"}
 
-# Títulos que se quedan enteros: el sustantivo ya es femenino y lleva «el» por
-# empezar por a tónica («el Águila», «el Hacha»), que vale igual para ella.
+# Titles that stay whole: the noun is already feminine and takes "el" because
+# it starts with a stressed a ("el Águila", "el Hacha"), which is just as valid
+# for her.
 INVARIABLES = {"el Águila", "el Hacha"}
 
-# «el X» es el título tras el nombre («the Brave»); «El X», el de las listas
-# cuyo inglés va con mayúscula («The Sentinel», HedgeKnightTitles), que el
-# trasfondo del caballero errante también pone tras el nombre.
+# "el X" is the title after the name ("the Brave"); "El X" is the one from the
+# lists whose English is capitalized ("The Sentinel", HedgeKnightTitles), which
+# the hedge knight background also puts after the name.
 TITULO_RE = re.compile(r"^[eE]l [A-ZÁÉÍÓÚÑ]")
 _FINALES = (("or", "ora"), ("ón", "ona"), ("án", "ana"), ("ín", "ina"), ("o", "a"))
 _FRASE_RE = re.compile(r"[.,;:!?«»()]")
@@ -142,8 +148,8 @@ def feminizar_palabra(palabra):
 
 
 def feminizar(titulo):
-    """«el Viejo Lobo» → «la Vieja Loba», «El Lobo» → «La Loba». None si no es
-    un título en «el X» o «El X»."""
+    """"el Viejo Lobo" → "la Vieja Loba", "El Lobo" → "La Loba". None if it is
+    not a title in "el X" or "El X"."""
     if not TITULO_RE.match(titulo):
         return None
     if "el" + titulo[2:] in INVARIABLES:
@@ -157,15 +163,15 @@ def feminizar(titulo):
             continue
         palabras[i] = feminizar_palabra(p)
         if EXCEPCIONES.get(p) == p:
-            break  # lo que sigue concuerda con la palabra invariable
+            break  # what follows agrees with the invariable word
     return " ".join(["la" if titulo[0] == "e" else "La"] + palabras)
 
 
 def tabla(pares):
-    """{título masculino: femenino} de los pares (en, es) «the X» o «The X»
-    → «el X» o «El X». Con «The» empiezan también frases y topónimos: solo
-    entran los que tienen forma de título (hasta cinco palabras, sin
-    puntuación de frase)."""
+    """{masculine title: feminine} from the (en, es) pairs "the X" or "The X" →
+    "el X" or "El X". Sentences and place names also start with "The": only
+    those shaped like a title go in (up to five words, with no sentence
+    punctuation)."""
     res = {}
     for en, es in pares:
         if en and es and en.startswith("The ") and (len(es.split(" ")) > 5 or _FRASE_RE.search(es)):
@@ -178,10 +184,11 @@ def tabla(pares):
 
 
 def emite(tabla_fem):
-    """El .nut que el preload incluye cuando está Legends."""
+    """The .nut that the preload includes when Legends is present."""
     def lit(s):
         return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
-    # Squirrel pide coma tras cada [clave] = valor, no basta el salto de línea.
+    # Squirrel requires a comma after each [clave] = valor, the line break is
+    # not enough.
     filas = ",\n".join("    [%s] = %s" % (lit(m), lit(f)) for m, f in tabla_fem.items())
     return (
         "// Generado por es_pack/tools/build_dist.py desde los corpus (ver\n"

@@ -1,4 +1,4 @@
-// Conexión JS -> Squirrel del modo de depuración (el JS no escribe en el log).
+// JS -> Squirrel connection of the debug mode (the JS does not write to the log).
 this.conexion <- ::inherit("scripts/mods/msu/js_connection", {
     m = {},
 

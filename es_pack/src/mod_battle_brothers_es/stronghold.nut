@@ -1,23 +1,23 @@
-// Enganche con Stronghold. Lo incluye el preload desde su cola tardía, solo si
-// Stronghold está y después de Rosetta, porque envuelve por fuera dos
-// funciones que Rosetta ya envolvió para traducir.
+// Hook for Stronghold. The preload includes it from its late queue, only if
+// Stronghold is present and after Rosetta, because it wraps from the outside
+// two functions that Rosetta already wrapped to translate.
 //
-// «Stronghold» es a la vez el nombre del mod, que se queda en inglés, y el
-// nivel 4 de la base, que es «Bastión». El corpus solo puede dar una
-// traducción a la cadena suelta, y da la del nivel, que sale en muchos más
-// sitios. Aquí se devuelve el nombre del mod a los dos sitios donde lo es: la
-// pestaña de la pantalla de ajustes de MSU y el título del botón de la
-// comitiva («Click here to learn more about Stronghold.»).
+// "Stronghold" is both the name of the mod, which stays in English, and level 4
+// of the base, which is "Bastión". The corpus can only give one translation to
+// the string on its own, and it gives that of the level, which comes up in many
+// more places. Here the name of the mod is put back in the two places where it
+// is the mod: the tab of the MSU settings screen and the title of the retinue
+// button ("Click here to learn more about Stronghold.").
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 local id = ::Stronghold.ID;
 
-//
-// Dos textos comparten literal con Legends y piden otro castellano: «Collector»
-// es allí un rasgo de las casas nobles (Coleccionista) y aquí el edificio que
-// reúne plantas y restos de criaturas (Recolector); «Incoming!» es allí una
-// habilidad (¡A cubierto!) y aquí el aviso de un ataque (¡Ahí vienen!). El
-// corpus es global, así que el de Stronghold no lleva esos pares y su
-// castellano se pone aquí, en cada sitio donde el mod los enseña.
+// Two texts share their literal with Legends and call for different Spanish:
+// there "Collector" is a trait of the noble houses (Coleccionista) and here the
+// building that gathers plants and creature remains (Recolector). There
+// "Incoming!" is a skill (¡A cubierto!, "Take cover!") and here the warning of
+// an attack (¡Ahí vienen!, "Here they come!"). The corpus is global, so the
+// Stronghold one does not have those pairs and their Spanish is set here, in
+// each place where the mod shows them.
 local esRecolector = @(_s) _s == "Collector" || _s == ::Rosetta.translate("Collector");
 
 local getUIData = ::MSU.Class.SettingsPanel.getUIData;
@@ -31,13 +31,14 @@ local getUIData = ::MSU.Class.SettingsPanel.getUIData;
     return ret;
 }
 
-// Los niveles de la base («Puesto avanzado», «Fuerte»...) llevan mayúscula como
-// nombre (el de la base en el mapa, la etiqueta del nivel), pero dentro de una
-// frase van en minúscula: «Tu puesto avanzado», «Defender tu fuerte». Rosetta
-// solo sabe traducir un hueco (<x:t>), así que el corpus marca estos con <x:m>
-// y aquí se traducen y se pasan a minúscula antes de que Rosetta arme la
-// frase, que inserta tal cual un hueco sin la bandera t. Si lo capturado no
-// tiene traducción, la regla falla igual que con <x:t>.
+// The levels of the base ("Puesto avanzado", "Fuerte"...) are capitalized as a
+// name (that of the base on the map, the label of the level), but inside a
+// sentence they go in lowercase: "Tu puesto avanzado", "Defender tu fuerte".
+// Rosetta only knows how to translate a gap (<x:t>), so the corpus marks these
+// with <x:m>, and here they are translated and put in lowercase before Rosetta
+// builds the sentence, because it inserts a gap without the t flag exactly as
+// it is. If what was captured has no translation, the rule fails just as with
+// <x:t>.
 local useRule = ::Rosetta.useRule;
 ::Rosetta.useRule = function (_rule, _str, _matches, ...) {
     if (!("minuscula" in _rule)) {
@@ -53,27 +54,28 @@ local useRule = ::Rosetta.useRule;
         _matches[k] = tt.slice(0, 1).tolower() + tt.slice(1);
     }
     local args = [this, _rule, _str, _matches];
-    args.extend(vargv);  // desde Rosetta 0.7.0 llega un argumento más
+    args.extend(vargv);  // since Rosetta 0.7.0 one more argument arrives
     return useRule.acall(args);
 }
 
-// La pantalla de la base manda al JS las definiciones del mod
-// (::Stronghold.Buildings, Locations, VisualsMap) con el texto en inglés tal
-// cual: ningún getter de Rosetta pasa por ahí. No se puede enganchar la
-// pantalla: Stronghold la crea, con sus módulos, dentro de su cola, y Modern
-// Hooks aplica los enganches a una clase al terminar todas las colas, cuando
-// esa instancia ya existe y no admite cambios. Así que se traducen en su sitio
-// las definiciones, que solo se leen para pintarlas. Solo el texto visible: los
-// ids, rutas, imágenes y las funciones IsValid de los requisitos no se tocan.
-// Los niveles (::Stronghold.BaseTiers) tampoco: su nombre en inglés compone el
-// de la base, que traducen los patrones del corpus.
+// The base screen sends the definitions of the mod (::Stronghold.Buildings,
+// Locations, VisualsMap) to the JS with the English text as it is: no Rosetta
+// getter goes through there. The screen cannot be hooked: Stronghold creates
+// it, with its modules, inside its queue, and Modern Hooks applies the hooks to
+// a class when all the queues have finished, when that instance already exists
+// and does not accept changes. So the definitions, which are only read to be
+// drawn, are translated in place. Only the visible text: the ids, paths, images
+// and the IsValid functions of the requirements are not touched. Neither are
+// the levels (::Stronghold.BaseTiers): their English name is used to compose
+// that of the base, which the corpus patterns translate.
 local traduceDefinicion = function (_def) {
     foreach (k in ["Name", "Description"])
         if (k in _def && typeof _def[k] == "string") _def[k] = ::Rosetta.translate(_def[k]);
     if ("Requirements" in _def)
         foreach (r in _def.Requirements)
             if ("Text" in r) r.Text = ::Rosetta.translate(r.Text);
-    // Es ::Const.MoodStateName por referencia: una copia, sin tocar la del juego.
+    // It is ::Const.MoodStateName by reference: a copy, without touching the
+    // one of the game.
     if ("MoodStateNames" in _def)
         _def.MoodStateNames = _def.MoodStateNames.map(@(_s) ::Rosetta.translate(_s));
 }
@@ -97,19 +99,20 @@ mod.hook("scripts/contracts/contracts/stronghold_defeat_assailant_contract", fun
             if ("Title" in s && s.Title == "Incoming!") s.Title = "¡Ahí vienen!";
     }
 });
-// El autor del aspecto es un nombre propio.
+// The author of the look is a proper name.
 foreach (d in ::Stronghold.VisualsMap) d.Name = ::Rosetta.translate(d.Name);
 
-// El apartado Varios (caminos y regalos) lista las facciones con
-// faction.getName() y getPlayerRelationAsText(), y los regalos con item.m.Name:
-// nada de eso pasa por Rosetta, y salía «Free City of Maknes» (QA 29/10). El
-// pack los traduce en cada pantalla del juego que los enseña (caso 25 de los
-// hooks), no en el getter, que hay código que compara. Aquí el módulo no se
-// puede enganchar, pero la pantalla lo busca en su tabla m.Modules cada vez
-// (getModule), y esa tabla sí se puede tocar: se pone en su lugar un
-// envoltorio que reenvía todo al módulo, con el módulo como this (connectUI le
-// pasa this al motor), salvo getUIData, que traduce lo que el módulo rellena.
-// Solo el texto de esas tres claves; si la tabla no está, no se hace nada.
+// The Varios (miscellaneous) section (roads and gifts) lists the factions with
+// faction.getName() and getPlayerRelationAsText(), and the gifts with
+// item.m.Name: none of that goes through Rosetta, and "Free City of Maknes"
+// came out (QA 29 Oct). The pack translates them in each game screen that shows
+// them (Case 25 of the hooks), not in the getter, because there is code that
+// compares. Here the module cannot be hooked, but the screen looks it up in its
+// m.Modules table every time (getModule), and that table can be touched: its
+// place is taken by a wrapper that forwards everything to the module, with the
+// module as this (connectUI passes this to the engine), except getUIData, which
+// translates what the module fills in. Only the text of those three keys. If
+// the table is not there, nothing is done.
 local claves = {Name = 1, FactionName = 1, Relation = 1};
 local traduceEnSitio;
 traduceEnSitio = function (_v) {
@@ -147,16 +150,17 @@ try {
     entrada.Module = envuelveModulo(entrada.Module);
 } catch (e) {}
 
-// El rótulo de la base y de su aldea en el mapa. updateTown lo escribe con
-// getName() en UTF-8, y el motor lo dibuja en cp1252: la tilde y la eñe salían
-// rotas. Se convierte como en el caso 34 de los hooks. Estas sí se pueden
-// enganchar: se crean en partida, no en la cola. Cambiar el nombre desde la
-// pantalla de la base escribe el rótulo sin pasar por aquí; se arregla en el
-// siguiente updateTown (al cargar la partida o al mejorar la base).
-// La facción de la base se llama "The " + compañía (stronghold_various.nut,
-// buildMainBase), y salía en los tooltips como «Desde The Battle Brothers». Se
-// le quita el artículo inglés al leerla, no al crearla: el nombre se guarda con
-// la partida, y así vale también para las ya empezadas.
+// The label of the base and of its hamlet on the map. updateTown writes it with
+// getName() in UTF-8, and the engine draws it in cp1252: the accent mark and
+// the ñ came out broken. It is converted as in Case 34 of the hooks. These can
+// be hooked: they are created in play, not in the queue. Changing the name from
+// the base screen writes the label without going through here. It is fixed at
+// the next updateTown (on loading the campaign or on upgrading the base). The
+// faction of the base is called "The " + company (stronghold_various.nut,
+// buildMainBase), and it came out in the tooltips as "Desde The Battle
+// Brothers". The English article is removed when it is read, not when it is
+// created: the name is saved with the campaign, and this way it also works for
+// those already started.
 mod.hook("scripts/factions/stronghold_player_faction", function (q) {
     q.getName = @(__original) function () {
         local n = __original(), c = ::World.Assets.getName();
@@ -177,15 +181,16 @@ foreach (src in ["stronghold_player_base", "stronghold_hamlet"])
         }
     });
 
-// La situación de la base del jugador se llama "The " + compañía + "'s boon",
-// y para el posesivo inglés el mod le quita a la compañía la "s" final: «Los
-// Halcones Negros» quedaría «Los Halcones Negro», y eso un patrón no lo puede
-// devolver. Se compone aquí en castellano, con el nombre entero. Es
-// «Comercio» y no «Bendición»: la situación fija los precios del mercado según
-// el nivel, y en el puesto avanzado su descripción dice que los mercaderes
-// tienen poco que ganar. Los avisos de alta y baja pasarían por la regla del
-// base «<actor> now has <name:t>», que dice «sufre de» y no casa con un nombre
-// sin par; también van aquí.
+// The situation of the player's base is called "The " + company + "'s boon",
+// and for the English possessive the mod removes the final "s" of the company:
+// "Los Halcones Negros" would become "Los Halcones Negro", and a pattern cannot
+// put that back. It is composed here in Spanish, with the whole name. It is
+// "Comercio" (trade) and not "Bendición" (blessing): the situation sets the
+// market prices according to the level, and at the outpost its description says
+// that the merchants have little to gain. The notices of gaining and losing it
+// would go through the base game rule "<actor> now has <name:t>", which says
+// "sufre de" ("suffers from") and does not match a name with no pair. They go
+// here too.
 mod.hook("scripts/entity/world/settlements/situations/stronghold_well_supplied_situation", function (q) {
     q.defineName = @(__original) function () {
         return "Comercio de " + ::World.Assets.getName();
@@ -199,8 +204,8 @@ mod.hook("scripts/entity/world/settlements/situations/stronghold_well_supplied_s
 });
 
 mod.hook("scripts/ui/screens/tooltip/tooltip_events", function (q) {
-    // Con vargv, como el envoltorio de Rosetta: Modern Hooks avisa si una
-    // función con vargv se envuelve con parámetros fijos.
+    // With vargv, like the Rosetta wrapper: Modern Hooks warns if a function
+    // with vargv is wrapped with fixed parameters.
     q.onQueryUIElementTooltipData = @(__original) function (...) {
         local args = [this];
         args.extend(vargv);

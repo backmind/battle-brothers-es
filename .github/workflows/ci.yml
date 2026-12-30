@@ -1,5 +1,5 @@
-# Comprobaciones de cada push y cada PR. La release las reutiliza antes de
-# publicar (release.yml), así que lo que se publica ha pasado exactamente esto.
+# Checks for every push and every PR. The release reuses them before publishing
+# (release.yml), so whatever gets published has passed exactly this.
 name: ci
 on:
   push:
@@ -7,12 +7,12 @@ on:
   pull_request:
   workflow_call:
 
-# Solo lectura: la CI no escribe nada en el repo.
+# Read only: the CI writes nothing to the repo.
 permissions:
   contents: read
 
-# Un push nuevo a la misma rama o PR cancela la ejecución anterior, que ya
-# no vale. Llamada desde la release, el grupo es el de la etiqueta.
+# A new push to the same branch or PR cancels the previous run, which is no longer
+# of any use. When called from the release, the group is that of the tag.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -30,8 +30,8 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Ubuntu no empaqueta Squirrel. Se compila la 3.2 oficial una vez y se
-      # guarda en caché; sirve para comprobar la sintaxis del pack generado.
+      # Ubuntu does not package Squirrel. The official 3.2 is compiled once and
+      # cached. It is used to check the syntax of the generated pack.
       - name: Squirrel en caché
         id: cache-sq
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -51,35 +51,38 @@ jobs:
           python -m pip install --quiet "pytest>=8"
           python -m pytest -q
 
-      # --estricto falla si la sintaxis no pasa, si hay patrones en cuarentena
-      # o si algún aviso de calidad sube sobre su línea base.
+      # With --estricto (strict) it fails if the syntax does not pass, if there are
+      # quarantined patterns or if any quality warning rises above its baseline.
       - name: Build del pack
         run: python es_pack/tools/build_dist.py --estricto
 
-      # Node viene en la imagen del runner. Solo se comprueba que cada .js
-      # parsea: un error de sintaxis en la capa de interfaz rompe una pantalla
-      # entera en el juego, y nada más lo detectaría antes de publicar.
+      # Node comes with the runner image. The only check is that each .js parses: a
+      # syntax error in the interface layer breaks a whole screen in the game, and
+      # nothing else would catch it before publishing.
       - name: Sintaxis de la capa de interfaz
         run: find es_pack/src/ui -name '*.js' -print0 | xargs -0 -n1 node --check
 
       - name: Build de la capa de interfaz
         run: python es_pack/tools/build_ui_addon.py
 
-      # Los lotes de traducir/ son los que un voluntario rellena desde la web.
-      # Cada es relleno pasa las mismas reglas que la fusión al corpus, y los
-      # mensajes de fallo le dicen en castellano qué línea arreglar.
+      # The batches in traducir/ are the ones a volunteer fills in from the web.
+      # Each filled-in `es` goes through the same rules as the merge into the
+      # corpus, and the failure messages tell the volunteer in Spanish which line to
+      # fix.
       - name: Los lotes para voluntarios son válidos
         if: hashFiles('traducir/**/*.nut') != ''
         run: python es_pack/tools/lotes.py comprobar
 
-      # En una release, ningún aporte de traducir/ puede quedarse fuera del zip
-      # por no haberse fusionado todavía al corpus (lotes.py fusionar --publicados).
+      # In a release, no contribution from traducir/ may be left out of the zip
+      # because it has not been merged into the corpus yet (lotes.py fusionar
+      # --publicados).
       - name: Todo lo aportado está fusionado
         if: startsWith(github.ref, 'refs/tags/') && hashFiles('traducir/**/*.nut') != ''
         run: python es_pack/tools/lotes.py comprobar --sin-fusionar
 
-      # Un pull request de aportación no tiene por qué regenerar el cuadro: lo
-      # hace quien mantiene al fusionar. En main y en la release sí se exige.
+      # A contribution pull request does not have to regenerate the table: whoever
+      # maintains the pack does that when merging. On main and in the release it is
+      # required.
       - name: El cuadro del README sale del corpus real
         if: github.event_name != 'pull_request'
         run: python es_pack/tools/update_readme_metrics.py --check

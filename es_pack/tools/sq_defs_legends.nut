@@ -1,18 +1,19 @@
-// Carga los defs reales de Legends 20 (habilidades, efectos, ventajas,
-// trasfondos, oficios y rasgos) y escribe, por cada uno, fichero, constante,
-// nombre y script separados por tabuladores. Muchos nombres no están como
-// literal en la fuente: Legends los monta al cargar desde la constante
-// (::Legends.DefsHelpers.convertToDisplayName, y "Rune Sigil: X" para las
-// runas), así que el extractor no los ve. Los lee lotes.py nombres.
+// Loads the real defs of Legends 20 (skills, effects, perks, backgrounds,
+// professions and traits) and writes, for each one, file, constant, name and
+// script separated by tabs. Many names are not in the source as a literal:
+// Legends builds them at load time from the constant
+// (::Legends.DefsHelpers.convertToDisplayName, and "Rune Sigil: X" for the
+// runes), so the extractor does not see them. They are read by lotes.py
+// nombres.
 //
-// Uso: LEGENDS_DIR=<fuente de Legends> sq sq_defs_legends.nut
+// Usage: LEGENDS_DIR=<Legends source> sq sq_defs_legends.nut
 
 local fuente = ::getenv("LEGENDS_DIR") + "/mod_legends/!!config/";
 
-// Simulacro mínimo de lo que los defs leen al cargar. Los textos que toman de
-// ::Const.Strings (PerkName.X y descripciones) son literales de otros
-// ficheros, ya extraídos: salen con el prefijo ::Const.Strings. y lotes.py los
-// descarta.
+// Minimal mock of what the defs read while loading. The texts they take from
+// ::Const.Strings (PerkName.X and descriptions) are literals of other files,
+// already extracted: they come out with the prefix ::Const.Strings. and
+// lotes.py discards them.
 ::Legends <- {};
 ::Const <- {
     Strings = {}.setdelegate({_get = @(_t) {}.setdelegate({_get = @(_k) "::Const.Strings." + _t + "." + _k})}),
@@ -32,7 +33,7 @@ foreach (t in [["actives_defs.nut", "Actives", "ActiveDefObjects"],
                ["professions_defs.nut", "Professions", "ProfessionDefObjects"],
                ["trait_defs.nut", "Traits", "TraitDefObjects"]]) {
     dofile(fuente + t[0], true);
-    // Las ventajas se guardan en ::Const.Perks, como en el juego base.
+    // Perks are stored in ::Const.Perks, as in the base game.
     local defs = t[1] == null ? ::Const.Perks.PerkDefObjects : ::Legends[t[1]][t[2]];
     foreach (d in defs)
         print(t[0] + "\t" + d.Const + "\t" + d.Name + "\t" + d.Script + "\n");

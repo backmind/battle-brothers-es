@@ -1,21 +1,22 @@
-// El load.nut que test.nut espera y que el stdlib.zip instalable no trae:
-// solo existe en el arbol de desarrollo de stdlib. Este lo sustituye, y con
-// el la bateria COMPLETA de upstream corre en esta maquina (validado en la
-// adopcion de la 0.5.0: "Tests OK"), cosa que el sq_bootstrap.nut de al lado
-// no da, porque ese monta Rosetta directamente para las sondas y test.nut
-// quiere cargarla el.
+// The load.nut that test.nut expects and that the installable stdlib.zip does
+// not include: it only exists in the stdlib development tree. This one
+// replaces it, and with it the COMPLETE upstream battery runs on this machine
+// (validated when adopting 0.5.0: "Tests OK"), something the sq_bootstrap.nut
+// next to it does not give, because that one sets up Rosetta directly for the
+// probes and test.nut wants to load it itself.
 //
-// Monta los globales que stdlib y el runtime tocan al cargarse y carga ::std.
-// Mismo arranque que sq_bootstrap.nut, sin la parte de Rosetta (test.nut
-// carga mocks.nut y !rosetta.nut por su cuenta, relativos al repo).
+// It sets up the globals that stdlib and the runtime touch while loading and
+// loads ::std. Same startup as sq_bootstrap.nut, without the Rosetta part
+// (test.nut loads mocks.nut and !rosetta.nut on its own, relative to the
+// repo).
 //
-// Uso, desde la raiz del repo:
-//   1. descomprimir el stdlib.zip de la carpeta data del juego en un
-//      directorio cualquiera (queda scripts/config/!stdlib.nut y stdlib/)
-//   2. copiar este fichero ahi como load.nut
-//   3. STDLIB_DIR=<ese directorio>/ sq.exe test.nut
-// con el sq.exe del arbol de herramientas del juego (la ruta conocida esta
-// en check_syntax.py).
+// Usage, from the root of the repo:
+//   1. unzip the stdlib.zip from the game's data folder into any
+//      directory (it leaves scripts/config/!stdlib.nut and stdlib/)
+//   2. copy this file there as load.nut
+//   3. STDLIB_DIR=<that directory>/ sq.exe test.nut
+// with the sq.exe from the game's tools tree (the known path is in
+// check_syntax.py).
 local ROOT = getenv("STDLIB_DIR");
 
 ::Math <- {
@@ -34,15 +35,17 @@ local ROOT = getenv("STDLIB_DIR");
     }
 };
 
-// El sq.exe de las herramientas del juego es Squirrel 3.0.7, cuyo assert()
-// nativo solo admite un argumento; matchParts() en !rosetta.nut usa la forma
-// de dos (mensaje), sintaxis 3.2. Mismo shim que sq_bootstrap.nut.
+// The sq.exe of the game's tools is Squirrel 3.0.7, whose native assert()
+// takes only one argument; matchParts() in rosetta/core.nut uses the form with
+// two (message), 3.2 syntax. sq_bootstrap.nut does not have this shim on
+// purpose, so that the probes fail where the game fails.
 ::assert <- function ( _cond, _msg = null ) {
     if (!_cond) throw _msg == null ? "assertion failed" : _msg;
 };
 
-// Dos raices, como en sq_bootstrap.nut: la de stdlib y la del repo (cwd),
-// porque !rosetta.nut incluye rosetta/hooks y rosetta/pack_ru relativos.
+// Two roots, as in sq_bootstrap.nut: the stdlib one and the repo one (cwd),
+// because !rosetta.nut includes rosetta/hooks and rosetta/pack_ru with
+// relative paths.
 ::include <- function ( _p ) {
     try { dofile(ROOT + _p + ".nut", true); }
     catch (e) { dofile(_p + ".nut", true); }

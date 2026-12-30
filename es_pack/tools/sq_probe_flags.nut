@@ -8,7 +8,7 @@ foreach (s in ["<part:t>", "<part:t_raw>", "<part:t:or=raw>", "<part:t?>", "<par
     ::print("parseReplacement(\"" + s + "\") -> " + Debug.pp(def.parseReplacement(s)));
 }
 
-// Y el efecto real de una regla que use la forma con dos puntos
+// And the real effect of a rule that uses the form with a colon
 local rosetta = {mod = {id = "mod_probe", version = "1.0.0"}, lang = "ru"};
 def.maps = {};
 def.add(rosetta, [

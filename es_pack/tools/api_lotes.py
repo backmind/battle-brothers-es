@@ -1,22 +1,22 @@
-"""Traduce por la API de lotes (Message Batches) los lotes que parte lotes.py.
+"""Translates through the Message Batches API the batches that lotes.py splits.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run --with anthropic python es_pack/tools/api_lotes.py --mod stronghold
         [--modelo opus|fable] [--esfuerzo low|medium|high|xhigh|max] <orden>
 
-Sin --modelo usa Opus 5.5 y sin --esfuerzo, high. `recoger` necesita el mismo
---modelo que `enviar` para calcular bien el coste.
+Without --modelo it uses Opus 5.5 and without --esfuerzo, high. `recoger` needs the same
+--modelo as `enviar` to work out the cost correctly.
 
-  coste    cuenta los tokens de entrada de cada petición (gratis) y estima el coste
-  enviar   manda un mensaje por lote pendiente y guarda el id en lotes/batch.txt
-  recoger  si el lote de la API ha terminado, escribe cada NNNN.nut con la respuesta
-  directo  cancela el lote de la API y manda cada petición suelta (el doble de
-           precio, pero en minutos y no en horas)
-  revisar [N]  segunda pasada contra el inglés sobre el corpus ya fusionado,
-           en N trozos (2 por defecto); deja los hallazgos en lotes/revision_N.jsonl
+  coste    counts the input tokens of each request (free) and estimates the cost
+  enviar   sends one message per pending batch and saves the id in lotes/batch.txt
+  recoger  if the API batch has finished, writes each NNNN.nut with the response
+  directo  cancels the API batch and sends each request on its own (twice the
+           price, but in minutes and not in hours)
+  revisar [N]  second pass against the English over the already merged corpus,
+           in N chunks (2 by default); leaves the findings in lotes/revision_N.jsonl
 
-La clave sale de ANTHROPIC_API_KEY. Lo devuelto se fusiona después con
-`lotes.py --mod <mod> fusionar N`, que valida cada lote.
+The key comes from ANTHROPIC_API_KEY. What comes back is merged afterwards with `lotes.py
+--mod <mod> fusionar N`, which validates each batch.
 """
 import re
 import sys
@@ -29,8 +29,8 @@ from anthropic.types.messages.batch_create_params import Request
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lotes  # noqa: E402
 
-# Precio por millón de tokens (entrada, salida) con el 50 % de descuento de los lotes;
-# las peticiones sueltas cuestan el doble.
+# Price per million tokens (input, output) with the 50% batch discount. Single requests
+# cost twice as much.
 MODELOS = {"opus": ("claude-opus-5-5", 2.00, 10.00),
            "fable": ("claude-fable-5-1", 5.00, 25.00)}
 MODELO, PRECIO_ENTRADA, PRECIO_SALIDA = MODELOS["opus"]
@@ -39,8 +39,8 @@ BLOQUE_RE = re.compile(r"```[a-z]*\n(.*?)\n```", re.S)
 
 
 def sistema():
-    """BRIEF del mod y las secciones de CONTRIBUTING que cita: el modelo no
-    puede abrir ficheros, así que va todo en el prompt."""
+    """The mod's BRIEF and the sections of CONTRIBUTING it cites: the model cannot open
+    files, so it all goes in the prompt."""
     brief = (lotes.LEGENDS / "BRIEF.md").read_text(encoding="utf-8")
     contributing = (lotes.REPO / "CONTRIBUTING.md").read_text(encoding="utf-8")
     inicio = contributing.index("## El formato")
@@ -50,7 +50,7 @@ def sistema():
 
 
 def pendientes():
-    """Los lotes que siguen como los dejó `partir`."""
+    """The batches that are still as `partir` left them."""
     return [f for f in sorted(lotes.LOTES.glob("[0-9][0-9][0-9][0-9].nut"))
             if f.read_bytes() == f.with_suffix(".orig.nut").read_bytes()]
 
@@ -71,7 +71,8 @@ def coste(client):
                                          messages=[{"role": "user", "content": f.read_text(encoding="utf-8")}]).input_tokens
         total += n
         print("%s: %d tokens de entrada" % (f.name, n))
-    # La salida es el lote reescrito más el razonamiento: se estima en el doble de la entrada.
+    # The output is the rewritten batch plus the reasoning: it is estimated at twice the
+    # input.
     estimado = total * PRECIO_ENTRADA / 1e6 + 2 * total * PRECIO_SALIDA / 1e6
     print("entrada total: %d tokens; coste estimado: %.2f USD" % (total, estimado))
 
@@ -104,7 +105,7 @@ def recoger(client):
 
 
 def escribir_respuesta(nombre, msg):
-    """Escribe el lote devuelto; devuelve (entrada, salida) en tokens."""
+    """Writes the returned batch; returns (input, output) in tokens."""
     texto = "".join(b.text for b in msg.content if b.type == "text")
     m = BLOQUE_RE.search(texto)
     if msg.stop_reason != "end_turn" or not m:
@@ -116,8 +117,8 @@ def escribir_respuesta(nombre, msg):
 
 
 def directo(client):
-    """Sin lotes de la API: el doble de precio, pero responde en minutos.
-    Cancela el lote pendiente, si lo hay."""
+    """Without API batches: twice the price, but it answers in minutes. Cancels the pending
+    batch, if there is one."""
     batch_txt = lotes.LOTES / "batch.txt"
     if batch_txt.exists():
         client.messages.batches.cancel(batch_txt.read_text(encoding="utf-8").strip())
@@ -147,7 +148,7 @@ devuelve el bloque vacío."""
 
 
 def trozos_corpus(n=2):
-    """Parte el corpus en n trozos por fichero de origen, de tamaño parecido."""
+    """Splits the corpus into n chunks along source files, of similar size."""
     texto = lotes.CORPUS_LEGENDS.read_text(encoding="utf-8")
     partes = re.split(r"(?m)^(?=    // FILE: )", texto)
     objetivo, trozos, actual = len(texto) / n, [], ""
@@ -160,7 +161,7 @@ def trozos_corpus(n=2):
 
 
 def revisar(client, n=2):
-    """Segunda pasada contra el inglés en n trozos; escribe lotes/revision_N.jsonl."""
+    """Second pass against the English in n chunks; writes lotes/revision_N.jsonl."""
     glosario = lotes.GLOSARIO_LEGENDS.read_text(encoding="utf-8")
     system = sistema() + "\n\n# Glosario del mod\n\n" + glosario + "\n\n" + REVISION
     entrada = salida = 0

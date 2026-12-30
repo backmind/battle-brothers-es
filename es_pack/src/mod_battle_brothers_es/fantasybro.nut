@@ -1,30 +1,30 @@
-// Enganche con Fantasy Brothers (mod_fantasybro, de cocowing). Lo incluye el
-// preload desde su cola, solo si el mod está, después de él y de Rosetta.
+// Hook for Fantasy Brothers (mod_fantasybro, by cocowing). The preload includes
+// it from its queue, only if the mod is present, after it and after Rosetta.
 //
-// Lo que el mod escribe en partida no necesita enganche:
-// - Las descripciones de los reclutas de Fantasy Town (xxfantasytown.nut) son una
-//   frase al azar de una lista pegada a otra de otra lista, y el corpus tiene
-//   cada una por separado: la suma la traduce la regla general de piezas.nut.
-// - El nombre, el lema y la descripción de la facción de Fantasy Town, que el
-//   mod pone con setName/setMotto/setDescription en asset_manager.update y se
-//   guardan en la partida en inglés, se traducen al pintarse: la pantalla de
-//   relaciones los pasa por Rosetta (caso de world_relations_screen) y el
-//   nombre del asentamiento sale por el getName de world_entity.
-// - Las coletillas de nombres tácticos (" (Rage)", " (Tamed)") van en
-//   m.Name, que el getName de actor traduce entero: las cubren los patrones
-//   del corpus.
-// - «Rage», que el base traduce «Furia berserker», solo es el nombre de una
-//   pasiva oculta (ai_damaged_passive, IsHidden): no sale en pantalla.
+// What the mod writes in play does not need a hook:
+// - The descriptions of the Fantasy Town recruits (xxfantasytown.nut) are a random
+//   sentence from one list joined to another from another list, and the corpus has each
+//   one separately: the concatenation is translated by the general rule of piezas.nut.
+// - The name, the motto and the description of the Fantasy Town faction, which the mod
+//   sets with setName/setMotto/setDescription in asset_manager.update and which are
+//   saved in the campaign in English, are translated when drawn: the relations screen
+//   passes them through Rosetta (the world_relations_screen case) and the name of the
+//   settlement comes out through the getName of world_entity.
+// - The suffixes of tactical names (" (Rage)", " (Tamed)") go in m.Name, which the
+//   getName of actor translates whole: the patterns of the corpus cover them.
+// - "Rage", which the base game translates as "Furia berserker", is only the name of a
+//   hidden passive (ai_damaged_passive, IsHidden): it does not show on screen.
 local strs = ::Rosetta.maps.es.strs;
 
-// Botones que chocan con un par del base. Rosetta tiene una sola tabla por
-// `en`, y dos botones del mod son una palabra suelta que el base ya traduce
-// con otro sentido: «Good» (el visto bueno tras leer un libro de habilidades o
-// beber una poción) es «Bondadoso», la reputación moral, y «Armor» (elegir
-// qué mejora un pergamino) es «Armadura de trol», el nombre de un objeto. El
-// texto del botón llega ya traducido de event.getUIButtons, que lo pasa por
-// buildTextFromTemplate; aquí se corrige a la salida, solo en los eventos del
-// mod. Se engancha la clase base porque los eventos no redefinen el método.
+// Buttons that clash with a base game pair. Rosetta has a single table keyed by
+// `en`, and two buttons of the mod are a single word that the base game already
+// translates in another sense: "Good" (the approval after reading a skill book or
+// drinking a potion) is "Bondadoso" ("kind"), the moral reputation, and "Armor"
+// (choosing what a scroll improves) is "Armadura de trol" ("troll armor"), the
+// name of an item. The text of the button arrives already translated from
+// event.getUIButtons, which passes it through buildTextFromTemplate. Here it is
+// corrected on the way out, only in the events of the mod. The base class is
+// hooked because the events do not redefine the method.
 local eventos = {};
 foreach (id in ["changepotion", "chaospotion", "skillbook", "skillbook2", "skillbookz", "uscroll"])
     eventos["event.xxzz" + id + "_event"] <- true;
@@ -40,13 +40,13 @@ local function retocaBotones( _id, _botones ) {
 }
 ::BattleBrothersEs.retocaBotonesFantasyBro <- retocaBotones;
 
-// El pasado «Vigilante» (Justiciero) de fantasy_monster_encounter_12_event no
-// puede llevar par: es también el castellano de «Vigilant» y «Watchful». El
-// evento lo enseña en la lista («<nombre> was a Vigilante») y se lo pone de
-// título al hermano, y ese título se guarda en la partida. Se cambia solo al
-// mostrarlo: m.Title sigue en inglés y la partida no depende del pack. La marca
-// PastDone, que pone el mismo evento, distingue ese título de otro igual. Solo
-// Legends tiene mujeres con género propio (getGender).
+// The "Vigilante" past (Justiciero) of fantasy_monster_encounter_12_event cannot
+// have a pair: it is also the Spanish for "Vigilant" and "Watchful". The event
+// shows it in the list ("<nombre> was a Vigilante") and gives it to the brother
+// as a title, and that title is saved in the campaign. It is changed only when
+// shown: m.Title stays in English and the campaign does not depend on the pack.
+// The PastDone flag, which the same event sets, tells that title from another
+// identical one. Only Legends has women with their own gender (getGender).
 local conLegends = ::Hooks.hasMod("mod_legends");
 local justiciero = @(_bro) conLegends && _bro.getGender() == 1 ? "Justiciera" : "Justiciero";
 local COLA = " was a Vigilante";
@@ -82,18 +82,18 @@ mod.hookTree("scripts/entity/tactical/actor", function ( q ) {
     }
 });
 
-// El portal, que lleva a cualquier ciudad con la ventana del puerto.
+// The portal, which leads to any town with the harbor window.
 mod.hook("scripts/entity/world/settlements/buildings/xxport_building", function ( q ) {
     q.getUITravelRoster = @(__original) function () {
         return ::BattleBrothersEs.destinos(__original());
     }
 });
 
-// El final de campaña de fantasy_monster_encounter_2_event llama a la pantalla
-// con sus propios datos, sin pasar por getGameFinishData: el epílogo sale en
-// castellano por buildTextFromTemplate, pero la puntuación y la última línea,
-// que el mod pega después, no pasan por Rosetta. El título de esa línea ya
-// viene traducido.
+// The end of campaign of fantasy_monster_encounter_2_event calls the screen with
+// its own data, without going through getGameFinishData: the epilogue comes out
+// in Spanish through buildTextFromTemplate, but the score and the last line,
+// which the mod adds afterwards, do not go through Rosetta. The title in that
+// line already comes translated.
 mod.hook("scripts/ui/screens/world/world_game_finish_screen", function ( q ) {
     q.show = @(__original) function ( _data ) {
         if (typeof _data == "table" && "Text" in _data && "Score" in _data) {

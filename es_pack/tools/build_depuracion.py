@@ -1,14 +1,14 @@
-"""Construye el zip del modo de depuración, solo para las pruebas.
+"""Builds the zip of the debug mode, only for testing.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/build_depuracion.py
 
-Lee     es_pack/depuracion/**
-Escribe es_pack/build/mod_battle_brothers_es_depuracion.zip
+ Reads   es_pack/depuracion/**
+ Writes  es_pack/build/mod_battle_brothers_es_depuracion.zip
 
-Con el zip en data, cada texto visible en pantalla que parezca inglés sale una
-vez en el log como «[es-depuracion] ...», pase o no por Rosetta. No forma parte
-de la release: se quita de data para jugar normal.
+With the zip in data, each text visible on screen that looks like English comes
+out once in the log as "[es-depuracion] ...", whether it goes through Rosetta
+or not. It is not part of the release: take it out of data to play normally.
 """
 import zipfile
 from pathlib import Path

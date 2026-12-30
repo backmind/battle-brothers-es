@@ -1,20 +1,21 @@
-// Comprueba contra el runtime real de Rosetta, los packs construidos y el
-// código real de Legends que los textos que Legends monta en ejecución salen en
-// castellano: las descripciones de ventajas y de runas (que pasan por
-// ::Legends.tooltip, enganchado en src/mod_battle_brothers_es/legends.nut), la
-// línea «From the X perk group» que les suma afterHooks/perk_tooltips.nut, los
-// mensajes de la tienda de entrenamiento y la descripción de la de reparaciones,
-// las líneas de las piezas con nombre con su rango, el lema de las casas nobles,
-// y que las reglas que antes casaban con cualquier frase ya no lo hacen.
+// Checks against the real Rosetta runtime, the built packs and the real Legends
+// code that the texts Legends builds at run time come out in Spanish: the
+// descriptions of perks and runes (which go through ::Legends.tooltip, hooked in
+// src/mod_battle_brothers_es/legends.nut), the "From the X perk group" line that
+// afterHooks/perk_tooltips.nut adds to them, the messages of the training tent
+// and the description of the repair one, the lines of the named items with their
+// range, the motto of the noble houses, and that the rules that used to match any
+// sentence no longer do so.
 //
-// El oráculo de cada descripción es el par del corpus, leído del mapa de
-// Rosetta, no una llamada a translate(): así la sonda falla si el enganche deja
-// de traducir el texto crudo.
+// The oracle for each description is the corpus pair, read from Rosetta's map,
+// not a call to translate(): that way the probe fails if the hook stops
+// translating the raw text.
 //
-// Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido> LEGENDS_DIR=<fuente>
-//   SONDA_PACKS=<base_es.nut;ids_es.nut;mod_legends_es.nut> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py, which builds the packs in a temporary
+// folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib> LEGENDS_DIR=<source>
+//   SONDA_PACKS=<base_es.nut;ids_es.nut;mod_legends_es.nut> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR"), fuente = getenv("LEGENDS_DIR") + "/mod_legends/";
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -24,7 +25,7 @@ local Str = ::std.Str;
 ::probe <- {fallos = 0};
 
 local function esc( _s ) {
-    if (typeof _s != "string") return "" + _s;  // las comprobaciones de sí o no
+    if (typeof _s != "string") return "" + _s;  // the yes or no checks
     return Str.replace(Str.replace(_s, "\n", "\\n"), "\t", "\\t");
 }
 local function comprueba( _titulo, _obtenido, _esperado, _callado = false ) {
@@ -36,8 +37,9 @@ local function comprueba( _titulo, _obtenido, _esperado, _callado = false ) {
     return ok;
 }
 
-// La traducción que el corpus da a una cadena, sin pasar por translate():
-// literal en strs, o regla sin capturas cuyo único trozo es la cadena.
+// The translation the corpus gives to a string, without going through
+// translate(): a literal in strs, or a rule with no captures whose only fragment
+// is the string.
 local amap = ::Rosetta.maps.es;
 local function esDe( _en ) {
     if (_en in amap.strs) return amap.strs[_en];
@@ -47,14 +49,14 @@ local function esDe( _en ) {
     return null;
 }
 
-// Lo poco del juego y de los mods que tocan los ficheros que se cargan.
+// The little of the game and of the mods that the loaded files touch.
 foreach (k, v in {PositiveEventValue = "#00ff01", NegativeEventValue = "#ff0001"}) ::Const.UI.Color[k] <- v;
-// Legends 20 lee estos colores de sus ajustes de MSU (register/modsettings.nut).
+// Legends 20 reads these colors from its MSU settings (register/modsettings.nut).
 ::Const.UI.Color.getHighlightLightBackgroundValue <- @() "#1e468f";
 ::Const.UI.Color.getHighlightDarkBackgroundValue <- @() "#6f91c9";
 ::Const.UI.Color.getFadeDarkBackgroundValue <- @() "#808080";
-// Las runas de Legends 20 calculan sus márgenes con ::Math y la ventaja de oficio
-// Conocimiento antiguo (config/runes.nut).
+// The runes of Legends 20 compute their ranges with ::Math and the profession
+// perk Conocimiento antiguo ("Ancient Knowledge") (config/runes.nut).
 if (!("Math" in getroottable())) ::Math <- {};
 foreach (k, f in {floor = @(_x) _x.tointeger(), round = @(_x) (_x + 0.5).tointeger(), rand = @(_a, _b) _a})
     if (!(k in ::Math)) ::Math[k] <- f;
@@ -75,21 +77,21 @@ dofile(getenv("LEGENDS_DIR") + "/mod_legends/config/z_legends_language.nut", tru
 local porNombre = {}.setdelegate({_get = @(_k) _k});
 ::Legends <- {Perk = porNombre, Effect = porNombre};
 local enganches = {};
-// Si un fichero se engancha dos veces (hookTree de camp_building), se encadenan.
+// If a file is hooked twice (hookTree of camp_building), they are chained.
 local engancha = function ( _src, _f ) {
     if (!(_src in enganches)) { enganches[_src] <- _f; return; }
     local antes = enganches[_src];
     enganches[_src] = function ( _q ) { antes(_q); _f(_q); };
 };
-// Versión 19: así legends.nut engancha también las clases que la 20 quitó
-// (Adaptativo, el campamento de caza) y sus comprobaciones siguen corriendo.
-// Que con la 20 no se enganchan lo mira sq_probe_legends.nut.
+// Version 19: that way legends.nut also hooks the classes that version 20 removed
+// (Adaptativo ("Adaptive"), the hunting camp) and their checks keep running. That
+// they are not hooked with version 20 is checked by sq_probe_legends.nut.
 ::Hooks.getMod <- @(_id) {hookTree = engancha, hook = engancha, getVersion = @() ::Hooks.SQClass.ModVersion("19.4.22")};
 ::mods_hookNewObject <- engancha;
 ::mods_hookNewObjectOnce <- engancha;
 ::mods_hookBaseClass <- engancha;
 ::mods_hookExactClass <- engancha;
-// La plantilla del juego, sin Rosetta: el wrapper de Rosetta se emula aparte.
+// The game's template, without Rosetta: Rosetta's wrapper is emulated separately.
 local function plantilla( _text, _vars ) {
     foreach (v in _vars) _text = Str.replace(_text, "%" + v[0] + "%", "" + v[1]);
     return _text;
@@ -98,10 +100,11 @@ local function plantilla( _text, _vars ) {
 
 dofile(fuente + "!!config/_color_ui.nut", true);
 dofile(fuente + "!!config/_tooltip_templates.nut", true);
-// Jimmy's Tooltips va integrado en Legends 20: se carga la tabla real y se
-// sustituye su modTacticalTooltip por uno que devuelve las filas tal cual (el
-// real necesita una partida en curso). ::ModJimmysTooltips, el mod suelto de la
-// 19, no existe. Sus ajustes son de Legends: getSetting da una tabla por id.
+// Jimmy's Tooltips is integrated into Legends 20: the real table is loaded and
+// its modTacticalTooltip is replaced by one that returns the rows as they are
+// (the real one needs a campaign in progress). ::ModJimmysTooltips, the
+// standalone mod of version 19, does not exist. Its settings belong to Legends:
+// getSetting gives one table per id.
 dofile(fuente + "helper/jimmys_tooltips.nut", true);
 comprueba("JT: la tabla de Legends 20 existe", "modTacticalTooltip" in ::Legends.JimmysTooltips, true);
 ::Legends.JimmysTooltips.modTacticalTooltip = @(_t, _s, _e) _t;
@@ -111,7 +114,7 @@ local ajustesJimmy = {};
     return ajustesJimmy[_id];
 }}};
 local original = ::Legends.tooltip;
-// Las profesiones reales de Legends 20: legends.nut envuelve Branches.getNames.
+// The real professions of Legends 20: legends.nut wraps Branches.getNames.
 dofile(fuente + "!!config/profession_strings.nut", true);
 ::Legends.Professions <- {ProfessionDefObjects = [], Trees = {}, ProfessionsTreeTemplate = {Map = {}}, Branches = {}};
 ::Legends.Professions.Branches.getNames <- function (_professions, _last) {
@@ -121,11 +124,12 @@ dofile(fuente + "!!config/profession_strings.nut", true);
     return text;
 }
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
-// La regla propia, la primera en todas las claves, como la deja ordenaReglas en el preload.
+// The pack's own rule, the first one in all the keys, as ordenaReglas leaves it
+// in the preload.
 foreach (reglas in amap.rules) reglas.insert(0, ::BattleBrothersEs.ReglaPropia);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
-// legends.nut pone su propio color a los nombres de ventaja (%perk%).
+// legends.nut sets its own color for the perk names (%perk%).
 local PERK = "#00594a";
 
 print("=== descripciones de ventajas (perk_strings.nut, las dos) ===\n");
@@ -141,7 +145,8 @@ foreach (k, crudo in ::Const.Strings.PerkDescription) {
     local es = esDe(crudo);
     if (es == null) { sinPar.push(k); continue; }
     n++;
-    // Lo que Legends habría mostrado con el par: el castellano recortado y con sus colores.
+    // What Legends would have shown with the pair: the Spanish, trimmed and with
+    // its colors.
     if (comprueba("ventaja " + k, ::Legends.tooltip(crudo, []), original(es, [["perk", PERK]]), true)) bien++;
 }
 print("  ventajas en castellano: " + bien + " / " + n + "\n");
@@ -150,8 +155,8 @@ print("  sin par en el corpus: " + sinPar.len() + (sinPar.len() ? " (" + sinPar.
 print("=== runas (runes_*.nut) ===\n");
 local objeto = {getRuneBonus1 = @() 5, getRuneBonus2 = @() 7, isUpgraded = @() false};
 local cuentaRunas = {n = 0, bien = 0};
-// Las variables que monta la propia runa se capturan con un tooltip de paso;
-// el oráculo es el par del texto crudo con esas variables.
+// The variables that the rune itself builds are captured with a pass-through
+// tooltip; the oracle is the pair of the raw text with those variables.
 local function compruebaRuna( _nombre, _crudo, _llamada ) {
     local capturado = [], enganchado = ::Legends.tooltip;
     ::Legends.tooltip = function ( _t, _v = [] ) { capturado = clone _v; return ""; };
@@ -166,10 +171,12 @@ local function compruebaRuna( _nombre, _crudo, _llamada ) {
 }
 dofile(fuente + "config/runes.nut", true);
 if ("getRuneTooltip" in ::Legends.Runes) {
-    // Legends 20: las runas son definiciones y sus tooltips los monta ::Legends.Runes.
+    // Legends 20: the runes are definitions and their tooltips are built by
+    // ::Legends.Runes.
     foreach (f in ["runes_weapon", "runes_helmet", "runes_shield", "runes_armor"]) dofile(fuente + "config/" + f + ".nut", true);
     foreach (def in ::Legends.Runes.Defs) {
-        // Resiliencia no tiene EffectValues: Legends la retiró («not supposed to drop»).
+        // Resiliencia ("Resilience") has no EffectValues: Legends retired it
+        // ("not supposed to drop").
         if (!("EffectValues" in def)) continue;
         local d = def;
         compruebaRuna(d.Name + ".Tooltip", d.Tooltip, @() ::Legends.Runes.getTooltip(objeto, d));
@@ -178,7 +185,7 @@ if ("getRuneTooltip" in ::Legends.Runes) {
         compruebaRuna(d.Name + ".RuneTooltip", d.RuneTooltip, @() ::Legends.Runes.getRuneTooltip(d, false));
     }
 } else {
-    // Legends 19: cada runa trae sus getTooltip y getRuneTooltip.
+    // Legends 19: each rune has its own getTooltip and getRuneTooltip.
     local runas = [];
     ::Legends.Rune <- {};
     ::Legends.Runes <- {Target = {Weapon = 0, Helmet = 1, Shield = 2, Armor = 3},
@@ -206,9 +213,9 @@ local perks = ["LegendAnchor", "LegendFirstBlood", "LegendBallistics", "LegendBa
     BowTree = {Name = "Bow", Tree = []},
     PerkDefObjects = perks.map(@(c) {Const = c, Tooltip = ""})
 };
-// El castellano esperado: la descripción del par, los saltos que haya puesto
-// Legends y la línea con cada grupo traducido por su par, en el orden en que
-// Legends los haya enumerado.
+// The expected Spanish: the description of the pair, the line breaks that Legends
+// has put in and the line with each group translated by its pair, in the order in
+// which Legends has listed them.
 local GRUPO = "[color=#0b0084]From the ";
 local function esperado( _tooltip, _desc ) {
     local i = _tooltip.find(GRUPO), j = _tooltip.find(" perk group", i), k = i;
@@ -219,7 +226,8 @@ local function esperado( _tooltip, _desc ) {
         lista = Str.split(", ", nombres[0]);
         lista.push(nombres[1]);
     }
-    // Tres grupos tienen nombre propio, distinto del par global del juego base.
+    // Three groups have their own name, different from the global pair of the
+    // base game.
     local propios = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio"};
     local es = lista.map(@(g) g in propios ? propios[g] : ::Rosetta.translate(g));
     local cab = es.len() == 1 ? "Del grupo de ventajas " + es[0]
@@ -227,18 +235,18 @@ local function esperado( _tooltip, _desc ) {
     return _desc + _tooltip.slice(k, i) + "[color=#0b0084]" + cab + "[/color]";
 }
 local crudos = clone ::Const.Strings.PerkDescription;
-// Legends 20: al cargar recorre los trasfondos para ver si alguno revienta
-// (::Legends.Backgrounds.getStats); sin trasfondos no hace nada. Y cambia
-// this.MSU.String.replace por ::String.replace.
+// Legends 20: on loading it goes through the backgrounds to see whether any of
+// them blows up (::Legends.Backgrounds.getStats); with no backgrounds it does
+// nothing. And it replaces this.MSU.String.replace with ::String.replace.
 ::Legends.Background <- {};
 if (!("String" in getroottable())) ::String <- {replace = ::MSU.String.replace};
 foreach (vuelta in ["primera carga", "vuelta al menú principal"]) {
     dofile(fuente + "afterHooks/perk_tooltips.nut", true);
     foreach (i, c in perks) {
         local tt = ::Const.Perks.PerkDefObjects[i].Tooltip;
-        if (tt == "") continue;  // ventaja sin grupo en este árbol de prueba
+        if (tt == "") continue;  // perk with no group in this test tree
         comprueba(vuelta + ", " + c + ": una sola línea de grupos", Str.split(GRUPO, tt).len() - 1, 1);
-        // translatePerk y el tooltip de la ventaja traducen el Tooltip entero.
+        // translatePerk and the perk tooltip translate the whole Tooltip.
         local es = esDe(crudos[c]);
         if (es == null) { comprueba(vuelta + ", " + c + " tiene par", "no", "sí"); continue; }
         comprueba(vuelta + ", " + c, ::Rosetta.translate(tt), esperado(tt, original(es, [])));
@@ -267,8 +275,8 @@ foreach (caso in [
     ["Something nobody translated and left alone", "Something nobody translated and left alone"],
     ["Something nobody translated on purpose", "Something nobody translated on purpose"],
     ["Hackett finds something nobody translated", "Hackett finds something nobody translated"],
-    // Con " has ": el rasgo de foso de la 1.0.1 ya traduce su propio texto, así
-    // que la guardia va con una frase que no es de nadie.
+    // With " has ": the pit trait of 1.0.1 already translates its own text, so
+    // the guard uses a sentence that belongs to nobody.
     ["This character has done something nobody translated and did so twice.",
      "This character has done something nobody translated and did so twice."],
     [azul + "Hackett[/color] imbued " + azul + "Bors[/color]", azul + "Hackett[/color] imbuyó de poder a " + azul + "Bors[/color]"],
@@ -294,12 +302,13 @@ foreach (caso in [
     ["Polearm, Shield or Axe perk groups", "De los grupos de ventajas Arma de asta, Escudo o Hacha"],
     ["Shield, Axe, Mace or Sturdy perk groups", "De los grupos de ventajas Escudo, Hacha, Maza o Recio"],
     ["Shield, Berserker or Axe perk groups", "De los grupos de ventajas Escudo, Berserker o Hacha"],
-    // Dos que chocan, y cinco grupos: con las reglas del corpus se quedaban en inglés (28/12).
+    // Two that clash, and five groups: with the corpus rules they stayed in
+    // English (28 Dec).
     ["Sword or Polearm perk groups", "De los grupos de ventajas Espada o Arma de asta"],
     ["Sparring, Trained, Fast, Juggler or Agile perk groups", "De los grupos de ventajas Práctica de combate, Entrenado, Rápido, Malabarista o Agilidad"],
 ]) comprueba("línea «" + caso[0] + "»", ::Rosetta.translate(linea + "From the " + caso[0] + "[/color]"),
              linea + caso[1] + "[/color]");
-// Los pares globales no cambian: siguen siendo el objeto y el adjetivo.
+// The global pairs do not change: they are still the item and the adjective.
 foreach (en, es in {Sword = "Espada recta", Polearm = "Alabarda", Sturdy = "de recio porte"})
     comprueba("par global " + en, ::Rosetta.translate(en), es);
 {
@@ -326,7 +335,8 @@ foreach (en, es in {Sword = "Espada recta", Polearm = "Alabarda", Sturdy = "de r
         {id = 6, type = "hint", text = "[u]Terrain Movement Modifiers[/u]"},
         {id = 6, type = "hint", icon = "ui/icons/tracking_disabled.png", text = "Swamps [color=#135213]+25%[/color]"}])(false);
     comprueba("línea de terreno", terreno[1].text, ::Rosetta._("Swamps") + " [color=#135213]+25%[/color]");
-    // Línea de aptitudes: una descripción por grupo, para que el sorteo no importe.
+    // Aptitudes line: one description per group, so that the draw does not
+    // matter.
     if (!("Math" in getroottable())) ::Math <- {rand = @(_a, _b) _a};
     local grupos = ["heavy armor", "light armor", "cloth armor"].map(@(d) {Descriptions = [d]});
     local aptitud = q.getPerkTreeGroupDescription(null);
@@ -355,7 +365,8 @@ print("=== textos montados con colores o format() ===\n");
 if (!existe(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut"))
     print("  sin hunter_building.nut: Legends 20 quitó el campamento de caza\n");
 else {
-    // La descripción de la Cocina del campamento sale del getDescription real de Legends.
+    // The description of the camp Kitchen comes from the real getDescription of
+    // Legends.
     local f = file(getenv("LEGENDS_DIR") + "/scripts/entity/world/camp/buildings/hunter_building.nut", "r");
     local src = "", b = f.readblob(f.len());
     foreach (c in b) src += c.tochar();
@@ -366,8 +377,8 @@ else {
               && r.find("[color=#1e468f]Destiladores[/color]") != null && r.find(::Rosetta._("Hunter") + " y " + ::Rosetta._("Poacher") + "\n\nTrasfondos de cocina") != null, true);
 }
 foreach (caso in [
-    // skill.getName() ya llega traducido (Rosetta engancha getName de las habilidades):
-    // un <skill:t> sobre el nombre en castellano tumbaría la regla.
+    // skill.getName() already arrives translated (Rosetta hooks getName of the
+    // skills): a <skill:t> on the Spanish name would make the rule fail.
     ["Hackett has received a " + ::Rosetta.translate("Voice of Davkul"), "Hackett ha recibido " + ::Rosetta.translate("Voice of Davkul")],
     ["Hackett and Bors leave your party", "Hackett and Bors abandonan tu grupo"],
     ["You spend [color=#ff0001]12[/color] Tools and Supplies", "Gastas [color=#ff0001]12[/color] Herramientas y suministros"],
@@ -375,12 +386,13 @@ foreach (caso in [
      "[color=#135213]15%[/color] Enemigo predilecto (además otorga [color=#135213]+15%[/color] de daño máximo)"],
     ["[color=%negative%]Can't loot any equipment from this entity[/color]", "[color=%negative%]No se puede saquear su equipo[/color]"],
     ["<span style=\"color:%negative%;\"><u>No Brewers</u></span>", "<span style=\"color:%negative%;\"><u>Sin destiladores</u></span>"],
-    // Reglas con la captura dentro de una etiqueta: claves.nut las archiva bajo una palabra real.
+    // Rules with the capture inside a tag: claves.nut files them under a real
+    // word.
     ["[color=%positive%]3[/color] Perk point", "[color=%positive%]3[/color] punto de ventaja"],
     ["[color=%negative%]-2[/color] Vision", "[color=%negative%]-2[/color] Visión"],
     ["+[color=%positive%]10%[/color] Melee Damage", "+[color=%positive%]10%[/color] Daño cuerpo a cuerpo"],
     ["Preset Slot 8", "Ranura de preajuste 8"],
-    // QA del 22/10.
+    // QA of 22 Oct.
     ["Contract Category: [color=%positive%]Battle[/color]", "Categoría del contrato: [color=%positive%]Batalla[/color]"],
     ["Successful hunt will take approximately [color=%positive%]inf[/color] hours.", "Sin nadie asignado a la tienda, la caza no terminará nunca."],
     ["Shieldmaiden", "Doncella escudera"],
@@ -388,7 +400,8 @@ foreach (caso in [
      "Han robado [color=#0237bd]" + ::Rosetta._("Ceremonial Staff") + "[/color], la posesión más querida de la esposa de este noble. Necesita que des con ella o tendrá que oír reproches el resto de su vida."],
 ]) comprueba(caso[0], ::Rosetta.translate(caso[0]), caso[1]);
 {
-    // La negociación por objetos suma la entrada y el apéndice (contract_template_items.nut).
+    // The negotiation for items concatenates the intro and the appendix
+    // (contract_template_items.nut).
     local src = "", f = file(fuente + "!!config/contract_template__flavors_items.nut", "r"), b = f.readblob(f.len());
     foreach (ch in b) src += ch.tochar();
     ::Legends.ContractTemplate <- {};
@@ -398,7 +411,7 @@ foreach (caso in [
     comprueba("negociación por objetos en castellano", r.find("este montón de %reward_item_count% objetos") != null && r.find("Yes. Good") == null, true);
 }
 {
-    // Los consejos del campamento: uno por párrafo, cabecera y términos en color.
+    // The camp tips: one per paragraph, header and terms in color.
     local q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/encounters/encounter"](q);
@@ -419,7 +432,7 @@ foreach (caso in [
 }
 
 {
-    // El tooltip táctico de Jimmy's Tooltips: cabeceras y lista de ventajas.
+    // The tactical tooltip of Jimmy's Tooltips: headers and list of perks.
     local f = @(_t) "[u][size=14]" + _t + "[/size][/u]";
     local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 150, type = "text", text = f("Status perks")},
@@ -428,7 +441,7 @@ foreach (caso in [
         {id = 400, type = "text", text = f("Equipped Items:")},
         {id = 701, type = "text", text = "Throwing Spear Ammo: infinite"},
         {id = 700, type = "hint", text = f("Chance to loot equipment:")},
-        // Lo nuevo de Legends 20.
+        // What is new in Legends 20.
         {id = 100, type = "text", text = f("Status effects")},
         {id = 250, type = "text", text = f("Immunities")},
         {id = 199, type = "text", icon = "ui/icons/immunity.png", text = "[color=%negative%]S[/color]tun, [color=%negative%]K[/color]nockback"},
@@ -445,7 +458,7 @@ foreach (caso in [
     comprueba("JT: lista de inmunidades", filas[8].text, "[color=%negative%]A[/color]turdir, [color=%negative%]E[/color]mpujones");
     comprueba("JT: objetos en el suelo", filas[9].text, f("Objetos en el suelo"));
     comprueba("JT: objeto en el suelo", filas[10].text, f("Objeto en el suelo"));
-    // Los ajustes sin nombre de la página «Tooltips / UI».
+    // The unnamed settings of the "Tooltips / UI" page.
     comprueba("JT: ajuste DefaultTooltip con nombre", ajustesJimmy.DefaultTooltip.Name, "Ficha por defecto");
     comprueba("JT: ajuste ItemDurability con nombre", ajustesJimmy.ItemDurability.Name, "Durabilidad de objetos");
 }
@@ -453,8 +466,8 @@ foreach (caso in [
 comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries"), "2 Soldados auxiliares ancestrales");
 
 {
-    // Las tiendas del campamento: traducidas, con cifras y términos en color,
-    // y apuntadas como ya hechas.
+    // The camp tents: translated, with figures and terms in color, and recorded
+    // as already done.
     local q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/entity/world/camp/camp_building"](q);
@@ -473,7 +486,7 @@ comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries")
 }
 
 {
-    // Requisitos del séquito de Legends (getRequirementsForUI).
+    // Requirements of the Legends retinue (getRequirementsForUI).
     local o = {m = {ID = "follower.x"}, getRequirementsForUI = @() [{Text = "Discovered a legendary location", IsSatisfied = false}]};
     enganches["retinue/follower"](o);
     local r = o.getRequirementsForUI()[0].Text;
@@ -481,7 +494,7 @@ comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries")
 }
 
 {
-    // Título de encuentro (getUITitle) y oponente del obituario.
+    // Encounter title (getUITitle) and the opponent in the obituary.
     local q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/encounters/encounter"](q);
@@ -500,8 +513,8 @@ comprueba("tropa con cifra exacta", ::Rosetta.translate("2 Ancient Auxiliaries")
 comprueba("objeto con runas", ::Rosetta.translate("Arming Sword[color=#bf2aac] (Runed)[/color]").find("(Runed)") == null, true);
 
 {
-    // Si una versión de Legends quita o renombra una función, su enganche no
-    // hace nada: la clase carga sin error.
+    // If a version of Legends removes or renames a function, its hook does
+    // nothing: the class loads without error.
     local vacio = {m = {ID = "x"}};
     local ok = true;
     foreach (ruta in ["ui/screens/loading/loading_screen", "states/world/asset_manager", "entity/tactical/player"])
@@ -512,18 +525,18 @@ comprueba("objeto con runas", ::Rosetta.translate("Arming Sword[color=#bf2aac] (
 comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("Line of fire blocked\n([color=%negative%]-25%[/color] Total hit chance)").find("Line of fire") == null, true);
 
 {
-    // Nombres de ventaja con el color legible y lugares legendarios línea a línea.
+    // Perk names with the readable color, and legendary locations line by line.
     comprueba("color de ventaja legible", ::Legends.tooltip("Si tienes [color=%perk%]Implacable[/color]").find("#00594a") != null, true);
     local t = ::Rosetta.translate("[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.");
     comprueba("lugares legendarios en castellano", t.find("missing") == null && t.find("Oracle") == null && t.find("concerned") == null, true);
 }
 
-// Funciones que Legends rehace en la instancia (mods_hookNewObject y Once):
-// el enganche se registra después del suyo y traduce lo que devuelven.
+// Functions that Legends redoes in the instance (mods_hookNewObject and Once):
+// the hook is registered after theirs and translates what they return.
 {
-    // El árbol de ventajas es compartido: el enganche tiene que devolver copias.
+    // The perk tree is shared: the hook has to return copies.
     local arbol = [[{ID = "perk.a", Name = "Pathfinder"}, {ID = "perk.b", Name = "Relentless"}]];
-    // Legends 20: el árbol de profesiones y las velocidades del campamento.
+    // Legends 20: the profession tree and the camp work speeds.
     local alcohol = "\nAny camp worth its salt has an alcohol still fashioned out of whatever could be pulled together.\n\n[color=%passive%][u]Passive:[/u][/color]\n• Craft alcohol while camping.\n\n• Increases the crafting speed of alcohol.\n";
     local profesiones = [[{ID = "profession.legend_alcohol_preparation", Name = "Alcohol Preparation", Tooltip = alcohol}]];
     local o = {addStatsToUIData = function (_e, _t) { _t.moraleLabel <- "Steady"; },
@@ -568,7 +581,7 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         onQuerySkillTooltipData = @(_e, _s) _s == "objeto" ? cambio.map(@(f) clone f) : [{id = 1, type = "title", text = "Insufficient Renown"}]};
     enganches["ui/screens/tooltip/tooltip_events"](te);
     comprueba("tooltip propio de Legends (obituario)", te.onQueryUIElementTooltipData(0, "x", "y")[0].text, "Renombre insuficiente");
-    // El pergamino: la frase montada con format y el nombre del personaje.
+    // The scroll: the sentence built with format and the name of the character.
     {
         local q = {};
         q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
@@ -579,7 +592,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         comprueba("pergamino: el efecto, con su nombre", efecto, "Hans obtiene el efecto [color=#8f1e1e]" + ::Rosetta._("Dodge") + "[/color], que dura al menos 3 batallas.");
         comprueba("pergamino: nada", q.applyScrollEffect(@(_r, _a) "Nothing happens.")(0, null) != "Nothing happens.", true);
     }
-    // Las habilidades del caído (20.0.10): Legends quita los «%» de la descripción.
+    // The skills of the fallen (20.0.10): Legends removes the "%" from the
+    // description.
     {
         local habilidades = {
             ["scripts/skills/injury_permanent/brain_damage_injury"] = "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.",
@@ -602,8 +616,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     comprueba("tooltip propio de Legends (séquito)", te.onQueryFollowerTooltipData(3)[0].text, "Renombre insuficiente");
     comprueba("tooltip de profesión (Legends 20)", te.onQueryUIProfessionTooltipData(1, "profession.x")[0].text, "Preparación de alcohol");
 
-    // Las 89 descripciones, con la línea del árbol que les suma el fichero real
-    // de afterHooks: en la ficha (professionTree) y en la consulta del tooltip.
+    // The 89 descriptions, with the tree line that the real afterHooks file adds
+    // to them: in the character data (professionTree) and in the tooltip query.
     local P = ::Legends.Professions, defs = [];
     foreach (k, d in ::Const.Strings.ProfessionDescription)
         defs.push({Const = k, ID = "profession." + k, Name = "Dodge", Tooltip = d, Script = ""});
@@ -614,7 +628,7 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     ::Legends.DefsHelpers <- {tokenizeConst = @(_k) [{Default = "Default", Organized = "Organized", Trainer = "Trainer", Sweet = "Sweet"}[
         Str.startswith(_k, "Sweet") ? "Sweet" : _k.slice(0, _k.find("Profession"))]]};
     local crudas = clone ::Const.Strings.ProfessionDescription;
-    foreach (vuelta in [1, 2]) {   // Legends rehace la línea en cada paso por el menú
+    foreach (vuelta in [1, 2]) {   // Legends redoes the line each time it goes through the menu
         dofile(fuente + "afterHooks/profession_tooltips.nut", true);
         foreach (d in defs) d.Tooltip = ::Const.Strings.ProfessionDescription[d.Const];
         profesiones = [defs];
@@ -632,7 +646,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         comprueba("tres árboles", tres.find("Básico") != null && tres.find("Entrenador") != null && tres.find("Zalamero") != null
             && tres.find(" o ") != null && tres.find(", ") != null, true);
     }
-    // En la hoja del personaje la ficha llega por ::Legends.tooltip, en inglés.
+    // On the character sheet the profession card arrives through
+    // ::Legends.tooltip, in English.
     {
         local fila = o.convertEntityToUIData(null, null).professionTree[0], bien = 0;
         foreach (i, d in defs) if (::Legends.tooltip(d.Tooltip, []) == original(fila[i].Tooltip, [])) bien++;
@@ -651,9 +666,10 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     try { consulta.general_queryUIProfessionTooltipData(1, "falla"); } catch (e) { visto = e; }
     comprueba("consulta de profesión: el fallo de Legends sale igual", visto, "fallo de Legends");
     comprueba("consulta de profesión: y el original tampoco cambia", defs[0].Tooltip, crudo);
-    // Al contratar, una profesión de rama que el personaje no tiene en su árbol
-    // sale de Branches.getProfession (la función real de Legends), que clona el
-    // compartido en cada llamada: la consulta no recibe el objeto del pack.
+    // When hiring, a branch profession that the character does not have in their
+    // tree comes from Branches.getProfession (the real Legends function), which
+    // clones the shared one on each call: the query does not receive the pack's
+    // object.
     {
         local B = P.Branches, nombres = B.getNames;
         dofile(fuente + "helper/skills/profession_branches.nut", true);
@@ -681,15 +697,16 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         comprueba("profesión de rama: el fallo de Legends sale igual", visto, "fallo de Legends");
         comprueba("profesión de rama: y también recupera su función", B.getProfession == real && pide(id).Tooltip == crudo, true);
     }
-    // El obituario con el código real de Legends: obituary_tooltips.nut saca la
-    // descripción y tooltip_events.nut la pasa entera por ::Legends.tooltip
-    // (patchTooltip), que resuelve los colores antes de que el pack la vea.
+    // The obituary with the real Legends code: obituary_tooltips.nut gets the
+    // description and tooltip_events.nut passes it whole through
+    // ::Legends.tooltip (patchTooltip), which resolves the colors before the pack
+    // sees it.
     {
         local ganchos = [], hook = ::mods_hookNewObject, nuevo = "new" in getroottable() ? ::new : null, tipos = {};
         ::mods_hookNewObject = @(_c, _f) ganchos.push(_f);
         foreach (f in ["obituary_tooltips", "tooltip_events"]) dofile(fuente + "hooks/ui/screens/tooltip/" + f + ".nut", true);
         ::mods_hookNewObject = hook;
-        // ::String.replace es del motor y cambia todas las apariciones.
+        // ::String.replace belongs to the engine and changes all the occurrences.
         local habiaTipos = "SkillType" in ::Const, cadenas = ::String;
         if (!habiaTipos) ::Const.SkillType <- {Background = 1, PermanentInjury = 2, TemporaryInjury = 4, Trait = 8, Perk = 16, Profession = 32};
         ::String <- {replace = @(_t, _a, _b) ::std.Str.replace(_t, _a, _b)};
@@ -704,7 +721,7 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         foreach (d in defs) { P.LookupMap[d.ID] <- d; anade(d.ID, TIPO.Profession, ""); }
         anade("cerebro", TIPO.PermanentInjury, "A hard hit to the head shook some things up and didn\'t exactly benefit this character\'s cognitive skills. On the bright side, %they% may now be just too stupid to realize when it\'s time to run.");
         anade("invicto", TIPO.Trait, "With a single fist raised, %fullname% stops the crowd cheering. With both raised, they shout %their% name from the stands. Gladiators rather wrestle a Lindwurm than fight %them% in the arena.");
-        // Las consultas del juego base: las que Legends pisa tienen que existir.
+        // The queries of the base game: the ones Legends overrides have to exist.
         local ob = {}.setdelegate({_get = function (_k) { if (_k.find("ooltip") == null) throw null; return @(...) null; }});
         foreach (f in ["onQueryTile", "onQueryEntity", "onQueryRosterEntity", "onQuerySkill", "onQueryStatusEffect", "onQuerySettlementStatusEffect",
                        "onQueryUIItem", "onQueryUIPerk", "onQueryUIElement", "onQueryFollower", "general_queryUIElement", "general_queryUIPerk",
@@ -713,7 +730,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         foreach (f in ganchos) f.call(ob, ob);
         enganches["ui/screens/tooltip/tooltip_events"](ob);
         local da = @(_id) ob.onQueryUIElementTooltipData(null, "scripts/skills/" + _id, null)[1].text, bien = 0;
-        // Con línea de árbol y sin ella; lo esperado es lo que enseña la ficha viva.
+        // With a tree line and without it; what is expected is what the card of a
+        // living character shows.
         foreach (linea in [true, false]) {
             foreach (d in defs) d.Tooltip = linea ? ::Const.Strings.ProfessionDescription[d.Const] : crudas[d.Const];
             local fila = o.convertEntityToUIData(null, null).professionTree[0];
@@ -735,8 +753,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     comprueba("requisitos de una profesión", tr("Locked until " + P.Branches.getNames([2, 0, 1], " or ") + " is learned"),
               "Bloqueado hasta aprender Caza, Preparación de comidas o Preparación de alcohol");
 
-    // Factores de acierto que modGetHitFactors (hooks/skills/skill.nut) compone
-    // con el efecto de la noche o del pantano (night_effect, swamp_effect).
+    // Hit factors that modGetHitFactors (hooks/skills/skill.nut) composes with
+    // the effect of the night or the swamp (night_effect, swamp_effect).
     local resta = @(_n, _que) "[color=%negative%]-" + _n + "%[/color] " + _que;
     foreach (que in ["Fast Adaptation", "Underdog"]) comprueba("acierto: " + que, tr("30% " + que), "30% " + ::Rosetta._(que));
     comprueba("acierto: de noche", tr("Nighttime\n(" + resta(30, "Ranged Skill") + ")"), "De noche\n(" + tr(resta(30, "Ranged Skill")) + ")");
@@ -747,15 +765,15 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
                   "Objetivo en mal terreno (" + tr(resta(25, que)) + ")");
     }
 
-    // Las ventajas de un libro son un nombre suelto en color.
+    // The perks of a book are a standalone name in color.
     comprueba("libro: ventaja en color", ::Legends.tooltip("[color=%perk%]Dodge[/color]"), "[color=" + PERK + "]Esquivar[/color]");
     comprueba("nombre en color sin par", ::Legends.tooltip("[color=%perk%]Xyzzy[/color]"), "[color=" + PERK + "]Xyzzy[/color]");
     comprueba("dos nombres en color", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
               "[color=" + PERK + "]Esquivar[/color] [color=" + PERK + "]Esquivar[/color]");
 
-    // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
-    // el juego es la del preload (deja tal cual los textos de Hechos), no con
-    // ::Rosetta._, que es la original de Rosetta.
+    // The wrapper of ::Legends.tooltip translates with ::Rosetta.translate, which
+    // in the game is the preload's one (it leaves the texts in Hechos as they
+    // are), not with ::Rosetta._, which is Rosetta's original.
     local translate = ::Rosetta.translate, llamadas = [];
     ::Rosetta.translate = function (_s, _id = null, _r = null) { llamadas.push(_s); return translate.call(::Rosetta, _s, _id, _r); };
     local fuera = ::Legends.tooltip("Steady");
@@ -766,8 +784,9 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         "Cambiar a Wooden Shield | Cambia rápidamente a otro objeto de tu bolsa | Cambiar cuesta [b][color=%positive%] 4[/color][/b] PA");
     comprueba("tooltip de habilidad, sin tocar", te.onQuerySkillTooltipData(1, "skill")[0].text, "Insufficient Renown");
 
-    // El pago: lo que devuelve el envoltorio de Legends cuando el del base ya
-    // ha puesto "Pago" (bloque inglés aparte y coronas de relleno).
+    // The payment: what the Legends wrapper returns when the base game one has
+    // already put "Pago" ("Payment") (a separate English block and filler
+    // crowns).
     foreach (bolsa in [0, 500]) {
         local c = {m = {ID = "x", Payment = {Pool = bolsa}}};
         c.getUIBulletpoints <- @(_o = true, _p = true) [
@@ -823,7 +842,7 @@ foreach (caso in [
         "<u>Recolectable</u>",
     ]) comprueba("campamento de caza, línea " + i, info[i], esperado);
 
-    // Legends 20: las mismas líneas salen del edificio de recolección.
+    // Legends 20: the same lines come from the gathering building.
     local g = {};
     g.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/entity/world/camp/buildings/gatherer_building"](g);
@@ -860,9 +879,10 @@ foreach (caso in [
 
 print("=== barbero y taxidermista, con los módulos reales de Legends ===\n");
 {
-    // Cada enganche tiene que traducir la función de su módulo. Se registraban en
-    // un foreach y la variable se comparte entre vueltas, así que todos acababan
-    // con la función del último: el taxidermista salía en inglés.
+    // Each hook has to translate the function of its own module. They were
+    // registered in a foreach and the variable is shared between iterations, so
+    // they all ended up with the function of the last one: the taxidermist came
+    // out in English.
     local antes = {World = ::World, hook = ::mods_hookExactClass, MSU = ::MSU, defs = ::Legends.Professions.ProfessionDefObjects};
     ::World <- {
         State = {getCurrentTown = @() {getBuilding = @(_id) {m = {TaxidermistSpecialization = 0}}}},
@@ -874,7 +894,8 @@ print("=== barbero y taxidermista, con los módulos reales de Legends ===\n");
     ::mods_hookExactClass <- function ( _src, _f ) { real = _f; };
     local MODULOS = "ui/screens/world/modules/world_town_screen/";
     local abre = function ( _modulo, _funcion ) {
-        // onUpdateAppearance y onCraft son del juego, y Legends las sustituye.
+        // onUpdateAppearance and onCraft belong to the game, and Legends replaces
+        // them.
         local o = {m = {}, onUpdateAppearance = null, onCraft = null};
         o[_funcion] <- @() {Title = "", SubTitle = "", Blueprints = []};
         dofile(fuente + "hooks/" + MODULOS + _modulo + ".nut", true);
@@ -934,7 +955,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
     comprueba("epílogo: final de hermano marcado", o.addBrotherEnding([], [], true), M + "\n\nHackett se retiró." + M);
     comprueba("epílogo: sin final, sin marca", o.addBrotherEnding([], [], false), "");
 
-    // Encuentros: filas de resultado, sin tocar la lista de la pantalla.
+    // Encounters: result rows, without touching the screen's list.
     q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/encounters/encounter"](q);
@@ -944,15 +965,16 @@ print("=== pantallas que Legends rehace o añade ===\n");
     comprueba("encuentro: lista de la pantalla intacta", filas[0].text, "Barbering unlocked in camp");
 }
 {
-    // Jimmy's Tooltips: efectos de cada herida en children.
+    // Jimmy's Tooltips: effects of each injury in children.
     local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 200, type = "text", text = "Pierced Hand", children = [{id = 1, type = "text", text = "[color=%negative%]-10[/color] Melee Skill"}]}], null, null);
-    filas = ::Rosetta.translateTooltip(filas);  // la envoltura de piezas.nut entra en children
+    filas = ::Rosetta.translateTooltip(filas);  // the piezas.nut wrapper goes into children
     comprueba("JT: efecto de herida", filas[0].children[0].text, ::Rosetta.translate("[color=%negative%]-10[/color] Melee Skill"));
     comprueba("JT: efecto de herida traducido", filas[0].children[0].text.find("Melee Skill") == null, true);
 }
 {
-    // La ventaja Adaptativo sin activar: lista de grupos de cualquier tamaño.
+    // The Adaptativo ("Adaptive") perk when not activated: list of groups of any
+    // size.
     local q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/skills/perks/perk_legend_adaptive"](q);
@@ -967,8 +989,8 @@ print("=== pantallas que Legends rehace o añade ===\n");
     comprueba("Adaptativo, un grupo: lo deja al corpus", q.getUnactivatedPerkTooltipHints(@(_a = null) [{type = "hint", text = uno}])()[0].text, uno);
 }
 {
-    // Avisos de compatibilidad de compat.nut, con el <br> que el patrón no puede
-    // llevar literal y las versiones que se suman detrás.
+    // Compatibility notices of compat.nut, with the <br> that the pattern cannot
+    // carry as a literal and the versions that are appended after it.
     local t = @(_s) ::Rosetta.translate(_s);
     comprueba("compat: sin id", t("Mod Foo<br>is NOT compatible and will crash your game."),
               "Mod Foo<br>NO es compatible y hará que el juego falle.");
@@ -979,8 +1001,8 @@ print("=== pantallas que Legends rehace o añade ===\n");
 }
 
 {
-    // Textos que Legends monta por trozos y llegan enteros a Rosetta
-    // (prueba del 21/12: salían en inglés con los trozos traducidos).
+    // Texts that Legends builds from fragments and that reach Rosetta whole (test
+    // of 21 Dec: they came out in English with the fragments translated).
     local t = @(_s) ::Rosetta.translate(_s), ICONO = "[leg_img](x)[/leg_img]";
     foreach (caso in [
         ["Haggling [color=%positive%]+3%[/color]", "Regateo [color=%positive%]+3%[/color]"],
@@ -988,8 +1010,8 @@ print("=== pantallas que Legends rehace o añade ===\n");
         ["Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance",
          "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"],
         ["Injuries Treated ... 3 of 5\n33.5% of Brazo roto healed", "Heridas tratadas ... 3 de 5\nTratamiento de Brazo roto: 33.5%"],
-        // El parte del campamento: el hospital une las suyas con </br>, y los
-        // porcentajes llevan decimales (partida del 30/12).
+        // The camp report: the hospital joins its lines with </br>, and the
+        // percentages have decimals (campaign of 30 Dec).
         ["Injuries Treated ... 2 of 2</br>Health points ... 100%", "Heridas tratadas ... 2 de 2</br>Puntos de vida ... 100%"],
         ["Injuries Treated ... 0 of 2\n43.62% of Costillas expuestas healed</br>Health points ... 87%",
          "Heridas tratadas ... 0 de 2\nTratamiento de Costillas expuestas: 43.62%</br>Puntos de vida ... 87%"],
@@ -1003,7 +1025,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
         ["Reputation: Notorious (30)", "Reputación: Infame (30)"],
         ["Reputation: Cruel (15)", "Reputación: Cruel (15)"],
         ["Reputation: Neutral (50)", "Reputación: Neutral (50)"],
-        // «the Wolf» es también el apellido de los lobos amaestrados.
+        // "the Wolf" is also the surname of the tamed wolves.
         ["Sir Albrecht's Helmet of the Wolf", "Yelmo de Lobo de Sir Albrecht"],
         ["Spike the Wolf", "Spike el Lobo"],
         ["Ballesta Ammo: 3 / 10 " + ICONO, "Ballesta Munición: 3 / 10 " + ICONO],
@@ -1018,7 +1040,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
         + "\n\nTool efficiency when repairing damaged items may be increased by recruiting specialized backgrounds. Tool efficiency is capped at [color=%negative%]50%[/color].";
     comprueba("suma: suministros", t(s).find("Herramientas y suministros") == 0 && t(s).find("150") != null && t(s).find("Tool efficiency") == null, true);
 
-    // «Desert»: sufijo en las armas, terreno en la ficha y en la plantilla.
+    // "Desert": a suffix on weapons, terrain on the card and in the roster.
     comprueba("Desert en un arma", t("Desert"), "del desierto");
     local q = {};
     q.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
@@ -1029,7 +1051,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
     enganches["scripts/skills/backgrounds/character_background"](q);
     comprueba("Desert en el trasfondo", q.getBackgroundDescriptionTooltip(@(_d) [{icon = "ui/icons/tracking_disabled.png", text = "Desert [color=#1]+1%[/color]"}])("")[0].text,
               "Desierto [color=#1]+1%[/color]");
-    // La batería del 28/12 encontró los oficios de la situación en inglés.
+    // The battery of 28 Dec found the professions of the situation in English.
     comprueba("reclutas de una situación", ::Rosetta.translate("More likely recruits: Witchhunter, Beast Slayer"),
               "Reclutas más probables: " + t("Witchhunter") + ", " + t("Beast Slayer"));
     comprueba("un solo recluta", ::Rosetta.translate("More likely recruits: Witchhunter"), "Reclutas más probables: " + t("Witchhunter"));
@@ -1042,8 +1064,8 @@ print("=== pantallas que Legends rehace o añade ===\n");
 }
 
 print("=== piezas con nombre: el rango posible detrás de cada línea ===\n");
-// Con el código real de Legends (helper/inventory/items_named.nut) y las líneas
-// de arma, escudo, guante, armadura y casco a las que se lo pega.
+// With the real Legends code (helper/inventory/items_named.nut) and the lines of
+// weapon, shield, glove, armor and helmet that it appends it to.
 if (!("Items" in ::Legends)) ::Legends.Items <- {};
 dofile(fuente + "helper/inventory/items_named.nut", true);
 ::Legends.Mod.ModSettings.getSetting = @(_id) {getValue = @() true, Name = _id};

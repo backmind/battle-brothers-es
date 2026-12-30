@@ -1,14 +1,16 @@
-// Comprueba, contra el runtime real de Rosetta, que los nombres compuestos en
-// ejecucion no se traducen con pares de las piezas.
+// Checks, against the real Rosetta runtime, that names composed at run time
+// are not translated with the pairs of their pieces.
 //
-// Motivo: scripts/items/weapons/named/named_weapon.nut construye el nombre de
-// los objetos legendarios concatenando dos listas de config/item_names.nut,
-// PrefixList[i] + " " + NameList[j]. La cadena resultante ("Glorious Sword")
-// no existe como literal en ningun fichero del juego, asi que traducir
-// "Glorious" y "Sword" por separado no sirve de nada. Este fichero lo
-// demuestra en vez de razonarlo.
+// Reason: scripts/items/weapons/named/named_weapon.nut builds the name of the
+// legendary items by concatenating two lists from config/item_names.nut,
+// PrefixList[i] + " " + NameList[j]. The resulting string ("Glorious Sword")
+// does not exist as a literal in any game file, so with Rosetta alone
+// translating "Glorious" and "Sword" separately is useless. This file proves
+// it instead of arguing it. In the pack, piezas.nut builds those names from
+// the pairs of the pieces, and sq_probe_nombres_de_pila.nut checks it; this
+// probe does not load it.
 //
-// Uso (ver es_pack/tools/sq_bootstrap.nut para las variables):
+// Usage (see es_pack/tools/sq_bootstrap.nut for the variables):
 //   STDLIB_DIR=... ROSETTA_DIR=... sq.exe es_pack/tools/sq_probe.nut
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -28,7 +30,7 @@ function comprueba( _titulo, _entrada, _esperado ) {
 }
 ::probe_fallos <- 0;
 
-// Las piezas, tal como estan en el corpus.
+// The pieces, with example translations (not always the ones in the corpus).
 def.add(meta, [
     {en = "Glorious", es = "glorioso"}
     {en = "Sword", es = "Espada recta"}
@@ -45,9 +47,9 @@ comprueba("prefijo + nombre", "Glorious Sword", "Glorious Sword");
 comprueba("caballero + nombre", "Sir Donatus's Sword", "Sir Donatus's Sword");
 
 print("=== una regla de patron con captura traducida si compone ===\n");
-// Funciona mecanicamente, pero el adjetivo no concuerda con el sustantivo:
-// espada es femenino y sale "glorioso". Por eso hace falta declarar variantes
-// o resolverlo con una regla `use`.
+// It works mechanically, but the adjective does not agree with the noun:
+// "espada" is feminine and "glorioso" comes out. That is why variants have to
+// be declared, or it has to be solved with a `use` rule.
 def.add(meta, [
     {mode = "pattern", en = "<prefix:word> Sword", es = "Espada recta <prefix:t>"}
 ]);

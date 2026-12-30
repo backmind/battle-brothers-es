@@ -1,27 +1,26 @@
-"""Rellena las cifras del README de portada desde el corpus real.
+"""Fills in the figures of the front page README from the real corpus.
 
-Mantiene dos bloques de README.md, cada uno entre sus marcadores:
+It maintains three blocks of README.md, each one between its markers:
 
-- INSIGNIAS: la fila de badges del pack y del juego base. Las que dependen del
-  repo (build del juego verificada, cobertura) salen de las constantes de
-  build_dist.py; las dinámicas (última versión del juego, versión del pack,
-  descargas) las resuelve shields.io al mostrarse.
-- OBJETIVOS: la tabla "Qué se traduce", una fila por juego o mod traducido, con
-  la última versión publicada de cada uno. Los mods salen de su fuente.toml:
-  el que lleva `nombre` tiene fila.
-- METRICAS: el cuadro de cifras del corpus, contado con el mismo clasificador
-  que usa el build.
+- INSIGNIAS: the row of badges of the pack and of the base game. The ones that depend on
+  the repo (verified game build, coverage) come from the constants of build_dist.py; the
+  dynamic ones (latest game version, pack version, downloads) are resolved by shields.io
+  when shown.
+- OBJETIVOS: the "Qué se traduce" (What is translated) table, one row per translated game
+  or mod, with the latest published version of each one. The mods come from their
+  fuente.toml: the one that has `nombre` gets a row.
+- METRICAS: the table of corpus figures, counted with the same classifier the build uses.
 
-Así el README nunca miente por desactualización: las cifras salen del corpus
-del commit, sin mano humana.
+That way the README is never wrong for being out of date: the figures come from
+the corpus of the commit, and nobody types them by hand.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/update_readme_metrics.py
     PYTHONUTF8=1 uv run python es_pack/tools/update_readme_metrics.py --check
 
-Sin argumentos reescribe el bloque si ha cambiado. Con --check no escribe:
-devuelve 1 si el bloque está desactualizado, que es lo que ejecuta la CI
-para impedir que un cambio de corpus llegue sin su cuadro al día.
+With no arguments it rewrites the block if it has changed. With --check it does
+not write: it returns 1 if the block is out of date, which is what the CI runs to
+prevent a corpus change from arriving without its table up to date.
 """
 import re
 import sys
@@ -48,9 +47,9 @@ GOG_BUILDS = ("https://content-system.gog.com/products/1590012242/os/windows/"
 
 
 def objetivos():
-    """Lo que traduce el pack: el juego base y los mods con `nombre` en su
-    fuente.toml, del que tiene más frases al que menos. Las de los mods que
-    solo existen para otro (las dependencias de Reforged) se suman a las suyas."""
+    """What the pack translates: the base game and the mods with `nombre` in their
+    fuente.toml, from most to fewest strings. Those of the mods that only exist
+    for another one (the Reforged dependencies) are added to its own."""
     ret = [{
         "nombre": "Battle Brothers y sus expansiones",
         "verificada": build_dist.GAME_VERSION,
@@ -67,7 +66,8 @@ def objetivos():
         if "nombre" not in f:
             continue
         suyos = [m] + [x for x in build_dist.CON.get(m, []) if "nombre" not in fuentes[x]]
-        # Los que solo están en Nexus no dan insignia de versión: va un enlace fijo.
+        # The ones that are only on Nexus give no version badge: a fixed link goes
+        # there.
         rel = f.get("releases")
         mods.append({
             "nombre": "[%s](%s)" % (f["nombre"], f["pagina"]),
@@ -86,7 +86,7 @@ def pares(corpus):
 
 
 def n(v):
-    """Número con separador de miles en estilo español."""
+    """Number with the thousands separator in Spanish style."""
     return format(v, ",d").replace(",", ".")
 
 
@@ -100,7 +100,7 @@ def medidas():
     corpus = build_dist.CORPUS.read_text(encoding="utf-8")
     internos = len(re.findall(r"^\s*// en = ", corpus, re.M))
     ids = build_dist.IDS.read_text(encoding="utf-8").count('{id = "scripts/')
-    # ui/mods/ son scripts propios, no módulos del juego traducidos.
+    # ui/mods/ holds scripts of our own, not translated game modules.
     ui = REPO / "es_pack" / "src" / "ui"
     js = sum(1 for p in ui.rglob("*.js") if p.relative_to(ui).parts[0] != "mods")
     return [
@@ -125,14 +125,15 @@ def bloque():
 
 
 def estatica(etiqueta, valor, color):
-    """URL de un badge estático de shields.io, con su escapado propio."""
+    """URL of a static shields.io badge, with its own escaping."""
     def esc(s):
         return quote(s.replace("-", "--").replace("_", "__"), safe="")
     return "https://img.shields.io/badge/%s-%s-%s" % (esc(etiqueta), esc(valor), color)
 
 
 def insignias():
-    """Lo que el jugador quiere saber de un vistazo, del pack y del juego base."""
+    """What the player wants to know at a glance, about the pack and the base
+    game."""
     return [
         ("Versión del pack",
          "https://img.shields.io/github/v/release/%s?label=%s&color=8b0000"
@@ -150,7 +151,8 @@ def insignias():
 
 
 def bloque_objetivos():
-    # La del juego lleva su rótulo en la fila de badges; en la tabla sobra.
+    # The game's badge carries its label in the badge row; in the table it is not
+    # needed.
     rotulo = quote("última del juego", safe="")
     filas = "\n".join("| %s | %s | [![%s](%s)](%s) | %s | %s |"
                       % (o["nombre"], o["verificada"], o["ultima"][0], o["ultima"][1].replace(rotulo, ""),

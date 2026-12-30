@@ -1,22 +1,22 @@
-"""Cola de trabajo de las ramas de diálogo que faltan en el español.
+"""Work queue of the dialog branches missing in the Spanish.
 
-Los textos de evento se escriben con bloques de variantes, `{a|b|c}`, y el juego
-elige una rama al azar. Hay textos donde el español tiene menos ramas que el
-inglés, así que la versión española ofrece menos variedad. No rompe nada: sólo
-se ve menos.
+Event texts are written with blocks of variants, `{a|b|c}`, and the game picks a
+branch at random. There are texts where the Spanish has fewer branches than the
+English, so the Spanish version offers less variety. It breaks nothing: you just
+see less.
 
-LA COLA SE DERIVA DEL CORPUS, no de una lista guardada. Un texto deja de
-aparecer en cuanto tiene tantas ramas como el inglés, así que el progreso es
-implícito y no hay ningún fichero de estado que se pueda desincronizar. Para
-reanudar un trabajo interrumpido basta con volver a ejecutar esto.
+THE QUEUE IS DERIVED FROM THE CORPUS, not from a saved list. A text stops
+appearing as soon as it has as many branches as the English, so progress is
+implicit and there is no state file that can get out of sync. To resume
+interrupted work, just run this again.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/ramas_perdidas.py
-        lista los textos pendientes, en orden estable
+        lists the pending texts, in a stable order
 
     PYTHONUTF8=1 uv run python es_pack/tools/ramas_perdidas.py N
-        vuelca el texto N entero, inglés y español, con las ramas separadas
-        y numeradas, que es como se ve cuál falta
+        dumps text N in full, English and Spanish, with the branches separated
+        and numbered, which is how you see which one is missing
 """
 import re
 import sys
@@ -27,16 +27,17 @@ sys.path.insert(0, str(REPO / "es_pack" / "tools"))
 from checks import ABRE_RE  # noqa: E402
 
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 ANTIGUO = ARBOLES / "original"
 PAR_RE = re.compile(r'\ben\s*=\s*"((?:[^"\\]|\\.)*)"\s*\n\s*es\s*=\s*"((?:[^"\\]|\\.)*)"')
 
 
 def pendientes():
-    """Textos donde el español tiene menos ramas que el inglés, en orden estable.
+    """Texts where the Spanish has fewer branches than the English, in a stable
+    order.
 
-    El orden es el del corpus, que sólo cambia si se regenera, así que dos
-    ejecuciones seguidas dan la misma numeración.
+    The order is that of the corpus, which only changes if it is regenerated, so
+    two runs in a row give the same numbering.
     """
     vistos, salida = set(), []
     for m in PAR_RE.finditer(CORPUS.read_text(encoding="utf-8")):
@@ -53,7 +54,7 @@ def pendientes():
 
 
 def ramas(texto):
-    """Parte por el separador de nivel superior, conservando el resto intacto."""
+    """Splits at every bar, whatever its brace level, keeping the rest intact."""
     return texto.split("|")
 
 

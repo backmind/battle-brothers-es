@@ -1,16 +1,16 @@
-"""Detector determinista de desplazamiento en tablas de nombres.
+"""Deterministic shift detector for name tables.
 
-Los embeddings solo cazan el desplazamiento cuando las dos entradas son
-semanticamente lejanas. Entre sinonimos ("Skullsmasher's Grotto" con
-"Guarida de los Rompe Cabezas") la similitud sale alta y el error pasa.
+Embeddings only catch the shift when the two entries are semantically far
+apart. Between synonyms ("Skullsmasher's Grotto" with "Guarida de los Rompe
+Cabezas") the similarity comes out high and the error gets through.
 
-Este detector no mira semantica: mira el sustantivo de tipo. Si el ingles
-dice Grotto y el espaniol dice Guarida (que es Den), el par esta cruzado,
-por muy parecido que sea el resto. Solo avisa cuando el espaniol carece del
-termino que le toca Y ademas contiene el de otro tipo distinto: asi un
-"Cueva asquerosa" traducido con libertad no genera ruido.
+This detector does not look at semantics: it looks at the type noun. If the
+English says Grotto and the Spanish says Guarida (which is Den), the pair is
+crossed, however similar the rest may be. It only warns when the Spanish lacks
+the term it should have AND also contains the one of a different type: that way
+a "Cueva asquerosa" ("filthy cave") translated freely makes no noise.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/nouns_cross.py [ruta_corpus]
 """
 import re
@@ -21,7 +21,7 @@ REPO = Path(__file__).resolve().parents[2]
 CORPUS = Path(sys.argv[1]) if len(sys.argv) > 1 else (
     REPO / "es_pack" / "corpus" / "base_es.nut")
 
-# tipo ingles -> terminos espanioles admisibles
+# English type -> acceptable Spanish terms
 TIPOS = {
     "cavern": ("caverna",),
     "cave": ("cueva", "caverna"),
@@ -111,10 +111,11 @@ for fichero, en, es, linea in pares:
     if not tipos_en:
         continue
     es_n = normaliza(es)
-    # el espaniol acierta si contiene algun termino admisible de algun tipo presente
+    # the Spanish is right if it contains some acceptable term of some type
+    # present
     if any(term in es_n for t in tipos_en for term in TIPOS[t]):
         continue
-    # y solo avisamos si en su lugar lleva el termino de otro tipo
+    # and we only warn if it has the term of another type instead
     cruzados = sorted({t for t, terms in TIPOS.items()
                        if t not in tipos_en and any(term in es_n for term in terms)})
     if cruzados:

@@ -1,71 +1,70 @@
-"""Localiza ventanas de corrimiento: tramos donde el español va desplazado.
+"""Locates shift windows: stretches where the Spanish is displaced.
 
-El problema que resuelve: los textos del juego viven en tablas, y el corpus se
-armó alineando dos árboles de ficheros. Cuando el juego añadió o quitó una
-entrada, todo lo que iba detrás se corrió una posición, y cada texto acabó
-mostrando el del vecino. Leyendo el corpus no se ve, porque cada línea por
-separado parece bien. `CONTRIBUTING.md` lo llama el defecto más frecuente del
-proyecto.
+The problem it solves: the game's texts live in tables, and the corpus was put
+together by aligning two file trees. When the game added or removed an entry,
+everything after it moved one position, and each text ended up showing its
+neighbor's. You do not see it by reading the corpus, because each line on its own
+looks fine. `CONTRIBUTING.md` calls it the most frequent defect of the project.
 
-`align_score.py` puntúa cada par por separado y saca los improbables, que es
-otra pregunta: dice "este par es raro", no "este tramo está desplazado". Esto
-prueba la hipótesis del desplazamiento de forma directa.
+`align_score.py` scores each pair separately and brings out the unlikely ones, which
+is another question: it says "this pair is odd", not "this stretch is displaced".
+This tests the shift hypothesis directly.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/shift_detect.py [margen]
     PYTHONUTF8=1 uv run python es_pack/tools/shift_detect.py 1.5 --fichero item_names
 
-## Método
+## Method
 
-Se entrena un modelo léxico de traducción (IBM Model 1) con todos los pares del
-corpus, igual que `align_score.py`. Después, para cada fichero y cada
-desplazamiento k, se compara par a par la puntuación del alineamiento actual con
-la del desplazado:
+A lexical translation model (IBM Model 1) is trained with all the pairs of the
+corpus, the same as `align_score.py`. Then, for each file and each offset k, the
+score of the current alignment is compared pair by pair with that of the displaced
+one:
 
     d[i] = puntuacion(en[i], es[i+k]) - puntuacion(en[i], es[i])
 
-Un tramo seguido con `d` claramente positivo es un corrimiento: el español de
-esas entradas encaja mejor con el inglés de otra. Los tramos de una sola entrada
-se descartan, porque una entrada suelta que puntúa mejor desplazada es ruido
-normal en tablas de sinónimos.
+A continuous stretch with a clearly positive `d` is a shift: the Spanish of those
+entries fits the English of another one better. A stretch may be a single entry (see
+`MINIMO_TRAMO`), so some of what comes out is the normal noise of tables of synonyms.
 
-## Por qué hace falta el filtro de apoyo
+## Why the support filter is needed
 
-El modelo se entrena con el propio corpus, corrimientos incluidos. Si una
-palabra inglesa sólo aparece en un par, el modelo memoriza esa pareja y el
-alineamiento actual se avala a sí mismo, esté bien o mal. Por eso sólo cuentan
-los enlaces con **apoyo en dos pares distintos o más**: así el testimonio viene
-siempre de fuera del par que se está juzgando.
+The model is trained on the corpus itself, shifts included. If an English word
+appears in only one pair, the model memorizes that match and the current alignment
+vouches for itself, whether it is right or wrong. That is why only the links with
+**support in two or more different pairs** count: that way the testimony always comes
+from outside the pair being judged.
 
-Eso es también el límite del método: una palabra que aparece una sola vez en
-todo el corpus, como los compuestos inventados de tipo `Skullsplitter`, no deja
-señal y su tramo no se puede juzgar así. Para esos casos el instrumento es
-`gt_align.py`, que compara contra el árbol de referencia.
+That is also the limit of the method: a word that appears only once in the whole
+corpus, like invented compounds of the `Skullsplitter` kind, leaves no signal and its
+stretch cannot be judged this way. For those cases the instrument is `gt_align.py`,
+which compares against the reference tree.
 
-## Dos clases de falso positivo conocidas
+## Two known classes of false positive
 
-**Numerales compuestos.** `Twenty-two` sale marcado como si le fuera mejor
-"Veinte", porque el tokenizador lo parte en "twenty" y "two", y "twenty" aparece
-traducido como "veinte" en decenas de textos. La entrada está bien; lo que falla
-es que el detector no ve que "Veintidós" ya contiene ese "veinte". En
-`strings.nut` son unas siete entradas seguidas y se reconocen de un vistazo.
+**Compound numerals.** `Twenty-two` comes out marked as if "Veinte" suited it
+better, because the tokenizer splits it into "twenty" and "two", and "twenty" appears
+translated as "veinte" in dozens of texts. The entry is fine; what fails is that the
+detector does not see that "Veintidós" already contains that "veinte". In
+`strings.nut` there are about seven entries in a row and they are recognized at a
+glance.
 
-**Valores nuevos o únicos.** Una entrada cuya traducción no se parece a nada del
-resto del corpus no tiene con qué defenderse, así que gana cualquier vecino que
-sí esté atestiguado. Pasó con los modificadores de objeto famoso recién
-convertidos a locución: "de solera" o "de recio porte" no aparecían en ningún
-otro par, y el detector los marcaba. `ABS_MIN` se lleva la mayoría, porque exige
-que el candidato desplazado esté bien atestiguado por sí mismo, pero conviene
-saberlo al leer la salida después de una tanda de ediciones.
+**New or unique values.** An entry whose translation resembles nothing in the
+rest of the corpus has nothing to defend itself with, so any neighbor that is
+attested wins. It happened with the famed item modifiers recently turned into
+phrases: "de solera" ("vintage") or "de recio porte" ("of sturdy bearing") did not
+appear in any other pair, and the detector marked them. `ABS_MIN` takes care of most
+of them, because it requires the displaced candidate to be well attested by itself,
+but keep it in mind when reading the output after a round of edits.
 
-Ninguna de las dos se filtra en silencio: preferible verlas y descartarlas a
-mano que perder un hallazgo real por un filtro demasiado listo.
+Neither of the two is filtered out silently: better to see them and discard them by
+hand than to lose a real finding to a filter that is too clever.
 
-## Coste
+## Cost
 
-Entrenar el modelo sobre el corpus entero tarda unos tres minutos. No hay caché
-a propósito: es una herramienta de auditoría que se pasa de vez en cuando, y una
-caché que se quede vieja daría resultados mentirosos.
+Training the model on the whole corpus takes about three minutes. There is no cache,
+on purpose: it is an audit tool that is run from time to time, and a cache that goes
+stale would give false results.
 """
 import re
 import sys
@@ -82,27 +81,27 @@ from build_dist import CORPUS, get_field  # noqa: E402
 DESPLAZAMIENTOS = (-2, -1, 1, 2)
 
 MARGEN = 15.0
-"""Cuánto tiene que ganar el desplazado, en log-probabilidad media por palabra.
+"""How much the displaced one has to win by, in average log-probability per word.
 
-15 no es arbitrario. El piso de una pareja de palabras sin apoyo es log(1e-9),
-unos -20.7, así que una diferencia cercana a 20 significa que el alineamiento
-actual **no tiene ni un apoyo** y el desplazado lo tiene fuerte. Ahí es donde
-están los corrimientos de verdad. Por debajo de 15 aparecen los casos en que
-ninguno de los dos está bien atestiguado, que son ruido."""
+15 is not arbitrary. The floor of a word pair with no support is log(1e-9), about
+-20.7, so a difference close to 20 means that the current alignment **does not have a
+single support** and the displaced one has strong support. That is where the real
+shifts are. Below 15 come the cases where neither of the two is well attested, which
+are noise."""
 
 ABS_MIN = -5.0
-"""Además del margen, el desplazado tiene que estar bien atestiguado por sí
-mismo. Sin esto, cualquier entrada cuyo valor sea nuevo o único en el corpus
-sale marcada: su alineamiento actual no se puede defender, y entonces gana
-cualquier vecino aunque tampoco tenga apoyo."""
+"""Besides the margin, the displaced one has to be well attested by itself. Without
+this, any entry whose value is new or unique in the corpus comes out marked: its
+current alignment cannot be defended, and then any neighbor wins even if it has no
+support either."""
 
 APOYO_MIN = 2
 MINIMO_TRAMO = 1
-"""Uno, no dos. Un corrimiento deja huella sólo en las entradas cuyas palabras
-tienen apoyo, así que aparece a saltos: en la ventana 56-59 de `item_names`
-delata a `Madness` y a `War Cleaver` y calla en las dos de en medio, porque
-"Escultor" y "Carver" no aparecen en ningún otro par. Exigir dos seguidos hacía
-que el detector no encontrara nada."""
+"""One, not two. A shift only leaves a trace in the entries whose words have support,
+so it appears in jumps: in the 56-59 window of `item_names` it gives away `Madness`
+and `War Cleaver` and stays silent on the two in between, because "Escultor" and
+"Carver" appear in no other pair. Requiring two in a row made the detector find
+nothing."""
 
 PISO = log(1e-9)
 
@@ -110,7 +109,7 @@ FICHERO_RE = re.compile(r"^    // FILE: (.*)$", re.M)
 
 
 def pares_por_fichero(ruta=None):
-    """Los pares del corpus agrupados por fichero del juego, en orden."""
+    """The pairs of the corpus grouped by game file, in order."""
     texto = Path(ruta or CORPUS).read_text(encoding="utf-8")
     trozos = FICHERO_RE.split(texto)
     grupos = []
@@ -128,7 +127,7 @@ def pares_por_fichero(ruta=None):
 
 
 def modelo(grupos):
-    """Entrena el modelo y cuenta en cuántos pares distintos se apoya cada enlace."""
+    """Trains the model and counts how many different pairs support each link."""
     datos = []
     for _, pares in grupos:
         for en, es in pares:
@@ -145,8 +144,8 @@ def modelo(grupos):
 
 
 def puntua(t, apoyo, en_pal, es_pal):
-    """Log-probabilidad media por palabra española, contando sólo los enlaces
-    con apoyo en dos pares o más. Devuelve None si no hay nada que juzgar."""
+    """Average log-probability per Spanish word, counting only the links with support
+    in two or more pairs. Returns None if there is nothing to judge."""
     if not en_pal or not es_pal:
         return None
     total, contadas = 0.0, 0
@@ -165,7 +164,7 @@ def puntua(t, apoyo, en_pal, es_pal):
 
 
 def tramos_positivos(deltas, margen):
-    """Tramos seguidos de indices con delta por encima del margen."""
+    """Continuous stretches of indexes with a delta above the margin."""
     salida, actual = [], []
     for i, d in sorted(deltas.items()):
         if d is not None and d >= margen and (not actual or i == actual[-1] + 1):
@@ -180,7 +179,7 @@ def tramos_positivos(deltas, margen):
 
 
 def revisa(grupos, t, apoyo, margen=MARGEN):
-    """Los tramos sospechosos, de mas a menos evidencia."""
+    """The suspicious stretches, from most to least evidence."""
     hallazgos = []
     for nombre, pares in grupos:
         pal = [(palabras(en, VACIAS_EN), palabras(es, VACIAS_ES))
@@ -194,7 +193,7 @@ def revisa(grupos, t, apoyo, margen=MARGEN):
                     continue
                 otro = puntua(t, apoyo, pal[i][0], pal[j][1])
                 if otro is None or otro < ABS_MIN:
-                    continue  # el desplazado tampoco esta atestiguado: no dice nada
+                    continue  # the displaced one is not attested either: it says nothing
                 deltas[i] = otro - base[i]
             for tramo in tramos_positivos(deltas, margen):
                 fuerza = sum(deltas[i] for i in tramo) / len(tramo)

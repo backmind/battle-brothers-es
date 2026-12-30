@@ -1,56 +1,56 @@
-// Sonda de cobertura: ejecuta el emparejador REAL de Rosetta sobre la lista de
-// literales que measure_coverage.py extrajo del arbol del juego, y clasifica
-// cada uno con las funciones reales del runtime, no comparando texto.
+// Coverage probe: runs Rosetta's REAL matcher over the list of literals that
+// measure_coverage.py extracted from the game tree, and classifies each one with
+// the real functions of the runtime, not by comparing text.
 //
-// Por que translate() no basta por si solo para todo: un literal ESTATICO (sin
-// concatenacion) es el string real del juego, y pasarlo a translate() es la
-// medida correcta. Pero un literal de PATRON (extraido de una concatenacion,
-// "<actor> gains <v> Experience") es una PLANTILLA sin tipar, no un string que
-// vaya a existir nunca en el juego tal cual: el runtime necesitaria el valor
-// real ("Anatomist", "[color=..]+100[/color]") para que matchParts() casara la
-// captura tipada del corpus (<v:val_tag> exige corchetes). Pasar la plantilla
-// cruda a translate() da falsos negativos sistematicos y seria el mismo error
-// de fondo que comparar cadenas. La pieza que SI vale sin un valor real es
-// _iterKeys(), la funcion con la que translate() decide que reglas probar: si
-// ninguna clave no vacia de la plantilla tiene reglas en el mapa, no hay
-// ninguna regla que pudiera aplicar, con certeza (hueco real). Si alguna clave
-// si tiene reglas, hay una candidata real, aunque el casado completo con tipos
-// no queda demostrado sin el valor real (candidato, no confirmado).
+// Why translate() alone is not enough for everything: a STATIC literal (with no
+// concatenation) is the game's real string, and passing it to translate() is the
+// correct measurement. But a PATTERN literal (extracted from a concatenation,
+// "<actor> gains <v> Experience") is an untyped TEMPLATE, not a string that will
+// ever exist in the game as it is: the runtime would need the real value
+// ("Anatomist", "[color=..]+100[/color]") for matchParts() to match the typed
+// capture of the corpus (<v:val_tag> requires brackets). Passing the raw template
+// to translate() gives systematic false negatives and would be the same underlying
+// mistake as comparing strings. The piece that DOES work without a real value is
+// _iterKeys(), the function translate() uses to decide which rules to try: if no
+// non-empty key of the template has rules in the map, there is no rule that could
+// apply, with certainty (real gap). If some key does have rules, there is a real
+// candidate, although the full match with types is not proven without the real
+// value (candidate, not confirmed).
 //
-// La clave vacia que _iterKeys() anade siempre al final se descarta a
-// proposito: es un cajon de sastre que comparten reglas sin relacion (todas
-// las reglas cuyo en se reduce a puras stopwords), y contarla metería el mismo
-// tipo de falso positivo que la comparacion de cadenas que esta tarea prohibe.
+// The empty key that _iterKeys() always adds at the end is discarded on purpose:
+// it is a catch-all shared by unrelated rules (all the rules whose en is reduced
+// to pure stopwords), and counting it would bring in the same kind of false
+// positive as the string comparison that this task forbids.
 //
-// Entrada, todo por variables de entorno (ver measure_coverage.py):
-//   ROSETTA_DIR, STDLIB_DIR   como sq_bootstrap.nut
-//   COV_PACK                  los packs construidos a cargar, separados por ";"
-//                             (base_es.nut, y el del mod si se mide un mod)
-//   COV_ORDEN                 el orden de reglas y la memoria del preload
-//   COV_DATOS                 .nut que define COV_LITERALES, COV_DROP_PATTERN_EN
-//                             y COV_WIP_PATTERN_EN (measure_coverage.py lo genera)
+// Input, all through environment variables (see measure_coverage.py):
+//   ROSETTA_DIR, STDLIB_DIR   as in sq_bootstrap.nut
+//   COV_PACK                  the built packs to load, separated by ";"
+//                             (base_es.nut, and the mod's one if a mod is measured)
+//   COV_ORDEN                 the rule order and the memo from the preload
+//   COV_DATOS                 .nut that defines COV_LITERALES, COV_DROP_PATTERN_EN
+//                             and COV_WIP_PATTERN_EN (measure_coverage.py generates it)
 //
-// Salida: una linea por literal en COV_LITERALES, en su mismo orden (indice
-// 0-based), separada por tabuladores: "<indice>\t<clase>\t<detalle>". El texto
-// del literal no viaja de vuelta: measure_coverage.py ya lo tiene en memoria en
-// esa misma posicion, y evita tener que escapar/desescapar tabuladores y saltos
-// de linea reales en la salida.
+// Output: one line per literal in COV_LITERALES, in the same order (0-based
+// index), separated by tabs: "<indice>\t<clase>\t<detalle>" (index, class,
+// detail). The text of the literal does not travel back: measure_coverage.py
+// already has it in memory at that same position, and this avoids having to escape
+// and unescape real tabs and line breaks in the output.
 //
-// Clases para literales estaticos (mode distinto de "pattern"):
-//   OK_DIRECTO   translate(en) devolvio algo distinto: cubierto, medida directa
-//   OK_IDENTICO  translate(en) devolvio en mismo, pero en es clave del mapa
-//                strs: par cubierto cuyo es es igual al en (nombres propios)
-//   HUECO        translate(en) devolvio en mismo y en no esta en strs: hueco real
+// Classes for static literals (mode other than "pattern"):
+//   OK_DIRECTO   translate(en) returned something different: covered, direct measurement
+//   OK_IDENTICO  translate(en) returned en itself, but en is a key of the strs
+//                map: covered pair whose es is equal to the en (proper names)
+//   HUECO        translate(en) returned en itself and en is not in strs: real gap
 //
-// Clases para literales de patron (mode == "pattern"):
-//   PAT_OK_DIRECTO  translate() sobre la plantilla cruda ya dio otra cosa
-//                   (raro: implicaria que el propio marcador sin tipar
-//                   casa con una regla, pero se registra si ocurre)
-//   PAT_CANDIDATO   alguna clave no vacia tiene reglas reales en el mapa
-//   PAT_HUECO       ninguna clave no vacia tiene reglas: hueco real. El
-//                   detalle lleva "drop" o "wip" si esa misma clave la
-//                   explica un patron sin traducir o en cuarentena del
-//                   corpus (deuda de traduccion, no de cobertura)
+// Classes for pattern literals (mode == "pattern"):
+//   PAT_OK_DIRECTO  translate() on the raw template already gave something else
+//                   (rare: it would imply that the untyped placeholder itself
+//                   matches a rule, but it is recorded if it happens)
+//   PAT_CANDIDATO   some non-empty key has real rules in the map
+//   PAT_HUECO       no non-empty key has rules: real gap. The detail carries
+//                   "drop" or "wip" if that same key is explained by a corpus
+//                   pattern that is untranslated or in quarantine
+//                   (translation debt, not coverage debt)
 
 ::SQ_STDLIB <- getenv("STDLIB_DIR");
 ::SQ_ROSETTA <- getenv("ROSETTA_DIR");
@@ -69,7 +69,7 @@ dofile(covDatos, true);
 local amap = ::Rosetta.maps["es"];
 
 function clavesNoVacias(_str) {
-    // Desde Rosetta 0.7.0, _words en lugar de _iterKeys.
+    // Since Rosetta 0.7.0, _words instead of _iterKeys.
     local ks = [];
     foreach (k in "_iterKeys" in ::Rosetta ? ::Rosetta._iterKeys(_str) : ::Rosetta._words(_str)) if (k != "") ks.push(k);
     return ks;
@@ -82,10 +82,10 @@ function algunaClaveEnReglas(_claves) {
     return false;
 }
 
-// Claves que YA tiene un patron del corpus sin embarcar (drop: sin traducir;
-// wip: en cuarentena por sintaxis). Sirven solo para anotar un PAT_HUECO como
-// deuda de traduccion en vez de ausencia real, nunca para contar cobertura:
-// esos patrones no estan en el pack cargado, asi que translate() nunca los usa.
+// Keys that ALREADY have a corpus pattern that is not shipped (drop: untranslated;
+// wip: in quarantine because of its syntax). They only serve to mark a PAT_HUECO
+// as translation debt instead of a real absence, never to count coverage: those
+// patterns are not in the loaded pack, so translate() never uses them.
 local dropKeys = {}, wipKeys = {};
 foreach (en in ::COV_DROP_PATTERN_EN) dropKeys[::Rosetta._ruleKey(en)] <- true;
 foreach (en in ::COV_WIP_PATTERN_EN) wipKeys[::Rosetta._ruleKey(en)] <- true;

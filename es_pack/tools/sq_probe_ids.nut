@@ -1,17 +1,18 @@
-// Comprueba si el mecanismo de pares por `id` resuelve los homografos.
+// Checks whether the `id` pair mechanism solves homographs.
 //
-// Un homografo es un mismo literal ingles que el juego usa en dos sitios que
-// piden traducciones distintas. El caso real de este pack: "Dagger" es el
-// nombre del tipo de arma (scripts/items/weapons/dagger.nut) y a la vez una
-// entrada de la lista de nombres legendarios (Const.Strings.DaggerNames). Con
-// un solo par literal por `en`, uno de los dos usos sale mal.
+// A homograph is a single English literal that the game uses in two places that
+// need different translations. The case that brought it up: "Dagger" is the
+// name of the weapon type (scripts/items/weapons/dagger.nut) and also an entry
+// in the list of legendary names (Const.Strings.DaggerNames). With a single
+// literal pair per `en`, one of the two uses comes out wrong.
 //
-// Rosetta ya trae la pieza que hace falta: translate(_str, _id) mira primero el
-// mapa de ids, y rosetta/hooks.nut tiene makeGetter(_field), que compone el id
-// como "<ruta del script>.<campo>". Lo que falta es que los nombres de objeto y
-// habilidad lo usen: hoy van con simpleGetter, que no pasa id.
+// Rosetta already has the piece that is needed: translate(_str, _id) looks
+// first in the id map, and rosetta/hooks.nut has makeGetter(_field), which
+// composes the id as "<script path>.<field>". Since 0.5.0 item and skill names
+// use it. The pack settled "Dagger" with a single pair, "Daga"; the pairs of
+// this probe are only an example.
 //
-// Uso (ver es_pack/tools/sq_bootstrap.nut para las variables):
+// Usage (see es_pack/tools/sq_bootstrap.nut for the variables):
 //   STDLIB_DIR=... ROSETTA_DIR=... sq.exe es_pack/tools/sq_probe_ids.nut
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -31,7 +32,7 @@ function comprueba( _titulo, _entrada, _id, _esperado ) {
           + (ok ? "" : "         esperado: \"" + _esperado + "\"\n"));
 }
 
-// El par literal se queda con el nombre legendario; el par por id, con el arma.
+// The literal pair keeps the legendary name; the id pair, the weapon.
 def.add(meta, [
     {en = "Dagger", es = "Último Beso"}
     {id = "scripts/items/weapons/dagger.Name", es = "Daga"}

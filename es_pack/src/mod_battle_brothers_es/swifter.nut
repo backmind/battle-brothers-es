@@ -1,8 +1,9 @@
-// Swifter (mod_swifter): sus ajustes y atajos de MSU y el tooltip del botón
-// de velocidad 8x del mapa. Lo incluye el preload solo si Swifter está, y
-// después de él. Se cambia solo lo que se ve (Name, Description); los ids,
-// que es lo que guarda la configuración, no se tocan. Si una versión de
-// Swifter cambia sus ids, ese texto queda en inglés y nada más.
+// Swifter (mod_swifter): its MSU settings and keybinds and the tooltip of the
+// 8x speed button of the map. The preload includes it only if Swifter is
+// present, and after it. Only what is seen is changed (Name, Description). The
+// ids, which are what the saved configuration uses, are not touched. If a
+// version of Swifter changes its ids, that text stays in English and nothing
+// else happens.
 local m = ::Swifter.Mod;
 local ajustes = ::MSU.System.ModSettings.getPanel(::Swifter.ID);
 local nombra = function (_pagina, _id, _nombre, _descripcion = null) {
@@ -31,8 +32,8 @@ foreach (id, nombre in {
     try { m.Keybinds.getKeybind(id).Name = nombre; } catch (e) {}
 }
 
-// El tooltip del botón de 8x lo compone Swifter en inglés; se sustituye por
-// el mismo con el texto en castellano.
+// Swifter composes the tooltip of the 8x button in English. It is replaced by
+// the same one with the text in Spanish.
 try {
     m.Tooltips.setTooltips({
         TimeSuperfastButton = ::MSU.Class.CustomTooltip(function (_data) {

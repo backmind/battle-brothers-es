@@ -1,9 +1,10 @@
-// Comprueba con node los retoques de estilo de anchos_es.js sobre los módulos
-// reales del puerto y de la tienda (las copias del pack, que solo se distinguen
-// de las del juego en el texto: lo vigila check_ui_drift.py).
+// Checks with node the style tweaks of anchos_es.js on the real modules of the port and the shop (the pack's
+// copies, which only differ from the game's in the text: check_ui_drift.py watches that).
 //
-// Uso (lo lanza test_build_dist.py): node js_probe_anchos.js <..._travel_dialog_module.js> <..._shop_dialog_module.js> <anchos_es.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it): node js_probe_anchos.js <..._travel_dialog_module.js>
+// <..._shop_dialog_module.js> <anchos_es.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const vm = require('vm');
@@ -22,14 +23,14 @@ contexto.window = contexto;
 vm.createContext(contexto);
 const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { filename: _f });
 
-// Sin el módulo del puerto, el fichero no hace nada ni falla.
+// Without the port module, the file does nothing and does not fail.
 let error = null;
 try { carga(anchosJs); } catch (e) { error = String(e); }
 comprueba('sin el módulo del puerto no falla', error, null);
 
 carga(puertoJs);
 carga(tiendaJs);
-// La pantalla se construye antes de que cargue el JS tardío, como en el juego.
+// The screen is built before the late JS loads, as in the game.
 const puerto = Object.assign(Object.create(contexto.WorldTownScreenTravelDialogModule.prototype),
 	{ mListScrollContainer: $('<div class="scroll-container"/>') });
 carga(anchosJs);
@@ -42,14 +43,14 @@ comprueba('una sola línea', nombres.eq(0).css('white-space') + ', ' + nombres.e
 comprueba('letra del destino corto', nombres.eq(0).css('font-size'), '1.8rem');
 comprueba('letra del destino largo', nombres.eq(1).css('font-size'), '1.6rem');
 
-// El aviso de venta: el nombre puede ocupar dos líneas sin pisar la descripción.
+// The sale notice: the name can take up two lines without running over the description.
 const aviso = contexto.WorldTownScreenShopDialogModule.prototype.createSwapConfirmationDialogContent.call(
 	{}, { Icon: 'a.png', Name: 'Capa Nocturna de Oswall el Extraño' }, '¡Este artículo es único!');
 comprueba('aviso de venta: el nombre no cambia', aviso.find('.name').text(), 'Capa Nocturna de Oswall el Extraño');
 comprueba('aviso de venta: altura libre', aviso.find('.name').css('height') + ' ' + aviso.find('.name').css('line-height'), 'auto 2.6rem');
 comprueba('aviso de venta: la descripción va detrás', aviso.find('.description').css('margin-top'), '0.3rem');
 
-// Las pestañas de Ajustes de mods.
+// The tabs of the mod settings.
 const letra = (_b) => parseFloat(_b.find('.label').css('font-size') || '1.8');
 const barra = $('<div class="l-tab-button"/>');
 $('<div class="msu-settings-screen"/>').append(barra);
