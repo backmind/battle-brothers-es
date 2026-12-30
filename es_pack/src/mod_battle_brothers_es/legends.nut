@@ -894,9 +894,9 @@ mod.hook("scripts/encounters/encounter", function (q) {
 
 // The name of layered armors and helmets joins the pieces with " on "
 // (legend_armor.nut and legend_helmet.nut, makeName), and the pieces already
-// arrive in Spanish through the Rosetta getters. The corpus solved it with the
-// rule "<upgrade:str> on <armor:str>", which matched any English sentence with an
-// " on " inside. Here only the joint is changed. The rule is still in the corpus.
+// arrive in Spanish through the Rosetta getters, so only the joint is changed. A
+// corpus rule ("<upgrade:str> on <armor:str>") would match any English sentence
+// with an " on " inside.
 foreach (clase in ["scripts/items/legend_armor/legend_armor", "scripts/items/legend_helmets/legend_helmet"])
     mod.hookTree(clase, function (q) {
         q.makeName = @(__original) function () {

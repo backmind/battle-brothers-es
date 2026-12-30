@@ -86998,18 +86998,11 @@ local pairs = [
     // en = "Worth nothing."
     // en base_es
     // context: legend_armor.makeName.NAME
-    {
-        // NAME = uname + " on " + this.getName();
-        mode = "pattern"
-        en = "<upgrade:str> on <armor:str>"
-        // Con :t a propósito, como el patrón del base <bowyer:str>'s <name:str>:
-        // " on " es muy genérico; si las piezas no traducen, la regla muere y el inglés queda intacto.
-        es = "<upgrade:t> sobre <armor:t>"
-    }
+    // en = "<uname> on <this.getName()>"  // lo traduce el enganche de makeName en src/mod_battle_brothers_es/legends.nut; como patrón casaría cualquier frase con «on»
     // context: legend_armor.makeName.NAME
-    // en = "<this.getUpgrade(1).getName()> on <this.getName()>"  // cubierto por el patrón "<upgrade:str> on <armor:str>"
+    // en = "<this.getUpgrade(1).getName()> on <this.getName()>"  // lo traduce el mismo enganche
     // context: legend_armor.makeName.NAME
-    // en = "<this.getUpgrade(1).getName()> on <this.getUpgrade(0).getName()>"  // cubierto por el patrón "<upgrade:str> on <armor:str>"
+    // en = "<this.getUpgrade(1).getName()> on <this.getUpgrade(0).getName()>"  // lo traduce el mismo enganche
     // context: legend_armor.makeName.NAME
     {
         // NAME = "[color=" + this.Const.UI.Color.RuneColor + "] (Runed)[/color]" + NAME;
