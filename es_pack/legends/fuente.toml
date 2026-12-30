@@ -5,3 +5,7 @@ sha256 = "e6251e87eecfe6062babe0b89fcfafaf89ab7da1d95c4f32eb092a199677a468"
 etiqueta = "20.0.13"
 rutas = ["scripts", "mod_legends"]
 mod_id = "mod_legends"
+# Su fila en la tabla del README (update_readme_metrics.py).
+nombre = "Legends"
+pagina = "https://github.com/Battle-Brothers-Legends/Legends-public"
+releases = "Battle-Brothers-Legends/Legends-public"

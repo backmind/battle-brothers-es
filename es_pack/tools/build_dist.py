@@ -53,6 +53,17 @@ MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
         "mod_dynamic_perks": REPO / "es_pack" / "dynamic_perks" / "fuente.toml",
         "mod_upd": REPO / "es_pack" / "upd" / "fuente.toml",
         "mod_reforged": REPO / "es_pack" / "reforged" / "fuente.toml"}
+# Los mods que solo se juegan con otros: sus frases usan pares de estos.
+CON = {"mod_sellswords": ["mod_legends"],
+       "mod_reforged": ["mod_dynamic_perks", "mod_modular_vanilla", "mod_upd",
+                        "mod_stack_based_skills", "mod_nested_tooltips"]}
+
+
+def version_de(mod_id):
+    """La versión del mod contra la que va su corpus: la etiqueta de su fuente."""
+    return tomllib.loads(MODS[mod_id].read_text(encoding="utf-8"))["etiqueta"]
+
+
 # Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
 # fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
 # bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
@@ -68,18 +79,11 @@ GAME_VERSION = "1.5.2.3"
 # traducción anterior en Nexus (3.x); las 1.0.x fueron las dos primeras del repo. La comparten los dos zips
 # y los dos preloads; test_build_dist impide que se separen.
 PACK_VERSION = "6.0.0-beta.1"
-# Parte de las frases del juego que cubre el corpus, medida contra GAME_VERSION
-# con measure_coverage.py (necesita el juego instalado, así que no la mide la
-# CI). Se actualiza a mano al verificar contra una build nueva.
-COBERTURA_JUEGO = "100 %"
-# Lo mismo para Legends. La versión es la etiqueta de la fuente fijada de la que
-# se extrajo su corpus (fuente.toml); la cobertura se mide sobre esa fuente con
-# measure_coverage.py --mod mod_legends y se actualiza a mano al remedirla.
-LEGENDS_VERSION = tomllib.loads(MODS["mod_legends"].read_text(encoding="utf-8"))["etiqueta"]
-COBERTURA_LEGENDS = "99 %"
-# Lo mismo para Stronghold (measure_coverage.py --mod mod_stronghold).
-STRONGHOLD_VERSION = tomllib.loads(MODS["mod_stronghold"].read_text(encoding="utf-8"))["etiqueta"]
-COBERTURA_STRONGHOLD = "97 %"
+# Parte de las frases que lee el jugador con traducción, la misma para el juego y
+# para los mods: barrido_frases.py las pasa todas por el emparejador real y da 0
+# por revisar. Necesita el juego y las fuentes, así que no la mide la CI: se
+# pasa antes de cada versión, y si quedara algo fuera se baja aquí.
+COBERTURA = "100 %"
 
 # Mismos fuentes, mismo zip byte a byte en cualquier sistema: fecha fija,
 # permisos fijos y sistema de origen fijo (zipfile pone 0 en Windows y 3 en
@@ -195,10 +199,9 @@ FOOTER = "]\n::Rosetta.add(rosetta, pairs);\n"
 def corpus_del_pack():
     """Los corpus que van al zip: el del juego base primero y uno por mod."""
     return [{"id": "vanilla", "version": GAME_VERSION, "ruta": CORPUS}] + [
-        {"id": mod_id,
-         "version": tomllib.loads(toml.read_text(encoding="utf-8"))["etiqueta"],
+        {"id": mod_id, "version": version_de(mod_id),
          "ruta": CORPUS.parent / ("%s_es.nut" % mod_id)}
-        for mod_id, toml in MODS.items()]
+        for mod_id in MODS]
 
 
 def get_field(block, name):

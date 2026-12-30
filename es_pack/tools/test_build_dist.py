@@ -1909,13 +1909,13 @@ def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
 
     import pytest
 
-    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from build_dist import REPO, SRC, version_de
     from measure_coverage import _valor_env
 
     node = shutil.which("node")
     if node is None:
         pytest.skip("sin node")
-    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % version_de("mod_legends"))
     if not zip_legends.is_file():
         pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
     dialogo = tmp_path / "msu_new_campaign_dialog.js"
@@ -2020,13 +2020,13 @@ def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
 
     import pytest
 
-    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from build_dist import REPO, SRC, version_de
     from measure_coverage import _valor_env
 
     node = shutil.which("node")
     if node is None:
         pytest.skip("sin node")
-    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+    zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % version_de("mod_legends"))
     if not zip_legends.is_file():
         pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
     with zipfile.ZipFile(zip_legends) as z:
@@ -2761,7 +2761,7 @@ def _sonda_obituario(tmp_path, con_legends):
 
     import pytest
 
-    from build_dist import LEGENDS_VERSION, REPO, SRC
+    from build_dist import REPO, SRC, version_de
     from measure_coverage import _valor_env
 
     node = shutil.which("node")
@@ -2769,7 +2769,7 @@ def _sonda_obituario(tmp_path, con_legends):
         pytest.skip("sin node")
     pantalla = SRC / "ui/screens/world/world_obituary_screen.js"
     if con_legends:
-        zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % LEGENDS_VERSION)
+        zip_legends = Path(_valor_env("DATA_DIR") or ".") / ("mod_legends-%s.zip" % version_de("mod_legends"))
         if not zip_legends.is_file():
             pytest.skip("sin %s en DATA_DIR" % zip_legends.name)
         pantalla = tmp_path / "world_obituary_screen.js"

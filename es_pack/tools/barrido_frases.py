@@ -30,25 +30,18 @@ import re
 import subprocess
 import sys
 import tempfile
-import tomllib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_dist  # noqa: E402
-import lotes  # noqa: E402
 import measure_coverage as m  # noqa: E402
 import rosetta  # noqa: E402
 from check_syntax import localiza_interprete  # noqa: E402
 
 SONDA = Path(__file__).with_name("sq_probe_frases.nut")
-PRELOAD = build_dist.SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut"
 REVISADAS = build_dist.REPO / "es_pack" / "revision" / "frases_revisadas.tsv"
-# Los mods que solo se juegan con otros: sus frases usan pares de estos.
-CON = {"mod_sellswords": ["mod_legends"],
-       "mod_reforged": ["mod_dynamic_perks", "mod_modular_vanilla", "mod_upd",
-                        "mod_stack_based_skills", "mod_nested_tooltips"]}
 VALORES = {"n": "7", "s": "Hans", "t": "[color=#1e468f]Hans[/color]", "v": "[color=#1e861e]7[/color]"}
 INGLES = set("and the of with for to is are was were by from your you this will not turn turns chance "
              "their they that have been on at an in into when after each until all more less any gains "
@@ -61,22 +54,12 @@ BARRA = re.compile(r'"((?=[A-Z][\w\' -]*/[A-Z])(?![^"]*(?:-Handed|\.\w{2,3})")(?
 NO_SE_VE = re.compile(r"^\s*//|\blog(?:Info|Error|Warning|Debug)\b|\bthrow\b")
 
 
-def bloques_del_preload():
-    """El orden de reglas y la memoria de translate() del preload: con ellos la
-    sonda elige la misma regla que el juego y no se atasca con las golosas."""
-    t = PRELOAD.read_text(encoding="utf-8")
-    orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", t, re.S)
-    memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", t, re.S)
-    piezas = (build_dist.SRC / "mod_battle_brothers_es" / "piezas.nut").read_text(encoding="utf-8")
-    return orden.group(0) + piezas + "::BattleBrothersEs.ordenaReglas();\n" + memo.group(0)
-
-
 def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None, dos_caminos=False):
     """[(clase, traducción)] de cada frase, en su orden. dos_caminos comprueba
     además que ::Rosetta._ da lo mismo que ::Rosetta.translate."""
     carpeta = Path(carpeta)
     orden = carpeta / "orden.nut"
-    orden.write_text(bloques_del_preload(), encoding="utf-8", newline="\n")
+    orden.write_text(m.bloques_del_preload(), encoding="utf-8", newline="\n")
     sq = sq or localiza_interprete()
 
     def corre(q):
@@ -178,14 +161,7 @@ def fuente_de(mod_id, tmp):
     if mod_id is None:
         raiz = Path(os.environ["BB_HERRAMIENTAS"]) / "comparer" / "original_current" / "scripts"
         return raiz, raiz, ["."]
-    toml = build_dist.MODS[mod_id]
-    raiz, destino = toml.parent / "fuente", tmp / "fuente"
-    rutas = tomllib.loads(toml.read_text(encoding="utf-8"))["rutas"]
-    raices = [raiz] if any((raiz / r).exists() for r in rutas) else [x for x in raiz.iterdir() if x.is_dir()]
-    for x in raices:
-        lotes.copia_extraible(x, destino / x.name if len(raices) > 1 else destino,
-                              [r for r in rutas if (x / r).exists()])
-    return destino, raiz, ["."]
+    return m.copia_de_la_fuente(mod_id, tmp / "fuente"), build_dist.MODS[mod_id].parent / "fuente", ["."]
 
 
 def barre(mod_id, tmp, stdlib):
@@ -199,7 +175,6 @@ def barre(mod_id, tmp, stdlib):
                 literales += [(f.relative_to(cruda).as_posix(), "", "literal", re.sub(r"\\(['\"])", r"\1", x).replace("\\n", "\n"))
                               for x in BARRA.findall(linea)]
     _, packs = m.objetivo(mod_id)
-    packs += [m.PACK.parent / (x + "_es.nut") for x in CON.get(mod_id, [])]
     frases, dueno = [], []
     for k, (_, _, modo, en) in enumerate(literales):
         if m.es_texto(re.sub(r"<[^<>]*>", "x", en) if modo == "pattern" else en):

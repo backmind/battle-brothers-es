@@ -6,3 +6,7 @@ etiqueta = "9.1.6"
 commit = "6552f4a37abfbb582f09cbc5b7d1bc1e89082750"
 rutas = ["scripts", "mod_sellswords", "ui"]
 mod_id = "mod_sellswords"
+# Su fila en la tabla del README (update_readme_metrics.py).
+nombre = "Sellswords"
+pagina = "https://github.com/EmoUsedHM01/Sellswords-Updated"
+releases = "EmoUsedHM01/Sellswords-Updated"
