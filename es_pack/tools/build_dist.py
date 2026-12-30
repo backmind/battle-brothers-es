@@ -127,8 +127,9 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTE
 #   English equivalent), Hunt Tier and Hunting Tier say the same.
 LINEA_BASE_MODS = {
     # RECORTE goes up 3 and TOKENS 1 on 28 Dec: the screens that Legends completes when opening them
-    # now carry the pair of the concatenation, which repeats the warnings of its fragments.
-    "mod_legends": {"DUP_ES": 4, "DUP_VECINO": 23, "RECORTE": 1039, "TILDES": 13, "TOKENS": 731},
+    # carried the pair of the concatenation, which repeated the warnings of its fragments. They go down
+    # 14 and 4 on 29 Dec: piezas.nut joins the fragments and those pairs were removed.
+    "mod_legends": {"DUP_ES": 4, "DUP_VECINO": 23, "RECORTE": 1025, "TILDES": 13, "TOKENS": 727},
     # Stronghold since 29 Oct. DUP_VECINO is the base one: checks.revisar measures it on base_es.nut
     # and not on the mod's corpus, as in the others.
     "mod_stronghold": {"DUP_VECINO": 23},
