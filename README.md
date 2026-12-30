@@ -101,6 +101,8 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 **Ha salido una versión del juego o de un mod y el pack dice otra. ¿Funciona?** Con total probabilidad: lo que la actualización cambie saldrá en inglés y el resto en español. La tabla de [Qué se traduce](#qué-se-traduce) enseña la versión verificada al lado de la última publicada. Lo que salga en inglés puedes traducirlo tú en cinco minutos: mira [Colaborar](#colaborar).
 
+**¿A quién aviso si algo falla jugando con un mod?** A nosotros, con una [incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose), y no a los autores del mod, que no llevan la traducción. Antes, quita el zip del pack y prueba otra vez: si el fallo sigue sin él, entonces sí es cosa del mod.
+
 ## El corpus en cifras
 
 Entre el juego y los mods, el pack lleva 42.918 pares de frases, con 1,23 millones de palabras del original y 1,29 millones en castellano. El juego base y sus expansiones ponen unas 550.000 de esas palabras del original; Legends, 513.000; Sellswords, 102.000; Reforged y los mods que necesita, 36.000; Fantasy Brothers, 27.000, y Stronghold, 3000. En la 6.0.0 el juego base y Legends bajan de pares sin perder una frase: unas reglas generales hacen ahora el trabajo de cientos de pares casi iguales.

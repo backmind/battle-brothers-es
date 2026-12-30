@@ -2,7 +2,7 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). El pack numera sus versiones con [versionado semántico](https://semver.org/lang/es/), independiente de la versión del juego.
 
-## [Sin publicar]
+## [6.0.0] - 2026-12-30
 
 **Cuatro mods más, en castellano.** Reforged, Stronghold, Sellswords y Fantasy Brothers se suman a Legends en el mismo zip: unas 8900 frases nuevas, con las que el pack pasa de 1,2 millones de palabras traducidas. Cada mod se carga solo si está instalado. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él. En el README está la tabla de [qué mods se pueden juntar](https://github.com/backmind/battle-brothers-es#qué-mods-se-pueden-juntar).
 

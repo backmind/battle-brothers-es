@@ -9,7 +9,7 @@ if (!("Rosetta" in getroottable())) return;
 local def = {
     ID = "mod_battle_brothers_es"
     Name = "Battle Brothers en Español"
-    Version = "6.0.0-beta.1"
+    Version = "6.0.0"
     // Contra qué build del juego y de cada mod se verificó. Los tests exigen
     // que coincidan con build_dist.py y con el fuente.toml de cada mod.
     GameVersion = "1.5.2.3"

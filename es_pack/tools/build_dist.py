@@ -78,7 +78,7 @@ GAME_VERSION = "1.5.2.3"
 # La versión del pack, semver propio. Desde la 4.0.0 continúa la numeración de la
 # traducción anterior en Nexus (3.x); las 1.0.x fueron las dos primeras del repo. La comparten los dos zips
 # y los dos preloads; test_build_dist impide que se separen.
-PACK_VERSION = "6.0.0-beta.1"
+PACK_VERSION = "6.0.0"
 # Parte de las frases que lee el jugador con traducción, la misma para el juego y
 # para los mods: barrido_frases.py las pasa todas por el emparejador real y da 0
 # por revisar. Necesita el juego y las fuentes, así que no la mide la CI: se

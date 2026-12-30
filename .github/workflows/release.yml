@@ -1,6 +1,6 @@
 # Al empujar una etiqueta 1.2.3 (semver puro, sin v: lo exige el aviso de
-# actualizaciones de MSU): pasa las comprobaciones, construye los dos
-# zips y crea la release de GitHub con el apartado del CHANGELOG. Los builds
+# actualizaciones de MSU): pasa las comprobaciones, construye el
+# zip y crea la release de GitHub con el apartado del CHANGELOG. Los builds
 # son deterministas: el zip lleva los mismos ficheros, con el mismo contenido,
 # que el que sale en local, aunque la compresión puede dejar bytes distintos.
 # Una versión previa (5.0.0-beta.1, también semver) sale como pre-release y sin
@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Construir los zips
+      - name: Construir el zip
         run: |
           python es_pack/tools/build_dist.py
 
