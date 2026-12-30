@@ -95,7 +95,7 @@ Arranca el juego; no hay nada que configurar. Para comprobar que ha cargado, ent
 
 **¿Puedo jugar con Legends, Reforged, Stronghold, Sellswords o Fantasy Brothers?** Sí, y su traducción va en el zip del pack. No todos se pueden juntar entre sí: mira [Qué mods se pueden juntar](#qué-mods-se-pueden-juntar). Los requisitos de cada uno, como las expansiones que piden Legends y Reforged, son suyos y no del pack.
 
-**¿Y con otros mods?** Rosetta traduce los textos por coincidencia exacta, así que lo que un mod reutilice del juego base sale en español y lo que añada de su cosecha se queda en inglés. Si quieres proponer uno para traducir, o ves algo raro, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new/choose).
+**¿Y con otros mods?** Rosetta traduce los textos por coincidencia exacta, así que lo que un mod reutilice del juego base sale en español y lo que añada de su cosecha se queda en inglés. No hay más mods previstos, pero si quieres traducir uno, la guía explica [cómo se hace](CONTRIBUTING.md#traducir-un-mod). Si ves algo raro, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new/choose).
 
 **¿Por qué seis archivos?** Cinco son el andamiaje que comparten muchos mods del juego, y probablemente ya tengas alguno. El sexto es el pack, con el texto y las pantallas que el juego dibuja en JavaScript. Hasta la 4.0.1 estas iban en un segundo archivo; si vienes de ahí, bórralo al actualizar.
 
