@@ -27,7 +27,7 @@ body:
     id: version
     attributes:
       label: Versión del juego y del pack
-      placeholder: "juego 1.5.2.3, pack 5.2.0"
+      placeholder: "juego 1.5.2.3, pack 6.0.0"
     validations:
       required: true
   - type: checkboxes
@@ -35,4 +35,4 @@ body:
     attributes:
       label: Comprobación
       options:
-        - label: He probado a quitar los dos zips del pack y el fallo desaparece.
+        - label: He probado a quitar el zip del pack y el fallo desaparece.

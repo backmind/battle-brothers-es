@@ -110,7 +110,7 @@ jobs:
               echo ok > juego.ok
             else
               echo "El pack está verificado contra la $nuestra y ha salido la $ultima."
-              echo "Toca pasar check_ui_drift.py y measure_coverage.py contra ella, jugar"
+              echo "Toca pasar check_ui_drift.py y barrido_frases.py contra ella, jugar"
               echo "una partida y, si todo cuadra, subir GAME_VERSION y GameVersion."
             fi
           } >> informe.md

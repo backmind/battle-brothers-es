@@ -1,7 +1,7 @@
-"""Prepara la traducción por lotes de un mod grande (Legends, Stronghold).
+"""Prepara la traducción por lotes de un mod.
 
 Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod legends|stronghold] <orden>
+    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod <mod>] <orden>
 
 Sin --mod trabaja con Legends. Cada mod tiene su carpeta es_pack/<mod>/ y su
 corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.

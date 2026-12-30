@@ -4,7 +4,7 @@ Este directorio contiene todo lo propio del pack: los corpus, sus registros y la
 
 ## El corpus y sus registros
 
-Cada traducción tiene su corpus en `corpus/`, en formato Rosetta y agrupado por archivo de origen: el del juego base y sus expansiones es `corpus/base_es.nut`, y cada mod que se traduzca tendrá el suyo al lado, `corpus/<id_del_mod>_es.nut`, con la convención que explica [CONTRIBUTING.md](../CONTRIBUTING.md#traducir-un-mod). Cada entrada es un par: una cadena inglesa (`en`) y su traducción (`es`), que puede ser un literal o un patrón con variables. Hay tres clases de entrada: pares traducidos, pares con `es = ""` que son deuda pendiente, y líneas `// en = "..."` que marcan claves internas adjudicadas (cadenas que el juego usa como identificador y nunca muestra, revisadas y descartadas a propósito).
+Cada traducción tiene su corpus en `corpus/`, en formato Rosetta y agrupado por archivo de origen: el del juego base y sus expansiones es `corpus/base_es.nut`, y cada mod traducido tiene el suyo al lado, `corpus/<id_del_mod>_es.nut`, con la convención que explica [CONTRIBUTING.md](../CONTRIBUTING.md#traducir-un-mod). Cada entrada es un par: una cadena inglesa (`en`) y su traducción (`es`), que puede ser un literal o un patrón con variables. Hay tres clases de entrada: pares traducidos, pares con `es = ""` que son deuda pendiente, y líneas `// en = "..."` que marcan claves internas adjudicadas (cadenas que el juego usa como identificador y nunca muestra, revisadas y descartadas a propósito).
 
 Al corpus del juego base lo acompañan varios registros, que guardan el trabajo hecho y las decisiones tomadas para que nadie rehaga lo uno ni deshaga lo otro por accidente:
 
@@ -31,9 +31,9 @@ PYTHONUTF8=1 uv run pytest -q
 PYTHONUTF8=1 uv run python es_pack/tools/update_readme_metrics.py
 ```
 
-El primero genera el zip del pack desde el corpus y lanza los chequeos de calidad; cada cifra de su línea de salida está definida en [tools/README.md](tools/README.md). El segundo empaqueta la capa de interfaz desde `src/ui/`: los `.js` de las pantallas que el juego dibuja en JavaScript, que no pasan por Rosetta. El tercero pasa los tests. El cuarto regenera el cuadro de métricas del README de portada, y la CI comprueba que esté al día.
+El primero genera el zip del pack desde el corpus y lanza los chequeos de calidad; cada cifra de su línea de salida está definida en [tools/README.md](tools/README.md). El segundo valida la capa de interfaz de `src/ui/` (los `.js` de las pantallas que el juego dibuja en JavaScript, que no pasan por Rosetta) y la empaqueta suelta para revisarla: en el zip del pack ya la mete el primero. El tercero pasa los tests. El cuarto regenera el cuadro de métricas del README de portada, y la CI comprueba que esté al día.
 
-Los hooks propios del pack están en `src/scripts/!mods_preload/`, con el porqué de cada caso comentado en el código. Instalar es copiar los zips de `build/` a la carpeta `data` del juego, borrando antes la versión anterior de cada uno.
+Los hooks propios del pack están en `src/scripts/!mods_preload/`, con el porqué de cada caso comentado en el código. Instalar es copiar `build/mod_battle_brothers_es_<versión>.zip` a la carpeta `data` del juego, borrando antes el de la versión anterior.
 
 ## Tras cada actualización del juego
 
@@ -46,14 +46,11 @@ Los hooks propios del pack están en `src/scripts/!mods_preload/`, con el porqu�
 1. Subir `PACK_VERSION` en `tools/build_dist.py` y la `Version` de los dos preloads de `src/scripts/!mods_preload/`; un test impide que se separen.
 2. Llevar al corpus los aportes de los lotes de `traducir/` con `PYTHONUTF8=1 uv run python es_pack/tools/lotes.py fusionar --publicados` y regenerar el cuadro del README con `update_readme_metrics.py`. La CI de la release falla si queda algún aporte sin fusionar.
 3. Añadir el apartado de la versión a `CHANGELOG.md`, con la versión del juego contra la que se verificó.
-4. Construir, instalar los dos zips y arrancar el juego una vez antes de etiquetar.
-5. Etiquetar y empujar con `git tag 1.2.3 && git push origin 1.2.3`, sin `v`, porque el aviso de actualizaciones de MSU solo entiende semver puro. La CI pasa las comprobaciones, construye los zips, con los mismos ficheros y el mismo contenido que los locales (la compresión puede dejar bytes distintos), y crea la release de GitHub con las notas del changelog.
-6. Si el pack tiene página en Nexus, subir allí los mismos dos zips como ficheros principales y archivar los de la versión anterior.
+4. Construir y pasar `barrido_frases.py`, que tiene que dar 0 por revisar en el juego base y en cada mod: de ahí sale el 100 % del README, y la CI no puede medirlo.
+5. Instalar el zip y arrancar el juego una vez antes de etiquetar.
+6. Etiquetar y empujar con `git tag 1.2.3 && git push origin 1.2.3`, sin `v`, porque el aviso de actualizaciones de MSU solo entiende semver puro. La CI pasa las comprobaciones, construye el zip, con los mismos ficheros y el mismo contenido que el local (la compresión puede dejar bytes distintos), y crea la release de GitHub con las notas del changelog.
+7. Subir a [Nexus](https://www.nexusmods.com/battlebrothers/mods/640) el zip de la release como fichero principal, archivar el de la versión anterior y pegar `docs/NEXUS.bbcode` en la descripción de la página.
 
 ## Configurar la máquina
 
 El build, los chequeos y los tests funcionan sin configurar nada. Las herramientas que leen el juego instalado o los árboles descompilados (cobertura, censos, deriva de la capa JS) toman sus rutas del `.env` de la raíz: copia `.env.example` y ajústalo. El detalle está en `tools/rutas.py`.
-
-## Trabajo abierto
-
-- **Las traducciones de mods.** La 1.0.0 sale con un solo corpus. La primera traducción de un mod que entre tiene que enseñar a `build_dist.py` a empaquetar varios corpus en el mismo zip, añadir al preload la carga condicional de cada uno (`mod.queue` con `::Hooks.hasMod`, igual que el registro en MSU) y sumar su fila a `OBJETIVOS` en `tools/update_readme_metrics.py`.

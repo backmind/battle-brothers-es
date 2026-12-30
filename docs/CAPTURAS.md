@@ -1,6 +1,6 @@
 # Capturas
 
-Pantallas del juego con Battle Brothers en Español, primero del juego base y después con Legends. Son de ejemplo: el texto exacto puede haber cambiado en versiones posteriores.
+Pantallas del juego con Battle Brothers en Español, primero del juego base y después con Legends y con Sellswords. Son de ejemplo: el texto exacto puede haber cambiado en versiones posteriores.
 
 # El juego base
 
@@ -57,3 +57,13 @@ Pantallas del juego con Battle Brothers en Español, primero del juego base y de
 ## El combate
 
 ![El combate, con el registro y la ficha táctica de un enemigo](../es_pack/media/legends_batalla.png)
+
+# Con Sellswords
+
+## El comienzo de un origen
+
+![El evento con que empieza el origen del viejo maestro espadachín](../es_pack/media/sellswords_evento.png)
+
+## Una ventaja
+
+![La descripción de la ventaja Apuntar](../es_pack/media/sellswords_ventaja.png)

@@ -4,42 +4,21 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). E
 
 ## [Sin publicar]
 
-**Cuatro mods más, en castellano.** Stronghold, Sellswords, Fantasy Brothers y Reforged vienen traducidos en el mismo pack, y cada uno se carga solo si está instalado, igual que Legends. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él.
+**Cuatro mods más, en castellano.** Reforged, Stronghold, Sellswords y Fantasy Brothers se suman a Legends en el mismo zip: unas 8900 frases nuevas, con las que el pack pasa de 1,2 millones de palabras traducidas. Cada mod se carga solo si está instalado. Stronghold y Fantasy Brothers funcionan con Legends o sin él; Sellswords lo necesita, y Reforged no es compatible con él. En el README está la tabla de [qué mods se pueden juntar](https://github.com/backmind/battle-brothers-es#qué-mods-se-pueden-juntar).
 
-### Legends 20.0.13
+Gracias a Battle-Modders, TaroEld y EmoUsedHM01 por su visto bueno, y a cocowing por permitir en su página que otros trabajen sobre Fantasy Brothers.
 
-- **Al día con la 20.0.13**. La 20.0.11 retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
-- **La ventana previa al combate** sigue en castellano: desde la 20.0.11 Legends trae la suya, en inglés, y el pack la traduce.
+### Reforged
 
-### Frases que se quedaban en inglés
-
-Algunas frases no están escritas enteras en ningún sitio: el juego las monta por trozos, y varias salían en inglés o a medias. Se han buscado en el juego base, en Legends y en los cuatro mods.
-
-- **Las piezas con nombre de Legends**, cuando la ficha enseña el rango posible de cada valor, que es lo que viene activado, y sus efectos especiales.
-- **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
-- **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
-- **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
-- **Las líneas que van dentro de otra línea** en una descripción, como las listas de Reforged al pasar el ratón por un enemigo o por una casilla.
-- **El parte del campamento** en el mapa (heridas tratadas, puntos de vida, reparaciones y caza) y otras cifras con decimales, como la Fatiga que quita «Recuperarse».
-- **El trasfondo Bárbaro**, que en la ficha del hermano se leía «Trasfondo: de bárbaros».
-- **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
-
-### Textos que no cabían
-
-- **El aviso al vender una pieza única** admite nombres de dos líneas: la segunda caía encima de la descripción.
-- **Las pestañas de Ajustes de mods** con nombre largo bajan de letra en cualquier mod, y no solo con Legends.
-- **La guía de habilidades de Fantasy Brothers** (F8) usa la letra del juego: la suya no trae tildes ni eñes.
-
-### Términos del juego base
-
-- **«Coste»** en todas partes, donde el juego base decía a ratos «costo», y **«compañía»** en las tres frases que llamaban «empresa» a la tuya.
-- **«Inmune a los empujones y a los agarres»**, en lugar de «derribado», «enganchado» o «retroceso»: es el mismo estado que el registro de combate llama «ha empujado a».
-- **«¡Sin puntos de acción suficientes!»**, en minúscula, en los avisos del combate.
-- **«Costado de Hierro»**, y no «Brazo», en la ventaja de alcance de Legends.
+- **Reforged 0.10.0 y los mods que necesita**: Modular Vanilla, Nested Tooltips, Dynamic Perks, Stack Based Skills y Unified Perk Descriptions.
+- **La vista de probabilidades de acertar**, con sus etiquetas sobre los enemigos, y **la exploración de guarniciones**: «Varios bandidos desconocidos», «Una bestia desconocida».
+- **Las descripciones que se abren unas dentro de otras**, con el nombre de cada habilidad, objeto o contrato traducido también en los enlaces, y la ventana que compara un objeto con el que llevas puesto.
+- **Los orígenes del mod**, con el mismo formato que los demás: entradilla, cabeceras y los datos que favorecen o perjudican en su color.
+- **Los botones de los ajustes de lista** salen en castellano también sin Legends.
 
 ### Stronghold
 
-- **La pantalla de la base, entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.
+- **Stronghold 2.18.1, con la pantalla de la base entera**: el resumen, el aspecto, el almacén, la plantilla, los edificios, las ubicaciones, la mejora y el apartado de varios, con sus requisitos, ventanas y botones.
 - **Los contratos y eventos propios del mod**: la defensa de la base, la receta del agua de la vida, el rescate de los mercenarios y el instructor legendario de los Campos de Guerra, además del evento que explica qué hace falta para fundar la base.
 - **La base crece por niveles**: Puesto avanzado, Fuerte, Castillo y Bastión. Su nombre sigue el orden castellano, «Fuerte de los Halcones Negros», y lo mismo los grupos que salen de ella: guardias, patrullas, caravanas y portadores de regalos.
 - **Sus ajustes en la pantalla de mods**, con los nombres acortados para que quepan en su columna. La pestaña conserva el nombre del mod, Stronghold.
@@ -53,16 +32,43 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 ### Fantasy Brothers
 
 - **Fantasy Brothers 7.2b**, con sus añadidos para Legends y para Reforged: el pueblo de fantasía, las razas jugables, los enemigos, los libros de habilidades y los objetos.
-- **La guía de habilidades**, que es un mod aparte con su propia ventana, también en castellano.
-- **El final de campaña** con la puntuación y la frase que lo cierra.
+- **La guía de habilidades** (F8), que es un mod aparte con su propia ventana, también en castellano. Usa la letra del juego, porque la suya no trae tildes ni eñes.
+- **El final de campaña**, con la puntuación y la frase que lo cierra.
 
-### Reforged
+### Legends 20.0.13
 
-- **Reforged 0.10.0 y los mods que necesita**: Modular Vanilla, Nested Tooltips, Dynamic Perks, Stack Based Skills y Unified Perk Descriptions.
-- **La vista de probabilidades de acertar**, con sus etiquetas sobre los enemigos, y **la exploración de guarniciones**: «Varios bandidos desconocidos», «Una bestia desconocida».
-- **Las descripciones que se abren unas dentro de otras**, con el nombre de cada habilidad, objeto o contrato traducido también en los enlaces, y la ventana que compara un objeto con el que llevas puesto.
-- **Los orígenes del mod**, con el mismo formato que los demás: entradilla, cabeceras y los datos que favorecen o perjudican en su color.
-- **Los botones de los ajustes de lista** salen en castellano también sin Legends.
+- **Al día con la 20.0.13**. La 20.0.11 retoca unas sesenta frases: ventajas, las dos plegarias, los eventos de los Juramentados y de los exploradores, y las confirmaciones al leer un pergamino o un libro.
+- **La ventana previa al combate** sigue en castellano: desde la 20.0.11 Legends trae la suya, en inglés, y el pack la traduce.
+
+### Frases que se quedaban en inglés
+
+Algunas frases no están escritas enteras en ningún sitio: el juego las monta por trozos, y varias salían en inglés o a medias. Se han buscado en el juego base, en Legends y en los cuatro mods.
+
+- **Los nombres de las piezas famosas**, que el juego forma juntando dos palabras: «Creciente Letal», «Hacha del Norte», «La Limosna». Salen en castellano también en las partidas ya empezadas.
+- **Las piezas con nombre de Legends**, cuando la ficha enseña el rango posible de cada valor, que es lo que viene activado, y sus efectos especiales.
+- **El lema y los rasgos de las casas nobles** en la ficha de sus asentamientos y grupos.
+- **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
+- **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
+- **Las líneas que van dentro de otra línea** en una descripción, como las listas de Reforged al pasar el ratón por un enemigo o por una casilla.
+- **El parte del campamento** en el mapa (heridas tratadas, puntos de vida, reparaciones y caza) y otras cifras con decimales, como la Fatiga que quita «Recuperarse».
+- **El trasfondo Bárbaro**, que en la ficha del hermano se leía «Trasfondo: de bárbaros».
+- **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
+
+### Textos que no cabían
+
+- **El aviso al vender una pieza única** admite nombres de dos líneas: la segunda caía encima de la descripción.
+- **Las pestañas de Ajustes de mods** con nombre largo bajan de letra en cualquier mod, y no solo con Legends.
+
+### Términos del juego base
+
+- **«Coste»** en todas partes, donde el juego base decía a ratos «costo», y **«compañía»** en las tres frases que llamaban «empresa» a la tuya.
+- **«Inmune a los empujones y a los agarres»**, en lugar de «derribado», «enganchado» o «retroceso»: es el mismo estado que el registro de combate llama «ha empujado a».
+- **«¡Sin puntos de acción suficientes!»**, en minúscula, en los avisos del combate.
+- **«Costado de Hierro»**, y no «Brazo», en la ventaja de alcance de Legends.
+
+### Rosetta
+
+- **Preparado para la próxima versión de Rosetta**, que cambia por dentro y dejaría en inglés los textos de Legends con las versiones anteriores del pack. La mínima sigue siendo la 0.5.0.
 
 ## [5.2.0] - 2026-12-27
 
