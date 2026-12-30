@@ -8,7 +8,7 @@ No hace falta esperar a que el pack se ponga al día con cada versión del juego
 
 ## Traducir un lote
 
-Cuando sale una versión nueva de un mod traducido, sus frases nuevas se reparten en lotes de unas 60 en la carpeta `traducir/`, que solo existe mientras haya alguno pendiente. Un lote se traduce entero desde la web de GitHub, sin instalar nada:
+Cuando alguien prepara la puesta al día de un mod, sus frases nuevas se pueden repartir en lotes de unas 60 en la carpeta `traducir/`, que solo existe mientras haya alguno pendiente. Un lote se traduce entero desde la web de GitHub, sin instalar nada:
 
 1. **Elige un lote libre.** Cada tanda de lotes tiene una incidencia con la etiqueta `lote` que dice cuáles quedan; comenta en ella cuál te quedas, para que nadie traduzca lo mismo que tú.
 2. **Ábrelo en GitHub y pulsa el lápiz** («Edit this file»). GitHub te prepara una copia en tu cuenta; no tienes que hacer nada más para eso.
@@ -27,6 +27,12 @@ Lo que hay que respetar está en [Reglas que no se pueden romper](#reglas-que-no
 
 Para una errata o una frase que se puede decir mejor, lo más rápido es la plantilla de [errata](https://github.com/backmind/battle-brothers-es/issues/new?template=errata.yml). Cada traducción vive en un archivo de texto de `es_pack/corpus/`: la del juego base y sus expansiones, en `base_es.nut`, y la de cada mod, en el suyo (ver [Traducir un mod](#traducir-un-mod)). Esos archivos pesan varios megas, demasiado para editarlos en la web de GitHub, así que para corregirlos tú mismo hay que clonar el repositorio con git.
 
+## Tomar el relevo
+
+Desde la 6.0.0 nadie se dedica a poner al día la traducción con cada versión del juego o de los mods. backmind sigue pendiente del repositorio: revisa las incidencias y los pull requests que llegan y los añade.
+
+Si quieres encargarte de la puesta al día, de un solo mod o de todo, dilo en las [Discussions](https://github.com/backmind/battle-brothers-es/discussions). Cómo se sube de versión un mod ya traducido está en [Traducir un mod](#traducir-un-mod), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
+
 ## Qué aporta más valor
 
 La lista va de más a menos útil, y lo primero no requiere saber nada del proyecto.
@@ -34,7 +40,7 @@ La lista va de más a menos útil, y lo primero no requiere saber nada del proye
 1. **Jugar y reportar con captura lo que se vea mal.** Es lo más útil que puede hacer alguien aquí, porque el defecto más frecuente solo se ve jugando (el porqué está en [Reportar algo que se ve mal en el juego](#reportar-algo-que-se-ve-mal-en-el-juego)).
 2. **Convertir patrones tras un parche.** Los textos con partes variables (el log de combate, la mecánica numérica de las habilidades) necesitan la sintaxis `<nombre:tipo>` de los [patrones](#los-textos-con-variables), y hasta que la tienen salen en inglés enteros. La [cuarentena](#los-textos-con-variables) quedó vacía al publicar la 1.0.0, pero un parche puede volver a llenarla. Convertirlos rinde mucho, porque un solo patrón cubre decenas de frases del juego. El procedimiento está en [es_pack/corpus/PATTERNS_TODO.md](es_pack/corpus/PATTERNS_TODO.md).
 3. **Revisar sospechosos que las auditorías ya han listado.** `align_score.py` deja en `es_pack/build/align_report.tsv` los pares ordenados de peor a mejor, y `nouns_cross.py` saca tablas de nombres cruzadas. El trabajo es confirmar o descartar, mirando el inglés y el español, sin traducir nada.
-4. **Traducir lo nuevo de cada versión.** Las frases que traen las versiones nuevas de los mods se reparten en [lotes](#traducir-un-lote), y las sueltas que veas jugando caben en [una incidencia](#traduce-una-frase-en-cinco-minutos). La cola de sin traducir del juego base quedó a cero al publicar la 1.0.0, y funciona como detector: cuando el juego se actualice, las cadenas nuevas caerán ahí. El recuento vivo está en el cuadro de cifras del [README](README.md).
+4. **Traducir lo nuevo de cada versión.** Las frases que traen las versiones nuevas de los mods se reparten en [lotes](#traducir-un-lote) cuando alguien prepara su puesta al día, y las sueltas que veas jugando caben en [una incidencia](#traduce-una-frase-en-cinco-minutos). La cola de sin traducir del juego base quedó a cero al publicar la 1.0.0, y funciona como detector: cuando el juego se actualice, las cadenas nuevas caerán ahí. El recuento vivo está en el cuadro de cifras del [README](README.md).
 5. **Traducir un mod.** Es el trabajo más grande, y empieza por pedir permiso a sus autores; está explicado en [Traducir un mod](#traducir-un-mod).
 
 Y en esto el esfuerzo **no** rinde:
