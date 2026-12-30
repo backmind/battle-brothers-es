@@ -1,4 +1,4 @@
-/* Guía de habilidades de Fantasy Brothers: su letra (SUIT, en general.ttf) no
-   trae vocales con tilde ni eñe, y el juego las pone de otra, más gruesa. Se le da
-   la de los textos del juego. */
+/* Fantasy Brothers skill guide: its font (SUIT, in general.ttf) has no accented
+   vowels and no ñ, and the game takes them from another, thicker one. It gets the
+   font of the game's texts instead. */
 body #skillbook-guide, body #skillbook-guide * { font-family: 'FreeUniversal-Regular', sans-serif; font-weight: normal; }

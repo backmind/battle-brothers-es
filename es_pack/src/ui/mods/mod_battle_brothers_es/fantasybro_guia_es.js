@@ -1,8 +1,8 @@
 "use strict";
-/* Guía de habilidades de Fantasy Brothers (skillbooklist): los encabezados de
-   cada ficha. Su renderList los reconoce por el inglés para darles formato, así
-   que llegan en inglés y se cambian después de pintarlos. La tabla la manda
-   fantasybro_guia.nut dentro de la configuración de la guía. */
+/* Fantasy Brothers skill guide (skillbooklist): the headings of each entry. Its
+   renderList recognizes them by their English text to format them, so they arrive
+   in English and are changed after being drawn. The table is sent by
+   fantasybro_guia.nut inside the guide's configuration. */
 (function () {
     if (typeof SkillbookGuideScreen === 'undefined') return;
     var renderList = SkillbookGuideScreen.prototype.renderList;

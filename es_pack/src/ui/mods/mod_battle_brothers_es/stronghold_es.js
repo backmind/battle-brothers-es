@@ -1,12 +1,11 @@
-// Textos de la pantalla de la base de Stronghold que van escritos en su JS y
-// no pasan por Rosetta. Lo que llega desde Squirrel (nombres y descripciones de
-// edificios, ubicaciones, requisitos, aspectos) lo traduce src/
-// mod_battle_brothers_es/stronghold.nut en las definiciones; aquí va el resto,
-// con el único requisito que Squirrel arma con cifras. Casi todo está en la tabla Stronghold.Text
-// (ui/mods/const/stronghold_text.js), que se reescribe en sitio; lo poco que
-// va escrito dentro de los módulos se cambia envolviendo sus métodos, como en
-// legends_es.js. El modo de fallo es siempre el mismo: si Stronghold renombra
-// algo, ese texto vuelve a salir en inglés y la pantalla sigue funcionando.
+// Texts of the Stronghold base screen that are written in its JS and do not go through Rosetta.
+// What comes from Squirrel (names and descriptions of buildings, locations, requirements, looks)
+// is translated by src/mod_battle_brothers_es/stronghold.nut in the definitions. The rest goes
+// here, along with the only requirement that Squirrel builds with figures. Almost everything is
+// in the Stronghold.Text table (ui/mods/const/stronghold_text.js), which is rewritten in place.
+// The little that is written inside the modules is changed by wrapping their methods, as in
+// legends_es.js. The failure mode is always the same: if Stronghold renames something, that text
+// shows in English again and the screen keeps working.
 (function ()
 {
 	if (typeof Stronghold === 'undefined' || !Stronghold.Text) return;
@@ -14,9 +13,9 @@
 	var propio = function (_obj, _clave) { return Object.prototype.hasOwnProperty.call(_obj, _clave); };
 	var tr = function (_mapa, _texto) { return typeof _texto === 'string' && propio(_mapa, _texto) ? _mapa[_texto] : _texto; };
 
-	// Copia los valores de _es sobre _en, rama a rama. Solo se pisa lo que ya
-	// existe en _en y es del mismo tipo: una clave que Stronghold quite o
-	// renombre se queda fuera sin romper nada, y las funciones no se tocan.
+	// Copies the values of _es over _en, branch by branch. Only what already exists in _en and has
+	// the same type is overwritten: a key that Stronghold removes or renames is left out without
+	// breaking anything, and functions are left alone.
 	var vuelca = function (_en, _es)
 	{
 		for (var k in _es)
@@ -40,8 +39,8 @@
 		};
 	};
 
-	// Cambia el texto de los elementos hoja de _raiz que coinciden entero con
-	// una clave de _mapa, y aplica las expresiones de _variables a su HTML.
+	// Changes the text of the leaf elements of _raiz that match a key of _mapa in full, and applies
+	// the expressions of _variables to their HTML.
 	var retoca = function (_raiz, _mapa, _variables)
 	{
 		if (!_raiz || typeof _raiz.find !== 'function') return;
@@ -61,8 +60,8 @@
 		Requirements: 'Requisitos',
 		Advantages: 'Ventajas',
 		General: {
-			// Solo se usan dentro de frases («Mejora tu base a fuerte para
-			// poder construir caminos», «Mejora tu puesto avanzado a fuerte»).
+			// Only used inside sentences ("Mejora tu base a fuerte para poder construir caminos", "Mejora
+			// tu puesto avanzado a fuerte": upgrade your base, or your outpost, to a fort).
 			Tier1: 'puesto avanzado',
 			Tier2: 'fuerte',
 			Tier3: 'castillo',
@@ -270,7 +269,7 @@
 		}
 	});
 
-	// Lo que va escrito dentro de los módulos.
+	// What is written inside the modules.
 	var interfaz = {
 		'Your Base': 'Tu base',
 		'Leave': 'Salir',
@@ -282,7 +281,7 @@
 		'Town Stash': 'Almacén de la base',
 		'Player': 'Tú',
 		'Town': 'Base',
-		// Títulos de ventanas emergentes y rótulos de sus contenidos
+		// Popup titles and labels of their contents
 		'Change Name & Title': 'Cambiar nombre y título',
 		'Dismiss': 'Despedir',
 		'Warning': 'Aviso',
@@ -291,7 +290,7 @@
 		'Title': 'Título',
 		'Insufficient Stash Slot': 'Espacio insuficiente en el alijo'
 	};
-	// Las mismas formas que la pantalla de personaje del juego base.
+	// The same wording as the base game's character screen.
 	var variables = [
 		[/^Really dismiss (.*)\?$/, '¿Quieres despedir a $1?'],
 		[/^Really free (.*)\?$/, '¿Quieres liberar a $1?'],
@@ -312,9 +311,9 @@
 		return _texto;
 	};
 
-	// Nombres de los botones de la izquierda y títulos de cada módulo. La
-	// pantalla se crea al cargar stronghold_screen.js, antes que este fichero,
-	// así que se cambia la instancia ya creada.
+	// Names of the buttons on the left and titles of each module. The screen is created when
+	// stronghold_screen.js loads, before this file, so the instance already created is the one
+	// changed.
 	var botones = {
 		MainModule: ['Principal', 'Resumen'],
 		VisualsModule: ['Aspecto', 'Cambiar aspecto'],
@@ -341,11 +340,10 @@
 	if (typeof StrongholdScreen !== 'undefined')
 	{
 		envuelve(StrongholdScreen.prototype, 'create', function () { retoca(this.mContainer, interfaz, null); });
-		// El original baja a letra mediana el botón «Warehouse», que no le
-		// cabía. En castellano «Almacén» cabe y la que no cabe es
-		// «Ubicaciones»: 10,1 rem con letra normal y 9,0 con la mediana, que
-		// en la QA del 29/10 tampoco cupo («Warehouse» con la mediana, 8,4,
-		// sí). Con la pequeña mide 7,8.
+		// The original drops the "Warehouse" button to the medium font size, because it did not fit. In
+		// Spanish "Almacén" fits and the one that does not is "Ubicaciones": 10.1 rem at the normal
+		// size and 9.0 at the medium one, which did not fit either in the QA of 29 Oct ("Warehouse" at
+		// the medium size, 8.4, does). At the small size it measures 7.8.
 		envuelve(StrongholdScreen.prototype, 'createModuleOptionsButtons', function ()
 		{
 			this.mModules.StashModule.Button.removeClass('text-font-medium').addClass('text-font-normal');
@@ -353,8 +351,8 @@
 		});
 	}
 
-	// Sangrado de las filas del resumen y de los ajustes, que el original pinta
-	// pegadas al borde del recuadro.
+	// Indentation of the rows of the summary and of the settings, which the original draws right
+	// against the edge of the box.
 	try
 	{
 		$('<style type="text/css"/>').text(

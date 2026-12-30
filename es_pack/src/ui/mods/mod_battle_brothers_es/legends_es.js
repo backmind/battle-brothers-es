@@ -1,19 +1,20 @@
-// Textos de Legends que van escritos en su JS y no pasan por Rosetta. Legends
-// sustituye varios ficheros que este pack también sustituye (main_menu_module,
-// new_campaign_menu_module...) y gana Legends, así que el menú y la pantalla
-// de nueva campaña salían en inglés. Aquí no se sustituye ningún fichero: se
-// envuelven los métodos de Legends y se cambian los textos después, con las
-// mismas formas que los .js traducidos del pack, para que el juego base y
-// Legends digan lo mismo. El modo de fallo es siempre el mismo: si Legends
-// renombra algo, el envoltorio no se instala o su retoque falla en silencio y
-// ese texto vuelve a salir en inglés; Legends sigue funcionando igual.
+// Legends texts that are written in its JS and do not go through Rosetta.
+// Legends replaces several files that this pack also replaces
+// (main_menu_module, new_campaign_menu_module...) and Legends wins, so the menu
+// and the new campaign screen came out in English. No file is replaced here:
+// the Legends methods are wrapped and the texts are changed afterwards, with
+// the same wording as the pack's translated .js files, so that the base game
+// and Legends say the same thing. The failure mode is always the same: if
+// Legends renames something, the wrapper is not installed or its adjustment
+// fails silently and that text shows in English again. Legends keeps working
+// the same.
 (function ()
 {
 	var propio = function (_obj, _clave) { return Object.prototype.hasOwnProperty.call(_obj, _clave); };
 	var tr = function (_mapa, _texto) { return typeof _texto === 'string' && propio(_mapa, _texto) ? _mapa[_texto] : _texto; };
 
-	// Envuelve _obj[_nombre] para correr _despues tras el original. Si el
-	// método no existe, no hace nada; si _despues falla, lo traga.
+	// Wraps _obj[_nombre] to run _despues after the original. If the method does
+	// not exist, it does nothing. If _despues fails, the error is swallowed.
 	var envuelve = function (_obj, _nombre, _despues)
 	{
 		if (_obj === undefined || _obj === null || typeof _obj[_nombre] !== 'function') return;
@@ -26,8 +27,8 @@
 		};
 	};
 
-	// Cambia el texto de los elementos hoja de _raiz que coinciden palabra por
-	// palabra con una clave de _mapa. Lo que no está en el mapa no se toca.
+	// Changes the text of the leaf elements of _raiz that match a key of _mapa
+	// word for word. Whatever is not in the map is left alone.
 	var retoca = function (_raiz, _selector, _mapa)
 	{
 		_raiz.find(_selector).each(function ()
@@ -37,8 +38,8 @@
 		});
 	};
 
-	// Menú principal, de partida y de combate. Mientras corre _fn (conTextos),
-	// los botones y el título de los diálogos que crea se traducen por _mapa.
+	// Main menu, campaign menu and combat menu. While _fn runs (conTextos), the
+	// buttons and the dialog titles it creates are translated through _mapa.
 	var menu = {
 		'New Campaign': 'Nueva campaña',
 		'Load Campaign': 'Cargar campaña',
@@ -65,7 +66,8 @@
 			{
 				var args = Array.prototype.slice.call(arguments);
 				args[0] = tr(_mapa, _texto);
-				// El diálogo de "Retirarse" se crea al pulsar, ya fuera de _fn.
+				// The "Retirarse" (Retire) dialog is created on click, when _fn is already
+				// over.
 				if (_texto === 'Retire' && typeof args[1] === 'function')
 				{
 					var click = args[1];
@@ -114,12 +116,12 @@
 		}
 	}
 
-	// El menú principal ya está dibujado cuando el juego carga este fichero.
+	// The main menu is already drawn when the game loads this file.
 	try { retoca($('.main-menu-module'), '.label', menu); } catch (e) {}
 
-	// El aviso de abajo a la derecha (setMOTD, que Legends llama en connect).
-	// También llega pintado antes que este fichero: se envuelve para las
-	// siguientes veces y se repinta el que ya está.
+	// The notice at the bottom right (setMOTD, which Legends calls in connect). It
+	// is also painted before this file arrives: it is wrapped for the following
+	// times, and the one already there is repainted.
 	var motd = {
 		'Welcome to Legends. \n\n To report bugs, share strategies and ideas, or try out new test builds, join us on https://discord.gg/ZfCHGuC':
 			'Te damos la bienvenida a Legends. \n\n Para informar de errores, compartir estrategias e ideas o probar nuevas versiones de prueba, únete a nosotros en https://discord.gg/ZfCHGuC'
@@ -135,18 +137,18 @@
 			{
 				if (pintado.text().indexOf('Welcome to Legends.') !== 0) return;
 				pintado.html(XBBCODE.process({ text: motd[_en], removeMisalignedTags: false, addInLineBreaks: true }).html);
-				// El repintado borra la línea del pack (portada_es.js): se repone.
+				// The repaint erases the pack's line (portada_es.js): it is put back.
 				if (typeof window.BattleBrothersEsPortada === 'function') window.BattleBrothersEsPortada();
 			});
 		} catch (e) {}
 	}
 
-	// El aviso de DLC que faltan (setLMOTD) lo monta Squirrel concatenando trozos,
-	// así que llega como una sola cadena que Rosetta no reconoce: se traduce por
-	// trozos. Los apóstrofos sobrantes son los que escribe Legends.
-	// Las claves de Legends 19 van antes que las de la 20: «...North' DLC» (20)
-	// es el principio de «...North' DLC'» (19), y aplicada antes dejaría suelto
-	// el apóstrofo de la 19.
+	// The missing DLC notice (setLMOTD) is built by Squirrel by concatenating
+	// fragments, so it arrives as a single string that Rosetta does not recognize:
+	// it is translated fragment by fragment. The stray apostrophes are the ones
+	// Legends writes. The Legends 19 keys go before those of 20: "...North' DLC"
+	// (20) is the beginning of "...North' DLC'" (19), and if it were applied first
+	// it would leave the apostrophe from 19 dangling.
 	var lmotd = {
 		'You are missing critical files!': '¡Te faltan archivos esenciales!',
 		'\nLegends extensively uses features and assets from all official DLC. We would not be able to offer this mod experience without all the awesome work from Overhype.':
@@ -181,10 +183,10 @@
 		} catch (e) {}
 	}
 
-	// Pantalla de nueva campaña. Sus rótulos son HTML a pelo dentro de
-	// createDIV, y los botones de pie cambian de texto al navegar entre los
-	// tres paneles con changeButtonText: se retocan los rótulos al acabar de
-	// dibujarla y se traduce el cambio de texto de esos dos botones.
+	// New campaign screen. Its labels are raw HTML inside createDIV, and the
+	// footer buttons change text with changeButtonText when moving between the
+	// three panels: the labels are adjusted once the screen is drawn, and the text
+	// change of those two buttons is translated.
 	var campania = {
 		'New Campaign': 'Nueva campaña',
 		'Company Origin': 'Origen de la compañía',
@@ -237,9 +239,9 @@
 	if (typeof NewCampaignMenuModule !== 'undefined')
 		envuelve(NewCampaignMenuModule.prototype, 'createDIV', function () { traduceCampania(this); });
 
-	// Cabeceras de grupo de la lista de orígenes (Legends 20, addScenarioHeader):
-	// se dibujan al llegar los orígenes, después de createDIV. Las de los
-	// submods traen su propio texto y no se tocan.
+	// Group headers of the origin list (Legends 20, addScenarioHeader): they are
+	// drawn when the origins arrive, after createDIV. The ones from submods bring
+	// their own text and are left alone.
 	var gruposOrigen = { 'Solo Avatar': 'Con avatar', 'Special': 'Especiales', 'Custom': 'A medida', 'Random': 'Aleatorios' };
 	var traduceCabecera = function (_cabecera)
 	{
@@ -254,22 +256,22 @@
 			traduceCabecera(_fila.children().last());
 		});
 	try { traduceCampania(Screens.MainMenuScreen.mNewCampaignModule); } catch (e) {}
-	// El menú principal recibe los orígenes al conectarse, antes de que el juego
-	// cargue este fichero: las cabeceras ya están pintadas y se repasan aquí.
+	// The main menu receives the origins when it connects, before the game loads
+	// this file: the headers are already painted and are gone over here.
 	try
 	{
 		Screens.MainMenuScreen.mNewCampaignModule.mScenariosRow.children().each(function () { traduceCabecera($(this)); });
 	} catch (e) {}
 
-	// Pantallas que Legends añade o sustituye (campamento, obituario, séquito,
-	// tiendas, cargar y guardar, cabecera del personaje). Sus textos fijos van
-	// escritos en el JS, así que se retocan los elementos hoja ya dibujados, con
-	// el mismo mapa exacto. Lo que Squirrel manda a esas pantallas (títulos y
-	// subtítulos del campamento, nombres de tienda, el aviso del menú) no se toca
-	// aquí: lo traduce Rosetta o un enganche de Squirrel. Los textos son los que
-	// el pack ya usa en sus .js traducidos del juego base.
+	// Screens that Legends adds or replaces (camp, obituary, retinue, shops, load
+	// and save, character header). Their fixed texts are written in the JS, so the
+	// leaf elements already drawn are adjusted, again with a map of exact matches.
+	// What Squirrel sends to those screens (camp titles and subtitles, tent names,
+	// the menu notice) is not touched here: Rosetta or a Squirrel hook translates
+	// it. The texts are the ones the pack already uses in its translated .js files
+	// of the base game.
 	var interfaz = {
-		// Botones
+		// Buttons
 		'Leave': 'Salir',
 		'Camp': 'Campamento',
 		'Save': 'Guardar',
@@ -285,7 +287,7 @@
 		'Craft': 'Elaborar',
 		'Craft Forever': 'Fabricar siempre',
 		'Building': 'Edificio',
-		// Títulos de diálogos y ventanas emergentes
+		// Dialog and popup titles
 		'Obituary': 'Obituario',
 		'Load Campaign': 'Cargar campaña',
 		'Save Campaign': 'Guardar campaña',
@@ -304,7 +306,7 @@
 		'Rest': 'Descanso',
 		'Scout': 'Exploración',
 		'Training': 'Entrenamiento',
-		// Cabeceras y rótulos
+		// Headers and labels
 		'Name': 'Nombre',
 		'Name:': 'Nombre:',
 		'Title': 'Título',
@@ -336,7 +338,7 @@
 		'New Savegame': 'Nuevo guardado',
 		'Add to obituary?': '¿Añadir al obituario?',
 		'Click here to level up!': '¡Sube de nivel!',
-		// Legends 20: relaciones, séquito, pintor y obituario.
+		// Legends 20: relations, retinue, painter and obituary.
 		'Factions & Relations': 'Facciones y relaciones',
 		'Purchase Camp Tools': 'Comprar útiles de acampada',
 		'Mainhand': 'Mano principal',
@@ -346,8 +348,8 @@
 		'No one has been assigned to this tent.': 'No hay nadie asignado a esta tienda.'
 	};
 
-	// Textos con partes variables, como pares [expresión, sustitución] sobre el
-	// HTML de un elemento. El nombre del personaje o de la partida se conserva.
+	// Texts with variable parts, as [expression, replacement] pairs applied to the
+	// HTML of an element. The name of the character or of the saved game is kept.
 	var variables = [
 		[/^Really dismiss (.*)\?$/, '¿Quieres despedir a $1?'],
 		[/^Really free (.*)\?$/, '¿Quieres liberar a $1?'],
@@ -371,20 +373,20 @@
 		});
 	};
 
-	// Cada contenedor se retoca una sola vez. La marca va en el contenedor y no
-	// en el módulo, porque el juego puede volver a dibujar el módulo entero.
+	// Each container is adjusted only once. The mark goes on the container and not
+	// on the module, because the game may draw the whole module again.
 	var traduceVista = function (_m)
 	{
 		if (!_m || !_m.mContainer || _m.mContainer.data('es_legends')) return;
 		_m.mContainer.data('es_legends', true);
-		// «Up Front» es «Total» donde se paga una vez; al contratar en la ciudad
-		// viene después el pago diario, y ahí es «Inicial».
+		// "Up Front" is "Total" where you pay once. When hiring in a town the daily
+		// pay comes after it, and there it is "Inicial" ("Initial").
 		if (_m.mContainer.find('.is-daily-costs').length > 0) retoca(_m.mContainer, '.costs-label', { 'Up Front': 'Inicial' });
 		retoca(_m.mContainer, '*', interfaz);
 	};
 
-	// Variantes de envuelve: el original devuelve algo que hay que retocar, o se
-	// necesita el valor de retorno además de los argumentos.
+	// Variants of envuelve: the original returns something that has to be
+	// adjusted, or the return value is needed besides the arguments.
 	var envuelveRet = function (_obj, _nombre, _despues)
 	{
 		if (_obj === undefined || _obj === null || typeof _obj[_nombre] !== 'function') return;
@@ -397,8 +399,8 @@
 		};
 	};
 
-	// Creadores de contenido de ventanas emergentes: se retocan la ventana (su
-	// título y sus botones, que ya existen) y el contenido que devuelven.
+	// Functions that create popup content: both the window (its title and its
+	// buttons, which already exist) and the content they return are adjusted.
 	var envuelvePopup = function (_obj, _nombre)
 	{
 		envuelveRet(_obj, _nombre, function (_ret, _args)
@@ -424,14 +426,15 @@
 	{
 		var clase = window[_nombre];
 		if (typeof clase !== 'function') return;
-		// Al dibujarse, y al mostrarse por si ya estaba dibujado cuando cargó este fichero.
+		// When drawn, and when shown in case it was already drawn when this file
+		// loaded.
 		envuelve(clase.prototype, 'createDIV', function () { traduceVista(this); });
 		envuelve(clase.prototype, 'show', function () { traduceVista(this); });
 	});
 
-	// Ventanas emergentes que se crean al pulsar un botón. Los cinco botones de la
-	// tienda de caza llevan como texto la clave del modo, que es también su ID para
-	// Squirrel y para el tooltip: solo se cambia lo que se pinta, nunca el ID.
+	// Popups created when a button is clicked. The five buttons of the hunting
+	// tent have as their text the key of the mode, which is also its ID for
+	// Squirrel and for the tooltip: only what is painted changes, never the ID.
 	var modosCaza = {
 		'Default': 'Por defecto',
 		'Cook': 'Cocina',
@@ -450,12 +453,13 @@
 			});
 		});
 
-	// Legends 20: configuración de la recolección. Cada botón dice «<modo>: ON»
-	// u «OFF», y al pulsarlo su callback lo reescribe con data('ID'), que es el
-	// modo en inglés y lo que vuelve a Squirrel. Mientras se crea la ventana,
-	// createTextButton traduce lo pintado y envuelve el callback para volver a
-	// traducirlo después de cada clic; data('ID') no se toca. El título lo pone
-	// fijos («Configuration») y el de la del sanador llega de Squirrel.
+	// Legends 20: gathering configuration. Each button says "<mode>: ON" or "OFF",
+	// and when it is clicked its callback rewrites it with data('ID'), which is
+	// the mode in English and what goes back to Squirrel. While the window is
+	// being created, createTextButton translates what is painted and wraps the
+	// callback to translate it again after each click. data('ID') is left alone.
+	// The title is handled by `fijos` ("Configuration"), and the title of the
+	// healer's window comes from Squirrel.
 	var modosRecoleccion = { 'Foraging': 'Forrajeo', 'Hunting': 'Caza', 'Mining': 'Minería', 'Woodcutting': 'Tala' };
 	var estadoModo = function (_texto)
 	{
@@ -487,8 +491,8 @@
 		};
 	}
 
-	// Legends 20: los dos umbrales de automatización del inventario (clic
-	// derecho en marcar para reparar o para desguazar).
+	// Legends 20: the two inventory automation thresholds (right click on mark for
+	// repair or for salvage).
 	if (typeof CharacterScreenInventoryListModule !== 'undefined'
 		&& typeof CharacterScreenInventoryListModule.prototype.createAutomationThresholdSettingsPopup === 'function')
 	{
@@ -505,10 +509,10 @@
 		};
 	}
 
-	// Tienda de fabricación: loadFromData enseña sus filtros solo si el título es
-	// "Crafting", y Squirrel lo manda traducido (legends.nut, queryLoad). El
-	// inglés viaja en TitleEn: el original recibe una copia con ese título y el
-	// castellano se pinta después.
+	// Crafting tent: loadFromData shows its filters only if the title is
+	// "Crafting", and Squirrel sends it translated (legends.nut, queryLoad). The
+	// English travels in TitleEn: the original receives a copy with that title and
+	// the Spanish is painted afterwards.
 	if (typeof CampScreenCraftingDialogModule !== 'undefined'
 		&& typeof CampScreenCraftingDialogModule.prototype.loadFromData === 'function')
 	{
@@ -529,8 +533,8 @@
 			envuelvePopup(CharacterScreenLeftPanelHeaderModule.prototype, _nombre);
 		});
 
-	// Formaciones: el título del módulo es HTML a pelo y el diálogo de renombrar
-	// no pasaba por envuelvePopup (su título ya está en fijos).
+	// Formations: the module title is raw HTML and the rename dialog did not go
+	// through envuelvePopup (its title is already in `fijos`).
 	if (typeof CharacterScreenFormationsModule !== 'undefined')
 	{
 		envuelve(CharacterScreenFormationsModule.prototype, 'createDIV', function ()
@@ -554,7 +558,7 @@
 			retoca(this.mListScrollContainer, '.label', interfaz);
 		});
 
-	// Barra de experiencia de la cabecera del personaje.
+	// Experience bar in the character header.
 	if (typeof $.fn.changeProgressbarLabel === 'function')
 	{
 		var etiqueta = $.fn.changeProgressbarLabel;
@@ -566,10 +570,10 @@
 		};
 	}
 
-	// Botones, pestañas y títulos de ventanas emergentes que Legends escribe en
-	// inglés en los ficheros que sustituye (lista de hermanos, ventajas, botín,
-	// formaciones, diálogo táctico). Los .js del pack ya los crean en castellano,
-	// así que una clave inglesa de este mapa solo puede venir de Legends.
+	// Buttons, tabs and popup titles that Legends writes in English in the files
+	// it replaces (brothers list, perks, loot, formations, tactical dialog). The
+	// pack's .js files already create them in Spanish, so an English key of this
+	// map can only come from Legends.
 	var fijos = {
 		'Start Battle': 'Empezar batalla',
 		'Statistics': 'Estadísticas',
@@ -585,8 +589,8 @@
 		'Change Formation Name': 'Cambiar nombre de la formación',
 		'Stash': 'Alijo',
 		'Professions': 'Profesiones',
-		// Legends 20: ventana de ventajas conocidas, desbloqueo de profesión,
-		// ventanas de configuración del campamento, sanador y séquito.
+		// Legends 20: known perks window, profession unlock, configuration windows of
+		// the camp, healer and retinue.
 		'Perks and Professions': 'Ventajas y profesiones',
 		'Unlock Profession': 'Desbloquear profesión',
 		'Configuration': 'Configuración',
@@ -594,15 +598,15 @@
 		'Intensive: On': 'Intensivos: sí',
 		'Intensive: Off': 'Intensivos: no',
 		'Purchase': 'Comprar',
-		// Diálogo previo al combate, que Legends trae desde la 20.0.11.
+		// Pre-combat dialog, which Legends has shipped since 20.0.11.
 		'Engage!': '¡Ataquen!',
 		'To Arms!': '¡A las armas!'
 	};
-	// El botón de la tienda en la pantalla del comandante mide unos 17.5rem,
-	// pero el marco dibujado en su imagen deja 15.5 por dentro, y no hay sitio
-	// para ensancharlo: el texto se queda en 15. Se baja la letra lo justo, con
-	// el ancho del texto calculado por tipos de letra, como en anchos_es.js, que
-	// hace lo mismo con las pestañas de Ajustes de mods.
+	// The tent button on the commander's screen measures about 17.5rem, but the
+	// frame drawn in its image leaves 15.5 inside, and there is no room to widen
+	// it: the text is kept to 15. The font size is lowered just enough, with the
+	// text width calculated by letter types, as in anchos_es.js, which does the
+	// same with the Mod settings tabs.
 	var anchoEm = function (_texto)
 	{
 		var total = 0;
@@ -639,10 +643,10 @@
 		};
 	});
 
-	// Velocidades del campamento en la ficha (Legends 20): cada tienda tiene
-	// unos 8rem para el nombre, en una sola línea, y «Encantamiento» mide 9.7.
-	// Se estrecha el icono, se baja la letra a 1.2rem y los nombres de varias
-	// palabras largas parten en dos líneas.
+	// Camp speeds on the character screen (Legends 20): each tent has about 8rem
+	// for its name, on a single line, and "Encantamiento" measures 9.7. The icon
+	// is narrowed, the font size is lowered to 1.2rem and names with several long
+	// words break into two lines.
 	if (typeof CharacterScreenProfessionModule !== 'undefined')
 		envuelve(CharacterScreenProfessionModule.prototype, 'updateCampPanel', function ()
 		{
@@ -656,11 +660,11 @@
 			});
 		});
 
-	// Pestañas del panel derecho de la ficha (Legends 20 trae su copia del
-	// módulo). updateButtonsByBrother y updateButtonsByInventoryMode reescriben
-	// su texto con .html() en cada selección de hermano y en cada cambio de modo
-	// de inventario: «Perks (<span>2</span>)», «Ground»... Se traducen después,
-	// conservando el <span> con los puntos.
+	// Tabs of the right panel of the character screen (Legends 20 has its own copy
+	// of the module). updateButtonsByBrother and updateButtonsByInventoryMode
+	// rewrite their text with .html() every time a brother is selected and every
+	// time the inventory mode changes: "Perks (<span>2</span>)", "Ground"... They
+	// are translated afterwards, keeping the <span> with the points.
 	var pestanas = { 'Stash': 'Alijo', 'Ground': 'Suelo', 'Perks': 'Ventajas', 'Professions': 'Profesiones' };
 	var traducePestana = function (_boton)
 	{
@@ -684,7 +688,7 @@
 		});
 	}
 
-	// Barbero: los rótulos de cada control llegan como primer argumento.
+	// Barber: the labels of each control arrive as the first argument.
 	if (typeof WorldTownScreenBarberDialogModule !== 'undefined')
 	{
 		var barbero = {
@@ -706,7 +710,8 @@
 			};
 	}
 
-	// Tienda: avisos al vender. Solo se traduce lo que se pinta (Prompt y Text).
+	// Shop: notices when selling. Only what is painted (Prompt and Text) is
+	// translated.
 	if (typeof WorldTownScreenShopDialogModule !== 'undefined')
 		envuelveRet(WorldTownScreenShopDialogModule.prototype, 'getSwapConfirmationOptionsFromResult', function (_ret)
 		{
@@ -721,8 +726,8 @@
 			_ret.Text = tr(venta, _ret.Text);
 		});
 
-	// Diálogo previo al combate: Legends trae su copia desde la 20.0.11, con la
-	// lista de enemigos entera. Los botones los traduce `fijos`.
+	// Pre-combat dialog: Legends has shipped its own copy since 20.0.11, with the
+	// full list of enemies. The buttons are translated by `fijos`.
 	if (typeof WorldCombatDialog !== 'undefined')
 		envuelve(WorldCombatDialog.prototype, 'loadFromData', function ()
 		{
@@ -736,7 +741,8 @@
 			});
 		});
 
-	// Resultado del combate: cabeceras del botín y del alijo, y aviso de inventario reducido.
+	// Combat result: headers of the loot and of the stash, and the reduced
+	// inventory notice.
 	if (typeof TacticalCombatResultScreenLootPanel !== 'undefined')
 		envuelve(TacticalCombatResultScreenLootPanel.prototype, 'createDIV', function ()
 		{
@@ -750,9 +756,10 @@
 				'Si continúas, se borrarán los últimos $1 objetos de tu alijo.'));
 		});
 
-	// Contratar seguidor (séquito): las cajas de descripción y de efectos miden
-	// más que el hueco que tienen (absolutas, de alto fijo), y el castellano,
-	// más largo, se montaba sobre lo de debajo. Se acortan para que hagan scroll.
+	// Hiring a follower (retinue): the description and effects boxes measure more
+	// than the space they have (absolute, with a fixed height), and the Spanish,
+	// which is longer, ran over what is below. They are shortened so that they
+	// scroll.
 	if (typeof WorldCampfireScreenHireDialogModule !== 'undefined')
 	{
 		envuelve(WorldCampfireScreenHireDialogModule.prototype, 'createDIV', function ()
@@ -769,18 +776,19 @@
 		});
 	}
 
-	// Aviso de la barra superior al acampar: el contenedor mide 12.8rem y
-	// «ACAMPANDO» no cabe, así que la línea desbordaba hacia la derecha
-	// (text-align no centra una línea que desborda). Se ensancha la caja y se
-	// centra con margen negativo, (12.8 - ancho) / 2. El salto del encabezado
-	// se hace explícito: en HTML el \n es un espacio.
-	// El día de la barra del mapa. Legends 20 trae su propia copia del módulo, que
-	// gana a la del pack, y onTimeInformation escribe «Day n» en cada cambio de
-	// hora. Envolver onTimeInformation no sirve: el constructor del módulo la
-	// registra con jQuery.proxy, y screens.js construye las pantallas antes de que
-	// el juego cargue este fichero, así que la hora sigue llegando a la función
-	// original. Lo que se cambia es el elemento donde escribe, al dibujarse (la
-	// pantalla del mapa se dibuja al entrar en partida, después de esta carga).
+	// Notice in the top bar when camping: the container measures 12.8rem and
+	// "ACAMPANDO" does not fit, so the line overflowed to the right (text-align
+	// does not center a line that overflows). The box is widened and centered with
+	// a negative margin, (12.8 - width) / 2. The line break of the heading is made
+	// explicit: in HTML the \n is a space.
+	//
+	// The day in the map bar. Legends 20 has its own copy of the module, which
+	// wins over the pack's, and onTimeInformation writes "Day n" at every change
+	// of hour. Wrapping onTimeInformation does not work: the module's constructor
+	// registers it with jQuery.proxy, and screens.js builds the screens before the
+	// game loads this file, so the time keeps reaching the original function. What
+	// gets changed is the element it writes to, when it is drawn (the map screen
+	// is drawn on entering a campaign, after this file loads).
 	var traduceDia = function (_m)
 	{
 		var texto = _m && _m.mDayTimeText;
@@ -810,8 +818,8 @@
 			centra(this.mPausedSpacebarDiv, 40);
 		});
 
-	// Menú principal: el anuncio lleva una imagen dentro, así que se cambia
-	// solo su primer nodo de texto.
+	// Main menu: the advertisement has an image inside, so only its first text
+	// node is changed.
 	var anuncio = function (_m)
 	{
 		var nodo = _m.mMarketing.contents().get(0);
@@ -821,8 +829,8 @@
 		envuelve(MainMenuScreen.prototype, 'addCrossMarketing', function () { anuncio(this); });
 	try { anuncio(Screens.MainMenuScreen); } catch (e) {}
 
-	// Obituario: el subtítulo lo escribe loadFromData con .text() cada vez que
-	// llega la lista, y el número de caídos va dentro de la frase.
+	// Obituary: loadFromData writes the subtitle with .text() every time the list
+	// arrives, and the number of fallen men goes inside the sentence.
 	if (typeof WorldObituaryScreen !== 'undefined')
 		envuelve(WorldObituaryScreen.prototype, 'loadFromData', function ()
 		{
@@ -836,9 +844,9 @@
 			}, texto));
 		});
 
-	// Filtro de armadura del inventario (Legends): los rótulos son HTML a pelo en
-	// un panel que cuelga de createDIV. Solo existe fuera del combate. Se retoca
-	// también al mostrar por si este fichero carga antes que el de Legends.
+	// Armor filter of the inventory (Legends): the labels are raw HTML in a panel
+	// that is added in createDIV. It only exists outside combat. It is also
+	// adjusted on show, in case this file loads before the Legends one.
 	if (typeof CharacterScreenInventoryListModule !== 'undefined')
 	{
 		var filtroArmadura = function ()
@@ -849,8 +857,9 @@
 		envuelve(CharacterScreenInventoryListModule.prototype, 'show', filtroArmadura);
 	}
 
-	// Partidas de otra versión o sin el DLC en cargar y guardar: el rótulo va como
-	// literal al día de la lista, tanto en los .js de Legends como en los del pack.
+	// Saved games from another version or without the DLC in load and save: the
+	// label is passed as a literal to the function that writes the day in the
+	// list, both in the Legends .js files and in the pack's.
 	if (typeof $.fn.assignListCampaignDayName === 'function')
 	{
 		var diaPartida = $.fn.assignListCampaignDayName;

@@ -1,17 +1,17 @@
-// Textos de MSU que van escritos en su JS y no pasan por Rosetta: la cabecera
-// y los botones de la pantalla de ajustes, el botón "Mod Options" de los
-// menús y las ventanas de avisos de MSU y de Modern Hooks. No sustituye
-// ningún fichero de MSU: envuelve sus métodos y cambia los textos después.
+// MSU texts that are written in its JS and do not go through Rosetta: the
+// header and the buttons of the settings screen, the "Mod Options" button of
+// the menus and the notice windows of MSU and Modern Hooks. It replaces no MSU
+// file: it wraps its methods and changes the texts afterwards.
 //
-// Si una versión nueva de MSU renombra algo de lo que se toca aquí, el
-// envoltorio no se instala o su retoque falla en silencio: MSU sigue
-// funcionando igual y esos textos vuelven a salir en inglés. Nunca al revés.
+// If a new version of MSU renames any of the things touched here, the wrapper
+// is not installed or its adjustment fails silently: MSU keeps working the
+// same and those texts show in English again. Never the other way round.
 (function ()
 {
 	var subtitulo = 'Elige un mod de la lista';
 
-	// Envuelve _obj[_nombre] para correr _despues tras el original. Si el
-	// método no existe, no hace nada; si _despues falla, lo traga.
+	// Wraps _obj[_nombre] to run _despues after the original. If the method does
+	// not exist, it does nothing. If _despues fails, the error is swallowed.
 	var envuelve = function (_obj, _nombre, _despues)
 	{
 		if (_obj === undefined || typeof _obj[_nombre] !== 'function') return;
@@ -28,15 +28,16 @@
 	{
 		var pantalla = ModSettingsScreen.prototype;
 
-		// Legends 20 (ui/mods/msu_new_campaign_dialog.js) envuelve switchToPage y
-		// en cada cambio de página reescribe el título y el botón de guardar:
-		// «New Campaign» y «Start Campaign» en su página de campaña nueva, y «Mod
-		// Settings» y «Save» en las demás. Decide por _page.name, que Rosetta
-		// traduce en getUIData («Campaign Options» llega como «Campaña»), así que
-		// con el pack nunca reconoce su página: la campaña nueva salía con la
-		// lista de mods a la vista y el botón «Save». Aquí se decide por
-		// _page.id, que no se traduce, y se hace lo mismo que Legends en
-		// castellano. En las demás páginas se traduce lo que haya escrito.
+		// Legends 20 (ui/mods/msu_new_campaign_dialog.js) wraps switchToPage and
+		// rewrites the title and the save button at every page change: "New
+		// Campaign" and "Start Campaign" on its new campaign page, and "Mod
+		// Settings" and "Save" on the others. It decides by _page.name, which
+		// Rosetta translates in getUIData ("Campaign Options" arrives as "Campaña"),
+		// so with the pack it never recognizes its page: the new campaign came out
+		// with the mod list in view and the "Save" button. Here the decision is made
+		// by _page.id, which is not translated, and the same thing Legends does is
+		// done in Spanish. On the other pages, whatever is written there is
+		// translated.
 		var paginasCampania = ['Campaign Options', 'Map Options'];
 		var rotulos = {
 			'Mod Settings': 'Ajustes de mods',
@@ -65,10 +66,10 @@
 			traduceTexto(boton);
 		};
 
-		// El envoltorio tiene que quedar por fuera del de Legends, y el orden en
-		// que el juego carga los JS de los mods no está garantizado. Se instala
-		// aquí y otra vez antes de cada show, cuando ya están todos cargados; si
-		// el de fuera ya es el nuestro, no se vuelve a envolver.
+		// The wrapper has to end up outside the Legends one, and the order in which
+		// the game loads the mods' JS is not guaranteed. It is installed here and
+		// again before each show, when all of them are already loaded. If the
+		// outermost one is already ours, it is not wrapped again.
 		var instalaAjustaPagina = function ()
 		{
 			var actual = pantalla.switchToPage;
@@ -100,8 +101,8 @@
 			this.mContainer.find('.main-cancel-button').changeButtonText('Cancelar');
 			this.mContainer.find('.main-reset-button').changeButtonText('Restablecer');
 			this.mContainer.find('.main-apply-button').changeButtonText('Aplicar');
-			// "Save" guarda y cierra (MSU lo llama OK): con "Aplicar" al lado,
-			// la convención de los diálogos en castellano es "Aceptar".
+			// "Save" saves and closes (MSU calls it OK): with "Aplicar" ("Apply") next
+			// to it, the convention for dialogs in Spanish is "Aceptar" ("OK").
 			this.mContainer.find('.main-save-button').changeButtonText('Aceptar');
 		});
 
@@ -110,10 +111,10 @@
 			this.mDialogContainer.findDialogSubTitle().html(subtitulo);
 		});
 
-		// La ficha del pack son títulos de MSU con párrafos dentro. MSU da a
-		// cada título una fila de 4rem fija (los párrafos se montarían) y un
-		// tooltip con su nombre (enseñaría el HTML): se ajusta la fila y se
-		// quita el tooltip. Solo en la página de este pack.
+		// The pack's info page is made of MSU titles with paragraphs inside. MSU
+		// gives each title a fixed 4rem row (the paragraphs would overlap) and a
+		// tooltip with its name (it would show the HTML): the row is adjusted and
+		// the tooltip removed. Only on this pack's page.
 		envuelve(pantalla, 'switchToPage', function (_panel)
 		{
 			if (_panel.id !== 'mod_battle_brothers_es') return;
@@ -128,11 +129,11 @@
 		});
 	}
 
-	// El botón "Mod Options" lo crea addModOptionsButton con el texto escrito
-	// en JS. Mientras corre, createTextButton cambia ese rótulo y nada más.
-	// El del menú principal ya está dibujado cuando el juego carga este
-	// fichero, así que ése se renombra aquí mismo; los menús de partida y de
-	// combate se crean después y los cubre el envoltorio.
+	// The "Mod Options" button is created by addModOptionsButton with the text
+	// written in JS. While it runs, createTextButton changes that label and
+	// nothing else. The one in the main menu is already drawn when the game loads
+	// this file, so that one is renamed right here. The campaign and combat menus
+	// are created later and the wrapper covers them.
 	try
 	{
 		$('.ui-control .label').filter(function () { return $(this).text() === 'Mod Options'; })
@@ -158,12 +159,12 @@
 		};
 	}
 
-	// Las dos ventanas de avisos: la de MSU (popup.js), con la que salen los
-	// avisos de mods y las actualizaciones, y la de errores de Modern Hooks
-	// (fps_module.js). Rosetta exige MSU, así que este fichero siempre carga.
-	// Las dos pueden estar ya dibujadas cuando llega (los JS tardíos cargan
-	// después de que MSU y MH registren sus pantallas): además de envolver lo
-	// que reescribe sus textos, se retoca la que haya.
+	// The two notice windows: the MSU one (popup.js), which shows the mod notices
+	// and the updates, and the Modern Hooks error one (fps_module.js). Rosetta
+	// requires MSU, so this file always loads. Both may already be drawn when it
+	// arrives (late JS files load after MSU and MH register their screens):
+	// besides wrapping whatever rewrites their texts, any window already there is
+	// adjusted.
 	var rotulosAviso = {
 		'Info Popup': 'Aviso',
 		'Mod Error': 'Error de mod',
@@ -182,9 +183,10 @@
 		try { return Screens[_nombre]; } catch (e) { return undefined; }
 	};
 
-	// MSU: el título fijo, el botón que setForceQuit reescribe («Quit Game» u
-	// «Ok»), el recuento del recuadro pequeño y, en cada actualización que monta
-	// msu_connection.js, «(Update Available)» y el texto que alterna al pulsar.
+	// MSU: the fixed title, the button that setForceQuit rewrites ("Quit Game" or
+	// "Ok"), the count in the small box and, in each update that
+	// msu_connection.js builds, "(Update Available)" and the text that toggles on
+	// click.
 	var notasParche = {
 		'Click to hide patch notes': 'Haz clic para ocultar las notas del parche',
 		'Click to show patch notes': 'Haz clic para ver las notas del parche'
@@ -197,7 +199,8 @@
 			var e = $(this);
 			e.html(e.html().replace(/ \(Update Available\)$/, ' (actualización disponible)'));
 		});
-		// MSU reescribe el texto en su propio clic; este va enlazado después.
+		// MSU rewrites the text in its own click handler; this one is bound after
+		// it.
 		var notas = function ()
 		{
 			_c.find('div').each(function ()
@@ -237,9 +240,9 @@
 		try { retocaMSU(pantallaRegistrada('MSUPopup')); } catch (e) {}
 	}
 
-	// Modern Hooks: «Mod Error» o «Fatal Mod Error» y el botón, que forceQuit
-	// cambia entre «Ok» y «Quit Game». Los mensajes son los del error, técnicos,
-	// y se quedan como llegan.
+	// Modern Hooks: "Mod Error" or "Fatal Mod Error" and the button, which
+	// forceQuit switches between "Ok" and "Quit Game". The messages are those of
+	// the error, technical, and stay as they arrive.
 	if (typeof ModernHooksConnection !== 'undefined')
 	{
 		var retocaMH = function (_mh)
@@ -253,11 +256,11 @@
 		try { retocaMH(pantallaRegistrada('ModernHooksConnection')); } catch (e) {}
 	}
 
-	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
-	// valor tal cual, que es inglés y es también lo que Legends compara (por
-	// ejemplo "Enabled"). Solo se cambia lo que se pinta, nunca el valor, y
-	// solo si todos los valores del ajuste tienen traducción: así no se mezclan
-	// idiomas dentro de un mismo botón.
+	// Mod settings (MSU): the buttons of the list settings show the value as is,
+	// which is English and is also what Legends compares (for example "Enabled").
+	// Only what is painted changes, never the value, and only if all the values
+	// of the setting have a translation: that way languages are not mixed within
+	// one button.
 	var ajustes = {
 		'Disabled': 'Desactivado',
 		'Enabled': 'Activado',
@@ -278,8 +281,8 @@
 		'Always': 'Siempre',
 		'Default': 'Por defecto',
 		'Limited': 'Limitado',
-		// Reforged. Los nombres son los que usan las descripciones de esos
-		// ajustes en su corpus.
+		// Reforged. The names are the ones used by the descriptions of those
+		// settings in its corpus.
 		'Vanilla': 'Original',
 		'Negotiation': 'Negociación',
 		'Overview': 'Descripción general',
@@ -304,8 +307,8 @@
 		'Parchment': 'Pergamino',
 		'Beside': 'Al lado',
 		'Above': 'Encima',
-		// Sellswords: compañías hostiles y la ventaja de su origen. Su código
-		// compara el valor inglés (mod_sellswords.nut, sellswords_scenario.nut).
+		// Sellswords: hostile companies and the perk of its origin. Its code
+		// compares the English value (mod_sellswords.nut, sellswords_scenario.nut).
 		'Enabled until destroyed': 'Activado hasta su destrucción',
 		'Back to Basics': 'Volver a lo básico',
 		'Backstabber': 'Oportunista',
