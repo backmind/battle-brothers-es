@@ -2,7 +2,7 @@ if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version) < ::Hooks.SQClass.ModVersion("0.5.0")) return;
 
 local rosetta = {
-    mod = {id = "mod_sellswords", version = "9.1.6"}
+    mod = {id = "mod_sellswords", version = "9.1.7"}
     author = "..."
     lang = "es"
 }
@@ -37,6 +37,9 @@ local pairs = [
     // en = "beard"
     // en = "hair"
     // en = "accessory"
+    // FILE: mod_sellswords\config\ssu_higgarian.nut
+    // en = "polearm"  // nombre de script del arma, no se muestra
+    // en = "whip"  // nombre de script del arma, no se muestra
     // FILE: mod_sellswords\config\ssu_necro_item_types.nut
     // en = "Ancient"
     // en base_es
@@ -9758,6 +9761,28 @@ local pairs = [
     {
         en = "A huge two-handed blade with a rough, jagged edge. The Orcs use this for carving through giants. Not well suited for human hands."
         es = "Una enorme hoja a dos manos con un filo tosco y dentado. Los orcos la usan para trinchar gigantes. No es muy adecuada para manos humanas."
+    }
+    // Las armas higgarianas (9.1.7) montan su nombre y su descripción con los del
+    // arma base; el hueco lo traduce sellswords.nut. «De acero» evita concordar.
+    // context: ::SSU.Strings.ssu_higgarian_weapon.Name
+    {
+        en = "Higgarian {1}"
+        es = "{1} de acero higgariano"
+    }
+    // context: ::SSU.Strings.ssu_higgarian_weapon.Description
+    {
+        en = "{1} This one is forged from Higgarian steel, a rare pale metal that can only be refined in the volcanic Higgarian mountains. Flawless and all but unbreakable, it holds on to heat like nothing else and is always warm to the touch, growing hot near the unnatural and searing the flesh of the dead."
+        es = "{1} Esta pieza está forjada en acero higgariano, un metal pálido y poco común que solo puede refinarse en las volcánicas montañas de Higgarian. Impecable y casi irrompible, conserva el calor como ningún otro y siempre está tibia al tacto; se calienta cerca de lo antinatural y abrasa la carne de los muertos."
+    }
+    // context: ::SSU.Strings.ssu_higgarian_weapon.Tooltip1
+    {
+        en = "Gains [color=%positive%]+25%[/color] damage and has its damage type changed to Fire against Undead and Occult enemies"
+        es = "Obtiene un [color=%positive%]+25%[/color] de daño y su tipo de daño pasa a ser Fuego contra los no muertos y los enemigos de Ocultismo"
+    }
+    // context: ::SSU.Strings.ssu_higgarian_weapon.Tooltip2
+    {
+        en = "Inflicts the [color=%positive%]Consecrated[/color] status effect to Undead on hit"
+        es = "Inflige el efecto de estado [color=%positive%]Consagrado[/color] a los no muertos al acertar"
     }
     // context: ::SSU.Strings.ssu_named_bastardsword.Description
     {

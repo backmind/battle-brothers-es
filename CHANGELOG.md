@@ -25,7 +25,7 @@ Gracias a Battle-Modders, TaroEld y EmoUsedHM01 por su visto bueno, y a cocowing
 
 ### Sellswords
 
-- **Sellswords Updated 9.1.6, para Legends 20**: las ventajas rehechas, las armas y los objetos legendarios, las compañías rivales, los contratos y los eventos.
+- **Sellswords Updated 9.1.7, para Legends 20**: las ventajas rehechas, las armas y los objetos legendarios, las armas de acero higgariano, las compañías rivales, los contratos y los eventos.
 - **El origen La Hoja, entero**, con sus alumnos y las ventajas que se eligen. Los maestros pueden ser hombre o mujer, y los textos concuerdan.
 - **Los mensajes que el mod monta por piezas** salen enteros en castellano, también con el nombre de una ventaja o de un objeto dentro.
 

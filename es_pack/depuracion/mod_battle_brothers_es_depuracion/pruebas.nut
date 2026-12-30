@@ -8,7 +8,7 @@
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
-local pagina = ::MSU.Class.Mod(ID, "1.4.4", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
+local pagina = ::MSU.Class.Mod(ID, "1.4.5", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
 
 local avisa = @(_t) ::logInfo("[es-pruebas] " + _t);
 local boton = function (_id, _nombre, _texto, _hace) {
@@ -80,9 +80,10 @@ if (::Hooks.hasMod("mod_sellswords")) {
             ::Time.scheduleEvent(::TimeUnit.Real, 500, presenta, _vez);
         else avisa("La Hoja: " + (::World.Events.fire("event.ssu_blade_scenario_intro") ? "presentada" : "no se ha podido abrir"));
     };
-    boton("Capturas", "Preparar capturas de Sellswords", "Tres armas legendarias y un arcabuz al inventario, y la ventaja Apuntar en la primera fila de cada hermano. Al volver al mapa se abre la presentación de La Hoja.", function () {
+    boton("Capturas", "Preparar capturas de Sellswords", "Tres armas legendarias, tres de acero higgariano y un arcabuz al inventario, y la ventaja Apuntar en la primera fila de cada hermano. Al volver al mapa se abre la presentación de La Hoja.", function () {
         local bolsa = ::World.Assets.getStash();
-        foreach (f in ["special/ssu_legendary_dagger", "special/ssu_legendary_flail", "special/ssu_legendary_axe", "ssu_arquebus"]) {
+        foreach (f in ["legendary/ssu_legendary_dagger", "legendary/ssu_legendary_flail", "legendary/ssu_legendary_axe", "ssu_arquebus",
+                       "higgarian/ssu_higgarian_sword_fencing", "higgarian/ssu_higgarian_whip", "higgarian/ssu_higgarian_axe_polearm"]) {
             local arma = ::new("scripts/items/weapons/" + f);
             if (bolsa.getItemByID(arma.getID()) != null) continue;
             if (!bolsa.hasEmptySlot()) { avisa("inventario lleno: no caben más armas"); break; }

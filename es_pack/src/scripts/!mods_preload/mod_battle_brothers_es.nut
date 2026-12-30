@@ -15,7 +15,7 @@ local def = {
     GameVersion = "1.5.2.3"
     LegendsVersion = "20.0.13"
     StrongholdVersion = "2.18.1"
-    SellswordsVersion = "9.1.6"
+    SellswordsVersion = "9.1.7"
     FantasybroVersion = "7.2b"
     ReforgedVersion = "0.10.0"
 }

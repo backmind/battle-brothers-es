@@ -124,7 +124,7 @@ local nueva = ::new;
 botones.Capturas();
 botones.Capturas();
 ::new = nueva;
-comprueba("capturas: cuatro armas sin repetir (" + bolsa.len() + ")", bolsa.len() == 4);
+comprueba("capturas: siete armas sin repetir (" + bolsa.len() + ")", bolsa.len() == 7);
 comprueba("capturas: Apuntar en la primera fila", arbol.len() == 3 && arbol[0] == "33/0");
 local pasa = function () { local ahora = clone espera; espera.clear(); foreach (e in ahora) e[0](e[1]); };
 pasa();

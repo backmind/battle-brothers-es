@@ -104,6 +104,9 @@ if ("SSU" in getroottable() && "text" in ::SSU) {
     // La descripción del origen de mercenarios lleva dentro la ventaja elegida.
     if ("ssu_sellswords_scenario" in ::SSU.Strings)
         TRADUCIBLES[::SSU.Strings.ssu_sellswords_scenario.Description] <- [0];
+    // Las armas higgarianas llevan dentro el nombre y la descripción del arma base.
+    if ("ssu_higgarian_weapon" in ::SSU.Strings)
+        foreach (t in ["Name", "Description"]) TRADUCIBLES[::SSU.Strings.ssu_higgarian_weapon[t]] <- [0];
     local text = ::SSU.text, plantilla = ::BattleBrothersEs.plantillaSellswords;
     ::SSU.text = function (_text, ...) {
         local args = [this, plantilla(_text, vargv)];

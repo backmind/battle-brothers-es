@@ -1793,7 +1793,9 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
          "Sobrecarga%s (-12.5[/color]  %s3[/color]%s)[/color]" % (neg, pos, neg)),
     ]]
     texto = "::ssuStrings <- {tundra_elk_destroyed_event = {Hint = %s}, legends_nomad_scenario = " % sq_str(pista.en)
-    texto += "{InterloperOld = %s, InterloperNew = %s, DirtyFighters = %s}};\n" % tuple(map(sq_str, (viejo.en, nueva.en, sucios.en)))
+    texto += "{InterloperOld = %s, InterloperNew = %s, DirtyFighters = %s}, " % tuple(map(sq_str, (viejo.en, nueva.en, sucios.en)))
+    acero = [cadena("ssu_higgarian_weapon." + k).en for k in ("Name", "Description")]
+    texto += "ssu_higgarian_weapon = {Name = %s, Description = %s}};\n" % tuple(map(sq_str, acero))
     texto += "::casos <- [\n%s\n];\n" % ",\n".join("[%s]" % ", ".join(map(sq_str, c)) for c in casos)
     f_casos = tmp_path / "casos.nut"
     f_casos.write_bytes(texto.encode("utf-8"))

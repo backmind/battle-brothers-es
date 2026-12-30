@@ -80,6 +80,10 @@ comprueba("un hermano con nombre de palabra traducible no", ::SSU.text("{1} has 
 comprueba("sin el artículo inglés", ::SSU.text("You gain {1}{2}", "an ", "Hacha").find("an ") == null, true);
 comprueba("lo que se guarda sigue en inglés", ::SSU.text("{1}'s Bag", "Hans"), "Hans's Bag");
 comprueba("y se traduce al mostrarlo", ::Rosetta._("Hans's Bag"), "Bolsa de Hans");
+local acero = ::SSU.Strings.ssu_higgarian_weapon;
+comprueba("arma higgariana, con el nombre del arma base", ::SSU.text(acero.Name, "Fencing Sword"), "Espada de esgrima de acero higgariano");
+comprueba("y con su descripción",
+          ::SSU.text(acero.Description, "A long and sturdy spear built for battle.").find("Una lanza larga y resistente construida para la batalla. Esta pieza"), 0);
 comprueba("una plantilla sin par queda igual", ::SSU.text("Zzz {1} zzz", "Head"), "Zzz Head zzz");
 comprueba("un texto sin huecos", ::SSU.text("Head"), ::Rosetta._("Head"));
 
