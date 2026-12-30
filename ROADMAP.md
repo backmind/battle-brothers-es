@@ -12,7 +12,7 @@ La 6.0.0 suma otros cuatro: [Reforged](https://www.nexusmods.com/battlebrothers/
 
 ## Ahora: mantenerlos
 
-Las versiones 6.x mantienen el base y los mods traducidos: erratas, textos que se cuelan en inglés o no caben en pantalla, y lo que traiga cada parche del juego o cada versión de los mods. Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).
+Las versiones 6.x mantienen el base y los mods traducidos: erratas y textos que se cuelan en inglés o no caben en pantalla. Traducir lo que traiga cada parche del juego o cada versión de los mods queda en manos de la comunidad, como cuenta [la guía para colaborar](CONTRIBUTING.md#tomar-el-relevo). Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).
 
 Las versiones de prueba, cuando las haya, se publican como *pre-release* en la página de [releases](https://github.com/backmind/battle-brothers-es/releases), así que el aviso de actualizaciones de MSU no se las ofrece a quien tiene la versión estable; para probar una, hay que bajarla de esa página a mano.
 

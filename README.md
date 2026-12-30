@@ -63,10 +63,10 @@ Copia estos seis archivos `.zip` en la carpeta `data` del juego, tal cual, sin d
 | | Archivo | Descarga |
 |---|---|---|
 | 1 | Modding Script Hooks | [Nexus](https://www.nexusmods.com/battlebrothers/mods/42) |
-| 2 | Modern Hooks | [Nexus](https://www.nexusmods.com/battlebrothers/mods/685) |
-| 3 | MSU, 1.6.0 o superior (Legends, Reforged y Sellswords piden la 1.9.0) | [Nexus](https://www.nexusmods.com/battlebrothers/mods/479) |
-| 4 | stdlib, 2.5 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/676) |
-| 5 | Rosetta, 0.5.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/802) |
+| 2 | Modern Hooks, 0.7.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/685) |
+| 3 | MSU, 1.9.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/479) |
+| 4 | stdlib, 2.6 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/676) |
+| 5 | Rosetta, 0.6.0 o superior | [Nexus](https://www.nexusmods.com/battlebrothers/mods/802) |
 | 6 | `mod_battle_brothers_es_<versión>.zip`, la traducción, con los menús y pantallas que el juego dibuja en JavaScript | [Nexus](https://www.nexusmods.com/battlebrothers/mods/640?tab=files) o [Releases](https://github.com/backmind/battle-brothers-es/releases/latest) |
 
 **Para jugar con los mods traducidos**, instala cada uno según sus instrucciones. No hay que añadir nada del pack: su traducción ya va dentro y se activa sola cuando el mod está en `data`.
@@ -132,7 +132,7 @@ El detalle está en [KNOWN_ISSUES.md](es_pack/corpus/KNOWN_ISSUES.md).
 
 ## Colaborar
 
-**No esperes al pack.** Cuando sale una versión nueva del juego o de un mod, el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado. Que eso pase al castellano depende de quien juega: si ves una frase en inglés y sabes traducirla, [mándala](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml) y saldrá en la próxima versión. Lleva cinco minutos y solo pide una cuenta de GitHub.
+**Poner al día la traducción queda en manos de la comunidad.** Desde la 6.0.0 nadie se dedica a traducir lo que trae cada versión nueva del juego o de los mods. El pack sigue funcionando con ellas y solo sale en inglés lo nuevo o lo que ha cambiado. Si ves una frase en inglés y sabes traducirla, [mándala](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml): lleva cinco minutos y solo pide una cuenta de GitHub. backmind revisa lo que llega y lo añade. Si te animas a encargarte de un mod, o de todo, mira [Tomar el relevo](CONTRIBUTING.md#tomar-el-relevo).
 
 Si ves una errata o una traducción mejorable, [abre una incidencia](https://github.com/backmind/battle-brothers-es/issues/new/choose) con una captura. No hace falta saber programar ni traer la corrección hecha. Para traducir un lote entero de frases nuevas desde la web, o para corregir tú el corpus, la guía está en [CONTRIBUTING.md](CONTRIBUTING.md), y el manual del mantenedor, con los builds y las herramientas, en [es_pack/README.md](es_pack/README.md).
 
