@@ -72,15 +72,22 @@ local bro = cosa("Hans"), casa = {r = 50.0, getPlayerRelation = @() this.r, addP
 bro.m.PerkPoints <- 0;
 local pueblo = cosa("Pueblo");
 pueblo.m.Buildings = [null, cosa("Taberna")];
+local arbol = [], menus = 1, espera = [], lanzados = [];
+bro.getBackground <- @() {addPerk = @(_p, _fila) arbol.push(_p + "/" + _fila)};
+::TimeUnit <- {Real = 1};
+::Time <- {scheduleEvent = @(_u, _ms, _f, _dato) espera.push([_f, _dato])};
 ::World <- {
-    Assets = {m = {Money = 0, BusinessReputation = 0}, getStash = @() {hasEmptySlot = @() bolsa.len() < 30, add = @(_i) bolsa.push(_i)}},
-    State = {updateTopbarAssets = function () {}},
+    Assets = {m = {Money = 0, BusinessReputation = 0}, getStash = @() {hasEmptySlot = @() bolsa.len() < 30, add = @(_i) bolsa.push(_i),
+        getItemByID = function (_id) { foreach (i in bolsa) if (i.getID() == _id) return i; return null; }}},
+    State = {updateTopbarAssets = function () {}, isNull = @() false, getMenuStack = @() {hasBacksteps = @() menus > 0},
+        getEventScreen = @() {isVisible = @() false, isAnimating = @() false}},
     getPlayerRoster = @() {getSize = @() 1, getAll = @() [bro]},
     FactionManager = {getFactionsOfType = @(_t) [casa], getFactions = @() [null, cosa("Casa")]},
     EntityManager = {getSettlements = @() [pueblo], getLocations = @() [cosa("Ruinas")]},
     Crafting = {m = {Blueprints = [cosa("Receta")]}}, Retinue = {m = {Followers = [cosa("Cocinero")]}},
-    Ambitions = {m = {Ambitions = [cosa("Ambición")]}}, Events = {m = {Events = [cosa("Evento")]}}
+    Ambitions = {m = {Ambitions = [cosa("Ambición")]}}, Events = {m = {Events = [cosa("Evento")]}, fire = function (_id) { lanzados.push(_id); return true; }}
 };
+::Legends.Perk <- {SsuTakeAim = 33};
 ::Const <- {FactionType = {NobleHouse = 1}, Perks = {PerkDefObjects = [null, {ID = "perk.x", Name = "Ventaja", Tooltip = "texto"}]},
     Items = {ItemType = {Named = 1}}, SkillType = {Background = 1}, Strings = {Uno = "Known", Dos = {a = ["Known", "Loose"]}},
     ScenarioManager = {getScenariosForUI = @() [{ID = "o", Name = "Origen", Description = "d"}]}};
@@ -107,6 +114,24 @@ botones.Casas();
 comprueba("casas reconciliadas", casa.r > 25.0);
 botones.Stronghold();
 comprueba("Stronghold barato", ::Stronghold.GeneralSettings.PriceMult == 1 && ::Stronghold.Misc.RenownCost == 0);
+// Las capturas: con el inventario lleno no mete nada; con sitio, cada arma una
+// vez, y el evento espera a que no quede ningún menú abierto.
+botones.Capturas();
+comprueba("capturas: no se pasa del inventario", bolsa.len() == 30);
+bolsa.clear();
+local nueva = ::new;
+::new = function (_f) { local ret = nueva(_f); ret.getdelegate().getID = @() _f; return ret; };
+botones.Capturas();
+botones.Capturas();
+::new = nueva;
+comprueba("capturas: cuatro armas sin repetir (" + bolsa.len() + ")", bolsa.len() == 4);
+comprueba("capturas: Apuntar en la primera fila", arbol.len() == 3 && arbol[0] == "33/0");
+local pasa = function () { local ahora = clone espera; espera.clear(); foreach (e in ahora) e[0](e[1]); };
+pasa();
+comprueba("capturas: con un menú abierto espera, y solo la última pulsación", lanzados.len() == 0 && espera.len() == 1);
+menus = 0;
+pasa();
+comprueba("capturas: en el mapa abre La Hoja una vez", lanzados.len() == 1 && lanzados[0] == "event.ssu_blade_scenario_intro" && espera.len() == 0);
 log.clear();
 botones.Bateria();
 local grupos = 0;

@@ -8,7 +8,7 @@
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
-local pagina = ::MSU.Class.Mod(ID, "1.4.3", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
+local pagina = ::MSU.Class.Mod(ID, "1.4.4", "Battle Brothers en Español (depuración)").ModSettings.addPage("Pruebas", "Pruebas");
 
 local avisa = @(_t) ::logInfo("[es-pruebas] " + _t);
 local boton = function (_id, _nombre, _texto, _hace) {
@@ -66,6 +66,32 @@ if (::Hooks.hasMod("mod_stronghold"))
         ::Stronghold.GeneralSettings.PriceMult = 1;
         ::Stronghold.Misc.RenownCost = 0;
     });
+
+// Lo de Sellswords que se enseña en las capturas: unas armas, la ventaja Apuntar
+// en el árbol y la presentación de La Hoja, que vale para cualquier compañía. Un
+// evento no se abre con un menú delante: se espera a que se vuelva al mapa.
+if (::Hooks.hasMod("mod_sellswords")) {
+    local vez = 0, presenta = null;
+    presenta = function (_vez) {
+        // Se ha vuelto a pulsar el botón, o ya no hay campaña.
+        if (_vez != vez || !("State" in ::World) || ::World.State == null || ::World.State.isNull()) return;
+        local pantalla = ::World.State.getEventScreen();
+        if (::World.State.getMenuStack().hasBacksteps() || pantalla.isVisible() || pantalla.isAnimating())
+            ::Time.scheduleEvent(::TimeUnit.Real, 500, presenta, _vez);
+        else avisa("La Hoja: " + (::World.Events.fire("event.ssu_blade_scenario_intro") ? "presentada" : "no se ha podido abrir"));
+    };
+    boton("Capturas", "Preparar capturas de Sellswords", "Tres armas legendarias y un arcabuz al inventario, y la ventaja Apuntar en la primera fila de cada hermano. Al volver al mapa se abre la presentación de La Hoja.", function () {
+        local bolsa = ::World.Assets.getStash();
+        foreach (f in ["special/ssu_legendary_dagger", "special/ssu_legendary_flail", "special/ssu_legendary_axe", "ssu_arquebus"]) {
+            local arma = ::new("scripts/items/weapons/" + f);
+            if (bolsa.getItemByID(arma.getID()) != null) continue;
+            if (!bolsa.hasEmptySlot()) { avisa("inventario lleno: no caben más armas"); break; }
+            bolsa.add(arma);
+        }
+        foreach (bro in ::World.getPlayerRoster().getAll()) bro.getBackground().addPerk(::Legends.Perk.SsuTakeAim, 0);
+        presenta(++vez);
+    });
+}
 
 // ---- Batería de textos ---------------------------------------------------
 // Pide al juego el nombre y la ficha de todo lo que encuentra, por las mismas
