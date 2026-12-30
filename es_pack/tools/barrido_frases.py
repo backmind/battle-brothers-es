@@ -1,28 +1,29 @@
-"""Busca frases que el jugador leería en inglés, enteras o a medias.
+"""Looks for sentences the player would read in English, whole or in part.
 
     uv run python es_pack/tools/barrido_frases.py [vanilla|<mod>...] [--apunta]
 
-Sin argumentos mira el juego base y todos los mods. La medida de cobertura
-(measure_coverage.py) solo dice si un patrón tiene alguna regla candidata; aquí
-cada literal del código se rellena con valores plausibles (un número, un nombre,
-los dos con color) y se pasa por el Rosetta real con el orden de reglas del
-preload, así que una nota del corpus que dé por cubierta una frase que no lo
-está sale a la luz. Mira cuatro cosas:
+With no arguments it checks the base game and all the mods. The coverage measure
+(measure_coverage.py) only says whether a pattern has some candidate rule. Here
+each literal of the code is filled in with plausible values (a number, a name,
+both of them colored) and goes through the real Rosetta with the rule order of
+the preload, so any note in the corpus claiming that a sentence is covered when
+it is not comes to light. It looks at four things:
 
-- frase: ninguna de las formas probadas se traduce;
-- media: se traduce, pero queda inglés dentro en todas las formas probadas;
-- cifra: con la cifra en color se traduce y con la cifra pelada, que es como la
-  pone el código, no («Has a range of 7 tiles»);
-- suma: una línea del código que alarga un texto ya montado (x.text += ...),
-  que ningún extractor ve entera.
+- frase: none of the forms tried gets translated;
+- media: it gets translated, but English remains inside in all the forms tried;
+- cifra: it gets translated with the figure in color and not with the bare figure,
+  which is how the code writes it ("Has a range of 7 tiles");
+- suma: a line of code that extends an already built text (x.text += ...),
+  which no extractor sees whole.
 
-Añade además los textos que empiezan por «Palabra/Palabra», que el extractor
-toma por rutas de fichero («Cleaver/Throwing mastery effect: ...»).
+It also adds the texts that start with "Word/Word", which the extractor takes
+for file paths ("Cleaver/Throwing mastery effect: ...").
 
-Lo ya revisado está en revision/frases_revisadas.tsv con su motivo. Si aparece
-algo que no esté ahí, el programa lo lista y acaba con error: se traduce, o se
-apunta con --apunta y se escribe el motivo a mano. No corre en la CI, que no
-tiene ni las fuentes ni el juego; es parte del cierre de cada versión.
+What has already been reviewed is in revision/frases_revisadas.tsv with its
+reason. If something shows up that is not there, the program lists it and ends
+with an error: it gets translated, or it is recorded with --apunta and the
+reason is written by hand. It does not run in CI, which has neither the sources
+nor the game. It is part of closing each version.
 """
 import itertools
 import os
@@ -49,14 +50,15 @@ INGLES = set("and the of with for to is are was were by from your you this will 
 SUMA = re.compile(r"\b([\w.\[\]]+\.(?:text|Text|Description|Name|Title)) *(?:\+=|= *\1 *\+)")
 
 
-# «Cleaver/Flail, Two-Handed» es un tipo de arma: lo compone el caso 41 de los hooks.
+# "Cleaver/Flail, Two-Handed" is a weapon type: case 41 of the hooks composes
+# it.
 BARRA = re.compile(r'"((?=[A-Z][\w\' -]*/[A-Z])(?![^"]*(?:-Handed|\.\w{2,3})")(?:[^"\\\n]|\\.)* (?:[^"\\\n]|\\.)*)"')
 NO_SE_VE = re.compile(r"^\s*//|\blog(?:Info|Error|Warning|Debug)\b|\bthrow\b")
 
 
 def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None, dos_caminos=False):
-    """[(clase, traducción)] de cada frase, en su orden. dos_caminos comprueba
-    además que ::Rosetta._ da lo mismo que ::Rosetta.translate."""
+    """[(class, translation)] of each sentence, in order. dos_caminos also
+    checks that ::Rosetta._ gives the same as ::Rosetta.translate."""
     carpeta = Path(carpeta)
     orden = carpeta / "orden.nut"
     orden.write_text(m.bloques_del_preload(), encoding="utf-8", newline="\n")
@@ -86,7 +88,8 @@ def traduce(frases, packs, carpeta, stdlib, tandas=1, sq=None, dos_caminos=False
 
 
 def trozos(en):
-    """Parte "<expr> texto <expr>" en [("T", texto) | ("H", expr)], con anidados."""
+    """Splits "<expr> text <expr>" into [("T", text) | ("H", expr)], with
+    nesting."""
     r, i, texto = [], 0, ""
     while i < len(en):
         if en[i] == "<" and i + 1 < len(en) and (en[i + 1].isalnum() or en[i + 1] in ":_(@!"):
@@ -105,9 +108,9 @@ def trozos(en):
 
 
 def formas(modo, en, exhaustivo):
-    """Las frases que el juego podría mostrar con ese literal."""
+    """The sentences the game could show with that literal."""
     ts = trozos(en) if modo == "pattern" else [("T", en)]
-    for i in range(1, len(ts)):  # "[color=" + color + "]": el hueco es el color
+    for i in range(1, len(ts)):  # "[color=" + color + "]": the gap is the color
         if ts[i][0] == "H" and ts[i - 1][1].endswith("[color="):
             ts[i] = ("C", ts[i][1])
     fijo = "".join(x for t, x in ts if t == "T")
@@ -135,18 +138,18 @@ def formas(modo, en, exhaustivo):
 
 
 def cifra_pelada(modo, en):
-    """(frase con las cifras peladas, la misma en color) si todos los huecos
-    parecen cifras que el código pone sin color; si no, None."""
+    """(sentence with the bare figures, the same one in color) if all the gaps
+    look like figures the code writes without color; if not, None."""
     ts = trozos(en) if modo == "pattern" else []
     huecos = [x for t, x in ts if t == "H"]
     if (not huecos or any("olor" in x or "ame" in x for x in huecos) or "[color=<" in en
-            or re.search(r"[A-Za-z]<|>[A-Za-z]", en)):  # pegado a una letra no es una cifra
+            or re.search(r"[A-Za-z]<|>[A-Za-z]", en)):  # right next to a letter, it is not a figure
         return None
     return tuple("".join(x if t == "T" else VALORES[v] for t, x in ts) for v in "nv")
 
 
 def palabras(s):
-    s = re.sub(r"\|[^\]\s]*\]", "]", s)  # el destino de un enlace de Reforged
+    s = re.sub(r"\|[^\]\s]*\]", "]", s)  # the target of a Reforged link
     s = re.sub(r"\[/?(?:color|img|i|b|u|p|size|font)[^\]]*\]|%\w+%|[\w/]+\.(?:png|nut)", " ", s)
     return re.findall(r"[a-záéíóúüñ']+", s.lower())
 
@@ -157,7 +160,7 @@ def queda_ingles(en, es):
 
 
 def fuente_de(mod_id, tmp):
-    """(raíz que lee el extractor, raíz con el código tal cual, rutas)."""
+    """(root the extractor reads, root with the code as is, paths)."""
     if mod_id is None:
         raiz = Path(os.environ["BB_HERRAMIENTAS"]) / "comparer" / "original_current" / "scripts"
         return raiz, raiz, ["."]
@@ -165,7 +168,7 @@ def fuente_de(mod_id, tmp):
 
 
 def barre(mod_id, tmp, stdlib):
-    """[(clase, fichero, literal)] de lo que se queda en inglés."""
+    """[(class, file, literal)] of what stays in English."""
     raiz, cruda, _ = fuente_de(mod_id, tmp)
     m.EXTRACCION = tmp / "extraccion.nut"
     literales = m.parse_literales(m.extrae(raiz), raiz)

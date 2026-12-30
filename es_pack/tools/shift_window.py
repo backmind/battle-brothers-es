@@ -1,93 +1,92 @@
-"""Amplía cada hit de corrimiento hasta encontrar sus fronteras reales.
+"""Extends each shift hit until it finds its real boundaries.
 
-Validada el 23/08/2026 contra el plan de aceptación del final del docstring:
-los seis casos pasan. Dos defectos que la primera pasada expuso y están
-corregidos: la reparación declaraba huérfana a una entrada cuya fuente estaba
-en la extensión incierta (a Madness le negaba "Locura" teniéndolo al lado), y
-dos ventanas solapadas con k distinto se informaban como independientes cuando
-una es necesariamente falsa.
+Validated on 23 Aug 2026 against the acceptance plan at the end of the docstring:
+all six cases pass. Two defects that the first pass exposed are fixed: the repair
+declared an entry orphan when its source was in the uncertain extension (it
+denied Madness its "Locura" when it was right next to it), and two overlapping
+windows with a different k were reported as independent when one of them is
+necessarily false.
 
-El problema que resuelve: un hit de `shift_detect.py` delata UN punto del
-corrimiento, no su extensión. La ventana 56-59 de `item_names` se detectó por
-los índices 57 y 59; los extremos reales eran invisibles porque sus palabras no
-tienen apoyo léxico. Y al revés, el censo ciego ve un cruce concreto (la
-armadura en 25-26 de `character.nut`) pero nada le dice si la racha sigue.
-Nadie responde hoy "¿dónde empieza y dónde acaba?". Esto toma cada semilla y
-crece hacia arriba y hacia abajo hasta dar con evidencia de recuperación.
+The problem it solves: a `shift_detect.py` hit gives away ONE point of the shift,
+not its extent. The 56-59 window of `item_names` was detected through indexes 57
+and 59; the real ends were invisible because their words have no lexical support.
+And the other way round, the blind census sees one concrete crossing (the armor
+at 25-26 of `character.nut`) but nothing tells it whether the run goes on. No
+other tool answers today "where does it start and where does it end?". This takes
+each seed and grows upwards and downwards until it hits evidence of recovery.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/shift_window.py
     PYTHONUTF8=1 uv run python es_pack/tools/shift_window.py --fichero item_names
     PYTHONUTF8=1 uv run python es_pack/tools/shift_window.py \
         --semilla character.nut:25:1
-La opción --semilla permite sembrar desde un veredicto humano del censo ciego,
-no sólo desde los hits estadísticos: las dos fuentes convergen aquí.
+The --semilla option allows seeding from a human verdict of the blind census, not
+only from the statistical hits: the two sources converge here.
 
-No escribe en el corpus: sólo informa. La reparación la decide una persona.
+It does not write to the corpus: it only reports. A person decides the repair.
 
-## Las cuatro decisiones de diseño, y por qué
+## The four design decisions, and why
 
-1. HISTÉRESIS. Sembrar exige el margen alto de shift_detect (15.0): ahí no hay
-   contexto y un falso arranque contamina todo lo que crezca de él. Pero dentro
-   de una ventana ya sembrada la probabilidad previa del vecino no es la de un
-   par cualquiera, así que extender pide menos (3.0). Con un solo umbral la
-   ampliación muere en el primer vecino de señal débil y volvemos a las
-   ventanas truncadas que motivaron esto.
+1. HYSTERESIS. Seeding requires the high margin of shift_detect (15.0): there is no
+   context there and a false start contaminates everything that grows from it. But inside
+   an already seeded window the prior probability of the neighbor is not that of just any
+   pair, so extending asks for less (3.0). With a single threshold the extension dies at
+   the first neighbor with a weak signal and we are back to the truncated windows that
+   motivated this.
 
-2. LOS CIEGOS NO PARAN, PERO SE ACOTAN. El corrimiento atraviesa entradas sin
-   señal: eso es lo que hace falta arreglar. Sin tope, en un fichero 59% ciego
-   como item_names una ventana crecería hasta la tabla entera. Tras
-   MAX_CIEGOS_SEGUIDOS sin un solo apoyo se corta, y esa frontera queda
-   declarada INCIERTA: ahí el juez es el censo humano, no esta herramienta.
+2. BLIND ENTRIES DO NOT STOP IT, BUT THEY ARE BOUNDED. The shift goes through entries with
+   no signal: that is what needs fixing. Without a cap, in a file that is 59% blind like
+   item_names a window would grow to the whole table. After MAX_CIEGOS_SEGUIDOS without a
+   single support it is cut, and that boundary is declared INCIERTA (uncertain): there the
+   judge is the human census, not this tool.
 
-3. PARAR EXIGE EVIDENCIA POSITIVA DE RECUPERACIÓN. Frontera firme es "el
-   alineamiento actual del vecino está atestiguado y el desplazado no lo
-   mejora". Ausencia de señal NO es frontera: confundir "no veo corrimiento"
-   con "no lo hay" es el error que ya costó un detector mudo (MINIMO_TRAMO=2).
+3. STOPPING REQUIRES POSITIVE EVIDENCE OF RECOVERY. A firm boundary is "the current
+   alignment of the neighbor is attested and the displaced one does not improve it". No
+   signal is NOT a boundary: confusing "I see no shift" with "there is none" is the mistake
+   that already gave us a detector that stayed silent (MINIMO_TRAMO=2).
 
-4. k CONSTANTE POR VENTANA. Un corrimiento nace de una inserción o un borrado,
-   así que el desplazamiento no cambia por dentro. Dos rachas vecinas con k
-   distinto son dos ventanas (inserción más borrado cercanos) y se informan
-   por separado; fundirlas taparía la estructura real.
+4. CONSTANT k PER WINDOW. A shift comes from an insertion or a deletion, so the offset
+   does not change inside it. Two neighboring runs with a different k are two windows (an
+   insertion plus a deletion close to each other) and are reported separately; merging them
+   would hide the real structure.
 
-## Qué informa de cada ventana
+## What it reports about each window
 
-- El núcleo: índices con apoyo o ciegos ENTRE apoyos. La reparación mecánica
-  (es[i] <- es[i+k]) sólo se propone aquí.
-- Las extensiones inciertas: colas de ciegos entre el último apoyo y la
-  frontera. Pueden pertenecer a la ventana (56 pertenecía) pero la máquina no
-  puede afirmarlo: van marcadas para el censo.
-- Las huérfanas: con k<0 las |k| primeras entradas del núcleo no tienen valor
-  de origen (su texto correcto no existe en el fichero); con k>0, las últimas.
-  Rellenarlas es traducir, no reparar.
-- Los sobrantes: los valores actuales que ninguna entrada reclama tras la
-  reparación (el "Buscatripas" del final de 56-59).
+- The core: indexes with support, or blind ones BETWEEN supports. The mechanical repair
+  (es[i] <- es[i+k]) is only proposed here.
+- The uncertain extensions: tails of blind entries between the last support and the
+  boundary. They may belong to the window (56 did) but the machine cannot assert it: they
+  are marked for the census.
+- The orphans: with k<0 the first |k| entries of the core have no source value (their
+  correct text does not exist in the file); with k>0, the last ones. Filling them in is
+  translating, not repairing.
+- The leftovers: the current values that no entry claims after the repair (the
+  "Buscatripas" at the end of 56-59).
 
-## Plan de aceptación, con su resultado (23/08/2026)
+## Acceptance plan, with its result (23 Aug 2026)
 
-1. 56-59 de item_names: núcleo 57-59, el 56 en extensión incierta, sobrante
-   "Buscatripas", y la reparación completa (57 Locura, 58 Escultor, 59
-   Cuchillo de guerra). PASA.
-2. 86-88: la máquina no puede sembrar ahí (zona ciega entera, los valores son
-   compuestos únicos), así que el plan original estaba mal escrito: la semilla
-   legítima es el veredicto del censo. Sembrando item_names.nut:87:+1 produce
-   núcleo 87 con 86 y 88 en extensiones y la propuesta 87 Llevamuerte,
-   compatible con el censo y sin tragarse el 89. PASA con ese límite honesto.
-3. 130-131 (Pole/Staff): propone 131 Bastón con fuente en zona incierta y
-   recupera por ambos lados. PASA.
-4. 462/464: salen dos ventanas con k distinto Y AMBAS MARCADAS EN CONFLICTO,
-   que es lo correcto: la de k=-2 nace de una coincidencia semántica
-   (Sellsword's se parece a Mercenary's) y no pueden ser verdad las dos. El
-   plan original pedía "una ventana", y eso era pedirle a la herramienta que
-   decidiera lo que le toca al censo. PASA reformulado.
-5. character.nut:25:+1 (la armadura): propone 25 Abollada y no se traga la
-   escala; fronteras firmes a ambos lados. PASA.
-6. Ninguna ventana en los tramos sanos (posesivos of the South..of the Moon).
-   PASA.
+1. 56-59 of item_names: core 57-59, 56 in the uncertain extension, leftover "Buscatripas",
+   and the complete repair (57 Locura, 58 Escultor, 59 Cuchillo de guerra). PASSES.
+2. 86-88: the machine cannot seed there (an entirely blind zone, the values are unique
+   compounds), so the original plan was badly written: the legitimate seed is the verdict
+   of the census. Seeding item_names.nut:87:+1 produces core 87 with 86 and 88 in
+   extensions and the proposal 87 Llevamuerte, compatible with the census and without
+   swallowing 89. PASSES with that honest limit.
+3. 130-131 (Pole/Staff): it proposes 131 Bastón with its source in the uncertain zone and
+   recovers on both sides. PASSES.
+4. 462/464: two windows with a different k come out AND BOTH MARKED IN CONFLICT, which is
+   correct: the k=-2 one comes from a semantic coincidence (Sellsword's resembles
+   Mercenary's) and they cannot both be true. The original plan asked for "one window", and
+   that was asking the tool to decide what is up to the census. PASSES as reformulated.
+5. character.nut:25:+1 (the armor): it proposes 25 Abollada and does not swallow the scale;
+   firm boundaries on both sides. PASSES.
+6. No window in the healthy stretches (the possessives, "of the South".."of the Moon").
+   PASSES.
 
-Los numerales de strings.nut (51-57) salen como ventanas y son la clase de
-falso positivo conocida de shift_detect: Twenty-two comparte "twenty" con todo
-el tramo. Se descartan a mano en segundos; no se filtran en silencio.
+The numerals of strings.nut (51-57) come out as windows and are the known false
+positive class of shift_detect: Twenty-two shares "twenty" with the whole
+stretch. They are discarded by hand in seconds; they are not filtered out
+silently.
 """
 import sys
 from pathlib import Path
@@ -99,11 +98,11 @@ from align_score import VACIAS_EN, VACIAS_ES, palabras  # noqa: E402
 
 UMBRAL_SEMILLA = sd.MARGEN
 UMBRAL_EXTENSION = 3.0
-"""Histéresis: dentro de una ventana sembrada, extender pide menos que sembrar."""
+"""Hysteresis: inside a seeded window, extending asks for less than seeding."""
 
 MAX_CIEGOS_SEGUIDOS = 4
-"""Cuántas entradas sin señal se atraviesan antes de declarar la frontera
-incierta. Acota el crecimiento en ficheros mayormente ciegos."""
+"""How many entries with no signal are crossed before the boundary is declared
+uncertain. It bounds the growth in mostly blind files."""
 
 APOYA = "apoya"
 CIEGO = "ciego"
@@ -112,13 +111,15 @@ BORDE = "borde"
 
 
 def evidencia(t, apoyo, pal, base, i, k, n):
-    """Qué dice la entrada i sobre el desplazamiento k.
+    """What entry i says about offset k.
 
-    APOYA     el desplazado está atestiguado y gana con claridad
-    RECUPERA  el alineamiento actual está atestiguado y el desplazado no lo
-              mejora: evidencia positiva de que aquí el corrimiento no llega
-    CIEGO     ni una cosa ni la otra: no detiene el crecimiento, pero cuenta
-    BORDE     el desplazado caería fuera de la tabla
+        APOYA     (supports) the displaced one is attested and clearly wins
+        RECUPERA  (recovers) the current alignment is attested and the displaced one
+                  does not improve it: positive evidence that the shift does not
+                  reach here
+        CIEGO     (blind) neither one nor the other: it does not stop the growth, but
+                  it counts
+        BORDE     (edge) the displaced one would fall outside the table
     """
     j = i + k
     if not (0 <= j < n):
@@ -136,10 +137,10 @@ def evidencia(t, apoyo, pal, base, i, k, n):
 
 
 def crece(t, apoyo, pal, base, semilla, k):
-    """Amplía desde la semilla en ambas direcciones hasta frontera o tope.
+    """Extends from the seed in both directions up to a boundary or the cap.
 
-    Devuelve un dict con estados por índice, núcleo, extensiones inciertas y
-    el motivo de cada frontera.
+    Returns a dict with states by index, core, uncertain extensions and the
+    reason for each boundary.
     """
     n = len(pal)
     estados = {semilla: APOYA}
@@ -162,7 +163,7 @@ def crece(t, apoyo, pal, base, semilla, k):
                     fronteras[paso] = "incierta"
                     break
             else:
-                fronteras[paso] = e  # RECUPERA o BORDE: frontera firme
+                fronteras[paso] = e  # RECUPERA or BORDE: firm boundary
                 break
             i += paso
 
@@ -182,27 +183,27 @@ def crece(t, apoyo, pal, base, semilla, k):
 
 
 def reparacion(ventana, pares):
-    """La propuesta mecánica sobre el núcleo: es[i] <- es[i+k].
+    """The mechanical proposal over the core: es[i] <- es[i+k].
 
-    Cada entrada del núcleo se clasifica por dónde está su fuente:
-      firme      la fuente está en el propio núcleo
-      incierto   la fuente está en la extensión incierta: el valor existe y el
-                 movimiento es coherente, pero confirma la pertenencia de esa
-                 zona a la ventana, así que lo ratifica el censo
-      huerfana   la fuente cae más allá de la frontera, en territorio bien
-                 alineado: su valor pertenece a otra entrada y no se puede
-                 tomar. El texto correcto no existe en el fichero.
+    Each entry of the core is classified by where its source is:
+      firme      (firm) the source is in the core itself
+      incierto   (uncertain) the source is in the uncertain extension: the value
+                 exists and the move is coherent, but it confirms that this zone
+                 belongs to the window, so the census ratifies it
+      huerfana   (orphan) the source falls beyond the boundary, in well aligned
+                 territory: its value belongs to another entry and cannot be
+                 taken. The correct text does not exist in the file.
 
-    Los sobrantes son los valores del núcleo que nadie reclama tras el
-    movimiento (el "Buscatripas" del final de 56-59).
+    The leftovers are the values of the core that nobody claims after the move
+    (the "Buscatripas" at the end of 56-59).
 
-    La primera versión marcaba huérfana toda entrada cuya fuente quedara fuera
-    del núcleo, y la aceptación la desmintió: a Madness (57) le declaraba
-    huérfana con "Locura" ahí mismo, en el 56 de la extensión.
+    The first version marked as orphan every entry whose source was outside the
+    core, and the acceptance proved it wrong: it declared Madness (57) an orphan
+    with "Locura" right there, at 56 of the extension.
     """
     k = ventana["k"]
     nucleo = set(ventana["nucleo"])
-    conocidos = set(ventana["estados"])  # nucleo + extensiones inciertas
+    conocidos = set(ventana["estados"])  # core + uncertain extensions
     firmes, inciertos, huerfanas = [], [], []
     for i in sorted(nucleo):
         j = i + k
@@ -224,11 +225,10 @@ def reparacion(ventana, pares):
 
 
 def marca_conflictos(ventanas):
-    """Dos ventanas del mismo fichero que se solapan con k distinto no pueden
-    ser las dos verdad: una inserción no produce eso. Se marcan las dos y
-    decide el censo. La aceptación lo encontró en 462 (k=-2, una coincidencia
-    semántica: Sellsword's se parece a Mercenary's) contra 464 (k=-1, el
-    corrimiento real)."""
+    """Two windows of the same file that overlap with a different k cannot both
+    be true: an insertion does not produce that. Both are marked and the census
+    decides. The acceptance found it in 462 (k=-2, a semantic coincidence:
+    Sellsword's resembles Mercenary's) against 464 (k=-1, the real shift)."""
     for a in ventanas:
         alcance_a = set(a["estados"])
         for b in ventanas:
@@ -239,7 +239,7 @@ def marca_conflictos(ventanas):
 
 
 def semillas_de_detector(grupos, t, apoyo):
-    """Cada hit de shift_detect como semilla: (fichero, indice, k)."""
+    """Each shift_detect hit as a seed: (file, index, k)."""
     salida = []
     for h in sd.revisa(grupos, t, apoyo, UMBRAL_SEMILLA):
         for i in h["indices"]:
@@ -248,10 +248,11 @@ def semillas_de_detector(grupos, t, apoyo):
 
 
 def agrupa_ventanas(grupos, t, apoyo, semillas):
-    """Crece cada semilla y funde las que caen en la misma ventana y mismo k."""
+    """Grows each seed and merges those that fall in the same window with the
+    same k."""
     por_fichero = {n: p for n, p in grupos}
     hechas = []
-    cubiertos = set()  # (fichero, k, indice) ya dentro de una ventana crecida
+    cubiertos = set()  # (file, k, index) already inside a grown window
     for fichero, indice, k in sorted(semillas):
         if (fichero, k, indice) in cubiertos:
             continue

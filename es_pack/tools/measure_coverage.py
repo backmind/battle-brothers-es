@@ -1,108 +1,104 @@
-"""Mide cuantos literales del arbol del juego no cubre ningun par del corpus,
-ejecutando el emparejador REAL de Rosetta (::Rosetta.translate) fuera del
-juego. No compara cadenas.
+"""Measures how many literals of the game tree are not covered by any pair of the corpus,
+by running Rosetta's REAL matcher (::Rosetta.translate) outside the game. It does not
+compare strings.
 
-## Por que comparar cadenas no sirve
+## Why comparing strings is no use
 
-El corpus generaliza a proposito. Un solo par tipado
+The corpus generalizes on purpose. A single typed pair
 
     en = "<actor:str> gains <v:val_tag> Experience"
 
-cubre decenas de literales concretos distintos del juego. El extractor
-(`rosetta.py -les`) no puede reconstruir esos valores en tiempo estatico:
-para una expresion armada por concatenacion solo puede sacar una PLANTILLA
-con marcadores sin tipo ("<actor> gains <v> Experience"), que no es un
-literal real y no se puede comparar de forma fiable contra el par tipado del
-corpus. Comparar cadenas contra esas plantillas es justo el metodo que ya se
-probo dos veces (23/08/2026) y dio 907 y 1447 huecos, casi todos falsos
-positivos de esa generalizacion: no se repite aqui, y esas cifras no se citan.
+covers dozens of different concrete literals of the game. The extractor (`rosetta.py
+-les`) cannot rebuild those values statically: for an expression put together by
+concatenation it can only get a TEMPLATE with untyped markers ("<actor> gains <v>
+Experience"), which is not a real literal and cannot be compared reliably against the
+typed pair of the corpus. Comparing strings against those templates is exactly the method
+that was already tried twice (23 Aug 2026) and gave 907 and 1447 gaps, almost all of them
+false positives of that generalization: it is not repeated here, and those figures are
+not quoted.
 
-## El metodo que si vale
+## The method that does work
 
-Arranca Squirrel de verdad (fuera del juego, via `sq_bootstrap.nut`), carga el
-runtime (`!rosetta.nut`) y el pack construido (`build_dist.py`), y ejecuta el
-propio `::Rosetta.translate()` sobre cada literal extraido (`sq_probe_coverage.nut`
-hace la sonda; este modulo prepara sus datos y agrega su salida):
+It starts a real Squirrel (outside the game, through `sq_bootstrap.nut`), loads the
+runtime (`!rosetta.nut`) and the built pack (`build_dist.py`), and runs
+`::Rosetta.translate()` itself on each extracted literal (`sq_probe_coverage.nut` does
+the probing; this module prepares its data and aggregates its output):
 
-- Los literales ESTATICOS (texto fijo, sin concatenacion) SON el string real
-  que aparece en el juego: se pasan a `translate()` tal cual y el resultado es
-  la respuesta real del emparejador. Para distinguir "no encontrado" de "un
-  par cuyo `es` es identico al `en`" (~576 casos conocidos, nombres propios,
-  ya auditados y no repetidos aqui) se comprueba ademas la pertenencia directa
-  al mapa `strs` del runtime, expuesto por la sonda.
-- Los literales de PATRON (plantillas de una concatenacion, `mode="pattern"`
-  en la salida del extractor) no son un string real y no se pueden probar
-  igual: la sonda usa `_iterKeys()`, la funcion real con la que `translate()`
-  decide que reglas intentar. Si ninguna clave no vacia de la plantilla tiene
-  reglas en el mapa `rules` del pack cargado, es un hueco real (ninguna regla
-  podria aplicar, con certeza). Si alguna clave si tiene reglas, se cuenta
-  como CANDIDATO: hay una regla real que podria aplicar, pero el casado
-  completo (tipos de las capturas) no queda demostrado sin el valor real que
-  solo pone el juego en marcha. Ver el docstring de `sq_probe_coverage.nut`
-  para el detalle de por que la clave vacia de `_iterKeys()` se descarta.
+- The STATIC literals (fixed text, no concatenation) ARE the real string that appears in
+  the game: they are passed to `translate()` as is and the result is the real answer of
+  the matcher. To tell "not found" from "a pair whose `es` is identical to the `en`"
+  (~576 known cases, proper names, already audited and not repeated here), direct
+  membership in the runtime's `strs` map, exposed by the probe, is checked as well.
+- The PATTERN literals (templates of a concatenation, `mode="pattern"` in the extractor
+  output) are not a real string and cannot be tested the same way: the probe uses
+  `_iterKeys()`, the real function `translate()` uses to decide which rules to try. If no
+  non-empty key of the template has rules in the `rules` map of the loaded pack, it is a
+  real gap (no rule could apply, for certain). If some key does have rules, it is counted
+  as a CANDIDATO (candidate): there is a real rule that could apply, but the complete
+  match (types of the captures) is not proven without the real value that only the running
+  game provides.
+  See the docstring of `sq_probe_coverage.nut` for the detail of why the empty key of
+  `_iterKeys()` is discarded.
 
-## Los cuatro casos del corpus, y donde entra cada uno aqui
+## The four cases of the corpus, and where each one comes in here
 
-Un literal sin ningun par (caso 1 de TAREA-cobertura.md) sale HUECO. Un par
-con `es` vacio (caso 2, "drop") no esta en el pack cargado, asi que un
-literal que solo tiene ese par tambien sale HUECO aqui; para no confundirlo
-con ausencia real, este modulo cruza los huecos contra los cubos "drop" y
-"wip" que `build_dist.classify()` ya calcula sobre el corpus completo, y
-anota los que ya tienen un par sin embarcar como deuda de traduccion, no de
-cobertura. El caso 3 (par traducido a si mismo) ya esta medido y agotado
-(23/08/2026) y no se repite aqui. El caso 4 (par
-correcto que el juego nunca consulta porque falta un hook) es INVISIBLE a
-este metodo por construccion: el literal esta cubierto, y lo esta; ver el
-aviso de limite en el informe.
+A literal with no pair at all (case 1 of TAREA-cobertura.md) comes out as HUECO (gap). A
+pair with an empty `es` (case 2, "drop") is not in the loaded pack, so a literal that
+only has that pair also comes out as HUECO here; to avoid mistaking it for real absence,
+this module crosses the gaps against the "drop" and "wip" buckets that
+`build_dist.classify()` already computes over the whole corpus, and records the ones that
+already have an unshipped pair as translation debt, not coverage debt. Case 3 (a pair
+translated to itself) is already measured and exhausted (23 Aug 2026) and is not repeated
+here. Case 4 (a correct pair that the game never looks up because a hook is missing) is
+INVISIBLE to this method by construction: the literal is covered, and it really is; see
+the notice about this limit in the report.
 
-## Alcance: solo el lado Squirrel
+## Scope: only the Squirrel side
 
-`rosetta.py -les` solo procesa `*.nut`, asi que los 36 modulos `.js` del addon
-de interfaz (case cerrado en TAREA-js-addon.md) no entran nunca en la lista de
-literales: no hace falta apartarlos a mano, el propio extractor ya no los ve.
-Los rotulos que dibuja el motor C++ (region del mapa) tampoco son literales
-`.nut` por si mismos casi siempre, pero si el nombre de origen SI vive en un
-literal Squirrel (tablas de entidades, nombres de facciones), puede aparecer
-en la lista y salir HUECO por no ser interceptable por diseno: es'thing que
-hay que revisar a mano entre los huecos grandes y apartar en el informe, no
-algo que esta herramienta pueda descartar sola con una regla general.
+`rosetta.py -les` only processes `*.nut`, so the 36 `.js` modules of the interface addon
+(case closed in TAREA-js-addon.md) never enter the list of literals: there is no need to
+set them aside by hand, the extractor itself does not see them. The labels drawn by the
+C++ engine (map region) are almost never `.nut` literals themselves either, but if the
+source name DOES live in a Squirrel literal (entity tables, faction names), it may appear
+in the list and come out as HUECO because it cannot be intercepted by design: it is
+something to review by hand among the big gaps and set aside in the report, not something
+this tool can discard by itself with a general rule.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/measure_coverage.py [ruta_scripts]
     PYTHONUTF8=1 uv run python es_pack/tools/measure_coverage.py --mod mod_legends [ruta]
 
-Con `--mod <id>` (un mod de build_dist.MODS) mide la fuente fijada de ese mod
-(por defecto la carpeta `fuente/` junto a su `fuente.toml`) con el pack del
-juego base y el del mod cargados a la vez, que es lo que ve el jugador: el mod
-reutiliza textos del juego que solo cubre el corpus base. Sin `--mod` se carga
-solo el pack base, para que un par del mod no infle la cifra del juego.
+With `--mod <id>` (a mod of build_dist.MODS) it measures the pinned source of that mod
+(by default the `fuente/` folder next to its `fuente.toml`) with the base game pack and
+the mod's pack loaded at the same time, which is what the player sees: the mod reuses
+texts of the game that only the base corpus covers. Without `--mod` only the base pack is
+loaded, so that a pair of the mod does not inflate the figure of the game.
 
-`ruta_scripts` es la carpeta `scripts/` del arbol descompilado del juego. Si
-se omite, se busca `SCRIPTS_DIR` en el entorno o en `.env`, y si tampoco esta
-se prueba la ruta conocida del arbol de herramientas del juego (la misma idea
-que `RUTAS_CONOCIDAS` en `check_syntax.py`). Necesita ademas:
+`ruta_scripts` is the `scripts/` folder of the decompiled game tree. If it is left out,
+`SCRIPTS_DIR` is looked up in the environment or in `.env`, and if it is not there
+either, the known path of the game tools tree is tried (the same idea as
+`RUTAS_CONOCIDAS` in `check_syntax.py`). It also needs:
 
-- `STDLIB_DIR` (entorno o `.env`): la carpeta donde se descomprimio
-  `stdlib.zip`, para el arranque de Squirrel fuera del juego.
-- Un interprete Squirrel: se localiza igual que en `check_syntax.py`
-  (`SQ_BIN`, PATH, o la ruta conocida).
-- El pack construido en `es_pack/build/mod_battle_brothers_es/base_es.nut`
-  (correr `build_dist.py` primero si no existe).
+- `STDLIB_DIR` (environment or `.env`): the folder where `stdlib.zip` was unpacked, to
+  start Squirrel outside the game.
+- A Squirrel interpreter: located the same way as in `check_syntax.py` (`SQ_BIN`, PATH, or
+  the known path).
+- The built pack in `es_pack/build/mod_battle_brothers_es/base_es.nut` (run
+  `build_dist.py` first if it does not exist).
 
-Como `check_ui_drift.py` y `gt_align.py`, esta herramienta SI necesita
-recursos externos (el arbol del juego, stdlib descomprimido y un interprete
-Squirrel) y no se puede correr en cualquier maquina: por eso no hay test de
-extremo a extremo en la suite, solo de las partes que no dependen de ellos
-(agrupacion por familia, cruce contra drop/wip). Si algo de esto falta, el
-mensaje de error dice exactamente que falta y como darselo.
+Like `check_ui_drift.py` and `gt_align.py`, this tool DOES need external resources (the
+game tree, the unpacked stdlib and a Squirrel interpreter) and cannot run on just any
+machine: that is why there is no end-to-end test in the suite, only tests of the parts
+that do not depend on them (grouping by family, crossing against drop/wip). If any of
+this is missing, the error message says exactly what is missing and how to provide it.
 
-Escribe en `es_pack/build/` (no toca el corpus ni el pack):
+It writes in `es_pack/build/` (it does not touch the corpus or the pack):
 
-- `cov_extraccion.nut`   la salida cruda de `rosetta.py -les` sobre el arbol
-- `cov_literales.nut`    los mismos literales, listos para que los lea la sonda
-- `cov_huecos.tsv`       huecos estaticos y de patron, con fichero y familia
-- `cov_candidatos.tsv`   candidatos de patron sin confirmar del todo
-- `cov_resumen.txt`      cifras agregadas, por clase y por familia
+- `cov_extraccion.nut`   the raw output of `rosetta.py -les` over the tree
+- `cov_literales.nut`    the same literals, ready for the probe to read
+- `cov_huecos.tsv`       static and pattern gaps, with file and family
+- `cov_candidatos.tsv`   pattern candidates not fully confirmed
+- `cov_resumen.txt`      aggregate figures, by class and by family
 """
 import os
 import re
@@ -118,7 +114,7 @@ ENV_FILE = REPO / ".env"
 
 sys.path.insert(0, str(TOOLS))
 sys.path.insert(0, str(REPO / "vendor" / "rosetta"))
-import build_dist  # noqa: E402  buckets reales del corpus, get_field
+import build_dist  # noqa: E402  real buckets of the corpus, get_field
 import check_syntax  # noqa: E402  localiza_interprete
 import rosetta  # noqa: E402  nutstr
 
@@ -131,7 +127,7 @@ HUECOS_TSV = BUILD / "cov_huecos.tsv"
 CANDIDATOS_TSV = BUILD / "cov_candidatos.tsv"
 RESUMEN_TXT = BUILD / "cov_resumen.txt"
 
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 RUTA_CONOCIDA_SCRIPTS = ARBOLES / "original_current" / "scripts"
 
 FICHERO_RE = re.compile(r"^    // FILE: (.*)$", re.M)
@@ -172,10 +168,10 @@ def localiza_stdlib_dir():
 
 
 def extrae(scripts_dir):
-    """Corre `rosetta.py -les <scripts_dir>` como subproceso y guarda su
-    salida cruda. Va por subproceso y no por import para medir exactamente lo
-    que produce el comando documentado (TAREA-cobertura.md), sin que una
-    diferencia entre usar la libreria y usar la CLI se cuele en la cifra."""
+    """Runs `rosetta.py -les <scripts_dir>` as a subprocess and saves its raw output. It
+    goes through a subprocess and not through an import to measure exactly what the
+    documented command produces (TAREA-cobertura.md), without a difference between using
+    the library and using the CLI slipping into the figure."""
     env = dict(os.environ, PYTHONUTF8="1")
     r = subprocess.run(
         [sys.executable, str(REPO / "vendor" / "rosetta" / "rosetta.py"), "-les", str(scripts_dir)],
@@ -191,8 +187,8 @@ def extrae(scripts_dir):
 
 
 def familia(ruta_abs, scripts_dir):
-    """Directorio de primer nivel bajo scripts/, para agrupar huecos por
-    familia en vez de en una lista plana de miles de cadenas."""
+    """First-level directory under scripts/, to group gaps by family instead of in a flat
+    list of thousands of strings."""
     s = str(ruta_abs).replace("\\", "/")
     base = str(scripts_dir).replace("\\", "/").rstrip("/") + "/"
     rel = s[len(base):] if s.startswith(base) else s
@@ -201,9 +197,9 @@ def familia(ruta_abs, scripts_dir):
 
 
 def parse_literales(texto, scripts_dir):
-    """(fichero_relativo, familia, modo, en) por cada literal extraido, en el
-    mismo orden en que aparecen (el indice en esta lista es el que usa la
-    sonda de Squirrel para reportar sin tener que ir y volver el texto)."""
+    """(relative_file, family, mode, en) for each extracted literal, in the same order in
+    which they appear (the index in this list is the one the Squirrel probe uses to
+    report without having to send the text back and forth)."""
     trozos = FICHERO_RE.split(texto)
     out = []
     for i in range(1, len(trozos), 2):
@@ -222,9 +218,9 @@ def parse_literales(texto, scripts_dir):
 
 
 def objetivo(mod_id=None):
-    """Los corpus que se miden y los packs construidos que carga la sonda, uno
-    por corpus. Sin mod, solo el juego base; con mod, el base, el del mod y, en
-    los packs, los de los mods que necesita."""
+    """The corpora that are measured and the built packs the probe loads, one per corpus.
+    Without a mod, only the base game; with a mod, the base one, the mod's and, in the
+    packs, those of the mods it needs."""
     ids = ("vanilla", mod_id)
     if mod_id is not None and mod_id not in build_dist.MODS:
         raise SystemExit("mod desconocido: %s (los de build_dist.MODS: %s)"
@@ -232,16 +228,16 @@ def objetivo(mod_id=None):
     corpus = [c["ruta"] for c in build_dist.corpus_del_pack() if c["id"] in ids]
     packs = [PACK.parent / c.name for c in corpus]
     if mod_id is not None:
-        # como el preload: claves.nut va antes del corpus del mod
+        # like the preload: claves.nut goes before the mod's corpus
         packs.insert(1, PACK.parent / "claves.nut")
         packs += [PACK.parent / (x + "_es.nut") for x in build_dist.CON.get(mod_id, [])]
     return corpus, packs
 
 
 def copia_de_la_fuente(mod_id, destino=None):
-    """La fuente fijada del mod tal como la ve la extracción de su corpus
-    (lotes.py extraer): solo sus rutas y con las cadenas @"..." convertidas,
-    que el extractor de Rosetta no lee y por las que descarta ficheros enteros."""
+    """The pinned source of the mod as the extraction of its corpus sees it (lotes.py
+    extraer): only its paths and with the @"..." strings converted, since Rosetta's
+    extractor does not read them and discards whole files because of them."""
     import shutil
     import tomllib
 
@@ -251,7 +247,7 @@ def copia_de_la_fuente(mod_id, destino=None):
     destino = destino or BUILD / ("cov_fuente_" + mod_id)
     shutil.rmtree(destino, ignore_errors=True)
     raiz, rutas = toml.parent / "fuente", tomllib.loads(toml.read_text(encoding="utf-8"))["rutas"]
-    # Fantasy Brothers son varios zips, cada uno en su carpeta (lotes.abrir_zips).
+    # Fantasy Brothers is several zips, each one in its folder (lotes.abrir_zips).
     raices = [raiz] if any((raiz / r).exists() for r in rutas) else [x for x in raiz.iterdir() if x.is_dir()]
     for x in raices:
         lotes.copia_extraible(x, destino / x.name if len(raices) > 1 else destino,
@@ -260,11 +256,11 @@ def copia_de_la_fuente(mod_id, destino=None):
 
 
 def corpus_pendiente(corpus=(build_dist.CORPUS,)):
-    """Los `en` del corpus completo (dist+wip+drop) que NO llegan al pack
-    cargado, separados en estaticos y de patron, para anotar huecos como
-    deuda de traduccion en vez de ausencia real. Usa el clasificador real de
-    build_dist.py, no una regla propia: si upstream o el corpus cambian de
-    forma, esto se entera por el mismo camino que build_dist."""
+    """The `en` strings of the whole corpus (dist+wip+drop) that do NOT reach the loaded
+    pack, split into static and pattern ones, to record gaps as translation debt instead
+    of real absence. It uses the real classifier of build_dist.py, not a rule of its own:
+    if upstream or the corpus change shape, this finds out by the same route as
+    build_dist."""
     bloques = [b for c in corpus for b in build_dist.load_blocks(c)]
     static_en = set()
     pattern_en_drop, pattern_en_wip = [], []
@@ -300,8 +296,8 @@ def escribe_datos_probe(literales, drop_pattern_en, wip_pattern_en):
 
 
 def bloques_del_preload():
-    """El orden de reglas y la memoria de translate() del preload: con ellos la
-    sonda elige la misma regla que el juego y no se atasca con las golosas."""
+    """The rule order and the translate() memo of the preload: with them the probe picks
+    the same rule as the game and does not get stuck on the greedy ones."""
     t = PRELOAD.read_text(encoding="utf-8")
     orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", t, re.S)
     memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", t, re.S)
@@ -315,7 +311,7 @@ def corre_sonda(sq_bin, stdlib_dir, packs=(PACK,)):
     env["STDLIB_DIR"] = str(stdlib_dir)
     env["COV_PACK"] = ";".join(str(p) for p in packs)
     env["COV_DATOS"] = str(DATOS_PROBE)
-    # Sin la memoria del preload, una plantilla larga de Reforged no acababa nunca.
+    # Without the preload's memo, a long Reforged template never finished.
     orden = DATOS_PROBE.with_name("cov_orden.nut")
     orden.write_text(bloques_del_preload(), encoding="utf-8", newline="\n")
     env["COV_ORDEN"] = str(orden)
@@ -328,12 +324,13 @@ def corre_sonda(sq_bin, stdlib_dir, packs=(PACK,)):
     return r.stdout
 
 
-# Restos que la medicion del 17/10/2026 dejo como hueco de frase y que se
-# revisaron uno a uno: ninguno es texto que el jugador lea en ingles. Se
-# descuentan por cadena exacta, nunca por regla, para que un texto nuevo de
-# un parche siga saliendo como hueco y baje la cifra.
+# Leftovers that the measurement of 17 Oct 2026 left as a sentence gap and that were
+# reviewed one by one: none is text the player reads in English. They are discounted by
+# exact string, never by rule, so that a new text from a patch still comes out as a gap
+# and lowers the figure.
 REVISADOS = {
-    # progreso de ambicion escrito como codigo: lo cubre la regla de las sumas (piezas.nut) via el hook de la barra superior (caso 18)
+    # ambition progress written as code: covered by the rule for concatenations
+    # (piezas.nut) through the top bar hook (case 18)
     '<this.m.UIText> (<d>/25)',
     '<this.m.UIText> (<this.Math.min(12, this.World.Statistics.getFlags().get(ItemsCrafted))>/12)',
     '<this.m.UIText> (<this.Math.min(2, this.getBrosWithMastery())>/2)',
@@ -345,7 +342,7 @@ REVISADOS = {
     '<this.m.UIText> (<this.m.Defeated>/4)',
     '<this.m.UIText> (<this.m.LocationsDiscovered>/3)',
     '<this.m.UIText> (<this.m.LocationsDiscovered>/8)',
-    # condicion de codigo que el extractor toma por texto
+    # code condition that the extractor takes for text
     '<!this.isKindOf(_actor, , , player)&&!this.isKindOf(_actor, , , human)>',
     '<!this.isKindOf(_target, , , player)&&!this.isKindOf(_target, , , human)>',
     '<!this.isKindOf(target, , , player)||target.getBackground()==null||target.getBackground().getID()!=>background.slave',
@@ -354,13 +351,13 @@ REVISADOS = {
     '<this.isKindOf(_target, , , wardog)||this.isKindOf(_target, , , warhound)&&_target.getFaction()==this.Const.Faction.PlayerAnimals&&_skill!=null>',
     '<this.isKindOf(target, , , human)&&this.m.SoundOnHit.len()!=0>',
     '<this.isKindOf(target, , , player)||this.isKindOf(target, , , firstborn)||this.isKindOf(target, , , envoy)>',
-    # trozo de una frase que en partida llega entera y la traduce su propio par
+    # fragment of a sentence that in play arrives whole and is translated by its own pair
     "'s morale is now steady",
     '<desc + heal.MedicineMax>[/color] Medical Supplies.',
     '<desc + repair.ArmorParts>[/color] tools and supplies.',
     '<rumor>The patrons talk about this and that.',
     '<this.m.Name> (x<this.m.Count>)',
-    # depuracion, nombre interno o clave adjudicada: solo sale en el log
+    # debugging, internal name or key ruled out on purpose: it only shows in the log
     'Battle Brothers',
     'Desert Raiders',
     'Falling back',
@@ -376,7 +373,9 @@ REVISADOS = {
     'undefined river brush',
     'undefined road brush',
     'undefined shore brush',
-    # Legends (19/10/2026): trozo que en partida llega dentro de una frase que traduce su propio par (patrones compuestos, sumas, la linea de grupos de ventajas, las formas de los tokens de genero)
+    # Legends (19 Oct 2026): fragment that in play arrives inside a sentence translated
+    # by its own pair (composed patterns, concatenations, the perk groups line, the forms
+    # of the gender tokens)
     ' The arena master',
     ' feels more comfortable with their weapon',
     ' figures out what end of the weapon to hold',
@@ -427,7 +426,7 @@ REVISADOS = {
     'was he',
     'was she',
     'were they',
-    # Legends: condicion o busqueda de codigo que el extractor toma por texto
+    # Legends: code condition or search that the extractor takes for text
     '<!this.isKindOf(_targetEntity, , , player)&&!this.isKindOf(_targetEntity, , , human)>',
     '<_app[>Corpse<p + s]>',
     '<_tooltip.text.find(skills build up)!=null>',
@@ -437,7 +436,8 @@ REVISADOS = {
     '<modifier[>Line of fire blocked<]>',
     '<this.isKindOf(_targetedEntity, , , actor)&&_activeEntity.isPlayerControlled()&&_targetedEntity!=null>',
     '<tooltip.text.find(Is empty and useless)!=null>',
-    # Legends: depuracion, clave interna o nombre propio de un mod: solo sale en el log o no se muestra
+    # Legends: debugging, internal key or proper name of a mod: it only shows in the log
+    # or is not shown
     ' skill cost (<item.m.FatigueOnSkillUse>),',
     'Armors (<armorsNum>):',
     'Helmets (<helmetsNum>):',
@@ -481,11 +481,11 @@ REVISADOS = {
 
 
 def es_texto(en):
-    """Si un literal es una frase que puede leer el jugador. Fuera quedan las
-    claves internas (ids de pantalla de evento, nombres de variable: sin un
-    solo espacio) y las trazas de depuracion (codigo con :: o con llamadas).
-    La regla se aplica igual a cubiertos y a huecos, asi que no infla nada.
-    REVISADOS descuenta ademas los restos ya revisados a mano."""
+    """Whether a literal is a sentence the player can read. Left out are the internal
+    keys (event screen ids, variable names: without a single space) and the debug traces
+    (code with :: or with calls). The rule applies equally to covered literals and to
+    gaps, so it inflates nothing. REVISADOS also discounts the leftovers already reviewed
+    by hand."""
     if " " not in en.strip() or en in REVISADOS:
         return False
     return not any(m in en for m in ("::", "();", "()>", " : <"))

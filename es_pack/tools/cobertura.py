@@ -1,27 +1,30 @@
-"""Los tres barridos de cobertura REAL, que es distinta de la cobertura del
-corpus.
+"""The three sweeps of REAL coverage, which is different from the coverage of
+the corpus.
 
-El build dice "dist 15410, wip 0" y suena a 100%, pero eso mide otra cosa: que
-todo lo que el extractor encontro tiene traduccion. Hay tres maneras de que
-una linea salga en ingles en pantalla, y solo la primera se ve en las metricas
-de siempre:
+The build says "dist 15410, wip 0" and it sounds like 100%, but that measures
+something else: that everything the extractor found has a translation. There
+are three ways a line can come out in English on screen, and only the first one
+shows in the usual metrics:
 
-  A. UNIVERSO. La cadena esta en un fichero que el arbol de referencia no
-     tiene, asi que la extraccion nunca la vio. No aparece ni en el corpus ni
-     en el log: no existe para nosotros. Asi se perdieron los 71 consejos de
-     los cinco ficheros de DLC.
+  A. UNIVERSE. The string is in a file that the reference tree does not have,
+     so the extraction never saw it. It appears neither in the corpus nor in
+     the log: it does not exist for us. That is how the 71 tips of the five
+     DLC files were lost.
 
-  B. VENTANA (conducto). El par existe y esta bien, pero el juego empuja ese
-     texto a la interfaz sin pasarlo por Rosetta. No sale como NOT FOUND en el
-     log porque nadie pregunta. Asi salian en ingles la ventana de negociacion,
-     los dos dialogos del combate tactico y los tooltips de ambicion.
+  B. WINDOW (text path). The pair exists and is fine, but the game pushes that
+     text to the interface without passing it through Rosetta. It does not come
+     out as NOT FOUND in the log because nobody asks. That is how the
+     negotiation window, the two dialogs of tactical combat and the ambition
+     tooltips came out in English.
 
-  C. COMPOSICION. El juego pega el literal con una variable y el runtime recibe
-     la SUMA, que no casa ningun par suelto. Asi salia "Cut down by Hoggart la
-     Comadreja" y asi seguian en ingles las entradas del historial de relacion.
+  C. COMPOSITION. The game joins the literal to a variable and the runtime
+     receives the CONCATENATION, which matches no single pair. That is how
+     "Cut down by Hoggart la Comadreja" came out, and how the entries of the
+     relation history were still in English.
 
-Uso:  PYTHONUTF8=1 uv run python es_pack/tools/cobertura.py [a|b|c]
-Sin argumento corre los tres.
+Usage:  PYTHONUTF8=1 uv run python es_pack/tools/cobertura.py [a|b|c]
+
+With no argument it runs all three.
 """
 import re
 import sys
@@ -30,7 +33,7 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import ARBOLES, DATA  # noqa: E402  ver rutas.py
+from rutas import ARBOLES, DATA  # noqa: E402  see rutas.py
 ARBOL = ARBOLES / "original_current"
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 HOOKS_UP = REPO / "vendor" / "rosetta" / "rosetta" / "hooks.nut"
@@ -38,7 +41,7 @@ HOOKS_PACK = REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battl
 
 
 def _corpus():
-    """literales y trozos literales de los patrones"""
+    """literals and literal fragments of the patterns"""
     literales, trozos = set(), []
     for l in CORPUS.read_text(encoding="utf-8").split("\n"):
         s = l.strip()
@@ -54,7 +57,7 @@ def _corpus():
 
 
 def barrido_a():
-    """Universo: scripts que carga el juego frente a los del arbol."""
+    """Universe: scripts the game loads versus those in the tree."""
     print("== A. UNIVERSO DE EXTRACCION ==")
     if not DATA.exists():
         print("   (sin acceso a la carpeta data del juego, se salta)")
@@ -72,7 +75,8 @@ def barrido_a():
 
 
 def barrido_b():
-    """Ventanas: puntos de empuje a interfaz y si estan hookeados."""
+    """Windows: points where text is pushed to the interface and whether they
+    are hooked."""
     print("\n== B. VENTANAS (conductos sin hookear) ==")
     hookeado = HOOKS_UP.read_text(encoding="utf-8") + "\n" + HOOKS_PACK.read_text(encoding="utf-8")
     FUNC = re.compile(r"function\s+(\w+)\s*\(", re.M)
@@ -106,7 +110,7 @@ def barrido_b():
 
 
 def barrido_c():
-    """Composiciones: literales pegados con + sin patron que los case."""
+    """Compositions: literals joined with + with no pattern to match them."""
     print("\n== C. COMPOSICIONES ==")
     literales, trozos = _corpus()
     COMPO = re.compile(r'"((?:[^"\\]|\\.){4,120})"\s*\+|\+\s*"((?:[^"\\]|\\.){4,120})"')

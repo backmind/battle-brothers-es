@@ -1,87 +1,89 @@
-"""Construye el zip del addon de interfaz: la capa JS del pack en castellano.
+"""Builds the interface addon zip: the pack's JS layer in Spanish.
 
-El problema que resuelve: parte de la interfaz de Battle Brothers no la dibujan
-los scripts sino módulos JavaScript, y ésos no pasan por Rosetta. Se veían en
-inglés a menos que el jugador instalara a mano `trad303.zip`, el paquete de la
-traducción original. Con esto el pack lleva su propia capa y no depende de esa
-instalación manual.
+The problem it solves: part of the Battle Brothers interface is not drawn by
+the scripts but by JavaScript modules, and those do not go through Rosetta.
+They showed up in English unless the player installed `trad303.zip`, the
+package of the original translation, by hand. With this the pack carries its
+own layer and does not depend on that manual installation.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/build_ui_addon.py
 
-Lee     es_pack/src/ui/**/*.js y *.css
-Escribe es_pack/build/mod_battle_brothers_es_ui_<version>.zip (solo para
-        revisarlo suelto: desde la 5.0.0 la release no lo publica, porque
-        build_dist mete estos mismos .js en el zip del pack, con la misma
-        validación de comprueba())
+ Reads   es_pack/src/ui/**/*.js and *.css
+ Writes  es_pack/build/mod_battle_brothers_es_ui_<version>.zip (only to
+         review it on its own: since 5.0.0 the release does not publish it,
+         because build_dist puts these same .js files in the pack zip, with
+         the same validation from comprueba())
 
-## El zip lleva sólo ui/, y eso no es un detalle de estilo
+## The zip carries only ui/, and that is not a style detail
 
-Aquí no entra nada que no sea `ui/`, y en particular no entran fuentes. El
-juego pide dos de ellas con un `data/` de más en la ruta
-(`coui://data/gfx/fonts/cinzel/...`), que sólo resuelve si el fichero está
-suelto en disco: dentro de un zip no hay forma de satisfacer esa URL. Eso pasa
-en el juego sin mods y no es cosa nuestra, y además las fuentes son byte a byte
-las que el juego ya trae empacadas, así que el pack no tiene por qué
-distribuirlas. El detalle está en `corpus/KNOWN_ISSUES.md`, «Ruido en el log».
+Nothing that is not `ui/` goes in here, and in particular no fonts. The game
+requests two of them with an extra `data/` in the path
+(`coui://data/gfx/fonts/cinzel/...`), which only resolves if the file is loose
+on disk: inside a zip there is no way to satisfy that URL. That happens in the
+game without mods and is not our doing. Besides, the fonts are byte for byte
+the ones the game already ships packed, so the pack has no reason to distribute
+them. The details are in `corpus/KNOWN_ISSUES.md`, "Ruido en el log" ("Noise in
+the log").
 
-## Esta capa es la única dependencia dura del pack
+## This layer is the pack's only hard dependency
 
-Los pares del corpus son una dependencia blanda: si el juego cambia, Rosetta
-deja las frases nuevas en inglés y no rompe nada. Estos `.js` **sustituyen**
-ficheros del juego, así que una actualización que toque uno de estos módulos
-queda tapada en silencio por nuestra copia. Para eso está
-`check_ui_drift.py`, que hay que pasar después de cada actualización del juego.
+The corpus pairs are a soft dependency: if the game changes, Rosetta leaves the
+new sentences in English and breaks nothing. These `.js` files **replace** game
+files, so an update that touches one of these modules is silently covered up by
+our copy. That is what `check_ui_drift.py` is for, and it has to be run after
+each game update.
 
-## Procedencia
+## Where it comes from
 
-Los 36 `.js` de `es_pack/src/ui/` salen de `trad303.zip`
-(sha256 2aa289097ff590094eeee5b501bf9805ae7ff888ef7091b2dabebfdfb170da0b),
-que traía 38. El permiso para redistribuirlos está concedido por los
-mantenedores de la traducción original; los créditos están en el README.
+The 36 `.js` files in `es_pack/src/ui/` come from `trad303.zip` (sha256
+2aa289097ff590094eeee5b501bf9805ae7ff888ef7091b2dabebfdfb170da0b), which had
+38. The permission to redistribute them is granted by the maintainers of the
+original translation; the credits are in the README.
 
-Hubo antes un `mod_rosetta_base_es_ui_0.1.0.zip` armado a mano, con los 38, que
-es el que se probó en partida el 16/08/2026. Ése no lo genera nada de aquí y su
-numeración no se continúa: lleva contenido distinto (ver más abajo) y una
-versión que no dice contra qué build del juego se verificó.
+Before that there was a `mod_rosetta_base_es_ui_0.1.0.zip` put together by
+hand, with all 38, which is the one that was tested in play on 16 Aug 2026.
+Nothing here generates that one and its numbering is not continued: it has
+different content (see below) and a version that does not say which build of
+the game it was verified against.
 
-## Los dos que faltan, y por qué
+## The two that are missing, and why
 
-Se compararon los 38 con el `ui/` que el juego trae hoy (`data_001.dat`),
-enmascarando los literales de cadena para separar traducción de código. 36 sólo
-cambian texto. De los otros dos:
+The 38 were compared with the `ui/` the game ships today (`data_001.dat`),
+masking the string literals to separate translation from code. 36 only change
+text. Of the other two:
 
   world_screen_topbar_daytime_module.js
-      El de trad303 venía de antes del cuarto botón de velocidad y estuvo
-      excluido por eso. El 29/08/2026 se REBASÓ: copia del fichero actual del
-      juego (extraído de data_001.dat, con el botón) cambiando solo tres
-      literales ("Día", "PAUSADO", "(Presiona Espacio)", los dos últimos
-      calcando los pares del corpus). Vuelve a distribuirse.
+      The trad303 one dated from before the fourth speed button and was
+      excluded for that reason. On 29 Aug 2026 it was REBASED: a copy of the
+      game's current file (extracted from data_001.dat, with the button)
+      changing only three literals ("Día", "PAUSADO", "(Presiona Espacio)",
+      the last two copying the corpus pairs). It is distributed again.
 
   character_screen_paperdoll_module.js
-      Byte a byte idéntico al del juego: no traduce ni una palabra. Sustituir
-      un fichero por sí mismo no aporta nada y congela esa copia cuando el
-      juego se actualice. Sigue en EXCLUIDOS para que reaparecer en `src/ui/`
-      sea un fallo de construcción y no una regresión silenciosa.
+      Byte for byte identical to the game's: it does not translate a single
+      word. Replacing a file with itself adds nothing and freezes that copy
+      when the game is updated. It stays in EXCLUIDOS so that its coming back
+      in `src/ui/` is a build failure and not a silent regression.
 
-Añadido el 29/08/2026, fuera de la herencia de trad303:
+Added on 29 Aug 2026, outside the trad303 inheritance:
 
   controls/popup_dialog.js
-      El componente compartido de los popups (desbloquear perk, subir de
-      nivel): copia del fichero actual del juego con sus dos literales
-      ('Aceptar', 'Cancelar'). Era la fuente de los botones "Ok"/"Cancel" en
-      inglés de la QA del 28/08.
+      The shared component of the popups (unlocking a perk, leveling up): a
+      copy of the game's current file with its two literals ('Aceptar',
+      'Cancelar'). It was the source of the English "Ok"/"Cancel" buttons in
+      the QA of 28 Aug.
 
-Añadido el 16/10/2026, por decisión del propietario:
+Added on 16 Oct 2026, by the maintainer's decision:
 
   screens/menu/main_menu_screen.js
-      Copia del fichero actual del juego (data_001.dat, 13 KB) con un solo
-      literal cambiado: el reclamo "Wishlist our new game!" del menú
-      principal, el único rótulo de usuario de la capa JS que seguía en
-      inglés. Va como "¡A tu lista de deseados!" porque el hueco mide
-      24 rem a 1,6 rem de fuente y no admite más de unos 27 caracteres en
-      una línea. Un fichero entero por una línea, asumido a sabiendas; la
-      dependencia la vigila check_ui_drift.py como a las demás.
+      A copy of the game's current file (data_001.dat, 13 KB) with a single
+      literal changed: the "Wishlist our new game!" call in the main menu,
+      the only user-facing label of the JS layer that was still in English.
+      It reads "¡A tu lista de deseados!" ("Onto your wishlist!") because the
+      gap measures 24 rem at a 1.6 rem font and does not take more than about
+      27 characters on one line. A whole file for one line, accepted
+      knowingly; check_ui_drift.py watches the dependency like the others.
 """
 import sys
 import zipfile
@@ -91,10 +93,11 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "es_pack" / "src" / "ui"
 BUILD = REPO / "es_pack" / "build"
 
-# Desde la 1.0.0 los dos zips llevan la versión del pack, y la del juego contra
-# la que se verificó esta capa va en la portada y en el changelog. Antes iba en
-# el nombre, porque esta capa sustituye ficheros del juego; ese aviso lo da
-# ahora check_ui_drift.py, que hay que pasar tras cada actualización del juego.
+# Since 1.0.0 the two zips carry the version of the pack, and the version of
+# the game this layer was verified against goes on the title screen and in the
+# changelog. It used to go in the name, because this layer replaces game files.
+# Now that warning comes from check_ui_drift.py, which has to be run after each
+# game update.
 from build_dist import PACK_VERSION as UI_VERSION, entrada_zip  # noqa: E402
 
 EXCLUIDOS = {
@@ -105,7 +108,8 @@ EXCLUIDOS = {
 
 
 def ficheros():
-    """Los .js y .css a empaquetar, con su ruta dentro del zip, en orden estable."""
+    """The .js and .css files to package, with their path inside the zip, in a
+    stable order."""
     if not SRC.is_dir():
         raise SystemExit("no encuentro %s" % SRC)
     salida = []
@@ -116,11 +120,12 @@ def ficheros():
 
 
 def comprueba(entradas):
-    """Aborta si el contenido no es el que el addon debe llevar.
+    """Aborts if the content is not what the addon must carry.
 
-    Vale la pena abortar y no avisar: un zip mal formado aquí sólo se nota
-    jugando, y los dos errores que esto detecta (empaquetar lo que no toca,
-    o volver a meter un fichero excluido) ya se han cometido a mano una vez.
+    It is worth aborting instead of warning: a malformed zip here only shows up
+    while playing, and the two errors this detects (packaging what does not
+    belong, or putting an excluded file back in) have already been made by hand
+    once.
     """
     if not entradas:
         raise SystemExit("no hay ningún .js en %s" % SRC)
@@ -138,10 +143,10 @@ def comprueba(entradas):
 
 
 def construye(destino, entradas=None):
-    """Escribe el zip del addon en `destino` y devuelve las rutas que lleva.
+    """Writes the addon zip to `destino` and returns the paths it carries.
 
-    Sin entradas de directorio: el juego no las necesita y así el contenido del
-    zip es exactamente la lista de ficheros.
+    Without directory entries: the game does not need them, and this way the
+    content of the zip is exactly the list of files.
     """
     entradas = ficheros() if entradas is None else entradas
     comprueba(entradas)

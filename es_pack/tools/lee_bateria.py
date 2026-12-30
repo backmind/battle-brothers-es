@@ -1,19 +1,20 @@
-"""Lee en el log del juego lo que dejó el botón «Batería de textos».
+"""Reads in the game log what the "Batería de textos" (battery of texts) button
+left.
 
     uv run python es_pack/tools/lee_bateria.py <log.html>
 
-El botón está en el zip de depuración (es_pack/depuracion). Saca cuatro cosas:
+The button is in the debug zip (es_pack/depuracion). It prints four things:
 
-- los grupos que no han mirado nada o tienen fallos. El 28/12 las habilidades
-  salieron vacías y nadie lo vio, porque la cuenta decía «1547 bien»;
-- los textos con inglés dentro. El inglés no sale de una lista a mano, que solo
-  veía «the», «of» y poco más, sino del corpus: es toda palabra que está en algún
-  `en` y en ningún `es`. Los nombres propios están en los dos y no cuentan;
-- los textos raros aunque estén en castellano: variables sin rellenar, «de el»,
-  palabras repetidas, etiquetas de color descuadradas;
-- lo que el modo de depuración vio en inglés en pantalla (es-depuracion).
+- the groups that looked at nothing or have failures. On 28 Dec the skills came out
+  empty and nobody saw it, because the count said "1547 bien" ("1547 fine");
+- the texts with English in them. The English does not come from a handmade list, which
+  only saw "the", "of" and little else, but from the corpus: it is every word that is in
+  some `en` and in no `es`. Proper names are in both and do not count;
+- the texts that look odd even in Spanish: unfilled variables, "de el" (it has to be
+  "del"), repeated words, unbalanced color tags;
+- what the debug mode saw in English on screen (es-depuracion).
 
-No decide nada: hay ruido, y cada línea se mira a mano.
+It decides nothing: there is noise, and each line is looked at by hand.
 """
 import html
 import re
@@ -38,7 +39,7 @@ RAROS = {
 
 
 def vocabulario(corpus=None):
-    """Las palabras que solo existen en los `en`."""
+    """The words that only exist in the `en` strings."""
     en, es = set(), set()
     for f in corpus or sorted(build_dist.CORPUS.parent.glob("*_es.nut")):
         for lado, t in PAR.findall(Path(f).read_text(encoding="utf-8")):
@@ -47,7 +48,8 @@ def vocabulario(corpus=None):
 
 
 def lineas(texto):
-    """Las líneas del log. El juego lo escribe en HTML, casi todo en una línea."""
+    """The lines of the log. The game writes it in HTML, almost all of it on one
+    line."""
     for trozo in re.split(r"</?div[^>]*>", texto):
         t = html.unescape(trozo).strip()
         if t:
@@ -55,7 +57,7 @@ def lineas(texto):
 
 
 def lee(texto):
-    """(textos, resúmenes, fallos, vistos): textos es {texto: (grupo, id)}."""
+    """(texts, summaries, failures, seen): the texts are {text: (group, id)}."""
     textos, resumenes, fallos, vistos = {}, {}, [], []
     for l in lineas(texto):
         if l.startswith("[es-bateria-fallo] "):
@@ -74,16 +76,16 @@ def lee(texto):
 
 
 def ciegos(textos, resumenes):
-    """Los grupos de los que no hay ni un texto, salvo los que solo escriben lo
-    que falla."""
+    """The groups that have not a single text, except those that only write what
+    fails."""
     con = {g for g, _ in textos.values()}
     return [g for g, cuenta in resumenes.items() if g not in con and "pendiente" not in cuenta]
 
 
 def ingles(textos, solo_en):
     for t, de in textos.items():
-        # La descripción interna de una profesión, con su marca sin resolver: el
-        # juego enseña la ficha, que la batería recoge aparte.
+        # The internal description of a profession, with its mark unresolved: the
+        # game shows the tooltip, which the battery collects separately.
         if "[color=%passive%]" in t and de[1].startswith("scripts/skills/professions/"):
             continue
         suyas = sorted({w.lower() for w in PALABRA.findall(MARCAS.sub(" ", t))} & solo_en)

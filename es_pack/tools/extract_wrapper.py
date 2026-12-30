@@ -1,16 +1,16 @@
-"""OBSOLETO desde el 18 de agosto de 2026, se conserva como referencia historica.
+"""OBSOLETE since 18 August 2026, kept as a historical reference.
 
-Upstream arreglo el bug en b671320 ("fix empty _code for a lone string, no crash
-anymore on -r"), construyendo bien el slice de codigo en vez de tolerar el vacio.
-Comprobado sobre el caso que lo motivo: rosetta.py pelado procesa los 45 ficheros
-de settlements/situations sin abortar y su salida es byte a byte identica a la de
-este wrapper. Usa rosetta.py directamente en regeneraciones nuevas.
+Upstream fixed the bug in b671320 ("fix empty _code for a lone string, no crash
+anymore on -r"), by building the code slice properly instead of tolerating the empty
+one. Checked on the case that motivated it: plain rosetta.py processes the 45 files of
+settlements/situations without aborting and its output is byte for byte identical to
+this wrapper's. Use rosetta.py directly for new regenerations.
 
-Lanzador de rosetta.py con workaround para un bug upstream:
-_prepare_code(code) crashea con min() sobre lista vacia cuando un bloque
-de referencia se refresca con _code vacio, y el fichero entero pierde la
-extraccion. Aqui se parchea en memoria (el fichero upstream no se toca);
-el bug se reportara upstream. Uso identico a rosetta.py:
+Launcher for rosetta.py with a workaround for an upstream bug: _prepare_code(code)
+crashes with min() on an empty list when a reference block is refreshed with an empty
+_code, and the whole file loses its extraction. Here it is patched in memory (the
+upstream file is not touched); the bug will be reported upstream. Used exactly like
+rosetta.py:
 
     PYTHONUTF8=1 uv run python es_pack/tools/extract_wrapper.py <dir> -les -r <ref> -q
 """

@@ -1,25 +1,24 @@
-"""Barrido E: el texto que el juego empuja a la interfaz desde FUERA de las pantallas.
+"""Sweep E: the text the game pushes to the interface from OUTSIDE the screens.
 
-La clase B de cobertura.py mira `scripts/ui/screens/`, que es donde uno espera
-encontrar los rotulos. Pero el juego tambien compone tablas de interfaz en la
-logica: `skill.getHitFactors()` devuelve las filas de por que aciertas mas o
-menos, `party.getTooltip()` la ficha de una partida del mapa,
-`world_entity.getTroopComposition()` la lista de tropas. Ninguna esta en
-`ui/screens/`, ninguna pasa por un getter traducido, y por tanto ninguna la
-veia el barrido anterior. Asi se nos escaparon "Surrounded", "Armed with
-shield" y "Distance of 2", que llevaban su par en el corpus desde el principio
-(QA 30/08).
+Class B of cobertura.py looks at `scripts/ui/screens/`, which is where one expects to
+find the labels. But the game also composes interface tables in the logic:
+`skill.getHitFactors()` returns the rows of why you are more or less likely to hit,
+`party.getTooltip()` the card of a map party, `world_entity.getTroopComposition()` the
+list of troops. None of them is in `ui/screens/`, none goes through a translated
+getter, and so the previous sweep saw none of them. That is how "Surrounded", "Armed
+with shield" and "Distance of 2" got past us, which had their pair in the corpus from
+the start (QA 30 Aug).
 
-Que hace: recorre el arbol entero, busca funciones que asignen texto de usuario
-a una clave de interfaz (text, Title, SubTitle, name, tooltip, Description,
-error...), y cruza con los hooks que instalan el pack y el runtime. Lo que
-queda sin cruzar es conducto candidato.
+What it does: it goes through the whole tree, looks for functions that assign
+user-facing text to an interface key (text, Title, SubTitle, name, tooltip,
+Description, error...), and cross-checks them with the hooks that the pack and the
+runtime install. What is left unmatched is a candidate text path.
 
-Lo que NO puede decidir: si ese texto llega a verse. Muchas funciones componen
-texto que otro getter ya traducido devuelve luego. Por eso el informe ordena
-por cantidad y hay que leerlo, no aplicarlo a ciegas.
+What it CANNOT decide: whether that text is ever seen. Many functions compose text
+that another getter, already translated, returns later. That is why the report is
+sorted by quantity and has to be read, not applied blindly.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/cobertura_datos.py [-v]
 """
 import re
@@ -28,18 +27,18 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 ARBOL = ARBOLES / "original_current" / "scripts"
 HOOKS_PACK = REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battle_brothers_es_hooks.nut"
 HOOKS_UP = REPO / "vendor" / "rosetta" / "rosetta" / "hooks.nut"
 
-# claves de interfaz: si a una de estas se le asigna una cadena de usuario, eso
-# se pinta en algun sitio
+# interface keys: if a user-facing string is assigned to one of these, it gets painted
+# somewhere
 CLAVE = re.compile(r'^\s*(text|Text|Title|SubTitle|name|Name|tooltip|Tooltip|'
                    r'Description|description|error|label|header|Header)\s*=\s*"'
                    r'((?:[^"\\]|\\.)*)"')
 FUNCION = re.compile(r'^\s*function\s+(\w+)\s*\(')
-# lo que parece texto de usuario y no identificador interno
+# what looks like user-facing text and not an internal identifier
 RUIDO = re.compile(r'^(ui/|gfx/|scripts/|[a-z_]+\.[a-z_]+|[a-z]+(_[a-z0-9]+)+$)|'
                    r'\.(png|nut|jpg|ogg)$|^\s*$')
 
@@ -49,15 +48,15 @@ def texto_de_usuario(s):
         return False
     if not re.search(r"[A-Za-z]", s):
         return False
-    # una sola palabra en minuscula suele ser clave interna
+    # a single lowercase word is usually an internal key
     if " " not in s and s[0].islower():
         return False
     return True
 
 
-# Cubierto por diseno, con el porque. No es una lista de excusas: cada linea
-# es un conducto generico que el runtime o el pack ya envuelven, de modo que
-# todo el texto que pase por ahi se traduce sin hook propio.
+# Covered by design, with the reason. It is not a list of excuses: each line is a
+# generic text path that the runtime or the pack already wrap, so all the text that
+# goes through there is translated without a hook of its own.
 CUBIERTO = [
     ("scripts/contracts/", "el texto de contrato viaja por buildTextFromTemplate "
                            "y por getUIList/getUIButtons, los tres envueltos"),
@@ -70,10 +69,10 @@ CUBIERTO = [
 ]
 
 
-# Funciones que el conducto generico de tooltips ya cubre por su nombre:
-# onQuery*TooltipData del runtime devuelve sus filas y translateTooltip les
-# traduce el `text`. OJO: solo el de primer nivel. Lo que cuelgue de `children`
-# NO se traduce, y por ahi se colaron los factores de acierto de getHitFactors.
+# Functions that the generic tooltip text path already covers by their name: the
+# runtime's onQuery*TooltipData returns their rows and translateTooltip translates
+# their `text`. CAREFUL: only the first level one. Whatever hangs from `children` is
+# NOT translated, and that is how the hit factors of getHitFactors slipped through.
 PORNOMBRE = {
     "getTooltip": "lo recoge onQuery*TooltipData y lo pasa por translateTooltip",
     "getRosterTooltip": "igual, por la consulta de tooltip del sequito",
@@ -90,7 +89,7 @@ def cubierto_por_diseno(ruta, fn):
 
 
 def hookeados():
-    """(ruta de script, nombre de funcion) que ya envuelve alguien"""
+    """(script path, function name) that someone already wraps"""
     out = set()
     globales = set()
     for f in (HOOKS_PACK, HOOKS_UP):
@@ -102,7 +101,7 @@ def hookeados():
             ruta, cuerpo = m.group(1), m.group(2)
             for fn in re.findall(r"\bq\.(\w+)\s*=", cuerpo):
                 out.add((ruta, fn))
-        # envoltorios de globales, que cubren una clase entera
+        # wrappers of globals, which cover a whole class
         globales.update(re.findall(r"::(\w+)\s*=\s*function", txt))
     return out, globales
 
@@ -113,7 +112,7 @@ def main():
         raise SystemExit(f"no encuentro el arbol de referencia: {ARBOL}")
 
     hooks, globales = hookeados()
-    # hookTree sobre una base cubre a sus hijas; se aproxima por prefijo de ruta
+    # hookTree on a base covers its children; approximated by path prefix
     bases = {r for r, _ in hooks}
 
     por_funcion = defaultdict(list)
@@ -132,8 +131,8 @@ def main():
     cubiertos, disenno, sueltos = [], [], []
     for clave, lits in por_funcion.items():
         ruta, fn = clave
-        # cubierto si alguien hookea esa funcion en ese fichero, o en una base
-        # cuya ruta es prefijo (hookTree)
+        # covered if someone hooks that function in that file, or in a base whose path
+        # is a prefix (hookTree)
         ok = clave in hooks or any(
             (b, fn) in hooks and (ruta.startswith(b.rsplit("/", 1)[0] + "/"))
             for b in bases)

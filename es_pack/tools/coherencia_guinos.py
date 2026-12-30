@@ -1,5 +1,5 @@
-"""Barrido de coherencia de guiños: si un nombre en se sustituyó por un guiño,
-cualquier otro par cuyo en mencione ese nombre debe llevar el guiño en su es."""
+"""Consistency sweep of the nods: if an en name was replaced by a nod, any other
+pair whose en mentions that name must have the nod in its es."""
 import re
 
 from pathlib import Path
@@ -35,7 +35,7 @@ GUINOS = {
     "Wolfhaiden": "Veluca", "Felswacht": "Los Dedos", "Oberwallheim": "Jelkala",
     "Birkturm": "Velen", "Gulgash Ghul": "Uruk-Hai", "Highrise": "La Montaña Solitaria",
     "Tomb of Tombe": "Salones del Rey Gris",
-    # Reinos Olvidados
+    # Forgotten Realms
     "Wikstadt": "Aguas Profundas", "Kleifeste": "Nunca Invierno", "Otterfeste": "Puerta de Baldur",
     "Seeburg": "Luskan", "Tondersted": "Bryn Shander", "Tonder": "Targos",
     "Lydersholm": "Termalaine", "Wolfenfeste": "Mithril Hall", "Tannenfeste": "Luna Plateada",
@@ -53,7 +53,7 @@ for m in PAR_RE.finditer(src):
         continue
     for nombre, guino in GUINOS.items():
         if en == nombre:
-            continue  # el par del guiño en sí
+            continue  # the pair of the nod itself
         if re.search(r"\b" + re.escape(nombre) + r"\b", en):
             if guino not in es:
                 linea = src[:m.start()].count("\n") + 1
@@ -62,8 +62,8 @@ for m in PAR_RE.finditer(src):
                 print(f"   en: {en[:120]}")
                 print(f"   es: {es[:120]}")
 
-# Y cada guiño tiene que estar en su propio par: una recolocación a medias
-# dejaría el nombre en el sitio viejo y el nuevo sin él.
+# And each nod has to be in its own pair: a half-done relocation would leave the
+# name in the old place and the new one without it.
 PROPIO_RE = re.compile(r'\ben = "((?:[^"\\]|\\.)*)"\n(?:\s*//[^\n]*\n)*\s*es = "((?:[^"\\]|\\.)*)"')
 propios = {m.group(1): m.group(2) for m in PROPIO_RE.finditer(src)}
 for nombre, guino in GUINOS.items():

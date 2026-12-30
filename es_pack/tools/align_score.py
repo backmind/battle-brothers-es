@@ -1,28 +1,27 @@
-"""Detector de emparejamientos improbables (traduccion que no corresponde a su original).
+"""Detector of unlikely matches (a translation that does not belong to its original).
 
-Motivacion: el corpus se construyo alineando dos arboles de ficheros, y ese
-proceso desplazo valores. Ademas la fuente es "plata": contiene traducciones
-que no corresponden a su original aunque esten bien alineadas. Este script no
-compara contra la fuente: juzga cada par por si mismo.
+Why: the corpus was built by aligning two file trees, and that process shifted values.
+Besides, the source is "silver": it contains translations that do not belong to their
+original even when they are well aligned. This script does not compare against the
+source: it judges each pair on its own.
 
-Metodo: se entrena un modelo lexico de traduccion (IBM Model 1, unas pocas
-iteraciones de EM) con TODOS los pares del propio corpus. Como la gran mayoria
-son correctos, el modelo aprende las correspondencias reales (blade->hoja,
-crowns->coronas...). Despues se puntua cada par: los que quedan en la cola de
-improbabilidad son candidatos a estar desplazados o mal traducidos.
+Method: a lexical translation model (IBM Model 1, a few EM iterations) is trained on ALL
+the pairs of the corpus itself. Since the great majority are correct, the model learns
+the real correspondences (blade->hoja, crowns->coronas...). Then each pair is scored: the
+ones in the tail of improbability are candidates for being shifted or mistranslated.
 
-Se combinan senales de alta precision independientes del modelo:
-  NUMEROS   cifras presentes en el ingles que no aparecen en el espaniol
-  TOKENS    marcadores %x% que no cuadran (ya cubierto por qa_mech, se repite
-            aqui para dar contexto al revisor)
-  LONGITUD  proporcion de longitud es/en fuera de rango razonable
-  LEXICO    puntuacion del modelo por palabra (la senal principal)
+It combines high-precision signals that do not depend on the model:
+  NUMEROS   figures present in the English that do not appear in the Spanish
+  TOKENS    %x% markers that do not match (already covered by qa_mech, repeated
+            here to give the reviewer context)
+  LONGITUD  es/en length ratio outside a reasonable range
+  LEXICO    the model's score per word (the main signal)
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/align_score.py [n_sospechosos]
 
-Salida: es_pack/build/align_report.tsv con todos los pares ordenados de peor a
-mejor puntuacion, y un resumen por consola. No modifica el corpus.
+Output: es_pack/build/align_report.tsv with all the pairs sorted from worst to best
+score, and a summary on the console. It does not modify the corpus.
 """
 import math
 import re
@@ -35,7 +34,7 @@ sys.path.insert(0, str(REPO / "es_pack" / "tools"))
 from build_dist import BUILD, CORPUS, get_field, load_blocks  # noqa: E402
 
 ITERACIONES = 4
-MIN_PALABRAS = 3          # pares mas cortos no dan senal lexica fiable
+MIN_PALABRAS = 3          # shorter pairs give no reliable lexical signal
 TOKEN_RE = re.compile(r"[a-záéíóúüñ']+", re.I)
 LIMPIA_RE = re.compile(
     r"\[/?[^\]]*\]|%\w+%|\\x[0-9a-f]{2}|\\n|\\t|<[^>]*>|\\\"", re.I)
@@ -57,7 +56,7 @@ def palabras(texto, vacias):
 
 
 def entrena(pares):
-    """IBM Model 1 con EM uniforme inicial."""
+    """IBM Model 1 with uniform initial EM."""
     t = defaultdict(lambda: defaultdict(float))
     vocab_es = defaultdict(set)
     for en, es in pares:

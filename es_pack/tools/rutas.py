@@ -1,16 +1,16 @@
-"""Las rutas de esta máquina: el juego instalado y las herramientas de descompilado.
+"""The paths of this machine: the installed game and the decompiling tools.
 
-Ninguna herramienta lleva una ruta de disco escrita. Se configuran en el
-`.env` de la raíz del repo (hay un `.env.example`) o como variables de entorno:
+No tool has a disk path written in it. They are configured in the `.env` at the root
+of the repo (there is a `.env.example`) or as environment variables:
 
-    DATA_DIR         la carpeta data del juego
-    BB_HERRAMIENTAS  la carpeta de las herramientas de descompilado: sq.exe,
-                     bbsq.exe y comparer/ con los árboles descompilados
+    DATA_DIR         the game's data folder
+    BB_HERRAMIENTAS  the folder of the decompiling tools: sq.exe,
+                     bbsq.exe and comparer/ with the decompiled trees
                      (original, original_current, spanish_tr, spanish_305)
 
-Las herramientas que solo trabajan con el corpus (el build, los chequeos, los
-tests) no necesitan nada de esto. Las demás fallan con un mensaje claro si la
-ruta que piden no existe.
+The tools that only work with the corpus (the build, the checks, the tests) need
+none of this. The others fail with a clear message if the path they ask for does not
+exist.
 """
 import os
 from pathlib import Path
@@ -21,7 +21,7 @@ SIN_CONFIGURAR = Path("<sin configurar>")
 
 
 def valor(nombre):
-    """La variable de entorno, o la línea NOMBRE=valor del .env, o None."""
+    """The environment variable, or the NOMBRE=valor line of the .env, or None."""
     v = os.environ.get(nombre)
     if v:
         return v

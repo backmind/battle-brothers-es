@@ -1,17 +1,18 @@
-"""Saca las cadenas de un .cnut del juego, sin depender del arbol descompilado.
+"""Extracts the strings of a game .cnut, without depending on the decompiled
+tree.
 
-Los .cnut vienen cifrados dentro de los .dat; bbsq.exe -d los descifra en
-sitio, y a partir de ahi el bytecode de Squirrel guarda cada literal como
-longitud (4 bytes little endian) mas el texto. Eso es todo lo que hace falta
-para comparar el corpus con EL JUEGO en vez de con el arbol de referencia, que
-es un espejo que puede quedarse viejo (asi se perdieron los cinco ficheros de
-DLC y este evento del origen cultista).
+The .cnut files come encrypted inside the .dat files; bbsq.exe -d decrypts them
+in place, and from there the Squirrel bytecode stores each literal as a length (4
+bytes little endian) plus the text. That is all it takes to compare the corpus
+with THE GAME instead of with the reference tree, which is a mirror that can get
+old (that is how the five DLC files and this event of the cultist origin were
+lost).
 
-Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/cnut_strings.py <ruta/en/el/dat>
+Usage:
+    PYTHONUTF8=1 uv run python es_pack/tools/cnut_strings.py <path/in/the/dat>
     PYTHONUTF8=1 uv run python es_pack/tools/cnut_strings.py --todos > salida.tsv
 
-Requiere bbsq.exe, que vive con las herramientas de descompilado del juego.
+Requires bbsq.exe, which lives with the game's decompiling tools.
 """
 import os
 import re
@@ -23,12 +24,12 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from rutas import DATA, HERRAMIENTAS as BIN  # noqa: E402  ver rutas.py
+from rutas import DATA, HERRAMIENTAS as BIN  # noqa: E402  see rutas.py
 BBSQ = BIN / "bbsq.exe"
 
 
 def descifrar(datos):
-    """bbsq -d trabaja en sitio, asi que se le da una copia temporal"""
+    """bbsq -d works in place, so it is given a temporary copy"""
     tmp = Path(tempfile.mkdtemp(prefix="cnut_"))
     try:
         p = tmp / "x.cnut"
@@ -45,11 +46,11 @@ IMPRIMIBLE = re.compile(rb"[\x09\x0a\x0d\x20-\x7e\x80-\xff]{2,}")
 
 
 def cadenas(datos):
-    """literales con su longitud delante, que es como los guarda Squirrel"""
+    """literals with their length in front, which is how Squirrel stores them"""
     out, vistos = [], set()
     for m in IMPRIMIBLE.finditer(datos):
         ini, fin = m.span()
-        # la longitud puede estar en cualquier posicion previa del bloque
+        # the length can be at any earlier position of the block
         for desp in range(0, min(64, fin - ini)):
             pos = ini + desp
             if pos < 4:

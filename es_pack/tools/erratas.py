@@ -1,20 +1,20 @@
-"""Detector de erratas que no necesita diccionario.
+"""Typo detector that needs no dictionary.
 
-El corpus es su propio diccionario: son 15.000 pares y millon y medio de
-caracteres de castellano, asi que una palabra correcta aparece muchas veces y
-una errata aparece una sola. La regla es esa: palabra que sale una o dos veces
-y que se parece (una edicion) a otra que sale muchas, es candidata a errata.
+The corpus is its own dictionary: it is 15,000 pairs and a million and a half
+characters of Spanish, so a correct word appears many times and a typo appears
+only once. That is the rule: a word that appears once or twice and that
+resembles (one edit away) another that appears many times is a typo candidate.
 
-Asi salieron "suficietnes" por suficientes, "siemrpe" por siempre, "hueargo"
-por huargo y "Danzarínes" por Danzarines, que ningun barrido anterior veia
-porque los checks miraban clases concretas (tildes, duplicados, tokens) y no
-el lexico.
+That is how "suficietnes" for suficientes, "siemrpe" for siempre, "hueargo" for
+huargo and "Danzarínes" for Danzarines turned up, which no previous sweep saw
+because the checks looked at specific classes (accent marks, duplicates,
+tokens) and not at the vocabulary.
 
-El indice es el truco de SymSpell: de cada palabra frecuente se guardan sus
-variantes con una letra menos; una palabra rara casa con una frecuente si
-comparten alguna de esas variantes.
+The index is the SymSpell trick: for each frequent word its variants with one
+letter less are stored, and a rare word matches a frequent one if they share
+any of those variants.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/erratas.py [minimo_frecuente]
 """
 import re
@@ -27,7 +27,7 @@ REPO = Path(__file__).resolve().parents[2]
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 
 CAMPO = re.compile(r'^\s*(es|n1|n2|n5)\s*=\s*"(.*)"\s*$')
-# fuera etiquetas, marcadores, imagenes y placeholders
+# drop tags, markers, images and placeholders
 LIMPIA = re.compile(r"\[[^\]]*\]|<[^>]*>|%\w+%|\\x[0-9a-f]{2}|\\n|&\w+;")
 PALABRA = re.compile(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,}")
 
@@ -54,19 +54,21 @@ def main():
     raras = [p for p, n in cuenta.items() if n <= 2 and len(p) >= 5]
     print(f"   frecuentes (>= {minimo}): {len(frecuentes)}   raras (<= 2): {len(raras)}")
 
-    # Solo dos operaciones, que son las que hace un dedo y no hace la
-    # morfologia: intercambiar dos letras contiguas, y doblar o colar una
-    # letra. Con la distancia de edicion a secas esto daba 4425 candidatas,
-    # casi todas flexiones legitimas ("preparando" contra "preparado").
+    # Only two operations, which are the ones a finger makes and morphology
+    # does not: swapping two adjacent letters, and doubling a letter or
+    # slipping one in. With plain edit distance this gave 4425 candidates,
+    # almost all of them legitimate inflections ("preparando" against
+    # "preparado").
     porbajo = {p.lower(): p for p in frecuentes}
 
     def transpuestas(b):
         return {b[:i] + b[i + 1] + b[i] + b[i + 2:] for i in range(len(b) - 1)}
 
-    # Un diccionario castellano, si esta disponible, como ultimo filtro: si la
-    # palabra rara EXISTE, no es errata aunque se parezca a otra ("preparando"
-    # frente a "preparado"). El diccionario solo se usa para descartar, nunca
-    # para acusar, que es donde falla: su lista es corta y no trae flexiones.
+    # A Spanish dictionary, if available, as the last filter: if the rare word
+    # EXISTS, it is not a typo even if it resembles another one ("preparando"
+    # versus "preparado"). The dictionary is only used to discard, never to
+    # accuse, which is where it fails: its list is short and has no
+    # inflections.
     conocidas = None
     try:
         from spellchecker import SpellChecker
@@ -82,10 +84,10 @@ def main():
             continue
         cands = {porbajo[t] for t in transpuestas(b) if t in porbajo}
         op = "cambiadas" if cands else ""
-        for d in deleciones(b):          # sobra una letra en la rara
+        for d in deleciones(b):          # one letter too many in the rare one
             if d not in porbajo:
                 continue
-            # si la letra de mas esta al final es flexion, no errata
+            # if the extra letter is at the end it is inflection, not a typo
             i = next((k for k in range(min(len(b), len(d))) if b[k] != d[k]), len(d))
             if i >= len(b) - 1:
                 continue
@@ -98,10 +100,11 @@ def main():
         return "".join(c for c in unicodedata.normalize("NFD", s.lower())
                        if unicodedata.category(c) != "Mn")
 
-    # Clase aparte y con su propia busqueda: la misma palabra escrita con y sin
-    # tilde. No la encuentran las operaciones de arriba, porque cambiar i por i
-    # acentuada es una sustitucion, no una transposicion ni una letra de mas.
-    # Asi salio "cosas como aqui" en el tooltip del pueblo.
+    # A separate class with its own search: the same word written with and
+    # without the accent mark. The operations above do not find it, because
+    # changing i to accented i is a substitution, not a transposition or an
+    # extra letter. That is how "cosas como aqui" in the town tooltip turned
+    # up.
     porforma = defaultdict(set)
     for p in cuenta:
         porforma[pelada(p)].add(p)
@@ -115,14 +118,14 @@ def main():
             continue
         mejor = max(conacento, key=lambda v: cuenta[v])
         for v in sinacento:
-            # solo si la forma con tilde manda con claridad
+            # only if the accented form clearly dominates
             if cuenta[mejor] >= max(4, cuenta[v] * 3):
                 acentos.append((v, cuenta[v], [mejor], donde[v], "tilde"))
 
     tildes = acentos
     resto = hallazgos
-    # las letras intercambiadas son la clase limpia: la morfologia del
-    # castellano no intercambia letras contiguas, un dedo si
+    # swapped letters are the clean class: Spanish morphology does not swap
+    # adjacent letters, a finger does
     cambiadas = [h for h in resto if h[4] == "cambiadas"]
     demas = [h for h in resto if h[4] != "cambiadas"]
 

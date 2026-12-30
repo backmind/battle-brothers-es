@@ -1,29 +1,29 @@
-"""Relleno de los pares con es vacío desde la fuente 3.0.5 de elgranfoca.
+"""Fills the pairs with an empty es from elgranfoca's 3.0.5 source.
 
-Decisión del propietario del 25/08/2026: los vacíos se rellenan ANTES de la v1
-con la traducción 3.0.5 (02/08/2026), SOLO los vacíos y sin pisar jamás un par
-curado. El árbol 3.0.5 se descompila con el kit de bbros (massdecompile.ps1)
-a `spanish_305`, hermano de `spanish_tr`, y este script alinea igual que
-`gt_align.py`: mismos ficheros, mismos literales en el mismo orden, difflib
-da anclas y huecos, y solo se propone dentro de anclas y de huecos del mismo
-tamaño. Lo ambiguo no se propone: resolver por descarte ya demostró ser
-conjetura.
+Decision of the maintainer, 25 Aug 2026: the empty ones are filled BEFORE v1 with the 3.0.5 translation (2 Aug
+2026), ONLY the empty ones and never overwriting a curated pair. The 3.0.5 tree is decompiled with the bbros
+kit (massdecompile.ps1) to `spanish_305`, a sibling of `spanish_tr`, and this script aligns the same way as
+`gt_align.py`: same files, same literals in the same order, difflib gives anchors and gaps, and it only
+proposes inside anchors and inside gaps of the same size. Whatever is ambiguous is not proposed: solving by
+elimination has already proved to be guesswork.
 
-Guardas, todas deliberadas:
+Guards, all of them deliberate:
 
-- Solo pares cuyo es es exactamente "" y cuyo en no lleva placeholders <> (los
-  patrones vacíos son trabajo manual, no de alineamiento).
-- Si el mismo en ya tiene es no vacío en otra entrada del corpus, se omite: el
-  build deduplica por en y esa entrada ya está servida; rellenarla con otro
-  valor solo podría crear variantes.
-- Si la fuente da valores distintos para el mismo en en ficheros distintos, se
-  omite y se informa: conflicto, no evidencia.
-- Si el valor de la fuente es igual al inglés, se omite: no es traducción.
+- Only pairs whose es is exactly "" and whose en has no <> placeholders (empty
+  patterns are manual work, not alignment work).
+- If the same en already has a non-empty es in another entry of the corpus, it is
+  skipped: the build deduplicates by en and that entry is already served. Filling it
+  with another value could only create variants.
+- If the source gives different values for the same en in different files, it is
+  skipped and reported: a conflict, not evidence.
+- If the value in the source is the same as the English, it is skipped: it is not a
+  translation.
 
-Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/relleno_305.py            # propone, escribe build/relleno_305.tsv
+Usage:
+    PYTHONUTF8=1 uv run python es_pack/tools/relleno_305.py
+        proposes, writes build/relleno_305.tsv
     PYTHONUTF8=1 uv run python es_pack/tools/relleno_305.py --aplicar --prefijo scripts/events
-                                                                       # aplica al corpus solo esa sección
+        applies only that section to the corpus
 """
 import re
 import sys
@@ -31,7 +31,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 EN = ARBOLES / "original_current"
 NUEVA = ARBOLES / "spanish_305"
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
@@ -57,7 +57,7 @@ def carga_corpus_lineas():
 
 
 def recorre(lineas):
-    """Genera (indice_linea_es, fichero_rel, en) por cada par con es vacío."""
+    """Yields (es_line_index, relative_file, en) for each pair with an empty es."""
     fichero = None
     for n, linea in enumerate(lineas):
         m = FILE_RE.match(linea)
@@ -70,7 +70,7 @@ def recorre(lineas):
 
 
 def valores_no_vacios(lineas):
-    """Todos los en que ya tienen algún es no vacío en el corpus."""
+    """All the en strings that already have some non-empty es in the corpus."""
     servidos = set()
     for n, linea in enumerate(lineas):
         m = EN_LINEA_RE.match(linea)
@@ -99,8 +99,8 @@ def propone():
     for n, f, en in con_hueco:
         por_fichero.setdefault(f, []).append(en)
 
-    propuestas = {}      # en -> valor
-    conflictos = {}      # en -> {valores}
+    propuestas = {}      # en -> value
+    conflictos = {}      # en -> {values}
     sin_gemelo = sin_ancla = iguales = 0
     for rel, enes in sorted(por_fichero.items()):
         if rel is None:

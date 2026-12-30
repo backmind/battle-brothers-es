@@ -1,28 +1,28 @@
-"""Auditoría anclada de todo el corpus contra el árbol de enero.
+"""Anchored audit of the whole corpus against the January tree.
 
-Idea: los ficheros del árbol fan son los MISMOS ficheros del juego traducidos,
-así que sus literales van en el mismo orden. Alineando las dos secuencias de
-literales se obtiene, para cada cadena inglesa, qué puso el traductor en esa
-posición exacta. Eso es verdad de terreno de ALINEAMIENTO, no de calidad.
+Idea: the files of the fan tree are the SAME game files, translated, so their
+literals are in the same order. Aligning the two sequences of literals gives,
+for each English string, what the translator put in that exact position. That is
+ground truth for ALIGNMENT, not for quality.
 
-La alineación se hace con difflib, que da bloques iguales (anclas) y bloques
-sustituidos (huecos). Dentro de un hueco del mismo tamaño en los dos lados, la
-correspondencia es uno a uno; si los tamaños difieren, es AMBIGUA y no se
-propone nada, porque resolver un hueco ambiguo por descarte ya demostró ser
-conjetura, no prueba.
+The alignment is done with difflib, which gives equal blocks (anchors) and
+replaced blocks (gaps). Inside a gap of the same size on both sides, the
+correspondence is one to one; if the sizes differ, it is AMBIGUOUS and nothing
+is proposed, because resolving an ambiguous gap by elimination has already
+proved to be conjecture, not evidence.
 
-La señal de alto valor no es "difiere de la fuente", que casi siempre significa
-que nosotros lo mejoramos, sino DESPLAZADO: nuestro valor para una entrada es
-exactamente el que la fuente da a OTRA entrada del mismo fichero. Esa es la
-firma del corrimiento, y es la que encontró Lindwurms llamados "Trols".
+The high-value signal is not "differs from the source", which almost always
+means we improved it, but SHIFTED: our value for an entry is exactly the one the
+source gives to ANOTHER entry of the same file. That is the signature of the
+shift, and it is the one that found Lindwurms called "Trols".
 
-Las comparaciones PLIEGAN los acentos, por dos motivos. Uno, que un
-desplazamiento con una tilde de diferencia se veía como simple diferencia y se
-escapaba. Y dos, que así las diferencias que son sólo de acentuación salen en su
-propio recuento en vez de inflar el de diferencias reales: son unas cien, y en
-casi todas la tilde la llevamos nosotros y la fuente no.
+The comparisons FOLD the accents, for two reasons. One, that a shift with one
+accent mark of difference looked like a plain difference and got away. And two,
+that this way the differences that are only in accents come out in their own
+count instead of inflating the one of real differences: there are about a
+hundred, and in almost all of them we have the accent and the source does not.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/gt_align.py [--todos]
 """
 import re
@@ -32,7 +32,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 EN = ARBOLES / "original_current"
 FAN = ARBOLES / "spanish_tr"
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
@@ -42,12 +42,12 @@ PAR_RE = re.compile(r'\ben\s*=\s*"((?:[^"\\]|\\.)*)"\s*\n\s*es\s*=\s*"((?:[^"\\]
 
 
 def plegar(texto):
-    """Quita tildes y virgulillas, conservando la caja.
+    """Removes accent marks and the tilde of the ñ, keeping the case.
 
-    Se compara así para que una tilde de diferencia no esconda un
-    desplazamiento: nuestro valor puede ser el que la fuente da a otra entrada y
-    llevar además una tilde perdida, y sin plegar los dos hechos se tapan
-    mutuamente.
+    They are compared this way so that one accent mark of difference does not
+    hide a shift: our value can be the one the source gives to another entry and
+    also have a lost accent, and without folding the two facts cover each other
+    up.
     """
     return "".join(c for c in unicodedata.normalize("NFD", texto)
                    if unicodedata.category(c) != "Mn")
@@ -61,10 +61,10 @@ def carga_corpus():
 
 
 def alinea(a, b):
-    """Devuelve [(i, j)] emparejando literal i de `a` con literal j de `b`.
+    """Returns [(i, j)] matching literal i of `a` with literal j of `b`.
 
-    Sólo empareja dentro de bloques iguales (anclas) y dentro de bloques
-    sustituidos del MISMO tamaño. Los huecos de tamaño distinto se omiten.
+    It only matches inside equal blocks (anchors) and inside replaced blocks of
+    the SAME size. Gaps of different size are left out.
     """
     pares, ambiguos = [], 0
     for tag, i1, i2, j1, j2 in SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
@@ -102,9 +102,9 @@ def main():
             continue
         emparejados, amb = alinea(a, b)
         ambiguos_tot += amb
-        # de qué otras posiciones dispone este fichero, para detectar
-        # desplazamiento. Se indexa por la forma plegada para que una tilde de
-        # diferencia no esconda el desplazamiento.
+        # which other positions this file offers, to detect a shift. It is
+        # indexed by the folded form so that one accent mark of difference does
+        # not hide the shift.
         fan_por_valor = {}
         for i, j in emparejados:
             fan_por_valor.setdefault(plegar(b[j]), []).append(i)

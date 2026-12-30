@@ -1,27 +1,28 @@
-"""Genera la version distribuible del pack ES a partir del corpus.
+"""Generates the distributable version of the ES pack from the corpus.
 
-Uso:  PYTHONUTF8=1 uv run python es_pack/tools/build_dist.py
+Usage:  PYTHONUTF8=1 uv run python es_pack/tools/build_dist.py
 
-Lee   es_pack/corpus/base_es.nut  (corpus completo)
-      es_pack/corpus/<id_del_mod>_es.nut, uno por mod de MODS
-Escribe:
-  es_pack/build/mod_battle_brothers_es/base_es.nut          pares validos
-  es_pack/build/mod_battle_brothers_es/<id_del_mod>_es.nut  los de cada mod
-  es_pack/build/mod_battle_brothers_es/titulos_es.nut       titulos en femenino
-  es_pack/build/patterns_wip.nut                         cuarentena (Fase 4)
+ Reads  es_pack/corpus/base_es.nut  (full corpus)
+        es_pack/corpus/<id_del_mod>_es.nut, one per mod in MODS
+ Writes:
+  es_pack/build/mod_battle_brothers_es/base_es.nut          valid pairs
+  es_pack/build/mod_battle_brothers_es/<id_del_mod>_es.nut  those of each mod
+  es_pack/build/mod_battle_brothers_es/titulos_es.nut       feminine titles
+  es_pack/build/patterns_wip.nut                         quarantine (Phase 4)
   es_pack/build/scripts/!mods_preload/mod_battle_brothers_es.nut
   es_pack/build/mod_battle_brothers_es_<version>.zip
 
-Reglas de clasificacion por par (contrato real de validateRule en
+Classification rules per pair (the real contract of validateRule in
 scripts/!mods_preload/!rosetta.nut):
-  drop  sin traduccion (es = "")
-  wip   algun placeholder <...> que no cumpla <nombre:tipo> en en o
-        <nombre[:flag]> en es; o un tipo de sub no soportado (subRes);
-        o un <...:str> seguido de otro hueco en en (el assert de
-        matchParts lleva dos argumentos y el del juego admite uno); o un
-        <...:val>% en en (val ya se come el %, y la regla no casa nunca); o una
-        label en es que no existe en en (el runtime 0.4.0 haria throw al cargar el pack)
-  dist  todo lo demas
+  drop  with no translation (es = "")
+  wip   some placeholder <...> that is not <nombre:tipo> in en or
+        <nombre[:flag]> in es; or an unsupported sub type (subRes);
+        or a <...:str> followed by another gap in en (the assert in
+        matchParts takes two arguments and the game's accepts one); or a
+        <...:val>% in en (val already swallows the %, and the rule never matches);
+        or a label in es that does not exist in en (the 0.4.0 runtime would
+        throw when loading the pack)
+  dist  everything else
 """
 import ast
 import contextlib
@@ -34,113 +35,116 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "vendor" / "rosetta"))
-import rosetta  # vendorizado (vendor/rosetta/ORIGEN.md): load_ref es el parser oficial
+import rosetta  # vendored (vendor/rosetta/ORIGEN.md): load_ref is the official parser
 import titulos
 
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
-# Las traducciones de mods, una por mod, con la fuente fijada de la que se
-# extrajo (su etiqueta es la version que se declara a Rosetta). Van en el mismo
-# zip, y el preload solo carga cada una si su mod esta instalado; un test
-# comprueba que el preload las conoce todas.
+# The mod translations, one per mod, with the pinned source each was extracted from (its tag is the
+# version declared to Rosetta). They go in the same zip, and the preload only loads each one if its
+# mod is installed. A test checks that the preload knows them all.
 MODS = {"mod_legends": REPO / "es_pack" / "legends" / "fuente.toml",
         "mod_stronghold": REPO / "es_pack" / "stronghold" / "fuente.toml",
         "mod_fantasybro": REPO / "es_pack" / "fantasybro" / "fuente.toml",
         "mod_sellswords": REPO / "es_pack" / "sellswords" / "fuente.toml",
-        # Reforged y sus dependencias con texto propio, cada una con su corpus.
+        # Reforged and its dependencies that have text of their own, each with its corpus.
         "mod_modular_vanilla": REPO / "es_pack" / "modular_vanilla" / "fuente.toml",
         "mod_stack_based_skills": REPO / "es_pack" / "stack_based_skills" / "fuente.toml",
         "mod_nested_tooltips": REPO / "es_pack" / "nested_tooltips" / "fuente.toml",
         "mod_dynamic_perks": REPO / "es_pack" / "dynamic_perks" / "fuente.toml",
         "mod_upd": REPO / "es_pack" / "upd" / "fuente.toml",
         "mod_reforged": REPO / "es_pack" / "reforged" / "fuente.toml"}
-# Los mods que solo se juegan con otros: sus frases usan pares de estos.
+# The mods that are only played with others: their sentences use pairs from these.
 CON = {"mod_sellswords": ["mod_legends"],
        "mod_reforged": ["mod_dynamic_perks", "mod_modular_vanilla", "mod_upd",
                         "mod_stack_based_skills", "mod_nested_tooltips"]}
 
 
 def version_de(mod_id):
-    """La versión del mod contra la que va su corpus: la etiqueta de su fuente."""
+    """The version of the mod its corpus is made against: the tag of its source."""
     return tomllib.loads(MODS[mod_id].read_text(encoding="utf-8"))["etiqueta"]
 
 
-# Los pares por id (homografos de m.Name, Rosetta >= 0.5.0) viven en su propio
-# fichero fuente-y-artefacto: el load_ref de upstream descarta en silencio los
-# bloques sin `en`, asi que dentro de base_es.nut se perderian. Se copia tal
-# cual al zip y el preload lo incluye. Censo y criterio: tools/ids_census.py.
+# The id pairs (m.Name homographs, Rosetta >= 0.5.0) live in their own file, both source and
+# artifact: upstream's load_ref silently discards blocks without `en`, so inside base_es.nut they
+# would be lost. It is copied as is into the zip and the preload includes it. Census and criteria:
+# tools/ids_census.py.
 IDS = REPO / "es_pack" / "corpus" / "ids_es.nut"
 SRC = REPO / "es_pack" / "src"
 BUILD = REPO / "es_pack" / "build"
 
-# La versión del juego contra la que se extrajo y verificó el corpus. Es un
-# dato para el jugador (sale en el cuadro de la portada), no el nombre del zip.
+# The version of the game the corpus was extracted from and verified against. It is information for
+# the player (it appears in the box on the title screen), not the name of the zip.
 GAME_VERSION = "1.5.2.3"
-# La versión del pack, semver propio. Desde la 4.0.0 continúa la numeración de la
-# traducción anterior en Nexus (3.x); las 1.0.x fueron las dos primeras del repo. La comparten los dos zips
-# y los dos preloads; test_build_dist impide que se separen.
+# The version of the pack, its own semver. Since 4.0.0 it continues the numbering of the previous
+# translation on Nexus (3.x); the 1.0.x were the first two of the repo. The two zips and the two
+# preloads share it, and test_build_dist keeps them from drifting apart.
 PACK_VERSION = "6.0.0"
-# Parte de las frases que lee el jugador con traducción, la misma para el juego y
-# para los mods: barrido_frases.py las pasa todas por el emparejador real y da 0
-# por revisar. Necesita el juego y las fuentes, así que no la mide la CI: se
-# pasa antes de cada versión, y si quedara algo fuera se baja aquí.
+# Share of the sentences the player reads that have a translation, the same for the game and for the
+# mods: barrido_frases.py runs them all through the real matcher and gives 0 left to review. It needs
+# the game and the sources, so CI does not measure it: it is run before each version, and if anything
+# were left out the figure is lowered here.
 COBERTURA = "100 %"
 
-# Mismos fuentes, mismo zip byte a byte en cualquier sistema: fecha fija,
-# permisos fijos y sistema de origen fijo (zipfile pone 0 en Windows y 3 en
-# Unix). La CI construye los zips de la release, y tienen que ser los mismos
-# que salen en local. El juego ordena por nombre de zip, nunca por fecha.
+# Same sources, same zip byte for byte on any system: fixed date, fixed permissions and fixed source
+# system (zipfile writes 0 on Windows and 3 on Unix). CI builds the release zips, and they have to be
+# the same ones that come out locally. The game sorts by zip name, never by date.
 FECHA_FIJA = (1980, 1, 1, 0, 0, 0)
 
-# La linea base de los avisos de calidad. En local son informativos y nunca
-# bloquean; con --estricto (lo que pasa la CI) el build falla si alguno sube
-# por encima de esto. Cada uno esta explicado en su chequeo de checks.py. Si
-# baja, se baja aqui en el mismo commit.
-# DUP_VECINO 19 desde la 4.0.1: la reconstruccion con y sin lugar dicen lo mismo a proposito.
-# 22 desde el 24/10: "You gain a/an" y "You lose a/an" repiten el es de su vecina a proposito (quitan el articulo ingles).
-# 20 desde el 30/10: la pasada integral igualo dos pares repetidos con distinto es.
-# 21 desde el 20/12: Warden pasa a «Guardián» por decisión de Yass y coincide con su
-# vecino Guardian en la lista de nombres de objeto (item_names.nut).
-# 23 desde el 22/12: los sufijos de arma van en minúscula, como los prefijos, y Southern y
-# «of the South» son «del sur», y Desert y «of the Desert», «del desierto».
-# TILDES 3 desde el 28/10: "te animo", "se lastima" y "que lideres" son verbos bien escritos
-# que el chequeo confunde con ánimo, lástima y líderes.
-# DUP_ES 1 desde el 22/12: «the Oldguard» y «the Old Guard» son el mismo título con dos
-# grafías, y los dos son «la Vieja Guardia».
+# The baseline of the quality warnings. Locally they are informative and never block; with --estricto
+# (what CI passes) the build fails if any of them goes above this. Each one is explained in its check
+# in checks.py. If it goes down, lower it here in the same commit.
+#
+# DUP_VECINO 19 since 4.0.1: the reconstruction with a place and the one without it say the same on
+# purpose. 22 since 24 Oct: "You gain a/an" and "You lose a/an" repeat the es of their neighbor on
+# purpose (they drop the English article). 20 since 30 Oct: the full pass gave the same es to two
+# repeated pairs that had different ones. 21 since 20 Dec: Warden becomes "Guardián" by Yass's
+# decision and coincides with its neighbor Guardian in the list of item names (item_names.nut). 23
+# since 22 Dec: the weapon suffixes are lowercase, like the prefixes, and Southern and "of the South"
+# are "del sur", and Desert and "of the Desert", "del desierto".
+#
+# TILDES 3 since 28 Oct: "te animo", "se lastima" and "que lideres" are correctly written verbs that
+# the check mistakes for ánimo, lástima and líderes.
+#
+# DUP_ES 1 since 22 Dec: "the Oldguard" and "the Old Guard" are the same title with two spellings,
+# and both are "la Vieja Guardia".
 LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTES": 6}
-# La de cada mod, por su id de corpus. Legends desde el 24/10 (issue #11).
-# RECORTE y TOKENS bajan el 30/10: %positive% y %negative% cuentan como un solo token.
-# Suben el 20/12 con Legends 20, clasificados uno a uno frente al corpus de Legends 19
-# (bb03839). DUP_VECINO se mide sobre base_es.nut y sigue al del base.
-# - TOKENS 735: los 235 nuevos son todos tokens castellanos de género (%o_x%, %art_x%,
-#   %hombre_x%...) que el inglés no lleva; entre ellos, los de la visir.
-# - RECORTE 1011: de los 363 nuevos, 354 son pronombres ingleses de Legends (%they%,
-#   %their%, %person%, %partner%...) que el castellano no necesita, y 9 son sustantivos
-#   con género (%noble%, %offspring%, %swordsman%, %viscount%) que van con los tokens
-#   castellanos. Ninguno es un texto recortado.
-#   1036 desde el 28/12 con la 20.0.11: los 25 nuevos son pronombres ingleses (%they_dude%,
-#   %their_dude%, %person_dude%...) en eventos cuyo castellano ya se escribió sin género.
-# - DUP_ES 4: Skinghoul Armor y Skin Ghoul Armor (20.0.12), Witch Hunters y Witchhunters, Eichenherz y Oakheart (el topónimo alemán
-#   traducido como su equivalente inglés), Hunt Tier y Hunting Tier dicen lo mismo.
+# The baseline of each mod, by its corpus id. Legends since 24 Oct (issue #11). RECORTE and TOKENS go
+# down on 30 Oct: %positive% and %negative% count as a single token. They go up on 20 Dec with
+# Legends 20, classified one by one against the Legends 19 corpus (bb03839). DUP_VECINO is measured
+# on base_es.nut and follows the base game's.
+# - TOKENS 735: the 235 new ones are all Spanish gender tokens (%o_x%, %art_x%,
+#   %hombre_x%...) that the English does not have, among them the ones for the female
+#   vizier.
+# - RECORTE 1011: of the 363 new ones, 354 are Legends' English pronouns (%they%,
+#   %their%, %person%, %partner%...) that Spanish does not need, and 9 are gendered
+#   nouns (%noble%, %offspring%, %swordsman%, %viscount%) that go with the Spanish
+#   tokens. None of them is a cut text.
+#   1036 since 28 Dec with 20.0.11: the 25 new ones are English pronouns (%they_dude%,
+#   %their_dude%, %person_dude%...) in events whose Spanish was already written
+#   without gender.
+# - DUP_ES 4: Skinghoul Armor and Skin Ghoul Armor (20.0.12), Witch Hunters and
+#   Witchhunters, Eichenherz and Oakheart (the German place name translated like its
+#   English equivalent), Hunt Tier and Hunting Tier say the same.
 LINEA_BASE_MODS = {
-    # RECORTE sube 3 y TOKENS 1 el 28/12: las pantallas que Legends completa al
-    # abrirlas llevan ahora el par de la suma, que repite los avisos de sus trozos.
+    # RECORTE goes up 3 and TOKENS 1 on 28 Dec: the screens that Legends completes when opening them
+    # now carry the pair of the concatenation, which repeats the warnings of its fragments.
     "mod_legends": {"DUP_ES": 4, "DUP_VECINO": 23, "RECORTE": 1039, "TILDES": 13, "TOKENS": 731},
-    # Stronghold desde el 29/10. DUP_VECINO es el del base: checks.revisar lo
-    # mide sobre base_es.nut y no sobre el corpus del mod, como en los demás.
+    # Stronghold since 29 Oct. DUP_VECINO is the base one: checks.revisar measures it on base_es.nut
+    # and not on the mod's corpus, as in the others.
     "mod_stronghold": {"DUP_VECINO": 23},
-    # Fantasy Brothers desde el 28/10. DUP_ES 1: el mod trae la habilidad 111
-    # con su nombre en inglés y en coreano, y las dos dan el mismo es.
+    # Fantasy Brothers since 28 Oct. DUP_ES 1: the mod has skill 111 with its name in English and in
+    # Korean, and both give the same es.
     "mod_fantasybro": {"DUP_ES": 1, "DUP_VECINO": 23},
-    # Sellswords: revisados al fusionar los 25 lotes: tokens de género castellanos y
-    # pronombres ingleses omitidos, cifras coloreadas por su efecto (regla del
-    # 29/10), los colores fijos que trae el corpus de Legends y «Llevo un
-    # tiempo» (presente, no «llevó»). Suben el 27/12 con la 9.1.5, mirados uno a
-    # uno: lo mismo en los eventos nuevos, el verde fijo de un origen, «campana» (la que suena, no la
-    # campaña) y dos nombres de tropa que dicen «Mercenarios veteranos».
+    # Sellswords: reviewed when merging the 25 batches: Spanish gender tokens and omitted English
+    # pronouns, figures colored by their effect (rule of 29 Oct), the fixed colors that the Legends
+    # corpus brings and "Llevo un tiempo" (present tense, not "llevó"). They go up on 27 Dec with
+    # 9.1.5, looked at one by one: the same in the new events, the fixed green of an origin,
+    # "campana" (the bell that rings, not "campaña", the campaign) and two troop names that say
+    # "Mercenarios veteranos".
     "mod_sellswords": {"DUP_ES": 1, "DUP_VECINO": 23, "RECORTE": 69, "TILDES": 3, "TOKENS": 52},
 }
-# Reforged y sus dependencias: los DUP_VECINO son los del base, que el chequeo
-# cuenta junto a cada corpus.
+# Reforged and its dependencies: the DUP_VECINO ones are those of the base, which the check counts
+# next to each corpus.
 for _id in ("mod_modular_vanilla", "mod_stack_based_skills", "mod_nested_tooltips",
             "mod_dynamic_perks", "mod_upd", "mod_reforged"):
     LINEA_BASE_MODS[_id] = {"DUP_VECINO": 23}
@@ -156,20 +160,19 @@ def entrada_zip(arco):
 STR_RE = r'"(?:[^"\\]|\\.)*"'
 EN_PLACE_RE = re.compile(r"^<\w+:\w+>$")
 ES_PLACE_RE = re.compile(r"^<\w+(:\w+)?>$")
-# Etiquetas html literales que aparecen en textos del juego y NO son capturas.
-# span y div pueden llevar atributos (Legends: <span style="color:...;">).
+# Literal html tags that appear in game texts and are NOT captures. span and div can have attributes
+# (Legends: <span style="color:...;">).
 HTML_TAG_RE = re.compile(r"^</?(?:br|b|i|u|p|em|strong|hr|(?:span|div)(?:\s[^<>]*)?)\s*/?>$", re.I)
 
-# Tipos de sub soportados por subRes en scripts/!mods_preload/!rosetta.nut
-# (validateRule lanza "Label type '%s' is not supported" para cualquier otro).
+# Sub types supported by subRes in scripts/!mods_preload/!rosetta.nut (validateRule throws "Label
+# type '%s' is not supported" for any other).
 SUBS = {"int", "val", "word", "str", "line", "tag", "img",
         "int_tag", "val_tag", "str_tag"}
 
-# El corpus codifica caracteres problematicos como \x22 ("), \x7b ({) y
-# \x7d (}) dentro de los strings de valor, para que el load_ref de upstream
-# pueda re-consumirlos. El escape \xNN de Squirrel es ambiguo en longitud en
-# builds UNICODE, asi que la salida de distribucion decodifica de vuelta a
-# caracteres literales (evitando depender de que Squirrel interprete \xNN).
+# The corpus encodes problematic characters as \x22 ("), \x7b ({) and \x7d (}) inside the value
+# strings, so that upstream's load_ref can consume them again. Squirrel's \xNN escape is ambiguous in
+# length in UNICODE builds, so the distribution output decodes them back to literal characters (this
+# avoids depending on Squirrel interpreting \xNN).
 DEC_RE = re.compile(r'(?<!\\)((?:\\\\)*)\\x(22|7b|7d)')
 _DEC = {"22": '\\"', "7b": "{", "7d": "}"}
 
@@ -197,7 +200,7 @@ FOOTER = "]\n::Rosetta.add(rosetta, pairs);\n"
 
 
 def corpus_del_pack():
-    """Los corpus que van al zip: el del juego base primero y uno por mod."""
+    """The corpora that go into the zip: the base game one first and one per mod."""
     return [{"id": "vanilla", "version": GAME_VERSION, "ruta": CORPUS}] + [
         {"id": mod_id, "version": version_de(mod_id),
          "ruta": CORPUS.parent / ("%s_es.nut" % mod_id)}
@@ -215,12 +218,11 @@ _LISTAS = ("DUP_BLOCKS", "DUP_CAPTURE_BLOCKS", "BAD_PATTERN_BLOCKS")
 
 @contextlib.contextmanager
 def parser_prestado(lang="es"):
-    """Deja el parser de rosetta.py limpio para nuestro uso y lo devuelve como estaba.
+    """Leaves the rosetta.py parser clean for our use and returns it as it was.
 
-    rosetta.py guarda el estado del parser en globales de modulo. Limpiarlos al
-    entrar no basta: si no se restauran al salir, cualquiera que importe este
-    modulo se encuentra el parser en lang="es" con los acumuladores llenos, y la
-    suite de tests de upstream falla al correr en el mismo proceso que la nuestra.
+    rosetta.py keeps the parser state in module globals. Clearing them on entry is not enough: if
+    they are not restored on exit, anyone who imports this module finds the parser with lang="es" and
+    the accumulators full, and the upstream test suite fails when run in the same process as ours.
     """
     previos = {n: getattr(rosetta, n).copy() for n in _ACUMULADORES}
     previos.update({n: getattr(rosetta, n)[:] for n in _LISTAS})
@@ -246,10 +248,10 @@ def parser_prestado(lang="es"):
 
 
 DUPS_DEL_ULTIMO_LOAD = []
-"""Bloques con `en` repetido que descarto el ultimo load_blocks.
+"""Blocks with a repeated `en` that the last load_blocks discarded.
 
-Vive aqui y no en rosetta.DUP_BLOCKS porque parser_prestado restaura los
-globales de upstream al salir: hay que quedarse el dato dentro del contexto.
+It lives here and not in rosetta.DUP_BLOCKS because parser_prestado restores the upstream globals on
+exit: the data has to be kept while inside the context.
 """
 
 
@@ -264,8 +266,8 @@ RULE_KEY_RE = re.compile(r'^\s*(?:plural|split|use)\s*=', re.M)
 
 
 def is_rule_pair(block):
-    """True si el runtime tratara el par como regla (parsePattern) y no como
-    literal: mode="pattern", o las claves plural/split/use (ver Rosetta.add)."""
+    """True if the runtime will treat the pair as a rule (parsePattern) and not as a literal:
+    mode="pattern", or the plural/split/use keys (see Rosetta.add)."""
     return 'mode = "pattern"' in block or bool(RULE_KEY_RE.search(block))
 
 
@@ -274,13 +276,12 @@ MODE_PATTERN_RE = re.compile(r'^[ \t]*mode = "pattern"\n', re.M)
 
 
 def literalizar(block):
-    """El bloque tal como se emite: un par mode="pattern" sin ninguna captura
-    sale como literal. Solo casa su cadena exacta, igual que un literal, pero
-    el runtime archiva las reglas por su primera palabra y las prueba en orden
-    de carga, así que una regla anterior con la misma clave le gana: "From
-    <f:str>" se comía "From what I've heard, %settlement%..." y el jugador leía
-    "Desde what I've heard...". Los literales se miran antes que cualquier
-    regla. El corpus no cambia: la marca la pone el extractor y volvería."""
+    """The block as it is emitted: a mode="pattern" pair with no capture comes out as a literal. It
+    only matches its exact string, just like a literal, but the runtime files rules by their first
+    word and tries them in load order, so an earlier rule with the same key beats it: "From <f:str>"
+    swallowed "From what I've heard, %settlement%..." and the player read "Desde what I've heard...".
+    Literals are looked up before any rule. The corpus does not change: the extractor adds the mark
+    and it would come back."""
     if (MODE_PATTERN_RE.search(block) and not RULE_KEY_RE.search(block)
             and not CAPTURA_RE.search(get_field(block, "en") or "")):
         return MODE_PATTERN_RE.sub("", block, count=1)
@@ -291,18 +292,16 @@ GOLOSA_RE = re.compile(r"^<\w+:str>[^<]{1,16}<\w+:str>$")
 
 
 def es_golosa(block):
-    """Regla que casa con casi cualquier frase inglesa: dos :str abiertas por
-    los dos lados alrededor de un conector corto, y ninguna con :t que la haga
-    abandonar. "<ailing:str> gains <trait:str>" se comía cualquier "X gains Y"
-    que viniera detrás en el corpus: "Hackett gains Deathwish" salía «Hackett
-    ahora es Deathwish», y lo mismo con Iron Lungs, Training Experience y
-    "+3 Fatigue". Se emiten al final, para que cualquier regla más concreta de
-    la misma clave se pruebe antes; el corpus no cambia. Ir al final no basta
-    con una frase que no case nada más ("Something gains nothing" salía
-    «Something ahora es nothing»), así que esa regla se sustituyó en el
-    corpus por una por rasgo. Las de "leaves the" y "joins the" (el segundo
-    hueco es el nombre de la compañía) se retiraron en la 4.0.1: las traduce
-    el gancho de event.getUIList del pack, que sí sabe ese nombre."""
+    """A rule that matches almost any English sentence: two :str open on both sides around a short
+    connector, and none with :t to make it give up. "<ailing:str> gains <trait:str>" swallowed any "X
+    gains Y" that came after it in the corpus: "Hackett gains Deathwish" came out as "Hackett ahora
+    es Deathwish" ("Hackett is now Deathwish"), and the same with Iron Lungs, Training Experience and
+    "+3 Fatigue". They are emitted at the end, so that any more specific rule with the same key is
+    tried first; the corpus does not change. Going last is not enough for a sentence that matches
+    nothing else ("Something gains nothing" came out as "Something ahora es nothing"), so that rule
+    was replaced in the corpus by one per trait. The "leaves the" and "joins the" ones (the second
+    gap is the company name) were removed in 4.0.1: the pack's hook on event.getUIList translates
+    them, and it does know that name."""
     en, es = get_field(block, "en") or "", get_field(block, "es") or ""
     return (is_rule_pair(block) and not RULE_KEY_RE.search(block)
             and bool(GOLOSA_RE.match(en)) and ":t" not in es)
@@ -317,10 +316,10 @@ def classify(block):
     ph_es = re.findall(r"<[^>]*>", es)
     if not ph_en and not ph_es:
         return "dist"
-    # Los pares literales (sin mode="pattern" ni plural/split/use) no pasan por
-    # parsePattern en el runtime: se registran en strs y nunca validan capturas.
-    # Solo se ponen en cuarentena si llevan una expresion cruda de extraccion,
-    # que ahi seria texto muerto; las etiquetas html sueltas son literales.
+    # Literal pairs (without mode="pattern" or plural/split/use) do not go through parsePattern in
+    # the runtime: they are registered in strs and never validate captures. They only go to
+    # quarantine if they have a raw extraction expression, which would be dead text there. Loose html
+    # tags are literals.
     if not is_rule_pair(block):
         return "wip" if any(not HTML_TAG_RE.match(p) for p in ph_en + ph_es) else "dist"
     en_caps = re.findall(r"<(\w+):(\w+)>", en)
@@ -352,8 +351,8 @@ WIP_HEADER = (
 
 
 def emit_wip(path, blocks):
-    """Igual que emit() pero SIN header/footer de ::Rosetta.add: este
-    fichero es solo para revision humana y nunca debe ser cargable."""
+    """Same as emit() but WITHOUT the ::Rosetta.add header/footer: this file is only for human review
+    and must never be loadable."""
     path.parent.mkdir(parents=True, exist_ok=True)
     body = "\n".join(decode_hex_escapes(b).strip() for b in blocks)
     path.write_text(WIP_HEADER + body + "\n", encoding="utf-8", newline="\n")
@@ -362,13 +361,11 @@ def emit_wip(path, blocks):
 def main():
     blocks = load_blocks(CORPUS)
     print("dups omitidos (en identico): %d" % len(DUPS_DEL_ULTIMO_LOAD))
-    # Los dos estados de "sin traducir" son distintos a proposito (la
-    # adjudicacion del 27/08, corpus/VACIOS.md): un interno adjudicado va
-    # como linea // en = "..." (la forma de upstream: sobrevive a -r y no
-    # cuenta como NEW en -c) y un bloque con es vacio es deuda pendiente,
-    # que es lo que el cubo drop mide desde entonces. Asi, tras un bump del
-    # juego, las cadenas nuevas caen en drop y no se confunden con lo ya
-    # descartado.
+    # The two states of "untranslated" are different on purpose (the ruling of 27 Aug,
+    # corpus/VACIOS.md): an internal string ruled out on purpose goes as a line // en = "..." (the
+    # upstream form: it survives -r and does not count as NEW in -c), and a block with an empty es is
+    # pending debt, which is what the drop bucket has measured since then. That way, after a game
+    # bump, the new strings fall into drop and are not confused with what was already discarded.
     internos = len(re.findall(r"^\s*// en = ", CORPUS.read_text(encoding="utf-8"), re.M))
     print("internos adjudicados (// en): %d" % internos)
     buckets = {"dist": [], "wip": [], "drop": []}
@@ -377,12 +374,11 @@ def main():
     print("total: %d  dist: %d  wip: %d  drop: %d" % (
         len(blocks), len(buckets["dist"]), len(buckets["wip"]),
         len(buckets["drop"])))
-    # Dos poblaciones (decision del propietario, 29/08): los pares extraidos
-    # del juego base son fijos por version; los marcados con // @composicion
-    # nacen fuera de esa extraccion (composicion en runtime, framework MSU,
-    # rescates de QA) y son los que hacen crecer el total sin que cambie el
-    # juego. El registro es incremental: familias antiguas se marcan al
-    # tocarlas.
+    # Two populations (the maintainer's decision, 29 Aug): the pairs extracted from the base game are
+    # fixed per version; the ones marked with // @composicion are born outside that extraction
+    # (composition at runtime, MSU framework, QA rescues) and are the ones that make the total grow
+    # without the game changing. The record is incremental: old families are marked when they are
+    # touched.
     composicion = sum(1 for b in buckets["dist"] if "@composicion" in b)
     print("de composicion (marcados @composicion): %d  extraidos: %d" % (
         composicion, len(buckets["dist"]) - composicion))
@@ -390,9 +386,8 @@ def main():
     pairs_rel = Path("mod_battle_brothers_es/base_es.nut")
     ids_rel = Path("mod_battle_brothers_es/ids_es.nut")
     titulos_rel = Path("mod_battle_brothers_es/titulos_es.nut")
-    # Todo lo que cuelga de src/scripts y de src/mod_battle_brothers_es entra
-    # en el build y en el zip tal cual: el wrapper del preload, los hooks
-    # propios del pack y el enganche con cada mod.
+    # Everything under src/scripts and src/mod_battle_brothers_es goes into the build and the zip as
+    # is: the preload wrapper, the pack's own hooks and the hooking into each mod.
     scripts_rel = sorted(p.relative_to(SRC)
                          for d in ("scripts", "mod_battle_brothers_es")
                          for p in (SRC / d).rglob("*") if p.is_file())
@@ -403,9 +398,8 @@ def main():
     print("ids: %d pares por id" %
           IDS.read_text(encoding="utf-8").count('{id = "scripts/'))
 
-    # Los corpus de los mods no suman en las cifras del base: cada uno da su
-    # linea. La cuarentena es una sola, porque un patron roto de cualquiera
-    # aborta la carga igual.
+    # The mod corpora do not add to the base figures: each one gives its own line. There is a single
+    # quarantine, because a broken pattern in any of them aborts the load just the same.
     wip = list(buckets["wip"])
     avisos_mods, vacios_mods = {}, {}
     dist = list(buckets["dist"])
@@ -433,9 +427,9 @@ def main():
         (BUILD / rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(SRC / rel, BUILD / rel)
 
-    # Desde la 5.0.0 la capa de interfaz (los .js de src/ui) va en este mismo
-    # zip; antes iba en su propio mod_battle_brothers_es_ui_<versión>.zip.
-    # build_ui_addon la recorre y aborta si lleva algo que no toca.
+    # Since 5.0.0 the interface layer (the .js files in src/ui) goes in this same zip; before, it
+    # went in its own mod_battle_brothers_es_ui_<versión>.zip. build_ui_addon goes through it and
+    # aborts if it has something that does not belong.
     from build_ui_addon import comprueba, ficheros
     ui = ficheros()
     comprueba(ui)
@@ -460,10 +454,9 @@ def main():
 
 
 def problemas_estrictos(sintaxis_ok, avisos, wip, linea=LINEA_BASE, vacios=0):
-    """Lo que hace fallar el build en la CI: sintaxis sin comprobar o rota,
-    patrones en cuarentena, pares con el es vacio (deuda pendiente segun
-    corpus/VACIOS.md: la frase sale en ingles) o un aviso de calidad por
-    encima de su linea base."""
+    """What makes the build fail in CI: syntax unchecked or broken, patterns in quarantine, pairs
+    with an empty es (pending debt according to corpus/VACIOS.md: the sentence comes out in English)
+    or a quality warning above its baseline."""
     problemas = []
     if not sintaxis_ok:
         problemas.append("la sintaxis no se ha podido comprobar o falla")
@@ -481,9 +474,8 @@ def problemas_estrictos(sintaxis_ok, avisos, wip, linea=LINEA_BASE, vacios=0):
 
 
 def avisar_sintaxis():
-    """Compila el pack generado si hay interprete Squirrel. Informativo:
-    un fallo se avisa a gritos pero no rompe el build, igual que los avisos
-    de calidad."""
+    """Compiles the generated pack if there is a Squirrel interpreter. Informative: a failure is
+    announced loudly but does not break the build, same as the quality warnings."""
     try:
         from check_syntax import artefactos, comprueba
         interprete, fallos = comprueba(artefactos())
@@ -502,11 +494,11 @@ def avisar_sintaxis():
 
 
 def avisar_calidad(blocks, corpus=""):
-    """Avisos de calidad del corpus: informativos, nunca bloquean el build.
-    Si el modulo de chequeos falla, el build sigue adelante igual. Cada mod
-    da su cuenta aparte y --estricto la mide contra LINEA_BASE_MODS."""
+    """Quality warnings of the corpus: informative, they never block the build. If the checks module
+    fails, the build goes ahead anyway. Each mod gives its own count and --estricto measures it
+    against LINEA_BASE_MODS."""
     try:
-        from checks import revisar  # import diferido: checks importa este modulo
+        from checks import revisar  # deferred import: checks imports this module
         datos = [(get_field(b, "en"), get_field(b, "es")) for b in blocks]
         avisos = revisar([(en, es) for en, es in datos if en and es])
         resumen = ", ".join("%s %d" % (k, len(v)) for k, v in sorted(avisos.items()) if v)

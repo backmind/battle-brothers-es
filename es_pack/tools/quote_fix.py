@@ -1,22 +1,21 @@
-"""OBSOLETO desde el 18 de agosto de 2026, se conserva como referencia historica.
+"""OBSOLETE since 18 August 2026, kept as a historical reference.
 
-Upstream arreglo los dos bugs que obligaban a este post-paso: 80a3bda (nuestro
-PR #3, mergeado) y 32ad815 (implementacion propia de Suor tras cerrar el #4).
-Comprobado: con el rosetta.py anterior, load_ref sobre el corpus con llaves y
-comillas crudas aborta; con el actual carga los 15489 pares igual que con el
-corpus codificado. No lo uses en regeneraciones nuevas.
+Upstream fixed the two bugs that made this post-step necessary: 80a3bda (our PR
+#3, merged) and 32ad815 (Suor's own implementation after closing #4). Checked:
+with the previous rosetta.py, load_ref aborts on the corpus with raw braces and
+quotes; with the current one it loads the 15489 pairs just as with the encoded
+corpus. Do not use it in new regenerations.
 
-Re-codifica caracteres problematicos en un fichero de formato rosetta
-para que siga siendo consumible como referencia (-r) por rosetta.py 0.4.0:
+Re-encodes problematic characters in a rosetta format file so that it can still
+be consumed as a reference (-r) by rosetta.py 0.4.0:
 
-- \\" dentro de valores -> \\x22 (el tokenizador de en trunca en la primera
-  comilla, escapada o no)
-- { y } dentro de valores en/es/nN -> \\x7b / \\x7d (las llaves sueltas
-  desincronizan el contador de bloques de load_ref)
+- \\" inside values -> \\x22 (the en tokenizer truncates at the first quote,
+  escaped or not)
+- { and } inside en/es/nN values -> \\x7b / \\x7d (stray braces throw load_ref's
+  block counter out of step)
 
-Solo se tocan lineas de asignacion de valores; los comentarios // _code se
-dejan intactos para que sus claves de matching no cambien entre ciclos.
-Idempotente.
+Only value assignment lines are touched; the // _code comments are left intact so
+that their matching keys do not change between cycles. Idempotent.
 """
 import re
 import sys

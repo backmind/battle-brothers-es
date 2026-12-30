@@ -1,50 +1,52 @@
-"""Censo de homógrafos de m.Name para los pares por id de Rosetta 0.5.0.
+"""Census of m.Name homographs for the id pairs of Rosetta 0.5.0.
 
-El problema que resuelve: hasta la 0.5.0, getName de objetos, habilidades y
-entidades no pasaba id, así que un mismo literal inglés usado por dos clases
-distintas sólo podía tener UNA traducción (el par literal), y cada homógrafo se
-resolvía dando el valor al uso visible y sacrificando el otro. La 0.5.0 pasa
-`<ruta del script>.Name` como id y `translate()` mira ese mapa antes que el
-literal, o sea que el uso sacrificado se puede recuperar par a par sin tocar el
-par literal, que sigue sirviendo a los consumidores sin id (tablas de config,
-concatenaciones).
+The problem it solves: until 0.5.0, getName of items, skills and entities did
+not pass an id, so one English literal used by two different classes could only
+have ONE translation (the literal pair), and each homograph was settled by
+giving the value to the visible use and sacrificing the other. 0.5.0 passes
+`<ruta del script>.Name` ("script path") as the id and `translate()` looks at
+that map before the literal, so the sacrificed use can be recovered pair by
+pair without touching the literal pair, which still serves the consumers
+without an id (config tables, concatenations).
 
-Qué hace: recorre los árboles de comparación (el inglés y el de la traducción
-de referencia, las mismas rutas fijas que gt_align.py), saca los `m.Name` de
-cada fichero de los árboles con conducto de id (items, skills, entity), los
-empareja POSICIONALMENTE con los del fichero gemelo de la referencia (misma
-ruta, mismo orden; si los recuentos difieren el fichero queda AMBIGUO y no se
-propone nada), y compara el valor de la referencia con el que hoy da nuestro
-par literal del corpus.
+What it does: it goes through the comparison trees (the English one and that of
+the reference translation, the same fixed paths as gt_align.py), takes the
+`m.Name` values of each file in the trees with an id text path (items, skills,
+entity), matches them BY POSITION with those of the twin file of the reference
+(same path, same order; if the counts differ the file is AMBIGUOUS and nothing
+is proposed), and compares the reference value with the one our literal pair in
+the corpus gives today.
 
-La clasificación, y su porqué:
+The classification, and the reason for it:
 
-- `cubierto`: la referencia coincide con el corpus (plegando tildes: una
-  diferencia sólo de acentuación es curación nuestra y no discrepancia). El
-  par literal ya sirve a ese fichero y no hace falta id.
-- `candidato`: el literal aparece en VARIOS ficheros del ámbito y para éste la
-  referencia da otro valor que el corpus. Es el uso sacrificado con conducto:
-  un par `{id = "<ruta>.Name", es = "<valor>"}` lo recupera. El valor viene de
-  la referencia, o sea SIN censar: se aplica con revisión, no a granel.
-- `discrepancia-solitaria`: el literal sólo aparece en un fichero y aun así la
-  referencia difiere del corpus. Eso es curación nuestra (el par se alineó con
-  ese mismo fichero y se mejoró después): NO se toca, se lista para saberlo.
-  Es la lección del git log -S: ante un valor que se aparta, historial antes
-  que corrección.
-- `sin-par`: el literal no está en el corpus. Informativo.
+- `cubierto` ("covered"): the reference matches the corpus (folding accents: a
+  difference only in accents is our own curation and not a discrepancy). The
+  literal pair already serves that file and no id is needed.
+- `candidato` ("candidate"): the literal appears in SEVERAL files of the scope and
+  for this one the reference gives a different value from the corpus. It is the
+  sacrificed use with a text path: a pair `{id = "<ruta>.Name", es = "<valor>"}`
+  recovers it. The value comes from the reference, that is, NOT reviewed: it is
+  applied with review, not in bulk.
+- `discrepancia-solitaria` ("lone discrepancy"): the literal only appears in one
+  file and even so the reference differs from the corpus. That is our own curation
+  (the pair was aligned with that same file and improved later): it is NOT touched,
+  it is listed so that we know. It is the lesson of git log -S: faced with a value
+  that stands apart, history before correction.
+- `sin-par` ("no pair"): the literal is not in the corpus. Informative.
 
-Lo que este censo NO propone: voltear el par literal para dar su valor al uso
-sin conducto (el caso Dagger/"Último Beso", donde el otro lado es una lista de
-config sin id). Ese volteo envenenaría a cualquier consumidor sin id del mismo
-literal (p. ej. las tablas Const que hooks.nut traduce en el sitio), así que
-esos usos siguen esperando a la vía de los nombres compuestos (issue #6).
+What this census does NOT propose: flipping the literal pair to give its value
+to the use without a text path (the Dagger/"Último Beso" case, where the other
+side is a config list with no id). That flip would poison any consumer of the
+same literal without an id (e.g. the Const tables that hooks.nut translates in
+place), so those uses are still waiting for the composed names route (issue
+#6).
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/ids_census.py
     PYTHONUTF8=1 uv run python es_pack/tools/ids_census.py --tsv
 
-Con --tsv vuelca el detalle a es_pack/build/ids_census.tsv (build no se
-versiona). Sin él imprime el resumen y los candidatos.
+With --tsv it dumps the detail to es_pack/build/ids_census.tsv (build is not
+versioned). Without it, it prints the summary and the candidates.
 """
 import re
 import sys
@@ -53,15 +55,15 @@ from collections import defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-from rutas import ARBOLES  # noqa: E402  ver rutas.py
+from rutas import ARBOLES  # noqa: E402  see rutas.py
 EN = ARBOLES / "original_current"
 FAN = ARBOLES / "spanish_tr"
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 
-# Los árboles con conducto de id en la 0.5.0: getName va con makeGetter("Name")
-# en items, skills, actores y entidades de mundo (rosetta/hooks.nut). Los
-# escenarios ya iban por id desde antes y sus pares están alineados; config no
-# tiene conducto.
+# The trees with an id text path in 0.5.0: getName uses makeGetter("Name") in
+# items, skills, actors and world entities (rosetta/hooks.nut). The scenarios
+# already went by id before that and their pairs are aligned; config has no
+# text path.
 AMBITO = ["scripts/items", "scripts/skills", "scripts/entity"]
 
 NAME_RE = re.compile(r'\bm\.Name\s*=\s*"((?:[^"\\]|\\.)*)"')
@@ -69,15 +71,16 @@ PAR_RE = re.compile(r'\ben\s*=\s*"((?:[^"\\]|\\.)*)"\s*\n\s*es\s*=\s*"((?:[^"\\]
 
 
 def plegar(texto):
-    """Sin tildes, conservando la caja: una diferencia sólo de acentuación es
-    curación nuestra, no discrepancia con la referencia."""
+    """Without accent marks, keeping the case: a difference only in accents is
+    our own curation, not a discrepancy with the reference."""
     return "".join(c for c in unicodedata.normalize("NFD", texto)
                    if unicodedata.category(c) != "Mn")
 
 
 def desescapa(texto):
-    """El árbol decompilado escapa comillas simples (\\') que el corpus guarda
-    sin escapar; sin normalizar, cada nombre con posesivo sale como sin-par."""
+    """The decompiled tree escapes single quotes (\\') that the corpus stores
+    unescaped; without normalizing, every name with a possessive comes out as
+    sin-par."""
     return texto.replace("\\'", "'").replace('\\"', '"')
 
 
@@ -98,7 +101,7 @@ def nombres_de(ruta):
 
 def censa():
     corpus = carga_corpus()
-    usos = []          # (relpath sin .nut, en, fan_es | None si ambiguo)
+    usos = []          # (relpath without .nut, en, fan_es | None if ambiguous)
     ambiguos = []
     sin_gemelo = []
     for raiz in AMBITO:
@@ -115,14 +118,14 @@ def censa():
                 ambiguos.append((rel, len(en_names), len(fan_names)))
                 fan_names = [None] * len(en_names)
             for en_lit, fan_es in zip(en_names, fan_names):
-                if en_lit:  # m.Name = "" es un nombre interno, no un texto
+                if en_lit:  # m.Name = "" is an internal name, not a text
                     usos.append((rel, en_lit, fan_es))
 
     por_literal = defaultdict(list)
     for rel, en_lit, fan_es in usos:
         por_literal[en_lit].append((rel, fan_es))
 
-    filas = []  # (clase, en, rel, fan_es, corpus_es)
+    filas = []  # (class, en, rel, fan_es, corpus_es)
     for en_lit, sitios in sorted(por_literal.items()):
         corpus_es = corpus.get(en_lit)
         homografo = len({rel for rel, _ in sitios}) > 1
@@ -134,11 +137,13 @@ def censa():
             elif plegar(fan_es) == plegar(corpus_es):
                 clase = "cubierto"
             elif fan_es == en_lit:
-                # La referencia lo dejó en inglés: no aporta valor para este
-                # uso, y el par literal ya le da el castellano que tenemos.
+                # The reference left it in English: it adds no value for this
+                # use, and the literal pair already gives it the Spanish we
+                # have.
                 clase = "ref-sin-traducir"
             elif plegar(fan_es).lower() == plegar(corpus_es).lower():
-                # Solo difiere la caja: curación nuestra, no uso sacrificado.
+                # Only the case differs: our own curation, not a sacrificed
+                # use.
                 clase = "cubierto"
             elif homografo:
                 clase = "candidato"

@@ -1,28 +1,30 @@
-"""Detector de mayusculas calcadas del ingles.
+"""Detector of capital letters copied from English.
 
-El ingles titula: "Orc Warrior", "Blade Dancer", "Beasts of Winter". El
-castellano no: solo la inicial del rotulo, y dentro todo minuscula salvo
-nombre propio. Traducir palabra a palabra arrastra la mayuscula y deja
-"Guerreros Orcos", "Danzarines de Cuchillas", "Bestias del Invierno".
+English capitalizes titles: "Orc Warrior", "Blade Dancer", "Beasts of Winter".
+Spanish does not: only the first letter of the label, and everything inside in
+lowercase except proper names. Translating word by word drags the capital
+letter along and leaves "Guerreros Orcos", "Danzarines de Cuchillas", "Bestias
+del Invierno".
 
-El truco es el mismo que usa erratas.py: el corpus es su propio diccionario.
-Si "orcos" aparece en minuscula cincuenta veces, entonces "Orcos" a mitad de
-frase es un calco, no un nombre propio. Y al reves, "Davkul" o "Kayce" no
-aparecen nunca en minuscula, asi que nunca se acusan.
+The trick is the same one erratas.py uses: the corpus is its own dictionary. If
+"orcos" appears in lowercase fifty times, then "Orcos" in the middle of a
+sentence is a calque, not a proper name. And the other way round, "Davkul" or
+"Kayce" never appear in lowercase, so they are never flagged.
 
-Se miran solo las palabras que NO abren frase: se descarta la primera del
-valor y toda la que venga detras de punto, dos puntos, comillas, apertura de
-parentesis, signo de interrogacion o exclamacion, imagen o salto de linea.
+Only the words that do NOT open a sentence are looked at: the first word of the
+value is discarded, and so is any word that comes after a period, a colon,
+quotes, an opening parenthesis, a question or exclamation mark, an image or a
+line break.
 
-El informe separa dos poblaciones porque no se juzgan igual:
+The report separates two populations because they are not judged the same way:
 
-  ROTULOS   valores cortos, que son nombres de unidad, de objeto y de
-            habilidad. Aqui una mayuscula interior es casi siempre calco, y
-            es la lista sobre la que se actua.
-  PROSA     descripciones y eventos, donde abundan los nombres propios
-            legitimos ("el Joven Anselm", "el Rey Nomada"). Solo se cuenta.
+  ROTULOS   (labels) short values, which are names of units, items and skills.
+            Here a capital letter inside is almost always a calque, and this is
+            the list to act on.
+  PROSA     (prose) descriptions and events, where legitimate proper names
+            abound ("el Joven Anselm", "el Rey Nomada"). They are only counted.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/mayusculas.py [-v] [minimo]
 """
 import re
@@ -34,13 +36,14 @@ REPO = Path(__file__).resolve().parents[2]
 CORPUS = REPO / "es_pack" / "corpus" / "base_es.nut"
 
 CAMPO = re.compile(r'^\s*(es|n1|n2|n5)\s*=\s*"(.*)"\s*$')
-# lo que abre parrafo se sustituye por el salto, que si abre frase
+# what opens a paragraph is replaced by the line break, which does open a
+# sentence
 PARRAFO = re.compile(r"\[img[^\]]*\][^\[]*\[/img\w*\]|\[/?p[^\]]*\]|\\n")
-# el resto de etiquetas y marcadores no abre nada: hueco simple
+# the rest of the tags and markers open nothing: a plain space
 HUECO = re.compile(r"\[[^\]]*\]|<[^>]*>|%\w+%|\\x[0-9a-f]{2}|&\w+;|\\\\")
 TOKEN = re.compile(r"([A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{2,})")
 ABRE = set(".:!?¿¡\"'([{-–—/|\n")
-CORTO = 9   # palabras: por encima de esto es prosa, no rotulo
+CORTO = 9   # words: above this it is prose, not a label
 
 
 def abre_frase(texto, ini):
@@ -75,12 +78,12 @@ def main():
         corto = len(v.split()) <= CORTO
         for m in TOKEN.finditer(v):
             w = m.group(1)
-            if w[0].islower() or w.upper() == w:      # ni minuscula ni SIGLA
+            if w[0].islower() or w.upper() == w:      # neither lowercase nor an ACRONYM
                 continue
             if abre_frase(v, m.start()):
                 continue
             n = minus.get(w.lower(), 0)
-            if n < minimo:                             # nombre propio: nunca en minuscula
+            if n < minimo:                             # proper name: never in lowercase
                 continue
             if corto:
                 rotulos[w].append((ln, n, v))

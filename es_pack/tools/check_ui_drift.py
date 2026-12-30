@@ -1,38 +1,39 @@
-"""Avisa de cuándo el juego se ha movido por debajo de la capa JS.
+"""Warns when the game has moved underneath the JS layer.
 
-El problema que resuelve: los pares del corpus son una dependencia blanda. Si el
-juego cambia, Rosetta deja las frases nuevas en inglés y no se rompe nada. Los
-`.js` de `src/ui/` son lo contrario, una dependencia dura: **sustituyen**
-ficheros del juego, así que una actualización que toque uno de esos módulos
-queda tapada en silencio por nuestra copia, más vieja. No hay aviso, no hay
-error en el log, y lo que se pierde es funcionalidad.
+The problem it solves: the corpus pairs are a soft dependency. If the game
+changes, Rosetta leaves the new sentences in English and nothing breaks. The
+`.js` files in `src/ui/` are the opposite, a hard dependency: they **replace**
+game files, so an update that touches one of those modules is silently covered
+up by our older copy. There is no warning, there is no error in the log, and
+what is lost is functionality.
 
-Que eso no es teórico ya está comprobado: de los 38 módulos que traía
-`trad303.zip`, 37 seguían cuadrando con el juego actual y uno no, el reloj de la
-barra superior, al que le faltaba el cuarto botón de velocidad del mapa entero.
-Se jugó una partida sin ese botón sin que nadie lo notara.
+That this is not theoretical has already been proved: of the 38 modules in
+`trad303.zip`, 37 still matched the current game and one did not, the clock in
+the top bar, which was missing the fourth speed button of the whole map. A
+campaign was played without that button and nobody noticed.
 
-Uso:
+Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/check_ui_drift.py <ruta>
     PYTHONUTF8=1 uv run python es_pack/tools/check_ui_drift.py <ruta> --detalle
 
-`<ruta>` es la carpeta `data` del juego o directamente el `.dat` que lleva el
-`ui/` (hoy `data_001.dat`). Sin argumento se usa DATA_DIR del `.env` si lo hay.
+`<ruta>` is the game's `data` folder or directly the `.dat` that holds `ui/`
+(today `data_001.dat`). With no argument it uses DATA_DIR from the `.env` if
+there is one.
 
-Devuelve 0 si la capa sigue cuadrando y 1 si hay algo que mirar, para poder
-ponerlo delante de una release.
+Returns 0 if the layer still matches and 1 if there is something to look at, so
+that it can be placed in front of a release.
 
-## Cómo distingue traducción de código
+## How it tells translation from code
 
-Sustituye cada literal de cadena por un marcador y normaliza los espacios: lo
-que quede de diferencia es código. Traducir cambia literales, y eso no cuenta
-como divergencia; que a nuestra copia le falten líneas que el juego sí tiene,
-sí.
+It replaces each string literal with a marker and normalizes the spaces:
+whatever difference remains is code. Translating changes literals, and that does
+not count as a divergence. What does count is that our copy lacks lines the game
+has.
 
-Los avisos CODIGO con cuentas pequeñas y simétricas suelen ser ruido del
-alineamiento del diff cuando una línea traducida reparte los literales de otra
-manera. Por eso el aviso no dice "roto" sino "míralo": `--detalle` saca el diff
-enmascarado y se juzga en segundos.
+CODIGO warnings with small, symmetrical counts are usually noise from the diff
+alignment when a translated line splits the literals of another in a different
+way. That is why the warning does not say "broken" but "look at it": `--detalle`
+prints the masked diff and it can be judged in seconds.
 """
 import difflib
 import re
@@ -44,11 +45,12 @@ REPO = Path(__file__).resolve().parents[2]
 SRC = REPO / "es_pack" / "src" / "ui"
 ENV = REPO / ".env"
 
-# Sin DOTALL a propósito: ninguno de estos .js parte un literal en varias
-# líneas, y hay 12 apóstrofos dentro de comentarios ("don't"). Con DOTALL uno de
-# esos podría emparejarse con otra comilla lejana y tapar código real como si
-# fuera una cadena, que es justo el falso negativo que esta herramienta existe
-# para evitar. Comprobado: hoy DOTALL no cambia el enmascarado de ni un fichero.
+# Without DOTALL on purpose: none of these .js files splits a literal over
+# several lines, and there are 12 apostrophes inside comments ("don't"). With
+# DOTALL one of those could pair up with another distant quote and cover up real
+# code as if it were a string, which is exactly the false negative this tool
+# exists to avoid. Checked: today DOTALL does not change the masking of a single
+# file.
 STR_RE = re.compile(r"'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"")
 
 AUSENTE = "AUSENTE"
@@ -73,24 +75,25 @@ ACEPTADOS = {
         "y por eso suena. Si el juego mueve ese fichero, las cuentas cambian "
         "y el aviso vuelve."),
 }
-"""Avisos ya juzgados, con las cuentas que tenían al juzgarlos.
+"""Warnings already judged, with the counts they had when they were judged.
 
-Existe para que el código de salida signifique algo: un aviso resuelto no puede
-seguir sonando, o se aprende a ignorar la herramienta entera. Las cuentas van
-fijadas a propósito, así que si el juego vuelve a mover ese mismo fichero, las
-cuentas cambian y el aviso reaparece para que alguien lo mire de nuevo.
+It exists so that the exit code means something: a settled warning cannot keep
+going off, or people learn to ignore the whole tool. The counts are pinned on
+purpose, so if the game moves that same file again, the counts change and the
+warning comes back for someone to look at it again.
 """
 
 
 def esqueleto(datos):
-    """El fichero sin literales de cadena y sin espacios de más."""
+    """The file without string literals and without extra spaces."""
     texto = STR_RE.sub("@S@", datos.decode("utf-8", errors="replace"))
     return [re.sub(r"\s+", " ", ln).strip()
             for ln in texto.splitlines() if ln.strip()]
 
 
 def abre_datos(ruta):
-    """El zip del juego que lleva ui/, sea la carpeta data o el .dat concreto."""
+    """The game zip that holds ui/, whether given the data folder or the
+    specific .dat."""
     p = Path(ruta)
     if p.is_dir():
         candidatos = sorted(p.glob("data_*.dat"))
@@ -119,20 +122,22 @@ def data_dir_del_env():
 
 
 def revisa(zjuego, src=None):
-    """Compara cada .js de src/ui con el del juego. Devuelve la lista de avisos."""
+    """Compares each .js in src/ui with the game's. Returns the list of
+    warnings."""
     src = SRC if src is None else src
     dentro = set(zjuego.namelist())
     avisos = []
     for ruta in sorted(src.rglob("*.js")):
         arco = ruta.relative_to(src.parent).as_posix()
         if arco.startswith("ui/mods/"):
-            continue  # scripts propios: no sustituyen nada del juego
+            continue  # our own scripts: they replace nothing of the game
         if arco not in dentro:
             avisos.append((AUSENTE, arco, 0, 0))
             continue
         nuestro, suyo = ruta.read_bytes(), zjuego.read(arco)
-        # Ignorando el fin de linea a proposito: un fichero que solo difiere en
-        # CRLF frente a LF tampoco traduce nada, y es igual de peso muerto.
+        # Ignoring line endings on purpose: a file that only differs in CRLF
+        # versus LF does not translate anything either, and is just as much dead
+        # weight.
         if nuestro.replace(b"\r\n", b"\n") == suyo.replace(b"\r\n", b"\n"):
             avisos.append((SIN_TRADUCIR, arco, 0, 0))
             continue
@@ -165,7 +170,7 @@ def detalle(zjuego, arco):
 
 
 def esta_aceptado(clase, arco, quita, anade):
-    """True si ese aviso exacto ya se juzgó, con las mismas cuentas."""
+    """True if that exact warning was already judged, with the same counts."""
     if clase != CODIGO or arco not in ACEPTADOS:
         return False
     return ACEPTADOS[arco][0] == (quita, anade)
