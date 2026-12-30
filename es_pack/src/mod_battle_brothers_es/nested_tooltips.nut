@@ -1,33 +1,30 @@
-// Enganche con Nested Tooltips (MSUTeam), el marco de los enlaces
-// "[texto visible|Clave]" de Reforged y otros mods. Lo incluye el preload desde
-// su cola: después de Nested Tooltips, que define estas funciones, y antes de
-// Reforged, que las usa ya mientras carga.
+// Hook for Nested Tooltips (MSUTeam), the framework of the "[texto visible|Clave]" ("[visible
+// text|Key]") links of Reforged and other mods. The preload includes it from its queue: after Nested
+// Tooltips, which defines these functions, and before Reforged, which already uses them while it loads.
 //
-// parseString convierte cada enlace en etiquetas codificadas en dígitos
-// ("[116111...=...]Resolve[/116111...]") antes de que el texto llegue a
-// ningún conducto de Rosetta, así que el `en` del corpus, que lleva el enlace
-// en claro, ya no casaría. Aquí se traduce la cadena que entra, todavía con
-// los enlaces en claro, y parseString codifica la traducción.
+// parseString turns each link into tags encoded in digits ("[116111...=...]Resolve[/116111...]") before
+// the text reaches any text path of Rosetta, so the `en` of the corpus, which has the link in the
+// clear, would no longer match. Here the incoming string is translated, with the links still in the
+// clear, and parseString encodes the translation.
 //
-// Los "[$ $|Skill+x]" los rellena __generateNestedTextFromObj leyendo el campo
-// crudo (m.Name), después de esa traducción; por eso se traduce también lo que
-// devuelve. Las ventajas ya llegan traducidas (Rosetta engancha findById).
+// The "[$ $|Skill+x]" ones are filled in by __generateNestedTextFromObj, which reads the raw field
+// (m.Name) after that translation. That is why what it returns is translated too. Perks already arrive
+// translated (Rosetta hooks findById).
 //
-// Y los enlaces que se montan con el nombre crudo de una habilidad o de un
-// contrato («Can be affected by » + «[Crowded|Skill+x]») llegan con él en
-// inglés: el patrón de la frase captura el enlace entero y no lo mira. Por eso
-// se repasa el texto visible de cada enlace y se cambia si tiene par propio. El
-// par por id de la habilidad manda sobre el literal, como en Rosetta: «Hex» y
-// «Rally» solo tienen el primero.
+// And the links built with the raw name of a skill or of a contract ("Can be affected by " +
+// "[Crowded|Skill+x]") arrive with it in English: the pattern of the sentence captures the whole link
+// and does not look at it. That is why the visible text of each link is checked and changed if it has
+// its own pair. The id pair of the skill takes precedence over the literal, as in Rosetta: "Hex" and
+// "Rally" only have the former.
 //
-// Squirrel deja sustituir con <- un método de una clase ya instanciada, y el
-// cambio llega a las instancias que ya existen (lo hace el propio Nested
-// Tooltips con esta misma clase). Si una versión quita o renombra la función,
-// no se envuelve y esos textos salen en inglés, sin error.
+// Squirrel allows replacing with <- a method of a class that is already instantiated, and the change
+// reaches the instances that already exist (Nested Tooltips itself does it with this same class). If a
+// version removes or renames the function, it is not wrapped and those texts come out in English, with
+// no error.
 local clase = ::MSU.Class.TooltipsModAddon;
 
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
-// Pares por id de las habilidades, por nombre de clase. Se rehace si entran más.
+// Id pairs of the skills, by class name. Rebuilt if more come in.
 local porClase = {}, vistos = -1;
 local nombresPorClase = function () {
     local ids = ::Rosetta.maps.es.ids;
@@ -49,7 +46,7 @@ local nombresPorClase = function () {
         local nombre = _str.slice(a + 1, c), clave = split(_str.slice(c + 1, b), "+,");
         local es = clave.len() > 1 && clave[0] == "Skill" && clave[1] in clases ? clases[clave[1]]
             : nombre in strs ? strs[nombre] : "";
-        // «$ $» lo rellena Nested Tooltips con el nombre: se traduce más abajo.
+        // "$ $" is filled in by Nested Tooltips with the name: it is translated further down.
         if (es == "" || nombre == "$ $" || nombre.find("Img/") == 0) continue;
         ret += _str.slice(i, a + 1) + es;
         i = c;
@@ -57,18 +54,18 @@ local nombresPorClase = function () {
     return ret + _str.slice(i);
 };
 
-// Un enlace con color dentro del texto visible («[[color=#e61c1c]Skill Scroll:[/color]\n125. X|Obj+y]»)
-// no lo reconoce parseString, que no admite corchetes ahí, y sale en crudo con
-// la clave a la vista. Le pasa a Reforged con los pergaminos de Fantasy
-// Brothers al contar el botín de un evento, también en inglés. Se traduce ese
-// texto entero, que es como casa con su par, y se le quitan color y saltos.
+// A link with color inside the visible text ("[[color=#e61c1c]Skill Scroll:[/color]\n125. X|Obj+y]") is
+// not recognized by parseString, which does not accept brackets there, and it comes out raw with the
+// key in view. It happens to Reforged with the Fantasy Brothers scrolls when it lists the loot of an
+// event, in English too. That whole text is translated, which is how it matches its pair, and its color
+// and line breaks are removed.
 ::BattleBrothersEs.sinColorEnEnlaces <- function (_str) {
     for (local a = _str.find("[["); a != null; a = _str.find("[[", a + 1)) {
         local c = _str.find("|", a), color = _str.find("[/color]", a);
         if (c == null || color == null || color > c) continue;
         local dentro = _str.slice(a + 1, c), abiertos = 0;
         foreach (x in dentro) abiertos += x == '[' ? 1 : x == ']' ? -1 : 0;
-        if (abiertos != 0) continue;  // la barra es de otro enlace posterior
+        if (abiertos != 0) continue;  // the bar belongs to a later link
         local es = ::Rosetta.translate(dentro), limpio = "", i = 0;
         for (local t = es.find("["); t != null; t = es.find("[", i)) {
             local u = es.find("]", t);

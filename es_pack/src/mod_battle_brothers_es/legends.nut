@@ -1,23 +1,23 @@
-// Enganche con Legends. Lo incluye el preload (mod_battle_brothers_es.nut)
-// desde su cola, solo si Legends está y después de él: para entonces Legends
-// ya ha definido ::Const.LegendMod (config/z_legends_language.nut), y los
-// tokens no se rellenan hasta que el juego compone un texto en partida.
+// Hook for Legends. The preload (mod_battle_brothers_es.nut) includes it from its
+// queue, only if Legends is present and after it: by then Legends has already
+// defined ::Const.LegendMod (config/z_legends_language.nut), and the tokens are
+// not filled in until the game composes a text in play.
 local mod = ::Hooks.getMod("mod_battle_brothers_es");
 local L = ::Const.LegendMod;
 
-// Envuelve _o[_nombre] con lo que devuelve _fabrica(original). Si una versión
-// de Legends quita o renombra la función, no se envuelve: ese texto sale en
-// inglés, pero la clase carga sin error.
+// Wraps _o[_nombre] with what _fabrica(original) returns. If a version of Legends
+// removes or renames the function, it is not wrapped: that text comes out in
+// English, but the class loads with no error.
 local envuelveSq = function (_o, _nombre, _fabrica) {
     if (_nombre in _o && typeof _o[_nombre] == "function") _o[_nombre] = _fabrica(_o[_nombre]);
 }
 
-// Un ::mods_hookBaseClass recibe la tabla de cada clase hija; se sube por la
-// herencia hasta el nivel cuya m tiene ID, que es donde viven los métodos que
-// se envuelven. Hay clases que no declaran m: Legends 20 tiene hijas de skill
-// que solo definen create (legend_demon_hound_aura_source_effect,
-// legend_rss_radiance_effect). Leer o.m en ellas lanzaba un error y el juego no
-// cargaba ese script de Legends. Devuelve null si no encuentra el nivel.
+// A ::mods_hookBaseClass receives the table of each child class. The code climbs
+// the inheritance up to the level whose m has ID, which is where the methods to
+// wrap live. There are classes that do not declare m: Legends 20 has children of
+// skill that only define create (legend_demon_hound_aura_source_effect,
+// legend_rss_radiance_effect). Reading o.m in them threw an error and the game
+// did not load that Legends script. Returns null if it does not find the level.
 local nivelConId = function (_o) {
     while (!("m" in _o) || !("ID" in _o.m)) {
         if (!("SuperName" in _o) || !(_o.SuperName in _o)) return null;
@@ -26,11 +26,11 @@ local nivelConId = function (_o) {
     return _o;
 }
 
-// Tokens castellanos de género (es_pack/legends/BRIEF.md). Por cada clave de
-// Pronouns, extendVarsWithPronouns rellena %clave% y %clave_<personaje>% con
-// la columna de PronounTable que toca al género (neutro, hombre, mujer; aquí el
-// neutro es el masculino), y pone la mayúscula si la clave empieza por ella.
-// No hay "El": Legends la pone byte a byte y rompería la "é".
+// Spanish gender tokens (es_pack/legends/BRIEF.md). For each key of Pronouns,
+// extendVarsWithPronouns fills in %clave% and %clave_<personaje>% with the column
+// of PronounTable that goes with the gender (neuter, man, woman; here the neuter
+// is the masculine), and capitalizes it if the key starts with a capital. There
+// is no "El": Legends capitalizes byte by byte and would break the "é".
 foreach (clave, formas in {
     o = ["o", "o", "a"]
     el = ["él", "él", "ella"]
@@ -41,8 +41,9 @@ foreach (clave, formas in {
     del = ["del", "del", "de la"]
     al = ["al", "al", "a la"]
     ese = ["ese", "ese", "esa"]
-    // Legends 20: %partner% es la pareja del personaje (el hombre tiene esposa)
-    // y %viscount%, el título. En Legends 19 sobran, pero no estorban.
+    // Legends 20: %partner% is the partner of the character (a man has a wife)
+    // and %viscount%, the title. In Legends 19 they are not needed, but they do
+    // no harm.
     pareja = ["pareja", "esposa", "esposo"]
     vizconde = ["vizconde", "vizconde", "vizcondesa"]
 }) L.PronounTable[clave] <- formas;
@@ -50,19 +51,20 @@ L.Pronouns.extend(["o", "el", "lo", "Lo", "un", "Un", "hombre", "Hombre",
                    "art", "Art", "del", "Del", "al", "Al", "ese", "Ese",
                    "pareja", "Pareja", "vizconde", "Vizconde"]);
 
-// Títulos tras el nombre («el Valiente»): el corpus los traduce en masculino y
-// aquí pasan a femenino si el personaje es mujer, con la tabla que build_dist
-// genera en titulos_es.nut (la regla está en es_pack/tools/titulos.py). Estos
-// getters envuelven los de Rosetta (rosetta/hooks.nut), que se registran antes,
-// así que reciben el título ya en castellano.
+// Titles after the name ("el Valiente"): the corpus translates them in the
+// masculine and here they become feminine if the character is a woman, with the
+// table that build_dist generates in titulos_es.nut (the rule is in
+// es_pack/tools/titulos.py). These getters wrap those of Rosetta
+// (rosetta/hooks.nut), which are registered earlier, so they receive the title
+// already in Spanish.
 local fem = ::BattleBrothersEs.TitulosFemeninos;
 mod.hookTree("scripts/entity/tactical/actor", function (q) {
     q.getTitle = @(__original) function () {
         local ret = __original();
         return this.getGender() == 1 && ret in fem ? fem[ret] : ret;
     }
-    // Rosetta compone el nombre como nombre + " " + título; si el título
-    // traducido no está al final, el nombre viene de otro sitio y se deja.
+    // Rosetta composes the name as name + " " + title. If the translated title is
+    // not at the end, the name comes from somewhere else and is left alone.
     q.getName = @(__original) function () {
         local ret = __original();
         if (this.getGender() != 1 || this.m.Title == "") return ret;
@@ -73,35 +75,35 @@ mod.hookTree("scripts/entity/tactical/actor", function (q) {
     }
 })
 
-// Descripciones de ventajas y de runas. Son cadenas @"..." que empiezan y
-// acaban en salto de línea (las runas acaban en salto y tabulador), y
-// ::Legends.tooltip las recorta con strip antes de pasarlas por la plantilla:
-// el wrapper de Rosetta recibía el texto sin bordes y la clave del corpus, que
-// los lleva, no casaba. Aquí se traduce el texto crudo, antes del strip. Legends
-// define la función en su cola (!!config/_tooltip_templates.nut) y la llama
-// desde los afterHooks, que carga al conectar el menú principal: este enganche
-// va en medio.
-// Al volver al menú principal, perk_tooltips.nut vuelve a pasar cada
-// descripción, que ya lleva su línea «From the X perk group». Esa línea se
-// aparta y se devuelve tal cual, para que no la vea el wrapper: Legends la
-// busca en inglés para rehacerla, y la traduce la regla del corpus cuando el
-// tooltip se muestra.
+// Descriptions of perks and runes. They are @"..." strings that start and end
+// with a line break (runes end with a line break and a tab), and
+// ::Legends.tooltip trims them with strip before passing them through the
+// template: the Rosetta wrapper received the text without its edges and the
+// corpus key, which has them, did not match. Here the raw text is translated,
+// before the strip. Legends defines the function in its queue
+// (!!config/_tooltip_templates.nut) and calls it from the afterHooks, which it
+// loads when the main menu connects: this hook goes in between. On returning to
+// the main menu, perk_tooltips.nut passes each description again, which already
+// has its "From the X perk group" line. That line is set aside and returned as it
+// is, so that the wrapper does not see it: Legends looks for it in English to
+// rebuild it, and the corpus rule translates it when the tooltip is shown.
 local tooltip = ::Legends.tooltip, GRUPO = "[color=#0b0084]From the ";
-// El color de los nombres de ventaja (%perk%, #008060) se leía mal sobre el
-// pergamino del tooltip (prueba del 25/10): va uno más oscuro, que tampoco se
-// confunde con el verde de las cifras favorables. Legends fija su paleta en
-// una tabla local al cargar, así que se antepone aquí a sus variables.
+// The color of the perk names (%perk%, #008060) was hard to read on the parchment
+// of the tooltip (test of 25 Oct): a darker one is used, which is not confused
+// with the green of the favorable figures either. Legends fixes its palette in a
+// local table on loading, so the new color is put here ahead of its variables.
 local PERK = "#00594a";
-// Va con translate, no con _: translate es la del preload, que deja tal cual
-// los textos de Hechos y recuerda lo ya traducido. Legends 20 pasa además por
-// aquí cada línea de tooltip ya traducida (patchTooltip, en
-// hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
-// también el envoltorio de Rosetta a ::buildTextFromTemplate, que
-// ::Legends.tooltip llama, así que saltarla aquí no la evita.
-// Con el ajuste ShowPotentialOnItems (activo por defecto), Legends pega el rango
-// posible detrás de las líneas de toda pieza con nombre: «\n[20% to 40]%» o
-// « [100 to 140]» (helper/inventory/items_named.nut). La línea entera no tiene
-// par, así que el rango se aparta, se traduce la línea sola y se vuelve a pegar.
+// This uses translate, not _: translate is the one of the preload, which leaves
+// the texts in Hechos (done texts) as they are and remembers what is already
+// translated. Legends 20 also passes through here each tooltip line that is
+// already translated (patchTooltip, in
+// hooks/ui/screens/tooltip/tooltip_events.nut). That second pass is also made by
+// the Rosetta wrapper around ::buildTextFromTemplate, which ::Legends.tooltip
+// calls, so skipping it here does not avoid it. With the ShowPotentialOnItems
+// setting (on by default), Legends adds the possible range after the lines of
+// every named item: "\n[20% to 40]%" or " [100 to 140]"
+// (helper/inventory/items_named.nut). The whole line has no pair, so the range is
+// set aside, the line is translated on its own and the range is put back.
 local RANGO_ARMADURA = regexp(@" \[\d+ to \d+\]$");
 local separaRango = function (_t) {
     local i = _t.find("\n[color=%positive%][");
@@ -112,7 +114,7 @@ local separaRango = function (_t) {
     }
     return i;
 }
-local profesion = null;  // la descripción de una profesión, más abajo
+local profesion = null;  // the description of a profession, further down
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -127,8 +129,9 @@ local profesion = null;  // la descripción de una profesión, más abajo
         if (n != null) args[1] += ::std.Str.replace(_text.slice(n), " to ", " a ");
         return tooltip.acall(args);
     }
-    // Una profesión que llega entera en inglés: su ficha en la hoja del personaje
-    // sale por onQueryStatusEffectTooltipData, sin pasar por la consulta de abajo.
+    // A profession that arrives whole in English: its tooltip on the character
+    // sheet comes out through onQueryStatusEffectTooltipData, without going
+    // through the query below.
     if (_text.find(" profession tree", i) != null) {
         args[1] = profesion(_text);
         return tooltip.acall(args);
@@ -139,14 +142,14 @@ local profesion = null;  // la descripción de una profesión, más abajo
     return tooltip.acall(args) + cabeza.slice(n) + _text.slice(i);
 }
 
-// Las profesiones de Legends 20 llevan el mismo montaje que las ventajas:
-// afterHooks/profession_tooltips.nut deja en Tooltip strip(descripción) + "\n"
-// + «From the X or Y profession trees», y esa suma no tiene par. El Tooltip se
-// rehace aquí con sus dos piezas, y no en ::Const.Strings.ProfessionDescription,
-// porque Legends busca la línea inglesa al volver al menú principal. Las
-// descripciones del corpus empiezan y acaban en salto, como en su fichero.
-// La clave de cada árbol es la primera palabra de su constante
-// (SweetTalkerProfessionTree da «Sweet»).
+// The professions of Legends 20 are put together like the perks:
+// afterHooks/profession_tooltips.nut leaves in Tooltip strip(description) + "\n"
+// + "From the X or Y profession trees", and that concatenation has no pair. The
+// Tooltip is rebuilt here from its two pieces, and not in
+// ::Const.Strings.ProfessionDescription, because Legends looks for the English
+// line on returning to the main menu. The descriptions in the corpus start and
+// end with a line break, as in their file. The key of each tree is the first word
+// of its constant (SweetTalkerProfessionTree gives "Sweet").
 local ARBOLES = {Core = "Básico", Alchemist = "Alquimista", Bard = "Bardo", Beast = "Cazador de bestias",
     Blacksmith = "Herrero", Bounty = "Cazarrecompensas", Caravaneering = "Caravanero", Cartography = "Cartografía",
     Chirurgeon = "Cirujano", Cooking = "Cocina", Dog = "Cría de perros", Enchanter = "Encantador",
@@ -156,7 +159,8 @@ local ARBOLES = {Core = "Básico", Alchemist = "Alquimista", Bard = "Bardo", Bea
     Scribe = "Escriba", Spy = "Espía", Sweet = "Zalamero", Tailor = "Sastre", Tanner = "Curtidor",
     Tradesman = "Comerciante", Trainer = "Entrenador", Trapper = "Trampero", Woodsman = "Montaraz",
     Woodworking = "Carpintería"};
-// «a, b y c» o «a, b o c», con «e» y «u» ante el sonido que las pide.
+// "a, b y c" or "a, b o c", with "e" and "u" before the sound that calls for
+// them.
 local enumera = function (_nombres, _union) {
     local texto = "";
     foreach (i, n in _nombres) {
@@ -173,7 +177,8 @@ local enumera = function (_nombres, _union) {
 profesion = function (_t) {
     if (typeof _t != "string") return _t;
     local i = _t.find(GRUPO), cabeza = strip(i == null ? _t : _t.slice(0, i));
-    // Hay descripciones sin la línea del árbol, y otras que ya son castellano.
+    // There are descriptions without the tree line, and others that are already
+    // in Spanish.
     local par = "\n" + cabeza + "\n", es = ::Rosetta._(par);
     es = es == par ? ::Rosetta._(cabeza) : strip(es);
     if (i == null) return es == cabeza ? ::Rosetta._(_t) : "\n" + es + "\n";
@@ -185,33 +190,34 @@ profesion = function (_t) {
     return es + "\n\n[color=#0b0084]" + (nombres.len() == 1 ? "Del árbol de profesiones " : "De los árboles de profesiones ")
         + enumera(nombres, "o") + "[/color]";
 }
-// «Leads to X and Y» y «Locked until X or Y is learned»: los nombres salen en
-// inglés de getNames; la frase la traduce el corpus.
+// "Leads to X and Y" and "Locked until X or Y is learned": the names come out of
+// getNames in English. The corpus translates the sentence.
 if ("Professions" in ::Legends && "Branches" in ::Legends.Professions)
     envuelveSq(::Legends.Professions.Branches, "getNames", @(nombres) function (_professions, _last) {
         return enumera(_professions.map(@(p) ::Rosetta._(::Legends.Professions.ProfessionDefObjects[p].Name)),
                        _last == " or " ? "o" : "y");
     })
 
-// «Desert» es en el corpus el sufijo de las armas («del desierto»); como nombre
-// de terreno va aquí.
+// In the corpus "Desert" is the suffix of the weapons ("del desierto", "of the
+// desert"). As the name of a terrain it goes here.
 local terreno = @(_n) _n == "Desert" ? "Desierto" : ::Rosetta._(_n);
 
-// Tres grupos de ventajas se llaman igual que un objeto o un adjetivo del juego
-// base, y su par global («Espada recta», «Alabarda», «de recio porte») no vale
-// para el grupo. El tooltip de los grupos que conoce el personaje
-// (extendKnownPerksTooltip, que Legends añade a character_background) los pone
-// aquí con su nombre de grupo antes de que lo vea Rosetta; en la línea de grupos
-// de cada ventaja lo hacen las reglas del corpus.
-// Swordsman y Trained no tienen par global (Swordsman es también nombre de
-// token); van con el nombre que les dan las reglas de la línea de grupo.
+// Three perk groups have the same name as an item or an adjective of the base
+// game, and their global pair ("Espada recta", "Alabarda", "de recio porte") does
+// not work for the group. In the tooltip of the groups the character knows
+// (extendKnownPerksTooltip, which Legends adds to character_background), they are
+// given their group name here, before Rosetta sees them. In the group line of
+// each perk the corpus rules do it. Swordsman and Trained have no global pair
+// (Swordsman is also the name of a token). They go with the name that the rules
+// of the group line give them.
 local GRUPOS = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio",
                 Swordsman = "Espadachín", Trained = "Entrenado"};
-// La última línea de cada ventaja: «From the Sparring, Trained, Fast, Juggler or
-// Agile perk groups». El corpus tenía una regla por número de grupos y otra por
-// cada sitio que podía ocupar un nombre de GRUPOS, hasta cuatro: con cinco se
-// quedaba en inglés, o «Sword» salía «Espada recta» (batería del 28/12). La llama
-// la regla propia de piezas.nut. La descripción de delante ya viene en castellano.
+// The last line of each perk: "From the Sparring, Trained, Fast, Juggler or Agile
+// perk groups". The corpus had one rule for each number of groups and another for
+// each place that a name in GRUPOS could take, up to four: with five it stayed in
+// English, or "Sword" came out as "Espada recta" (battery of 28 Dec). This
+// function is called by the pack's own rule in piezas.nut. The description in
+// front already comes in Spanish.
 ::BattleBrothersEs.grupos <- function (_t) {
     local i = _t.find(GRUPO);
     if (i == null || !::std.Str.endswith(_t, "[/color]")) return null;
@@ -222,12 +228,13 @@ local GRUPOS = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio",
     return _t.slice(0, i) + "[color=#0b0084]" + (nombres.len() == 1 ? "Del grupo de ventajas " : "De los grupos de ventajas ")
         + enumera(nombres, "o") + "[/color]";
 };
-// Las cabeceras de categoría llegan como "\n[u]Weapon[/u]", sin par.
+// The category headings arrive as "\n[u]Weapon[/u]", with no pair.
 local CATEGORIAS = {Weapon = "Armas", Defense = "Defensa", Traits = "Rasgos", Enemy = "Enemigos",
                     Class = "Clase", Profession = "Profesión", Magic = "Magia", Other = "Otros", Special = "Especial"};
-// hook y no hookTree: Legends define las dos funciones solo en esta clase, y en
-// las subclases Modern Hooks 0.6.0 rehace getPerkTreeGroupDescription con
-// compilestring y escribe su `_prefix = ""` como `_prefix = `, que no compila.
+// hook and not hookTree: Legends defines the two functions only in this class,
+// and in the subclasses Modern Hooks 0.6.0 rebuilds getPerkTreeGroupDescription
+// with compilestring and writes its `_prefix = ""` as `_prefix = `, which does
+// not compile.
 mod.hook("scripts/skills/backgrounds/character_background", function (q) {
     q.extendKnownPerksTooltip = @(__original) function (_arr) {
         local n = _arr.len();
@@ -243,8 +250,8 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
             }
         }
     }
-    // Las líneas de terreno son "<Terreno> [color=...]+25%[/color]", con el
-    // nombre inglés de una tabla local de la función.
+    // The terrain lines are "<Terreno> [color=...]+25%[/color]", with the English
+    // name from a local table of the function.
     q.getBackgroundDescriptionTooltip = @(__original) function (_desc) {
         local ret = __original(_desc);
         foreach (fila in ret)
@@ -254,10 +261,11 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
             }
         return ret;
     }
-    // La línea de aptitudes del trasfondo («Has an aptitude for swords, maces
-    // and bows.») se compone con " and " entre descripciones de grupo al azar;
-    // el corpus tiene el prefijo y cada descripción, pero la frase entera nunca
-    // casaba. Se rehace con las piezas traducidas, mismo sorteo y misma forma.
+    // The aptitude line of the background ("Has an aptitude for swords, maces and
+    // bows.") is composed with " and " between group descriptions picked at
+    // random. The corpus has the prefix and each description, but the whole
+    // sentence never matched. It is rebuilt with the translated pieces, with the
+    // same draw and the same shape.
     q.getPerkTreeGroupDescription = @(__original) function (_p, _prefix = "") {
         if (_p.len() == 0) return "";
         local partes = _p.map(@(g) ::Rosetta._(g.Descriptions[::Math.rand(0, g.Descriptions.len() - 1)]));
@@ -268,9 +276,9 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
     }
 })
 
-// El jinete montado toma el nombre «<jinete> and <caballo>»
-// (legends_player_horserider.setScenarioValues). Una regla "<a:str> and <b:str>"
-// casaría con cualquier frase; aquí se cambia solo esa unión.
+// The mounted rider takes the name "<jinete> and <caballo>" ("<rider> and
+// <horse>") (legends_player_horserider.setScenarioValues). A rule "<a:str> and
+// <b:str>" would match any sentence. Here only that joint is changed.
 mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     q.setScenarioValues = @(__original) function () {
         __original();
@@ -280,16 +288,15 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     }
 })
 
-// Legends sustituye addStatsToUIData entero (hooks/ui/global/data_helper.nut)
-// con mods_hookNewObjectOnce, que escribe en la instancia y tapa cualquier
-// enganche de clase, también el del caso 14 de los hooks. La etiqueta de la
-// barra de moral ("Steady") se traduce con el mismo mecanismo, registrado
-// después del suyo.
-// Lo mismo con otras tres que Legends sustituye ahí: la lista de partidas
-// guardadas («Day 14 (Veteran/Expert Ironman)» y «Legends Version: ...») y el
-// árbol de ventajas de la ficha y de la contratación, cuyas ventajas llevan
-// el Name inglés de PerkDefObjects (el diálogo de desbloqueo lo pinta tal
-// cual). El árbol se copia: es el del personaje.
+// Legends replaces addStatsToUIData whole (hooks/ui/global/data_helper.nut) with
+// mods_hookNewObjectOnce, which writes on the instance and hides any class hook,
+// including that of Case 14 of the hooks. The label of the morale bar ("Steady")
+// is translated with the same mechanism, registered after theirs. The same goes
+// for another three that Legends replaces there: the list of saved games ("Day 14
+// (Veteran/Expert Ironman)" and "Legends Version: ...") and the perk tree of the
+// character sheet and of the hiring screen, whose perks have the English Name of
+// PerkDefObjects (the unlock dialog draws it as it is). The tree is copied: it is
+// the character's own.
 ::mods_hookNewObjectOnce("ui/global/data_helper", function (o) {
     envuelveSq(o, "addStatsToUIData", @(addStats) function (_entity, _target) {
         addStats.call(this, _entity, _target);
@@ -301,11 +308,12 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
             if (k in r && typeof r[k] == "string" && r[k] != "") r[k] = ::Rosetta._(r[k]);
         return r;
     })
-    // Legends 20 suma las profesiones: su árbol (professionTree, copias de
-    // ProfessionDefObjects que el diálogo de desbloqueo pinta con Name y
-    // Tooltip) y las velocidades de cada tienda del campamento (CampWorkSpeeds,
-    // con el Name de ::Legends.Professions.Exp.Stations). convertProfessionsToUIData
-    // y convertProfessionToUIData no se tocan: el JS no pinta lo que devuelven.
+    // Legends 20 adds the professions: their tree (professionTree, copies of
+    // ProfessionDefObjects that the unlock dialog draws with Name and Tooltip)
+    // and the speeds of each camp tent (CampWorkSpeeds, with the Name of
+    // ::Legends.Professions.Exp.Stations). convertProfessionsToUIData and
+    // convertProfessionToUIData are not touched: the JS does not draw what they
+    // return.
     local copia = function (_p, _campos) {
         local c = clone _p;
         foreach (k in _campos)
@@ -325,12 +333,12 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     envuelveSq(o, "convertEntityHireInformationToUIData", @(contrata) function (_entity) { return arbol(contrata.call(this, _entity)); })
 })
 
-// El pago de los contratos. El enganche del base (caso 2 de los hooks) pasa
-// "Payment" a "Pago" por dentro del de Legends (hooks/contracts/contract.nut),
-// que busca "Payment" para añadirle los objetos y quitar las 100 coronas de
-// relleno cuando no hay bolsa. Como no lo encuentra, añade un segundo bloque
-// "Payment" en inglés. Este enganche va por fuera de los dos: funde ese bloque
-// en el de "Pago" y hace lo que Legends no pudo.
+// The payment of the contracts. The base game hook (Case 2 of the hooks) turns
+// "Payment" into "Pago" inside the one of Legends (hooks/contracts/contract.nut),
+// which looks for "Payment" to add the items to it and to remove the 100 filler
+// crowns when there is no payment pool. Since it does not find it, it adds a
+// second "Payment" block in English. This hook goes outside the other two: it
+// merges that block into the "Pago" one and does what Legends could not.
 ::mods_hookBaseClass("contracts/contract", function (o) {
     o = nivelConId(o);
     if (o == null) return;
@@ -344,7 +352,8 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
                 else if (e.title == PAGO) pago = e;
             }
         if (extra == null) return ret;
-        // " on completion" se separa a mano: "You gain <item:str>" del base casaría con la frase entera.
+        // " on completion" is split off by hand: "You gain <item:str>" of the
+        // base game would match the whole sentence.
         local COLA = " on completion";
         foreach (it in extra.items)
             it.text = ::std.Str.endswith(it.text, COLA)
@@ -360,39 +369,40 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     })
 })
 
-// Lo mismo con dos consultas de tooltip que Legends rehace en la instancia
-// (hooks/ui/screens/tooltip/obituary_tooltips.nut y tooltip_events.nut): sus
-// ramas propias (cabeceras del obituario, huecos del séquito) devuelven el
-// texto sin pasar por el enganche de Rosetta. Lo que ya llega en castellano
-// por la rama original sale igual.
+// The same with two tooltip queries that Legends rebuilds on the instance
+// (hooks/ui/screens/tooltip/obituary_tooltips.nut and tooltip_events.nut): their
+// own branches (obituary headings, retinue slots) return the text without going
+// through the Rosetta hook. What already arrives in Spanish through the original
+// branch comes out the same.
 local traducirTooltip = function (orig) {
     return function (...) {
         vargv.insert(0, this);
         return ::Rosetta.translateTooltip(orig.acall(vargv));
     }
 }
-// Las piezas famosas que añade Legends, como nombre propio (piezas.nut).
+// The famed items that Legends adds, as a proper name (piezas.nut).
 foreach (clase in ["accessory/gloves/legend_named_glove", "accessory/legend_named_accessory", "legend_armor/legend_cloth_named",
                    "legend_armor/legend_named_armor", "legend_armor/legend_named_armor_upgrade",
                    "legend_helmets/legend_named_helmet", "legend_helmets/legend_named_helmet_upgrade"])
     mod.hookTree("scripts/items/" + clase, ::BattleBrothersEs.enganchaPieza);
 
-// El pergamino manda a la ficha, tal cual, la frase de lo que ha hecho. Los
-// avisos de que no se puede usar pasan por ::Legends.tooltip y ya se traducen.
+// The scroll sends to the character sheet, as it is, the sentence about what it
+// has done. The notices that it cannot be used go through ::Legends.tooltip and
+// are already translated.
 mod.hook("scripts/items/misc/legend_scroll_item", function (q) {
     q.applyScrollEffect = @(__original) function (_result = null, _actor = null) {
         return ::Rosetta.translate(__original(_result, _actor));
     }
 })
 
-// Las habilidades del caído, en el obituario (Legends 20.0.10): a las
-// descripciones de rasgos, lesiones y trasfondos les borra todos los «%», con
-// lo que ni casan con su par ni conservan los porcentajes ni los colores. Se
-// rehacen desde la descripción entera, con los tokens de género en neutro, que
-// aquí es el masculino, y sin nombre, que ya no hay personaje de donde sacarlo.
-// Lo que llega ha pasado ya por ::Legends.tooltip (patchTooltip), con los colores
-// resueltos: por eso las profesiones se rehacen desde su Tooltip original y las
-// demás se comparan después del mismo paso.
+// The skills of the fallen, in the obituary (Legends 20.0.10): it deletes every
+// "%" from the descriptions of traits, injuries and backgrounds, so they neither
+// match their pair nor keep the percentages or the colors. They are rebuilt from
+// the whole description, with the gender tokens in the neuter, which here is the
+// masculine, and without a name, because there is no character left to take it
+// from. What arrives has already gone through ::Legends.tooltip (patchTooltip),
+// with the colors resolved: that is why the professions are rebuilt from their
+// original Tooltip and the rest are compared after the same step.
 local CAIDO = [["name", "este personaje"], ["fullname", "este personaje"]];
 foreach (clave, formas in L.PronounTable) CAIDO.push([clave, formas[0]]);
 local caido = function (_t, _script) {
@@ -409,16 +419,17 @@ local caido = function (_t, _script) {
             foreach (l in r) if ("type" in l && l.type == "description" && "text" in l) l.text = caido(l.text, _elementId);
         return r;
     })
-    // onQueryUIProfessionTooltipData es de Legends 20 y Rosetta no la conoce:
-    // el título es el Name inglés de la profesión.
+    // onQueryUIProfessionTooltipData is from Legends 20 and Rosetta does not know
+    // it: the title is the English Name of the profession.
     foreach (f in ["onQueryUIElementTooltipData", "onQueryFollowerTooltipData", "onQueryUIProfessionTooltipData"])
         envuelveSq(o, f, traducirTooltip);
-    // La descripción de la profesión se compone dentro, con las variables del
-    // personaje: se le da ya traducida y se devuelve la suya, que es la del árbol
-    // compartido y Legends la busca en inglés. Si la profesión no está en el árbol
-    // del personaje (casi siempre al contratar), Legends saca un clon nuevo de
-    // Branches.getProfession en cada llamada: mientras dura la consulta, esos
-    // clones salen ya traducidos.
+    // The description of the profession is composed inside, with the variables of
+    // the character: it is handed over already translated and then its own one is
+    // put back, which is that of the shared tree and which Legends looks for in
+    // English. If the profession is not in the tree of the character (almost
+    // always when hiring), Legends takes a new clone from Branches.getProfession
+    // on each call: while the query lasts, those clones come out already
+    // translated.
     envuelveSq(o, "general_queryUIProfessionTooltipData", @(consulta) function (_entityId, _professionId) {
         local e = ::Tactical.getEntityByID(_entityId), p = null;
         if (e != null) p = e.getBackground().getProfession(_professionId);
@@ -437,8 +448,8 @@ local caido = function (_t, _script) {
         if (fallo != null) throw fallo;
         return r;
     })
-    // En las habilidades, solo la rama de Legends para cambiar de objeto de la
-    // bolsa («Switch to ...»); las demás ya llegan traducidas.
+    // In the skills, only the Legends branch for swapping an item from the bag
+    // ("Switch to ..."). The rest already arrive translated.
     envuelveSq(o, "onQuerySkillTooltipData", @(skill) function (_entityId, _skillId) {
         local r = skill.call(this, _entityId, _skillId);
         return r != null && r.len() > 0 && "text" in r[0] && typeof r[0].text == "string"
@@ -446,11 +457,11 @@ local caido = function (_t, _script) {
     })
 })
 
-// El campamento de Legends manda a su pantalla los títulos y nombres en
-// inglés: el título y el subtítulo de la ventana (camp_manager), los de cada
-// diálogo de tienda (queryLoad, o queryRosterInformation en barbero y pintura)
-// y el nombre de cada tienda (camp_building.getName y getTitle). Los pares
-// están en el corpus; aquí pasan por Rosetta.
+// The Legends camp sends its titles and names to its screen in English: the title
+// and the subtitle of the window (camp_manager), those of each tent dialog
+// (queryLoad, or queryRosterInformation in the barber and the painter) and the
+// name of each tent (camp_building.getName and getTitle). The pairs are in the
+// corpus. Here they go through Rosetta.
 local tituloES = function (_t) {
     foreach (k in ["Title", "SubTitle"]) if (k in _t && typeof _t[k] == "string") _t[k] = ::Rosetta._(_t[k]);
     return _t;
@@ -459,10 +470,11 @@ mod.hook("scripts/states/world/camp_manager", function (q) {
     q.getUIInformation = @(__original) function () { return tituloES(__original()); }
 })
 
-// El rótulo del asentamiento en el mapa. El setSize de Legends lo escribe con
-// this.m.Name a pelo, sin pasar por getName(), que es lo que traduce Rosetta:
-// en campaña nueva el pueblo salía en inglés en el mapa y en castellano en su
-// tooltip. Se reescribe con getName() y en cp1252, como el caso 34 de los hooks.
+// The label of the settlement on the map. The setSize of Legends writes it
+// straight from this.m.Name, without going through getName(), which is what
+// Rosetta translates: in a new campaign the town came out in English on the map
+// and in Spanish in its tooltip. It is rewritten with getName() and in cp1252, as
+// in Case 34 of the hooks.
 mod.hook("scripts/entity/world/settlement", function (q) {
     q.setSize = @(__original) function (_v) {
         __original(_v);
@@ -472,12 +484,13 @@ mod.hook("scripts/entity/world/settlement", function (q) {
         } catch (e) {}
     }
 })
-// El nombre de los lugares anexos a un pueblo (alto horno, molino...). Legends
-// redefine attached_location.getName para pegarle " (Ruins)" o " (Abandoned)"
-// al nombre, o para devolver "New X Construction", y como es la subclase, el
-// getName que engancha Rosetta en world_entity no ve el resultado: salía
-// "Alto horno (Ruins)". La coletilla se traduce aparte (tiene par propio) y la
-// obra nueva va por su patrón; el nombre suelto ya llega traducido.
+// The name of the locations attached to a town (blast furnace, mill...). Legends
+// redefines attached_location.getName to add " (Ruins)" or " (Abandoned)" to the
+// name, or to return "New X Construction", and since it is the subclass, the
+// getName that Rosetta hooks in world_entity does not see the result: "Alto horno
+// (Ruins)" came out. The suffix is translated separately (it has its own pair)
+// and the new construction goes through its pattern. The name on its own already
+// arrives translated.
 mod.hook("scripts/entity/world/attached_location", function (q) {
     q.getName = @(__original) function () {
         local s = __original();
@@ -490,11 +503,12 @@ mod.hook("scripts/entity/world/attached_location", function (q) {
         return s;
     }
 })
-// La frase que dos eventos del cultista (cultist_vs_uneducated y su versión del
-// origen) pegan a la descripción del trasfondo: RawDescription ya está en
-// castellano y le suman " X helped Y see the darkness.", con lo que la ficha
-// acababa en inglés. El corpus tiene esa frase como patrón con su espacio
-// delante; se corta por el último punto antes de " helped " y se traduce sola.
+// The sentence that two cultist events (cultist_vs_uneducated and its version for
+// the origin) add to the description of the background: RawDescription is already
+// in Spanish and they append " X helped Y see the darkness.", so the character
+// sheet ended in English. The corpus has that sentence as a pattern with its
+// space in front. The text is cut at the last period before " helped " and the
+// sentence is translated on its own.
 mod.hook("scripts/skills/backgrounds/character_background", function (q) {
     q.buildDescription = @(__original) function (_isFinal = false) {
         try {
@@ -515,10 +529,10 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
         return __original(_isFinal);
     }
 })
-// Y al cargar. Legends sustituye entero world_entity.onDeserialize, y como la
-// cola de los hooks del pack corre antes que la suya, se lleva por delante la
-// conversión a cp1252 del caso 34: al cargar una partida, los rótulos con
-// tilde o eñe salían rotos. Aquí se engancha después de Legends.
+// And on loading. Legends replaces world_entity.onDeserialize whole, and since
+// the queue of the pack's hooks runs before its own, it wipes out the cp1252
+// conversion of Case 34: on loading a campaign, the labels with an accent mark or
+// an ñ came out broken. Here it is hooked after Legends.
 mod.hook("scripts/entity/world/world_entity", function (q) {
     q.onDeserialize = @(__original) function (_in) {
         __original(_in);
@@ -535,10 +549,10 @@ foreach (m in ["commander", "enchanter", "healer", "kitchen", "repair", "worksho
     mod.hook(CAMP + m + "_dialog_module", function (q) {
         q.queryLoad = @(__original) function () { return tituloES(__original()); }
     })
-// El JS de fabricación de Legends 20 (camp_screen_crafting_dialog_module.js,
-// loadFromData) enseña sus filtros solo si el título es "Crafting". El título
-// va traducido, y el inglés viaja aparte en TitleEn: legends_es.js se lo da al
-// original y pinta después el castellano.
+// The crafting JS of Legends 20 (camp_screen_crafting_dialog_module.js,
+// loadFromData) shows its filters only if the title is "Crafting". The title goes
+// translated, and the English travels separately in TitleEn: legends_es.js gives
+// it to the original and then draws the Spanish.
 mod.hook(CAMP + "crafting_dialog_module", function (q) {
     q.queryLoad = @(__original) function () {
         local t = __original();
@@ -554,8 +568,9 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
     q.getName = @(__original) function () { return ::Rosetta._(__original()); }
     q.getTitle = @(__original) function () { return ::Rosetta._(__original()); }
 })
-// La tienda de curación lista las lesiones con getNameOnly, que no pasa por
-// Rosetta; se traducen aquí y no en el getter, como el templo (caso 36).
+// The healing tent lists the injuries with getNameOnly, which does not go through
+// Rosetta. They are translated here and not in the getter, like the temple (Case
+// 36).
 mod.hook("scripts/entity/world/camp/buildings/healer_building", function (q) {
     q.getRoster = @(__original) function () {
         local ret = __original();
@@ -564,12 +579,13 @@ mod.hook("scripts/entity/world/camp/buildings/healer_building", function (q) {
     }
 })
 
-// Jimmy's Tooltips crea sus ajustes de MSU sin nombre visible, y MSU muestra el
-// id ("ItemDurability"). Se les pone nombre sin tocar el id, que es lo que
-// guarda la configuración. En Legends 20 va integrado (::Legends.JimmysTooltips)
-// y sus ajustes son de Legends, en la página «Tooltips / UI», que ya trae
-// título con par; en la 19 era el mod suelto ::ModJimmysTooltips, con su página
-// «page_one». Si faltan o cambian los ids, no se toca nada.
+// Jimmy's Tooltips creates its MSU settings with no visible name, and MSU shows
+// the id ("ItemDurability"). They are given a name without touching the id, which
+// is what the saved configuration uses. In Legends 20 it is built in
+// (::Legends.JimmysTooltips) and its settings belong to Legends, on the "Tooltips
+// / UI" page, which already has a title with a pair. In 19 it was the separate
+// mod ::ModJimmysTooltips, with its "page_one" page. If the ids are missing or
+// change, nothing is touched.
 local nombresJimmy = {DefaultTooltip = "Ficha por defecto", ProgressBarValues = "Valores en las barras",
     Items = "Objetos", ItemDurability = "Durabilidad de objetos", Skills = "Habilidades", Stats = "Atributos"};
 if ("JimmysTooltips" in ::Legends) {
@@ -586,10 +602,11 @@ if ("JimmysTooltips" in ::Legends) {
     } catch (e) {}
 }
 
-// Legends une las listas con arrayToText («A, B and C»), y una captura del corpus
-// recibe la lista entera con su «and». Aquí se traduce cada elemento y la
-// conjunción, con «e» y «u» ante i- y o-. Los trasfondos de la caza llegan con su
-// nombre inglés; «Barbarian» tiene en el base el par adjetival «de bárbaros».
+// Legends joins lists with arrayToText ("A, B and C"), and a capture of the
+// corpus receives the whole list with its "and". Here each element and the
+// conjunction are translated, with "e" and "u" before i- and o-. The backgrounds
+// of the hunt arrive with their English name. "Barbarian" has in the base game
+// the adjectival pair "de bárbaros" ("of barbarians").
 local arrayToText = L.Language.arrayToText;
 local CONJ = {["and"] = ["y", "e", "i"], ["or"] = ["o", "u", "o"]};
 L.Language.arrayToText = function (_arr, _finalSeparator = "and", _highlight = false) {
@@ -602,14 +619,14 @@ L.Language.arrayToText = function (_arr, _finalSeparator = "and", _highlight = f
     return arrayToText(arr, sep, _highlight);
 }
 
-// La ventaja Adaptativo sin activar enumera los grupos que puede dar
-// («A, B, or C»). El corpus solo tiene reglas de 2 y 3 grupos, y con la lista
-// de rasgos son hasta 13; se rehace la línea con arrayToText y los nombres de
-// grupo propios. Con un solo grupo siguen valiendo las reglas del corpus.
-// Legends 20 quitó la ventaja (y el campamento de caza, más abajo): con la 20,
-// engancharlas deja en el log de Modern Hooks «The BB class ... was never
-// proceessed for hooks». Solo se enganchan con la 19. MH guarda la versión
-// como ModVersion si es semver ("20.0.9"); si no lo fuera, se trata como la 20.
+// The Adaptativo (Adaptive) perk, when not activated, lists the groups it can
+// give ("A, B, or C"). The corpus only has rules for 2 and 3 groups, and with the
+// list of traits there are up to 13. The line is rebuilt with arrayToText and the
+// group names of the pack. With a single group the corpus rules still work.
+// Legends 20 removed the perk (and the hunting camp, further down): with 20,
+// hooking them leaves "The BB class ... was never proceessed for hooks" in the
+// Modern Hooks log. They are hooked only with 19. MH stores the version as
+// ModVersion if it is semver ("20.0.9"). If it were not, it is treated as 20.
 local legends19 = false;
 try { legends19 = ::Hooks.getMod("mod_legends").getVersion() < ::Hooks.SQClass.ModVersion("20.0.0"); } catch (e) {}
 local ADAPTATIVO = "Activating this Perk will randomly grant one of the following Perk Groups:\n[color=#0b0084]";
@@ -632,18 +649,18 @@ if (legends19) mod.hookTree("scripts/skills/perks/perk_legend_adaptive", functio
     }
 })
 
-// Las líneas de información del campamento de caza (getInfo) y los nombres de
-// entrenamiento de la pantalla de adiestramiento llevan HTML (<span>, <u>, <div>),
-// y un patrón de Rosetta no puede escribir «<» literal. Si la línea entera no
-// tiene par, se traduce cada trozo de texto entre etiquetas.
+// The information lines of the hunting camp (getInfo) and the training names of
+// the training screen have HTML (<span>, <u>, <div>), and a Rosetta pattern
+// cannot write a literal "<". If the whole line has no pair, each fragment of
+// text between tags is translated.
 local trozo = function (_t) {
     local s = strip(_t);
     if (s == "") return _t;
     local i = _t.find(s);
     if (::std.Str.startswith(s, "Requires ") && !::std.Str.startswith(s, "Requires Hunt Tier "))
-        s = "Requiere " + s.slice(9);   // la lista ya llega traducida por arrayToText
+        s = "Requiere " + s.slice(9);   // arrayToText has already translated the list
     else if (::std.Str.startswith(s, "Current: "))
-        s = "Actual: " + s.slice(9);    // nombre de rasgo, ya traducido por su getter
+        s = "Actual: " + s.slice(9);    // name of a trait, already translated by its getter
     else
         s = ::Rosetta._(s);
     return _t.slice(0, i) + s + _t.slice(i + strip(_t).len());
@@ -662,19 +679,19 @@ local trHTML = function (_s) {
     }
     return ret;
 }
-// Legends 20 quitó el campamento de caza y pasó sus líneas (bioma, nivel de
-// caza, presas) al edificio de recolección.
+// Legends 20 removed the hunting camp and moved its lines (biome, hunt level,
+// prey) to the gathering building.
 foreach (edificio in (legends19 ? ["hunter_building", "gatherer_building"] : ["gatherer_building"]))
     mod.hook("scripts/entity/world/camp/buildings/" + edificio, function (q) {
         q.getInfo = @(__original) function () { return __original().map(trHTML); }
     })
-// Legends reescribe entera queryRosterInformation de la sala de entrenamiento
-// (mods_hookExactClass, con Title y SubTitle en inglés), y el barbero y el
-// taxidermista ponen su SubTitle en inglés tras el original. Un
-// mods_hookExactClass nuestro quedaba por DENTRO del suyo aunque se registrara
-// después (prueba del 24/10: el título del taxidermista salía traducido y el
-// subtítulo no), así que estos enganches van a la instancia ya creada
-// (mods_hookNewObject), que siempre envuelve la función final.
+// Legends rewrites the queryRosterInformation of the training hall whole
+// (mods_hookExactClass, with Title and SubTitle in English), and the barber and
+// the taxidermist set their SubTitle in English after the original. A
+// mods_hookExactClass of ours ended up INSIDE theirs even when registered later
+// (test of 24 Oct: the title of the taxidermist came out translated and the
+// subtitle did not), so these hooks go on the instance once it is created
+// (mods_hookNewObject), which always wraps the final function.
 local WTS = "ui/screens/world/modules/world_town_screen/";
 ::mods_hookNewObject(WTS + "town_training_dialog_module", function (o) {
     envuelveSq(o, "queryRosterInformation", @(f) function () {
@@ -683,19 +700,21 @@ local WTS = "ui/screens/world/modules/world_town_screen/";
             if ("Training" in e) foreach (t in e.Training) t.name = trHTML(t.name);
         return ret;
     })
-    // El aviso de rasgo entrenado llega compuesto con format() y va directo a JS.
+    // The trained trait notice arrives composed with format() and goes straight
+    // to JS.
     envuelveSq(o, "showTraitPopup", @(popup) function (_text) { return popup.call(this, ::Rosetta._(_text)); })
 })
-// Cada uno con su enganche escrito entero: en un foreach, las funciones
-// comparten la variable del bucle, y al correr el enganche los dos envolvían la
-// función del último (el taxidermista salía en inglés).
+// Each one with its hook written out in full: in a foreach, the functions share
+// the loop variable, and when the hook ran both wrapped the function of the last
+// one (the taxidermist came out in English).
 ::mods_hookNewObject(WTS + "town_barber_dialog_module", function (o) {
     envuelveSq(o, "queryRosterInformation", @(f) function () { return tituloES(f.call(this)); })
 })
 ::mods_hookNewObject(WTS + "town_taxidermist_dialog_module", function (o) {
     envuelveSq(o, "queryBlueprints", @(f) function () { return tituloES(f.call(this)); })
 })
-// La taberna: Legends pisa RightInfo en inglés después del original (caso 19).
+// The tavern: Legends overwrites RightInfo in English after the original (Case
+// 19).
 ::mods_hookNewObject(WTS + "town_tavern_dialog_module", function (o) {
     envuelveSq(o, "queryData", @(f) function () {
         local ret = f.call(this);
@@ -703,10 +722,10 @@ local WTS = "ui/screens/world/modules/world_town_screen/";
         return ret;
     })
 })
-// Más funciones que Legends sustituye entera o añade (mods_hookExactClass):
-// el menú de escenarios (tapa el caso 3b), el nombre de la formación de la
-// ficha («Formation 1»; el que escribe el jugador no tiene par y no cambia) y
-// el texto de progreso de la pantalla de carga al generar el mapa.
+// More functions that Legends replaces whole or adds (mods_hookExactClass): the
+// scenario menu (it hides Case 3b), the name of the formation on the character
+// screen ("Formation 1"; the one the player types has no pair and does not
+// change) and the progress text of the loading screen while the map is generated.
 ::mods_hookNewObject("states/main_menu_state", function (o) {
     envuelveSq(o, "scenario_menu_module_onQueryData", @(f) function () {
         local ret = f.call(this);
@@ -728,9 +747,9 @@ local WTS = "ui/screens/world/modules/world_town_screen/";
     envuelveSq(o, "updateProgress", @(f) function (_text) { return f.call(this, ::Rosetta._(_text)); })
 })
 
-// El tooltip de la plantilla pinta "<terreno> [color]50.00%[/color]" con los
-// nombres en inglés que getRosterDescription (asset_manager.nut) deja en
-// TerrainModifiers; se traducen ahí, antes de componerlos.
+// The roster tooltip draws "<terreno> [color]50.00%[/color]" with the English
+// names that getRosterDescription (asset_manager.nut) leaves in TerrainModifiers.
+// They are translated there, before they are composed.
 mod.hook("scripts/states/world/asset_manager", function (q) {
     q.getRosterDescription = @(__original) function () {
         local ret = __original();
@@ -738,9 +757,10 @@ mod.hook("scripts/states/world/asset_manager", function (q) {
         return ret;
     }
 })
-// Legends sustituye addBrotherEnding, así que la marca del caso 39 no llega y
-// el epílogo de jubilación entra entero en buildGameFinishText, sin casar con
-// nada. Se marca aquí, con el mismo carácter; sin Legends vale el del base.
+// Legends replaces addBrotherEnding, so the marker of Case 39 does not arrive and
+// the retirement epilogue goes whole into buildGameFinishText, without matching
+// anything. It is marked here, with the same character. Without Legends, the one
+// of the base game works.
 local MARCA_FIN = format("%c", 1);
 ::mods_hookNewObject("states/world/asset_manager", function (o) {
     envuelveSq(o, "addBrotherEnding", @(f) function (_brothers, _excludedBackgrounds, _isPositive) {
@@ -749,11 +769,11 @@ local MARCA_FIN = format("%c", 1);
     })
 })
 
-// Los consejos del campamento (_legend_tips_encounter): Legends los pega todos
-// con "\n- " bajo «Here are some tips for you:», y la suma no casa con ningún
-// par. Se rehace el texto con cada consejo traducido, una línea en blanco entre
-// ellos, la cabecera en color y los términos de juego y los nombres entre
-// comillas resaltados (decisión del propietario, QA del 22/10).
+// The camp tips (_legend_tips_encounter): Legends joins them all with "\n- "
+// under "Here are some tips for you:", and the concatenation matches no pair. The
+// text is rebuilt with each tip translated, a blank line between them, the
+// heading in color, and the game terms and the names in quotes highlighted
+// (decision of the maintainer, QA of 22 Oct).
 local TERMINOS = ["puntos de acción", "puntos de vida", "zona de control", "ventajas", "ventaja",
     "rasgos", "rasgo", "heridas", "herida", "resolución", "fatiga", "iniciativa", "moral",
     "renombre", "séquito", "ambiciones", "ambición", "contratos", "contrato", "coronas",
@@ -761,7 +781,7 @@ local TERMINOS = ["puntos de acción", "puntos de vida", "zona de control", "ven
 local esLetra = @(_c) (_c >= 'a' && _c <= 'z') || (_c >= 'A' && _c <= 'Z') || _c >= 0x80 || _c < 0;
 local esCifra = @(_c) _c >= '0' && _c <= '9';
 local CIERRA = "[/color]";
-// Fuera de cualquier [color]: tantas aperturas como cierres antes de la posición.
+// Outside any [color]: as many openings as closings before the position.
 local fueraDeColor = function (_antes) {
     local ab = 0, ce = 0, k = 0;
     while ((k = _antes.find("[color=", k)) != null) { ab++; k++; }
@@ -769,7 +789,7 @@ local fueraDeColor = function (_antes) {
     while ((k = _antes.find(CIERRA, k)) != null) { ce++; k++; }
     return ab == ce;
 }
-// Cifras sueltas («15%», «+10%», «30»), en _color y fuera de otro [color].
+// Loose figures ("15%", "+10%", "30"), in _color and outside another [color].
 local resaltaCifras = function (_s, _color) {
     local ret = "", i = 0, n = _s.len();
     while (i < n) {
@@ -790,10 +810,10 @@ local resaltaCifras = function (_s, _color) {
     }
     return ret;
 }
-// Con _primera, cada término solo se colorea la primera vez que aparece.
+// With _primera, each term is colored only the first time it appears.
 local resalta = function (_s, _color, _terminos = TERMINOS, _primera = false) {
     local abre = "[color=" + _color + "]";
-    // «...» entero; luego cada término suelto, con su mayúscula inicial también.
+    // «...» whole, then each loose term, also with its initial capital.
     local ret = "", i = 0;
     while (true) {
         local a = _s.find("«", i), b = a == null ? null : _s.find("»", a);
@@ -827,24 +847,24 @@ local resalta = function (_s, _color, _terminos = TERMINOS, _primera = false) {
 }
 local colorResalte = @() "getHighlightLightBackgroundValue" in ::Const.UI.Color
     ? ::Const.UI.Color.getHighlightLightBackgroundValue() : "#1e468f";
-// Para fondos oscuros (pantalla de eventos), el resalte oscuro de Legends,
-// también ajustable en sus ajustes de MSU.
+// For dark backgrounds (event screen), the dark highlight of Legends, which can
+// also be adjusted in its MSU settings.
 local colorResalteOscuro = @() "getHighlightDarkBackgroundValue" in ::Const.UI.Color
     ? ::Const.UI.Color.getHighlightDarkBackgroundValue() : "#6f91c9";
-// Se engancha buildText de la clase base y no createScreens del encuentro: el
-// enganche de createScreens no llegaba a la partida (la prueba del 23/10 seguía
-// desbordando la pila con el texto inglés). buildText es lo que pasa el texto
-// de la pantalla a Rosetta; para los consejos se devuelve el texto ya montado,
-// sin pasar por ella, también en los clics siguientes, en los que la pantalla
-// ya guarda el castellano.
+// buildText of the base class is hooked and not createScreens of the encounter:
+// the createScreens hook did not reach the game (the test of 23 Oct still
+// overflowed the stack with the English text). buildText is what passes the text
+// of the screen to Rosetta. For the tips, the text is returned already assembled,
+// without going through it, and also on later clicks, when the screen already
+// holds the Spanish.
 local CONSEJOS = "Here are some tips for you:", consejos = null;
 mod.hook("scripts/encounters/encounter", function (q) {
-    // El título de la pantalla no pasa por buildText ni por Rosetta (getUITitle
-    // lo devuelve tal cual: «Walking through the market...»).
+    // The title of the screen does not go through buildText or Rosetta
+    // (getUITitle returns it as it is: "Walking through the market...").
     q.getUITitle = @(__original) function () { return ::Rosetta._(__original()); }
-    // Las filas de resultado («Barbering unlocked in camp»): Rosetta solo
-    // traduce las de event y contract. Se copian porque la lista es la de la
-    // pantalla y getUIList se llama más de una vez.
+    // The result rows ("Barbering unlocked in camp"): Rosetta only translates
+    // those of event and contract. They are copied because the list is the one of
+    // the screen and getUIList is called more than once.
     q.getUIList = @(__original) function () {
         local ret = __original();
         foreach (l in ret) {
@@ -862,20 +882,20 @@ mod.hook("scripts/encounters/encounter", function (q) {
                 || !(::std.Str.startswith(_text, CONSEJOS) || _text == consejos))
             return __original(_text, _full);
         if (consejos == null) {
-            local color = colorResalteOscuro();  // los consejos salen en la pantalla de eventos
+            local color = colorResalteOscuro();  // the tips appear on the event screen
             consejos = "[color=" + color + "]" + ::Rosetta._(CONSEJOS) + "[/color]";
             foreach (tip in ::Const.TipOfTheDay) consejos += "\n\n- " + resalta(::Rosetta._(tip), color);
-            ::BattleBrothersEs.Hechos[consejos] <- true;  // por si otra vía lo pasa a translate()
+            ::BattleBrothersEs.Hechos[consejos] <- true;  // in case another path passes it to translate()
         }
         return consejos;
     }
 })
 
-// El nombre de las armaduras y cascos por capas une las piezas con " on "
-// (legend_armor.nut y legend_helmet.nut, makeName), y las piezas ya llegan en
-// castellano por los getters de Rosetta. El corpus lo resolvía con la regla
-// "<upgrade:str> on <armor:str>", que casaba con cualquier frase inglesa con un
-// " on " dentro; aquí se cambia solo la unión.
+// The name of layered armors and helmets joins the pieces with " on "
+// (legend_armor.nut and legend_helmet.nut, makeName), and the pieces already
+// arrive in Spanish through the Rosetta getters. The corpus solved it with the
+// rule "<upgrade:str> on <armor:str>", which matched any English sentence with an
+// " on " inside. Here only the joint is changed.
 foreach (clase in ["scripts/items/legend_armor/legend_armor", "scripts/items/legend_helmets/legend_helmet"])
     mod.hookTree(clase, function (q) {
         q.makeName = @(__original) function () {
@@ -883,8 +903,8 @@ foreach (clase in ["scripts/items/legend_armor/legend_armor", "scripts/items/leg
         }
     })
 
-// La descripción de esas piezas suma, tras la suya, la frase de cada capa
-// (" " + u.getArmorDescription()), un getter que Rosetta no envuelve.
+// The description of those items adds, after its own, the sentence of each layer
+// (" " + u.getArmorDescription()), a getter that Rosetta does not wrap.
 foreach (clase in ["scripts/items/legend_armor/legend_armor_upgrade", "scripts/items/legend_helmets/legend_helmet_upgrade"])
     mod.hookTree(clase, function (q) {
         q.getArmorDescription = @(__original) function () {
@@ -892,16 +912,16 @@ foreach (clase in ["scripts/items/legend_armor/legend_armor_upgrade", "scripts/i
         }
     })
 
-// El tooltip táctico de Jimmy's Tooltips (integrado en Legends,
-// mod_Jimmys_Tooltips/config/tooltip_helper.nut) pone sus cabeceras en inglés
-// y la lista de ventajas con m.Name, que no pasa por los getters de Rosetta, y
-// con la inicial ya coloreada aparte, así que ningún par la casa. Aquí se
-// cambian las cabeceras (sin los dos puntos sueltos de dos de ellas) y se
-// rehace la lista con cada nombre traducido. actor.nut busca la función en la
-// tabla en cada llamada, así que basta con sustituirla. En Legends 20 la tabla
-// es ::Legends.JimmysTooltips (helper/jimmys_tooltips.nut) y trae además los
-// efectos de estado, las inmunidades (la misma lista con la inicial en color)
-// y «Item(s) on the ground»; en la 19 era ::ModJimmysTooltips.
+// The tactical tooltip of Jimmy's Tooltips (built into Legends,
+// mod_Jimmys_Tooltips/config/tooltip_helper.nut) writes its headings in English
+// and the list of perks with m.Name, which does not go through the Rosetta
+// getters, and with the initial already colored separately, so no pair matches
+// it. Here the headings are changed (without the stray colon of two of them) and
+// the list is rebuilt with each name translated. actor.nut looks up the function
+// in the table on each call, so replacing it is enough. In Legends 20 the table
+// is ::Legends.JimmysTooltips (helper/jimmys_tooltips.nut) and it also brings the
+// status effects, the immunities (the same list with the initial in color) and
+// "Item(s) on the ground". In 19 it was ::ModJimmysTooltips.
 local jimmy = "JimmysTooltips" in ::Legends ? ::Legends.JimmysTooltips
     : "ModJimmysTooltips" in getroottable() ? ::ModJimmysTooltips : null;
 if (jimmy != null && "modTacticalTooltip" in jimmy) {
@@ -915,7 +935,8 @@ if (jimmy != null && "modTacticalTooltip" in jimmy) {
     };
     local LISTAS = {["ui/icons/perks.png"] = true, ["ui/icons/immunity.png"] = true};
     local INI = "[color=%negative%]", FIN = "[/color]";
-    // La inicial en color, como la pone Legends; si es una vocal con tilde, sus dos bytes.
+    // The initial in color, as Legends writes it. If it is a vowel with an accent
+    // mark, its two bytes.
     local inicial = @(s) (s[0] & 0xFF) >= 0xC0 ? 2 : 1;
     local ventajas = function (_text) {
         local nombres = [];
@@ -945,11 +966,12 @@ if (jimmy != null && "modTacticalTooltip" in jimmy) {
     }
 }
 
-// Las descripciones de las tiendas del campamento son bloques de texto plano
-// (salvo la cocina, que ya trae algo de color). Con el criterio del propietario
-// (QA del 23/10: solo color, sin tocar la redacción), se traducen aquí y se les
-// resaltan las cifras y los recursos y términos de juego. El texto ya hecho se
-// apunta para que el enganche de tooltips de Rosetta no lo vuelva a recorrer.
+// The descriptions of the camp tents are blocks of plain text (except the
+// kitchen, which already has some color). Following the maintainer's criterion
+// (QA of 23 Oct: color only, without touching the wording), they are translated
+// here, and the figures, the resources and the game terms are highlighted. The
+// finished text is recorded so that the Rosetta tooltip hook does not go through
+// it again.
 local TERMINOS_CAMPAMENTO = clone TERMINOS;
 TERMINOS_CAMPAMENTO.extend(["medicinas", "medicina", "comida", "vendas", "durabilidad",
     "trasfondos", "trasfondo", "runas", "tiendas mejoradas", "tienda mejorada"]);
@@ -959,7 +981,7 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
         foreach (fila in ret)
             if (fila.type == "description" && typeof fila.text == "string") {
                 local s = ::Rosetta._(fila.text);
-                if (s == fila.text) continue;  // sin par: se deja a Rosetta
+                if (s == fila.text) continue;  // no pair: left to Rosetta
                 s = resaltaCifras(resalta(s, colorResalte(), TERMINOS_CAMPAMENTO, true), ::Const.UI.Color.PositiveValue);
                 ::BattleBrothersEs.Hechos[s] <- true;
                 fila.text = s;
@@ -968,11 +990,11 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
     }
 })
 
-// La contratación del séquito de Legends pide los requisitos a
-// getRequirementsForUI (hooks/retinue/follower.nut), no a getRequirements, que
-// es el que traduce el caso 10 de los hooks. Los textos con cifras ya llegan
-// compuestos (UpdateText en evaluate) y los cubren los pares y patrones del
-// corpus; el método devuelve clones, así que se puede escribir en ellos.
+// Hiring for the Legends retinue asks getRequirementsForUI for the requirements
+// (hooks/retinue/follower.nut), not getRequirements, which is the one that Case
+// 10 of the hooks translates. The texts with figures already arrive composed
+// (UpdateText in evaluate) and are covered by the pairs and patterns of the
+// corpus. The method returns clones, so they can be written to.
 ::mods_hookBaseClass("retinue/follower", function (o) {
     o = nivelConId(o);
     if (o == null || !("getRequirementsForUI" in o)) return;
@@ -983,10 +1005,10 @@ mod.hookTree("scripts/entity/world/camp/camp_building", function (q) {
     })
 })
 
-// El oponente más poderoso del obituario se guarda con su nombre inglés
-// (getKilledName al morir el enemigo); en las partidas guardadas ya está
-// escrito, así que se traduce al consultar el tooltip. Legends reescribe
-// getRosterTooltip del jugador y del caído con mods_hookExactClass.
+// The most powerful opponent of the obituary is saved with its English name
+// (getKilledName when the enemy dies). In saved games it is already written, so
+// it is translated when the tooltip is queried. Legends rewrites the
+// getRosterTooltip of the player and of the fallen with mods_hookExactClass.
 foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
     ::mods_hookNewObject(c, function (o) {
         envuelveSq(o, "getRosterTooltip", @(f) function () {
@@ -997,8 +1019,8 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
         })
     })
 
-// Los libros de habilidad se llaman "<libro> <grupo>" («Astrology and Tarot
-// Readings: Trained»); la suma no casa con ningún par.
+// Skill books are named "<libro> <grupo>" ("<book> <group>"), as in "Astrology
+// and Tarot Readings: Trained". The concatenation matches no pair.
 mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
     q.getName = @(__original) function () {
         local ret = __original(), libro = this.m.BookName, grupo = this.m.PerkGroupSelection;

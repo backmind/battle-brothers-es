@@ -1,27 +1,27 @@
-// Avisos de la ventana de MSU (la que sale en el menú principal). Los mods los
-// mandan a ::MSU.Popup.addMessage, directamente o con Debug.addPopupMessage, y
-// ni Rosetta ni el pack pasaban ese texto por la traducción. Legends 20 avisa
-// así de los mods incompatibles (mod_legends/compat.nut). Lo incluye el preload
-// desde su cola de MSU.
+// Notices of the MSU window (the one that appears in the main menu). Mods send
+// them to ::MSU.Popup.addMessage, directly or with Debug.addPopupMessage, and
+// neither Rosetta nor the pack passed that text through the translation.
+// Legends 20 uses it to warn about incompatible mods (mod_legends/compat.nut).
+// The preload includes this file from its MSU queue.
 //
-// Legends arma cada aviso con "<br>" entre el nombre del mod, la frase y, a
-// veces, la frase de que la versión es más nueva y una de recambio de
-// compat_defs.nut («Use Legends speed options instead»). Se prueba el texto
-// entero y, si no tiene par, cada trozo por separado; lo que no tiene par sale
-// como está.
+// Legends builds each notice with "<br>" between the name of the mod, the
+// sentence and, sometimes, the sentence saying that the version is newer and
+// one from compat_defs.nut about the replacement ("Use Legends speed options
+// instead"). The whole text is tried first and, if it has no pair, each
+// fragment separately. Whatever has no pair comes out as it is.
 //
-// Mientras la pantalla del popup no existe, MSU guarda cada aviso en un búfer y
-// al conectarse, en el menú principal, vuelve a llamar a addMessage con él.
-// Por eso basta con envolver addMessage aunque compat.nut corra antes que esta
-// cola: para entonces ya están cargados todos los corpus, y el búfer llama a
-// this.addMessage, que ya es el envoltorio.
+// While the popup screen does not exist, MSU keeps each notice in a buffer and,
+// on connecting, in the main menu, calls addMessage again with it. That is why
+// wrapping addMessage is enough even though compat.nut runs before this queue:
+// by then every corpus is loaded, and the buffer calls this.addMessage, which
+// is already the wrapper.
 //
-// ::MSU.Popup sale de ::new("scripts/mods/msu/popup"), y popup.nut define una
-// tabla (`this.popup <- {...}`): en el juego es una tabla sin getclass. Se
-// mira typeof y se sustituye addMessage en la tabla o, si algún día es una
-// instancia, en su clase (Squirrel deja sustituir con <- un método de una
-// clase ya instanciada, como hace nested_tooltips.nut). Si no hay addMessage,
-// se avisa en el log y la carga sigue.
+// ::MSU.Popup comes from ::new("scripts/mods/msu/popup"), and popup.nut defines
+// a table (`this.popup <- {...}`): in the game it is a table without getclass.
+// The code looks at typeof and replaces addMessage in the table or, if some day
+// it is an instance, in its class (Squirrel allows replacing with <- a method
+// of a class that is already instantiated, as nested_tooltips.nut does). If
+// there is no addMessage, a warning goes to the log and loading continues.
 
 ::BattleBrothersEs.traduceAviso <- function (_texto) {
     if (typeof _texto != "string") return _texto;

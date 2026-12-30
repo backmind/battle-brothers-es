@@ -1,20 +1,20 @@
-// Enganche con la guía de habilidades de Fantasy Brothers (skillbooklist, el mod
-// mod_fantasy_skill_guide). Lo incluye el preload desde su cola, solo si está,
-// después de él y del corpus de Fantasy Brothers.
+// Hook for the Fantasy Brothers skill guide (skillbooklist, the mod
+// mod_fantasy_skill_guide). The preload includes it from its queue, only if it is
+// present, after it and after the corpus of Fantasy Brothers.
 //
-// La guía tiene su propia ventana (F8) y no pasa por nada que Rosetta traduzca:
-// crea cada habilidad, copia m.Name, m.Description y las líneas de getTooltip,
-// les quita las etiquetas de color y lo manda todo a su JS. Sin las etiquetas,
-// los textos ya no casan con sus pares, así que se traducen antes: se envuelve
-// la función que crea las habilidades para entregarlas ya en castellano.
+// The guide has its own window (F8) and does not go through anything that Rosetta
+// translates: it creates each skill, copies m.Name, m.Description and the lines of
+// getTooltip, strips their color tags and sends it all to its JS. Without the tags the
+// texts no longer match their pairs, so they are translated before: the function that
+// creates the skills is wrapped to hand them over already in Spanish.
 //
-// Dos detalles del mod dependen del inglés:
-// - Descarta las líneas que empiezan por «Action Points» o «Fatigue» y las que
-//   dicen «Cooldown left». En castellano pasarían el filtro: se quitan aquí.
-// - Su JS da formato de encabezado a las líneas que casan con una expresión
-//   regular en inglés («Description», «Basic Info»...). Los encabezados viajan
-//   en inglés y fantasybro_guia_es.js los cambia al pintarlos, con la tabla
-//   EncabezadosEs que se añade a la configuración que ya recibe.
+// Two details of the mod depend on the English:
+// - It drops the lines that start with "Action Points" or "Fatigue" and those that say
+//   "Cooldown left". In Spanish they would get through the filter: they are removed here.
+// - Its JS formats as headings the lines that match a regular expression in English
+//   ("Description", "Basic Info"...). The headings travel in English and
+//   fantasybro_guia_es.js changes them when drawing them, with the EncabezadosEs table
+//   that is added to the configuration it already receives.
 local ENCABEZADOS = ["DescHeading", "CostHeading", "EffectsHeading"];
 local cfg = ::SkillbookConfig, encabezados = {};
 foreach (k in ENCABEZADOS) encabezados[cfg[k]] <- ::Rosetta._(cfg[k]);
@@ -37,8 +37,8 @@ local function sobra( _text ) {
         || t.find("Cooldown left") != null || t.find("cooldown left") != null;
 }
 
-// Una línea del tooltip puede traer varias («Cooldown : 8 turn \nCooldown left: ...»):
-// se quitan las mismas que quitaría el mod mirando el original.
+// One tooltip line can bring several ("Cooldown : 8 turn \nCooldown left: ..."): the
+// ones removed are the same that the mod would remove by looking at the original.
 local function limpia( _en, _es ) {
     local en = split(_en, "\n"), es = split(_es, "\n");
     if (en.len() != es.len()) return _es;
@@ -49,7 +49,8 @@ local function limpia( _en, _es ) {
 }
 
 local function enCastellano( _skill ) {
-    // Sin `in`: en el juego los dos campos son de la clase base y daría falso.
+    // Without `in`: in the game both fields belong to the base class and it would give
+    // false.
     foreach (k in ["Name", "Description"])
         try {
             if (typeof _skill.m[k] == "string") _skill.m[k] = ::Rosetta._(_skill.m[k]);
