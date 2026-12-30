@@ -36,6 +36,7 @@ local modo = {
     return _text;
 };
 ::Const <- {Strings = {}};
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(raiz + "/es_pack/src/scripts/!mods_preload/mod_battle_brothers_es_hooks.nut", true);
 
 local fallos = 0, casas = dofile(getenv("SONDA_CASAS"), true);

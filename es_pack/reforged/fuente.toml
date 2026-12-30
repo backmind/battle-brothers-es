@@ -1,0 +1,12 @@
+# Reforged de Battle-Modders, última versión estable (release «Latest» del 26/12/2026).
+# El repo no trae fichero de licencia y GitHub no le detecta ninguna (consultado el 28/10/2026).
+repo = "https://github.com/Battle-Modders/mod-reforged.git"
+etiqueta = "0.10.0"
+commit = "e3f461472f45663b2d03e937e3ff2f429ea49cad"
+# Solo los .nut: la interfaz (ui/) va aparte, como en Legends.
+rutas = ["scripts", "mod_reforged", "mod_reforged_AfterHooks"]
+mod_id = "mod_reforged"
+# Su fila en la tabla del README (update_readme_metrics.py).
+nombre = "Reforged"
+pagina = "https://www.nexusmods.com/battlebrothers/mods/765"
+releases = "Battle-Modders/mod-reforged"

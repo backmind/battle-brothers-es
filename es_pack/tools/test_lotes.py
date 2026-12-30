@@ -293,6 +293,41 @@ def test_sobre_corpus_la_pista_antes_no_se_lleva_el_par_viejo():
     assert cuenta["cambiados"] == 2 and cuenta["conservados"] == 2
 
 
+def test_sobre_corpus_busca_la_pista_fuera_si_el_texto_se_ha_mudado():
+    # Sellswords 9 reordenó sus carpetas: el texto retocado sale en un fichero
+    # nuevo y sin contexto, y la pista tiene que encontrar igual el par viejo.
+    mudado = LARGO_NUEVO.replace("the hamlet", "the old mill")
+    nuevo = NUEVO.replace('en = "New file text"', 'en = "%s"' % mudado).replace(
+        '    {\n        en = "%s"\n        es = ""\n    }\n' % LARGO_NUEVO, "")
+    texto, cuenta = lotes.sobre_corpus(nuevo, VIEJO, set())
+    b = {x.en: x for x in bloques(texto)}
+    assert LARGO_NUEVO not in b
+    assert b[mudado].file == "scripts\\nuevo.nut" and b[mudado].es == ""
+    assert b[mudado].antes.startswith("    // antes: en=%s" % lotes.literal(LARGO_VIEJO))
+    # El par viejo se muda detrás de su pista, y no se queda también en su sitio.
+    assert b[LARGO_VIEJO].file == "scripts\\nuevo.nut" and b[LARGO_VIEJO].es
+    assert duplicados(texto) == []
+    assert cuenta["mudados"] == 1 and cuenta["cambiados"] == 0
+    # Un texto que no se parece a nada sigue siendo nuevo.
+    assert b["Brand new line"].antes is None
+
+
+def test_sobre_corpus_el_del_fichero_va_antes_que_el_mudado():
+    # El fichero nuevo va delante y su texto también se parece al par viejo,
+    # pero el par es del texto que sigue en su fichero.
+    delante = '''    // FILE: scripts\\aa_antes.nut
+    {
+        en = "%s"
+        es = ""
+    }
+''' % LARGO_NUEVO.replace("dawn", "dusk")
+    nuevo = NUEVO.replace("    // FILE: scripts\\a.nut\n", delante + "    // FILE: scripts\\a.nut\n")
+    texto, cuenta = lotes.sobre_corpus(nuevo, VIEJO, set())
+    b = {x.en: x for x in bloques(texto)}
+    assert b[LARGO_NUEVO].antes and b[LARGO_NUEVO.replace("dawn", "dusk")].antes is None
+    assert cuenta["cambiados"] == 1 and cuenta["mudados"] == 0
+
+
 def _fuente_con_scripts(raiz):
     """Fuente de Legends mínima: un script por cada caso de nombre de def."""
     ficheros = {
@@ -448,6 +483,17 @@ def test_abrir_zips_un_solo_zip_y_sha_erroneo(tmp_path):
     with pytest.raises(SystemExit):
         lotes.abrir_zips({"zip": [nombre], "sha256": ["0" * 64]}, tmp_path, tmp_path / "f2")
     assert not (tmp_path / "f2").exists()
+
+
+def test_abrir_zips_rechaza_la_fuente_de_otra_version(tmp_path):
+    v1 = _zip(tmp_path / "v1.zip", {"scripts/x.nut": "vieja"})
+    v2 = _zip(tmp_path / "v2.zip", {"scripts/x.nut": "nueva"})
+    abre = lambda z: lotes.abrir_zips({"zip": z[0], "sha256": z[1]}, tmp_path, tmp_path / "f")
+    abre(v1)
+    abre(v1)
+    with pytest.raises(SystemExit):
+        abre(v2)
+    assert (tmp_path / "f" / "scripts" / "x.nut").read_text() == "vieja"
 
 
 ADDON = FIXTURE.replace("scripts\\items\\a.nut", "scripts\\items\\z.nut").replace(

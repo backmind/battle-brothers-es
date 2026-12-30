@@ -1,7 +1,11 @@
-# El repositorio de Legends no publica etiqueta de la 20.0.10, y a su árbol le
-# faltan ficheros que sí van en el zip: se extrae del zip publicado, en DATA_DIR.
-zip = "mod_legends-20.0.10.zip"
-sha256 = "10014dc779a6cfb3e6c92be540df6987fef576bd233239f3fac5e0e7e8c5b368"
-etiqueta = "20.0.10"
+# Se extrae del zip publicado, en DATA_DIR, y no del repositorio: al árbol de la
+# 20.0.10 le faltaban ficheros que sí van en el zip.
+zip = "mod_legends-20.0.13.zip"
+sha256 = "e6251e87eecfe6062babe0b89fcfafaf89ab7da1d95c4f32eb092a199677a468"
+etiqueta = "20.0.13"
 rutas = ["scripts", "mod_legends"]
 mod_id = "mod_legends"
+# Su fila en la tabla del README (update_readme_metrics.py).
+nombre = "Legends"
+pagina = "https://github.com/Battle-Brothers-Legends/Legends-public"
+releases = "Battle-Brothers-Legends/Legends-public"

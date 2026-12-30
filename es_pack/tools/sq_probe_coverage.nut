@@ -26,6 +26,7 @@
 //   ROSETTA_DIR, STDLIB_DIR   como sq_bootstrap.nut
 //   COV_PACK                  los packs construidos a cargar, separados por ";"
 //                             (base_es.nut, y el del mod si se mide un mod)
+//   COV_ORDEN                 el orden de reglas y la memoria del preload
 //   COV_DATOS                 .nut que define COV_LITERALES, COV_DROP_PATTERN_EN
 //                             y COV_WIP_PATTERN_EN (measure_coverage.py lo genera)
 //
@@ -60,14 +61,17 @@ if (covDatos == null || covDatos == "") throw "falta COV_DATOS";
 
 dofile(::SQ_ROSETTA + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(covPack, ";")) dofile(p, true);
+if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
+dofile(getenv("COV_ORDEN"), true);
 ::Rosetta.activate("es");
 dofile(covDatos, true);
 
 local amap = ::Rosetta.maps["es"];
 
 function clavesNoVacias(_str) {
+    // Desde Rosetta 0.7.0, _words en lugar de _iterKeys.
     local ks = [];
-    foreach (k in ::Rosetta._iterKeys(_str)) if (k != "") ks.push(k);
+    foreach (k in "_iterKeys" in ::Rosetta ? ::Rosetta._iterKeys(_str) : ::Rosetta._words(_str)) if (k != "") ks.push(k);
     return ks;
 }
 

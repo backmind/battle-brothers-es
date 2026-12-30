@@ -4,6 +4,7 @@
 // ::Legends.tooltip, enganchado en src/mod_battle_brothers_es/legends.nut), la
 // línea «From the X perk group» que les suma afterHooks/perk_tooltips.nut, los
 // mensajes de la tienda de entrenamiento y la descripción de la de reparaciones,
+// las líneas de las piezas con nombre con su rango, el lema de las casas nobles,
 // y que las reglas que antes casaban con cualquier frase ya no lo hacen.
 //
 // El oráculo de cada descripción es el par del corpus, leído del mapa de
@@ -119,6 +120,9 @@ dofile(fuente + "!!config/profession_strings.nut", true);
         text += (i == 0 ? "" : i == _professions.len() - 1 ? _last : ", ") + ::Legends.Professions.ProfessionDefObjects[p].Name;
     return text;
 }
+dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
+// La regla propia, la primera en todas las claves, como la deja ordenaReglas en el preload.
+foreach (reglas in amap.rules) reglas.insert(0, ::BattleBrothersEs.ReglaPropia);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/legends.nut", true);
 comprueba("legends.nut envuelve ::Legends.tooltip", ::Legends.tooltip != original, true);
 // legends.nut pone su propio color a los nombres de ventaja (%perk%).
@@ -290,6 +294,9 @@ foreach (caso in [
     ["Polearm, Shield or Axe perk groups", "De los grupos de ventajas Arma de asta, Escudo o Hacha"],
     ["Shield, Axe, Mace or Sturdy perk groups", "De los grupos de ventajas Escudo, Hacha, Maza o Recio"],
     ["Shield, Berserker or Axe perk groups", "De los grupos de ventajas Escudo, Berserker o Hacha"],
+    // Dos que chocan, y cinco grupos: con las reglas del corpus se quedaban en inglés (28/12).
+    ["Sword or Polearm perk groups", "De los grupos de ventajas Espada o Arma de asta"],
+    ["Sparring, Trained, Fast, Juggler or Agile perk groups", "De los grupos de ventajas Práctica de combate, Entrenado, Rápido, Malabarista o Agilidad"],
 ]) comprueba("línea «" + caso[0] + "»", ::Rosetta.translate(linea + "From the " + caso[0] + "[/color]"),
              linea + caso[1] + "[/color]");
 // Los pares globales no cambian: siguen siendo el objeto y el adjetivo.
@@ -313,11 +320,8 @@ foreach (en, es in {Sword = "Espada recta", Polearm = "Alabarda", Sturdy = "de r
     })(filas);
     comprueba("cabeceras y grupos sin par", Str.join("|", filas.slice(1).map(@(f) f.text)),
               "\n[u]Armas[/u]|Entrenado|Espadachín|\n[u]Enemigos[/u]");
-    ::Const.BackgroundTypeName <- {Female = "Female"};
-    ::Const.BackgroundType <- {Female = 1};
-    local fondo = {isBackgroundType = @(_t) true};
-    comprueba("tipo de trasfondo", q.getBackgroundTypes(null).call(fondo),
-              "[color=%negative%]Tipo de trasfondo: " + ::Rosetta._("Female") + "[/color]");
+    comprueba("tipo de trasfondo", ::Rosetta.translate("[color=%negative%]Background Type: Female, Crusader[/color]"),
+              "[color=%negative%]Tipo de trasfondo: " + ::Rosetta._("Female") + ", " + ::Rosetta._("Crusader") + "[/color]");
     local terreno = q.getBackgroundDescriptionTooltip(@(_d) [
         {id = 6, type = "hint", text = "[u]Terrain Movement Modifiers[/u]"},
         {id = 6, type = "hint", icon = "ui/icons/tracking_disabled.png", text = "Swamps [color=#135213]+25%[/color]"}])(false);
@@ -510,13 +514,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
 {
     // Nombres de ventaja con el color legible y lugares legendarios línea a línea.
     comprueba("color de ventaja legible", ::Legends.tooltip("Si tienes [color=%perk%]Implacable[/color]").find("#00594a") != null, true);
-    local o = {m = {Screens = [{ID = "A", Text = "", start = function (_e) {
-        this.Text = "[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.";
-    }}]}};
-    enganches["events/events/legends/legend_legendary_locations_check_event"](o);
-    local pantalla = o.m.Screens[0];
-    pantalla.start(null);
-    comprueba("lugares legendarios en castellano", pantalla.Text.find("missing") == null && pantalla.Text.find("Oracle") == null && pantalla.Text.find("concerned") == null, true);
+    local t = ::Rosetta.translate("[img]gfx/ui/events/event_16.png[/img] These locations are missing:\nSunken Library\nThe Oracle\n\nIf you're not concerned about them, you can continue playing.");
+    comprueba("lugares legendarios en castellano", t.find("missing") == null && t.find("Oracle") == null && t.find("concerned") == null, true);
 }
 
 // Funciones que Legends rehace en la instancia (mods_hookNewObject y Once):
@@ -633,6 +632,12 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
         comprueba("tres árboles", tres.find("Básico") != null && tres.find("Entrenador") != null && tres.find("Zalamero") != null
             && tres.find(" o ") != null && tres.find(", ") != null, true);
     }
+    // En la hoja del personaje la ficha llega por ::Legends.tooltip, en inglés.
+    {
+        local fila = o.convertEntityToUIData(null, null).professionTree[0], bien = 0;
+        foreach (i, d in defs) if (::Legends.tooltip(d.Tooltip, []) == original(fila[i].Tooltip, [])) bien++;
+        comprueba("profesiones en la hoja del personaje", bien + "/" + defs.len(), defs.len() + "/" + defs.len());
+    }
     local crudo = defs[0].Tooltip, visto = null;
     ::Tactical <- {getEntityByID = @(_id) {getBackground = @() {getProfession = @(_p) defs[0]}}};
     local consulta = {general_queryUIProfessionTooltipData = function (_e, _p) {
@@ -745,8 +750,8 @@ comprueba("factor de acierto con la descripción inglesa", ::Rosetta.translate("
     // Las ventajas de un libro son un nombre suelto en color.
     comprueba("libro: ventaja en color", ::Legends.tooltip("[color=%perk%]Dodge[/color]"), "[color=" + PERK + "]Esquivar[/color]");
     comprueba("nombre en color sin par", ::Legends.tooltip("[color=%perk%]Xyzzy[/color]"), "[color=" + PERK + "]Xyzzy[/color]");
-    comprueba("dos trozos en color no son un nombre", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
-              "[color=" + PERK + "]Dodge[/color] [color=" + PERK + "]Dodge[/color]");
+    comprueba("dos nombres en color", ::Legends.tooltip("[color=%perk%]Dodge[/color] [color=%perk%]Dodge[/color]"),
+              "[color=" + PERK + "]Esquivar[/color] [color=" + PERK + "]Esquivar[/color]");
 
     // El envoltorio de ::Legends.tooltip traduce con ::Rosetta.translate, que en
     // el juego es la del preload (deja tal cual los textos de Hechos), no con
@@ -942,6 +947,7 @@ print("=== pantallas que Legends rehace o añade ===\n");
     // Jimmy's Tooltips: efectos de cada herida en children.
     local filas = ::Legends.JimmysTooltips.modTacticalTooltip([
         {id = 200, type = "text", text = "Pierced Hand", children = [{id = 1, type = "text", text = "[color=%negative%]-10[/color] Melee Skill"}]}], null, null);
+    filas = ::Rosetta.translateTooltip(filas);  // la envoltura de piezas.nut entra en children
     comprueba("JT: efecto de herida", filas[0].children[0].text, ::Rosetta.translate("[color=%negative%]-10[/color] Melee Skill"));
     comprueba("JT: efecto de herida traducido", filas[0].children[0].text.find("Melee Skill") == null, true);
 }
@@ -982,12 +988,30 @@ print("=== pantallas que Legends rehace o añade ===\n");
         ["Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance",
          "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"],
         ["Injuries Treated ... 3 of 5\n33.5% of Brazo roto healed", "Heridas tratadas ... 3 de 5\nTratamiento de Brazo roto: 33.5%"],
+        // El parte del campamento: el hospital une las suyas con </br>, y los
+        // porcentajes llevan decimales (partida del 30/12).
+        ["Injuries Treated ... 2 of 2</br>Health points ... 100%", "Heridas tratadas ... 2 de 2</br>Puntos de vida ... 100%"],
+        ["Injuries Treated ... 0 of 2\n43.62% of Costillas expuestas healed</br>Health points ... 87%",
+         "Heridas tratadas ... 0 de 2\nTratamiento de Costillas expuestas: 43.62%</br>Puntos de vida ... 87%"],
+        ["Hunting Boar ... 2 hours", "Cazando Jabalí ... 2 horas"],
+        ["Hunting Hexen ... 1 hour", "Cazando Hexen ... 1 hora"],
+        ["Hunted Webknecht! ... 3 hours", "¡Caza de Webknecht completada! ... 3 horas"],
+        ["Repaired ... 45.47%", "Reparado ... 45.47%"],
+        ["Repaired ... 45.47%(No tools left!)", "Reparado ... 45.47% (¡No quedan herramientas!)"],
+        ["Current Fatigue is reduced by [color=%positive%]69.12%[/color] of maximum fatigue",
+         "La Fatiga actual se reduce en un [color=%positive%]69.12%[/color] de la Fatiga máxima"],
+        ["Reputation: Notorious (30)", "Reputación: Infame (30)"],
+        ["Reputation: Cruel (15)", "Reputación: Cruel (15)"],
+        ["Reputation: Neutral (50)", "Reputación: Neutral (50)"],
+        // «the Wolf» es también el apellido de los lobos amaestrados.
+        ["Sir Albrecht's Helmet of the Wolf", "Yelmo de Lobo de Sir Albrecht"],
+        ["Spike the Wolf", "Spike el Lobo"],
         ["Ballesta Ammo: 3 / 10 " + ICONO, "Ballesta Munición: 3 / 10 " + ICONO],
         ["[color=%negative%]-35%[/color] " + ICONO + ", unable to move, [color=%negative%]10-20[/color] " + ICONO + " every turn",
          "[color=%negative%]-35%[/color] " + ICONO + ", no puede moverse, [color=%negative%]10-20[/color] " + ICONO + " cada turno"],
         [ICONO + " to Zone of Control if " + ICONO + " < [color=%positive%]50%[/color]",
          ICONO + " a la Zona de Control si " + ICONO + " < [color=%positive%]50%[/color]"],
-    ]) comprueba("suma: " + caso[1].slice(0, 30), t(caso[0]), caso[1]);
+    ]) comprueba("suma: " + caso[0], t(caso[0]), caso[1]);
     local s = "Assorted tools and supplies to keep your weapons, armor, helmets, and shields in good condition. Running out of supplies may result in weapons breaking during combat and will leave your armor damaged and useless. More tools can be purchased in town or salvaged from equipment while camping."
         + "\n\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro."
         + "\n\nYou can carry [color=%positive%]150[/color] units at most."
@@ -1005,11 +1029,58 @@ print("=== pantallas que Legends rehace o añade ===\n");
     enganches["scripts/skills/backgrounds/character_background"](q);
     comprueba("Desert en el trasfondo", q.getBackgroundDescriptionTooltip(@(_d) [{icon = "ui/icons/tracking_disabled.png", text = "Desert [color=#1]+1%[/color]"}])("")[0].text,
               "Desierto [color=#1]+1%[/color]");
+    // La batería del 28/12 encontró los oficios de la situación en inglés.
+    comprueba("reclutas de una situación", ::Rosetta.translate("More likely recruits: Witchhunter, Beast Slayer"),
+              "Reclutas más probables: " + t("Witchhunter") + ", " + t("Beast Slayer"));
+    comprueba("un solo recluta", ::Rosetta.translate("More likely recruits: Witchhunter"), "Reclutas más probables: " + t("Witchhunter"));
+    comprueba("oficio con par", t("Witchhunter") != "Witchhunter" && t("Beast Slayer") != "Beast Slayer", true);
     local r = {};
     r.setdelegate({_set = function ( _k, _v ) { this.rawset(_k, _v); }});
     enganches["scripts/entity/world/camp/buildings/gatherer_building"](r);
     comprueba("recolección permitida", r.getInfo(@() ["Allowed gathering: <span style=\"color:#1;\">Caza y Forrajeo</span>"])()[0],
               "Recolección permitida: <span style=\"color:#1;\">Caza y Forrajeo</span>");
 }
+
+print("=== piezas con nombre: el rango posible detrás de cada línea ===\n");
+// Con el código real de Legends (helper/inventory/items_named.nut) y las líneas
+// de arma, escudo, guante, armadura y casco a las que se lo pega.
+if (!("Items" in ::Legends)) ::Legends.Items <- {};
+dofile(fuente + "helper/inventory/items_named.nut", true);
+::Legends.Mod.ModSettings.getSetting = @(_id) {getValue = @() true, Name = _id};
+local rango = function (_en, _es, _cola, _colaEs) {
+    comprueba(_en, ::Legends.tooltip(_en + _cola, []), original(_es + _colaEs, []), true);
+    comprueba(_en + " sin rango", ::Legends.tooltip(_en, []), original(_es, []), true);
+};
+local envuelve = ::Legends.Items.Named.wrapTooltip;
+local efecto = {m = {EffectBounds = [[20, 40]], PossibleEffectIdx = 0}};
+local conPct = ::Legends.Items.Named.getRangeOfSpecialEffect(efecto), sinPct = ::Legends.Items.Named.getRangeOfSpecialEffect(efecto, false);
+local M = "[color=%positive%]+20%[/color] ", B = "[color=%positive%]+5[/color] ";
+foreach (c in [
+    ["Fatigue Weight Penalty: [color=%negative%]-5[/color]", null, envuelve("4 to 8"), envuelve("4 a 8")],
+    ["Damage of [color=%damage%]40[/color] - [color=%damage%]60[/color]", null, envuelve("30-50 to 45-70"), envuelve("30-50 a 45-70")],
+    ["[color=%damage%]30%[/color] of damage ignores armor", null, envuelve("28% - 36%"), envuelve("28% - 36%")],
+    ["Shield damage of [color=%damage%]36[/color]", null, envuelve("30 to 40"), envuelve("30 a 40")],
+    ["72 / 72", "72 / 72", " [100 to 140]", " [100 a 140]"],
+    ["72 / 72", "72 / 72", " [color=%positiveLighter%][100 to 140][/color]", " [color=%positiveLighter%][100 a 140][/color]"],
+    [M + "Damage to Head", M + "de daño a la cabeza", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Stun Chance", M + "de probabilidad de aturdir", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Stagger Chance", M + "de probabilidad de hacer tambalear", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "Lowered Injury Threshold", "Reduce el umbral de lesiones en un [color=%positive%]20%[/color]", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "to apply Bleeding to the Target on Hit", M + "de probabilidad de hacer sangrar al objetivo al impactar", conPct, Str.replace(conPct, " to ", " a ")],
+    [M + "to apply Parried to the Target on Hit", M + "de probabilidad de aplicar Contrarrestado al objetivo al impactar", conPct, Str.replace(conPct, " to ", " a ")],
+    [B + "Block in melee", B + "de Bloqueo cuerpo a cuerpo", sinPct, Str.replace(sinPct, " to ", " a ")],
+    ["[color=%skill%]War Chant[/color] recovers [color=%positive%]+5[/color] Fatigue", "[color=%skill%]Canto de guerra[/color] recupera [color=%positive%]+5[/color] de Fatiga", sinPct, Str.replace(sinPct, " to ", " a ")],
+]) {
+    if (c[1] == null) {
+        c[1] = ::Rosetta.translate(c[0]);
+        comprueba(c[0] + " tiene par", c[1] != c[0], true, true);
+    }
+    rango(c[0], c[1], c[2], c[3]);
+}
+
+print("=== lema y rasgos de la casa noble ===\n");
+local lema = "\n[i]\"Virtue under strength\"[/i]\n[color=#8f1e1e]Arrogant[/color], [color=#1e8f1e]Ambitious[/color]";
+comprueba("casa con lema y rasgos", ::Rosetta.translate("House Falk" + lema),
+    "Casa Falk\n[i]" + ::Rosetta.translate("\"Virtue under strength\"") + "[/i]\n[color=#8f1e1e]" + esDe("Arrogant") + "[/color], [color=#1e8f1e]" + esDe("Ambitious") + "[/color]");
 
 print("FALLOS: " + ::probe.fallos + "\n");

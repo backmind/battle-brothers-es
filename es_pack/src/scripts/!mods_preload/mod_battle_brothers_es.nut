@@ -9,15 +9,15 @@ if (!("Rosetta" in getroottable())) return;
 local def = {
     ID = "mod_battle_brothers_es"
     Name = "Battle Brothers en Español"
-    Version = "5.2.0"
-    // Contra qué build del juego se verificó y qué parte de sus textos cubre,
-    // medida con es_pack/tools/measure_coverage.py. Los tests exigen que
-    // coincidan con build_dist.py.
+    Version = "6.0.0"
+    // Contra qué build del juego y de cada mod se verificó. Los tests exigen
+    // que coincidan con build_dist.py y con el fuente.toml de cada mod.
     GameVersion = "1.5.2.3"
-    Cobertura = "100 %"
-    // Lo mismo para la traducción de Legends, que viaja en el pack.
-    LegendsVersion = "20.0.10"
-    CoberturaLegends = "99 %"
+    LegendsVersion = "20.0.13"
+    StrongholdVersion = "2.18.1"
+    SellswordsVersion = "9.1.7"
+    FantasybroVersion = "7.2b"
+    ReforgedVersion = "0.10.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
@@ -54,15 +54,20 @@ mod.queue(">mod_msu", function () {
     local fila = @(html) "<div style='margin: 0.15rem 0;'>" + html + "</div>";
     local pagina = msu.ModSettings.addPage("Informacion", "Información");
     pagina.addTitle("Cabecera", parrafo("<div class='title-font-big font-bold font-color-title'>" + def.Name + " " + def.Version + "</div>"
-        + fila("La traducción al castellano de " + dorado("Battle Brothers") + ", " + dorado("sus expansiones") + " y " + dorado("Legends") + ".")));
+        + fila("La traducción al castellano de " + dorado("Battle Brothers") + ", " + dorado("sus expansiones") + " y " + dorado("cinco de sus mods") + ".")));
     pagina.addTitle("Incluye", seccion("Qué incluye",
-        fila("Battle Brothers " + dorado(def.GameVersion) + " y sus expansiones: " + def.Cobertura + " de las frases.")
-        + fila("Legends " + dorado(def.LegendsVersion) + ": " + def.CoberturaLegends + " de las frases, si está instalado.")
-        + fila("Mods: MSU, Jimmy's Tooltips y Swifter.")));
+        fila("Battle Brothers " + dorado(def.GameVersion) + " y sus expansiones.")
+        + fila("Legends " + dorado(def.LegendsVersion) + ".")
+        + fila("Stronghold " + dorado(def.StrongholdVersion) + ".")
+        + fila("Sellswords Updated " + dorado(def.SellswordsVersion) + ".")
+        + fila("Fantasy Brothers " + dorado(def.FantasybroVersion) + ".")
+        + fila("Reforged " + dorado(def.ReforgedVersion) + " y los mods que necesita.")
+        + fila("MSU, Jimmy's Tooltips y Swifter.")
+        + fila("Cada mod sale en castellano solo si está instalado.")));
     pagina.addTitle("Autores", seccion("Autores",
         fila(dorado("AMarauder") + ", " + dorado("MagnusLioncaster") + " y " + dorado("Hjensikk") + ": la traducción original.")
         + fila(dorado("ElGranFoca") + ": la adaptación a los parches y la traducción nueva de la 3.0.4 y la 3.0.5.")
-        + fila(dorado("hda (backmind)") + ": la traducción sobre Rosetta desde la 4.0.0 y la traducción integral de Legends.")
+        + fila(dorado("hda (backmind)") + ": la traducción sobre Rosetta desde la 4.0.0, la de Legends y la de los demás mods.")
         + fila("Framework: " + dorado("Rosetta") + ", de hackflow.")));
     pagina.addTitle("Enlaces", seccion("Enlaces", fila(enlace("Nexus", nexus) + " · " + enlace("GitHub", repo)
         + " · " + enlace("Informar de un error", repo + "/issues/new/choose"))));
@@ -70,6 +75,7 @@ mod.queue(">mod_msu", function () {
 
 ::include("mod_battle_brothers_es/base_es");
 ::include("mod_battle_brothers_es/ids_es");
+::include("mod_battle_brothers_es/piezas");
 
 // Orden de las reglas de patrón. Rosetta guarda cada regla bajo su primera
 // palabra y las prueba en orden de carga, así que una con un <x:str> abierto
@@ -82,9 +88,13 @@ mod.queue(">mod_msu", function () {
 // reordenarlas no cambia nada más. Se llama tras cargar cada corpus.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.ordenaReglas <- function () {
+    // La regla propia (piezas.nut) va la primera en todas las claves, para que
+    // se pruebe antes que ninguna otra sea cual sea la palabra con que empiece.
+    local propia = "ReglaPropia" in ::BattleBrothersEs ? ::BattleBrothersEs.ReglaPropia : null;
     foreach (clave, lista in ::Rosetta.maps.es.rules) {
-        local libres = [], golosas = [];
+        local libres = propia == null ? [] : [propia], golosas = [];
         foreach (i, r in lista) {
+            if (r == propia) continue;
             local abierta = false, n = 0;
             if ("parts" in r)
                 foreach (p in r.parts) {
@@ -141,6 +151,11 @@ mod.queue(">mod_rosetta", function () {
 // Los textos que el pack monta ya en castellano (los consejos del campamento
 // de Legends) se apuntan en ::BattleBrothersEs.Hechos y salen tal cual: sin
 // par, las reglas golosas los recorrían trozo a trozo hasta agotar la pila.
+//
+// Ojo: ::Rosetta._ y el «_» de sus hooks quedan enlazados a la función original
+// antes de que cargue este fichero, así que la primera llamada por ese camino
+// NO pasa por aquí (las de dentro, sí). Lo que haya que hacer con todo texto va
+// en la regla de piezas.nut, que ven los dos caminos.
 if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 ::BattleBrothersEs.Hechos <- {};
 (function (_def) {
@@ -187,3 +202,112 @@ mod.queue(">mod_legends", ">mod_rosetta", ">mod_Jimmys_Tooltips_legends", functi
     ::include("mod_battle_brothers_es/titulos_es");
     ::include("mod_battle_brothers_es/legends");
 });
+
+mod.queue(">mod_stronghold", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_stronghold")) return;
+    // Los textos de la pantalla de la base escritos en su JS. Va tarde para
+    // retocar la pantalla, que Stronghold crea al cargar el suyo.
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/stronghold_es.js");
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_stronghold_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+// El enganche va en la cola tardía, tras la de Rosetta, porque envuelve por
+// fuera lo que ella envuelve ahí (los ajustes de MSU y los tooltips).
+mod.queue(">mod_stronghold", ">mod_rosetta", ">mod_msu", function () {
+    if (!::Hooks.hasMod("mod_stronghold") || !("Stronghold" in getroottable())) return;
+    ::include("mod_battle_brothers_es/stronghold");
+}, ::Hooks.QueueBucket.Late);
+
+// Fantasy Brothers se registra con el mod_hooks antiguo, que Modern Hooks
+// emula, y se encola tras Legends: esta cola va después de él (y de Legends,
+// si está). fantasybro.nut envuelve ::buildTextFromTemplate encadenado. La guía
+// de habilidades es un mod aparte con su ventana: su enganche va detrás de ella.
+mod.queue(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_fantasybro")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_fantasybro_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/fantasybro");
+    if (!::Hooks.hasMod("mod_fantasy_skill_guide")) return;
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/fantasybro_guia_es.js");
+    ::Hooks.registerCSS("ui/mods/mod_battle_brothers_es/fantasybro_guia_es.css");
+    ::include("mod_battle_brothers_es/fantasybro_guia");
+});
+
+// Sellswords Updated es un submod de Legends: su corpus y su enganche van tras
+// él y tras Legends, que ya ha cargado el corpus de Legends y su enganche. Sus
+// ajustes de lista los traduce la capa JS de MSU (msu_es.js).
+mod.queue(">mod_sellswords", ">mod_legends", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_sellswords") || !::Hooks.hasMod("mod_legends")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_sellswords_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/sellswords");
+});
+
+// Reforged y las dependencias suyas que traen texto propio. Cada dependencia es
+// un mod que pueden usar otros, así que lleva su corpus y se carga si está.
+mod.queue(">mod_modular_vanilla", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_modular_vanilla")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_modular_vanilla_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+mod.queue(">mod_stack_based_skills", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_stack_based_skills")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_stack_based_skills_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+// Antes de Reforged: Reforged ya pasa textos por parseString mientras carga.
+mod.queue(">mod_nested_tooltips", ">mod_rosetta", "<mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_nested_tooltips")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_nested_tooltips_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/nested_tooltips");
+});
+
+mod.queue(">mod_dynamic_perks", ">mod_rosetta", function () {
+    if (!::Hooks.hasMod("mod_dynamic_perks")) return;
+    // Textos escritos en el JS de Dynamic Perks y de Reforged.
+    ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/reforged_es.js");
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_dynamic_perks_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/dynamic_perks");
+});
+
+// Después del envoltorio de ::UPD.getDescription de Rosetta y antes de Reforged,
+// que compone sus descripciones de ventajas al cargar.
+mod.queue(">mod_upd", ">mod_rosetta", "<mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_upd")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_upd_es");
+    ::BattleBrothersEs.ordenaReglas();
+    ::include("mod_battle_brothers_es/upd");
+});
+
+// El corpus de Reforged va antes de Reforged, no después como el de Legends:
+// Rosetta traduce cada trozo de una descripción de ventaja cuando Reforged la
+// compone, y eso pasa mientras Reforged carga.
+mod.queue("<mod_reforged", ">mod_rosetta", ">mod_upd", ">mod_nested_tooltips", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    ::include("mod_battle_brothers_es/claves");
+    ::include("mod_battle_brothers_es/mod_reforged_es");
+    ::BattleBrothersEs.ordenaReglas();
+});
+
+mod.queue(">mod_reforged", function () {
+    if (!::Hooks.hasMod("mod_reforged")) return;
+    ::include("mod_battle_brothers_es/reforged");
+});
+
+// Reforged crea su conexión con el JS en esta cola.
+mod.queue(">mod_reforged", function () {
+    if (::Hooks.hasMod("mod_reforged") && "UI" in ::Reforged && "JSConnection" in ::Reforged.UI)
+        ::BattleBrothersEs.Reforged.traduceComparacion(::Reforged.UI.JSConnection);
+}, ::Hooks.QueueBucket.AfterHooks);

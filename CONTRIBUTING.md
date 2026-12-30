@@ -4,11 +4,11 @@
 
 ¿Te ha salido algo en inglés y sabes cómo decirlo en castellano? Abre una incidencia [«Traduce una frase»](https://github.com/backmind/battle-brothers-es/issues/new?template=traduce-una-frase.yml), pega el texto en inglés y tu traducción, y ya está. Solo necesitas una cuenta de GitHub, que es gratis. Alguien la pasa a la traducción y sale en la próxima versión del pack.
 
-No hace falta esperar a que el pack se ponga al día con cada versión de Legends o del juego. Con una versión nueva el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado, así que cada frase que traduces deja de salir en inglés para todo el mundo. La excepción son los cambios de fondo en el código de un mod, que a veces piden una versión nueva del pack; si después de actualizar algo falla, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new?template=fallo.yml).
+No hace falta esperar a que el pack se ponga al día con cada versión del juego o de los mods. Con una versión nueva el pack sigue funcionando y solo sale en inglés lo nuevo o lo que ha cambiado, así que cada frase que traduces deja de salir en inglés para todo el mundo. La excepción son los cambios de fondo en el código de un mod, que a veces piden una versión nueva del pack; si después de actualizar algo falla, [cuéntalo](https://github.com/backmind/battle-brothers-es/issues/new?template=fallo.yml).
 
 ## Traducir un lote
 
-Cuando sale una versión nueva de un mod traducido, sus frases nuevas se reparten en lotes de unas 60 en la carpeta [`traducir/`](traducir/). Un lote se traduce entero desde la web de GitHub, sin instalar nada:
+Cuando sale una versión nueva de un mod traducido, sus frases nuevas se reparten en lotes de unas 60 en la carpeta `traducir/`, que solo existe mientras haya alguno pendiente. Un lote se traduce entero desde la web de GitHub, sin instalar nada:
 
 1. **Elige un lote libre.** Cada tanda de lotes tiene una incidencia con la etiqueta `lote` que dice cuáles quedan; comenta en ella cuál te quedas, para que nadie traduzca lo mismo que tú.
 2. **Ábrelo en GitHub y pulsa el lápiz** («Edit this file»). GitHub te prepara una copia en tu cuenta; no tienes que hacer nada más para eso.
@@ -40,13 +40,12 @@ La lista va de más a menos útil, y lo primero no requiere saber nada del proye
 Y en esto el esfuerzo **no** rinde:
 
 - Los rótulos que el motor dibuja sobre el mapa, que por diseño no se pueden interceptar.
-- Los nombres de objeto legendario, bloqueados en el propio Rosetta ([Suor/battle-brothers-rosetta#6](https://github.com/Suor/battle-brothers-rosetta/issues/6)).
 - Traducir JavaScript de forma nativa. Es el [js-plan de Rosetta](https://github.com/Suor/battle-brothers-rosetta/blob/master/docs/js-plan.md), tiene nueve preguntas de diseño sin decidir y la decisión es de quien mantiene Rosetta. No hay que confundirlo con la capa JS que el pack ya distribuye, que es otro mecanismo y ya está hecha.
 - "Corregir" las excepciones de estilo deliberadas, listadas en [Estilo](#estilo). Si una traducción parece libre de más, mira antes si es intencionada.
 
 ## Alcance
 
-Este repositorio contiene el pack de traducción. Lo que entra: el texto del juego base y sus expansiones y el de los mods que se vayan traduciendo, cada uno en su corpus; la capa de interfaz en JavaScript, que se empaqueta aparte; y las herramientas que construyen y comprueban todo ello.
+Este repositorio contiene el pack de traducción. Lo que entra: el texto del juego base y sus expansiones y el de los mods traducidos, cada uno en su corpus; la capa de interfaz en JavaScript, que viaja en el mismo zip; y las herramientas que construyen y comprueban todo ello.
 
 Lo que no entra: el framework Rosetta, que es de hackflow, y lo que el motor dibuja sin pasar por script. De Rosetta solo hay aquí una copia mínima en `vendor/rosetta/` para que funcionen las herramientas. Esa copia no se edita, y los cambios al framework van como pull request a [Suor/battle-brothers-rosetta](https://github.com/Suor/battle-brothers-rosetta).
 
@@ -58,11 +57,10 @@ Antes de empezar:
 
 1. **El permiso de los autores del mod.** Su texto es suyo, y sin su permiso para distribuirlo traducido no entra. Anótalo en la incidencia.
 2. **Una incidencia o una discusión** que diga qué mod y qué versión, para no duplicar trabajo.
-3. **El corpus se saca con el extractor de Rosetta** sobre las fuentes del mod: `PYTHONUTF8=1 uv run python vendor/rosetta/rosetta.py <carpeta del mod> -les > es_pack/corpus/<id_del_mod>_es.nut`. Lo que el mod reutiliza del juego base ya está traducido en `base_es.nut`, y el glosario y el estilo son los mismos.
 
-Legends, el primer mod en marcha, tiene su propia herramienta: `es_pack/tools/lotes.py`. La fuente está fijada en `es_pack/legends/fuente.toml`, y `lotes.py extraer` saca el corpus con el contexto de código de cada par y quita lo que ya traduce `base_es.nut`. Las cadenas verbatim de Squirrel (`@"..."`) las convierte antes, porque el extractor no las lee. El trabajo se reparte en lotes (`lotes.py partir`) que se devuelven al corpus con `lotes.py fusionar`; la fusión rechaza el lote entero si algún par rompería el juego. Las instrucciones para traducir un lote están en [es_pack/legends/BRIEF.md](es_pack/legends/BRIEF.md). Los lotes para voluntarios salen con `lotes.py partir --publicar`, que los deja en `traducir/<mod>/` con las frases parecidas ya traducidas debajo de cada par; la CI los valida con `lotes.py comprobar`, y `lotes.py fusionar --publicados` lleva al corpus lo que se haya aportado.
+Los cinco mods del pack se tradujeron con la misma herramienta, `es_pack/tools/lotes.py --mod <mod>`. Cada uno tiene su carpeta, `es_pack/<mod>/`, con su fuente fijada en `fuente.toml` (el repositorio y la versión, o los zips con su sha256). `lotes.py extraer` saca el corpus con el contexto de código de cada par y quita lo que ya traduce `base_es.nut`; las cadenas verbatim de Squirrel (`@"..."`) las convierte antes, porque el extractor de Rosetta no las lee. Para subir de versión un mod ya traducido, `lotes.py extraer --diferencia` conserva lo hecho y deja pendiente solo lo nuevo y lo que ha cambiado. El trabajo se reparte en lotes (`lotes.py partir`) que se devuelven al corpus con `lotes.py fusionar`; la fusión rechaza el lote entero si algún par rompería el juego. Las instrucciones para traducir un lote están en el `BRIEF.md` de cada mod, como [el de Legends](es_pack/legends/BRIEF.md). Los lotes para voluntarios salen con `lotes.py partir --publicar`, que los deja en `traducir/<mod>/` con las frases parecidas ya traducidas debajo de cada par; la CI los valida con `lotes.py comprobar`, y `lotes.py fusionar --publicados` lleva al corpus lo que se haya aportado.
 
-Para que un mod nuevo entre en el zip, se añade a `MODS` en `build_dist.py` y a la cola del preload (`mod_battle_brothers_es.nut`), con su `::Hooks.hasMod`; un test comprueba que los dos coinciden. Si el mod necesita algo más que sus pares, como Legends con sus tokens de género y sus títulos en femenino, el enganche va en `es_pack/src/mod_battle_brothers_es/`. La fila de la tabla «Qué se traduce» se añade a `OBJETIVOS` en `update_readme_metrics.py` cuando la traducción se publique.
+Para que un mod nuevo entre en el zip, se añade a `MODS` en `build_dist.py` y a la cola del preload (`mod_battle_brothers_es.nut`), con su `::Hooks.hasMod`; un test comprueba que los dos coinciden. Si el mod necesita algo más que sus pares, como Legends con sus tokens de género y sus títulos en femenino, el enganche va en `es_pack/src/mod_battle_brothers_es/`. La fila de la tabla «Qué se traduce» sale sola de su `fuente.toml`, con las claves `nombre`, `pagina` y, si el mod publica releases en GitHub, `releases`. Antes de darlo por terminado, `barrido_frases.py <id_del_mod>` busca las frases que el jugador leería en inglés, enteras o a medias.
 
 ## El formato
 

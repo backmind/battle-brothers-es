@@ -1,0 +1,313 @@
+en	es	categoria	file	nota
+-Mimic	-Imitador	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	sufijo pegado al nombre de un hermano; Legends: Mimic = Imitador
+Abyssal Lord	Señor abisal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Abyssal Pit	Foso abisal	entidad	scripts\entity\world\locations\xxinfidungeon_location.nut	
+Abyssal Tentacle	Tentáculo abisal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Ahool	Ahool	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Amazon	Amazona	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Barbarian High Elder	Sumo anciano bárbaro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Basilisk	Basilisco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Battle Master	Maestro de batalla	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Black Dragon	Dragón negro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Black Dragon Nest	Nido del dragón negro	entidad	scripts\entity\world\locations\xxblackdragontown_location.nut	
+Black Orc	Orco negro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Black Rock Statue	Estatua de roca negra	entidad	scripts\entity\world\locations\xxblackstatuetown_location.nut	
+Black Swordsman	Espadachín negro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Blade Mistress	Maestra de la espada	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Blood Sucker	Chupasangre	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Bounty Ground	Campo de recompensas	entidad	scripts\entity\world\locations\xxztown_location.nut	
+Brain Leech	Sanguijuela cerebral	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Broodmother	Madre de la nidada	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Carrion Worm	Gusano carroñero	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Cavalry	Caballería	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+City of Thieves	Ciudad de los ladrones	entidad	scripts\entity\world\locations\xxthieftown_location.nut	
+Cryomancer	Criomante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Cultist Champion	Campeón cultista	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Cultist Hideout	Escondite cultista	entidad	scripts\entity\world\locations\xxculttown_location.nut	
+Cultist Priestess	Sacerdotisa cultista	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Cultist Zealot	Zelote cultista	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Zealot = Zelote
+Dark Star	Estrella oscura	entidad	scripts\entity\world\locations\xxdarkstartown_location.nut	
+Demon Attack	Ataque demoníaco	entidad	scripts\entity\tactical\enemies\xxmob_demon.nut	
+Demon Grunt	Demonio raso	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Demon Lord	Señor demonio	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Demon Spider	Araña demoníaca	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Dragon Nest	Nido de dragón	entidad	scripts\entity\world\locations\xxdragontown_location.nut	
+Dullahan	Dullahan	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Dwarf	Enano	entidad	scripts\events\events\scenario\xxcustom_hero_intro_event.nut	base: the Dwarf = el Enano
+Dynasty Guard	Guardia de la dinastía	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Eastern Marauder	Merodeador oriental	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Marauder = Merodeador
+Elder Alp	Alp anciano	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Alp = Alp
+Elf	Elfo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Elf Female	Elfa	entidad	scripts\events\events\scenario\xxcustom_hero_intro_event.nut	
+Elf Lord	Señor elfo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Elf Sentinel	Centinela elfo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Elite Goblin	Goblin de élite	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Enhanced Rotation	Rotación mejorada	entidad	scripts\entity\tactical\enemies\xxmob_battlemaster.nut	contiene: Rotation; base: Rotation = Rotación
+Faceless	Sin rostro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Fantasy Town	Ciudad Fantasía	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:nombre del pueblo nuevo
+Feral Hive	Colmena salvaje	entidad	scripts\entity\world\locations\xxghoultown_location.nut	
+Fiend	Engendro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Finger of Davkul	Dedo de Davkul	entidad	scripts\entity\tactical\enemies\xxmob_finger.nut	
+Fire Jinn	Djinn de fuego	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Jinn
+Frost Wolf	Lobo de escarcha	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Fungal Giant	Gigante fúngico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Fungal Zombie	Zombi fúngico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Zombie = Zombi
+Giant Slime	Limo gigante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
+Giant Toad	Sapo gigante	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Goblin Knight	Caballero goblin	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Goblin Overlord	Señor supremo goblin	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Golem	Gólem	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Flesh Golem = Gólem de carne
+Grand Knight	Gran caballero	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Great Battlefield	Gran campo de batalla	entidad	scripts\entity\world\locations\xxknighttown_location.nut	
+Hall of Proof	Sala de la prueba	entidad	scripts\entity\world\locations\xxswordtown_location.nut	
+Heavy Cavalry	Caballería pesada	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Hell Ranger	Guardabosques infernal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Ranger = Guardabosques
+Higher Vampire	Vampiro superior	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Hwarang	Hwarang	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Irregular	Irregular	entidad	scripts\entity\tactical\enemies\xxmob_amazon.nut	habilidad de la amazona
+Jade Armored Amazon	Amazona de armadura de jade	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Jormungandr	Jörmungandr	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Killer Bear	Oso asesino	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+King Slime	Rey limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
+Lich Lord	Señor liche	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Lich = liche
+Lightning Jinn	Djinn del rayo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Jinn
+Lizardman	Hombre lagarto	entidad	scripts\events\events\scenario\xxcustom_hero_intro_event.nut	
+Lore	Saber	entidad	scripts\entity\tactical\enemies\xxmob_beast.nut	habilidad de la bestia
+Mastermind	Mente maestra	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Minotauros	Minotauro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Monk Fighter	Monje luchador	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Named	De renombre	entidad	scripts\entity\tactical\enemies\xxmob_bandit.nut	
+Northern Knight	Caballero del norte	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Obsidian Guard	Guardia de obsidiana	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Ogre	Ogro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Ogre Den	Guarida del ogro	entidad	scripts\entity\world\locations\xxogretown_location.nut	
+Orc Destroyer	Destructor orco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Destroyer = Destructor
+Orc Overlord	Señor supremo orco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Orc Wild Hunter	Cazador salvaje orco	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Overwhelming Strike	Golpe abrumador	entidad	scripts\entity\tactical\enemies\xxmob_ogre.nut	
+Portal Gate	Portal	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Pretender	Pretendiente	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Prophet	Profeta	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	base: Prophet of Davkul = Profeta de Davkul
+Raksasa	Raksasa	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Razor Boar	Jabalí navaja	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Red Dragon	Dragón rojo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Rend	Desgarrar	entidad	scripts\entity\tactical\enemies\xxmob_bat.nut	
+Rogue	Pícaro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: the Rogue = el Pícaro
+Ruined Town	Pueblo en ruinas	entidad	scripts\entity\world\locations\xxruinedtown_location.nut	
+Shadow Nightmare	Pesadilla sombría	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Shadow Walk	Paso sombrío	entidad	scripts\entity\tactical\enemies\xxmob_rogue.nut	
+Skull Wraith	Espectro calavera	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	Legends: Wraith = Espectro
+Slime	Limo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Slime
+Smash	Aplastar	entidad	scripts\entity\tactical\enemies\xxsum_fiend.nut	
+Spiderkin Hatchling	Cría arácnida	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Spiderkin Warrior	Guerrero arácnido	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Tactician	Táctico	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	como en Reforged: con los dos mods cargados la tabla es una sola
+Tiger	Tigre	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Tree of Life	Árbol de la vida	entidad	scripts\entity\world\locations\xxtreetown_location.nut	
+Tyrant Beetle	Escarabajo tirano	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Unknown Knight	Caballero desconocido	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Vampire Guard	Guardia vampiro	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Venomorph	Venomorfo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Wendigo	Wendigo	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Werebeast	Hombre bestia	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Werebeast
+Wizard King	Rey hechicero	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	firmado:Legends dice Wizard = Mago
+Wizard Tower	Torre del mago	entidad	scripts\entity\world\locations\xxmagetown_location.nut	Legends: Wizard = Mago
+Wokou Ronin	Ronin wokou	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Wokou Samurai	Samurái wokou	entidad	scripts\!mods_preload\!config\mod_xx_string.nut	
+Wolves Den	Guarida de lobos	entidad	scripts\entity\world\locations\xxwolftown_location.nut	contiene: Wolves
+Advanced Riposte	Contraataque avanzado	habilidad	scripts\skills\effects\ai_riposte_effect.nut	contiene: Riposte; base: Riposte = Contraataque
+Arcane Bash	Golpe arcano	habilidad	scripts\skills\actives\xxitem_magicstaffaa_skill.nut	
+Arcane Bolt	Proyectil arcano	habilidad	scripts\skills\actives\ai_magicspear.nut	
+Arcane Bolts	Proyectiles arcanos	habilidad	scripts\skills\actives\xxitem_arcanespearaa_skill.nut	
+Barbarian Savage Magic	Magia salvaje bárbara	habilidad	scripts\skills\actives\ai_punch_barbarian_elder.nut	
+Basilisk Attack	Ataque de basilisco	habilidad	scripts\skills\actives\ai_punch_basilisk.nut	
+Battle Domination Aura	Aura de dominio de la batalla	habilidad	scripts\skills\effects\sbq8_domi_effect.nut	
+Battle Scar	Cicatriz de batalla	habilidad	scripts\skills\effects\sbq25_battlescar_effect.nut	
+Black Dragon Attack	Ataque del dragón negro	habilidad	scripts\skills\actives\ai_blackdragon_skill.nut	
+Blade Cutting	Corte de hoja	habilidad	scripts\skills\actives\xxitem_ringbladeaa_skill.nut	
+Bleeding Poison	Veneno sangrante	habilidad	scripts\skills\actives\ai_poisonbleed_passive.nut	
+Blessing	Bendición	habilidad	scripts\skills\effects\sb_blessing_effect_a.nut	
+Blood Lust	Sed de sangre	habilidad	scripts\skills\effects\sb_bloodlust_effect.nut	
+Bloodsuck	Succión de sangre	habilidad	scripts\skills\actives\ai_punch_bloodsucker.nut	
+Boar Passive	Pasiva de jabalí	habilidad	scripts\skills\actives\ai_boar_passive.nut	
+Breath	Aliento	habilidad	scripts\skills\actives\ai_punch_basilisk.nut	
+Chilled (Frost Blast)	Enfriado (Ráfaga de escarcha)	habilidad	scripts\skills\effects\sb_frostblast_effect.nut	base: Chilled = Enfriado
+Concentration	Concentración	habilidad	scripts\skills\effects\sb_concent_effect.nut	
+Confused	Confundido	habilidad	scripts\skills\effects\ai_confuse_effect.nut	
+Cross Slice	Tajo cruzado	habilidad	scripts\skills\actives\ai_punch_beetle.nut	
+Crushing Sweep	Barrido aplastante	habilidad	scripts\skills\actives\ai_punch_ogre.nut	
+Cull the Swarm	Diezmar el enjambre	habilidad	scripts\skills\actives\xxitem_dragonswbb_skill.nut	
+Death Ritual	Ritual de muerte	habilidad	scripts\skills\actives\xxitem_deadbookaa_skill.nut	
+Death Wind	Viento de muerte	habilidad	scripts\skills\actives\ai_deathwind_skill.nut	
+Demonized	Demonizado	habilidad	scripts\skills\effects\sb_demon_effect.nut	
+Discard Mantlet	Soltar el mantelete	habilidad	scripts\skills\actives\xxitem_mantlet_skill.nut	
+Dragon Breath	Aliento de dragón	habilidad	scripts\skills\actives\ai_dragonbreath_skill.nut	
+Dragon Slash	Tajo de dragón	habilidad	scripts\skills\actives\xxitem_dragonswaa_skill.nut	
+Dragon Strike	Golpe de dragón	habilidad	scripts\skills\actives\ai_blackdragon_skill.nut	
+Dragon Tail Slam	Golpe de cola de dragón	habilidad	scripts\skills\actives\ai_dragontail_skill.nut	contiene: Tail Slam; base: Tail Slam = Golpe de cola
+Dual Attack	Ataque doble	habilidad	scripts\skills\actives\xxitem_leftsaa_skill.nut	
+Elemental Attack	Ataque elemental	habilidad	scripts\skills\actives\ai_jinn_skill.nut	
+Energy Blast	Explosión de energía	habilidad	scripts\skills\actives\xxitem_mstaffaa_skill.nut	
+Entangled (Caster)	Enredado (lanzador)	habilidad	scripts\skills\effects\sb_snake_caster_effect.nut	base: Entangled = Enredado
+Entrapped	Atrapado	habilidad	scripts\skills\effects\sbq8_domi_effect.nut	
+Forceful Rush	Embestida violenta	habilidad	scripts\skills\actives\ai_horsecharge.nut	
+Frost Blast	Ráfaga de escarcha	habilidad	scripts\skills\actives\ai_punch_subzero.nut	
+Golem Attack	Ataque de gólem	habilidad	scripts\skills\actives\ai_punch_golem.nut	
+Great Awakening	Gran despertar	habilidad	scripts\skills\effects\sb_great_effect.nut	
+Heal	Curar	habilidad	scripts\skills\actives\ai_punch_healer.nut	
+Horned Charge	Carga con cuernos	habilidad	scripts\skills\actives\ai_charge_mino.nut	
+Improved Unarmed Strike	Golpe sin armas mejorado	habilidad	scripts\skills\actives\xxitem_cestusaa_skill.nut	Legends: Unarmed = Sin armas
+In Extreme Weather	Con tiempo extremo	habilidad	scripts\skills\effects\sb_rain_effect.nut	
+Infinite and Endless Debuff	Penalización infinita e interminable	habilidad	scripts\skills\effects\ai_ddebuff_effect.nut	
+Inside the Mantlet	Tras el mantelete	habilidad	scripts\skills\effects\ai_mantlet_effect.nut	
+Instant Move	Movimiento instantáneo	habilidad	scripts\skills\actives\ai_earthmove.nut	
+Lance Charge	Carga con lanzón	habilidad	scripts\skills\actives\xxitem_heavylancebb_skill.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
+Lance Thrust	Estocada de lanzón	habilidad	scripts\skills\actives\xxitem_heavylanceaa_skill.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
+Limited Life	Vida limitada	habilidad	scripts\skills\effects\ai_selfkill_effect.nut	
+Meteor Whip	Látigo meteoro	habilidad	scripts\skills\actives\xxitem_meteoraa_skill.nut	
+Mortal Wound	Herida mortal	habilidad	scripts\skills\effects\ai_mortalwound_effect.nut	
+Nightshade Quiver (Arrows)	Carcaj de belladona (flechas)	habilidad	scripts\skills\actives\xxitem_xxuquiveraa_skill.nut	
+Nightshade Quiver (Bolts)	Carcaj de belladona (virotes)	habilidad	scripts\skills\actives\xxitem_xxuquiveraa_skill.nut	Legends: Bolts = Virotes
+Nightshade Quiver (Powder)	Carcaj de belladona (pólvora)	habilidad	scripts\skills\actives\xxitem_xxuquiveraa_skill.nut	
+Pain	Dolor	habilidad	scripts\skills\effects\ai_pain_effect.nut	
+Parasitized	Parasitado	habilidad	scripts\skills\effects\ai_minderking_effect.nut	
+Poison Breath	Aliento venenoso	habilidad	scripts\skills\actives\ai_blackdragonbreath_skill.nut	
+Rebuilding	Reconstrucción	habilidad	scripts\skills\effects\sbq23_rebuild_effect.nut	
+Runaway Steed	Montura desbocada	habilidad	scripts\skills\actives\ai_damaged_move.nut	
+Shield Guard	Guardia de escudo	habilidad	scripts\skills\effects\sb_sguard_effect.nut	
+Shoot	Disparar	habilidad	scripts\skills\actives\xxitem_rifleaa_skill.nut	
+Soaked	Empapado	habilidad	scripts\skills\effects\ai_soaked_effect.nut	
+Special Attack	Ataque especial	habilidad	scripts\skills\actives\ai_mob_scythe_skill.nut	
+Spell	Hechizo	habilidad	scripts\skills\actives\ai_punch_sandlich.nut	
+Spider Attack	Ataque de araña	habilidad	scripts\skills\actives\ai_psv_spiderdemon.nut	
+Stab and Slash	Estocada y tajo	habilidad	scripts\skills\actives\xxitem_kataraa_skill.nut	
+Supreme Blast	Explosión suprema	habilidad	scripts\skills\actives\ai_lightning_skill.nut	
+Throw Blade	Arrojar hoja	habilidad	scripts\skills\actives\xxitem_ringbladebb_skill.nut	base: Throw Spear = Arrojar lanza
+Throw Shuriken	Arrojar shuriken	habilidad	scripts\skills\actives\xxitem_shurikenaa_skill.nut	
+Throw Torch	Arrojar antorcha	habilidad	scripts\skills\actives\xxitem_torch_skill.nut	
+Toad Attack	Ataque de sapo	habilidad	scripts\skills\actives\ai_punch_toad.nut	
+True Nightmare	Verdadera pesadilla	habilidad	scripts\skills\actives\ai_punch_alp.nut	
+Turning Movement	Movimiento de giro	habilidad	scripts\skills\actives\xxitem_horseaa_skill.nut	
+Unable To Act	Incapaz de actuar	habilidad	scripts\skills\effects\ai_stun_effect.nut	
+Unleash the Rage	Desatar la furia	habilidad	scripts\skills\effects\sb_unlrage_effect.nut	
+Use Phoenix Potion	Usar poción de fénix	habilidad	scripts\skills\actives\xxitem_potion_nice.nut	
+Weak Bloodsuck	Succión de sangre débil	habilidad	scripts\skills\actives\ai_punch_bloodsucker.nut	
+Wicked Frenzy (Caster)	Frenesí perverso (lanzador)	habilidad	scripts\skills\effects\sb_frenzy_caster_effect.nut	
+Wicked Frenzy (Target)	Frenesí perverso (objetivo)	habilidad	scripts\skills\effects\sb_frenzy_target_effect.nut	
+Appearance Change Potion	Poción de cambio de aspecto	objeto	scripts\items\misc\xxchangepotion.nut	
+Arcane Staff	Bastón arcano	objeto	scripts\items\weapons\xxarcanespear.nut	
+Arcane Staff (Named)	Bastón arcano (de renombre)	objeto	scripts\items\weapons\named\uq_xxarcanespear.nut	Legends: Named = de renombre
+Armored War Horse	Caballo de guerra acorazado	objeto	scripts\items\shields\xxheavyhorse_shield.nut	
+Bamboo Spear	Lanza de bambú	objeto	scripts\items\weapons\xxbamboospear.nut	
+Bamboo Spear (Named)	Lanza de bambú (de renombre)	objeto	scripts\items\weapons\named\uq_xxbamboospear.nut	
+Blood Ring	Anillo de sangre	objeto	scripts\items\accessory\xxbloodring.nut	
+Book of the Dead	Libro de los muertos	objeto	scripts\items\weapons\xxdeadbook.nut	
+Cestus	Cesto	objeto	scripts\items\weapons\xxcestus.nut	RAE: cesto, armadura de la mano de los púgiles
+Cestus (Named)	Cesto (de renombre)	objeto	scripts\items\weapons\named\uq_xxcestus.nut	
+Conqueror's Sash	Faja del conquistador	objeto	scripts\items\accessory\xxgoldtrophy.nut	Legends: Sash = Faja
+Cross Spear	Lanza cruzada	objeto	scripts\items\weapons\named\xxcrosslance.nut	
+Death's Scythe	Guadaña de la muerte	objeto	scripts\items\weapons\named\xxscythe.nut	
+Divine Beast Lumina	Bestia divina Lumina	objeto	scripts\items\shields\xxbigbird_shield.nut	
+Dragon Slayer	Matadragones	objeto	scripts\items\weapons\xxdragonsw.nut	
+Dragon Slayer (Named)	Matadragones (de renombre)	objeto	scripts\items\weapons\named\uq_xxdragonsw.nut	
+Dress	Vestido	objeto	scripts\items\armor\xxdress.nut	
+Dual-Wield Weapon	Arma doble	objeto	scripts\items\weapons\xxlefts.nut	
+Dullahan Shield	Escudo de dullahan	objeto	scripts\items\shields\named\xxmob_shield_elemental.nut	
+Eastern Helm	Yelmo oriental	objeto	scripts\items\helmets\xxhat_hunshelm.nut	base: Helm = Yelmo
+Eatern Nomad Hat	Sombrero de nómada oriental	objeto	scripts\items\helmets\xxhat_hunshat.nut	contiene: Nomad; errata del original (Eatern)
+Enhancement Scroll	Pergamino de mejora	objeto	scripts\items\misc\xxuscroll.nut	
+Epic Skill Book	Libro de habilidades épico	objeto	scripts\items\misc\xxsbook_se.nut	
+Fire Lance (Named)	Lanza de fuego (de renombre)	objeto	scripts\items\weapons\named\uq_firelance.nut	contiene: Fire Lance
+Gambling Item (Armor)	Objeto de azar (armadura)	objeto	scripts\items\misc\xxsc_armor.nut	
+Gambling Item (Disabled)	Objeto de azar (desactivado)	objeto	scripts\items\misc\xxsc_armor.nut	
+Gambling Item (Helmet)	Objeto de azar (casco)	objeto	scripts\items\misc\xxsc_helmet.nut	contiene: Helmet
+Goedendag (Named)	Goedendag (de renombre)	objeto	scripts\items\weapons\named\uq_goedendag.nut	
+Golem Shield	Escudo de gólem	objeto	scripts\items\shields\named\xxmob_shield_golem.nut	
+Guardian Necklace	Collar del guardián	objeto	scripts\items\accessory\xxsilvertrophy.nut	
+Heavy Lance	Lanzón pesado	objeto	scripts\items\weapons\xxheavylance.nut	contiene: Lance; firmado:Lance; base: Lance = Lanzón
+Heavy Lance (Named)	Lanzón pesado (de renombre)	objeto	scripts\items\weapons\named\uq_xxheavylance.nut	contiene: Lance; firmado:Lance
+Hextech Rifle	Rifle hextech	objeto	scripts\items\weapons\xxrifle.nut	
+Hextech Rifle (Named)	Rifle hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxrifle.nut	
+Hextech Staff	Bastón hextech	objeto	scripts\items\weapons\xxmstaff.nut	
+Hextech Staff (Named)	Bastón hextech (de renombre)	objeto	scripts\items\weapons\named\uq_xxmstaff.nut	
+Hwarang Helmet	Yelmo hwarang	objeto	scripts\items\helmets\xxhat_hwaranghat.nut	contiene: Helmet
+Impaled Throwing Spear (Named)	Lanza arrojadiza empaladora (de renombre)	objeto	scripts\items\weapons\named\uq_throwing_spear.nut	contiene: Throwing Spear
+Kasa	Kasa	objeto	scripts\items\helmets\xxhat_kasa.nut	
+Kasaya	Kasaya	objeto	scripts\items\armor\xxmonkrobe.nut	
+Katar (Named)	Katar (de renombre)	objeto	scripts\items\weapons\named\uq_xxkatar.nut	
+Katar (Reforged Mod)	Katar (mod Reforged)	objeto	scripts\items\weapons\xxkatar.nut	
+Knight Helm	Yelmo de caballero	objeto	scripts\items\helmets\xxknighthelm.nut	
+Kusarigama	Kusarigama	objeto	scripts\items\weapons\xxkusarigama.nut	
+Kusarigama (Named)	Kusarigama (de renombre)	objeto	scripts\items\weapons\named\uq_xxkusarigama.nut	
+Leather Cestus	Cesto de cuero	objeto	scripts\items\weapons\xxcestus.nut	
+Leather Cestus (Named)	Cesto de cuero (de renombre)	objeto	scripts\items\weapons\named\uq_xxcestus.nut	
+Left Handed Sword (Disabled)	Espada de mano izquierda (desactivada)	objeto	scripts\items\weapons\xxlefts.nut	
+Lesser Potion of Oblivion	Poción del Olvido menor	objeto	scripts\items\misc\xxpotion_of_oblivion.nut	contiene: Potion of Oblivion; base: Potion of Oblivion = Poción del Olvido
+Limit Break Potion	Poción de rebasar límites	objeto	scripts\items\misc\xxlimitpotion.nut	
+Lute (Named)	Laúd (de renombre)	objeto	scripts\items\weapons\named\uq_lute.nut	
+Magic Staff	Bastón mágico	objeto	scripts\items\weapons\xxmagicstaff.nut	
+Magic Staff (Named)	Bastón mágico (de renombre)	objeto	scripts\items\weapons\named\uq_xxmagicstaff.nut	
+Mantlet	Mantelete	objeto	scripts\items\shields\xxmantlet_shield.nut	
+Meteor Hammer	Martillo meteoro	objeto	scripts\items\weapons\xxmeteor.nut	contiene: Hammer
+Meteor Hammer (Named)	Martillo meteoro (de renombre)	objeto	scripts\items\weapons\named\uq_xxmeteor.nut	contiene: Hammer
+Mysterious Potion	Poción misteriosa	objeto	scripts\items\misc\xxmysteriouspotion.nut	
+Naked Potion	Poción de desnudez	objeto	scripts\items\misc\xxnakedpotion.nut	
+Nightshade Quiver	Carcaj de belladona	objeto	scripts\items\ammo\legendary\xxuquiver.nut	
+Nodachi	Nodachi	objeto	scripts\items\weapons\xxnodachi.nut	
+Nodachi (Named)	Nodachi (de renombre)	objeto	scripts\items\weapons\named\uq_xxnodachi.nut	
+Nomad Sling (Named)	Honda nómada (de renombre)	objeto	scripts\items\weapons\named\uq_nomad_sling.nut	contiene: Nomad Sling
+Notched Blade (Named)	Hoja mellada (de renombre)	objeto	scripts\items\weapons\named\uq_goblin_notched_blade.nut	contiene: Notched Blade
+Obsidian Dagger (Named)	Daga de obsidiana (de renombre)	objeto	scripts\items\weapons\named\uq_obsidian_dagger.nut	contiene: Obsidian Dagger
+Ogre Slayer	Matador de ogros	objeto	scripts\items\weapons\named\xxorc_axe_two_handed.nut	
+Overlord's Human Crusher	Aplastahumanos del señor supremo	objeto	scripts\items\weapons\named\xxorc_flail_two_handed.nut	
+Phoenix Potion	Poción de fénix	objeto	scripts\items\accessory\xx_potion_nice.nut	
+Potion of Reputation	Poción de reputación	objeto	scripts\items\misc\xxreputation.nut	
+Potion of Transcendence	Poción de trascendencia	objeto	scripts\items\misc\xx11_lvlpotion.nut	
+Recall Stone	Piedra de retorno	objeto	scripts\items\misc\xxrecallstone.nut	
+Reforged Stone	Piedra de reforja	objeto	scripts\items\misc\xxreforged.nut	
+Ring Blade	Hoja anular	objeto	scripts\items\weapons\xxringblade.nut	
+Ring Blade (Named)	Hoja anular (de renombre)	objeto	scripts\items\weapons\named\uq_xxringblade.nut	
+Ring Blade (Reforged Mod)	Hoja anular (mod Reforged)	objeto	scripts\items\weapons\xxringblade.nut	
+Ring of Protection	Anillo de protección	objeto	scripts\items\accessory\xxdefring.nut	
+Ring of Protection (Disabled)	Anillo de protección (desactivado)	objeto	scripts\items\accessory\xxdefring.nut	
+Rune Glaive	Guja rúnica	objeto	scripts\items\weapons\xxruneblade.nut	Legends: Glaive = Guja
+Rune Glaive (Named)	Guja rúnica (de renombre)	objeto	scripts\items\weapons\named\uq_xxruneblade.nut	
+Samurai Armor	Armadura de samurái	objeto	scripts\items\armor\xxsamuraiarmor.nut	
+Samurai Helm	Yelmo de samurái	objeto	scripts\items\helmets\xxhat_samurai.nut	
+Shuriken	Shuriken	objeto	scripts\items\weapons\xxshuriken.nut	
+Shuriken (Named)	Shuriken (de renombre)	objeto	scripts\items\weapons\named\uq_xxshuriken.nut	
+Skill Book	Libro de habilidades	objeto	scripts\items\misc\xxsbook.nut	Legends: skill book = libro de habilidades
+Skill Scroll	Pergamino de habilidad	objeto	scripts\items\misc\xxsbook_z.nut	
+Spiked Impaler (Named)	Empalador puntiagudo (de renombre)	objeto	scripts\items\weapons\named\uq_goblin_crossbow.nut	contiene: Spiked Impaler
+Staff Sling (Named)	Fustíbalo (de renombre)	objeto	scripts\items\weapons\named\uq_staff_sling.nut	contiene: Staff Sling
+Torch	Antorcha	objeto	scripts\items\weapons\xxtorch.nut	
+Transmog Kit (Armor)	Kit de transfiguración (armadura)	objeto	scripts\items\misc\xxtransmog_armor.nut	firmado:Transmog
+Transmog Kit (Disabled)	Kit de transfiguración (desactivado)	objeto	scripts\items\misc\xxtransmog_armor.nut	firmado:Transmog
+Transmog Kit (Helmet)	Kit de transfiguración (casco)	objeto	scripts\items\misc\xxtransmog_helmet.nut	contiene: Helmet; firmado:Transmog
+Trasmog Armor	Armadura de transfiguración	objeto	scripts\items\armor\xxtransmog_armor_out.nut	firmado:Transmog; errata del original (Trasmog)
+Trasmog Helmet	Casco de transfiguración	objeto	scripts\items\helmets\xxtransmog_helmet_out.nut	contiene: Helmet; firmado:Transmog; errata del original (Trasmog)
+War Horse	Caballo de guerra	objeto	scripts\items\shields\xxhorse_shield.nut	
+Warboar	Jabalí de guerra	objeto	scripts\items\shields\xxwarboar_shield.nut	
+Warrior Cape	Capa de guerrero	objeto	scripts\items\armor_upgrades\xxcape_upgrade.nut	
+Warrior Cape (Disabled)	Capa de guerrero (desactivada)	objeto	scripts\items\armor_upgrades\xxcape_upgrade.nut	
+Wokou Light Armor	Armadura ligera wokou	objeto	scripts\items\armor\xxwokoulightarmor.nut	contiene: Light Armor
+X Cultist Skull Hammer	X Martillo de calavera cultista	objeto	scripts\items\weapons\named\xx_mob_skullhammer.nut	contiene: Hammer; arma solo de enemigos; la X es del original
+X Eastern Nomad Bow	X Arco nómada oriental	objeto	scripts\items\weapons\named\xx_mob_hunsbow.nut	contiene: Nomad
+X Eastern Pike	X Pica oriental	objeto	scripts\items\weapons\named\xx_mob_hunspike.nut	
+X Fake Weapon	X Arma falsa	objeto	scripts\items\weapons\named\xx_mob_fakeweapon15.nut	
+X Goblin Lance	X Lanzón goblin	objeto	scripts\items\weapons\named\xx_mob_goblinpike.nut	contiene: Goblin; Lance; firmado:Lance
+X Katana	X Katana	objeto	scripts\items\weapons\named\xx_mob_katana.nut	
+X Mage Staff	X Bastón de mago	objeto	scripts\items\weapons\named\xx_mob_magicstaff.nut	
+X Orc Longbow	X Arco largo orco	objeto	scripts\items\weapons\named\xx_mob_orcbow.nut	
+X Ring Blade A	X Hoja anular A	objeto	scripts\items\weapons\named\xx_mob_ringblade_a.nut	
+X Ring Blade B	X Hoja anular B	objeto	scripts\items\weapons\named\xx_mob_ringblade_b.nut	
+X Rogue Katar	X Katar de pícaro	objeto	scripts\items\weapons\named\xx_mob_katar.nut	
+X Scythe	X Guadaña	objeto	scripts\items\weapons\named\xx_mob_scythe.nut	
+Fantasy Scenario	Origen de fantasía	origen	scripts\scenarios\world\xxcustom_hero_scenario.nut	Legends: Scenario = Origen
+Adventurer	Aventurero	trasfondo	scripts\skills\backgrounds\xxhero_background.nut	
+Crimson Knight	Caballero carmesí	trasfondo	scripts\skills\backgrounds\xxherocrimson_background.nut	
+Demon Slayer	Cazademonios	trasfondo	scripts\skills\backgrounds\xxherodslayer_background.nut	
+Female Villager	Aldeana	trasfondo	scripts\skills\backgrounds\xxi_female_background.nut	
+High Elf	Alto elfo	trasfondo	scripts\skills\backgrounds\xxherohighelf_background.nut	
+Royalty	Realeza	trasfondo	scripts\skills\backgrounds\xxheroroyal_background.nut	
+Sky Warden	Guardián del cielo	trasfondo	scripts\skills\backgrounds\xxheroroc_background.nut	

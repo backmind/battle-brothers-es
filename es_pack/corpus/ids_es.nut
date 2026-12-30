@@ -100,5 +100,23 @@ local pairs = [
     // ("un Rapido", "un Fuerte") va en base_es.nut, como la de Viejo.
     {id = "scripts/skills/traits/quick_trait.Name", es = "Rápido"}
     {id = "scripts/skills/traits/strong_trait.Name", es = "Fuerte"}
+    // Habilidades de Legends y de Sellswords que repiten el nombre de una del
+    // juego base que ya va por id ("Drag", "Sleep", "Charge") desde un script
+    // propio. Las sacó la batería de textos el 29/12.
+    {id = "scripts/skills/actives/legend_alp_serpent_hook_skill.Name", es = "Arrastrar"}
+    {id = "scripts/skills/actives/legend_super_sleep_skill.Name", es = "Adormecer"}
+    {id = "scripts/skills/actives/ssu_charge.Name", es = "Cargar"}
+    // "Barbarian" es también el prefijo de objeto famoso ("de bárbaros"): el
+    // trasfondo salía "Trasfondo: de bárbaros". Lo sacó la batería el 29/12.
+    {id = "scripts/skills/backgrounds/barbarian_background.Name", es = "Bárbaro"}
+    // "The Guardian" es un título de personaje en Legends y en Sellswords ("la
+    // Guardiana") y "Stalwart" un prefijo de objeto famoso ("leal"). El árbol de
+    // ventajas también mira estos pares (nombreVentaja, en piezas.nut).
+    {id = "scripts/skills/perks/perk_ssu_guardian.Name", es = "El guardián"}
+    {id = "scripts/skills/perks/perk_stalwart.Name", es = "Imperturbable"}
+    // Los rasgos de raza que Reforged enseña en la ficha del enemigo. "Orc" da
+    // "orco" para las frases y "Spider" es id de tropa en el propio mod.
+    {id = "scripts/skills/racial/rf_orc_racial.Name", es = "Orco"}
+    {id = "scripts/skills/racial/spider_racial.Name", es = "Araña"}
 ]
 ::Rosetta.add(rosetta, pairs);

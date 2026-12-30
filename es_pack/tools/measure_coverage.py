@@ -126,6 +126,7 @@ PACK = BUILD / "mod_battle_brothers_es" / "base_es.nut"
 EXTRACCION = BUILD / "cov_extraccion.nut"
 DATOS_PROBE = BUILD / "cov_literales.nut"
 PROBE_NUT = TOOLS / "sq_probe_coverage.nut"
+PRELOAD = build_dist.SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut"
 HUECOS_TSV = BUILD / "cov_huecos.tsv"
 CANDIDATOS_TSV = BUILD / "cov_candidatos.tsv"
 RESUMEN_TXT = BUILD / "cov_resumen.txt"
@@ -222,7 +223,8 @@ def parse_literales(texto, scripts_dir):
 
 def objetivo(mod_id=None):
     """Los corpus que se miden y los packs construidos que carga la sonda, uno
-    por corpus. Sin mod, solo el juego base; con mod, el base y el del mod."""
+    por corpus. Sin mod, solo el juego base; con mod, el base, el del mod y, en
+    los packs, los de los mods que necesita."""
     ids = ("vanilla", mod_id)
     if mod_id is not None and mod_id not in build_dist.MODS:
         raise SystemExit("mod desconocido: %s (los de build_dist.MODS: %s)"
@@ -232,10 +234,11 @@ def objetivo(mod_id=None):
     if mod_id is not None:
         # como el preload: claves.nut va antes del corpus del mod
         packs.insert(1, PACK.parent / "claves.nut")
+        packs += [PACK.parent / (x + "_es.nut") for x in build_dist.CON.get(mod_id, [])]
     return corpus, packs
 
 
-def copia_de_la_fuente(mod_id):
+def copia_de_la_fuente(mod_id, destino=None):
     """La fuente fijada del mod tal como la ve la extracción de su corpus
     (lotes.py extraer): solo sus rutas y con las cadenas @"..." convertidas,
     que el extractor de Rosetta no lee y por las que descarta ficheros enteros."""
@@ -245,10 +248,14 @@ def copia_de_la_fuente(mod_id):
     import lotes
 
     toml = build_dist.MODS[mod_id]
-    destino = BUILD / ("cov_fuente_" + mod_id)
+    destino = destino or BUILD / ("cov_fuente_" + mod_id)
     shutil.rmtree(destino, ignore_errors=True)
-    rutas = tomllib.loads(toml.read_text(encoding="utf-8"))["rutas"]
-    lotes.copia_extraible(toml.parent / "fuente", destino, rutas)
+    raiz, rutas = toml.parent / "fuente", tomllib.loads(toml.read_text(encoding="utf-8"))["rutas"]
+    # Fantasy Brothers son varios zips, cada uno en su carpeta (lotes.abrir_zips).
+    raices = [raiz] if any((raiz / r).exists() for r in rutas) else [x for x in raiz.iterdir() if x.is_dir()]
+    for x in raices:
+        lotes.copia_extraible(x, destino / x.name if len(raices) > 1 else destino,
+                              [r for r in rutas if (x / r).exists()])
     return destino
 
 
@@ -292,16 +299,30 @@ def escribe_datos_probe(literales, drop_pattern_en, wip_pattern_en):
         f.write("]\n")
 
 
+def bloques_del_preload():
+    """El orden de reglas y la memoria de translate() del preload: con ellos la
+    sonda elige la misma regla que el juego y no se atasca con las golosas."""
+    t = PRELOAD.read_text(encoding="utf-8")
+    orden = re.search(r"::BattleBrothersEs\.ordenaReglas <- function \(\) \{.*?\n\};\n", t, re.S)
+    memo = re.search(r"\n// Memoria de translate\(\).*?\n\}\)\(::Rosetta\);\n", t, re.S)
+    piezas = (build_dist.SRC / "mod_battle_brothers_es" / "piezas.nut").read_text(encoding="utf-8")
+    return orden.group(0) + piezas + "::BattleBrothersEs.ordenaReglas();\n" + memo.group(0)
+
+
 def corre_sonda(sq_bin, stdlib_dir, packs=(PACK,)):
     env = dict(os.environ)
     env["ROSETTA_DIR"] = str(REPO)
     env["STDLIB_DIR"] = str(stdlib_dir)
     env["COV_PACK"] = ";".join(str(p) for p in packs)
     env["COV_DATOS"] = str(DATOS_PROBE)
+    # Sin la memoria del preload, una plantilla larga de Reforged no acababa nunca.
+    orden = DATOS_PROBE.with_name("cov_orden.nut")
+    orden.write_text(bloques_del_preload(), encoding="utf-8", newline="\n")
+    env["COV_ORDEN"] = str(orden)
     r = subprocess.run([str(sq_bin), str(PROBE_NUT)],
                        capture_output=True, text=True, encoding="utf-8",
                        errors="replace", env=env)
-    if r.returncode != 0 or "AN ERROR HAS OCCURED" in r.stdout.upper():
+    if r.returncode != 0 or "AN ERROR HAS OCCUR" in r.stdout.upper():
         raise SystemExit("la sonda de Squirrel fallo:\nSTDOUT:\n%s\nSTDERR:\n%s"
                          % (r.stdout[-4000:], r.stderr[-4000:]))
     return r.stdout
@@ -312,7 +333,7 @@ def corre_sonda(sq_bin, stdlib_dir, packs=(PACK,)):
 # descuentan por cadena exacta, nunca por regla, para que un texto nuevo de
 # un parche siga saliendo como hueco y baje la cifra.
 REVISADOS = {
-    # progreso de ambicion escrito como codigo: lo cubren los patrones "<text:str> (<n:int>/N)" via el hook de la barra superior (caso 18)
+    # progreso de ambicion escrito como codigo: lo cubre la regla de las sumas (piezas.nut) via el hook de la barra superior (caso 18)
     '<this.m.UIText> (<d>/25)',
     '<this.m.UIText> (<this.Math.min(12, this.World.Statistics.getFlags().get(ItemsCrafted))>/12)',
     '<this.m.UIText> (<this.Math.min(2, this.getBrosWithMastery())>/2)',

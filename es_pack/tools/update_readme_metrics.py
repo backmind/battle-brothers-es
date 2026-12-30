@@ -2,14 +2,13 @@
 
 Mantiene dos bloques de README.md, cada uno entre sus marcadores:
 
-- INSIGNIAS: la primera fila de badges. Las que dependen del repo (build del
-  juego verificada, cobertura) salen de las constantes de build_dist.py, las
-  mismas que lee la ficha de MSU; las dinámicas (última versión del juego y
-  de cada mod, versión del pack, descargas) las resuelve shields.io al
-  mostrarse. Cada mod traducido tiene su propia fila.
-- OBJETIVOS: la tabla "Qué se traduce", una fila por juego o mod traducido,
-  sacada de la lista OBJETIVOS de este fichero. De la misma lista salen los
-  badges de cobertura de la fila de INSIGNIAS.
+- INSIGNIAS: la fila de badges del pack y del juego base. Las que dependen del
+  repo (build del juego verificada, cobertura) salen de las constantes de
+  build_dist.py; las dinámicas (última versión del juego, versión del pack,
+  descargas) las resuelve shields.io al mostrarse.
+- OBJETIVOS: la tabla "Qué se traduce", una fila por juego o mod traducido, con
+  la última versión publicada de cada uno. Los mods salen de su fuente.toml:
+  el que lleva `nombre` tiene fila.
 - METRICAS: el cuadro de cifras del corpus, contado con el mismo clasificador
   que usa el build.
 
@@ -26,6 +25,7 @@ para impedir que un cambio de corpus llegue sin su cuadro al día.
 """
 import re
 import sys
+import tomllib
 from pathlib import Path
 from urllib.parse import quote
 
@@ -45,40 +45,44 @@ REPO_GH = "backmind/battle-brothers-es"
 
 GOG_BUILDS = ("https://content-system.gog.com/products/1590012242/os/windows/"
               "builds?generation=2")
-LEGENDS_GH = "Battle-Brothers-Legends/Legends-public"
 
-# Lo que traduce el pack, uno por juego o mod. Cuando entre la traducción de un
-# mod, se añade aquí con sus constantes en build_dist.py, igual que el juego
-# base: la tabla del README, sus badges y la ficha de MSU salen de lo mismo.
-# "ultima" es el badge dinámico de la última versión publicada de ese juego o
-# mod: (texto alternativo, imagen, enlace).
-OBJETIVOS = [
-    {
+
+def objetivos():
+    """Lo que traduce el pack: el juego base y los mods con `nombre` en su
+    fuente.toml, del que tiene más frases al que menos. Las de los mods que
+    solo existen para otro (las dependencias de Reforged) se suman a las suyas."""
+    ret = [{
         "nombre": "Battle Brothers y sus expansiones",
-        "badge": "juego base + DLC",
-        "estado": "Disponible",
-        "verificada": "Battle Brothers " + build_dist.GAME_VERSION,
-        "cobertura": build_dist.COBERTURA_JUEGO,
+        "verificada": build_dist.GAME_VERSION,
+        "frases": pares(build_dist.CORPUS),
         "ultima": ("Última versión del juego en GOG",
                    "https://img.shields.io/badge/dynamic/json?url=%s&query=%s&label=%s&color=1565c0"
                    % (quote(GOG_BUILDS, safe=""), quote("$.items[0].version_name", safe=""),
                       quote("última del juego", safe="")),
                    "https://www.gog.com/game/battle_brothers"),
-    },
-    {
-        "nombre": "Legends",
-        "badge": "Legends",
-        "estado": "Disponible",
-        "verificada": "Legends " + build_dist.LEGENDS_VERSION,
-        "cobertura": build_dist.COBERTURA_LEGENDS,
-        # Legends-public publica releases; sus etiquetas incluyen otras que no
-        # son versiones ("push", "pre_1.5.1_stable").
-        "ultima": ("Última versión de Legends",
-                   "https://img.shields.io/github/v/release/%s?label=%s&color=1565c0"
-                   % (LEGENDS_GH, quote("última de Legends", safe="")),
-                   "https://github.com/%s/releases/latest" % LEGENDS_GH),
-    },
-]
+    }]
+    fuentes = {m: tomllib.loads(t.read_text(encoding="utf-8")) for m, t in build_dist.MODS.items()}
+    mods = []
+    for m, f in fuentes.items():
+        if "nombre" not in f:
+            continue
+        suyos = [m] + [x for x in build_dist.CON.get(m, []) if "nombre" not in fuentes[x]]
+        # Los que solo están en Nexus no dan insignia de versión: va un enlace fijo.
+        rel = f.get("releases")
+        mods.append({
+            "nombre": "[%s](%s)" % (f["nombre"], f["pagina"]),
+            "verificada": f["etiqueta"],
+            "frases": sum(pares(build_dist.CORPUS.parent / (x + "_es.nut")) for x in suyos),
+            "ultima": (("Última versión de " + f["nombre"],
+                        "https://img.shields.io/github/v/release/%s?label=&color=1565c0" % rel,
+                        "https://github.com/%s/releases/latest" % rel) if rel else
+                       (f["nombre"] + " en Nexus", "https://img.shields.io/badge/Nexus-1565c0", f["pagina"])),
+        })
+    return ret + sorted(mods, key=lambda o: -o["frases"])
+
+
+def pares(corpus):
+    return sum(1 for b in build_dist.load_blocks(corpus) if build_dist.classify(b) == "dist")
 
 
 def n(v):
@@ -127,46 +131,39 @@ def estatica(etiqueta, valor, color):
     return "https://img.shields.io/badge/%s-%s-%s" % (esc(etiqueta), esc(valor), color)
 
 
-def grupo(o):
-    """Los tres badges de un juego o mod: build verificada, última publicada y
-    cobertura, en ese orden y con su nombre en cada uno."""
-    return [
-        ("Verificada en " + o["verificada"],
-         estatica("verificada en", o["verificada"], "2e7d32"), "#qué-se-traduce"),
-        o["ultima"],
-        ("%s: %s" % (o["nombre"], o["cobertura"]),
-         estatica(o["badge"], o["cobertura"], "2e7d32"), "#qué-se-traduce"),
-    ]
-
-
 def insignias():
-    """La primera fila de badges: lo que el jugador quiere saber de un vistazo.
-    Una fila por juego o mod: la del juego base lleva además la versión y las
-    descargas del pack, y cada mod va en la suya para no confundirse con él."""
-    return [[
+    """Lo que el jugador quiere saber de un vistazo, del pack y del juego base."""
+    return [
         ("Versión del pack",
          "https://img.shields.io/github/v/release/%s?label=%s&color=8b0000"
          % (REPO_GH, quote("versión", safe="")),
          "https://github.com/%s/releases/latest" % REPO_GH),
-    ] + grupo(OBJETIVOS[0]) + [
+        ("Verificada en Battle Brothers " + build_dist.GAME_VERSION,
+         estatica("verificada en", "Battle Brothers " + build_dist.GAME_VERSION, "2e7d32"), "#qué-se-traduce"),
+        objetivos()[0]["ultima"],
+        ("Frases traducidas: " + build_dist.COBERTURA,
+         estatica("frases traducidas", build_dist.COBERTURA, "2e7d32"), "#qué-se-traduce"),
         ("Descargas",
          "https://img.shields.io/github/downloads/%s/total?label=descargas&color=555" % REPO_GH,
          "https://github.com/%s/releases" % REPO_GH),
-    ]] + [grupo(o) for o in OBJETIVOS[1:]]
+    ]
 
 
 def bloque_objetivos():
-    filas = "\n".join("| %s | %s | %s | %s |" % (o["nombre"], o["estado"], o["verificada"], o["cobertura"])
-                       for o in OBJETIVOS)
+    # La del juego lleva su rótulo en la fila de badges; en la tabla sobra.
+    rotulo = quote("última del juego", safe="")
+    filas = "\n".join("| %s | %s | [![%s](%s)](%s) | %s | %s |"
+                      % (o["nombre"], o["verificada"], o["ultima"][0], o["ultima"][1].replace(rotulo, ""),
+                         o["ultima"][2], n(o["frases"]), build_dist.COBERTURA)
+                      for o in objetivos())
     return ("%s (autogenerado por es_pack/tools/update_readme_metrics.py; "
             "no editar a mano) -->\n"
-            "| Qué | Estado | Verificada en | Frases cubiertas |\n|---|---|---|---|\n%s\n%s"
+            "| Qué | Verificada en | Última publicada | Frases | Traducidas |\n|---|---|---|---|---|\n%s\n%s"
             % (INICIO_OBJ, filas, FIN_OBJ))
 
 
 def bloque_insignias():
-    # Una línea en blanco entre filas: GitHub las pinta como párrafos aparte.
-    lineas = "\n\n".join("\n".join("[![%s](%s)](%s)" % i for i in fila) for fila in insignias())
+    lineas = "\n".join("[![%s](%s)](%s)" % i for i in insignias())
     return ("%s (autogenerado por es_pack/tools/update_readme_metrics.py; "
             "no editar a mano) -->\n%s\n%s" % (INICIO_INS, lineas, FIN_INS))
 

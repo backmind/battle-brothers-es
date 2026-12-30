@@ -36,7 +36,7 @@ local SONDA_CASO3 = false;
 local def = {
     ID = "mod_battle_brothers_es_hooks"
     Name = "Battle Brothers en Español (hooks)"
-    Version = "5.2.0"
+    Version = "6.0.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
 mod.require("mod_rosetta >= 0.5.0");
@@ -208,29 +208,32 @@ mod.queue(">mod_rosetta", function () {
     // plantilla cruda, que es exactamente lo que hacía nuestra copia
     // retirada. port_oriental_building hereda el método sin redefinirlo:
     // hook.
-    mod.hook("scripts/entity/world/settlements/buildings/port_building", function (q) {
-        q.getUITravelRoster = @(__original) function () {
-            local ret = __original();
-            if (ret == null) return ret;
-            if ("Title" in ret) ret.Title = _(ret.Title);
-            if ("SubTitle" in ret) ret.SubTitle = _(ret.SubTitle);
-            if ("Roster" in ret) {
-                foreach (r in ret.Roster) {
-                    if ("ListName" in r) r.ListName = _(r.ListName);
-                    // BackgroundText = descripción del destino + "<br><br>" +
-                    // la descripción del barco, que ya llega en español por
-                    // el wrapper de buildTextFromTemplate del runtime; falta
-                    // la primera mitad, que aquí se usa cruda sin pasar por
-                    // el tooltip del mapa.
-                    if ("BackgroundText" in r) {
-                        local sep = r.BackgroundText.find("<br><br>");
-                        if (sep != null) {
-                            r.BackgroundText = _(r.BackgroundText.slice(0, sep)) + r.BackgroundText.slice(sep);
-                        }
-                    }
+    // El portal de Fantasy Brothers copia el método sin heredar de este edificio:
+    // fantasybro.nut le pone la misma función (::BattleBrothersEs.destinos).
+    local destinos = function (ret) {
+        if (ret == null) return ret;
+        if ("Title" in ret) ret.Title = _(ret.Title);
+        if ("SubTitle" in ret) ret.SubTitle = _(ret.SubTitle);
+        if ("Roster" in ret) {
+            foreach (r in ret.Roster) {
+                if ("ListName" in r) r.ListName = _(r.ListName);
+                // BackgroundText = descripción del destino + "<br><br>" +
+                // la descripción del barco, que ya llega en español por
+                // el wrapper de buildTextFromTemplate del runtime; falta
+                // la primera mitad, que aquí se usa cruda sin pasar por
+                // el tooltip del mapa.
+                if ("BackgroundText" in r) {
+                    local sep = r.BackgroundText.find("<br><br>");
+                    r.BackgroundText = sep == null ? _(r.BackgroundText)
+                        : _(r.BackgroundText.slice(0, sep)) + r.BackgroundText.slice(sep);
                 }
             }
-            return ret;
+        }
+        return ret;
+    };
+    mod.hook("scripts/entity/world/settlements/buildings/port_building", function (q) {
+        q.getUITravelRoster = @(__original) function () {
+            return destinos(__original());
         }
     })
 
@@ -302,12 +305,12 @@ mod.queue(">mod_rosetta", function () {
     // ambition_manager empuja getUIText() a TopbarAmbitionModule.setText
     // (ambition_manager.nut:311,319,507) y de ahí va directo a JS: ni los
     // literales de ambición con par ni sus variantes con progreso "(n/8)"
-    // pasaban por Rosetta. Se traduce en la frontera; las variantes con
-    // número casan con los patrones del corpus (con :t sobre la pieza, que
-    // llega cruda en inglés). Sin subclases: hook.
+    // pasaban por Rosetta. Se traduce en la frontera; el paréntesis final
+    // («(0/4)», «(Almost Over)») lo separa la regla de las sumas (piezas.nut).
+    // Sin subclases: hook.
     mod.hook("scripts/ui/screens/world/modules/topbar/world_screen_topbar_ambition_module", function (q) {
         q.setText = @(__original) function (_text) {
-            return __original(_(_text));
+            return __original(::Rosetta._(_text));
         }
     })
 
@@ -325,6 +328,11 @@ mod.queue(">mod_rosetta", function () {
             return strip(__original());
         }
     })
+
+    // Las piezas famosas, como nombre propio (piezas.nut). Las clases de las que
+    // heredan todas; las que añade Legends van en legends.nut.
+    foreach (clase in ["weapons/named/named_weapon", "shields/named/named_shield", "armor/named/named_armor", "helmets/named/named_helmet"])
+        mod.hookTree("scripts/items/" + clase, ::BattleBrothersEs.enganchaPieza);
 
     // Lote 3, escrito el 29/08/2026 con lo que dio la sesión de QA del 28/08.
     // Las pantallas interiores de los edificios del pueblo componen su
@@ -773,6 +781,7 @@ mod.queue(">mod_rosetta", function () {
     }
     if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     ::BattleBrothersEs.traduceTitulo <- traduceTitulo;
+    ::BattleBrothersEs.destinos <- destinos;
     mod.hook("scripts/entity/tactical/tactical_entity_manager", function (q) {
         q.setupEntity = @(__original) function (_e, _t) {
             __original(_e, _t);
@@ -1356,12 +1365,14 @@ mod.queue(">mod_rosetta", function () {
         Firearm = "Arma de fuego", Flail = "Mayal", Hammer = "Martillo", Mace = "Maza",
         ["Musical Instrument"] = "Instrumento musical", Polearm = "Arma de asta", Sling = "Honda",
         Spear = "Lanza", Staff = "Bastón", Sword = "Espada", ["Throwing Weapon"] = "Arma arrojadiza",
-        Whip = "Látigo"
+        Throwing = "Arma arrojadiza",  // así lo escribe Fantasy Brothers
+        Whip = "Látigo",
+        ["Mystic Staff"] = "Bastón místico"  // lo añade Legends (config/weapon_types.nut)
     };
     local MANOS = {["One-Handed"] = "Una mano", ["Two-Handed"] = "Dos manos"};
     local function traduceCategorias(_c) {
         local i = _c.find(", ");
-        if (i == null) return null;
+        if (i == null) return _c in MANOS ? MANOS[_c] : null;  // las armas de los gólems no dicen el tipo
         local manos = _c.slice(i + 2);
         if (!(manos in MANOS)) return null;
         local tipos = [], vistos = {};

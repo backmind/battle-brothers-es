@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Gracias por avisar. Antes de seguir, mira si ya está en [KNOWN_ISSUES.md](https://github.com/backmind/battle-brothers-es/blob/main/es_pack/corpus/KNOWN_ISSUES.md): los nombres de los objetos legendarios siguen en inglés hasta que Rosetta pueda traducirlos, y los nombres de los mods se dejan en inglés a propósito.
+        Gracias por avisar. Antes de seguir, mira si ya está en [KNOWN_ISSUES.md](https://github.com/backmind/battle-brothers-es/blob/main/es_pack/corpus/KNOWN_ISSUES.md): los nombres de los mods, por ejemplo, se dejan en inglés a propósito, y algunos textos de una partida empezada se quedan en el idioma en que se crearon.
   - type: textarea
     id: texto
     attributes:
@@ -34,4 +34,4 @@ body:
     id: version
     attributes:
       label: Versión del juego y del pack
-      placeholder: "juego 1.5.2.3, pack 5.2.0"
+      placeholder: "juego 1.5.2.3, pack 6.0.0"

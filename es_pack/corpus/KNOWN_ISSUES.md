@@ -2,13 +2,9 @@
 
 Lo que hoy puede verse raro en partida, por qué pasa y qué hacer. Lo ya resuelto está en el historial de git y en el [CHANGELOG](../../CHANGELOG.md).
 
-## Objetos legendarios con el nombre en inglés
-
-El juego compone el nombre de un objeto legendario en marcha, juntando dos listas, y Rosetta todavía no sabe traducir esa combinación. Está pedido en [Suor/battle-brothers-rosetta#6](https://github.com/Suor/battle-brothers-rosetta/issues/6).
-
 ## Nombres de mods y frases nuevas
 
-Los nombres de los mods en la pantalla de ajustes (Modding Standards & Utilities, Modern Hooks) se dejan en inglés a propósito: son su nombre propio. Las frases que traiga un parche del juego o una versión nueva de Legends salen en inglés hasta que se traduzcan.
+Los nombres de los mods en la pantalla de ajustes (Modding Standards & Utilities, Modern Hooks) se dejan en inglés a propósito: son su nombre propio. Las frases que traiga un parche del juego o una versión nueva de un mod salen en inglés hasta que se traduzcan.
 
 ## Rótulos de región en inglés en partidas empezadas antes de la 5.1.0
 

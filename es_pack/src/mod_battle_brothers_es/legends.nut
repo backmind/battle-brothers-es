@@ -98,14 +98,21 @@ local PERK = "#00594a";
 // hooks/ui/screens/tooltip/tooltip_events.nut); esa segunda pasada la hace
 // también el envoltorio de Rosetta a ::buildTextFromTemplate, que
 // ::Legends.tooltip llama, así que saltarla aquí no la evita.
-// Un nombre suelto en color («[color=%perk%]Dodge[/color]», la lista de ventajas
-// de los libros) no tiene par con sus etiquetas: se traduce lo de dentro.
-local coloreado = function (_t) {
-    if (!::std.Str.startswith(_t, "[color=") || !::std.Str.endswith(_t, "[/color]")) return _t;
-    local i = _t.find("]") + 1, n = _t.len() - 8;
-    if (i >= n || _t.slice(i, n).find("[") != null) return _t;
-    return _t.slice(0, i) + ::Rosetta.translate(_t.slice(i, n)) + "[/color]";
+// Con el ajuste ShowPotentialOnItems (activo por defecto), Legends pega el rango
+// posible detrás de las líneas de toda pieza con nombre: «\n[20% to 40]%» o
+// « [100 to 140]» (helper/inventory/items_named.nut). La línea entera no tiene
+// par, así que el rango se aparta, se traduce la línea sola y se vuelve a pegar.
+local RANGO_ARMADURA = regexp(@" \[\d+ to \d+\]$");
+local separaRango = function (_t) {
+    local i = _t.find("\n[color=%positive%][");
+    if (i == null) i = _t.find(" [color=%positiveLighter%][");
+    if (i == null) {
+        local r = RANGO_ARMADURA.search(_t);
+        if (r != null) i = r.begin;
+    }
+    return i;
 }
+local profesion = null;  // la descripción de una profesión, más abajo
 ::Legends.tooltip = function (_text, ...) {
     local args = [this, _text];
     args.extend(vargv);
@@ -115,8 +122,15 @@ local coloreado = function (_t) {
     if (typeof _text != "string") return tooltip.acall(args);
     local i = _text.find(GRUPO);
     if (i == null) {
-        args[1] = ::Rosetta.translate(_text);
-        if (args[1] == _text) args[1] = coloreado(_text);
+        local n = separaRango(_text), linea = n == null ? _text : _text.slice(0, n);
+        args[1] = ::Rosetta.translate(linea);
+        if (n != null) args[1] += ::std.Str.replace(_text.slice(n), " to ", " a ");
+        return tooltip.acall(args);
+    }
+    // Una profesión que llega entera en inglés: su ficha en la hoja del personaje
+    // sale por onQueryStatusEffectTooltipData, sin pasar por la consulta de abajo.
+    if (_text.find(" profession tree", i) != null) {
+        args[1] = profesion(_text);
         return tooltip.acall(args);
     }
     local cabeza = _text.slice(0, i), n = i;
@@ -156,7 +170,7 @@ local enumera = function (_nombres, _union) {
     }
     return texto;
 }
-local profesion = function (_t) {
+profesion = function (_t) {
     if (typeof _t != "string") return _t;
     local i = _t.find(GRUPO), cabeza = strip(i == null ? _t : _t.slice(0, i));
     // Hay descripciones sin la línea del árbol, y otras que ya son castellano.
@@ -193,6 +207,21 @@ local terreno = @(_n) _n == "Desert" ? "Desierto" : ::Rosetta._(_n);
 // token); van con el nombre que les dan las reglas de la línea de grupo.
 local GRUPOS = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio",
                 Swordsman = "Espadachín", Trained = "Entrenado"};
+// La última línea de cada ventaja: «From the Sparring, Trained, Fast, Juggler or
+// Agile perk groups». El corpus tenía una regla por número de grupos y otra por
+// cada sitio que podía ocupar un nombre de GRUPOS, hasta cuatro: con cinco se
+// quedaba en inglés, o «Sword» salía «Espada recta» (batería del 28/12). La llama
+// la regla propia de piezas.nut. La descripción de delante ya viene en castellano.
+::BattleBrothersEs.grupos <- function (_t) {
+    local i = _t.find(GRUPO);
+    if (i == null || !::std.Str.endswith(_t, "[/color]")) return null;
+    local cola = _t.slice(i + GRUPO.len()), j = cola.find(" perk group");
+    if (j == null) return null;
+    local nombres = ::std.Str.split(", ", ::std.Str.replace(cola.slice(0, j), " or ", ", "))
+        .map(@(g) g in GRUPOS ? GRUPOS[g] : ::Rosetta._(g));
+    return _t.slice(0, i) + "[color=#0b0084]" + (nombres.len() == 1 ? "Del grupo de ventajas " : "De los grupos de ventajas ")
+        + enumera(nombres, "o") + "[/color]";
+};
 // Las cabeceras de categoría llegan como "\n[u]Weapon[/u]", sin par.
 local CATEGORIAS = {Weapon = "Armas", Defense = "Defensa", Traits = "Rasgos", Enemy = "Enemigos",
                     Class = "Clase", Profession = "Profesión", Magic = "Magia", Other = "Otros", Special = "Especial"};
@@ -213,15 +242,6 @@ mod.hook("scripts/skills/backgrounds/character_background", function (q) {
                 if (c in CATEGORIAS) fila.text = "\n[u]" + CATEGORIAS[c] + "[/u]";
             }
         }
-    }
-    // «Background Type: Female, Crusader» se compone con los nombres de
-    // ::Const.BackgroundTypeName; el corpus tiene cada nombre, no la suma.
-    q.getBackgroundTypes = @(__original) function () {
-        local ret = "";
-        foreach (type, name in ::Const.BackgroundTypeName)
-            if (this.isBackgroundType(::Const.BackgroundType[type])) ret += ::Rosetta._(name) + ", ";
-        if (ret.len() == 0) return "";
-        return "[color=%negative%]Tipo de trasfondo: " + ret.slice(0, -2) + "[/color]";
     }
     // Las líneas de terreno son "<Terreno> [color=...]+25%[/color]", con el
     // nombre inglés de una tabla local de la función.
@@ -289,7 +309,7 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     local copia = function (_p, _campos) {
         local c = clone _p;
         foreach (k in _campos)
-            if (k in c && typeof c[k] == "string") c[k] = k == "Tooltip" ? profesion(c[k]) : ::Rosetta._(c[k]);
+            if (k in c && typeof c[k] == "string") c[k] = k == "Tooltip" ? profesion(c[k]) : ::BattleBrothersEs.nombreVentaja(c, c[k]);
         return c;
     }
     local arbol = function (r) {
@@ -351,6 +371,12 @@ local traducirTooltip = function (orig) {
         return ::Rosetta.translateTooltip(orig.acall(vargv));
     }
 }
+// Las piezas famosas que añade Legends, como nombre propio (piezas.nut).
+foreach (clase in ["accessory/gloves/legend_named_glove", "accessory/legend_named_accessory", "legend_armor/legend_cloth_named",
+                   "legend_armor/legend_named_armor", "legend_armor/legend_named_armor_upgrade",
+                   "legend_helmets/legend_named_helmet", "legend_helmets/legend_named_helmet_upgrade"])
+    mod.hookTree("scripts/items/" + clase, ::BattleBrothersEs.enganchaPieza);
+
 // El pergamino manda a la ficha, tal cual, la frase de lo que ha hecho. Los
 // avisos de que no se puede usar pasan por ::Legends.tooltip y ya se traducen.
 mod.hook("scripts/items/misc/legend_scroll_item", function (q) {
@@ -904,10 +930,6 @@ if (jimmy != null && "modTacticalTooltip" in jimmy) {
     jimmy.modTacticalTooltip = function (_tooltip, _targetedWithSkill, _entity) {
         local ret = original(_tooltip, _targetedWithSkill, _entity);
         foreach (fila in ret) {
-            // Los efectos de cada herida van en children, donde translateTooltip no entra.
-            if ("children" in fila && typeof fila.children == "array")
-                foreach (h in fila.children)
-                    if (typeof h == "table" && "text" in h && typeof h.text == "string") h.text = ::Rosetta._(h.text);
             if (!("text" in fila) || typeof fila.text != "string") continue;
             local t = fila.text;
             if (::std.Str.startswith(t, "[u][size=14]") && ::std.Str.endswith(t, "[/size][/u]")) {
@@ -975,23 +997,6 @@ foreach (c in ["entity/tactical/player", "entity/tactical/player_corpse_stub"])
         })
     })
 
-// modGetHitFactors (hooks/skills/skill.nut de Legends) reescribe filas de la
-// probabilidad de golpe como "<color>N%</color> <descripción>" y usa la
-// descripción inglesa de clave: se traduce la descripción después.
-::mods_hookBaseClass("skills/skill", function (o) {
-    o = nivelConId(o);
-    if (o == null || !("modGetHitFactors" in o)) return;
-    envuelveSq(o, "modGetHitFactors", @(f) function (_ret, _targetTile) {
-        local ret = f.call(this, _ret, _targetTile);
-        foreach (fila in ret) {
-            if (typeof fila != "table" || !("text" in fila) || typeof fila.text != "string") continue;
-            local s = fila.text, i = s.find("[/color] ");
-            fila.text = s.find("[color=") == 0 && i != null ? s.slice(0, i + 9) + ::Rosetta._(s.slice(i + 9)) : ::Rosetta._(s);
-        }
-        return ret;
-    })
-})
-
 // Los libros de habilidad se llaman "<libro> <grupo>" («Astrology and Tarot
 // Readings: Trained»); la suma no casa con ningún par.
 mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
@@ -1000,31 +1005,4 @@ mod.hookTree("scripts/items/misc/legend_skill_book", function (q) {
         if (libro == "" || typeof grupo != "string" || ret != libro + " " + grupo) return ret;
         return ::Rosetta._(libro) + " " + (grupo in GRUPOS ? GRUPOS[grupo] : ::Rosetta._(grupo));
     }
-})
-
-// La comprobación de lugares legendarios de Legends
-// (legend_legendary_locations_check_event) suma la cabecera, un lugar por
-// línea y el cierre, y ninguna regla casa con la suma: se traduce línea a
-// línea. Va a la instancia: la pantalla y su start se crean en create().
-local porLineas = function (_t) {
-    local ret = [], i = 0;
-    while (true) {
-        local j = _t.find("\n", i);
-        if (j == null) { ret.push(_t.slice(i)); return ret; }
-        ret.push(_t.slice(i, j));
-        i = j + 1;
-    }
-}
-::mods_hookNewObject("events/events/legends/legend_legendary_locations_check_event", function (o) {
-    foreach (s in o.m.Screens)
-        if (s.ID == "A" && "start" in s) {
-            local start = s.start;
-            s.start = function (_event) {
-                start.call(this, _event);
-                if (typeof this.Text != "string") return;
-                local t = ::std.Str.join("\n", porLineas(this.Text).map(@(l) l == "" ? l : ::Rosetta._(l)));
-                ::BattleBrothersEs.Hechos[t] <- true;
-                this.Text = t;
-            }
-        }
 })

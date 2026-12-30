@@ -261,55 +261,6 @@
 		Screens.MainMenuScreen.mNewCampaignModule.mScenariosRow.children().each(function () { traduceCabecera($(this)); });
 	} catch (e) {}
 
-	// Ajustes de mods (MSU): los botones de los ajustes de lista enseñan el
-	// valor tal cual, que es inglés y es también lo que Legends compara (por
-	// ejemplo "Enabled"). Solo se cambia lo que se pinta, nunca el valor, y
-	// solo si todos los valores del ajuste tienen traducción: así no se mezclan
-	// idiomas dentro de un mismo botón.
-	var ajustes = {
-		'Disabled': 'Desactivado',
-		'Enabled': 'Activado',
-		'Enabled (Cosmetic)': 'Activado (estético)',
-		'Disabled (Cosmetic)': 'Desactivado (estético)',
-		'Random': 'Aleatorio',
-		'Male': 'Hombre',
-		'Female': 'Mujer',
-		'Perks': 'Ventajas',
-		'Professions': 'Profesiones',
-		'Traits': 'Rasgos',
-		'Left': 'Izquierda',
-		'Middle': 'Centro',
-		'Right': 'Derecha',
-		'Below': 'Debajo',
-		'All Ingredients Available': 'Todos los ingredientes disponibles',
-		'One Ingredient Available': 'Un ingrediente disponible',
-		'Always': 'Siempre',
-		'Default': 'Por defecto',
-		'Limited': 'Limitado'
-	};
-
-	var traduceBoton = function (_ajuste)
-	{
-		var valores = _ajuste.data.array;
-		if (!valores.every(function (_v) { return propio(ajustes, _v); })) return;
-		_ajuste.button.changeButtonText(tr(ajustes, _ajuste.data.value));
-	};
-
-	if (typeof EnumSetting !== 'undefined')
-	{
-		envuelve(EnumSetting.prototype, 'cycle', function () { traduceBoton(this); });
-		envuelve(EnumSetting.prototype, 'updateValue', function () { traduceBoton(this); });
-
-		if (typeof ModSettingsScreen !== 'undefined')
-			envuelve(ModSettingsScreen.prototype, 'switchToPage', function ()
-			{
-				this.mActiveSettings.forEach(function (_ajuste)
-				{
-					if (_ajuste instanceof EnumSetting) traduceBoton(_ajuste);
-				});
-			});
-	}
-
 	// Pantallas que Legends añade o sustituye (campamento, obituario, séquito,
 	// tiendas, cargar y guardar, cabecera del personaje). Sus textos fijos van
 	// escritos en el JS, así que se retocan los elementos hoja ya dibujados, con
@@ -642,14 +593,16 @@
 		'Intensive Care': 'Cuidados intensivos',
 		'Intensive: On': 'Intensivos: sí',
 		'Intensive: Off': 'Intensivos: no',
-		'Purchase': 'Comprar'
+		'Purchase': 'Comprar',
+		// Diálogo previo al combate, que Legends trae desde la 20.0.11.
+		'Engage!': '¡Ataquen!',
+		'To Arms!': '¡A las armas!'
 	};
-	// Botones de ancho fijo cuyo texto castellano no cabe a 1.8rem: el de la
-	// tienda en la pantalla del comandante y las pestañas de Ajustes de mods.
-	// Los dos miden unos 17.5rem, pero el marco dibujado en su imagen deja 15.5
-	// por dentro, y no hay sitio para ensancharlos: el texto se queda en 15.
-	// Se baja la letra lo justo, con el ancho del texto calculado por tipos de letra (FreeUniversal, medido con la tipografía del
-	// juego: se desvía menos de un 3 %).
+	// El botón de la tienda en la pantalla del comandante mide unos 17.5rem,
+	// pero el marco dibujado en su imagen deja 15.5 por dentro, y no hay sitio
+	// para ensancharlo: el texto se queda en 15. Se baja la letra lo justo, con
+	// el ancho del texto calculado por tipos de letra, como en anchos_es.js, que
+	// hace lo mismo con las pestañas de Ajustes de mods.
 	var anchoEm = function (_texto)
 	{
 		var total = 0;
@@ -680,7 +633,6 @@
 			try
 			{
 				if (_nombre === 'changeButtonText' && this.parent().hasClass('l-tent-button-175-43')) ajustaLetra(this, args[0]);
-				else if (_nombre === 'createTabTextButton' && this.closest('.msu-settings-screen').length > 0) ajustaLetra(ret, args[0]);
 			}
 			catch (e) {}
 			return ret;
@@ -767,6 +719,21 @@
 			};
 			_ret.Prompt = tr(venta, _ret.Prompt);
 			_ret.Text = tr(venta, _ret.Text);
+		});
+
+	// Diálogo previo al combate: Legends trae su copia desde la 20.0.11, con la
+	// lista de enemigos entera. Los botones los traduce `fijos`.
+	if (typeof WorldCombatDialog !== 'undefined')
+		envuelve(WorldCombatDialog.prototype, 'loadFromData', function ()
+		{
+			var titulo = this.mDialogContainer.findDialogTitle();
+			titulo.html(tr({
+				'Prepare for Combat': '¡Prepárate para el combate!',
+				'You are being attacked': '¡Estás siendo atacado!'
+			}, titulo.html()));
+			retoca(this.mDialogContainer, '.title-label', {
+				'Your scout reports that he has seen the following...': 'Tu explorador informa de lo que ha visto...'
+			});
 		});
 
 	// Resultado del combate: cabeceras del botín y del alijo, y aviso de inventario reducido.

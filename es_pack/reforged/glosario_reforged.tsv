@@ -1,0 +1,323 @@
+en	es	categoria	file	nota
+Area of Effect	Área de efecto	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Bag Slots	Huecos de bolsa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Base Attribute	Atributo base	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Character Attribute	Atributo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Current Attribute	Atributo actual	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Defensive Reach Ignore	Ignorar envergadura en defensa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
+Disabled	Incapacitado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Fatality	Golpe fatal	concepto	mod_reforged\msu_systems\nested_tooltips.nut	decapitación o destripamiento al matar
+Hybrid Weapon	Arma híbrida	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Injury	Lesión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Injury Threshold	Umbral de lesiones	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends: umbral de lesiones
+Melee Defense	Defensa cuerpo a cuerpo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Melee Skill	Habilidad cuerpo a cuerpo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Morale Check	Prueba de moral	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base dice «Estado Moral», que es otra cosa
+Offensive Reach Ignore	Ignorar envergadura en ataque	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Reach = Envergadura (propietario, 29/10)
+Perk	Ventaja	concepto	mod_reforged\msu_systems\nested_tooltips.nut	perk = ventaja
+Perk Group	Grupo de ventajas	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends
+Perk Groups	Grupos de ventajas	concepto	mod_reforged\msu_systems\nested_tooltips.nut	Legends; JS de Reforged
+Perk Tier	Nivel de ventaja	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Permanent Injury	Lesión permanente	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Ranged Defense	Defensa a distancia	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Ranged Skill	Habilidad a distancia	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Reach	Envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10; Range = alcance
+Reach Advantage	Superioridad de envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10; el en suelto choca con la ventaja vanilla del base («Ventaja del alcance»)
+Reach Disadvantage	Inferioridad de envergadura	concepto	mod_reforged\msu_systems\nested_tooltips.nut	propietario, 29/10
+Rooted	Inmovilizado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base mezcla Enraizado e Inmovilización
+Round	Ronda	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Sight Distance	Distancia de visión	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Stacking Additively	Acumulación aditiva	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Stacking Multiplicatively	Acumulación multiplicativa	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Status Effect	Efecto de estado	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Surrounding	Rodear	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base: Surrounded = Rodeado
+Temporary Injury	Lesión temporal	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Trait	Rasgo	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Turn	Turno	concepto	mod_reforged\msu_systems\nested_tooltips.nut	
+Wait	Esperar	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base: Wait Turn = Esperar turno
+Zone of Control	Zona de Control	concepto	mod_reforged\msu_systems\nested_tooltips.nut	base
+Fatigue Recovery	Recuperación de Fatiga	conceptomod_reforged\msu_systems\nested_tooltips.nut		
+Return Stolen Item	Recuperar el objeto robado	contrato	mod_reforged\hooks\contracts\contracts\return_item_contract.nut	
+Barrowkin	Barrowkin	entidad	mod_reforged	propietario, 29/10: el pueblo y sus criaturas se quedan Barrowkin
+Guard's Repel	Repeler del guardia	entidad	scripts\entity\tactical\humans\rf_heralds_bodyguard.nut	
+Thane	thane	entidad	mod_reforged	propietario, 29/10: no «jarl»
+Ancient Dead	Muertos ancestrales	general	mod_reforged\config\config.nut	
+Angler	Pescador	general	mod_reforged\hooks\config\strings.nut	
+Battle Fervor	Fervor de batalla	general	mod_reforged\hooks\config\strings.nut	
+Bear Down	Presión implacable	general	mod_reforged\hooks\config\strings.nut	
+Bestial Vigor	Vigor bestial	general	mod_reforged\hooks\config\strings.nut	
+Between the Ribs	Entre las costillas	general	mod_reforged\hooks\config\strings.nut	
+Blitzkrieg	Guerra relámpago	general	mod_reforged\hooks\config\strings.nut	
+Bloodlust	Sed de sangre	general	mod_reforged\hooks\config\strings.nut	
+Bolster	Reforzar	general	mod_reforged\hooks\config\strings.nut	
+Bully	Matón	general	mod_reforged\hooks\config\strings.nut	
+Calculated Strikes	Golpes calculados	general	mod_reforged\hooks\config\strings.nut	
+Cheap Trick	Truco sucio	general	mod_reforged\hooks\config\strings.nut	
+Combo	Combo	general	mod_reforged\hooks\config\strings.nut	
+Command	Mando	general	mod_reforged\hooks\config\strings.nut	
+Concussive Strikes	Golpes conmocionantes	general	mod_reforged\hooks\config\strings.nut	
+Death Dealer	Sembrador de muerte	general	mod_reforged\hooks\config\strings.nut	
+Decanus	Decano	general	mod_reforged\hooks\config\strings.nut	rango romano, como Centurion = Centurión del base
+Decisive	Decisivo	general	mod_reforged\hooks\config\strings.nut	
+Deep Cuts	Cortes profundos	general	mod_reforged\hooks\config\strings.nut	
+Deep Impact	Impacto profundo	general	mod_reforged\hooks\config\strings.nut	
+Dent Armor	Abollar armadura	general	mod_reforged\hooks\config\strings.nut	
+Discovered Talent	Talento descubierto	general	mod_reforged\hooks\config\strings.nut	talento = estrellas de atributo
+Dismantle	Desmantelar	general	mod_reforged\hooks\config\strings.nut	
+Dismemberment	Desmembramiento	general	mod_reforged\hooks\config\strings.nut	
+Double Strike	Golpe doble	general	mod_reforged\hooks\config\strings.nut	
+Dynamic Duo	Dúo dinámico	general	mod_reforged\hooks\config\strings.nut	
+Entrenched	Atrincherado	general	mod_reforged\hooks\config\strings.nut	
+Exploit Opening	Aprovechar la apertura	general	mod_reforged\hooks\config\strings.nut	
+Exude Confidence	Rebosar confianza	general	mod_reforged\hooks\config\strings.nut	
+Failed Potential	Potencial frustrado	general	mod_reforged\hooks\config\strings.nut	
+Family Pride	Orgullo familiar	general	mod_reforged\hooks\config\strings.nut	
+Feral Rage	Furia salvaje	general	mod_reforged\hooks\config\strings.nut	
+Finesse	Finura	general	mod_reforged\hooks\config\strings.nut	
+Flail Spinner	Giro de mayal	general	mod_reforged\hooks\config\strings.nut	contiene: Flail
+Flaming Arrows	Flechas en llamas	general	mod_reforged\hooks\config\strings.nut	
+Follow Up	Seguimiento	general	mod_reforged\hooks\config\strings.nut	Legends: follow-up = seguimiento
+Formidable Approach	Avance temible	general	mod_reforged\hooks\config\strings.nut	
+Fresh and Furious	Fresco y furioso	general	mod_reforged\hooks\config\strings.nut	
+From all Sides	Desde todos los flancos	general	mod_reforged\hooks\config\strings.nut	
+Fruits of Labor	Frutos del trabajo	general	mod_reforged\hooks\config\strings.nut	
+Ghostlike	Fantasmal	general	mod_reforged\hooks\config\strings.nut	
+Hale and Hearty	Sano y fuerte	general	mod_reforged\hooks\config\strings.nut	
+Hold Steady	Mantenerse firme	general	mod_reforged\hooks\config\strings.nut	
+Hybridization	Hibridación	general	mod_reforged\hooks\config\strings.nut	
+Iron Sights	Miras de hierro	general	mod_reforged\hooks\config\strings.nut	
+Juggernaut	Arrollador	general	mod_reforged\hooks\config\strings.nut	
+King of all Weapons	Rey de todas las armas	general	mod_reforged\hooks\config\strings.nut	contiene: King
+Legatus	Legado	general	mod_reforged\hooks\config\strings.nut	rango romano
+Leverage	Palanca	general	mod_reforged\hooks\config\strings.nut	
+Man of Steel	Hombre de acero	general	mod_reforged\hooks\config\strings.nut	
+Marksmanship	Puntería	general	mod_reforged\hooks\config\strings.nut	
+Menacing	Amenazante	general	mod_reforged\hooks\config\strings.nut	
+Mentor	Mentor	general	mod_reforged\hooks\config\strings.nut	
+Metzger	Metzger	general	mod_reforged\hooks\config\strings.nut	estilo de esgrima alemán, nombre propio
+Nailed It	Clavado	general	mod_reforged\hooks\config\strings.nut	
+Offhand Training	Entrenamiento de la mano secundaria	general	mod_reforged\hooks\config\strings.nut	
+Passing Step	Paso cruzado	general	mod_reforged\hooks\config\strings.nut	
+Pattern Recognition	Reconocimiento de patrones	general	mod_reforged\hooks\config\strings.nut	
+Poise	Aplomo	general	mod_reforged\hooks\config\strings.nut	propietario, 29/10
+Precise	Preciso	general	mod_reforged\hooks\config\strings.nut	
+Rattle	Zarandear	general	mod_reforged\hooks\config\strings.nut	DUDA 5
+Realized Potential	Potencial realizado	general	mod_reforged\hooks\config\strings.nut	
+Rebuke	Escarmiento	general	mod_reforged\hooks\config\strings.nut	
+Reforged Mod	Reforged Mod	general	scripts\!mods_preload\mod_reforged.nut	nombre del mod, no se traduce
+Reforged Mod Assets	Reforged Mod Assets	general	scripts\!mods_preload\mod_reforged_assets\mod_reforged_assets_registration.nut	nombre del mod, no se traduce
+Retribution	Represalia	general	mod_reforged\hooks\config\strings.nut	
+Rising Star	Estrella en ascenso	general	mod_reforged\hooks\config\strings.nut	
+Sanguinary	Sanguinario	general	mod_reforged\hooks\config\strings.nut	
+Savage Strength	Fuerza salvaje	general	mod_reforged\hooks\config\strings.nut	
+Shield Sergeant	Sargento de escudos	general	mod_reforged\hooks\config\strings.nut	contiene: Sergeant
+Skirmisher	Hostigador	general	mod_reforged\hooks\config\strings.nut	base: escudo de hostigador
+Small Target	Blanco pequeño	general	mod_reforged\hooks\config\strings.nut	
+Soul Link	Vínculo de almas	general	mod_reforged\hooks\config\strings.nut	
+Steady Brace	Apoyo firme	general	mod_reforged\hooks\config\strings.nut	
+Supporter	Respaldo	general	mod_reforged\hooks\config\strings.nut	
+Survival Instinct	Instinto de supervivencia	general	mod_reforged\hooks\config\strings.nut	
+Sweeping Strikes	Golpes de barrido	general	mod_reforged\hooks\config\strings.nut	
+Swift Stabs	Puñaladas rápidas	general	mod_reforged\hooks\config\strings.nut	
+Target Practice	Práctica de tiro	general	mod_reforged\hooks\config\strings.nut	
+Tempo	Tempo	general	mod_reforged\hooks\config\strings.nut	
+The Rush of Battle	El fragor de la batalla	general	mod_reforged\hooks\config\strings.nut	
+Through the Gaps	Por las rendijas	general	mod_reforged\hooks\config\strings.nut	
+Through the Ranks	Entre las filas	general	mod_reforged\hooks\config\strings.nut	
+Trick Shooter	Tirador artero	general	mod_reforged\hooks\config\strings.nut	
+Trickster's Purses	Bolsas del embaucador	general	mod_reforged\hooks\config\strings.nut	
+Trip Artist	Experto en zancadillas	general	mod_reforged\hooks\config\strings.nut	
+Unstoppable	Imparable	general	mod_reforged\hooks\config\strings.nut	
+Vengeful Spite	Rencor vengativo	general	mod_reforged\hooks\config\strings.nut	
+Versatile Swordsman	Espadachín versátil	general	mod_reforged\hooks\config\strings.nut	
+Vigilant	Vigilante	general	mod_reforged\hooks\config\strings.nut	
+Vigorous Assault	Asalto vigoroso	general	mod_reforged\hooks\config\strings.nut	
+Weapon Master	Maestro de armas	general	mod_reforged\hooks\config\strings.nut	
+Wear Them Down	Desgastarlos	general	mod_reforged\hooks\config\strings.nut	
+Wears it Well	Lo lleva bien	general	mod_reforged\hooks\config\strings.nut	
+Whirling Death	Torbellino de muerte	general	mod_reforged\hooks\config\strings.nut	
+Adjust Ally's Dented Armor	Ajustar la armadura abollada de un aliado	habilidad	scripts\skills\actives\rf_adjust_dented_armor_ally_skill.nut	
+Adjust Dented Armor	Ajustar armadura abollada	habilidad	scripts\skills\actives\rf_adjust_dented_armor_skill.nut	
+Affected by Barrow Chant	Afectado por el canto del túmulo	habilidad	scripts\skills\effects\rf_barrow_chant_debuff_effect.nut	
+Ancestral Summons	Llamada ancestral	habilidad	scripts\skills\actives\rf_ancestral_summons_skill.nut	
+Arrow to the Knee	Flechazo en la rodilla	habilidad	scripts\skills\actives\rf_arrow_to_the_knee_skill.nut	
+Barrow Chant	Canto del túmulo	habilidad	scripts\skills\effects\rf_barrow_chant_effect.nut	
+Bearded Blade	Hoja barbada	habilidad	scripts\skills\actives\rf_bearded_blade_skill.nut	
+Beckon	Atraer	habilidad	scripts\skills\actives\rf_beckon_skill.nut	
+Centurion Command	Orden del centurión	habilidad	scripts\skills\effects\rf_centurion_command_effect.nut	
+Cleaving Split	Dividir con cuchilla	habilidad	scripts\skills\actives\rf_cleaving_split_skill.nut	base: Split = Dividir
+Cleaving Swing	Corte amplio con cuchilla	habilidad	scripts\skills\actives\rf_cleaving_swing_skill.nut	base: Swing = Corte amplio
+Commanded by an ally	Bajo las órdenes de un aliado	habilidad	scripts\skills\effects\rf_commanded_effect.nut	
+Cover Ally	Cubrir a un aliado	habilidad	scripts\skills\actives\rf_cover_ally_skill.nut	
+Covered by Ally	Cubierto por un aliado	habilidad	scripts\skills\effects\rf_covered_by_ally_effect.nut	
+Covering an Ally	Cubriendo a un aliado	habilidad	scripts\skills\effects\rf_covering_ally_effect.nut	
+Crowded	Apretujado	habilidad	scripts\skills\special\rf_polearm_adjacency.nut	
+Decanus Command	Orden del decano	habilidad	scripts\skills\effects\rf_decanus_command_effect.nut	
+Dented Armor	Armadura abollada	habilidad	scripts\skills\effects\rf_dented_armor_effect.nut	
+Dismantled Armor	Armadura desmantelada	habilidad	scripts\skills\effects\rf_dismantled_effect.nut	
+Encourage	Alentar	habilidad	scripts\skills\actives\rf_encourage_skill.nut	
+Encumbrance	Sobrecarga	habilidad	scripts\skills\effects\rf_encumbrance_effect.nut	
+Enthralled	Hechizado	habilidad	mod_reforged\hooks\skills\effects\fake_charmed_effect.nut	base: Charmed = Encantado
+Ethereal Bite	Mordisco etéreo	habilidad	scripts\skills\actives\rf_ethereal_bite_skill.nut	
+Ethereal Shroud	Mortaja etérea	habilidad	scripts\skills\effects\rf_ethereal_shroud_effect.nut	
+Falcon Released	Halcón liberado	habilidad	scripts\skills\effects\rf_falcon_released_effect.nut	contiene: Falcon
+Feeling Inspired	Inspirado	habilidad	scripts\skills\special\rf_inspiring_presence_buff_effect.nut	
+Flaming Arrow	Flecha en llamas	habilidad	scripts\skills\actives\rf_flaming_arrows_skill.nut	
+For the realm!	¡Por el reino!	habilidad	scripts\skills\effects\rf_faction_banner_effect.nut	
+Frostbound	Escarchado	habilidad	scripts\skills\effects\rf_frostbound_effect.nut	
+Full Belly	Barriga llena	habilidad	mod_reforged\hooks\skills\effects\swallowed_whole_effect.nut	
+Gain Ground	Ganar terreno	habilidad	scripts\skills\actives\rf_gain_ground_skill.nut	
+Golem	Gólem	habilidad	mod_reforged\hooks\skills\racial\golem_racial.nut	
+Grave Chill	Frío sepulcral	habilidad	scripts\skills\effects\rf_grave_chill_effect.nut	
+Great Cleave	Gran tajo	habilidad	scripts\skills\actives\rf_great_cleave_skill.nut	
+Grieving Malaise	Pesar doliente	habilidad	scripts\skills\effects\rf_grieving_malaise_effect.nut	
+Heavy Cleave	Tajo pesado	habilidad	scripts\skills\actives\rf_heavy_cleave_skill.nut	
+Heightened Reflexes (Nine Lives)	Reflejos mejorados (Nueve vidas)	habilidad	mod_reforged\hooks\skills\effects\nine_lives_effect.nut	contiene: Heightened Reflexes; base: Heightened Reflexes = Reflejos Mejorados, Nine Lives = Nueve vidas
+Holding Steady	Manteniéndose firme	habilidad	scripts\skills\effects\rf_hold_steady_effect.nut	
+Hook Shield	Enganchar escudo	habilidad	scripts\skills\actives\rf_hook_shield_skill.nut	
+Hooked Shield	Escudo enganchado	habilidad	scripts\skills\effects\rf_hooked_shield_effect.nut	
+Inspired by nearby Champion	Inspirado por un campeón cercano	habilidad	scripts\skills\effects\rf_inspired_by_champion_effect.nut	
+Juggernaut Charge	Carga arrolladora	habilidad	scripts\skills\actives\rf_swordmaster_charge_skill.nut	
+Legatus Command	Orden del legado	habilidad	scripts\skills\effects\rf_legatus_command_effect.nut	
+Line Breaker (Onslaught)	Rompelíneas (Embestida)	habilidad	scripts\skills\actives\rf_line_breaker_onslaught_skill.nut	contiene: Line Breaker; base: Line Breaker = Rompelíneas
+Mentor's Presence	Presencia del mentor	habilidad	scripts\skills\effects\rf_mentors_presence_effect.nut	
+Move Under Cover	Avanzar a cubierto	habilidad	scripts\skills\actives\rf_move_under_cover_skill.nut	
+Naked	Desnudo	habilidad	scripts\skills\special\rf_naked.nut	
+Net Pull	Tirar de la red	habilidad	scripts\skills\actives\rf_net_pull_skill.nut	
+Numbness	Entumecimiento	habilidad	scripts\skills\effects\rf_numbness_effect.nut	
+Perforate Thrust	Punzada perforante	habilidad	scripts\skills\actives\rf_perforate_sword_thrust_skill.nut	
+Push Through	Abrirse paso	habilidad	scripts\skills\actives\rf_swordmaster_push_through_skill.nut	
+Rattled	Zarandeado	habilidad	scripts\skills\effects\rf_rattled_effect.nut	DUDA 5
+Restless	Inquieto	habilidad	scripts\skills\effects\rf_draugr_restless_effect.nut	
+Riding a Wolf	Montando un lobo	habilidad	scripts\skills\racial\rf_goblin_wolfrider_racial.nut	
+Sanguine Curse	Maldición sanguínea	habilidad	scripts\skills\actives\rf_sanguine_curse_skill.nut	
+Sapling Harvest	Cosecha de retoños	habilidad	scripts\skills\effects\rf_sapling_harvest_effect.nut	
+Select Partner	Elegir compañero	habilidad	scripts\skills\actives\rf_dynamic_duo_select_partner_skill.nut	
+Serene Mind	Mente serena	habilidad	scripts\skills\effects\rf_banshee_potion_effect.nut	
+Shuffle	Intercambio	habilidad	scripts\skills\actives\rf_dynamic_duo_shuffle_skill.nut	
+Sling Item	Lanzar objeto con honda	habilidad	scripts\skills\actives\rf_sling_item_dummy_skill.nut	
+Smash Shield	Destrozar escudo	habilidad	mod_reforged\hooks\skills\actives\split_shield.nut	
+Stance: Half Swording	Postura: Media espada	habilidad	scripts\skills\actives\rf_swordmaster_stance_half_swording_skill.nut	
+Stance: Meisterhau	Postura: Meisterhau	habilidad	scripts\skills\actives\rf_swordmaster_stance_meisterhau_skill.nut	
+Stance: Reverse Grip	Postura: Agarre invertido	habilidad	scripts\skills\actives\rf_swordmaster_stance_reverse_grip_skill.nut	
+Sunder	Quebrantar	habilidad	scripts\skills\actives\rf_halberd_sunder_skill.nut	revisión, 29/10: «Hendir» es Hew en el base
+Sword Thrust	Punzada de espada	habilidad	scripts\skills\actives\rf_sword_thrust_skill.nut	base: Thrust = Lanzazo, Lunge = Estocada
+Swordmaster's Finesse	Finura del maestro espadachín	habilidad	scripts\skills\effects\rf_old_swordmaster_scenario_avatar_effect.nut	
+Swordmaster's Training	Entrenamiento del maestro espadachín	habilidad	scripts\skills\effects\rf_old_swordmaster_scenario_recruit_effect.nut	
+Tail Split	Dividir con la cola	habilidad	mod_reforged\hooks\skills\actives\tail_slam_split_skill.nut	
+Tail Thresh	Trillar con la cola	habilidad	mod_reforged\hooks\skills\actives\tail_slam_big_skill.nut	base: Thresh = Trillar
+Take Aim	Apuntar	habilidad	scripts\skills\actives\rf_take_aim_skill.nut	
+Taking Aim	Apuntando	habilidad	scripts\skills\effects\rf_take_aim_effect.nut	
+Throw Gravedust Pot	Lanzar olla de polvo de tumba	habilidad	scripts\skills\actives\rf_throw_grave_chill_bomb_skill.nut	
+Throw Pocket Sand	Lanzar arena de bolsillo	habilidad	scripts\skills\actives\rf_pocket_sand_skill.nut	
+Toggle En Garde	Alternar En guardia	habilidad	scripts\skills\actives\rf_en_garde_toggle_skill.nut	Legends: En Garde = En guardia
+Unnerving Presence	Presencia inquietante	habilidad	scripts\skills\effects\rf_unnerving_presence_effect.nut	
+Whimpering Veil	Velo gimiente	habilidad	scripts\skills\effects\rf_whimpering_veil_effect.nut	
+Worn Down	Desgastado	habilidad	scripts\skills\effects\rf_worn_down_effect.nut	
+Black Eye	Ojo morado	lesion	scripts\skills\injury\rf_black_eye_injury.nut	
+Dislocated Jaw	Mandíbula dislocada	lesion	scripts\skills\injury\rf_dislocated_jaw_injury.nut	
+Heat Stroke	Golpe de calor	lesion	scripts\skills\injury\rf_heat_stroke_injury.nut	
+Hip Shooter	Tirador desde la caderageneral	mod_reforged\hooks\config\strings.nut		
+Adarga	Adarga	objeto	mod_reforged\hooks\items\shields\oriental\southern_light_shield.nut	
+Ancestral Sword	Espada ancestral	objeto	scripts\items\weapons\rf_draugr\rf_draugr_sword.nut	
+Barrow Seer's Staff	Bastón del vidente del túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_shaman_staff.nut	
+Barrowkin Antler Headband	Diadema de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Antler Helmet	Yelmo de astas de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_antler_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Axe	Hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_axe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Battle Axe	Hacha de batalla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_battle_axe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Claw Headband	Diadema de garras de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_claw_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Cleaver	Cuchilla de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_cleaver.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Crude Metal Armor	Armadura de metal tosca de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_crude_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Decorated Metal Armor	Armadura de metal decorada de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_decorated_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Decorated Nasal Helmet	Yelmo nasal decorado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_decorated_nasal_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Dentated Headband	Diadema dentada de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_dentated_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Fur Mantle	Manto de piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_fur_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Greataxe	Gran hacha de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_greataxe.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Headband	Diadema de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headband.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Headwrap	Turbante de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_headwrap.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Heavy Horned Helmet	Yelmo con cuernos pesado de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_heavy_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Horned Helmet	Yelmo con cuernos de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Leather Wraps	Retazos de cuero de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_leather_wraps.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Light Horned Helmet	Yelmo con cuernos ligero de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_light_horned_helmet.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Long Blade	Hoja larga de túmulo	objeto	scripts\items\weapons\rf_draugr\rf_draugr_voulge.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Metal Armor	Armadura de metal de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Pauldron	Espaldar de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Pauldron with Fur	Espaldar con piel de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_pauldron_fur_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Ritual Headpiece	Tocado ritual de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_ritual_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Round Shield	Escudo redondo de túmulo	objeto	scripts\items\shields\rf_draugr\rf_draugr_round_shield.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Runic Metal Armor	Armadura de metal rúnica de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_runic_metal_armor.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Headdress	Tocado de calavera de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_skull_headdress.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Mantle	Manto de calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Skull Wraps	Retazos con calaveras de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_skull_wraps.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin White Bear Headpiece	Cabeza de oso blanco de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_white_bear_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Wolf Fur Mantle	Manto de piel de lobo de túmulo	objeto	scripts\items\armor\rf_draugr\rf_draugr_wolf_fur_mantle.nut	propietario, 29/10: en los objetos, «de túmulo»
+Barrowkin Wolf Headpiece	Cabeza de lobo de túmulo	objeto	scripts\items\helmets\rf_draugr\rf_draugr_wolf_headpiece.nut	propietario, 29/10: en los objetos, «de túmulo»
+Battle Axe	Hacha de batalla	objeto	scripts\items\weapons\rf_battle_axe.nut	
+Breastplate	Coraza	objeto	scripts\items\armor\rf_breastplate.nut	base: Ancient Breastplate = Coraza antigua
+Breastplate Harness	Arnés de coraza	objeto	scripts\items\armor\rf_breastplate_harness.nut	contiene: Harness
+Brigandine Armor	Brigantina	objeto	scripts\items\armor\rf_brigandine_armor.nut	Legends: Brigandine = Brigantina
+Brigandine Harness	Arnés de brigantina	objeto	scripts\items\armor\rf_brigandine_harness.nut	contiene: Harness
+Brigandine Shirt	Camisa de brigantina	objeto	scripts\items\armor\rf_brigandine_shirt.nut	
+Closed Bascinet with Mail	Bascinete cerrado con malla	objeto	scripts\items\helmets\rf_closed_bascinet.nut	contiene: Bascinet with Mail
+Conical Billed Helmet	Yelmo cónico con pico	objeto	scripts\items\helmets\rf_conical_billed_helmet.nut	contiene: Helmet
+Duelist's  Helmet	Yelmo de duelista	objeto	scripts\items\helmets\rf_greatsword_helm.nut	contiene: Helmet; el en lleva dos espacios
+Fireblood Tonic	Tónico de sangre de fuego	objeto	scripts\items\accessory\rf_warmth_potion_item.nut	
+Foreign Plate Harness	Arnés con placas extranjero	objeto	scripts\items\armor\rf_foreign_plate_harness.nut	contiene: Plate Harness; base: Plate Harness = Arnés con placas
+Geist Tear	Lágrima de geist	objeto	scripts\items\loot\rf_geist_tear_item.nut	
+Gravedust Pot	Olla de polvo de tumba	objeto	scripts\items\tools\rf_grave_chill_bomb_item.nut	
+Half Closed Sallet	Celada semicerrada	objeto	scripts\items\helmets\rf_half_closed_sallet.nut	
+Heavy Plate Harness	Arnés con placas pesado	objeto	scripts\items\armor\rf_heavy_plate_harness.nut	contiene: Plate Harness
+Heraldic Cape	Capa heráldica	objeto	scripts\items\armor_upgrades\rf_heraldic_cape_upgrade.nut	
+Hollenhund Bones	Huesos de hollenhund	objeto	scripts\items\loot\rf_hollenhund_bones_item.nut	
+Hounskull Bascinet with Mail	Bascinete de hocico de perro con malla	objeto	scripts\items\helmets\rf_hounskull_bascinet_with_mail.nut	contiene: Bascinet with Mail; Legends: hounskull = hocico de perro
+Kastenbrust Plate Harness	Arnés con placas Kastenbrust	objeto	scripts\items\armor\rf_kastenbrust_plate_harness.nut	contiene: Plate Harness
+Magic Mirror	Espejo mágico	objeto	scripts\items\consumable\rf_magic_mirror.nut	
+Necrosavant Lord Chestpiece	Peto del señor necrosavante	objeto	scripts\items\armor\rf_vampire_lord_armor.nut	contiene: Necrosavant; Legends: Necrosavant Lord = Señor necrosavante
+Necrosavant Lord Crown	Corona del señor necrosavante	objeto	scripts\items\helmets\rf_vampire_lord_helmet.nut	contiene: Necrosavant
+Open Faced Sallet Helmet	Yelmo celada de cara abierta	objeto	mod_reforged\hooks\items\helmets\sallet_helmet.nut	contiene: Sallet Helmet; base: Sallet Helmet = Yelmo celada
+Padded Conical Billed Helmet	Yelmo cónico con pico acolchado	objeto	scripts\items\helmets\rf_padded_conical_billed_helmet.nut	contiene: Helmet
+Padded Sallet Helmet	Yelmo celada acolchado	objeto	scripts\items\helmets\rf_padded_sallet_helmet.nut	contiene: Sallet Helmet
+Padded Scale Helmet	Yelmo de escamas acolchado	objeto	scripts\items\helmets\rf_padded_scale_helmet.nut	contiene: Helmet
+Padded Skull Cap	Casquete acolchado	objeto	scripts\items\helmets\rf_padded_skull_cap.nut	Legends: Skull Cap = Casquete
+Phantom Draught	Brebaje fantasma	objeto	scripts\items\accessory\rf_dodge_potion_item.nut	
+Poleaxe	Hacha de armas	objeto	scripts\items\weapons\rf_poleaxe.nut	Legends: Pollaxe = Hacha de armas
+Poleflail	Mayal de asta	objeto	scripts\items\weapons\rf_poleflail.nut	
+Potion of Serenity	Poción de serenidad	objeto	scripts\items\misc\anatomist\rf_banshee_potion_item.nut	
+Reinforced Footman Armor	Armadura de soldado a pie reforzada	objeto	scripts\items\armor\rf_reinforced_footman_armor.nut	contiene: Footman
+Reinforced Wooden Poleflail	Mayal de asta de madera reforzado	objeto	scripts\items\weapons\rf_reinforced_wooden_poleflail.nut	
+Sallet Helmet with Bevor	Yelmo celada con babera	objeto	scripts\items\helmets\rf_sallet_helmet_with_bevor.nut	contiene: Sallet Helmet
+Sallet Helmet with Mail	Yelmo celada con malla	objeto	scripts\items\helmets\rf_sallet_helmet_with_mail.nut	contiene: Sallet Helmet; base: Sallet with Mail = Celada con malla; Sallet Helmet = Yelmo celada
+Scale Helmet	Yelmo de escamas	objeto	scripts\items\helmets\rf_scale_helmet.nut	contiene: Helmet
+Sipar	Sipar	objeto	mod_reforged\hooks\items\shields\oriental\metal_round_shield.nut	base: Sipar Shield = Escudo Sipar
+Skull Cap with Mail	Casquete con malla	objeto	scripts\items\helmets\rf_skull_cap_with_mail.nut	
+Skull Cap with Rondels	Casquete con rodelas	objeto	scripts\items\helmets\rf_skull_cap_with_rondels.nut	
+Skull Crusher	Aplastacráneos	objeto	scripts\items\weapons\greenskins\rf_orc_mace_2h.nut	
+Snubnose Bascinet with Mail	Bascinete chato con malla	objeto	scripts\items\helmets\rf_snubnose_bascinet_with_mail.nut	contiene: Bascinet with Mail
+Two-Handed Falchion	Bracamarte a dos manos	objeto	scripts\items\weapons\rf_two_handed_falchion.nut	base: Falchion = Bracamarte
+Visored Bascinet	Bascinete con visor	objeto	scripts\items\helmets\rf_visored_bascinet.nut	base: Bascinet with Visor = Bascinete con visor
+Reforged - Old Swordmaster	Reforged - Viejo maestro espadachín	origen	scripts\scenarios\world\rf_old_swordmaster_scenario.nut	
+Reforged - Random Solo	Reforged - Solitario aleatorio	origen	scripts\scenarios\world\rf_random_solo.nut	
+Reforged - Random Trio	Reforged - Trío aleatorio	origen	scripts\scenarios\world\rf_random_trio.nut	
+Exclusive	Exclusivo	perk	scripts\mods\mod_reforged\perk_group_collections\pgc_rf_exclusive_1.nut	categoría de grupos de ventajas
+Fighting Style	Estilo de combate	perk	scripts\mods\mod_reforged\perk_group_collections\pgc_rf_fighting_style.nut	
+Knave	Bribón	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_knave.nut	DUDA 4
+Laborer	Jornalero	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_laborer.nut	DUDA 4
+Pauper	Indigente	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_pauper.nut	DUDA 4
+Powerful Strikes	Golpes poderosos	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_power.nut	
+Ranged Combat	Combate a distancia	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_ranged.nut	
+Shared	Compartido	perk	scripts\mods\mod_reforged\perk_group_collections\pgc_rf_shared_1.nut	
+Soldier	Soldado	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_soldier.nut	
+Swift Strikes	Golpes rápidos	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_swift.nut	
+Tactician	Táctico	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_tactician.nut	
+Trained	Entrenado	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_trained.nut	Legends: grupo Entrenado
+Vigorous	Vigoroso	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_vigorous.nut	
+Wildling	Salvaje	perk	scripts\mods\mod_reforged\perk_groups\pg_rf_wildling.nut	DUDA 4
+Old Swordmaster	Viejo maestro espadachín	trasfondo	scripts\skills\backgrounds\rf_old_swordmaster_background.nut	base: Swordmaster = Maestro espadachín
+Renowned Swordmaster	Maestro espadachín renombrado	trasfondo	scripts\skills\backgrounds\rf_renowned_swordmaster_background.nut	
+Beckoned	Atraído	habilidad	mod_reforged\hooks\factions\faction_manager.nut	0.10.0; como Charmed = Encantado
+Hit Chance Display	Vista de probabilidades de acertar	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Hit Chance Overlay	Capa de probabilidades de acertar	general	mod_reforged\hitchance_overlay.nut	0.10.0; overlay = capa
+Shown Hit Chances	Probabilidades de acertar mostradas	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Attacks on Movement	Ataques al moverse	general	mod_reforged\hitchance_overlay.nut	0.10.0
+Scouted	Exploración completada	general	mod_reforged\hooks\entity\world\location.nut	0.10.0
+Compare Item Tooltips	Comparar descripciones de objeto	general	mod_reforged\msu_systems\mod_settings.nut	0.10.0

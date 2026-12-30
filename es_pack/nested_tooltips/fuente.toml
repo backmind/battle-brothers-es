@@ -1,0 +1,6 @@
+# Nested Tooltips, dependencia de Reforged con texto propio. Sin licencia declarada (28/10/2026).
+repo = "https://github.com/MSUTeam/nested-tooltips.git"
+etiqueta = "0.5.7"
+commit = "3fe8ee90a3cc6cf4c7dcce3509facb3f92525ec7"
+rutas = ["scripts", "mod_nested_tooltips", "msu"]
+mod_id = "mod_nested_tooltips"

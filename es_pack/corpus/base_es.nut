@@ -343,30 +343,6 @@ local pairs = [
         en = "We're making a name for ourselves."
         es = "Nos estamos haciendo un nombre."
     }
-    {
-        // return this.m.UIText + " (" + this.Math.min(8, d) + "/8)";
-        mode = "pattern"
-        en = "<text:str> (<n:int>/8)"
-        es = "<text:t> (<n>/8)"
-        // Texto de ambicion de la barra superior (caso 18 del preload). El
-        // :t es correcto: la pieza UIText llega cruda en ingles con par
-        // propio; si no lo tiene, la regla cae y queda el ingles de hoy.
-        // Cubre tambien la ambicion de descubrir lugares, mismo (n/8).
-    }
-    {
-        // Como el (n/8): derrotar bestias y maestria con armas. Sin este par la barra
-        // superior las mostraba en ingles mientras estaban en curso.
-        mode = "pattern"
-        en = "<text:str> (<n:int>/5)"
-        es = "<text:t> (<n>/5)"
-    }
-    {
-        // Como el (n/8): lugares unicos y maestria a distancia. Sin este par la barra
-        // superior las mostraba en ingles mientras estaban en curso.
-        mode = "pattern"
-        en = "<text:str> (<n:int>/3)"
-        es = "<text:t> (<n>/3)"
-    }
     // FILE: scripts\ambitions\ambitions\defeat_beasts_ambition.nut
     {
         en = "Wild beasts beset villages on the fringes of civilization.\nHunting them down for a profit is what we shall be doing!"
@@ -450,12 +426,6 @@ local pairs = [
     {
         en = "Victory!"
         es = "¡Victoria!"
-    }
-    {
-        // return this.m.UIText + " (" + this.m.Defeated + "/4)";
-        mode = "pattern"
-        en = "<text:str> (<n:int>/4)"
-        es = "<text:t> (<n>/4)"
     }
     // FILE: scripts\ambitions\ambitions\defeat_greenskins_ambition.nut
     {
@@ -749,12 +719,6 @@ local pairs = [
     {
         en = "Armor, what armor?"
         es = "¿Armadura, qué armadura?"
-    }
-    {
-        // return this.m.UIText + " (" + this.Math.min(2, this.getBrosWithMastery()) + "/2)";
-        mode = "pattern"
-        en = "<text:str> (<n:int>/2)"
-        es = "<text:t> (<n>/2)"
     }
     // en = "hammerbrother"
     // en = "nothammerbrother"
@@ -1281,12 +1245,6 @@ local pairs = [
         en = "The %companyname% presents its trophies proudly."
         es = "La %companyname% presenta sus trofeos con orgullo."
     }
-    {
-        // return this.m.UIText + " (" + this.Math.min(12, this.World.Statistics.getFlags().get("ItemsCrafted")) + "/12)";
-        mode = "pattern"
-        en = "<text:str> (<n:int>/12)"
-        es = "<text:t> (<n>/12)"
-    }
     // FILE: scripts\ambitions\ambitions\trade_ambition.nut
     {
         en = "There's lots of crowns to be made with trading between towns.\nLet's earn us a fortune!"
@@ -1307,12 +1265,6 @@ local pairs = [
     {
         en = "That's the bottom line."
         es = "Esa es la conclusión."
-    }
-    {
-        // return this.m.UIText + " (" + d + "/25)";
-        mode = "pattern"
-        en = "<text:str> (<n:int>/25)"
-        es = "<text:t> (<n>/25)"
     }
     // FILE: scripts\ambitions\ambitions\visit_settlements_ambition.nut
     {
@@ -7942,7 +7894,7 @@ local pairs = [
     }
     {
         en = "Heritage"
-        es = "legado"
+        es = "de abolengo"
     }
     {
         en = "Antique"
@@ -7987,7 +7939,7 @@ local pairs = [
     }
     {
         en = "Relic"
-        es = "reliquia"
+        es = "de relicario"
     }
     {
         en = "Buried"
@@ -8171,7 +8123,7 @@ local pairs = [
     }
     {
         en = "Blood-drenched"
-        es = "empapado en sangre"
+        es = "de sangre fresca"
     }
     {
         en = "Cold-forged"
@@ -8408,8 +8360,7 @@ local pairs = [
     }
     {
         en = "Stalwart"
-        // Sustantivo en aposición, como legado y recuerdo: correcto en minúscula, no es adjetivo variable
-        es = "baluarte"
+        es = "leal"
     }
     {
         en = "Iron Guard's"
@@ -8429,7 +8380,7 @@ local pairs = [
     }
     {
         en = "Imperishable"
-        es = "imperecedero"
+        es = "perdurable"
     }
     {
         en = "Rugged"
@@ -8466,7 +8417,7 @@ local pairs = [
     }
     {
         en = "Masterstroke"
-        es = "golpe maestro"
+        es = "de golpe maestro"
     }
     {
         en = "Monumental"
@@ -9752,6 +9703,42 @@ local pairs = [
     {
         en = "twenty"
         es = "veinte"
+    }
+    {
+        en = "twenty-one"
+        es = "veintiún"
+    }
+    {
+        en = "twenty-two"
+        es = "veintidós"
+    }
+    {
+        en = "twenty-three"
+        es = "veintitrés"
+    }
+    {
+        en = "twenty-four"
+        es = "veinticuatro"
+    }
+    {
+        en = "twenty-five"
+        es = "veinticinco"
+    }
+    {
+        en = "twenty-six"
+        es = "veintiséis"
+    }
+    {
+        en = "twenty-seven"
+        es = "veintisiete"
+    }
+    {
+        en = "twenty-eight"
+        es = "veintiocho"
+    }
+    {
+        en = "twenty-nine"
+        es = "veintinueve"
     }
     {
         en = "thirty"
@@ -13927,7 +13914,7 @@ local pairs = [
         // Indomitable = "Unlocks the \'Indomitable\' skill which grants a [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color] damage reduction and immunity to being stunned, knocked back or grabbed for one turn.",
         mode = "pattern"
         en = "Unlocks the 'Indomitable' skill which grants a <v:val_tag> damage reduction and immunity to being stunned, knocked back or grabbed for one turn."
-        es = "Desbloquea la habilidad «Indomable», que otorga una reducción de daño del <v> e inmunidad al Aturdimiento, el Derribo o la Inmovilización durante un turno.\n\n«Solo hay un dios, la Muerte. Y hay una sola cosa que se le dice a la muerte: “Hoy no”»."
+        es = "Desbloquea la habilidad «Indomable», que otorga una reducción de daño del <v> e inmunidad al Aturdimiento, a los empujones y a los agarres durante un turno.\n\n«Solo hay un dios, la Muerte. Y hay una sola cosa que se le dice a la muerte: “Hoy no”»."
     }
     {
         en = "Unlocks the 'Rally' skill which can rally fleeing allies, and raise morale of all nearby allies to a steady level. The higher the Resolve of the character using the skill, the higher the chance to succeed."
@@ -14019,7 +14006,7 @@ local pairs = [
     }
     {
         en = "Looking for this? Swapping any item in battle except for shields becomes a free action with no Action Point cost once every turn."
-        es = "¿Buscas esto? Cambiar cualquier objeto en la batalla, excepto escudos, se convierte en una acción gratuita sin costo de Puntos de Acción, una vez por turno."
+        es = "¿Buscas esto? Cambiar cualquier objeto en la batalla, excepto escudos, se convierte en una acción gratuita sin coste de Puntos de acción, una vez por turno."
     }
     {
         // Bullseye = "Nailed it! The penalty to hitchance when shooting at a target you have no clear line of fire to is reduced from [color=" + this.Const.UI.Color.NegativeValue + "]75%[/color] to [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] for ranged weapons.",
@@ -14037,7 +14024,7 @@ local pairs = [
         // Berserk = "RAAARGH! Once per turn, upon killing an enemy, [color=" + this.Const.UI.Color.PositiveValue + "]4[/color] Action Points are immediately regained. Characters can not regain more than their maximum Action Points and no more than 4 for a single attack.",
         mode = "pattern"
         en = "RAAARGH! Once per turn, upon killing an enemy, <v:int_tag> Action Points are immediately regained. Characters can not regain more than their maximum Action Points and no more than 4 for a single attack."
-        es = "¡RAAARGH! Una vez por turno, al matar a un enemigo, se recuperan inmediatamente <v> Puntos de Acción. Los personajes no pueden recuperar más de sus Puntos de Acción máximos ni más de 4 por un solo ataque."
+        es = "¡RAAARGH! Una vez por turno, al matar a un enemigo, se recuperan inmediatamente <v> Puntos de acción. Los personajes no pueden recuperar más de sus Puntos de acción máximos ni más de 4 por un solo ataque."
     }
     {
         // BattleFlow = "Once per turn, killing an opponent reduces current fatigue by [color=" + this.Const.UI.Color.NegativeValue + "]-25%[/color] of the base maximum fatigue (before penalties due to armor are applied).",
@@ -14071,7 +14058,7 @@ local pairs = [
     }
     {
         en = "Immunity against being knocked back or pulled up close. Applies to skills such as Knock Back, Hook and others that change a character's position."
-        es = "Inmunidad contra el derribo o ser atraído hacia el enemigo. Se aplica a habilidades como «Golpe de escudo» y «Agarre» y otras que cambian la posición de un personaje."
+        es = "Inmunidad a los empujones y a ser atraído hacia el enemigo. Se aplica a habilidades como «Golpe de escudo» y «Agarre» y otras que cambian la posición de un personaje."
     }
     {
         en = "Getting hit by regular attacks does not cause a loss of fatigue anymore. Attacks that specifically target fatigue are unaffected."
@@ -14119,13 +14106,13 @@ local pairs = [
         // Zweihander = "Fatigue costs for all two-handed weapon skills are reduced by [color=" + this.Const.UI.Color.NegativeValue + "]-20%[/color].",
         mode = "pattern"
         en = "Fatigue costs for all two-handed weapon skills are reduced by <v:val_tag>."
-        es = "Los costos de fatiga de todas las habilidades de armas de dos manos se reducen en <v>."
+        es = "Los costes de fatiga de todas las habilidades de armas de dos manos se reducen en <v>."
     }
     {
         // Pathfinder = "Learn to move on difficult terrain. Action Point costs for movement on all terrain is reduced by [color=" + this.Const.UI.Color.NegativeValue + "]-1[/color] to a minimum of 2 Action Points per tile, and Fatigue cost is reduced to half. Changing height levels also has no additional Action Point cost anymore.",
         mode = "pattern"
         en = "Learn to move on difficult terrain. Action Point costs for movement on all terrain is reduced by <v:int_tag> to a minimum of 2 Action Points per tile, and Fatigue cost is reduced to half. Changing height levels also has no additional Action Point cost anymore."
-        es = "Aprende a moverte en terrenos difíciles. Los costos de Puntos de Acción para moverte en cualquier terreno se reducen en <v>, con un mínimo de 2 Puntos de Acción por casilla, y el costo de fatiga se reduce a la mitad. Cambiar de nivel de altura ya no tiene un costo adicional de Puntos de Acción."
+        es = "Aprende a moverte en terrenos difíciles. Los costes de Puntos de acción para moverte en cualquier terreno se reducen en <v>, con un mínimo de 2 Puntos de acción por casilla, y el coste de fatiga se reduce a la mitad. Cambiar de nivel de altura ya no tiene un coste adicional de Puntos de acción."
     }
     {
         // FortifiedMind = "An iron will is not swayed from the true path easily. Resolve is increased by [color=" + this.Const.UI.Color.PositiveValue + "]25%[/color].",
@@ -14190,7 +14177,7 @@ local pairs = [
         // SpecCrossbow = "Master crossbows and firearms, and learn where to aim best. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nAn additional [color=" + this.Const.UI.Color.PositiveValue + "]20%[/color] of damage inflicted with crossbows ignores armor.\n\nHandgonnes now require [color=" + this.Const.UI.Color.NegativeValue + "]6[/color] Action Points to reload and can be fired every turn instead of every other turn.",
         mode = "pattern"
         en = "Master crossbows and firearms, and learn where to aim best. Skills build up <v:val_tag> less Fatigue.\n\nAn additional <v2:val_tag> of damage inflicted with crossbows ignores armor.\n\nHandgonnes now require <v3:val_tag> Action Points to reload and can be fired every turn instead of every other turn."
-        es = "Domina las ballestas y armas de fuego y aprende dónde apuntar mejor. Las habilidades acumulan <v> menos de Fatiga.\n\nUn <v2> adicional del daño infligido con ballestas ignora la armadura.\n\nLos cañones de mano ahora requieren solo <v3> Puntos de Acción para recargar y se pueden disparar cada turno en lugar de cada dos turnos.\n\n«Pocas armas han matado tantos caballeros como la ballesta... y la disentería, claro»."
+        es = "Domina las ballestas y armas de fuego y aprende dónde apuntar mejor. Las habilidades acumulan <v> menos de Fatiga.\n\nUn <v2> adicional del daño infligido con ballestas ignora la armadura.\n\nLos cañones de mano ahora requieren solo <v3> Puntos de acción para recargar y se pueden disparar cada turno en lugar de cada dos turnos.\n\n«Pocas armas han matado tantos caballeros como la ballesta... y la disentería, claro»."
     }
     {
         // SpecThrowing = "Master throwing weapons to wound or kill the enemy before they even get close. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nDamage is increased by [color=" + this.Const.UI.Color.PositiveValue + "]30%[/color] when attacking at 2 tiles of distance.\n\nDamage is increased by [color=" + this.Const.UI.Color.PositiveValue + "]20%[/color] when attacking at 3 tiles of distance.",
@@ -14214,7 +14201,7 @@ local pairs = [
         // SpecDagger = "Master swift and deadly daggers. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nStab, Puncture, Deathblow, Perforate, and Skewer have a reduced Action Point cost, potentially allowing for an additional attack each turn.",
         mode = "pattern"
         en = "Master swift and deadly daggers. Skills build up <open:tag>25%<close:tag> less Fatigue.\n\nStab, Puncture, Deathblow, Perforate, and Skewer have a reduced Action Point cost, potentially allowing for an additional attack each turn."
-        es = "Domina las dagas veloces y letales. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\n«Puñalada», «Punción», «Golpe mortal», «Perforar» y «Espetón» tienen un costo de Puntos de Acción reducido, lo que puede permitir un ataque adicional cada turno.\n\n«A veces basta un palmo de acero bien puesto»."
+        es = "Domina las dagas veloces y letales. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\n«Puñalada», «Punción», «Golpe mortal», «Perforar» y «Espetón» tienen un coste de Puntos de acción reducido, lo que puede permitir un ataque adicional cada turno.\n\n«A veces basta un palmo de acero bien puesto»."
     }
     {
         // SpecSword = "Master the art of swordfighting and using your opponent\'s mistakes to your advantage. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nRiposte no longer has a penalty to hitchance.\n\nGash has a [color=" + this.Const.UI.Color.NegativeValue + "]50%[/color] lower threshold to inflict injuries.\n\nSplit and Swing no longer have a penalty to hitchance and gain [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.",
@@ -14232,7 +14219,7 @@ local pairs = [
         // SpecPolearm = "Master polearms and keeping the enemy at bay. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nPolearm skills have their Action Point cost reduced to [color=" + this.Const.UI.Color.NegativeValue + "]5[/color], and no longer have a penalty for attacking targets directly adjacent.",
         mode = "pattern"
         en = "Master polearms and keeping the enemy at bay. Skills build up <open:tag>25%<close:tag> less Fatigue.\n\nPolearm skills have their Action Point cost reduced to <open2:tag>5<close2:tag>, and no longer have a penalty for attacking targets directly adjacent."
-        es = "Domina las armas de asta y mantén al enemigo a distancia. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\nLas habilidades de armas de asta tienen su costo de Puntos de Acción reducido a <open2>5<close2>, y ya no tienen penalización al atacar a objetivos directamente adyacentes.\n\n«La maestría es lo que diferencia a un sucio campesino de un alabardero»."
+        es = "Domina las armas de asta y mantén al enemigo a distancia. Las habilidades acumulan un <open>25%<close> menos de Fatiga.\n\nLas habilidades de armas de asta tienen su coste de Puntos de acción reducido a <open2>5<close2>, y ya no tienen penalización al atacar a objetivos directamente adyacentes.\n\n«La maestría es lo que diferencia a un sucio campesino de un alabardero»."
     }
     {
         // SpecHammer = "Master hammers and fighting against heavily armored opponents. Skills build up [color=" + this.Const.UI.Color.NegativeValue + "]25%[/color] less Fatigue.\n\nDestroy Armor and Demolish Armor inflict [color=" + this.Const.UI.Color.PositiveValue + "]33%[/color] more damage against armor.\n\nShatter gains [color=" + this.Const.UI.Color.PositiveValue + "]+5%[/color] chance to hit.\n\nThe Polehammer no longer has a penalty for attacking targets directly adjacent.",
@@ -22309,7 +22296,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_22.png[/img]\x7b%randombrother% is picking through the bodies when he jumps back.%SPEECH_ON%Sir! We got a live one here!%SPEECH_OFF%You rush over to see a man clambering out of a bushel of limbs. He shakily comes to stand, a blood soggy face crinkling against the light. The man states that he was here in the fight - and that he has every intention to end it. Apparently, he'll join the %companyname% free of charge! | While searching through the remains of the battlefield, you suddenly hear a man screaming from beneath the bodies. %randombrother% starts shucking corpses off until you find a man's face grinning back up at you.%SPEECH_ON%By the olds gods, I thought I'd die down there.%SPEECH_OFF%You ask if he fought in the battle which he says he did. He sticks a hand out and you pull him out of the pile. He comes out scraping gore off his shoulders. Spotting the %companyname% banner, he asks if you got room for one more.%SPEECH_ON%I got a bit of unfinished business, I'm sure you understand.%SPEECH_OFF% | You were under a misapprehension that there was nothing here but the dead: %randombrother% has found a survivor buried beneath the mounds of bodies. You go to meet him, a warrior who stands wobbly atop the corpses of the slain. He slims his eyes as he gets his bearings.%SPEECH_ON%Ah, I recognize that sigil. You're the %companyname%. Well, gentlemen, I've little else here for me and I've never been too keen on cleaning messes. What say I join you fellas?%SPEECH_OFF% | A survivor is found poking his head out from the armpit of an orc warrior. He's gasping for air as %randombrother% and you help drag him out. %randombrother% gives him a drink of water and you ask if there are any other survivors. He shrugs.%SPEECH_ON%Well, they were screaming for a time, but now they ain't. Say, are you with the %companyname%?%SPEECH_OFF%The man wipes his mouth and throws a hand to the company banner. You nod. He nods back and takes another drink.%SPEECH_ON%Well, mercenaries, there ain't fark all for me here. Not anymore. I hope it wouldn't be too much to ask, but perhaps I could join your company?%SPEECH_OFF% | You've found a survivor! A man who comes climbing out of the mound of corpses like a worm wriggling forth from a basket of rotten apples. He wipes blood and grey gore from his face and laughs.%SPEECH_ON%I stayed down there thinking the greenskins would come back, but you fellas are a sight for sore eyes, goodness!%SPEECH_OFF%As %randombrother% hands him water to drink, you ask him if there were other survivors. He nods.%SPEECH_ON%Yeah, and they got taken prisoner, the old gods know what became of them. Say, if that's the %companyname% sigil I'm seeing, would you mind if I joined the company? I'm sure you noticed, but there ain't fark all for me here.%SPEECH_OFF% | A man stands up out of the dead as though he had been expecting you all along. %randombrother% jumps back in a fright, drawing his weapon. The survivor gives a friendly wave.%SPEECH_ON%I must admit, I didn't expect your lot. I thought for sure the greenskins would be the ones returning to loot what's left here. Say, is that the %companyname% banner you're flying there?%SPEECH_OFF%You tell him it is. He claps his hands and walks forward, stumbling over skulls and dismembered limbs and sliding his feet down blood-filled mudholes.%SPEECH_ON%What luck! I'm in need of a new outfit and if it wouldn't be a bother, I'd love to join our company!%SPEECH_OFF%\x7d"
-        es = "[img]gfx/ui/events/event_22.png[/img]\x7b%randombrother% está rebuscando entre los cuerpos cuando da un salto hacia atrás.%SPEECH_ON%¡Señor! ¡Tenemos uno vivo aquí!%SPEECH_OFF%Te apresuras para ver a un hombre trepando fuera de un montón de cuerpos. Con dificultad se pone de pie, con el rostro empapado de sangre. El hombre afirma que estuvo en la pelea y que tiene la firme intención de ponerle fin. Por lo visto, se unirá a %companyname% sin costo alguno. | Mientras revisas los restos del campo de batalla, de repente escuchas a un hombre gritar desde debajo de los cuerpos. %randombrother% comienza a quitar cadáveres hasta que encuentras el rostro de un hombre sonriéndote.%SPEECH_ON%Por los viejos dioses, pensé que moriría allí abajo.%SPEECH_OFF%Le preguntas si luchó en la batalla, a lo que él responde que sí. Él extiende una mano y tú lo sacas del montón. Sale limpiándose la sangre de los hombros. Al ver la bandera de %companyname%, te pregunta si tienes espacio para uno más.%SPEECH_ON%Tengo un asunto pendiente, estoy seguro de que lo comprendes.%SPEECH_OFF% | Estabas equivocado al pensar que aquí no había más que muertos, pues %randombrother% ha encontrado a un superviviente enterrado bajo los montones de cadáveres. Parece un guerrero que se tambalea sobre los cadáveres de los caídos. Entrecierra los ojos mientras se orienta.%SPEECH_ON%Ah, reconozco ese blasón. Son %companyname%. Bueno, caballeros, no tengo mucho más aquí para mí y nunca he sido muy partidario de limpiar desastres. ¿Qué dicen si me uno a ustedes?%SPEECH_OFF% | Se encuentra a un superviviente asomando la cabeza desde la axila de un guerrero orco. Está jadeando mientras %randombrother% y tú lo ayudan a salir. %randombrother% le da un trago de agua y le preguntas si hay otros supervivientes. Encoge los hombros.%SPEECH_ON%Bueno, estuvieron gritando un rato, pero ya no lo hacen. ¿Ustedes son de %companyname%?%SPEECH_OFF%El hombre se limpia la boca y señala la bandera de la compañía. Tú asientes. Él asiente de vuelta y toma otro trago.%SPEECH_ON%Bueno, mercenarios, no hay nada para mí aquí. Espero que no sea demasiado pedir, pero ¿quizás podría unirme a su compañía?%SPEECH_OFF% | ¡Has encontrado a un superviviente! Un hombre que emerge de la montaña de cadáveres como un gusano retorciéndose en una cesta de manzanas podridas. Se limpia la sangre y la pálida carne de su rostro y se ríe.%SPEECH_ON%Me quedé abajo pensando que los pieles verdes regresarían, pero verlos a ustedes es un verdadero alivio, ¡por los dioses!%SPEECH_OFF%Mientras %randombrother% le ofrece agua para beber, le preguntas si hubo otros supervivientes. Él asiente.%SPEECH_ON%Sí, y los tomaron prisioneros, solo los antiguos dioses saben qué será de ellos. Veo que esa es la insignia de %companyname%, ¿les importaría si me uniera a ustedes? Seguro que se dan cuenta de que aquí no hay nada para mí.%SPEECH_OFF% | Un hombre se levanta de entre los muertos como si los hubiera estado esperando todo el tiempo. %randombrother% da un salto asustado, sacando su arma. El superviviente saluda amigablemente.%SPEECH_ON%Debo admitir que no esperaba a su grupo. Pensé que seguramente los pieles verdes serían los que volverían a saquear lo que queda aquí. Díganme, ¿es esa la bandera de %companyname% la que están ondeando?%SPEECH_OFF%Le confirmas que lo es. Él aplaude y avanza, tropezando sobre cráneos y miembros desmembrados, deslizando sus pies por charcos de barro llenos de sangre.%SPEECH_ON%¡Qué suerte! Necesito un nuevo atuendo y si no es molestia, ¡me encantaría unirme a su compañía!%SPEECH_OFF%\x7d"
+        es = "[img]gfx/ui/events/event_22.png[/img]\x7b%randombrother% está rebuscando entre los cuerpos cuando da un salto hacia atrás.%SPEECH_ON%¡Señor! ¡Tenemos uno vivo aquí!%SPEECH_OFF%Te apresuras para ver a un hombre trepando fuera de un montón de cuerpos. Con dificultad se pone de pie, con el rostro empapado de sangre. El hombre afirma que estuvo en la pelea y que tiene la firme intención de ponerle fin. Por lo visto, se unirá a %companyname% sin coste alguno. | Mientras revisas los restos del campo de batalla, de repente escuchas a un hombre gritar desde debajo de los cuerpos. %randombrother% comienza a quitar cadáveres hasta que encuentras el rostro de un hombre sonriéndote.%SPEECH_ON%Por los viejos dioses, pensé que moriría allí abajo.%SPEECH_OFF%Le preguntas si luchó en la batalla, a lo que él responde que sí. Él extiende una mano y tú lo sacas del montón. Sale limpiándose la sangre de los hombros. Al ver la bandera de %companyname%, te pregunta si tienes espacio para uno más.%SPEECH_ON%Tengo un asunto pendiente, estoy seguro de que lo comprendes.%SPEECH_OFF% | Estabas equivocado al pensar que aquí no había más que muertos, pues %randombrother% ha encontrado a un superviviente enterrado bajo los montones de cadáveres. Parece un guerrero que se tambalea sobre los cadáveres de los caídos. Entrecierra los ojos mientras se orienta.%SPEECH_ON%Ah, reconozco ese blasón. Son %companyname%. Bueno, caballeros, no tengo mucho más aquí para mí y nunca he sido muy partidario de limpiar desastres. ¿Qué dicen si me uno a ustedes?%SPEECH_OFF% | Se encuentra a un superviviente asomando la cabeza desde la axila de un guerrero orco. Está jadeando mientras %randombrother% y tú lo ayudan a salir. %randombrother% le da un trago de agua y le preguntas si hay otros supervivientes. Encoge los hombros.%SPEECH_ON%Bueno, estuvieron gritando un rato, pero ya no lo hacen. ¿Ustedes son de %companyname%?%SPEECH_OFF%El hombre se limpia la boca y señala la bandera de la compañía. Tú asientes. Él asiente de vuelta y toma otro trago.%SPEECH_ON%Bueno, mercenarios, no hay nada para mí aquí. Espero que no sea demasiado pedir, pero ¿quizás podría unirme a su compañía?%SPEECH_OFF% | ¡Has encontrado a un superviviente! Un hombre que emerge de la montaña de cadáveres como un gusano retorciéndose en una cesta de manzanas podridas. Se limpia la sangre y la pálida carne de su rostro y se ríe.%SPEECH_ON%Me quedé abajo pensando que los pieles verdes regresarían, pero verlos a ustedes es un verdadero alivio, ¡por los dioses!%SPEECH_OFF%Mientras %randombrother% le ofrece agua para beber, le preguntas si hubo otros supervivientes. Él asiente.%SPEECH_ON%Sí, y los tomaron prisioneros, solo los antiguos dioses saben qué será de ellos. Veo que esa es la insignia de %companyname%, ¿les importaría si me uniera a ustedes? Seguro que se dan cuenta de que aquí no hay nada para mí.%SPEECH_OFF% | Un hombre se levanta de entre los muertos como si los hubiera estado esperando todo el tiempo. %randombrother% da un salto asustado, sacando su arma. El superviviente saluda amigablemente.%SPEECH_ON%Debo admitir que no esperaba a su grupo. Pensé que seguramente los pieles verdes serían los que volverían a saquear lo que queda aquí. Díganme, ¿es esa la bandera de %companyname% la que están ondeando?%SPEECH_OFF%Le confirmas que lo es. Él aplaude y avanza, tropezando sobre cráneos y miembros desmembrados, deslizando sus pies por charcos de barro llenos de sangre.%SPEECH_ON%¡Qué suerte! Necesito un nuevo atuendo y si no es molestia, ¡me encantaría unirme a su compañía!%SPEECH_OFF%\x7d"
     }
     {
         en = "Not going to happen. Get out of here."
@@ -23579,6 +23566,12 @@ local pairs = [
         en = "Defended <obj:str> against undead"
         es = "Defendió <obj> contra los no muertos"
     }
+    {
+        // Failed to defend + ObjectiveName + against undead (last_stand_contract.nut); el mismo nombre propio que arriba
+        mode = "pattern"
+        en = "Failed to defend <obj:str> against undead"
+        es = "Fracasó en defender <obj> contra los no muertos"
+    }
     // FILE: scripts\contracts\contracts\marauding_greenskins_contract.nut
     {
         en = "Marauding Greenskins"
@@ -23795,7 +23788,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_46.png[/img]\x7bThe battle over, and the %item% obtained, you tell the men to prepare for a return to %employer%. You're not entirely sure who or what just attacked you, but right now it's time to get paid. | With the fighting over, you look over your attackers. They're shelled within armor you don't recognize. %randombrother% tries to pry one of the corpses out of its helm but to no avail. He looks incredulously at the body.%SPEECH_ON%It's like it's just stuck there, or a part of him or something.%SPEECH_OFF%You tell the men to gear up and get ready for a return to %employer%. No matter who these men are, you're out here to get the %item% and that part is done. Now it's time to get paid. | You've gotten the %item%, but at the cost of running into a sort of evil you've never seen before. Armored men, ostensibly dead, yet operating in tight formations. %randombrother% holds up the %item% and asks what to do next. You inform the men that it is time to return to %employer%. | You take a look at the %item% and at the men who attacked you over it. Or, at least you think they attacked you over it. The enemy lieutenant seemed to have said something, but you can't remember what it was. Ah well, time to return to %employer% and get paid. | You're not entirely sure what it was you ran into. %randombrother% asks if you know what they said.%SPEECH_ON%Seems like they were pointing you out specifically, sir.%SPEECH_OFF%Nodding, you tell the man you're not sure what the armored man said, but it matters not. You have the %item% and it's time to return to %employer% for your pay. | The %item% is in hand, but at what cost? Strange men, if you can call them that, attacked the company and you swear one of them specifically pointed you out, as though you'd committed a crime that went beyond space and time. Oh well. You're not the sort to dwell on these things. What you're here for is the relic, which you've got, and for a good payday which awaits you with %employer%.\x7d"
-        es = "[img]gfx/ui/events/event_46.png[/img]\x7bTerminada la batalla y con el %item% en tu poder, le indicas a los hombres que se preparen para regresar con %employer%. No estás completamente seguro de quiénes o qué te acaban de atacar, pero en este momento es hora de cobrar. | Con la lucha terminada, examinas a tus atacantes. Están atrapados dentro de una armadura que no reconoces. %randombrother% intenta quitarle el casco a uno de los cadáveres, pero es en vano. Mira incrédulo al cuerpo.%SPEECH_ON%Es como si estuviera pegado allí, o fuera parte de él o algo así.%SPEECH_OFF%Les dices a los hombres que se preparen y estén listos para regresar con %employer%. No importa quiénes sean estos muertos, estás aquí para conseguir el %item% y esa parte está hecha. Ahora es el momento de cobrar. | Has conseguido el %item%, pero a costa de enfrentarte a un tipo de mal que nunca habías visto antes. Hombres acorazados, aparentemente muertos, pero operando en formaciones cerradas. %randombrother% sostiene el %item% y te pregunta qué hacer a continuación. Informas a los hombres que es hora de regresar con %employer%. | Observas el %item% y a los hombres que te atacaron por él. O, al menos, crees que te atacaron por él. El teniente enemigo parecía haber dicho algo, pero no puedes recordar qué era. Bueno, es hora de regresar con %employer% y cobrar. | No estás del todo seguro de lo que encontraste. %randombrother% pregunta si sabes lo que dijeron.%SPEECH_ON%Parece que te señalaban específicamente, señor.%SPEECH_OFF%Asintiendo, le dices al hombre que no estás seguro de lo que dijo el hombre acorazado, pero no importa. Tienes el %item% y es hora de regresar con %employer% para cobrar. | El %item% está en tu poder, pero ¿a qué costo? Hombres extraños, si es que puedes llamarlos así, atacaron a la compañía y juras que uno de ellos te señaló específicamente, como si hubieras cometido un crimen que iba más allá del espacio y el tiempo. En fin, no eres del tipo que se detiene en estas cosas. Estás aquí por la reliquia, que ya tienes, y por un buen pago que te espera con %employer%.\x7d"
+        es = "[img]gfx/ui/events/event_46.png[/img]\x7bTerminada la batalla y con el %item% en tu poder, le indicas a los hombres que se preparen para regresar con %employer%. No estás completamente seguro de quiénes o qué te acaban de atacar, pero en este momento es hora de cobrar. | Con la lucha terminada, examinas a tus atacantes. Están atrapados dentro de una armadura que no reconoces. %randombrother% intenta quitarle el casco a uno de los cadáveres, pero es en vano. Mira incrédulo al cuerpo.%SPEECH_ON%Es como si estuviera pegado allí, o fuera parte de él o algo así.%SPEECH_OFF%Les dices a los hombres que se preparen y estén listos para regresar con %employer%. No importa quiénes sean estos muertos, estás aquí para conseguir el %item% y esa parte está hecha. Ahora es el momento de cobrar. | Has conseguido el %item%, pero a costa de enfrentarte a un tipo de mal que nunca habías visto antes. Hombres acorazados, aparentemente muertos, pero operando en formaciones cerradas. %randombrother% sostiene el %item% y te pregunta qué hacer a continuación. Informas a los hombres que es hora de regresar con %employer%. | Observas el %item% y a los hombres que te atacaron por él. O, al menos, crees que te atacaron por él. El teniente enemigo parecía haber dicho algo, pero no puedes recordar qué era. Bueno, es hora de regresar con %employer% y cobrar. | No estás del todo seguro de lo que encontraste. %randombrother% pregunta si sabes lo que dijeron.%SPEECH_ON%Parece que te señalaban específicamente, señor.%SPEECH_OFF%Asintiendo, le dices al hombre que no estás seguro de lo que dijo el hombre acorazado, pero no importa. Tienes el %item% y es hora de regresar con %employer% para cobrar. | El %item% está en tu poder, pero ¿a qué precio? Hombres extraños, si es que puedes llamarlos así, atacaron a la compañía y juras que uno de ellos te señaló específicamente, como si hubieras cometido un crimen que iba más allá del espacio y el tiempo. En fin, no eres del tipo que se detiene en estas cosas. Estás aquí por la reliquia, que ya tienes, y por un buen pago que te espera con %employer%.\x7d"
     }
     {
         en = "Let's head back."
@@ -24160,6 +24153,12 @@ local pairs = [
         en = "Raided the enemy lands"
         es = "Saqueó las tierras enemigas"
     }
+    {
+        // "Raided " + DestinationName (raze_attached_location_contract.nut): el nombre de la localización, que tiene par
+        mode = "pattern"
+        en = "Raided <dest:str>"
+        es = "Saqueó <dest:t>"
+    }
     // FILE: scripts\contracts\contracts\raid_caravan_contract.nut
     {
         en = "Raid Caravan"
@@ -24253,7 +24252,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_97.png[/img]\x7bAs your men clean the field of any wounded, %randombrother% comes to you with a line of women and children being toted behind him. You raise your sword and ask what is this.%SPEECH_ON%Looks like they brought their families with them. What do you want us to do?%SPEECH_OFF%If you let them go, there's a good chance they'll spread word of your being here. If you kill them, well, that's got a cost that'll weigh heavy on any mind... | Having won the battle, your men spread out to collect the goods and make sure every caravan guard is good and dead. Unfortunately, not everyone you come across is dead - and not all of them grown men. A throng of women and children emerge from the ruins of the fight, slowly approaching with all the frailty of a wounded dog. Some are covered in blood, others have been shielded from the combat. %randombrother% asks what should be done with them.%SPEECH_ON%We should probably let them go because, well, look at them. But... they might tell someone. You know women and their big mouths.%SPEECH_OFF%The mercenary laughs nervously. One of the women clutches her bosom.%SPEECH_ON%We shan't tell a soul, we swear!%SPEECH_OFF% | The fighting over, you stumble across a party of women and children in the ruins of the caravan. They saunter over, seeming to understand that if they just took off running you'd have reason to chase. One of the women, clutching a babe close to her chest, pleads.%SPEECH_ON%Please, you've already done so much hurt and pain. Our fathers, husbands, brothers, you already killed them all. Is that not enough? Let us go.%SPEECH_OFF%%randombrother% spits.%SPEECH_ON%Them children seen what we did. They gonna grow up remembering it, too. And those women, well, they'll be telling everybody. That's what they do.%SPEECH_OFF%He looks toward you, gesturing toward a half-cocked blade.%SPEECH_ON%What do you want us to do, sir?%SPEECH_OFF%\x7d"
-        es = "[img]gfx/ui/events/event_97.png[/img]\x7bA medida que tus hombres limpian el campo de batalla de los heridos, %randombrother% se acerca a ti con una fila de mujeres y niños que son llevados detrás de él. Levantas tu espada y preguntas qué está pasando.%SPEECH_ON%Parece que trajeron a sus familias con ellos. ¿Qué quieres que hagamos?%SPEECH_OFF%Si los dejas ir, existe una buena posibilidad de que divulguen que estuviste aquí. Si los matas, bueno, eso tendrá un costo que pesará en cualquier mente... | Habiendo ganado la batalla, tus hombres se dispersan para recoger los bienes y asegurarse de que todos los guardias de la caravana estén muertos. Desafortunadamente, no todos los que encuentran están muertos, y no todos son hombres adultos. Una multitud de mujeres y niños emerge de los restos de la pelea, acercándose lentamente con toda la fragilidad de un perro herido. Algunos están cubiertos de sangre; a otros los han mantenido a salvo del combate. %randombrother% pregunta qué se debe hacer con ellos.%SPEECH_ON%Probablemente deberíamos dejarlos ir porque, mira cómo están. Pero... podrían contarle a alguien. Ya sabes cómo son las mujeres y sus bocas grandes.%SPEECH_OFF%El mercenario se ríe nerviosamente. Una de las mujeres se agarra el pecho.%SPEECH_ON%¡No diremos nada, lo juramos!%SPEECH_OFF% | Terminada la lucha, te encuentras con un grupo de mujeres y niños entre los restos de la caravana. Se acercan lentamente, como si comprendieran que si simplemente salieran corriendo tendrías motivos para perseguirlos. Una de las mujeres, abrazando a un bebé cerca de su pecho, suplica.%SPEECH_ON%Por favor, ya han causado tanto dolor y sufrimiento. Ya mataron a nuestros padres, esposos, hermanos, a todos ellos. ¿No es suficiente? Déjennos ir.%SPEECH_OFF%%randombrother% escupe.%SPEECH_ON%Esos niños vieron lo que hicimos. Crecerán recordándolo, y esas mujeres, bueno, contarán todo a todo el mundo. Eso es lo que hacen.%SPEECH_OFF%Mira en tu dirección, haciendo un gesto hacia una espada entreabierta.%SPEECH_ON%¿Qué quieres que hagamos, señor?%SPEECH_OFF%\x7d"
+        es = "[img]gfx/ui/events/event_97.png[/img]\x7bA medida que tus hombres limpian el campo de batalla de los heridos, %randombrother% se acerca a ti con una fila de mujeres y niños que son llevados detrás de él. Levantas tu espada y preguntas qué está pasando.%SPEECH_ON%Parece que trajeron a sus familias con ellos. ¿Qué quieres que hagamos?%SPEECH_OFF%Si los dejas ir, existe una buena posibilidad de que divulguen que estuviste aquí. Si los matas, bueno, eso tendrá un precio que pesará en cualquier mente... | Habiendo ganado la batalla, tus hombres se dispersan para recoger los bienes y asegurarse de que todos los guardias de la caravana estén muertos. Desafortunadamente, no todos los que encuentran están muertos, y no todos son hombres adultos. Una multitud de mujeres y niños emerge de los restos de la pelea, acercándose lentamente con toda la fragilidad de un perro herido. Algunos están cubiertos de sangre; a otros los han mantenido a salvo del combate. %randombrother% pregunta qué se debe hacer con ellos.%SPEECH_ON%Probablemente deberíamos dejarlos ir porque, mira cómo están. Pero... podrían contarle a alguien. Ya sabes cómo son las mujeres y sus bocas grandes.%SPEECH_OFF%El mercenario se ríe nerviosamente. Una de las mujeres se agarra el pecho.%SPEECH_ON%¡No diremos nada, lo juramos!%SPEECH_OFF% | Terminada la lucha, te encuentras con un grupo de mujeres y niños entre los restos de la caravana. Se acercan lentamente, como si comprendieran que si simplemente salieran corriendo tendrías motivos para perseguirlos. Una de las mujeres, abrazando a un bebé cerca de su pecho, suplica.%SPEECH_ON%Por favor, ya han causado tanto dolor y sufrimiento. Ya mataron a nuestros padres, esposos, hermanos, a todos ellos. ¿No es suficiente? Déjennos ir.%SPEECH_OFF%%randombrother% escupe.%SPEECH_ON%Esos niños vieron lo que hicimos. Crecerán recordándolo, y esas mujeres, bueno, contarán todo a todo el mundo. Eso es lo que hacen.%SPEECH_OFF%Mira en tu dirección, haciendo un gesto hacia una espada entreabierta.%SPEECH_ON%¿Qué quieres que hagamos, señor?%SPEECH_OFF%\x7d"
     }
     {
         en = "We're paid to leave no one alive, so that's what we'll do."
@@ -25976,32 +25975,6 @@ local pairs = [
         es = "<actor> ha huido de la batalla"
     }
     // FILE: scripts\entity\tactical\enemies\alp.nut
-    {
-        // Cantidades de tropa del tooltip de partida, ANTES de las golosas de artículo; el :t resuelve con los plurales de tropa
-        mode = "pattern"
-        en = "A few <troops:str>"
-        es = "Unos pocos <troops:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Some <troops:str>"
-        es = "Algunos <troops:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Many <troops:str>"
-        es = "Varios <troops:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Lots of <troops:str>"
-        es = "Muchos <troops:t>"
-    }
-    {
-        mode = "pattern"
-        en = "A plethora of <troops:str>"
-        es = "Una plétora de <troops:t>"
-    }
     // Las cantidades de tropa del tooltip de partida y del dialogo de combate,
     // enteras y una por una. Son world_entity.getTroopComposition() y
     // world_state.showCombatDialog(), que componen num + " " + plural, o bien
@@ -26031,1838 +26004,8 @@ local pairs = [
     // el genero y el numero no los arregla el runtime.
     {
         // @composicion
-        en = "A Wiederganger"
-        es = "Un wiederganger"
-    }
-    {
-        // @composicion
-        en = "A few Wiedergangers"
-        es = "Unos pocos wiedergangers"
-    }
-    {
-        // @composicion
-        en = "Some Wiedergangers"
-        es = "Algunos wiedergangers"
-    }
-    {
-        // @composicion
-        en = "Many Wiedergangers"
-        es = "Varios wiedergangers"
-    }
-    {
-        // @composicion
-        en = "Lots of Wiedergangers"
-        es = "Muchos wiedergangers"
-    }
-    {
-        // @composicion
-        en = "A plethora of Wiedergangers"
-        es = "Una plétora de wiedergangers"
-    }
-    {
-        // @composicion
-        en = "A Rachegeist"
-        es = "Un rachegeist"
-    }
-    {
-        // @composicion
-        en = "A few Rachegeists"
-        es = "Unos pocos rachegeists"
-    }
-    {
-        // @composicion
-        en = "Some Rachegeists"
-        es = "Algunos rachegeists"
-    }
-    {
-        // @composicion
-        en = "Many Rachegeists"
-        es = "Varios rachegeists"
-    }
-    {
-        // @composicion
-        en = "Lots of Rachegeists"
-        es = "Muchos rachegeists"
-    }
-    {
-        // @composicion
-        en = "A plethora of Rachegeists"
-        es = "Una plétora de rachegeists"
-    }
-    {
-        // @composicion
-        en = "A Geist"
-        es = "Un geist"
-    }
-    {
-        // @composicion
-        en = "A few Geists"
-        es = "Unos pocos geists"
-    }
-    {
-        // @composicion
-        en = "Some Geists"
-        es = "Algunos geists"
-    }
-    {
-        // @composicion
-        en = "Many Geists"
-        es = "Varios geists"
-    }
-    {
-        // @composicion
-        en = "Lots of Geists"
-        es = "Muchos geists"
-    }
-    {
-        // @composicion
-        en = "A plethora of Geists"
-        es = "Una plétora de geists"
-    }
-    {
-        // @composicion
-        en = "A Nachzehrer"
-        es = "Un nachzehrer"
-    }
-    {
-        // @composicion
-        en = "A few Nachzehrers"
-        es = "Unos pocos nachzehrers"
-    }
-    {
-        // @composicion
-        en = "Some Nachzehrers"
-        es = "Algunos nachzehrers"
-    }
-    {
-        // @composicion
-        en = "Many Nachzehrers"
-        es = "Varios nachzehrers"
-    }
-    {
-        // @composicion
-        en = "Lots of Nachzehrers"
-        es = "Muchos nachzehrers"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nachzehrers"
-        es = "Una plétora de nachzehrers"
-    }
-    {
-        // @composicion
-        en = "A Zweihander"
-        es = "Un zweihander"
-    }
-    {
-        // @composicion
-        en = "A few Zweihanders"
-        es = "Unos pocos zweihanders"
-    }
-    {
-        // @composicion
-        en = "Some Zweihanders"
-        es = "Algunos zweihanders"
-    }
-    {
-        // @composicion
-        en = "Many Zweihanders"
-        es = "Varios zweihanders"
-    }
-    {
-        // @composicion
-        en = "Lots of Zweihanders"
-        es = "Muchos zweihanders"
-    }
-    {
-        // @composicion
-        en = "A plethora of Zweihanders"
-        es = "Una plétora de zweihanders"
-    }
-    {
-        // @composicion
-        en = "A Lindwurm"
-        es = "Un lindwurm"
-    }
-    {
-        // @composicion
-        en = "A few Lindwurms"
-        es = "Unos pocos lindwurms"
-    }
-    {
-        // @composicion
-        en = "Some Lindwurms"
-        es = "Algunos lindwurms"
-    }
-    {
-        // @composicion
-        en = "Many Lindwurms"
-        es = "Varios lindwurms"
-    }
-    {
-        // @composicion
-        en = "Lots of Lindwurms"
-        es = "Muchos lindwurms"
-    }
-    {
-        // @composicion
-        en = "A plethora of Lindwurms"
-        es = "Una plétora de lindwurms"
-    }
-    {
-        // @composicion
-        en = "A Webknecht"
-        es = "Un webknecht"
-    }
-    {
-        // @composicion
-        en = "A few Webknechts"
-        es = "Unos pocos webknechts"
-    }
-    {
-        // @composicion
-        en = "Some Webknechts"
-        es = "Algunos webknechts"
-    }
-    {
-        // @composicion
-        en = "Many Webknechts"
-        es = "Varios webknechts"
-    }
-    {
-        // @composicion
-        en = "Lots of Webknechts"
-        es = "Muchos webknechts"
-    }
-    {
-        // @composicion
-        en = "A plethora of Webknechts"
-        es = "Una plétora de webknechts"
-    }
-    {
-        // @composicion
-        en = "An Alp"
-        es = "Un alp"
-    }
-    {
-        // @composicion
-        en = "A few Alps"
-        es = "Unos pocos alps"
-    }
-    {
-        // @composicion
-        en = "Some Alps"
-        es = "Algunos alps"
-    }
-    {
-        // @composicion
-        en = "Many Alps"
-        es = "Varios alps"
-    }
-    {
-        // @composicion
-        en = "Lots of Alps"
-        es = "Muchos alps"
-    }
-    {
-        // @composicion
-        en = "A plethora of Alps"
-        es = "Una plétora de alps"
-    }
-    {
-        // @composicion
-        en = "A Hexe"
-        es = "Una hexe"
-    }
-    {
-        // @composicion
-        en = "A few Hexen"
-        es = "Unas pocas hexen"
-    }
-    {
-        // @composicion
-        en = "Some Hexen"
-        es = "Algunas hexen"
-    }
-    {
-        // @composicion
-        en = "Many Hexen"
-        es = "Varias hexen"
-    }
-    {
-        // @composicion
-        en = "Lots of Hexen"
-        es = "Muchas hexen"
-    }
-    {
-        // @composicion
-        en = "A plethora of Hexen"
-        es = "Una plétora de hexen"
-    }
-    {
-        // @composicion
-        en = "A Schrat"
-        es = "Un schrat"
-    }
-    {
-        // @composicion
-        en = "A few Schrats"
-        es = "Unos pocos schrats"
-    }
-    {
-        // @composicion
-        en = "Some Schrats"
-        es = "Algunos schrats"
-    }
-    {
-        // @composicion
-        en = "Many Schrats"
-        es = "Varios schrats"
-    }
-    {
-        // @composicion
-        en = "Lots of Schrats"
-        es = "Muchos schrats"
-    }
-    {
-        // @composicion
-        en = "A plethora of Schrats"
-        es = "Una plétora de schrats"
-    }
-    {
-        // @composicion
-        en = "A Kraken"
-        es = "Un kraken"
-    }
-    {
-        // @composicion
-        en = "A few Kraken"
-        es = "Unos pocos kraken"
-    }
-    {
-        // @composicion
-        en = "Some Kraken"
-        es = "Algunos kraken"
-    }
-    {
-        // @composicion
-        en = "Many Kraken"
-        es = "Varios kraken"
-    }
-    {
-        // @composicion
-        en = "Lots of Kraken"
-        es = "Muchos kraken"
-    }
-    {
-        // @composicion
-        en = "A plethora of Kraken"
-        es = "Una plétora de kraken"
-    }
-    {
-        // @composicion
-        en = "An Ifrit"
-        es = "Un ifrit"
-    }
-    {
-        // @composicion
-        en = "A few Ifrits"
-        es = "Unos pocos ifrits"
-    }
-    {
-        // @composicion
-        en = "Some Ifrits"
-        es = "Algunos ifrits"
-    }
-    {
-        // @composicion
-        en = "Many Ifrits"
-        es = "Varios ifrits"
-    }
-    {
-        // @composicion
-        en = "Lots of Ifrits"
-        es = "Muchos ifrits"
-    }
-    {
-        // @composicion
-        en = "A plethora of Ifrits"
-        es = "Una plétora de ifrits"
-    }
-    {
-        // @composicion
-        en = "A Necromancer"
-        es = "Un nigromante"
-    }
-    {
-        // @composicion
-        en = "A few Necromancers"
-        es = "Unos pocos nigromantes"
-    }
-    {
-        // @composicion
-        en = "Some Necromancers"
-        es = "Algunos nigromantes"
-    }
-    {
-        // @composicion
-        en = "Many Necromancers"
-        es = "Varios nigromantes"
-    }
-    {
-        // @composicion
-        en = "Lots of Necromancers"
-        es = "Muchos nigromantes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Necromancers"
-        es = "Una plétora de nigromantes"
-    }
-    {
-        // @composicion
-        en = "An Armored Wiederganger"
-        es = "Un wiederganger con armadura"
-    }
-    {
-        // @composicion
-        en = "A few Armored Wiedergangers"
-        es = "Unos pocos wiedergangers con armadura"
-    }
-    {
-        // @composicion
-        en = "Some Armored Wiedergangers"
-        es = "Algunos wiedergangers con armadura"
-    }
-    {
-        // @composicion
-        en = "Many Armored Wiedergangers"
-        es = "Varios wiedergangers con armadura"
-    }
-    {
-        // @composicion
-        en = "Lots of Armored Wiedergangers"
-        es = "Muchos wiedergangers con armadura"
-    }
-    {
-        // @composicion
-        en = "A plethora of Armored Wiedergangers"
-        es = "Una plétora de wiedergangers con armadura"
-    }
-    {
-        // @composicion
-        en = "A Fallen Hero"
-        es = "Un héroe caído"
-    }
-    {
-        // @composicion
-        en = "A few Fallen Heroes"
-        es = "Unos pocos héroes caídos"
-    }
-    {
-        // @composicion
-        en = "Some Fallen Heroes"
-        es = "Algunos héroes caídos"
-    }
-    {
-        // @composicion
-        en = "Many Fallen Heroes"
-        es = "Varios héroes caídos"
-    }
-    {
-        // @composicion
-        en = "Lots of Fallen Heroes"
-        es = "Muchos héroes caídos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Fallen Heroes"
-        es = "Una plétora de héroes caídos"
-    }
-    {
-        // @composicion
-        en = "An Ancient Auxiliary"
-        es = "Un soldado auxiliar ancestral"
-    }
-    {
-        // @composicion
-        en = "A few Ancient Auxiliaries"
-        es = "Unos pocos soldados auxiliares ancestrales"
-    }
-    {
-        // @composicion
-        en = "Some Ancient Auxiliaries"
-        es = "Algunos soldados auxiliares ancestrales"
-    }
-    {
-        // @composicion
-        en = "Many Ancient Auxiliaries"
-        es = "Varios soldados auxiliares ancestrales"
-    }
-    {
-        // @composicion
-        en = "Lots of Ancient Auxiliaries"
-        es = "Muchos soldados auxiliares ancestrales"
-    }
-    {
-        // @composicion
-        en = "A plethora of Ancient Auxiliaries"
-        es = "Una plétora de soldados auxiliares ancestrales"
-    }
-    {
-        // @composicion
-        en = "An Ancient Legionary"
-        es = "Un legionario ancestral"
-    }
-    {
-        // @composicion
-        en = "A few Ancient Legionaries"
-        es = "Unos pocos legionarios ancestrales"
-    }
-    {
-        // @composicion
-        en = "Some Ancient Legionaries"
-        es = "Algunos legionarios ancestrales"
-    }
-    {
-        // @composicion
-        en = "Many Ancient Legionaries"
-        es = "Varios legionarios ancestrales"
-    }
-    {
-        // @composicion
-        en = "Lots of Ancient Legionaries"
-        es = "Muchos legionarios ancestrales"
-    }
-    {
-        // @composicion
-        en = "A plethora of Ancient Legionaries"
-        es = "Una plétora de legionarios ancestrales"
-    }
-    {
-        // @composicion
-        en = "An Ancient Honor Guard"
-        es = "Un guardia de honor ancestral"
-    }
-    {
-        // @composicion
-        en = "A few Ancient Honor Guards"
-        es = "Unos pocos guardias de honor ancestrales"
-    }
-    {
-        // @composicion
-        en = "Some Ancient Honor Guards"
-        es = "Algunos guardias de honor ancestrales"
-    }
-    {
-        // @composicion
-        en = "Many Ancient Honor Guards"
-        es = "Varios guardias de honor ancestrales"
-    }
-    {
-        // @composicion
-        en = "Lots of Ancient Honor Guards"
-        es = "Muchos guardias de honor ancestrales"
-    }
-    {
-        // @composicion
-        en = "A plethora of Ancient Honor Guards"
-        es = "Una plétora de guardias de honor ancestrales"
-    }
-    {
-        // @composicion
-        en = "An Ancient Priest"
-        es = "Un sacerdote ancestral"
-    }
-    {
-        // @composicion
-        en = "A few Ancient Priests"
-        es = "Unos pocos sacerdotes ancestrales"
-    }
-    {
-        // @composicion
-        en = "Some Ancient Priests"
-        es = "Algunos sacerdotes ancestrales"
-    }
-    {
-        // @composicion
-        en = "Many Ancient Priests"
-        es = "Varios sacerdotes ancestrales"
-    }
-    {
-        // @composicion
-        en = "Lots of Ancient Priests"
-        es = "Muchos sacerdotes ancestrales"
-    }
-    {
-        // @composicion
-        en = "A plethora of Ancient Priests"
-        es = "Una plétora de sacerdotes ancestrales"
-    }
-    {
-        // @composicion
         en = "A Conqueror"
         es = "El Conquistador"
-    }
-    {
-        // @composicion
-        en = "A Necrosavant"
-        es = "Un necrosavante"
-    }
-    {
-        // @composicion
-        en = "A few Necrosavants"
-        es = "Unos pocos necrosavantes"
-    }
-    {
-        // @composicion
-        en = "Some Necrosavants"
-        es = "Algunos necrosavantes"
-    }
-    {
-        // @composicion
-        en = "Many Necrosavants"
-        es = "Varios necrosavantes"
-    }
-    {
-        // @composicion
-        en = "Lots of Necrosavants"
-        es = "Muchos necrosavantes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Necrosavants"
-        es = "Una plétora de necrosavantes"
-    }
-    {
-        // @composicion
-        en = "An Orc Young"
-        es = "Un orco joven"
-    }
-    {
-        // @composicion
-        en = "A few Orc Young"
-        es = "Unos pocos orcos jóvenes"
-    }
-    {
-        // @composicion
-        en = "Some Orc Young"
-        es = "Algunos orcos jóvenes"
-    }
-    {
-        // @composicion
-        en = "Many Orc Young"
-        es = "Varios orcos jóvenes"
-    }
-    {
-        // @composicion
-        en = "Lots of Orc Young"
-        es = "Muchos orcos jóvenes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Orc Young"
-        es = "Una plétora de orcos jóvenes"
-    }
-    {
-        // @composicion
-        en = "An Orc Berserker"
-        es = "Un berserker orco"
-    }
-    {
-        // @composicion
-        en = "A few Orc Berserkers"
-        es = "Unos pocos berserkers orcos"
-    }
-    {
-        // @composicion
-        en = "Some Orc Berserkers"
-        es = "Algunos berserkers orcos"
-    }
-    {
-        // @composicion
-        en = "Many Orc Berserkers"
-        es = "Varios berserkers orcos"
-    }
-    {
-        // @composicion
-        en = "Lots of Orc Berserkers"
-        es = "Muchos berserkers orcos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Orc Berserkers"
-        es = "Una plétora de berserkers orcos"
-    }
-    {
-        // @composicion
-        en = "An Orc Warrior"
-        es = "Un guerrero orco"
-    }
-    {
-        // @composicion
-        en = "A few Orc Warriors"
-        es = "Unos pocos guerreros orcos"
-    }
-    {
-        // @composicion
-        en = "Some Orc Warriors"
-        es = "Algunos guerreros orcos"
-    }
-    {
-        // @composicion
-        en = "Many Orc Warriors"
-        es = "Varios guerreros orcos"
-    }
-    {
-        // @composicion
-        en = "Lots of Orc Warriors"
-        es = "Muchos guerreros orcos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Orc Warriors"
-        es = "Una plétora de guerreros orcos"
-    }
-    {
-        // @composicion
-        en = "An Orc Warlord"
-        es = "Un señor de la guerra orco"
-    }
-    {
-        // @composicion
-        en = "A few Orc Warlords"
-        es = "Unos pocos señores de la guerra orcos"
-    }
-    {
-        // @composicion
-        en = "Some Orc Warlords"
-        es = "Algunos señores de la guerra orcos"
-    }
-    {
-        // @composicion
-        en = "Many Orc Warlords"
-        es = "Varios señores de la guerra orcos"
-    }
-    {
-        // @composicion
-        en = "Lots of Orc Warlords"
-        es = "Muchos señores de la guerra orcos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Orc Warlords"
-        es = "Una plétora de señores de la guerra orcos"
-    }
-    {
-        // @composicion
-        en = "A Militia"
-        es = "Un miliciano"
-    }
-    {
-        // @composicion
-        en = "A few Militia"
-        es = "Unos pocos milicianos"
-    }
-    {
-        // @composicion
-        en = "Some Militia"
-        es = "Algunos milicianos"
-    }
-    {
-        // @composicion
-        en = "Many Militia"
-        es = "Varios milicianos"
-    }
-    {
-        // @composicion
-        en = "Lots of Militia"
-        es = "Muchos milicianos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Militia"
-        es = "Una plétora de milicianos"
-    }
-    {
-        // @composicion
-        en = "A Militia Marksman"
-        es = "Un tirador miliciano"
-    }
-    {
-        // @composicion
-        en = "A few Militia Marksmen"
-        es = "Unos pocos tiradores milicianos"
-    }
-    {
-        // @composicion
-        en = "Some Militia Marksmen"
-        es = "Algunos tiradores milicianos"
-    }
-    {
-        // @composicion
-        en = "Many Militia Marksmen"
-        es = "Varios tiradores milicianos"
-    }
-    {
-        // @composicion
-        en = "Lots of Militia Marksmen"
-        es = "Muchos tiradores milicianos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Militia Marksmen"
-        es = "Una plétora de tiradores milicianos"
-    }
-    {
-        // @composicion
-        en = "A Militia Veteran"
-        es = "Un miliciano veterano"
-    }
-    {
-        // @composicion
-        en = "A few Militia Veterans"
-        es = "Unos pocos milicianos veteranos"
-    }
-    {
-        // @composicion
-        en = "Some Militia Veterans"
-        es = "Algunos milicianos veteranos"
-    }
-    {
-        // @composicion
-        en = "Many Militia Veterans"
-        es = "Varios milicianos veteranos"
-    }
-    {
-        // @composicion
-        en = "Lots of Militia Veterans"
-        es = "Muchos milicianos veteranos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Militia Veterans"
-        es = "Una plétora de milicianos veteranos"
-    }
-    {
-        // @composicion
-        en = "A Militia Captain"
-        es = "Un capitán miliciano"
-    }
-    {
-        // @composicion
-        en = "A few Militia Captains"
-        es = "Unos pocos capitanes milicianos"
-    }
-    {
-        // @composicion
-        en = "Some Militia Captains"
-        es = "Algunos capitanes milicianos"
-    }
-    {
-        // @composicion
-        en = "Many Militia Captains"
-        es = "Varios capitanes milicianos"
-    }
-    {
-        // @composicion
-        en = "Lots of Militia Captains"
-        es = "Muchos capitanes milicianos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Militia Captains"
-        es = "Una plétora de capitanes milicianos"
-    }
-    {
-        // @composicion
-        en = "A Bounty Hunter"
-        es = "Un cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "A few Bounty Hunters"
-        es = "Unos pocos cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "Some Bounty Hunters"
-        es = "Algunos cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "Many Bounty Hunters"
-        es = "Varios cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "Lots of Bounty Hunters"
-        es = "Muchos cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Bounty Hunters"
-        es = "Una plétora de cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "A Peasant"
-        es = "Un campesino"
-    }
-    {
-        // @composicion
-        en = "A few Peasants"
-        es = "Unos pocos campesinos"
-    }
-    {
-        // @composicion
-        en = "Some Peasants"
-        es = "Algunos campesinos"
-    }
-    {
-        // @composicion
-        en = "Many Peasants"
-        es = "Varios campesinos"
-    }
-    {
-        // @composicion
-        en = "Lots of Peasants"
-        es = "Muchos campesinos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Peasants"
-        es = "Una plétora de campesinos"
-    }
-    {
-        // @composicion
-        en = "A Caravan Hand"
-        es = "Un ayudante de caravana"
-    }
-    {
-        // @composicion
-        en = "A few Caravan Hands"
-        es = "Unos pocos ayudantes de caravana"
-    }
-    {
-        // @composicion
-        en = "Some Caravan Hands"
-        es = "Algunos ayudantes de caravana"
-    }
-    {
-        // @composicion
-        en = "Many Caravan Hands"
-        es = "Varios ayudantes de caravana"
-    }
-    {
-        // @composicion
-        en = "Lots of Caravan Hands"
-        es = "Muchos ayudantes de caravana"
-    }
-    {
-        // @composicion
-        en = "A plethora of Caravan Hands"
-        es = "Una plétora de ayudantes de caravana"
-    }
-    {
-        // @composicion
-        en = "A Caravan Guard"
-        es = "Un guardia de caravana"
-    }
-    {
-        // @composicion
-        en = "A few Caravan Guards"
-        es = "Unos pocos guardias de caravana"
-    }
-    {
-        // @composicion
-        en = "Some Caravan Guards"
-        es = "Algunos guardias de caravana"
-    }
-    {
-        // @composicion
-        en = "Many Caravan Guards"
-        es = "Varios guardias de caravana"
-    }
-    {
-        // @composicion
-        en = "Lots of Caravan Guards"
-        es = "Muchos guardias de caravana"
-    }
-    {
-        // @composicion
-        en = "A plethora of Caravan Guards"
-        es = "Una plétora de guardias de caravana"
-    }
-    {
-        // @composicion
-        en = "A Caravan Cart"
-        es = "Un carro de caravana"
-    }
-    {
-        // @composicion
-        en = "A few Caravan Carts"
-        es = "Unos pocos carros de caravana"
-    }
-    {
-        // @composicion
-        en = "Some Caravan Carts"
-        es = "Algunos carros de caravana"
-    }
-    {
-        // @composicion
-        en = "Many Caravan Carts"
-        es = "Varios carros de caravana"
-    }
-    {
-        // @composicion
-        en = "Lots of Caravan Carts"
-        es = "Muchos carros de caravana"
-    }
-    {
-        // @composicion
-        en = "A plethora of Caravan Carts"
-        es = "Una plétora de carros de caravana"
-    }
-    {
-        // @composicion
-        en = "A Footman"
-        es = "Un soldado a pie"
-    }
-    {
-        // @composicion
-        en = "A few Footmen"
-        es = "Unos pocos soldados a pie"
-    }
-    {
-        // @composicion
-        en = "Some Footmen"
-        es = "Algunos soldados a pie"
-    }
-    {
-        // @composicion
-        en = "Many Footmen"
-        es = "Varios soldados a pie"
-    }
-    {
-        // @composicion
-        en = "Lots of Footmen"
-        es = "Muchos soldados a pie"
-    }
-    {
-        // @composicion
-        en = "A plethora of Footmen"
-        es = "Una plétora de soldados a pie"
-    }
-    {
-        // @composicion
-        en = "A Billman"
-        es = "Un soldado de guja"
-    }
-    {
-        // @composicion
-        en = "A few Billmen"
-        es = "Unos pocos soldados de guja"
-    }
-    {
-        // @composicion
-        en = "Some Billmen"
-        es = "Algunos soldados de guja"
-    }
-    {
-        // @composicion
-        en = "Many Billmen"
-        es = "Varios soldados de guja"
-    }
-    {
-        // @composicion
-        en = "Lots of Billmen"
-        es = "Muchos soldados de guja"
-    }
-    {
-        // @composicion
-        en = "A plethora of Billmen"
-        es = "Una plétora de soldados de guja"
-    }
-    {
-        // @composicion
-        en = "An Arbalester"
-        es = "Un arbalestero"
-    }
-    {
-        // @composicion
-        en = "A few Arbalesters"
-        es = "Unos pocos arbalesteros"
-    }
-    {
-        // @composicion
-        en = "Some Arbalesters"
-        es = "Algunos arbalesteros"
-    }
-    {
-        // @composicion
-        en = "Many Arbalesters"
-        es = "Varios arbalesteros"
-    }
-    {
-        // @composicion
-        en = "Lots of Arbalesters"
-        es = "Muchos arbalesteros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Arbalesters"
-        es = "Una plétora de arbalesteros"
-    }
-    {
-        // @composicion
-        en = "A Standard Bearer"
-        es = "Un abanderado"
-    }
-    {
-        // @composicion
-        en = "A few Standard Bearers"
-        es = "Unos pocos abanderados"
-    }
-    {
-        // @composicion
-        en = "Some Standard Bearers"
-        es = "Algunos abanderados"
-    }
-    {
-        // @composicion
-        en = "Many Standard Bearers"
-        es = "Varios abanderados"
-    }
-    {
-        // @composicion
-        en = "Lots of Standard Bearers"
-        es = "Muchos abanderados"
-    }
-    {
-        // @composicion
-        en = "A plethora of Standard Bearers"
-        es = "Una plétora de abanderados"
-    }
-    {
-        // @composicion
-        en = "A Sergeant"
-        es = "Un sargento"
-    }
-    {
-        // @composicion
-        en = "A few Sergeants"
-        es = "Unos pocos sargentos"
-    }
-    {
-        // @composicion
-        en = "Some Sergeants"
-        es = "Algunos sargentos"
-    }
-    {
-        // @composicion
-        en = "Many Sergeants"
-        es = "Varios sargentos"
-    }
-    {
-        // @composicion
-        en = "Lots of Sergeants"
-        es = "Muchos sargentos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Sergeants"
-        es = "Una plétora de sargentos"
-    }
-    {
-        // @composicion
-        en = "A Knight"
-        es = "Un caballero"
-    }
-    {
-        // @composicion
-        en = "A few Knights"
-        es = "Unos pocos caballeros"
-    }
-    {
-        // @composicion
-        en = "Some Knights"
-        es = "Algunos caballeros"
-    }
-    {
-        // @composicion
-        en = "Many Knights"
-        es = "Varios caballeros"
-    }
-    {
-        // @composicion
-        en = "Lots of Knights"
-        es = "Muchos caballeros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Knights"
-        es = "Una plétora de caballeros"
-    }
-    {
-        // @composicion
-        en = "A Donkey"
-        es = "Un burro"
-    }
-    {
-        // @composicion
-        en = "A few Donkeys"
-        es = "Unos pocos burros"
-    }
-    {
-        // @composicion
-        en = "Some Donkeys"
-        es = "Algunos burros"
-    }
-    {
-        // @composicion
-        en = "Many Donkeys"
-        es = "Varios burros"
-    }
-    {
-        // @composicion
-        en = "Lots of Donkeys"
-        es = "Muchos burros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Donkeys"
-        es = "Una plétora de burros"
-    }
-    {
-        // @composicion
-        en = "A Brigand Thug"
-        es = "Un matón bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Thugs"
-        es = "Unos pocos matones bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Thugs"
-        es = "Algunos matones bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Thugs"
-        es = "Varios matones bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Thugs"
-        es = "Muchos matones bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Thugs"
-        es = "Una plétora de matones bandidos"
-    }
-    {
-        // @composicion
-        en = "A Brigand Poacher"
-        es = "Un cazador furtivo bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Poachers"
-        es = "Unos pocos cazadores furtivos bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Poachers"
-        es = "Algunos cazadores furtivos bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Poachers"
-        es = "Varios cazadores furtivos bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Poachers"
-        es = "Muchos cazadores furtivos bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Poachers"
-        es = "Una plétora de cazadores furtivos bandidos"
-    }
-    {
-        // @composicion
-        en = "A Brigand Marksman"
-        es = "Un tirador bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Marksmen"
-        es = "Unos pocos tiradores bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Marksmen"
-        es = "Algunos tiradores bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Marksmen"
-        es = "Varios tiradores bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Marksmen"
-        es = "Muchos tiradores bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Marksmen"
-        es = "Una plétora de tiradores bandidos"
-    }
-    {
-        // @composicion
-        en = "A Brigand Raider"
-        es = "Un asaltante bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Raiders"
-        es = "Unos pocos asaltantes bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Raiders"
-        es = "Algunos asaltantes bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Raiders"
-        es = "Varios asaltantes bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Raiders"
-        es = "Muchos asaltantes bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Raiders"
-        es = "Una plétora de asaltantes bandidos"
-    }
-    {
-        // @composicion
-        en = "A Brigand Leader"
-        es = "Un líder bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Leaders"
-        es = "Unos pocos líderes bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Leaders"
-        es = "Algunos líderes bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Leaders"
-        es = "Varios líderes bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Leaders"
-        es = "Muchos líderes bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Leaders"
-        es = "Una plétora de líderes bandidos"
-    }
-    {
-        // @composicion
-        en = "A Goblin Ambusher"
-        es = "Un emboscador goblin"
-    }
-    {
-        // @composicion
-        en = "A few Goblin Ambushers"
-        es = "Unos pocos emboscadores goblins"
-    }
-    {
-        // @composicion
-        en = "Some Goblin Ambushers"
-        es = "Algunos emboscadores goblins"
-    }
-    {
-        // @composicion
-        en = "Many Goblin Ambushers"
-        es = "Varios emboscadores goblins"
-    }
-    {
-        // @composicion
-        en = "Lots of Goblin Ambushers"
-        es = "Muchos emboscadores goblins"
-    }
-    {
-        // @composicion
-        en = "A plethora of Goblin Ambushers"
-        es = "Una plétora de emboscadores goblins"
-    }
-    {
-        // @composicion
-        en = "A Goblin Skirmisher"
-        es = "Un escaramuzador goblin"
-    }
-    {
-        // @composicion
-        en = "A few Goblin Skirmishers"
-        es = "Unos pocos escaramuzadores goblins"
-    }
-    {
-        // @composicion
-        en = "Some Goblin Skirmishers"
-        es = "Algunos escaramuzadores goblins"
-    }
-    {
-        // @composicion
-        en = "Many Goblin Skirmishers"
-        es = "Varios escaramuzadores goblins"
-    }
-    {
-        // @composicion
-        en = "Lots of Goblin Skirmishers"
-        es = "Muchos escaramuzadores goblins"
-    }
-    {
-        // @composicion
-        en = "A plethora of Goblin Skirmishers"
-        es = "Una plétora de escaramuzadores goblins"
-    }
-    {
-        // @composicion
-        en = "A Goblin Overseer"
-        es = "Un capataz goblin"
-    }
-    {
-        // @composicion
-        en = "A few Goblin Overseers"
-        es = "Unos pocos capataces goblins"
-    }
-    {
-        // @composicion
-        en = "Some Goblin Overseers"
-        es = "Algunos capataces goblins"
-    }
-    {
-        // @composicion
-        en = "Many Goblin Overseers"
-        es = "Varios capataces goblins"
-    }
-    {
-        // @composicion
-        en = "Lots of Goblin Overseers"
-        es = "Muchos capataces goblins"
-    }
-    {
-        // @composicion
-        en = "A plethora of Goblin Overseers"
-        es = "Una plétora de capataces goblins"
-    }
-    {
-        // @composicion
-        en = "A Goblin Shaman"
-        es = "Un chamán goblin"
-    }
-    {
-        // @composicion
-        en = "A few Goblin Shamans"
-        es = "Unos pocos chamanes goblins"
-    }
-    {
-        // @composicion
-        en = "Some Goblin Shamans"
-        es = "Algunos chamanes goblins"
-    }
-    {
-        // @composicion
-        en = "Many Goblin Shamans"
-        es = "Varios chamanes goblins"
-    }
-    {
-        // @composicion
-        en = "Lots of Goblin Shamans"
-        es = "Muchos chamanes goblins"
-    }
-    {
-        // @composicion
-        en = "A plethora of Goblin Shamans"
-        es = "Una plétora de chamanes goblins"
-    }
-    {
-        // @composicion
-        en = "A Goblin Wolfrider"
-        es = "Un jinete lobo goblin"
-    }
-    {
-        // @composicion
-        en = "A few Goblin Wolfriders"
-        es = "Unos pocos jinetes lobo goblins"
-    }
-    {
-        // @composicion
-        en = "Some Goblin Wolfriders"
-        es = "Algunos jinetes lobo goblins"
-    }
-    {
-        // @composicion
-        en = "Many Goblin Wolfriders"
-        es = "Varios jinetes lobo goblins"
-    }
-    {
-        // @composicion
-        en = "Lots of Goblin Wolfriders"
-        es = "Muchos jinetes lobo goblins"
-    }
-    {
-        // @composicion
-        en = "A plethora of Goblin Wolfriders"
-        es = "Una plétora de jinetes lobo goblins"
-    }
-    {
-        // @composicion
-        en = "A Wolf"
-        es = "Un lobo"
-    }
-    {
-        // @composicion
-        en = "A few Wolves"
-        es = "Unos pocos lobos"
-    }
-    {
-        // @composicion
-        en = "Some Wolves"
-        es = "Algunos lobos"
-    }
-    {
-        // @composicion
-        en = "Many Wolves"
-        es = "Varios lobos"
-    }
-    {
-        // @composicion
-        en = "Lots of Wolves"
-        es = "Muchos lobos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Wolves"
-        es = "Una plétora de lobos"
-    }
-    {
-        // @composicion
-        en = "A Wardog"
-        es = "Un perro de guerra"
-    }
-    {
-        // @composicion
-        en = "A few Wardogs"
-        es = "Unos pocos perros de guerra"
-    }
-    {
-        // @composicion
-        en = "Some Wardogs"
-        es = "Algunos perros de guerra"
-    }
-    {
-        // @composicion
-        en = "Many Wardogs"
-        es = "Varios perros de guerra"
-    }
-    {
-        // @composicion
-        en = "Lots of Wardogs"
-        es = "Muchos perros de guerra"
-    }
-    {
-        // @composicion
-        en = "A plethora of Wardogs"
-        es = "Una plétora de perros de guerra"
-    }
-    {
-        // @composicion
-        en = "An Armored Wardog"
-        es = "Un perro de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "A few Armored Wardogs"
-        es = "Unos pocos perros de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "Some Armored Wardogs"
-        es = "Algunos perros de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "Many Armored Wardogs"
-        es = "Varios perros de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "Lots of Armored Wardogs"
-        es = "Muchos perros de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "A plethora of Armored Wardogs"
-        es = "Una plétora de perros de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "A Mercenary"
-        es = "Un mercenario"
-    }
-    {
-        // @composicion
-        en = "A few Mercenaries"
-        es = "Unos pocos mercenarios"
-    }
-    {
-        // @composicion
-        en = "Some Mercenaries"
-        es = "Algunos mercenarios"
-    }
-    {
-        // @composicion
-        en = "Many Mercenaries"
-        es = "Varios mercenarios"
-    }
-    {
-        // @composicion
-        en = "Lots of Mercenaries"
-        es = "Muchos mercenarios"
-    }
-    {
-        // @composicion
-        en = "A plethora of Mercenaries"
-        es = "Una plétora de mercenarios"
-    }
-    {
-        // @composicion
-        en = "A Swordmaster"
-        es = "Un maestro espadachín"
-    }
-    {
-        // @composicion
-        en = "A few Swordmasters"
-        es = "Unos pocos maestros espadachines"
-    }
-    {
-        // @composicion
-        en = "Some Swordmasters"
-        es = "Algunos maestros espadachines"
-    }
-    {
-        // @composicion
-        en = "Many Swordmasters"
-        es = "Varios maestros espadachines"
-    }
-    {
-        // @composicion
-        en = "Lots of Swordmasters"
-        es = "Muchos maestros espadachines"
-    }
-    {
-        // @composicion
-        en = "A plethora of Swordmasters"
-        es = "Una plétora de maestros espadachines"
-    }
-    {
-        // @composicion
-        en = "A Hedge Knight"
-        es = "Un caballero errante"
-    }
-    {
-        // @composicion
-        en = "A few Hedge Knights"
-        es = "Unos pocos caballeros errantes"
-    }
-    {
-        // @composicion
-        en = "Some Hedge Knights"
-        es = "Algunos caballeros errantes"
-    }
-    {
-        // @composicion
-        en = "Many Hedge Knights"
-        es = "Varios caballeros errantes"
-    }
-    {
-        // @composicion
-        en = "Lots of Hedge Knights"
-        es = "Muchos caballeros errantes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Hedge Knights"
-        es = "Una plétora de caballeros errantes"
-    }
-    {
-        // @composicion
-        en = "A Master Archer"
-        es = "Un maestro arquero"
-    }
-    {
-        // @composicion
-        en = "A few Master Archers"
-        es = "Unos pocos maestros arqueros"
-    }
-    {
-        // @composicion
-        en = "Some Master Archers"
-        es = "Algunos maestros arqueros"
-    }
-    {
-        // @composicion
-        en = "Many Master Archers"
-        es = "Varios maestros arqueros"
-    }
-    {
-        // @composicion
-        en = "Lots of Master Archers"
-        es = "Muchos maestros arqueros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Master Archers"
-        es = "Una plétora de maestros arqueros"
-    }
-    {
-        // @composicion
-        en = "A Greenskin Catapult"
-        es = "Una catapulta pielverde"
-    }
-    {
-        // @composicion
-        en = "A few Greenskin Catapults"
-        es = "Unas pocas catapultas pielverde"
-    }
-    {
-        // @composicion
-        en = "Some Greenskin Catapults"
-        es = "Algunas catapultas pielverde"
-    }
-    {
-        // @composicion
-        en = "Many Greenskin Catapults"
-        es = "Varias catapultas pielverde"
-    }
-    {
-        // @composicion
-        en = "Lots of Greenskin Catapults"
-        es = "Muchas catapultas pielverde"
-    }
-    {
-        // @composicion
-        en = "A plethora of Greenskin Catapults"
-        es = "Una plétora de catapultas pielverde"
-    }
-    {
-        // @composicion
-        en = "A Cultist"
-        es = "Un cultista"
-    }
-    {
-        // @composicion
-        en = "A few Cultists"
-        es = "Unos pocos cultistas"
-    }
-    {
-        // @composicion
-        en = "Some Cultists"
-        es = "Algunos cultistas"
-    }
-    {
-        // @composicion
-        en = "Many Cultists"
-        es = "Varios cultistas"
-    }
-    {
-        // @composicion
-        en = "Lots of Cultists"
-        es = "Muchos cultistas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Cultists"
-        es = "Una plétora de cultistas"
-    }
-    {
-        // @composicion
-        en = "A Direwolf"
-        es = "Un lobo huargo"
-    }
-    {
-        // @composicion
-        en = "A few Direwolves"
-        es = "Unos pocos lobos huargo"
-    }
-    {
-        // @composicion
-        en = "Some Direwolves"
-        es = "Algunos lobos huargo"
-    }
-    {
-        // @composicion
-        en = "Many Direwolves"
-        es = "Varios lobos huargo"
-    }
-    {
-        // @composicion
-        en = "Lots of Direwolves"
-        es = "Muchos lobos huargo"
-    }
-    {
-        // @composicion
-        en = "A plethora of Direwolves"
-        es = "Una plétora de lobos huargo"
-    }
-    {
-        // @composicion
-        en = "An Unhold"
-        es = "Un trol"
-    }
-    {
-        // @composicion
-        en = "A few Unholds"
-        es = "Unos pocos troles"
-    }
-    {
-        // @composicion
-        en = "Some Unholds"
-        es = "Algunos troles"
-    }
-    {
-        // @composicion
-        en = "Many Unholds"
-        es = "Varios troles"
-    }
-    {
-        // @composicion
-        en = "Lots of Unholds"
-        es = "Muchos troles"
-    }
-    {
-        // @composicion
-        en = "A plethora of Unholds"
-        es = "Una plétora de troles"
     }
     {
         // @composicion
@@ -27871,418 +26014,8 @@ local pairs = [
     }
     {
         // @composicion
-        en = "A few Webknecht Eggs"
-        es = "Unos pocos huevos de webknecht"
-    }
-    {
-        // @composicion
-        en = "Some Webknecht Eggs"
-        es = "Algunos huevos de webknecht"
-    }
-    {
-        // @composicion
-        en = "Many Webknecht Eggs"
-        es = "Varios huevos de webknecht"
-    }
-    {
-        // @composicion
-        en = "Lots of Webknecht Eggs"
-        es = "Muchos huevos de webknecht"
-    }
-    {
-        // @composicion
-        en = "A plethora of Webknecht Eggs"
-        es = "Una plétora de huevos de webknecht"
-    }
-    {
-        // @composicion
-        en = "A Sapling"
-        es = "Un árbol joven"
-    }
-    {
-        // @composicion
-        en = "A few Saplings"
-        es = "Unos pocos árboles jóvenes"
-    }
-    {
-        // @composicion
-        en = "Some Saplings"
-        es = "Algunos árboles jóvenes"
-    }
-    {
-        // @composicion
-        en = "Many Saplings"
-        es = "Varios árboles jóvenes"
-    }
-    {
-        // @composicion
-        en = "Lots of Saplings"
-        es = "Muchos árboles jóvenes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Saplings"
-        es = "Una plétora de árboles jóvenes"
-    }
-    {
-        // @composicion
-        en = "A Wildman"
-        es = "Un salvaje"
-    }
-    {
-        // @composicion
-        en = "A few Wildmen"
-        es = "Unos pocos salvajes"
-    }
-    {
-        // @composicion
-        en = "Some Wildmen"
-        es = "Algunos salvajes"
-    }
-    {
-        // @composicion
-        en = "Many Wildmen"
-        es = "Varios salvajes"
-    }
-    {
-        // @composicion
-        en = "Lots of Wildmen"
-        es = "Muchos salvajes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Wildmen"
-        es = "Una plétora de salvajes"
-    }
-    {
-        // @composicion
-        en = "An Irrlicht"
-        es = "Un fuego fatuo"
-    }
-    {
-        // @composicion
-        en = "A few Irrlicht"
-        es = "Unos pocos fuegos fatuos"
-    }
-    {
-        // @composicion
-        en = "Some Irrlicht"
-        es = "Algunos fuegos fatuos"
-    }
-    {
-        // @composicion
-        en = "Many Irrlicht"
-        es = "Varios fuegos fatuos"
-    }
-    {
-        // @composicion
-        en = "Lots of Irrlicht"
-        es = "Muchos fuegos fatuos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Irrlicht"
-        es = "Una plétora de fuegos fatuos"
-    }
-    {
-        // @composicion
-        en = "A Fallen Betrayer"
-        es = "Un traidor caído"
-    }
-    {
-        // @composicion
-        en = "A few Fallen Betrayers"
-        es = "Unos pocos traidores caídos"
-    }
-    {
-        // @composicion
-        en = "Some Fallen Betrayers"
-        es = "Algunos traidores caídos"
-    }
-    {
-        // @composicion
-        en = "Many Fallen Betrayers"
-        es = "Varios traidores caídos"
-    }
-    {
-        // @composicion
-        en = "Lots of Fallen Betrayers"
-        es = "Muchos traidores caídos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Fallen Betrayers"
-        es = "Una plétora de traidores caídos"
-    }
-    {
-        // @composicion
-        en = "A Nightmare"
-        es = "Una pesadilla"
-    }
-    {
-        // @composicion
-        en = "A few Nightmares"
-        es = "Unas pocas pesadillas"
-    }
-    {
-        // @composicion
-        en = "Some Nightmares"
-        es = "Algunas pesadillas"
-    }
-    {
-        // @composicion
-        en = "Many Nightmares"
-        es = "Varias pesadillas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nightmares"
-        es = "Muchas pesadillas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nightmares"
-        es = "Una plétora de pesadillas"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Thrall"
-        es = "Un thrall bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Thralls"
-        es = "Unos pocos thralls bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Thralls"
-        es = "Algunos thralls bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Thralls"
-        es = "Varios thralls bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Thralls"
-        es = "Muchos thralls bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Thralls"
-        es = "Una plétora de thralls bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Reaver"
-        es = "Un asaltante bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Reavers"
-        es = "Unos pocos asaltantes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Reavers"
-        es = "Algunos asaltantes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Reavers"
-        es = "Varios asaltantes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Reavers"
-        es = "Muchos asaltantes bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Reavers"
-        es = "Una plétora de asaltantes bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Chosen"
-        es = "Un elegido bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Chosen"
-        es = "Unos pocos elegidos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Chosen"
-        es = "Algunos elegidos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Chosen"
-        es = "Varios elegidos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Chosen"
-        es = "Muchos elegidos bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Chosen"
-        es = "Una plétora de elegidos bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Drummer"
-        es = "Un tamborilero bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Drummers"
-        es = "Unos pocos tamborileros bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Drummers"
-        es = "Algunos tamborileros bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Drummers"
-        es = "Varios tamborileros bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Drummers"
-        es = "Muchos tamborileros bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Drummers"
-        es = "Una plétora de tamborileros bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Beastmaster"
-        es = "Un maestro de bestias bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Beastmasters"
-        es = "Unos pocos maestros de bestias bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Beastmasters"
-        es = "Algunos maestros de bestias bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Beastmasters"
-        es = "Varios maestros de bestias bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Beastmasters"
-        es = "Muchos maestros de bestias bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Beastmasters"
-        es = "Una plétora de maestros de bestias bárbaros"
-    }
-    {
-        // @composicion
-        en = "An Armored Unhold"
-        es = "Un trol acorazado"
-    }
-    {
-        // @composicion
-        en = "A few Armored Unholds"
-        es = "Unos pocos troles acorazados"
-    }
-    {
-        // @composicion
-        en = "Some Armored Unholds"
-        es = "Algunos troles acorazados"
-    }
-    {
-        // @composicion
-        en = "Many Armored Unholds"
-        es = "Varios troles acorazados"
-    }
-    {
-        // @composicion
-        en = "Lots of Armored Unholds"
-        es = "Muchos troles acorazados"
-    }
-    {
-        // @composicion
-        en = "A plethora of Armored Unholds"
-        es = "Una plétora de troles acorazados"
-    }
-    {
-        // @composicion
         en = "A Barbarian King"
         es = "Un rey bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Kings"
-        es = "Unos pocos reyes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Kings"
-        es = "Algunos reyes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Kings"
-        es = "Varios reyes bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Kings"
-        es = "Muchos reyes bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Kings"
-        es = "Una plétora de reyes bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Warhound"
-        es = "Un mastín de guerra"
-    }
-    {
-        // @composicion
-        en = "A few Warhounds"
-        es = "Unos pocos mastines de guerra"
-    }
-    {
-        // @composicion
-        en = "Some Warhounds"
-        es = "Algunos mastines de guerra"
-    }
-    {
-        // @composicion
-        en = "Many Warhounds"
-        es = "Varios mastines de guerra"
-    }
-    {
-        // @composicion
-        en = "Lots of Warhounds"
-        es = "Muchos mastines de guerra"
-    }
-    {
-        // @composicion
-        en = "A plethora of Warhounds"
-        es = "Una plétora de mastines de guerra"
     }
     {
         // @composicion
@@ -28291,968 +26024,13 @@ local pairs = [
     }
     {
         // @composicion
-        en = "A few Beasts of Winter"
-        es = "Unas pocas bestias del invierno"
-    }
-    {
-        // @composicion
-        en = "Some Beasts of Winter"
-        es = "Algunas bestias del invierno"
-    }
-    {
-        // @composicion
-        en = "Many Beasts of Winter"
-        es = "Varias bestias del invierno"
-    }
-    {
-        // @composicion
-        en = "Lots of Beasts of Winter"
-        es = "Muchas bestias del invierno"
-    }
-    {
-        // @composicion
-        en = "A plethora of Beasts of Winter"
-        es = "Una plétora de bestias del invierno"
-    }
-    {
-        // @composicion
-        en = "A Barbarian Madman"
-        es = "Un loco bárbaro"
-    }
-    {
-        // @composicion
-        en = "A few Barbarian Madmen"
-        es = "Unos pocos locos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Some Barbarian Madmen"
-        es = "Algunos locos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Many Barbarian Madmen"
-        es = "Varios locos bárbaros"
-    }
-    {
-        // @composicion
-        en = "Lots of Barbarian Madmen"
-        es = "Muchos locos bárbaros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Barbarian Madmen"
-        es = "Una plétora de locos bárbaros"
-    }
-    {
-        // @composicion
-        en = "A Serpent"
-        es = "Una serpiente"
-    }
-    {
-        // @composicion
-        en = "A few Serpents"
-        es = "Unas pocas serpientes"
-    }
-    {
-        // @composicion
-        en = "Some Serpents"
-        es = "Algunas serpientes"
-    }
-    {
-        // @composicion
-        en = "Many Serpents"
-        es = "Varias serpientes"
-    }
-    {
-        // @composicion
-        en = "Lots of Serpents"
-        es = "Muchas serpientes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Serpents"
-        es = "Una plétora de serpientes"
-    }
-    {
-        // @composicion
-        en = "A Hyena"
-        es = "Una hiena"
-    }
-    {
-        // @composicion
-        en = "A few Hyenas"
-        es = "Unas pocas hienas"
-    }
-    {
-        // @composicion
-        en = "Some Hyenas"
-        es = "Algunas hienas"
-    }
-    {
-        // @composicion
-        en = "Many Hyenas"
-        es = "Varias hienas"
-    }
-    {
-        // @composicion
-        en = "Lots of Hyenas"
-        es = "Muchas hienas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Hyenas"
-        es = "Una plétora de hienas"
-    }
-    {
-        // @composicion
-        en = "A Conscript"
-        es = "Un recluta"
-    }
-    {
-        // @composicion
-        en = "A few Conscripts"
-        es = "Unos pocos reclutas"
-    }
-    {
-        // @composicion
-        en = "Some Conscripts"
-        es = "Algunos reclutas"
-    }
-    {
-        // @composicion
-        en = "Many Conscripts"
-        es = "Varios reclutas"
-    }
-    {
-        // @composicion
-        en = "Lots of Conscripts"
-        es = "Muchos reclutas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Conscripts"
-        es = "Una plétora de reclutas"
-    }
-    {
-        // @composicion
-        en = "A Gunner"
-        es = "Un cañonero"
-    }
-    {
-        // @composicion
-        en = "A few Gunners"
-        es = "Unos pocos cañoneros"
-    }
-    {
-        // @composicion
-        en = "Some Gunners"
-        es = "Algunos cañoneros"
-    }
-    {
-        // @composicion
-        en = "Many Gunners"
-        es = "Varios cañoneros"
-    }
-    {
-        // @composicion
-        en = "Lots of Gunners"
-        es = "Muchos cañoneros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Gunners"
-        es = "Una plétora de cañoneros"
-    }
-    {
-        // @composicion
-        en = "An Officer"
-        es = "Un oficial"
-    }
-    {
-        // @composicion
-        en = "A few Officers"
-        es = "Unos pocos oficiales"
-    }
-    {
-        // @composicion
-        en = "Some Officers"
-        es = "Algunos oficiales"
-    }
-    {
-        // @composicion
-        en = "Many Officers"
-        es = "Varios oficiales"
-    }
-    {
-        // @composicion
-        en = "Lots of Officers"
-        es = "Muchos oficiales"
-    }
-    {
-        // @composicion
-        en = "A plethora of Officers"
-        es = "Una plétora de oficiales"
-    }
-    {
-        // @composicion
-        en = "An Engineer"
-        es = "Un ingeniero"
-    }
-    {
-        // @composicion
-        en = "A few Engineers"
-        es = "Unos pocos ingenieros"
-    }
-    {
-        // @composicion
-        en = "Some Engineers"
-        es = "Algunos ingenieros"
-    }
-    {
-        // @composicion
-        en = "Many Engineers"
-        es = "Varios ingenieros"
-    }
-    {
-        // @composicion
-        en = "Lots of Engineers"
-        es = "Muchos ingenieros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Engineers"
-        es = "Una plétora de ingenieros"
-    }
-    {
-        // @composicion
-        en = "An Assassin"
-        es = "Un asesino"
-    }
-    {
-        // @composicion
-        en = "A few Assassins"
-        es = "Unos pocos asesinos"
-    }
-    {
-        // @composicion
-        en = "Some Assassins"
-        es = "Algunos asesinos"
-    }
-    {
-        // @composicion
-        en = "Many Assassins"
-        es = "Varios asesinos"
-    }
-    {
-        // @composicion
-        en = "Lots of Assassins"
-        es = "Muchos asesinos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Assassins"
-        es = "Una plétora de asesinos"
-    }
-    {
-        // @composicion
-        en = "An Indebted"
-        es = "Un endeudado"
-    }
-    {
-        // @composicion
-        en = "A few Indebted"
-        es = "Unos pocos endeudados"
-    }
-    {
-        // @composicion
-        en = "Some Indebted"
-        es = "Algunos endeudados"
-    }
-    {
-        // @composicion
-        en = "Many Indebted"
-        es = "Varios endeudados"
-    }
-    {
-        // @composicion
-        en = "Lots of Indebted"
-        es = "Muchos endeudados"
-    }
-    {
-        // @composicion
-        en = "A plethora of Indebted"
-        es = "Una plétora de endeudados"
-    }
-    {
-        // @composicion
-        en = "A Gladiator"
-        es = "Un gladiador"
-    }
-    {
-        // @composicion
-        en = "A few Gladiators"
-        es = "Unos pocos gladiadores"
-    }
-    {
-        // @composicion
-        en = "Some Gladiators"
-        es = "Algunos gladiadores"
-    }
-    {
-        // @composicion
-        en = "Many Gladiators"
-        es = "Varios gladiadores"
-    }
-    {
-        // @composicion
-        en = "Lots of Gladiators"
-        es = "Muchos gladiadores"
-    }
-    {
-        // @composicion
-        en = "A plethora of Gladiators"
-        es = "Una plétora de gladiadores"
-    }
-    {
-        // @composicion
-        en = "A Mortar"
-        es = "Un mortero"
-    }
-    {
-        // @composicion
-        en = "A few Mortars"
-        es = "Unos pocos morteros"
-    }
-    {
-        // @composicion
-        en = "Some Mortars"
-        es = "Algunos morteros"
-    }
-    {
-        // @composicion
-        en = "Many Mortars"
-        es = "Varios morteros"
-    }
-    {
-        // @composicion
-        en = "Lots of Mortars"
-        es = "Muchos morteros"
-    }
-    {
-        // @composicion
-        en = "A plethora of Mortars"
-        es = "Una plétora de morteros"
-    }
-    {
-        // @composicion
-        en = "A Nomad Cutthroat"
-        es = "Un matón nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Cutthroats"
-        es = "Unos pocos matones nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Cutthroats"
-        es = "Algunos matones nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Cutthroats"
-        es = "Varios matones nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Cutthroats"
-        es = "Muchos matones nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Cutthroats"
-        es = "Una plétora de matones nómadas"
-    }
-    {
-        // @composicion
-        en = "A Nomad Outlaw"
-        es = "Un proscrito nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Outlaws"
-        es = "Unos pocos proscritos nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Outlaws"
-        es = "Algunos proscritos nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Outlaws"
-        es = "Varios proscritos nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Outlaws"
-        es = "Muchos proscritos nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Outlaws"
-        es = "Una plétora de proscritos nómadas"
-    }
-    {
-        // @composicion
-        en = "A Nomad Slinger"
-        es = "Un hondero nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Slingers"
-        es = "Unos pocos honderos nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Slingers"
-        es = "Algunos honderos nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Slingers"
-        es = "Varios honderos nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Slingers"
-        es = "Muchos honderos nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Slingers"
-        es = "Una plétora de honderos nómadas"
-    }
-    {
-        // @composicion
-        en = "A Nomad Archer"
-        es = "Un arquero nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Archers"
-        es = "Unos pocos arqueros nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Archers"
-        es = "Algunos arqueros nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Archers"
-        es = "Varios arqueros nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Archers"
-        es = "Muchos arqueros nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Archers"
-        es = "Una plétora de arqueros nómadas"
-    }
-    {
-        // @composicion
-        en = "A Nomad Leader"
-        es = "Un líder nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Leaders"
-        es = "Unos pocos líderes nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Leaders"
-        es = "Algunos líderes nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Leaders"
-        es = "Varios líderes nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Leaders"
-        es = "Muchos líderes nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Leaders"
-        es = "Una plétora de líderes nómadas"
-    }
-    {
-        // @composicion
-        en = "A Desert Stalker"
-        es = "Un acosador del desierto"
-    }
-    {
-        // @composicion
-        en = "A few Desert Stalkers"
-        es = "Unos pocos acosadores del desierto"
-    }
-    {
-        // @composicion
-        en = "Some Desert Stalkers"
-        es = "Algunos acosadores del desierto"
-    }
-    {
-        // @composicion
-        en = "Many Desert Stalkers"
-        es = "Varios acosadores del desierto"
-    }
-    {
-        // @composicion
-        en = "Lots of Desert Stalkers"
-        es = "Muchos acosadores del desierto"
-    }
-    {
-        // @composicion
-        en = "A plethora of Desert Stalkers"
-        es = "Una plétora de acosadores del desierto"
-    }
-    {
-        // @composicion
-        en = "A Nomad Executioner"
-        es = "Un verdugo nómada"
-    }
-    {
-        // @composicion
-        en = "A few Nomad Executioners"
-        es = "Unos pocos verdugos nómadas"
-    }
-    {
-        // @composicion
-        en = "Some Nomad Executioners"
-        es = "Algunos verdugos nómadas"
-    }
-    {
-        // @composicion
-        en = "Many Nomad Executioners"
-        es = "Varios verdugos nómadas"
-    }
-    {
-        // @composicion
-        en = "Lots of Nomad Executioners"
-        es = "Muchos verdugos nómadas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Nomad Executioners"
-        es = "Una plétora de verdugos nómadas"
-    }
-    {
-        // @composicion
-        en = "A Blade Dancer"
-        es = "Un danzarín de cuchillas"
-    }
-    {
-        // @composicion
-        en = "A few Blade Dancers"
-        es = "Unos pocos danzarines de cuchillas"
-    }
-    {
-        // @composicion
-        en = "Some Blade Dancers"
-        es = "Algunos danzarines de cuchillas"
-    }
-    {
-        // @composicion
-        en = "Many Blade Dancers"
-        es = "Varios danzarines de cuchillas"
-    }
-    {
-        // @composicion
-        en = "Lots of Blade Dancers"
-        es = "Muchos danzarines de cuchillas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Blade Dancers"
-        es = "Una plétora de danzarines de cuchillas"
-    }
-    {
-        // @composicion
-        en = "A Citizen"
-        es = "Un ciudadano"
-    }
-    {
-        // @composicion
-        en = "A few Citizens"
-        es = "Unos pocos ciudadanos"
-    }
-    {
-        // @composicion
-        en = "Some Citizens"
-        es = "Algunos ciudadanos"
-    }
-    {
-        // @composicion
-        en = "Many Citizens"
-        es = "Varios ciudadanos"
-    }
-    {
-        // @composicion
-        en = "Lots of Citizens"
-        es = "Muchos ciudadanos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Citizens"
-        es = "Una plétora de ciudadanos"
-    }
-    {
-        // @composicion
         en = "A Lorekeeper"
         es = "El Cronista"
     }
     {
         // @composicion
-        en = "A Lorekeeper's Apparition"
-        es = "Una aparición del Cronista"
-    }
-    {
-        // @composicion
-        en = "A few Lorekeeper's Apparition"
-        es = "Unas pocas apariciones del Cronista"
-    }
-    {
-        // @composicion
-        en = "Some Lorekeeper's Apparition"
-        es = "Algunas apariciones del Cronista"
-    }
-    {
-        // @composicion
-        en = "Many Lorekeeper's Apparition"
-        es = "Varias apariciones del Cronista"
-    }
-    {
-        // @composicion
-        en = "Lots of Lorekeeper's Apparition"
-        es = "Muchas apariciones del Cronista"
-    }
-    {
-        // @composicion
-        en = "A plethora of Lorekeeper's Apparition"
-        es = "Una plétora de apariciones del Cronista"
-    }
-    {
-        // @composicion
-        en = "A Phylactery"
-        es = "Una filacteria"
-    }
-    {
-        // @composicion
-        en = "A few Phylacteries"
-        es = "Unas pocas filacterias"
-    }
-    {
-        // @composicion
-        en = "Some Phylacteries"
-        es = "Algunas filacterias"
-    }
-    {
-        // @composicion
-        en = "Many Phylacteries"
-        es = "Varias filacterias"
-    }
-    {
-        // @composicion
-        en = "Lots of Phylacteries"
-        es = "Muchas filacterias"
-    }
-    {
-        // @composicion
-        en = "A plethora of Phylacteries"
-        es = "Una plétora de filacterias"
-    }
-    {
-        // @composicion
-        en = "A Lost Treasure Hunter"
-        es = "Un cazador de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "A few Lost Treasure Hunters"
-        es = "Unos pocos cazadores de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "Some Lost Treasure Hunters"
-        es = "Algunos cazadores de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "Many Lost Treasure Hunters"
-        es = "Varios cazadores de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Lost Treasure Hunters"
-        es = "Muchos cazadores de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Lost Treasure Hunters"
-        es = "Una plétora de cazadores de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "A Screaming Skull"
-        es = "Una calavera gritante"
-    }
-    {
-        // @composicion
-        en = "A few Screaming Skulls"
-        es = "Unas pocas calaveras gritantes"
-    }
-    {
-        // @composicion
-        en = "Some Screaming Skulls"
-        es = "Algunas calaveras gritantes"
-    }
-    {
-        // @composicion
-        en = "Many Screaming Skulls"
-        es = "Varias calaveras gritantes"
-    }
-    {
-        // @composicion
-        en = "Lots of Screaming Skulls"
-        es = "Muchas calaveras gritantes"
-    }
-    {
-        // @composicion
-        en = "A plethora of Screaming Skulls"
-        es = "Una plétora de calaveras gritantes"
-    }
-    {
-        // @composicion
-        en = "An Oathbringer"
-        es = "Un juramentador"
-    }
-    {
-        // @composicion
-        en = "A few Oathbringers"
-        es = "Unos pocos juramentadores"
-    }
-    {
-        // @composicion
-        en = "Some Oathbringers"
-        es = "Algunos juramentadores"
-    }
-    {
-        // @composicion
-        en = "Many Oathbringers"
-        es = "Varios juramentadores"
-    }
-    {
-        // @composicion
-        en = "Lots of Oathbringers"
-        es = "Muchos juramentadores"
-    }
-    {
-        // @composicion
-        en = "A plethora of Oathbringers"
-        es = "Una plétora de juramentadores"
-    }
-    {
-        // @composicion
-        en = "A Flesh Golem"
-        es = "Un gólem de carne"
-    }
-    {
-        // @composicion
-        en = "A few Flesh Golems"
-        es = "Unos pocos gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Some Flesh Golems"
-        es = "Algunos gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Many Flesh Golems"
-        es = "Varios gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Lots of Flesh Golems"
-        es = "Muchos gólems de carne"
-    }
-    {
-        // @composicion
-        en = "A plethora of Flesh Golems"
-        es = "Una plétora de gólems de carne"
-    }
-    {
-        // @composicion
-        en = "A Greater Flesh Golem"
-        es = "Un gran gólem de carne"
-    }
-    {
-        // @composicion
-        en = "A few Greater Flesh Golems"
-        es = "Unos pocos grandes gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Some Greater Flesh Golems"
-        es = "Algunos grandes gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Many Greater Flesh Golems"
-        es = "Varios grandes gólems de carne"
-    }
-    {
-        // @composicion
-        en = "Lots of Greater Flesh Golems"
-        es = "Muchos grandes gólems de carne"
-    }
-    {
-        // @composicion
-        en = "A plethora of Greater Flesh Golems"
-        es = "Una plétora de grandes gólems de carne"
-    }
-    {
-        // @composicion
-        en = "A Fault Finder"
-        es = "Un buscador de defectos"
-    }
-    {
-        // @composicion
-        en = "A few Fault Finders"
-        es = "Unos pocos buscadores de defectos"
-    }
-    {
-        // @composicion
-        en = "Some Fault Finders"
-        es = "Algunos buscadores de defectos"
-    }
-    {
-        // @composicion
-        en = "Many Fault Finders"
-        es = "Varios buscadores de defectos"
-    }
-    {
-        // @composicion
-        en = "Lots of Fault Finders"
-        es = "Muchos buscadores de defectos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Fault Finders"
-        es = "Una plétora de buscadores de defectos"
-    }
-    {
-        // @composicion
         en = "A Grand Diviner"
         es = "El Gran Adivino"
-    }
-    {
-        // @composicion
-        en = "A Flesh Cradle"
-        es = "Una matriz de carne"
-    }
-    {
-        // @composicion
-        en = "A few Flesh Cradles"
-        es = "Unas pocas matrices de carne"
-    }
-    {
-        // @composicion
-        en = "Some Flesh Cradles"
-        es = "Algunas matrices de carne"
-    }
-    {
-        // @composicion
-        en = "Many Flesh Cradles"
-        es = "Varias matrices de carne"
-    }
-    {
-        // @composicion
-        en = "Lots of Flesh Cradles"
-        es = "Muchas matrices de carne"
-    }
-    {
-        // @composicion
-        en = "A plethora of Flesh Cradles"
-        es = "Una plétora de matrices de carne"
-    }
-    {
-        // @composicion
-        en = "A Brigand Marauder"
-        es = "Un merodeador bandido"
-    }
-    {
-        // @composicion
-        en = "A few Brigand Marauders"
-        es = "Unos pocos merodeadores bandidos"
-    }
-    {
-        // @composicion
-        en = "Some Brigand Marauders"
-        es = "Algunos merodeadores bandidos"
-    }
-    {
-        // @composicion
-        en = "Many Brigand Marauders"
-        es = "Varios merodeadores bandidos"
-    }
-    {
-        // @composicion
-        en = "Lots of Brigand Marauders"
-        es = "Muchos merodeadores bandidos"
-    }
-    {
-        // @composicion
-        en = "A plethora of Brigand Marauders"
-        es = "Una plétora de merodeadores bandidos"
-    }
-    {
-        // @composicion
-        en = "A Man-at-Arms"
-        es = "Un hombre de armas"
-    }
-    {
-        // @composicion
-        en = "A few Men-at-Arms"
-        es = "Unos pocos hombres de armas"
-    }
-    {
-        // @composicion
-        en = "Some Men-at-Arms"
-        es = "Algunos hombres de armas"
-    }
-    {
-        // @composicion
-        en = "Many Men-at-Arms"
-        es = "Varios hombres de armas"
-    }
-    {
-        // @composicion
-        en = "Lots of Men-at-Arms"
-        es = "Muchos hombres de armas"
-    }
-    {
-        // @composicion
-        en = "A plethora of Men-at-Arms"
-        es = "Una plétora de hombres de armas"
     }
     {
         // corpse.CorpseName = "An " + this.getName();
@@ -29890,313 +26668,8 @@ local pairs = [
     // "un Rey Bárbaro" y "un Danzarín de Cuchillas", con la mayuscula calcada.
     {
         // @composicion
-        en = "a Wiederganger"
-        es = "un wiederganger"
-    }
-    {
-        // @composicion
-        en = "a Rachegeist"
-        es = "un rachegeist"
-    }
-    {
-        // @composicion
-        en = "a Geist"
-        es = "un geist"
-    }
-    {
-        // @composicion
-        en = "a Nachzehrer"
-        es = "un nachzehrer"
-    }
-    {
-        // @composicion
-        en = "a Zweihander"
-        es = "un zweihander"
-    }
-    {
-        // @composicion
-        en = "a Lindwurm"
-        es = "un lindwurm"
-    }
-    {
-        // @composicion
-        en = "a Webknecht"
-        es = "un webknecht"
-    }
-    {
-        // @composicion
-        en = "an Alp"
-        es = "un alp"
-    }
-    {
-        // @composicion
-        en = "a Hexe"
-        es = "una hexe"
-    }
-    {
-        // @composicion
-        en = "a Schrat"
-        es = "un schrat"
-    }
-    {
-        // @composicion
-        en = "a Kraken"
-        es = "un kraken"
-    }
-    {
-        // @composicion
-        en = "an Ifrit"
-        es = "un ifrit"
-    }
-    {
-        // @composicion
-        en = "a Necromancer"
-        es = "un nigromante"
-    }
-    {
-        // @composicion
-        en = "an Armored Wiederganger"
-        es = "un wiederganger con armadura"
-    }
-    {
-        // @composicion
-        en = "a Fallen Hero"
-        es = "un héroe caído"
-    }
-    {
-        // @composicion
-        en = "an Ancient Auxiliary"
-        es = "un soldado auxiliar ancestral"
-    }
-    {
-        // @composicion
-        en = "an Ancient Legionary"
-        es = "un legionario ancestral"
-    }
-    {
-        // @composicion
-        en = "an Ancient Honor Guard"
-        es = "un guardia de honor ancestral"
-    }
-    {
-        // @composicion
-        en = "an Ancient Priest"
-        es = "un sacerdote ancestral"
-    }
-    {
-        // @composicion
         en = "a The Conqueror"
         es = "El Conquistador"
-    }
-    {
-        // @composicion
-        en = "a Necrosavant"
-        es = "un necrosavante"
-    }
-    {
-        // @composicion
-        en = "an Orc Young"
-        es = "un orco joven"
-    }
-    {
-        // @composicion
-        en = "an Orc Berserker"
-        es = "un berserker orco"
-    }
-    {
-        // @composicion
-        en = "an Orc Warrior"
-        es = "un guerrero orco"
-    }
-    {
-        // @composicion
-        en = "an Orc Warlord"
-        es = "un señor de la guerra orco"
-    }
-    {
-        // @composicion
-        en = "a Militia"
-        es = "un miliciano"
-    }
-    {
-        // @composicion
-        en = "a Militia Marksman"
-        es = "un tirador miliciano"
-    }
-    {
-        // @composicion
-        en = "a Militia Veteran"
-        es = "un miliciano veterano"
-    }
-    {
-        // @composicion
-        en = "a Militia Captain"
-        es = "un capitán miliciano"
-    }
-    {
-        // @composicion
-        en = "a Bounty Hunter"
-        es = "un cazarrecompensas"
-    }
-    {
-        // @composicion
-        en = "a Peasant"
-        es = "un campesino"
-    }
-    {
-        // @composicion
-        en = "a Caravan Hand"
-        es = "un ayudante de caravana"
-    }
-    {
-        // @composicion
-        en = "a Caravan Guard"
-        es = "un guardia de caravana"
-    }
-    {
-        // @composicion
-        en = "a Caravan Cart"
-        es = "un carro de caravana"
-    }
-    {
-        // @composicion
-        en = "a Footman"
-        es = "un soldado a pie"
-    }
-    {
-        // @composicion
-        en = "a Billman"
-        es = "un soldado de guja"
-    }
-    {
-        // @composicion
-        en = "an Arbalester"
-        es = "un arbalestero"
-    }
-    {
-        // @composicion
-        en = "a Standard Bearer"
-        es = "un abanderado"
-    }
-    {
-        // @composicion
-        en = "a Sergeant"
-        es = "un sargento"
-    }
-    {
-        // @composicion
-        en = "a Knight"
-        es = "un caballero"
-    }
-    {
-        // @composicion
-        en = "a Donkey"
-        es = "un burro"
-    }
-    {
-        // @composicion
-        en = "a Brigand Thug"
-        es = "un matón bandido"
-    }
-    {
-        // @composicion
-        en = "a Brigand Poacher"
-        es = "un cazador furtivo bandido"
-    }
-    {
-        // @composicion
-        en = "a Brigand Marksman"
-        es = "un tirador bandido"
-    }
-    {
-        // @composicion
-        en = "a Brigand Raider"
-        es = "un asaltante bandido"
-    }
-    {
-        // @composicion
-        en = "a Brigand Leader"
-        es = "un líder bandido"
-    }
-    {
-        // @composicion
-        en = "a Goblin Ambusher"
-        es = "un emboscador goblin"
-    }
-    {
-        // @composicion
-        en = "a Goblin Skirmisher"
-        es = "un escaramuzador goblin"
-    }
-    {
-        // @composicion
-        en = "a Goblin Overseer"
-        es = "un capataz goblin"
-    }
-    {
-        // @composicion
-        en = "a Goblin Shaman"
-        es = "un chamán goblin"
-    }
-    {
-        // @composicion
-        en = "a Goblin Wolfrider"
-        es = "un jinete lobo goblin"
-    }
-    {
-        // @composicion
-        en = "a Wolf"
-        es = "un lobo"
-    }
-    {
-        // @composicion
-        en = "a Wardog"
-        es = "un perro de guerra"
-    }
-    {
-        // @composicion
-        en = "an Armored Wardog"
-        es = "un perro de guerra con armadura"
-    }
-    {
-        // @composicion
-        en = "a Mercenary"
-        es = "un mercenario"
-    }
-    {
-        // @composicion
-        en = "a Swordmaster"
-        es = "un maestro espadachín"
-    }
-    {
-        // @composicion
-        en = "a Hedge Knight"
-        es = "un caballero errante"
-    }
-    {
-        // @composicion
-        en = "a Master Archer"
-        es = "un maestro arquero"
-    }
-    {
-        // @composicion
-        en = "a Greenskin Catapult"
-        es = "una catapulta pielverde"
-    }
-    {
-        // @composicion
-        en = "a Cultist"
-        es = "un cultista"
-    }
-    {
-        // @composicion
-        en = "a Direwolf"
-        es = "un lobo huargo"
-    }
-    {
-        // @composicion
-        en = "an Unhold"
-        es = "un trol"
     }
     {
         // @composicion
@@ -30205,68 +26678,8 @@ local pairs = [
     }
     {
         // @composicion
-        en = "a Sapling"
-        es = "un árbol joven"
-    }
-    {
-        // @composicion
-        en = "a Wildman"
-        es = "un salvaje"
-    }
-    {
-        // @composicion
-        en = "an Irrlicht"
-        es = "un fuego fatuo"
-    }
-    {
-        // @composicion
-        en = "a Fallen Betrayer"
-        es = "un traidor caído"
-    }
-    {
-        // @composicion
-        en = "a Nightmare"
-        es = "una pesadilla"
-    }
-    {
-        // @composicion
-        en = "a Barbarian Thrall"
-        es = "un thrall bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Barbarian Reaver"
-        es = "un asaltante bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Barbarian Chosen"
-        es = "un elegido bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Barbarian Drummer"
-        es = "un tamborilero bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Barbarian Beastmaster"
-        es = "un maestro de bestias bárbaro"
-    }
-    {
-        // @composicion
-        en = "an Armored Unhold"
-        es = "un trol acorazado"
-    }
-    {
-        // @composicion
         en = "a Barbarian King"
         es = "un rey bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Warhound"
-        es = "un mastín de guerra"
     }
     {
         // @composicion
@@ -30275,168 +26688,13 @@ local pairs = [
     }
     {
         // @composicion
-        en = "a Barbarian Madman"
-        es = "un loco bárbaro"
-    }
-    {
-        // @composicion
-        en = "a Serpent"
-        es = "una serpiente"
-    }
-    {
-        // @composicion
-        en = "a Hyena"
-        es = "una hiena"
-    }
-    {
-        // @composicion
-        en = "a Conscript"
-        es = "un recluta"
-    }
-    {
-        // @composicion
-        en = "a Gunner"
-        es = "un cañonero"
-    }
-    {
-        // @composicion
-        en = "an Officer"
-        es = "un oficial"
-    }
-    {
-        // @composicion
-        en = "an Engineer"
-        es = "un ingeniero"
-    }
-    {
-        // @composicion
-        en = "an Assassin"
-        es = "un asesino"
-    }
-    {
-        // @composicion
-        en = "an Indebted"
-        es = "un endeudado"
-    }
-    {
-        // @composicion
-        en = "a Gladiator"
-        es = "un gladiador"
-    }
-    {
-        // @composicion
-        en = "a Mortar"
-        es = "un mortero"
-    }
-    {
-        // @composicion
-        en = "a Nomad Cutthroat"
-        es = "un matón nómada"
-    }
-    {
-        // @composicion
-        en = "a Nomad Outlaw"
-        es = "un proscrito nómada"
-    }
-    {
-        // @composicion
-        en = "a Nomad Slinger"
-        es = "un hondero nómada"
-    }
-    {
-        // @composicion
-        en = "a Nomad Archer"
-        es = "un arquero nómada"
-    }
-    {
-        // @composicion
-        en = "a Nomad Leader"
-        es = "un líder nómada"
-    }
-    {
-        // @composicion
-        en = "a Desert Stalker"
-        es = "un acosador del desierto"
-    }
-    {
-        // @composicion
-        en = "a Nomad Executioner"
-        es = "un verdugo nómada"
-    }
-    {
-        // @composicion
-        en = "a Blade Dancer"
-        es = "un danzarín de cuchillas"
-    }
-    {
-        // @composicion
-        en = "a Citizen"
-        es = "un ciudadano"
-    }
-    {
-        // @composicion
         en = "a The Lorekeeper"
         es = "El Cronista"
     }
     {
         // @composicion
-        en = "a Lorekeeper's Apparition"
-        es = "una aparición del Cronista"
-    }
-    {
-        // @composicion
-        en = "a Phylactery"
-        es = "una filacteria"
-    }
-    {
-        // @composicion
-        en = "a Lost Treasure Hunter"
-        es = "un cazador de tesoros perdidos"
-    }
-    {
-        // @composicion
-        en = "a Screaming Skull"
-        es = "una calavera gritante"
-    }
-    {
-        // @composicion
-        en = "an Oathbringer"
-        es = "un juramentador"
-    }
-    {
-        // @composicion
-        en = "a Flesh Golem"
-        es = "un gólem de carne"
-    }
-    {
-        // @composicion
-        en = "a Greater Flesh Golem"
-        es = "un gran gólem de carne"
-    }
-    {
-        // @composicion
-        en = "a Fault Finder"
-        es = "un buscador de defectos"
-    }
-    {
-        // @composicion
         en = "a The Grand Diviner"
         es = "El Gran Adivino"
-    }
-    {
-        // @composicion
-        en = "a Flesh Cradle"
-        es = "una matriz de carne"
-    }
-    {
-        // @composicion
-        en = "a Brigand Marauder"
-        es = "un merodeador bandido"
-    }
-    {
-        // @composicion
-        en = "a Man-at-Arms"
-        es = "un hombre de armas"
     }
     {
         // text = "Level " + this.m.Level
@@ -31563,14 +27821,23 @@ local pairs = [
         en = "Relations: <playerrelationastext:str>"
         es = "Relaciones: <playerrelationastext>"
     }
-    // La escalera de relaciones como literales (ganan siempre a la regla de arriba); vistos "Open" y "Neutral" crudos en la QA del 24/08
+    // La escalera de relaciones como literales (ganan siempre a la regla de arriba); vistos "Open" y "Neutral" crudos en la QA del 24/08.
+    // Están los nueve de Const.Strings.Relations y con sus mismas palabras: "Threatening" y "Unfriendly" faltaban (batería del 28/12)
     {
         en = "Relations: Hostile"
         es = "Relaciones: Hostil"
     }
     {
+        en = "Relations: Threatening"
+        es = "Relaciones: Amenazante"
+    }
+    {
+        en = "Relations: Unfriendly"
+        es = "Relaciones: Poco amigable"
+    }
+    {
         en = "Relations: Cold"
-        es = "Relaciones: Frío"
+        es = "Relaciones: Distante"
     }
     {
         en = "Relations: Neutral"
@@ -31578,7 +27845,7 @@ local pairs = [
     }
     {
         en = "Relations: Open"
-        es = "Relaciones: Abierto"
+        es = "Relaciones: Cordial"
     }
     {
         en = "Relations: Friendly"
@@ -31590,7 +27857,7 @@ local pairs = [
     }
     {
         en = "Relations: Allied"
-        es = "Relaciones: Aliado"
+        es = "Relaciones: En alianza"
     }
     // FILE: scripts\entity\world\settlements\buildings\alchemist_building.nut
     {
@@ -37944,7 +34211,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_33.png[/img]Before you decide anything, you ask the assassin how much was offered to slay the bastard. He weighs the numbers by tilting his head side to side.%SPEECH_ON%Well, it was... and then, deducting travel time, equipment costs, the time it took to find the damn sod, and the time it took scouting your encampment and figuring out whether you'd be open to dialogue I'd say... five-thousand crowns. If you're thinking of matching that, it's going to be a bit more. About one-thousand more, so that'd be six-thousand crowns on your bill. You still up for that sort of 'discussion', hm?%SPEECH_OFF%"
-        es = "[img]gfx/ui/events/event_33.png[/img]Antes de decidir algo, le preguntas al asesino cuánto te ofrecieron por matar al bastardo. Sopesa los números inclinando la cabeza de lado a lado.%SPEECH_ON%Bueno, fue... y luego, restando el tiempo de viaje, los costos de equipo, el tiempo que tomó encontrar al desgraciado, el tiempo que me tomó explorar tu campamento y saber si estarías dispuesto a dialogar, diría... cinco mil coronas. Si estás pensando en igualar eso, será un poco más. Unas mil más, lo que equivale a seis mil coronas en la factura. Todavía estás dispuesto a ese tipo de «discusión», ¿eh?%SPEECH_OFF%"
+        es = "[img]gfx/ui/events/event_33.png[/img]Antes de decidir algo, le preguntas al asesino cuánto te ofrecieron por matar al bastardo. Sopesa los números inclinando la cabeza de lado a lado.%SPEECH_ON%Bueno, fue... y luego, restando el tiempo de viaje, los costes de equipo, el tiempo que tomó encontrar al desgraciado, el tiempo que me tomó explorar tu campamento y saber si estarías dispuesto a dialogar, diría... cinco mil coronas. Si estás pensando en igualar eso, será un poco más. Unas mil más, lo que equivale a seis mil coronas en la factura. Todavía estás dispuesto a ese tipo de «discusión», ¿eh?%SPEECH_OFF%"
     }
     {
         en = "I agree to your offer. %bastard% will go, and you will take his place."
@@ -40452,7 +36719,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_33.png[/img]You turn about.%SPEECH_ON%Who is the ugly man?%SPEECH_OFF%The woman's voice stutters in shock.%SPEECH_ON%You, you don't remember?%SPEECH_OFF%Clearing your throat, you feign the honesty of lost memories.%SPEECH_ON%I remember nothing, my love.%SPEECH_OFF%A great sigh falls over the darkness. You can feel its frustration. She talks with exasperation.%SPEECH_ON%I knew we should not have trusted him... The ugly man came to us in the night when our child was born still. He said if he could take our blood, as well as that of our dead child, he would ensure that the Empire would never die, us its eternal rulers. But... it had a cost.%SPEECH_OFF%You quickly figure it out and respond.%SPEECH_ON%He made you barren.%SPEECH_OFF%The woman sobs.%SPEECH_ON%We should have never trusted him! I will have that ugly man! Have no doubt, kearem su'llah. I will treat him to eternity, an eternity of pain and suffering!%SPEECH_OFF%The once black void glows red, flashing a world of crimson, ferocity in color. You throw a hand up, shielding your eyes. She screams, piercing your ears until all you hear is a harsh ringing."
-        es = "[img]gfx/ui/events/event_33.png[/img]Te volteas.%SPEECH_ON%¿Quién es el hombre feo?%SPEECH_OFF% La voz de la mujer tartamudea en shock.%SPEECH_ON% ¿N-no lo recuerdas?%SPEECH_OFF%Carraspeando, simulas la honestidad de recuerdos perdidos.%SPEECH_ON% No recuerdo nada, mi amor.%SPEECH_OFF% Un gran suspiro cae sobre la oscuridad. Puedes sentir su frustración. Ella habla con exasperación.%SPEECH_ON%Sabía que no deberíamos haber confiado en él... El hombre feo vino a nosotros en la noche cuando nuestro hijo nació sin vida. Dijo que si podía tomar nuestra sangre, así como la de nuestro hijo muerto, aseguraría que el Imperio nunca moriría, nosotros seríamos sus eternos gobernantes. Pero... tenía un costo.%SPEECH_OFF% Rápidamente comprendes y respondes.%SPEECH_ON% Él te dejó estéril.%SPEECH_OFF% La mujer solloza.%SPEECH_ON% ¡Nunca deberíamos haber confiado en él! ¡Buscaré a ese hombre feo! No tengas duda, kearem su'llah. Le daré una eternidad, una eternidad de dolor y sufrimiento.%SPEECH_OFF%El vacío negro se vuelve rojo, destellando un mundo carmesí, ferocidad en color. Levantas una mano, protegiendo tus ojos. Ella grita, perforando tus oídos hasta que todo lo que escuchas es un fuerte zumbido."
+        es = "[img]gfx/ui/events/event_33.png[/img]Te volteas.%SPEECH_ON%¿Quién es el hombre feo?%SPEECH_OFF% La voz de la mujer tartamudea en shock.%SPEECH_ON% ¿N-no lo recuerdas?%SPEECH_OFF%Carraspeando, simulas la honestidad de recuerdos perdidos.%SPEECH_ON% No recuerdo nada, mi amor.%SPEECH_OFF% Un gran suspiro cae sobre la oscuridad. Puedes sentir su frustración. Ella habla con exasperación.%SPEECH_ON%Sabía que no deberíamos haber confiado en él... El hombre feo vino a nosotros en la noche cuando nuestro hijo nació sin vida. Dijo que si podía tomar nuestra sangre, así como la de nuestro hijo muerto, aseguraría que el Imperio nunca moriría, nosotros seríamos sus eternos gobernantes. Pero... tenía un precio.%SPEECH_OFF% Rápidamente comprendes y respondes.%SPEECH_ON% Él te dejó estéril.%SPEECH_OFF% La mujer solloza.%SPEECH_ON% ¡Nunca deberíamos haber confiado en él! ¡Buscaré a ese hombre feo! No tengas duda, kearem su'llah. Le daré una eternidad, una eternidad de dolor y sufrimiento.%SPEECH_OFF%El vacío negro se vuelve rojo, destellando un mundo carmesí, ferocidad en color. Levantas una mano, protegiendo tus ojos. Ella grita, perforando tus oídos hasta que todo lo que escuchas es un fuerte zumbido."
     }
     {
         en = "[img]gfx/ui/events/event_33.png[/img]You wake. A rough wind bends the tent, curling the leather and rolling tides across the ceiling. Faint candlelight flicks and dashes darkness and light all the same. %dude% is standing there, watching you, shadows crossing back and forth across his chest. He shifts on his feet, an uneasy look on his face.%SPEECH_ON%Who were you talking to?%SPEECH_OFF%Rolling out of bed, you put your boots to the ground, wanting to be sure of this reality before you dare parlay with it. Dirt rustles and crunches beneath your feet. You answer.%SPEECH_ON%I'm not sure. I think... I think the invasion is over.%SPEECH_OFF%The mercenary nods and turns a hand to the tent's entrance.%SPEECH_ON%Aye, that's why I'm here. A noble messenger arrived just a minute ago. He says the undead have ceased erupting from the ground. The scribes believe it is over. Are you alright, sir?%SPEECH_OFF%You rub your head. Is it time to retire? What can you make of this world now that you know what you do? It is either go live out the rest of your days in peace, or say damn it all and command the %companyname% to further glory.\n\n%OOC%You've won! Battle Brothers is designed for replayability and for campaigns to be played until you've beaten one or two late game crises. Starting a new campaign will allow you to try out different things in a different world.\n\nYou can also choose to continue your campaign for as long as you want. Just be aware that campaigns are not intended to last forever and you're likely to run out of challenges eventually.%OOC_OFF%"
@@ -43166,6 +39433,12 @@ local pairs = [
         es = "%sac1% tendrá el honor de conocer a Davkul."
     }
     {
+        // Text = "%sac2% will have the honor to meet Davkul.",
+        mode = "pattern"
+        en = "%sac2% will have the honor to meet Davkul."
+        es = "%sac2% tendrá el honor de conocer a Davkul."
+    }
+    {
         // Text = "[img]gfx/ui/events/event_140.png[/img]{%sacrifice% is bound and put to the fire. The smell of burnt pork fills the air and the men around you rejoice with tears in their eyes. You see a face twisting in the smoke of the sacrifice, a knowing visage that approves. The men are emboldened. | %sacrifice% is chopped to pieces until he is but a torso and head. The blood has emptied across the ground and yet there\'s still light in his eyes and a perverse smile upon his face. You take an axehead and run it into his throat until he is no more. Every bodypart is separated and put upon a pole, caked in grease, and lit aflame. You and the men dance beneath the pyres as the night comes and the night goes. | The procession is such: %sacrifice% is flayed alive and pierced with sharpened sticks through each limb and held aloft, spread-eagled over a fire which cooks him until death. The men watch his passing in silence, but as soon as one of his charred limbs breaks and collapses his corpse into the flames the men cheer and hoot and holler, some pray, others roll around in the ashes of %sacrifice%, some licking it off their fingertips like it were sweets. It is a good night. | A long stick is pierced through %sacrifice% from posterior to out the side of his neck. He is tilted up into the sky and held there by one man while others use long spears to stab him through until his corpse is the apex of an uncovered tent. The conical corpse is then covered with grass and mud until there stands a tipi, a torso and head of %sacrifice% all that remains above, and should you enter the tent you would find his legs dangling from its ceiling. The monument should stand as an omen for those to come, and a sign that they should come to accept that which awaits us all.}",
         mode = "pattern"
         en = "[img]gfx/ui/events/event_140.png[/img]\x7b%sacrifice% is bound and put to the fire. The smell of burnt pork fills the air and the men around you rejoice with tears in their eyes. You see a face twisting in the smoke of the sacrifice, a knowing visage that approves. The men are emboldened. | %sacrifice% is chopped to pieces until he is but a torso and head. The blood has emptied across the ground and yet there's still light in his eyes and a perverse smile upon his face. You take an axehead and run it into his throat until he is no more. Every bodypart is separated and put upon a pole, caked in grease, and lit aflame. You and the men dance beneath the pyres as the night comes and the night goes. | The procession is such: %sacrifice% is flayed alive and pierced with sharpened sticks through each limb and held aloft, spread-eagled over a fire which cooks him until death. The men watch his passing in silence, but as soon as one of his charred limbs breaks and collapses his corpse into the flames the men cheer and hoot and holler, some pray, others roll around in the ashes of %sacrifice%, some licking it off their fingertips like it were sweets. It is a good night. | A long stick is pierced through %sacrifice% from posterior to out the side of his neck. He is tilted up into the sky and held there by one man while others use long spears to stab him through until his corpse is the apex of an uncovered tent. The conical corpse is then covered with grass and mud until there stands a tipi, a torso and head of %sacrifice% all that remains above, and should you enter the tent you would find his legs dangling from its ceiling. The monument should stand as an omen for those to come, and a sign that they should come to accept that which awaits us all.\x7d"
@@ -45190,7 +41463,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_163.png[/img]\x7bYou tell him that you'd have use for him in the %companyname%. He laughs.%SPEECH_ON%Fighting days are a bit beyond me. I'm looking to sell this armor at cost and leave this city forever.%SPEECH_OFF%He tilts armor forward.%SPEECH_ON%You won't find equipment like this anywhere. All I ask is 1,000 crowns for it, a gladiator's harness the likes of which you'd be hard pressed to find in any ordinary blacksmith's shop.%SPEECH_OFF%\x7d"
-        es = "[img]gfx/ui/events/event_163.png[/img]\x7bLe dices que podrías tener uso para él en %companyname%. Él se ríe.%SPEECH_ON%Los días de lucha están un poco más allá de mí. Estoy buscando vender esta armadura al costo y dejar esta ciudad para siempre.%SPEECH_OFF%Inclina la armadura hacia adelante.%SPEECH_ON%No encontrarás equipo como este en ningún lado. Todo lo que pido son 1,000 coronas por ello, un arnés de gladiador del que te costaría encontrar algo similar en una herrería común.%SPEECH_OFF%\x7d"
+        es = "[img]gfx/ui/events/event_163.png[/img]\x7bLe dices que podrías tener uso para él en %companyname%. Él se ríe.%SPEECH_ON%Los días de lucha están un poco más allá de mí. Estoy buscando vender esta armadura a precio de coste y dejar esta ciudad para siempre.%SPEECH_OFF%Inclina la armadura hacia adelante.%SPEECH_ON%No encontrarás equipo como este en ningún lado. Todo lo que pido son 1,000 coronas por ello, un arnés de gladiador del que te costaría encontrar algo similar en una herrería común.%SPEECH_OFF%\x7d"
     }
     {
         en = "We'll take the armor for 1,000 crowns."
@@ -47287,7 +43560,7 @@ local pairs = [
     }
     {
         en = "[img]gfx/ui/events/event_35.png[/img]\x7bThe man will either prove himself to be worthy of his stated accomplishments, or he'll end up dead meat. If he's willing to join without any upfront cost to you, what does it hurt to see how he fares? You hold your hand out and the man shakes it. His armor clinks and clanks as his arm bounces up and down.%SPEECH_ON%Your Oathtakers will not be disappointed, that I can promise you.%SPEECH_OFF%\x7d"
-        es = "[img]gfx/ui/events/event_35.png[/img]\x7bEl hombre, ya sea que demostrara ser digno de sus afirmados logros o terminara como carne de cañón, si está dispuesto a unirse sin ningún costo inicial para ti, ¿qué daño hay en ver cómo se desempeña? Extiendes la mano y el hombre la estrecha. Su armadura chasquea y golpea mientras su brazo sube y baja.%SPEECH_ON%Tus Juramentados no se decepcionarán, te lo puedo prometer.%SPEECH_OFF%\x7d"
+        es = "[img]gfx/ui/events/event_35.png[/img]\x7bEl hombre, ya sea que demostrara ser digno de sus afirmados logros o terminara como carne de cañón, si está dispuesto a unirse sin ningún coste inicial para ti, ¿qué daño hay en ver cómo se desempeña? Extiendes la mano y el hombre la estrecha. Su armadura chasquea y golpea mientras su brazo sube y baja.%SPEECH_ON%Tus Juramentados no se decepcionarán, te lo puedo prometer.%SPEECH_OFF%\x7d"
     }
     {
         en = "Welcome to the company, %dragonslayer%."
@@ -48002,7 +44275,7 @@ local pairs = [
     // FILE: scripts\events\events\dlc8\volunteers_event.nut
     {
         en = "[img]gfx/ui/events/event_80.png[/img]\x7bYou are sitting in your tent and flipping a quill pen through your fingers. Awhile back you saw a scribe doing it, but you can't figure out how he did it so fast without dropping the damned thing. Even a breeze carries out from your shuffling fingers. %randombrother% shakes his head.%SPEECH_ON%Will we ever financially recover from this?%SPEECH_OFF%Sighing, you look up. You'd hoped the men would keep it together and not fret over losses but given a whole series of recent events the company almost seems on the precipice of incurring irreversible damage. Morale is low, the treasury is low, but even if you had the monies it seems like many might not even wish to join the company anyway given its lousy performance. Just then, a sellsword enters your camp with three men in tow. The man in front introduces himself, then makes his case.%SPEECH_ON%We knew of the %companyname% for its reputation, and we marched far to see it for ourselves. Now, if I may speak honestly, y'all seem beat to hell and not at all like the stories spoke of, but, shite, we know this world is hard on people and the only thing to do is make hay of it. We didn't walk all this way to get upset at a little scuff, y'know?%SPEECH_OFF%The men offer their services without upfront hiring costs, and not only this but the rest of the company is emboldened by the fact that the world still thinks highly of them and their efforts. All that time spent furnishing the %companyname%'s renown has finally paid off.\x7d"
-        es = "[img]gfx/ui/events/event_80.png[/img]\x7bEstás sentado en tu tienda y haciendo girar una pluma de ave a través de tus dedos. Hace un tiempo viste a un escribano haciéndolo, pero no puedes descifrar cómo lo hizo tan rápido sin dejar caer la maldita cosa. Incluso una brisa se lleva de tus dedos inquietos. %randombrother% sacude la cabeza. %SPEECH_ON%¿Nos recuperaremos alguna vez financieramente de esto?%SPEECH_OFF%Suspirando, miras hacia arriba. Esperabas que los hombres se mantuvieran unidos y no se preocuparan por las pérdidas, pero dada una serie de eventos recientes, la compañía parece estar al borde de sufrir daños irreversibles. La moral está baja, el tesoro está vacío y, incluso si tuvieras el dinero, parece que muchos ni siquiera desearían unirse a la compañía dada su pésima actuación. Justo en ese momento, un espadachín entra en tu campamento con tres hombres a cuestas. El hombre que va al frente se presenta y luego presenta su caso. %SPEECH_ON%Sabíamos de %companyname% por su reputación, y marchamos mucho para verlos por nosotros mismos. Ahora, si puedo hablar con honestidad, ustedes parecen estar hechos polvo y en absoluto como las historias hablaban de ustedes, pero, mierda, sabemos que este mundo es duro con la gente y lo único que se puede hacer es lidiar con ello. No caminamos todo este camino para disgustarnos por un pequeño roce, ¿saben?%SPEECH_OFF%Los hombres ofrecen sus servicios sin costos de contratación por adelantado, y no solo eso, sino que el resto de la compañía se siente animada por el hecho de que el mundo todavía piensa bien de ellos y sus esfuerzos. Todo ese tiempo dedicado a forjar la reputación de %companyname% finalmente ha dado sus frutos.\x7d"
+        es = "[img]gfx/ui/events/event_80.png[/img]\x7bEstás sentado en tu tienda y haciendo girar una pluma de ave a través de tus dedos. Hace un tiempo viste a un escribano haciéndolo, pero no puedes descifrar cómo lo hizo tan rápido sin dejar caer la maldita cosa. Incluso una brisa se lleva de tus dedos inquietos. %randombrother% sacude la cabeza. %SPEECH_ON%¿Nos recuperaremos alguna vez financieramente de esto?%SPEECH_OFF%Suspirando, miras hacia arriba. Esperabas que los hombres se mantuvieran unidos y no se preocuparan por las pérdidas, pero dada una serie de eventos recientes, la compañía parece estar al borde de sufrir daños irreversibles. La moral está baja, el tesoro está vacío y, incluso si tuvieras el dinero, parece que muchos ni siquiera desearían unirse a la compañía dada su pésima actuación. Justo en ese momento, un espadachín entra en tu campamento con tres hombres a cuestas. El hombre que va al frente se presenta y luego presenta su caso. %SPEECH_ON%Sabíamos de %companyname% por su reputación, y marchamos mucho para verlos por nosotros mismos. Ahora, si puedo hablar con honestidad, ustedes parecen estar hechos polvo y en absoluto como las historias hablaban de ustedes, pero, mierda, sabemos que este mundo es duro con la gente y lo único que se puede hacer es lidiar con ello. No caminamos todo este camino para disgustarnos por un pequeño roce, ¿saben?%SPEECH_OFF%Los hombres ofrecen sus servicios sin costes de contratación por adelantado, y no solo eso, sino que el resto de la compañía se siente animada por el hecho de que el mundo todavía piensa bien de ellos y sus esfuerzos. Todo ese tiempo dedicado a forjar la reputación de %companyname% finalmente ha dado sus frutos.\x7d"
     }
     {
         en = "We're good, thanks."
@@ -52265,7 +48538,7 @@ local pairs = [
     // FILE: scripts\events\events\special\helped_caravan_event.nut
     {
         en = "[img]gfx/ui/events/event_60.png[/img]\x7bThe caravan's lead merchant comes to you with thanks for saving him. Naturally, he provides more than just words: a number of goods are given, some of which will be of use. | %SPEECH_ON%Thank you, traveler, thank you!%SPEECH_OFF%The caravan's merchant master clasps his hands and shakes them up and down as though to thank you and the old gods alike. He also says thanks with material goods, providing the %companyname% with an assortment of rewards straight off the wagons. | It is rare for strangers in this world to see one another in good grace, but even a wily merchant understands that if he is saved from total annihilation then perhaps he best reward his saviors. The caravan lightens its load by rewarding you with a number of goods. | Had you not arrived this caravan surely would have met doom. It rewards you properly for your impromptu 'services.' | %SPEECH_ON%Oh by any higher power which may or may not exist to you, but whatever it is, it now reigns over me!%SPEECH_OFF%The merchant is clearly in shock. And, like any disturbed peddler, he immediately goes to the one thing he knows how to do.%SPEECH_ON%Look, we've goods to offer, how about these? Tokens of our gratitude, free of charge.%SPEECH_OFF% | Though the battle is over, the hysteria of the saved merchants is just as loud as the carnage which has just passed.%SPEECH_ON%Sellswords, sellswords! Our saviors!%SPEECH_OFF%Suddenly, you find the merchants swarming with goods as thanks for saving them.\x7d"
-        es = "[img]gfx/ui/events/event_60.png[/img]\x7bEl líder de la caravana viene hacia ti con agradecimientos por salvarlo. Naturalmente, ofrece más que palabras: te entrega una serie de bienes, algunos de los cuales serán útiles. | %SPEECH_ON%Gracias, viajero, ¡gracias!%SPEECH_OFF% El maestro mercader de la caravana junta sus manos y las sacude arriba y abajo como si estuviera agradeciendo tanto a ti como a los dioses antiguos. También expresa su gratitud con bienes materiales, proporcionando a %companyname% una variedad de recompensas directamente de los vagones. | Es raro que los desconocidos en este mundo se vean con buenos ojos, pero incluso un astuto comerciante entiende que si se le salva de la aniquilación total, tal vez deba recompensar a sus salvadores. La caravana aligera su carga recompensándote con varios bienes. | Si no hubieras llegado, esta caravana seguramente habría enfrentado su perdición. Te recompensa adecuadamente por tus servicios improvisados. | %SPEECH_ON%¡Oh, por cualquier poder superior que pueda o no existir para ti, pero sea lo que sea, ahora reina sobre mí!%SPEECH_OFF% El comerciante está claramente en estado de shock. Y, como cualquier vendedor perturbado, inmediatamente recurre a lo que mejor sabe hacer. %SPEECH_ON%Mira, tenemos bienes para ofrecer, ¿qué te parece esto? Son símbolos de nuestra gratitud, sin costo alguno.%SPEECH_OFF% | Aunque la batalla ha terminado, la histeria de los mercaderes salvados es tan ruidosa como la carnicería que acaba de pasar. %SPEECH_ON%¡Mercenarios, mercenarios! ¡Nuestros salvadores!%SPEECH_OFF% De repente, te encuentras rodeado de mercaderes que te ofrecen bienes como muestra de agradecimiento por salvarlos.\x7d"
+        es = "[img]gfx/ui/events/event_60.png[/img]\x7bEl líder de la caravana viene hacia ti con agradecimientos por salvarlo. Naturalmente, ofrece más que palabras: te entrega una serie de bienes, algunos de los cuales serán útiles. | %SPEECH_ON%Gracias, viajero, ¡gracias!%SPEECH_OFF% El maestro mercader de la caravana junta sus manos y las sacude arriba y abajo como si estuviera agradeciendo tanto a ti como a los dioses antiguos. También expresa su gratitud con bienes materiales, proporcionando a %companyname% una variedad de recompensas directamente de los vagones. | Es raro que los desconocidos en este mundo se vean con buenos ojos, pero incluso un astuto comerciante entiende que si se le salva de la aniquilación total, tal vez deba recompensar a sus salvadores. La caravana aligera su carga recompensándote con varios bienes. | Si no hubieras llegado, esta caravana seguramente habría enfrentado su perdición. Te recompensa adecuadamente por tus servicios improvisados. | %SPEECH_ON%¡Oh, por cualquier poder superior que pueda o no existir para ti, pero sea lo que sea, ahora reina sobre mí!%SPEECH_OFF% El comerciante está claramente en estado de shock. Y, como cualquier vendedor perturbado, inmediatamente recurre a lo que mejor sabe hacer. %SPEECH_ON%Mira, tenemos bienes para ofrecer, ¿qué te parece esto? Son símbolos de nuestra gratitud, sin coste alguno.%SPEECH_OFF% | Aunque la batalla ha terminado, la histeria de los mercaderes salvados es tan ruidosa como la carnicería que acaba de pasar. %SPEECH_ON%¡Mercenarios, mercenarios! ¡Nuestros salvadores!%SPEECH_OFF% De repente, te encuentras rodeado de mercaderes que te ofrecen bienes como muestra de agradecimiento por salvarlos.\x7d"
     }
     {
         en = "Glad to be of help."
@@ -53464,7 +49737,7 @@ local pairs = [
     }
     {
         en = "The company backed down from a fight"
-        es = "La empresa se echó atrás en una pelea"
+        es = "La compañía se echó atrás en una pelea"
     }
     {
         en = "You killed some of the militia"
@@ -53700,8 +49973,17 @@ local pairs = [
         es = "de <name>"
     }
     // FILE: scripts\factions\faction_manager.nut
+    {
+        // El nombre de la facción; en los contratos y eventos la misma palabra
+        // es la clave de una pantalla.
+        en = "Bandits"
+        es = "Bandidos"
+    }
     // en = "Enemy"
-    // en = "Desert Raiders"
+    {
+        en = "Desert Raiders"
+        es = "Asaltantes del desierto"
+    }
     // en = "citystatename"
     // en = "regionname"
     // en = "factionfortressname"
@@ -57993,13 +54275,13 @@ local pairs = [
         // text = "The Action Point costs of the Rotation and Footwork skills are reduced to [color=" + this.Const.UI.Color.PositiveValue + "]2[/color]"
         mode = "pattern"
         en = "The Action Point costs of the Rotation and Footwork skills are reduced to <v:int_tag>"
-        es = "Los costos de Puntos de acción de las habilidades «Rotación» y «Juego de pies» se reducen a <v>"
+        es = "Los costes de Puntos de acción de las habilidades «Rotación» y «Juego de pies» se reducen a <v>"
     }
     {
         // text = "The Fatigue costs of the Rotation and Footwork skills are reduced by [color=" + this.Const.UI.Color.PositiveValue + "]50%[/color]"
         mode = "pattern"
         en = "The Fatigue costs of the Rotation and Footwork skills are reduced by <v:val_tag>"
-        es = "Los costos de Fatiga de las habilidades «Rotación» y «Juego de pies» se reducen en <v>"
+        es = "Los costes de Fatiga de las habilidades «Rotación» y «Juego de pies» se reducen en <v>"
     }
     // FILE: scripts\items\misc\anatomist\goblin_overseer_potion_item.nut
     {
@@ -58008,7 +54290,7 @@ local pairs = [
     }
     {
         en = "Equal parts terrifying and annoying, the uncanny marksmanship of upper caste goblins has long been thought unobtainable by ordinary, self-respecting humans. With this wondrous potion, however, the discerning warrior can harness some of that latent skill for himself at minor cosmetic cost!"
-        es = "Tan aterradora como molesta, la puntería sobrenatural de los goblins de casta alta ha sido considerada durante mucho tiempo inalcanzable por los humanos comunes y respetuosos. Sin embargo, con esta maravillosa poción, el guerrero perspicaz puede aprovechar algo de esa habilidad latente para sí mismo, ¡a un costo cosmético menor!"
+        es = "Tan aterradora como molesta, la puntería sobrenatural de los goblins de casta alta ha sido considerada durante mucho tiempo inalcanzable por los humanos comunes y respetuosos. Sin embargo, con esta maravillosa poción, el guerrero perspicaz puede aprovechar algo de esa habilidad latente para sí mismo, ¡a un coste cosmético menor!"
     }
     {
         // text = "An additional [color=" + this.Const.UI.Color.PositiveValue + "]5%[/color] of damage ignores armor when using bows or crossbows"
@@ -58395,7 +54677,7 @@ local pairs = [
     }
     {
         en = "Immune to being knocked back or grabbed"
-        es = "Inmune a ser Derribado o agarrado"
+        es = "Inmune a los empujones y a los agarres"
     }
     // FILE: scripts\items\misc\anatomist\serpent_potion_item.nut
     {
@@ -58417,7 +54699,7 @@ local pairs = [
         // text = "The Fatigue cost of the \'Shieldwall\' skill is reduced by [color=" + this.Const.UI.Color.PositiveValue + "]" + 100 * (1 - this.Const.Combat.WeaponSpecFatigueMult) + "%[/color]"
         mode = "pattern"
         en = "The Fatigue cost of the 'Shieldwall' skill is reduced by <weaponspecfatiguemult:val_tag>"
-        es = "El costo de Fatiga de la habilidad «Muro de escudos» se reduce un <weaponspecfatiguemult>"
+        es = "El coste de Fatiga de la habilidad «Muro de escudos» se reduce un <weaponspecfatiguemult>"
     }
     // FILE: scripts\items\misc\anatomist\unhold_potion_item.nut
     {
@@ -63343,7 +59625,7 @@ local pairs = [
     }
     {
         en = "Become immune to being knocked back or grabbed"
-        es = "Se vuelve inmune a ser Derribado o Enganchado"
+        es = "Se vuelve inmune a los empujones y a los agarres"
     }
     // FILE: scripts\skills\actives\insects_skill.nut
     {
@@ -63556,7 +59838,7 @@ local pairs = [
     }
     {
         en = "The Action Point cost for using skills is reduced by half for the remainder of this round, but Fatigue costs are doubled."
-        es = "El costo de Puntos de acción por usar habilidades se reduce a la mitad durante el resto de esta ronda, pero los costos de fatiga se duplican."
+        es = "El coste de Puntos de acción por usar habilidades se reduce a la mitad durante el resto de esta ronda, pero los costes de fatiga se duplican."
     }
     // FILE: scripts\skills\actives\perforate_skill.nut
     {
@@ -63842,7 +60124,7 @@ local pairs = [
     }
     {
         en = "Swing the weapon in a wide arc that hits three adjacent tiles in counter-clockwise order. A target hit may be knocked back or staggered from the force of the blow. Be careful around your own men unless you want to relieve your payroll!"
-        es = "Mueve el arma en un amplio arco que golpea tres fichas adyacentes en el sentido contrario a las agujas del reloj. Un objetivo impactado puede ser Derribado o Tambaleado por la fuerza del golpe. ¡Ten cuidado con tus propios hombres a menos que quieras aliviar tu nómina!"
+        es = "Mueve el arma en un amplio arco que golpea tres fichas adyacentes en el sentido contrario a las agujas del reloj. Un objetivo impactado puede ser Empujado o Tambaleado por la fuerza del golpe. ¡Ten cuidado con tus propios hombres a menos que quieras aliviar tu nómina!"
     }
     {
         // text = "Has a [color=" + this.Const.UI.Color.PositiveValue + "]33%[/color] chance to knock back on a hit"
@@ -64070,9 +60352,10 @@ local pairs = [
     }
     {
         // text = "Has a range of [color=" + this.Const.UI.Color.PositiveValue + "] " + this.m.MaxRange + "[/color] tiles"
+        // El juego deja un espacio entre el color y la cifra, y con él las capturas val_tag e int_tag no casan.
         mode = "pattern"
-        en = "Has a range of <maxrange:val_tag> tiles"
-        es = "Tiene un alcance de <maxrange> casillas"
+        en = "Has a range of <open:tag> <maxrange:int><close:tag> tiles"
+        es = "Tiene un alcance de <open><maxrange><close> casillas"
     }
     {
         // this.Tactical.EventLog.log(this.Const.UI.getColorizedEntityName(_user) + " uses Split Shield and destroys " + this.Const.UI.getColorizedEntityName(target) + "\'s shield");
@@ -66160,7 +62443,7 @@ local pairs = [
     }
     {
         en = "\x7bOathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers. Oathbringers!\n\nOathbringers Oathbringers Oathbringers Oathbringers Oathbringers Oathbringers!!!\n\nOATHBRINGERS OATHBRINGERS OATHBRINGERS!!! | %name% is a diligent follower of the famed founder of the Oathtakers, Young Anselm. He believes himself blessed to be in the company of likeminded men who, thought not without fault, will try and do right in the world. | Some say %name% was an Oathtaker the moment he was born. It is the man himself who says this most often, though, which leads to some speculation that he was almost assuredly a terrible degenerate and he's just now making up for a horrific past. | When you think of an Oathtaker, %name% is about as clean as they come. Keeps his uniform and armor nice and tidy. Respects his superiors but is never mawkish. And he's absolutely excellent at directing steel through an Oathbringer's face. An outstanding Oathtaker if there ever was one. | Living in a faraway land, chasing honor and bringing death to Oathbringers, %name% heard of the %companyname%'s prestigious past and just had to find it and join up. He is a man of incredible resolve and most importantly he does not truck with Oathbringers. | Young Anselm's spirit has brought %name% to the %companyname%. Or so he says. Whatever brought him into the company, he is no doubt a talented fighter and will serve the outfit well. | The majesty of Young Anselm's spirit cannot be taken for granted. At least that is what %name% believes. He states that he is fights on behalf of the dead Oathtaker. Young Anselm must have been a spirited fellow indeed for this man is a wicked talent with any steel.  | Like many Oathtakers, %name% knows three divine elements: Young Anselm's spirit is to be cherished, Oaths are to be taken seriously, and all Oathbringers must die. Earning some coin on the side is also nice, which is why he has made his 'fourth' element fighting for outfits like the %companyname%. | It is a little peculiar for an Oathtaker to earn a sellsword's coin fighting, but %name% states that it was never forbidden by Young Anselm's teachings. Instead, it is the personal responsibility of the individual Oathtakers to maintain their oaths, which he can readily do cleaving enemies for the %companyname%. | %name% carries a ledger dedicated to only one kind of inventory: how many Oathbringers he's killed. He even has a list of when and where he did the deed, and of course how. The \x22how\x22 entries even get a little extra dedication, with lines and lines meticulously describing how he dispatched his hated foes. Frankly, you like the man's enthusiasm. | %name%, a Oathtaker, is of such a singular mind it has you almost worried what he'd do without Young Anselm's directives. Now, that said, a part of you is curious how he'd fare dedicating himself to another craft. With his resolve and drive, he could probably weave an unbelievable basket, possibly even do it underwater like those learned experts. | %name% is everything one would want in an honorable man: smart, fit, and quite good swinging some steel. His dedication to the Oaths is only matched by his ability to absolutely demolish those who stand in his way. A perfect fit for the %companyname%, truly. | With the %companyname% gaining renown, it is becoming one of the more notable outfits in the land. Naturally, a talented and honorable man like %name% would seek to join up, albeit at a cost. His services to Young Anselm's cause mean his attention is no doubt split, but even being consumed by righteousness he is still an indefatigable fighter worth having in the %companyname%.\x7d"
-        es = "\x7bJuramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores ¡Juramentadores!\n\n¡¡¡Juramentadores Juramentadores Juramentadores Juramentadores Juramentadores Juramentadores!!!\n\n¡¡¡JURAMENTADORES JURAMENTADORES JURAMENTADORES!!! | %name% es un seguidor diligente del famoso fundador de los Juramentados, Joven Anselm. Se considera afortunado de estar en compañía de hombres de ideas afines que, aunque no estén libres de culpa, intentarán hacer lo correcto en el mundo. | Algunos dicen que %name% fue un Juramentado desde el momento en que nació. Es el propio hombre quien dice esto con más frecuencia, lo que lleva a especular que seguramente fue un terrible degenerado y ahora está tratando de redimir un pasado horroroso. | Cuando piensas en un Juramentado, %name% es tan pulcro como pueden ser. Mantiene su uniforme y armadura ordenados. Respeta a sus superiores pero nunca es servil. Y es absolutamente excelente dirigiendo el acero a través del rostro de un Juramentador. Un Juramentado sobresaliente si alguna vez hubo uno. | Viviendo en una tierra lejana, persiguiendo el honor y llevando la muerte a los Juramentadores, %name% escuchó hablar del prestigioso pasado de %companyname% y simplemente tuvo que encontrarla y unirse. Es un hombre de una determinación increíble y, lo que es más importante, no se asocia con Juramentadores. | El espíritu de Joven Anselm ha llevado a %name% a %companyname%. O al menos eso dice. Sea lo que sea lo que lo trajo a la compañía, sin duda es un hábil luchador y servirá bien a la organización. | La majestuosidad del espíritu de Joven Anselm no puede darse por sentada. Al menos eso es lo que %name% cree. Afirma que lucha en nombre de los Juramentados muertos. Joven Anselm debe haber sido un hombre con mucho espíritu, ya que este hombre es endiabladamente talentoso con cualquier acero. | Al igual que muchos Juramentados, %name% conoce tres elementos divinos: el espíritu de Joven Anselm debe ser apreciado, los Juramentos deben ser tomados en serio y todos los Juramentadores deben morir. Ganar algo de dinero extra también es agradable, por eso ha hecho su «cuarto» elemento luchar en compañías como %companyname%. | Es un poco peculiar que un Juramentado gane monedas como mercenario luchando, pero %name% afirma que nunca fue prohibido por las enseñanzas de Joven Anselm. En cambio, es responsabilidad personal de los Juramentados individuales mantener sus juramentos, lo cual puede hacer fácilmente al enfrentarse a enemigos para %companyname%. | %name% lleva un registro dedicado a un solo tipo de inventario: cuántos Juramentadores ha matado. Incluso tiene una lista de cuándo y dónde realizó el acto, y, por supuesto, cómo lo hizo. Las entradas de «cómo» incluso reciben un poco de dedicación adicional, con líneas y líneas que describen meticulosamente cómo derrotó a sus odiados enemigos. Francamente, te gusta el entusiasmo del hombre. | %name%, un Juramentado, tiene una mente tan singular que casi te preocupa qué haría sin las directrices de Joven Anselm. Dicho esto, una parte de ti está curiosa por saber cómo le iría dedicándose a otro oficio. Con su determinación y energía, probablemente podría tejer una canasta increíble, posiblemente incluso hacerlo bajo el agua como esos expertos eruditos. | %name% es todo lo que uno desearía en un hombre honorable: inteligente, en forma física y muy habilidoso con la espada. Su dedicación a los Juramentos solo se iguala con su habilidad para aplastar absolutamente a todos los que se interponen en su camino. Un ajuste perfecto para %companyname%, en verdad. | Con la creciente reputación de %companyname%, se está convirtiendo en una de las organizaciones más notables de la tierra. Naturalmente, un hombre talentoso y honorable como %name% buscaría unirse, aunque a un costo. Sus servicios para la causa de Joven Anselm significan que su atención está dividida, pero incluso consumido por la rectitud, sigue siendo un luchador incansable que vale la pena tener en %companyname%.\x7d"
+        es = "\x7bJuramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores. Juramentadores ¡Juramentadores!\n\n¡¡¡Juramentadores Juramentadores Juramentadores Juramentadores Juramentadores Juramentadores!!!\n\n¡¡¡JURAMENTADORES JURAMENTADORES JURAMENTADORES!!! | %name% es un seguidor diligente del famoso fundador de los Juramentados, Joven Anselm. Se considera afortunado de estar en compañía de hombres de ideas afines que, aunque no estén libres de culpa, intentarán hacer lo correcto en el mundo. | Algunos dicen que %name% fue un Juramentado desde el momento en que nació. Es el propio hombre quien dice esto con más frecuencia, lo que lleva a especular que seguramente fue un terrible degenerado y ahora está tratando de redimir un pasado horroroso. | Cuando piensas en un Juramentado, %name% es tan pulcro como pueden ser. Mantiene su uniforme y armadura ordenados. Respeta a sus superiores pero nunca es servil. Y es absolutamente excelente dirigiendo el acero a través del rostro de un Juramentador. Un Juramentado sobresaliente si alguna vez hubo uno. | Viviendo en una tierra lejana, persiguiendo el honor y llevando la muerte a los Juramentadores, %name% escuchó hablar del prestigioso pasado de %companyname% y simplemente tuvo que encontrarla y unirse. Es un hombre de una determinación increíble y, lo que es más importante, no se asocia con Juramentadores. | El espíritu de Joven Anselm ha llevado a %name% a %companyname%. O al menos eso dice. Sea lo que sea lo que lo trajo a la compañía, sin duda es un hábil luchador y servirá bien a la organización. | La majestuosidad del espíritu de Joven Anselm no puede darse por sentada. Al menos eso es lo que %name% cree. Afirma que lucha en nombre de los Juramentados muertos. Joven Anselm debe haber sido un hombre con mucho espíritu, ya que este hombre es endiabladamente talentoso con cualquier acero. | Al igual que muchos Juramentados, %name% conoce tres elementos divinos: el espíritu de Joven Anselm debe ser apreciado, los Juramentos deben ser tomados en serio y todos los Juramentadores deben morir. Ganar algo de dinero extra también es agradable, por eso ha hecho su «cuarto» elemento luchar en compañías como %companyname%. | Es un poco peculiar que un Juramentado gane monedas como mercenario luchando, pero %name% afirma que nunca fue prohibido por las enseñanzas de Joven Anselm. En cambio, es responsabilidad personal de los Juramentados individuales mantener sus juramentos, lo cual puede hacer fácilmente al enfrentarse a enemigos para %companyname%. | %name% lleva un registro dedicado a un solo tipo de inventario: cuántos Juramentadores ha matado. Incluso tiene una lista de cuándo y dónde realizó el acto, y, por supuesto, cómo lo hizo. Las entradas de «cómo» incluso reciben un poco de dedicación adicional, con líneas y líneas que describen meticulosamente cómo derrotó a sus odiados enemigos. Francamente, te gusta el entusiasmo del hombre. | %name%, un Juramentado, tiene una mente tan singular que casi te preocupa qué haría sin las directrices de Joven Anselm. Dicho esto, una parte de ti está curiosa por saber cómo le iría dedicándose a otro oficio. Con su determinación y energía, probablemente podría tejer una canasta increíble, posiblemente incluso hacerlo bajo el agua como esos expertos eruditos. | %name% es todo lo que uno desearía en un hombre honorable: inteligente, en forma física y muy habilidoso con la espada. Su dedicación a los Juramentos solo se iguala con su habilidad para aplastar absolutamente a todos los que se interponen en su camino. Un ajuste perfecto para %companyname%, en verdad. | Con la creciente reputación de %companyname%, se está convirtiendo en una de las organizaciones más notables de la tierra. Naturalmente, un hombre talentoso y honorable como %name% buscaría unirse, aunque por un precio. Sus servicios para la causa de Joven Anselm significan que su atención está dividida, pero incluso consumido por la rectitud, sigue siendo un luchador incansable que vale la pena tener en %companyname%.\x7d"
     }
     // FILE: scripts\skills\backgrounds\peddler_background.nut
     {
@@ -67669,7 +63952,7 @@ local pairs = [
     }
     {
         en = "Using orc weapons no longer imposes additional fatigue costs"
-        es = "Usar armas orcas ya no impone costos de Fatiga adicionales."
+        es = "Usar armas orcas ya no impone costes de Fatiga adicionales."
     }
     // FILE: scripts\skills\effects\orc_warrior_potion_effect.nut
     {
@@ -67953,7 +64236,7 @@ local pairs = [
         // text = "Reduces the Fatigue cost of the \'Shieldwall\' skill by [color=" + this.Const.UI.Color.PositiveValue + "]" + 100 * (1 - this.Const.Combat.WeaponSpecFatigueMult) + "%[/color]"
         mode = "pattern"
         en = "Reduces the Fatigue cost of the 'Shieldwall' skill by <v:val_tag>"
-        es = "Reduce el costo de Fatiga de la habilidad «Muro de escudos» en <v>"
+        es = "Reduce el coste de Fatiga de la habilidad «Muro de escudos» en <v>"
     }
     // FILE: scripts\skills\effects\sleeping_effect.nut
     {
@@ -68345,7 +64628,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]2[/color] Additional Action Point per tile moved"
         mode = "pattern"
         en = "<v:int_tag> Additional Action Point per tile moved"
-        es = "<v> Puntos de Acción adicionales por cada casilla movida"
+        es = "<v> Puntos de acción adicionales por cada casilla movida"
     }
     // FILE: scripts\skills\injury\broken_nose_injury.nut
     {
@@ -68543,7 +64826,7 @@ local pairs = [
         // text = "[color=" + this.Const.UI.Color.NegativeValue + "]-3[/color] Action Points"
         mode = "pattern"
         en = "<v:int_tag> Action Points"
-        es = "<v> Puntos de Acción máximos"
+        es = "<v> Puntos de acción máximos"
     }
     // FILE: scripts\skills\injury\exposed_ribs_injury.nut
     {
@@ -69043,7 +65326,7 @@ local pairs = [
     // FILE: scripts\skills\perks\perk_quick_hands.nut
     {
         en = "Maybe use this instead? This character has quick hands and can still swap an item for free this turn."
-        es = "¿Y si más bien utilizas esto? Este personaje tiene manos rápidas y aún puede cambiar de objeto sin costo este turno."
+        es = "¿Y si más bien utilizas esto? Este personaje tiene manos rápidas y aún puede cambiar de objeto sin coste este turno."
     }
     // FILE: scripts\skills\perks\perk_reach_advantage.nut
     {
@@ -69139,6 +65422,28 @@ local pairs = [
         en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag>[/b][/i]\n"
         es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2>[/b][/i]\n"
     }
+    {
+        // La misma sin el salto final, como llega al pasar el ratón por una
+        // habilidad con Reforged.
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag>[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2>[/b][/i]"
+    }
+    {
+        // Al previsualizar un movimiento o una habilidad, MSU añade tras qué
+        // saldría a ese coste. El nombre ya llega en castellano.
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag> after using <skill:str>[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2> tras usar <skill>[/b][/i]"
+    }
+    {
+        // @composicion
+        mode = "pattern"
+        en = "[i]Costs [b]<o1:tag><ap:int> AP<c1:tag>[/b] to use and builds up [b]<o2:tag><fat:int> Fatigue<c2:tag> after moving[/b][/i]"
+        es = "[i]Cuesta [b]<o1><ap> PA<c1>[/b] para usar y consume [b]<o2><fat> Fatiga<c2> tras moverse[/b][/i]"
+    }
     // en = "<user.getName()> uses skill <this.getName()>"
     {
         en = "Surrounded"
@@ -69204,7 +65509,7 @@ local pairs = [
     }
     {
         en = "Immune to being knocked back or hooked"
-        es = "Inmunidad al retroceso o al movimiento"
+        es = "Inmune a los empujones y a los agarres"
     }
     {
         en = "Nighttime"
@@ -70524,7 +66829,7 @@ local pairs = [
     // FILE: scripts\skills\traits\oath_of_sacrifice_trait.nut
     {
         en = "This character has taken an Oath of Sacrifice, and is sworn to forgo self-care to see the company succeed. Such drive takes a toll on physical well-being, however."
-        es = "Este personaje ha hecho un Juramento de sacrificio y ha jurado renunciar al cuidado personal para que la empresa tenga éxito. Sin embargo, ese impulso afecta el bienestar físico."
+        es = "Este personaje ha hecho un Juramento de sacrificio y ha jurado renunciar al cuidado personal para que la compañía tenga éxito. Sin embargo, ese impulso afecta el bienestar físico."
     }
     {
         en = "Is not paid any wage"
@@ -71228,7 +67533,7 @@ local pairs = [
         // data.Text = "{Having built the %companyname% to notable name recognition in the realms, the lords would bid against one another for your services, not only so you\'d fight for them, but so they\'d know at the very least they would not have to fight against you! With the crowns rolling in, and faith that the company would do well without you, it just seemed the proper time to put the sword away and retire to a life outside of war and killing.\n\nUnfortunately, such popularity comes at a cost. The company kept falling into war-time contracts and, over time, was ground down. Brothers started to leave lest they become victim to the next nobleman who thought they knew best how to command the mercenaries. | After you left the company, seeking out a more docile life in the hills, you heard that the %companyname% grew in popularity amongst the nobility. With every war, counts and barons would seek out the company\'s services. However, with such popularity comes a price. Every new conflict, every new war, they would not come without losses. Slowly, but surely, the company\'s power dwindled, its numbers depleting either through casualties or men leaving to strike out like you did before it was too late. Last you heard, the company was almost wholly destroyed when a highborn commander used it for a frontal assault. | When you took over the %companyname%, it was a mere handful of men scrambling to survive. Now it\'s more akin to a boisterous business adventure. But staying the business of killing was never your goal in life. With enough money, you retired away and left the company in charge of %successor%, one of your most trusted men.\n\n Unfortunately, your successors didn\'t quite have the knack for keeping the men safe. Last you heard, they took contract after contract, forever seeking more and more crowns with no regard for their own safety. This aggressive pursuit of the coin eventually lead to the company\'s destruction in a battle between noble houses. Despite the %companyname%\'s reputation, a noble baron had no problem using it as bait to draw out a much larger force. Thankfully, a few men did manage to retire just before this battle.}";
         mode = "pattern"
         en = "\x7bHaving built the %companyname% to notable name recognition in the realms, the lords would bid against one another for your services, not only so you'd fight for them, but so they'd know at the very least they would not have to fight against you! With the crowns rolling in, and faith that the company would do well without you, it just seemed the proper time to put the sword away and retire to a life outside of war and killing.\n\nUnfortunately, such popularity comes at a cost. The company kept falling into war-time contracts and, over time, was ground down. Brothers started to leave lest they become victim to the next nobleman who thought they knew best how to command the mercenaries. | After you left the company, seeking out a more docile life in the hills, you heard that the %companyname% grew in popularity amongst the nobility. With every war, counts and barons would seek out the company's services. However, with such popularity comes a price. Every new conflict, every new war, they would not come without losses. Slowly, but surely, the company's power dwindled, its numbers depleting either through casualties or men leaving to strike out like you did before it was too late. Last you heard, the company was almost wholly destroyed when a highborn commander used it for a frontal assault. | When you took over the %companyname%, it was a mere handful of men scrambling to survive. Now it's more akin to a boisterous business adventure. But staying the business of killing was never your goal in life. With enough money, you retired away and left the company in charge of %successor%, one of your most trusted men.\n\n Unfortunately, your successors didn't quite have the knack for keeping the men safe. Last you heard, they took contract after contract, forever seeking more and more crowns with no regard for their own safety. This aggressive pursuit of the coin eventually lead to the company's destruction in a battle between noble houses. Despite the %companyname%'s reputation, a noble baron had no problem using it as bait to draw out a much larger force. Thankfully, a few men did manage to retire just before this battle.\x7d"
-        es = "\x7bHabiendo construido a %companyname% hasta lograr un reconocimiento notable en los reinos, los señores pujaban unos contra otros por tus servicios, no solo para que lucharas por ellos, ¡sino para que al menos supieran que no tendrían que luchar contra ti! Con las monedas rodando, y la confianza en que la compañía lo haría bien sin ti, simplemente parecía el momento adecuado para guardar la espada y retirarte a una vida fuera de la guerra y el asesinato.\n\nDesafortunadamente, tal popularidad tiene un costo. La compañía seguía cayendo en contratos de tiempo de guerra y, con el tiempo, fue desgastada. Los hermanos empezaron a marcharse para no convertirse en víctimas del próximo noble que pensaba que sabía cómo comandar a los mercenarios. | Después de dejar la compañía, buscando una vida más tranquila en las colinas, supiste que %companyname% se hizo popular entre la nobleza. Con cada guerra, condes y barones buscaban los servicios de la compañía. Sin embargo, con tal popularidad llega un precio. Cada nuevo conflicto, cada nueva guerra, no llegaban sin pérdidas. Lentamente, pero seguramente, el poder de la compañía disminuyó, sus números se agotaron ya sea por bajas o hombres que se marcharon para retirarse como tú antes de que fuera demasiado tarde. Lo último que supiste fue que la compañía casi fue completamente destruida cuando un comandante de alta alcurnia la utilizó para un asalto frontal. | Cuando asumiste el mando de %companyname%, era solo un puñado de hombres luchando por sobrevivir. Ahora se asemeja más a una animada aventura empresarial. Pero quedarse en el negocio de matar nunca fue tu objetivo en la vida. Con suficiente dinero, te retiraste y dejaste la compañía a cargo de %successor%, uno de tus hombres de confianza.\n\nDesafortunadamente, tus sucesores no tenían el don de mantener a los hombres a salvo. Lo último que supiste fue que aceptaron contrato tras contrato, buscando siempre más y más coronas sin preocuparse por su propia seguridad. Esta búsqueda agresiva de la moneda finalmente llevó a la destrucción de la compañía en una batalla entre casas nobles. A pesar de la reputación de %companyname%, a un noble barón no le importó usarla como cebo para atraer a una fuerza mucho mayor. Afortunadamente, algunos hombres lograron retirarse justo antes de esta batalla.\x7d"
+        es = "\x7bHabiendo construido a %companyname% hasta lograr un reconocimiento notable en los reinos, los señores pujaban unos contra otros por tus servicios, no solo para que lucharas por ellos, ¡sino para que al menos supieran que no tendrían que luchar contra ti! Con las monedas rodando, y la confianza en que la compañía lo haría bien sin ti, simplemente parecía el momento adecuado para guardar la espada y retirarte a una vida fuera de la guerra y el asesinato.\n\nDesafortunadamente, tal popularidad tiene un precio. La compañía seguía cayendo en contratos de tiempo de guerra y, con el tiempo, fue desgastada. Los hermanos empezaron a marcharse para no convertirse en víctimas del próximo noble que pensaba que sabía cómo comandar a los mercenarios. | Después de dejar la compañía, buscando una vida más tranquila en las colinas, supiste que %companyname% se hizo popular entre la nobleza. Con cada guerra, condes y barones buscaban los servicios de la compañía. Sin embargo, con tal popularidad llega un precio. Cada nuevo conflicto, cada nueva guerra, no llegaban sin pérdidas. Lentamente, pero seguramente, el poder de la compañía disminuyó, sus números se agotaron ya sea por bajas o hombres que se marcharon para retirarse como tú antes de que fuera demasiado tarde. Lo último que supiste fue que la compañía casi fue completamente destruida cuando un comandante de alta alcurnia la utilizó para un asalto frontal. | Cuando asumiste el mando de %companyname%, era solo un puñado de hombres luchando por sobrevivir. Ahora se asemeja más a una animada aventura empresarial. Pero quedarse en el negocio de matar nunca fue tu objetivo en la vida. Con suficiente dinero, te retiraste y dejaste la compañía a cargo de %successor%, uno de tus hombres de confianza.\n\nDesafortunadamente, tus sucesores no tenían el don de mantener a los hombres a salvo. Lo último que supiste fue que aceptaron contrato tras contrato, buscando siempre más y más coronas sin preocuparse por su propia seguridad. Esta búsqueda agresiva de la moneda finalmente llevó a la destrucción de la compañía en una batalla entre casas nobles. A pesar de la reputación de %companyname%, a un noble barón no le importó usarla como cebo para atraer a una fuerza mucho mayor. Afortunadamente, algunos hombres lograron retirarse justo antes de esta batalla.\x7d"
     }
     {
         en = "\n\n\x7bBut that's just business for mercenaries. Some make it, some don't. No company lives forever and fewer yet will see so much as a line of mention in the history books. You plan to comfortably live out the rest of your days and hope those who survived their time in sellswording do the same. | And that's just the mercenary's life. Some win, some lose. Well, most just lose. You try to put that past out of mind and go on to live the rest of your days in peace. | Now that's just how it is for mercenaries. The only thing that's safe about mercenary work is the understanding that not everyone is going to make it out alive. Everyone knows this when they sign on, yourself included. You got lucky, others did not. That's just how it is. You plan to live out the rest of your days as well as you can, not only for yourself, but for those that didn't make it.\x7d"
@@ -71467,7 +67772,7 @@ local pairs = [
     }
     {
         en = "Not enough Action Points."
-        es = "No hay suficientes Puntos de acción."
+        es = "No hay suficientes puntos de acción."
     }
     {
         en = "Not enough bag space."
@@ -71513,7 +67818,7 @@ local pairs = [
         // this.Tactical.EventLog.log("[color=" + this.Const.UI.Color.NegativeValue + "]Not enough Action Points![/color]");
         mode = "pattern"
         en = "<open:tag>Not enough Action Points!<close:tag>"
-        es = "<open>¡Sin Puntos de acción suficientes!<close>"
+        es = "<open>¡Sin puntos de acción suficientes!<close>"
     }
     {
         // this.Tactical.EventLog.log("[color=" + this.Const.UI.Color.NegativeValue + "]Too much fatigue![/color]");
@@ -71633,7 +67938,7 @@ local pairs = [
         // ]) + "[/color][/b] required)"
         mode = "pattern"
         en = "Not enough Action Points to change items ([b]<items:val_tag>[/b] required)"
-        es = "No hay suficientes Puntos de acción para cambiar de objeto (se requieren [b]<items>[/b])"
+        es = "No hay suficientes puntos de acción para cambiar de objeto (se requieren [b]<items>[/b])"
     }
     {
         // text = "Equip item ([b][color=" + this.Const.UI.Color.PositiveValue + "]" + _activeEntity.getItems().getActionCost([
@@ -71872,11 +68177,11 @@ local pairs = [
     }
     {
         en = "Hiring Fee"
-        es = "Costo de reclutamiento"
+        es = "Coste de reclutamiento"
     }
     {
         en = "The hiring fee will be paid immediately on hiring a man for signing up and proving you can back up your words with coin."
-        es = "El costo de reclutamiento será pagado inmediatamente al reclutar a un hombre, por alistarse y como prueba de que puedes respaldar tus palabras con monedas."
+        es = "El coste de reclutamiento será pagado inmediatamente al reclutar a un hombre, por alistarse y como prueba de que puedes respaldar tus palabras con monedas."
     }
     {
         en = "Up Front Costs"
@@ -71888,11 +68193,11 @@ local pairs = [
     }
     {
         en = "Tryout Fee"
-        es = "Costo de prueba"
+        es = "Coste de prueba"
     }
     {
         en = "This fee will be paid immediately on giving this recruit a proper inspection to reveal his character traits, if any."
-        es = "Este costo será pagado inmediatamente al darle una inspección de prueba apropiada a este recluta para revelar sus rasgos, de tenerlos."
+        es = "Este coste será pagado inmediatamente al darle una inspección de prueba apropiada a este recluta para revelar sus rasgos, de tenerlos."
     }
     {
         en = "Daily Wage"
@@ -72681,7 +68986,7 @@ local pairs = [
     {
         // text = "Will heal in [color=" + this.Const.UI.Color.NegativeValue + "]" + entity.getDaysWounded() + "[/color] days"
         mode = "pattern"
-        en = "Will heal in <min:int> days"
+        en = "Will heal in <min:int_tag> days"
         es = "Sanará en <min> días"
     }
     {
@@ -72990,7 +69295,7 @@ local pairs = [
     }
     {
         en = "The number of days that the character served in the company until their demise."
-        es = "El número de días que el personaje sirvió en la empresa hasta su fallecimiento."
+        es = "El número de días que el personaje sirvió en la compañía hasta su fallecimiento."
     }
     {
         en = "Battles"
@@ -73310,13 +69615,13 @@ local pairs = [
         // this.showDialogPopup(this.Const.Strings.InventoryUpgradeHeader[this.World.Retinue.getInventoryUpgrades()], "You can choose to " + this.Const.Strings.InventoryUpgradeText[this.World.Retinue.getInventoryUpgrades()] + " in order to gain 27 more inventory slots for the cost of " + this.Const.Strings.InventoryUpgradeCosts[this.World.Retinue.getInventoryUpgrades()] + " crowns. Is this what you want to do?", this.onUpgradeInventorySpace.bindenv(this), null);
         mode = "pattern"
         en = "You can choose to <action:str> in order to gain 27 more inventory slots for the cost of <cost:str> crowns. Is this what you want to do?"
-        es = "Puedes escoger <action:t> para ganar 27 espacios de inventario más por el costo de <cost> coronas. ¿Es esto lo que quieres hacer?"
+        es = "Puedes escoger <action:t> para ganar 27 espacios de inventario más por <cost> coronas. ¿Es esto lo que quieres hacer?"
     }
     {
         // this.showDialogPopup(this.Const.Strings.InventoryUpgradeHeader[this.World.Retinue.getInventoryUpgrades()], "Sadly, you can not afford the " + this.Const.Strings.InventoryUpgradeCosts[this.World.Retinue.getInventoryUpgrades()] + " crowns necessary to " + this.Const.Strings.InventoryUpgradeText[this.World.Retinue.getInventoryUpgrades()] + " and gain more inventory space at this time.", null, null, true);
         mode = "pattern"
         en = "Sadly, you can not afford the <cost:str> crowns necessary to <action:str> and gain more inventory space at this time."
-        es = "Lamentablemente, no puedes permitirte el costo de <cost> coronas necesario para <action:t> y ganar más espacio de inventario en este momento."
+        es = "Lamentablemente, no puedes permitirte el coste de <cost> coronas necesario para <action:t> y ganar más espacio de inventario en este momento."
     }
     // FILE: scripts\ui\screens\world\modules\world_contract_screen\world_active_contract_panel_module.nut
     {
@@ -73359,93 +69664,9 @@ local pairs = [
         en = "Ok"
         es = "Aceptar"
     }
-    // NOMBRES DE OBJETO FAMOSO, tanda piloto del 24/08/2026 (TAREA-patrones-famosos.md).
-    // El juego compone estos nombres en marcha (named_weapon.nut::createRandomName), así que no tienen fichero fuente
-    // y el bloque va aquí, fuera de item_names, para no desplazar los índices que usa el censo.
-    // Ocho plantillas por sustantivo para verificar en partida que el sustantivo llega en inglés y que el :t resuelve;
-    // la decisión de volumen (por sustantivo frente a genérico) espera a esa verificación en partida.
-    // La forma posesiva queda fuera del piloto: los prefijos con 's dentro (Champion's Blade contra Sir Roderick's Blade)
-    // la hacen sintácticamente ambigua y pide diseño propio.
-    {
-        mode = "pattern"
-        en = "<prefix:word> Sword"
-        es = "Espada recta <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Blade"
-        es = "Hoja <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Axe"
-        es = "Hacha <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Hammer"
-        es = "Martillo <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "<prefix:word> Bulwark"
-        es = "Reducto <prefix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Sword <suffix:str>"
-        es = "Espada recta <suffix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Scimitar <suffix:str>"
-        es = "Cimitarra <suffix:t>"
-    }
-    {
-        mode = "pattern"
-        en = "Axe <suffix:str>"
-        es = "Hacha <suffix:t>"
-    }
-    // Grim, Violent y Cord son también nombres de pila en Legends, y un par suelto
-    // traducía al hermano («de mal gesto»). Por eso no tienen par: los dos prefijos van
-    // con cada sustantivo de las plantillas de arriba, y el arco, con su posesivo.
-    // Lo comprueba tools/sq_probe_nombres_de_pila.nut.
-    {
-        en = "Grim Sword"
-        es = "Espada recta de mal gesto"
-    }
-    {
-        en = "Grim Blade"
-        es = "Hoja de mal gesto"
-    }
-    {
-        en = "Grim Axe"
-        es = "Hacha de mal gesto"
-    }
-    {
-        en = "Grim Hammer"
-        es = "Martillo de mal gesto"
-    }
-    {
-        en = "Violent Sword"
-        es = "Espada recta de furia"
-    }
-    {
-        en = "Violent Blade"
-        es = "Hoja de furia"
-    }
-    {
-        en = "Violent Axe"
-        es = "Hacha de furia"
-    }
-    {
-        en = "Violent Hammer"
-        es = "Martillo de furia"
-    }
-    {
-        en = "Violent Bulwark"
-        es = "Reducto de furia"
-    }
+    // NOMBRES DE OBJETO FAMOSO. El juego los compone en marcha (named_weapon.nut::createRandomName) y los monta en
+    // castellano mod_battle_brothers_es/piezas.nut. Grim, Violent y Cord son también nombres de pila en Legends, y un
+    // par suelto traducía al hermano («de mal gesto»): los dos primeros viven allí, y el arco con dueño, aquí.
     {
         mode = "pattern"
         en = "<bowyer:str>'s Cord"
@@ -73754,52 +69975,45 @@ local pairs = [
     }
     {
         // @composicion
+        // Un ajuste bloqueado por otro mod: MSU lo añade a la descripción.
+        en = "Locked"
+        es = "Bloqueado"
+    }
+    {
+        // @composicion
         en = "Show MSU-based information in skill tooltips e.g. Damage Type."
         es = "Muestra en las descripciones emergentes de habilidad información de MSU, como el tipo de daño."
     }
     {
-        // MSU (hooks/skills/skill.nut, getDescription) antepone el tipo de daño a
-        // la descripción ya traducida: "[color=...]Inflicts " + tipos + " Damage [/color]\n\n" + desc.
-        // Los tipos salen de DamageTypeName; con dos, cada uno lleva su porcentaje y
-        // el segundo siempre es Piercing (weighted_container_damage_type.nut).
-        mode = "pattern"
-        en = "<open:tag>Inflicts Cutting Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño cortante<close>\n\n<desc>"
+        // MSU (hooks/config/items.nut) antepone la clase de objeto a su descripción,
+        // en rojo; varias van separadas por comas y las compone MSU con cada nombre
+        // ya traducido. El tipo de daño que antepone a las habilidades lo hace la
+        // función danio() de piezas.nut.
+        en = "Legendary Item"
+        es = "Objeto legendario"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño perforante<close>\n\n<desc>"
+        en = "Famed Item"
+        es = "Objeto afamado"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Blunt Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño contundente<close>\n\n<desc>"
+        en = "Tool"
+        es = "Herramienta"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Burning Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de fuego<close>\n\n<desc>"
+        en = "Crafting Item"
+        es = "Material de elaboración"
     }
     {
-        mode = "pattern"
-        en = "<open:tag>Inflicts Unknown Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de tipo desconocido<close>\n\n<desc>"
+        en = "Trade Good"
+        es = "Mercancía"
     }
     {
+        // MSU (skill.nut, getRangedTooltip), con la precisión a cero: «Has -4%
+        // chance to hit » + « per tile of distance», con dos espacios.
         mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Blunt, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño contundente (<a>%) y perforante (<b>%)<close>\n\n<desc>"
-    }
-    {
-        mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Burning, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño de fuego (<a>%) y perforante (<b>%)<close>\n\n<desc>"
-    }
-    {
-        mode = "pattern"
-        en = "<open:tag>Inflicts <a:int>% Cutting, <b:int>% Piercing Damage <close:tag>\n\n<desc:str>"
-        es = "<open>Inflige daño cortante (<a>%) y perforante (<b>%)<close>\n\n<desc>"
+        en = "Has <dist:val_tag> chance to hit  per tile of distance"
+        es = "Tiene <dist> de prob. de acertar por casilla de distancia"
     }
     {
         // @composicion

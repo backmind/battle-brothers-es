@@ -44,7 +44,8 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 	'screens/tooltip/tooltip_identifier.js',
 	'screens/world/modules/world_town_screen/world_town_screen_hire_dialog_module.js',
 	'screens/world/modules/world_town_screen/world_town_screen_taxidermist_dialog_module.js',
-	'screens/world/modules/world_campfire_screen/world_campfire_screen_hire_dialog_module.js'
+	'screens/world/modules/world_campfire_screen/world_campfire_screen_hire_dialog_module.js',
+	'screens/world/world_combat_dialog.js'
 ].forEach((f) => carga(path.join(dirUi, f)));
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
 
@@ -196,12 +197,6 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 	otro.changeButtonText('Campo de entrenamiento');
 	comprueba('otros botones no se tocan', letra(otro), 1.8);
 
-	const ajustes = $('<div class="msu-settings-screen"/>');
-	const barra = $('<div class="l-tab-button"/>');
-	ajustes.append(barra);
-	comprueba('pestaña de ajustes larga', letra(barra.createTabTextButton('Descripciones / Interfaz')) <= 1.38, true);
-	comprueba('pestaña de ajustes corta', letra(barra.createTabTextButton('Obituario')), 1.8);
-
 	const ficha = nuevo('CharacterScreenProfessionModule', { mCampPanel: $('<div class="profession-camp-panel"/>') });
 	ficha.updateCampPanel({ CampWorkSpeeds: [
 		{ Name: 'Fabricación de flechas', Speed: 100, Icon: 'a.png' }, { Name: 'Encantamiento', Speed: 90, Icon: 'b.png' }] });
@@ -237,6 +232,25 @@ console.log('=== desglose de costes: el rótulo de cada pantalla ===');
 	comprueba('contratar', rotulos('WorldTownScreenHireDialogModule'), 'Inicial, Diario');
 	comprueba('taxidermista', rotulos('WorldTownScreenTaxidermistDialogModule'), 'Total');
 	comprueba('séquito', rotulos('WorldCampfireScreenHireDialogModule'), '');
+}
+
+console.log('=== diálogo previo al combate (20.0.11) ===');
+{
+	const creado = $.fn.createDialog;
+	$.fn.createDialog = function (_titulo) { const d = creado.apply(this, arguments); d.findDialogTitle().html(_titulo); return d; };
+	const pinta = (_datos) =>
+	{
+		const m = nuevo('WorldCombatDialog', { mDialogContainer: null, mEntityList: null, mContainer: $('<div/>') });
+		m.loadFromData(Object.assign({ Image: null, AllyBanners: [], EnemyBanners: [], Text: '', DisengageText: 'Retirarse' }, _datos));
+		const d = m.mDialogContainer;
+		return [d.findDialogTitle().html(), d.find('.title-label').text(), d.find('.label').nodos.map((n) => n.interior).join(', ')].join(' | ');
+	};
+	const enemigos = [{ Icon: 'a', Overlay: null, Name: 'Bandidos' }];
+	comprueba('atacas', pinta({ AllowDisengage: true, Entities: enemigos }),
+		'¡Prepárate para el combate! | Tu explorador informa de lo que ha visto... | ¡Ataquen!, Retirarse');
+	comprueba('te atacan', pinta({ AllowDisengage: false, Entities: enemigos }),
+		'¡Estás siendo atacado! | Tu explorador informa de lo que ha visto... | ¡A las armas!');
+	$.fn.createDialog = creado;
 }
 
 console.log('=== menú: aviso de DLC que faltan ===');

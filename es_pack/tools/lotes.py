@@ -1,7 +1,7 @@
-"""Prepara la traducción por lotes de un mod grande (Legends, Stronghold).
+"""Prepara la traducción por lotes de un mod.
 
 Uso:
-    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod legends|stronghold] <orden>
+    PYTHONUTF8=1 uv run python es_pack/tools/lotes.py [--mod <mod>] <orden>
 
 Sin --mod trabaja con Legends. Cada mod tiene su carpeta es_pack/<mod>/ y su
 corpus es_pack/corpus/mod_<mod>_es.nut; las rutas de abajo son las de Legends.
@@ -803,6 +803,13 @@ def abrir_zips(fuente, carpeta, destino):
         for nombre, sub in zip(zips, carpetas):
             with zipfile.ZipFile(carpeta / nombre) as zf:
                 zf.extractall(sub)
+    # Una fuente que quedó de la versión anterior se extraería como si fuera la
+    # nueva, sin ningún aviso.
+    for nombre, sub in zip(zips, carpetas):
+        with zipfile.ZipFile(carpeta / nombre) as zf:
+            for n in zf.namelist():
+                if not n.endswith("/") and not ((sub / n).is_file() and (sub / n).read_bytes() == zf.read(n)):
+                    sys.exit("%s no es la de %s (difiere %s): apártala y repite" % (sub, nombre, n))
     return carpetas
 
 
@@ -902,7 +909,8 @@ def sobre_corpus(nuevo, viejo, base):
     que trae el mismo código del extractor (una pista ya convertida en patrón)
     o el patrón cuyo texto solo difiere en los huecos (cambió el código de la
     pista, no el texto). Lo que queda pendiente y se parece a un par viejo de
-    su fichero o contexto lleva delante `// antes:` con ese par, que sigue
+    su fichero o contexto (o, si no lo hay, de cualquier otro: Sellswords 9
+    mudó sus carpetas) lleva delante `// antes:` con ese par, que sigue
     justo detrás: a veces es el mismo texto ampliado a mano a un patrón que aún
     hace falta. Los pares viejos sin pareja se conservan al final de su fichero:
     Legends 20 genera en ejecución nombres que ya no están como literal.
@@ -983,12 +991,28 @@ def sobre_corpus(nuevo, viejo, base):
                 r = sm.ratio()
                 if r > r_mejor:
                     mejor, r_mejor = k, r
-        if mejor is None:
-            cuenta["nuevos"] += 1
-        else:
+        if mejor is not None:
             usadas.add(mejor)
             antes[b.inicio] = mejor
             cuenta["cambiados"] += 1
+
+    # Y si no, ¿retocan uno de cualquier otro sitio? En una segunda vuelta, para
+    # que un texto mudado no se lleve el par de otro que sigue en su fichero.
+    # Memoria preselecciona por palabras raras: compararlo todo con todo tarda.
+    fuera = {p.en: k for k, p in enumerate(viejas)
+             if k not in usadas and k not in protegidas and not p.marca and p.es and len(p.en) > 20}
+    memoria = Memoria([(en, viejas[k].es) for en, k in fuera.items()], maximo=10)
+    for b in nuevos:
+        if b.inicio in elegida or b.inicio in cubiertas or b.inicio in antes:
+            continue
+        parecidas = memoria.parecidas(b.en) if len(b.en) > 20 else []
+        k = next((fuera[en] for en, _ in parecidas if fuera[en] not in usadas), None)
+        if k is None:
+            cuenta["nuevos"] += 1
+        else:
+            usadas.add(k)
+            antes[b.inicio] = k
+            cuenta["mudados"] += 1
 
     def entera(p):
         return p.previas + (["    // context: " + p.contexto] if p.contexto else []) + p.lineas

@@ -1,0 +1,441 @@
+en	es	categoria	file	nota
+Destroy Rebellions	Destruye las rebeliones	contrato	scripts\contracts\contracts\destroy_rebellions_contract.nut	
+Purge Infection	Purga la infección	contrato	scripts\contracts\contracts\purge_infection_contract.nut	
+Recover Lost Treasures	Recupera los tesoros perdidos	contrato	scripts\contracts\contracts\explore_treasures_contract.nut	
+Ancient Praetoriani	Pretorianos ancestrales	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Ancient Praetorianus	Pretoriano ancestral	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Avatar tail	Cola del avatar	entidad	scripts\entity\tactical\enemies\dryad_lindy_tail.nut	
+Barbarian Berserker	Berserker bárbaro	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Berserkers	Berserkers bárbaros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Blacksmith	Herrero bárbaro	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Blacksmiths	Herreros bárbaros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Chosens	Elegidos bárbaros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Hunter	Cazador bárbaro	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Hunters	Cazadores bárbaros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Rager	Furibundo bárbaro	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barbarian Ragers	Furibundos bárbaros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Barons	Barones	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Briarwalker	Caminazarzas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Briarwalkers	Caminazarzas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Conquerors	Conquistadores	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Death Knight	Caballero de la muerte	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Death Knights	Caballeros de la muerte	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Knights
+Desperado	Forajido	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Desperados	Forajidos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Disguised Bandit Leader	Líder bandido disfrazado	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Disguised Bandit
+Disguised Bandit Leaders	Líderes bandidos disfrazados	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Disguised Bandit
+Dryad Sentinel	Centinela dríada	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Dryad Sentinels	Centinelas dríadas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Forest Avatar	Avatar del bosque	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Forest
+Forest Avatars	Avatares del bosque	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Forest
+Goblin Caballero	Caballero goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Caballeros	Caballeros goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Chasseur	Chasseur goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Chasseurs	Chasseurs goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Fighter	Luchador goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Fighters	Luchadores goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Gendarme	Gendarme goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Gendarmes	Gendarmes goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Ranger	Guardabosques goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Rangers	Guardabosques goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Warrior	Guerrero goblin	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Goblin Warriors	Guerreros goblins	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Goblin
+Gravediggers	Sepultureros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Greataxes	Grandes hachas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Greatswords	Mandobles	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Grenadier	Granadero	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Grenadiers	Granaderos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Grove Guardian	Guardián de la arboleda	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Grove Guardians	Guardianes de la arboleda	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Guardsman	Soldado de guardia	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Guardsmen	Soldados de guardia	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Hashshashin	Hashshashin	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Hashshashins	Hashshashins	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Herbalists	Herbolarios	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Honorary Knight	Caballero honorario	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Honorary Knights	Caballeros honorarios	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Knights
+Infantries	Infantes	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Infantry	Infante	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Jugglers	Malabaristas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Killers	Asesinos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Knight Commander	Caballero comandante	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Knight Commanders	Caballeros comandantes	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Kriegsgeist	Kriegsgeist	entidad	scripts\entity\tactical\enemies\ghost_praetorian_boss.nut	
+Lindwurm Slayers	Asesinos de lindwurms	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Lindwurm; Slayers
+Mulathamin	Mulathamin	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Mulathamun	Mulathamun	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Nomad Scavenger	Carroñero nómada	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Nomad
+Nomad Scavengers	Carroñeros nómadas	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Nomad
+Orc Grunt	Orco raso	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Grunts	Orcos rasos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Packleader	Jefe de manada orco	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Packleaders	Jefes de manada orcos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Pillager	Saqueador orco	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Pillagers	Saqueadores orcos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Slaughterer	Matarife orco	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Slaughterers	Matarifes orcos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Warlock	Brujo orco	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Orc Warlocks	Brujos orcos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Outlander	Forastero	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Outlanders	Forasteros	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Paladin	Paladín	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Paladins	Paladines	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Raised Hound	Sabueso alzado	entidad	scripts\entity\tactical\necro_zombie_dog.nut	
+Raised Skeleton	Esqueleto alzado	entidad	mod_sellswords\hooks\entity\tactical\legend_skeleton.nut	
+Raised Wiederganger	Wiederganger alzado	entidad	mod_sellswords\hooks\entity\tactical\legend_zombie.nut	contiene: Wiederganger
+Retired Soldiers	Soldados retirados	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Elite	Mercenario de élite	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Elites	Mercenarios de élite	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Ranger	Guardabosques mercenario	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Rangers	Guardabosques mercenarios	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Sergeant	Sargento mercenario	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Sergeant
+Sellsword Sergeants	Sargentos mercenarios	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Sergeants
+Sellsword Standard Bearer	Abanderado mercenario	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellsword Standard Bearers	Abanderados mercenarios	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Standard Bearers
+Sellsword Veteran	Mercenario veterano	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Veteran
+Sellsword Veterans	Mercenarios veteranos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sellswords	Mercenarios	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Slave Fighter	Luchador esclavo	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Slave Fighters	Luchadores esclavos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Slave Gladiator	Gladiador esclavo	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Slave Gladiators	Gladiadores esclavos	entidad	mod_sellswords\config\a_sellswords_global.nut	contiene: Gladiators
+Slave Owner	Amo de esclavos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Slave Owners	Amos de esclavos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sylvan Sage	Sabio silvano	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Sylvan Sages	Sabios silvanos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Thicket Stalker	Acechador de la espesura	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Thicket Stalkers	Acechadores de la espesura	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Thornspitter	Escupespinas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Thornspitters	Escupespinas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Verdant Hound	Sabueso frondoso	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Verdant Hounds	Sabuesos frondosos	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Wardens	Guardias	entidad	mod_sellswords\config\a_sellswords_global.nut	el singular Warden ya es Guardia en base_es
+Wildcaller	Invocafieras	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Wildcallers	Invocafieras	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Woodland Protector	Protector del bosque	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Yaksha	Yaksha	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Yakshas	Yakshas	entidad	mod_sellswords\config\a_sellswords_global.nut	
+Yggdrasil	Yggdrasil	entidad	scripts\entity\world\locations\dryad_tree_location.nut	
+All Loot Drops	Todo el botín	general	mod_sellswords\strings.nut	
+Arquebus	Arcabuz	general	mod_sellswords\strings.nut	
+Arquebusier	Arcabucero	general	mod_sellswords\strings.nut	
+Arquebusier's Cap	Sombrero de arcabucero	general	mod_sellswords\strings.nut	
+Arquebusiers	Arcabuceros	general	mod_sellswords\strings.nut	
+Brace of Flintlocks	Juego de pistolas de chispa	general	mod_sellswords\strings.nut	
+Brace of Flintlocks (Spent)	Juego de pistolas de chispa (descargadas)	general	mod_sellswords\strings.nut	
+Captain's Tricorn	Tricornio de capitán	general	mod_sellswords\strings.nut	
+Crush Rebellion	Aplasta la rebelión	general	mod_sellswords\strings.nut	
+Dense Fragmentation Bag	Bolsa de fragmentación densa	general	mod_sellswords\strings.nut	
+Dryads	Dríadas	general	mod_sellswords\config\spawnlist_dryad.nut	
+Enable Auto Level	Activar subida automática	general	mod_sellswords\strings.nut	
+Enable SSU Dual-Wield Visuals	Activar aspecto de dos armas de SSU	general	mod_sellswords\strings.nut	
+Fatigue Recovery Rework	Nueva recuperación de Fatiga	general	mod_sellswords\strings.nut	contiene: Fatigue
+Fiery War Axe	Hacha de guerra ardiente	general	mod_sellswords\strings.nut	
+Fire Shell	Disparar proyectil	general	mod_sellswords\strings.nut	
+Fire Shot	Disparar bala	general	mod_sellswords\strings.nut	
+Flintlock Pistol	Pistola de chispa	general	mod_sellswords\strings.nut	
+Flintlock Pistol (Spent)	Pistola de chispa (descargada)	general	mod_sellswords\strings.nut	
+Glorious Agility	Agilidad Gloriosa	general	mod_sellswords\strings.nut	
+Glorious Ferocity	Ferocidad Gloriosa	general	mod_sellswords\strings.nut	
+Glorious Mastery	Dominio Glorioso	general	mod_sellswords\strings.nut	
+Glorious Venom	Veneno Glorioso	general	mod_sellswords\strings.nut	
+Grapeshot Bag	Bolsa de metralla	general	mod_sellswords\strings.nut	
+Lead Shot	Balas de plomo	general	mod_sellswords\strings.nut	
+Level Up Picks	Atributos por nivel	general	mod_sellswords\strings.nut	
+Necromantic Alchemy	Alquimia nigromántica	general	mod_sellswords\strings.nut	
+Oasis Paradise	Paraíso del oasis	general	mod_sellswords\strings.nut	
+Rapid Shots	Disparos rápidos	general	mod_sellswords\strings.nut	
+Sellswords Updated	Sellswords Updated	general	scripts\!mods_preload\mod_sellswords.nut	nombre del mod: se queda en inglés, como Stronghold
+Sequence: Alp	Secuencia: Alp	general	mod_sellswords\strings.nut	contiene: Alp
+Sequence: Basilisk	Secuencia: Basilisco	general	mod_sellswords\strings.nut	
+Sequence: Direwolf	Secuencia: Lobo huargo	general	mod_sellswords\strings.nut	
+Sequence: Ghoul	Secuencia: Necrófago	general	mod_sellswords\strings.nut	
+Sequence: Goblin	Secuencia: Goblin	general	mod_sellswords\strings.nut	contiene: Goblin
+Sequence: Hyena	Secuencia: Hiena	general	mod_sellswords\strings.nut	contiene: Hyena
+Sequence: Lindwurm	Secuencia: Lindwurm	general	mod_sellswords\strings.nut	contiene: Lindwurm
+Sequence: Orc	Secuencia: Orco	general	mod_sellswords\strings.nut	
+Sequence: Schrat	Secuencia: Schrat	general	mod_sellswords\strings.nut	
+Sequence: Snake	Secuencia: Serpiente	general	mod_sellswords\strings.nut	
+Sequence: Spider	Secuencia: Araña	general	mod_sellswords\strings.nut	
+Sequence: Unhold	Secuencia: Trol	general	mod_sellswords\strings.nut	contiene: Unhold
+Sequence: Vampyre	Secuencia: Vampiro	general	mod_sellswords\strings.nut	
+Shoot Bolas	Disparar bolas	general	mod_sellswords\strings.nut	
+Special	Especial	general	mod_sellswords\strings.nut	
+Taking Aim	Apuntando	general	mod_sellswords\strings.nut	
+The Blade	La Hoja	general	mod_sellswords\strings.nut	
+The Old Swordmaster	El viejo maestro espadachín	general	mod_sellswords\strings.nut	
+Tungsten Shot	Balas de tungsteno	general	mod_sellswords\strings.nut	
+Veteran Sellswords	Mercenarios veteranos	general	mod_sellswords\strings.nut	contiene: Veteran
+Bandaged	Vendado	habilidad	scripts\skills\effects\cr_bandage_effect.nut	
+Bleeding from grazes	Sangrando por rozaduras	habilidad	mod_sellswords\hooks\skills\effects\bleeding_effect.nut	
+Blessed	Bendecido	habilidad	scripts\skills\effects\forest_blessing_effect.nut	
+Blessings of the Forest	Bendiciones del bosque	habilidad	scripts\skills\actives\forest_blessing.nut	contiene: Forest
+Bloodthirsty Curse	Maldición sanguinaria	habilidad	mod_sellswords\hooks\skills\racial\vampire_racial.nut	
+Bolstered	Reforzado	habilidad	scripts\skills\effects\crbolstered_effect.nut	
+Brutal Savage	Salvaje brutal	habilidad	scripts\skills\effects\crorcelite_potion_effect.nut	
+Cascading Strike	Golpe en cascada	habilidad	mod_sellswords\hooks\skills\actives\legend_cascade_skill.nut	
+Clarify	Lucidez	habilidad	scripts\skills\actives\cr_clarity_skill.nut	
+Death Inducement	Inducción de la muerte	habilidad	scripts\skills\effects\crdemonhound_potion_effect.nut	
+Delay	Demora	habilidad	scripts\skills\actives\cr_delay.nut	
+Depossess	Desposeer	habilidad	scripts\skills\actives\mod_ghost_depossess.nut	
+Dustmourn Coating	Recubrimiento de polvo fúnebre	habilidad	scripts\skills\effects\crnecrosavantlord_potion_effect.nut	
+Emblem of Valor	Emblema del valor	habilidad	scripts\skills\actives\banner_wave.nut	
+Encumbrance	Sobrecarga	habilidad	scripts\skills\effects\ptr_armor_fatigue_recovery_effect.nut	
+Epee sweep	Barrido de estoque	habilidad	scripts\skills\actives\canpodajian_01.nut	
+False Swipe	Barrida falsa	habilidad	scripts\skills\actives\crcudgel_skill.nut	
+Fractured	Fracturado	habilidad	scripts\skills\effects\crbonebreaker_effect.nut	
+Fresh and Furious(old)	Fresco y furioso (antiguo)	habilidad	scripts\skills\effects\ptr_fresh_and_furious_effect.nut	
+Heartwood Shielded	Protegido por el duramen	habilidad	scripts\skills\effects\legend_heartwood_sap_effect.nut	
+Hemorrhoea	Hemorragia	habilidad	scripts\skills\effects\fangxuezhe_effect.nut	
+Hidden Effect	Efecto oculto	habilidad	scripts\skills\effects\cr_sword_butcher_effect.nut	
+Holding the line	Manteniendo la línea	habilidad	scripts\skills\effects\legend_holding_the_line.nut	
+Hyper-Mutated Circulatory System	Sistema circulatorio hipermutado	habilidad	scripts\skills\effects\crreadbackwebknecht_potion_effect.nut	contiene: Mutated Circulatory System
+Hyperactive Glands	Glándulas hiperactivas	habilidad	mod_sellswords\hooks\skills\effects\orc_berserker_potion_effect.nut	
+Improved Limbic System	Sistema límbico mejorado	habilidad	mod_sellswords\hooks\skills\effects\orc_warlord_potion_effect.nut	
+Insects Breath	Aliento de insectos	habilidad	scripts\skills\actives\mod_insect_breath.nut	
+Jab	Golpe rápido	habilidad	scripts\skills\actives\jab.nut	
+Malice Unguis	Garra de malicia	habilidad	scripts\skills\effects\crskinnachzehrer_potion_effect.nut	
+Malicious Wound	Herida maliciosa	habilidad	scripts\skills\effects\crFoB_effect.nut	
+Masterfully Possessed	Poseído magistralmente	habilidad	scripts\skills\effects\true_possessed_undead_effect.nut	
+Mince	Picar	habilidad	scripts\skills\actives\ssu_bone_cleaver_flurry.nut	
+Motivated!!!	¡¡¡Motivado!!!	habilidad	scripts\skills\effects\crwhipped_effect.nut	
+Mutated Brawny Muscles	Músculos fornidos mutados	habilidad	scripts\skills\effects\crgreenschrat_potion_effect.nut	
+Phantom Strike	Golpe fantasma	habilidad	mod_sellswords\hooks\skills\actives\aimed_shot.nut	
+Portabal Bag	Bolsa portátil	habilidad	scripts\skills\effects\cr_bag_effect.nut	
+Possess	Poseer	habilidad	scripts\skills\actives\mod_ghost_possess.nut	
+Quick Feint	Finta rápida	habilidad	scripts\skills\actives\cr_overwhelm_attack.nut	
+Reanimate Hound	Reanimar sabueso	habilidad	scripts\skills\actives\mod_summon_zombie_dog.nut	
+Reanimate Skeleton	Reanimar esqueleto	habilidad	scripts\skills\actives\mod_summon_skeleton.nut	
+Reanimate Zombie	Reanimar zombi	habilidad	scripts\skills\actives\mod_summon_zombie.nut	
+Rend Flesh	Desgarrar carne	habilidad	scripts\skills\actives\crcleave.nut	
+Rive	Hender	habilidad	scripts\skills\actives\crdecapitate.nut	
+Schrat Symbiosis	Simbiosis de schrat	habilidad	mod_sellswords\hooks\skills\effects\schrat_potion_effect.nut	
+Serum of Resentment	Suero de resentimiento	habilidad	scripts\skills\effects\crfallenbetrayer_potion_effect.nut	
+Shock Absorbant Wrists	Muñecas amortiguadoras	habilidad	mod_sellswords\hooks\skills\effects\orc_young_potion_effect.nut	
+Smacked Down	Tumbado de un golpe	habilidad	scripts\skills\effects\cr_smackdown_effect.nut	
+Steps guided	Pasos guiados	habilidad	scripts\skills\effects\legend_steps_guided_temp.nut	
+Sweep	Barrido	habilidad	scripts\skills\actives\crstaff_sweep.nut	
+Targeted Throw Acid Flask	Arrojar frasco de ácido con puntería	habilidad	scripts\skills\actives\throw_acid_flask_focus.nut	contiene: Throw Acid Flask
+Targeted Throw Blessed Water	Arrojar agua bendita con puntería	habilidad	scripts\skills\actives\throw_holy_water_focus.nut	contiene: Throw Blessed Water
+The Danse Macabre	La danza macabra	habilidad	scripts\skills\actives\mod_raise_all_undead.nut	
+The Dread	El pavor	habilidad	scripts\skills\effects\crfearsome_effect.nut	
+The Third eye	El tercer ojo	habilidad	scripts\skills\effects\crdemonalp_potion_effect.nut	
+Thick Skin	Piel gruesa	habilidad	scripts\skills\effects\crancientpraetoriani_potion_effect.nut	
+Thorny Dragonhide	Piel de dragón espinosa	habilidad	scripts\skills\effects\crstollwurm_potion_effect.nut	
+Throw Portable Net	Lanzar red portátil	habilidad	scripts\skills\actives\throw_net_free.nut	
+Titan's Power	Poder del titán	habilidad	scripts\skills\effects\crrockunhold_potion_effect.nut	
+Unabated Beat	Latido implacable	habilidad	scripts\skills\effects\crzombieswordmaster_potion_effect.nut	
+Unceasing Mysteries	Misterios incesantes	habilidad	scripts\skills\actives\crstamina_skill.nut	
+Unchained Fury	Furia desatada	habilidad	scripts\skills\effects\crorcbehemoth_potion_effect.nut	
+Unflagging Energy	Energía incansable	habilidad	scripts\skills\effects\crwhitedirewolf_potion_effect.nut	
+Uplifting Touch	Toque alentador	habilidad	scripts\skills\effects\crleaderhexe_potion_effect.nut	
+Venom Glands	Glándulas de ponzoña	habilidad	mod_sellswords\hooks\skills\effects\serpent_potion_effect.nut	
+Wailing Strike	Golpe del lamento	habilidad	scripts\skills\actives\ssu_ghost_spear_strike.nut	
+Well Trianed Hound	Sabueso bien adiestrado	habilidad	scripts\skills\effects\cr_houndmaster_effect.nut	
+Missing Head	Cabeza faltante	lesion	scripts\skills\injury_permanent\missing_head_injury.nut	
+Resurrected	Resucitado	lesion	scripts\skills\injury_permanent\weakened_post_resurrected.nut	
+Adorned Harness	Arnés adornado	objeto	scripts\items\legend_armor\plate\cr_adorned_mail_shirt.nut	contiene: Harness
+Adorned Heavy Plate	Placas pesadas adornadas	objeto	scripts\items\legend_armor\plate\cr_adorned_heavy_plate.nut	
+Adorned Hood	Capucha adornada	objeto	scripts\items\legend_helmets\vanity\cr_adorned_closed_flat_top_with_mail_vanity.nut	
+Adorned Warrior's Plate	Placas de guerrero adornadas	objeto	scripts\items\legend_armor\plate\cr_adorned_warriors_plate.nut	
+Advanced Fire Lance	Lanza de fuego avanzada	objeto	scripts\items\weapons\advancedfirelance.nut	contiene: Fire Lance
+Advanced Fire Lance (Spent)	Lanza de fuego avanzada (Gastada)	objeto	scripts\items\weapons\advancedfirelance.nut	contiene: Fire Lance (Spent)
+Ancient Priest Garb	Atuendo de sacerdote ancestral	objeto	scripts\items\legend_armor\tabard\necro_embalmbed_priest_body.nut	contiene: Ancient Priest
+Balanced Rucksack	Mochila equilibrada	objeto	scripts\items\misc\cr_pack.nut	
+Bunt	Pomazo	objeto	mod_sellswords\hooks\items\weapons\legend_longsword.nut	
+Canine Carrion	Carroña canina	objeto	scripts\items\spawns\zombie_dog.nut	
+Death Knight's Great Helm	Gran yelmo del caballero de la muerte	objeto	scripts\items\legend_helmets\helm\cr_death_knight_great_helm.nut	
+Decayed Goddess Helmet Ornament	Ornamento de yelmo de la diosa deteriorado	objeto	scripts\items\legend_helmets\vanity\cr_death_knight_vanity.nut	contiene: Helmet
+Decayed Heavy Lamellar Armor	Armadura laminar pesada deteriorada	objeto	scripts\items\legend_armor\plate\cr_leather_lamellar_heavy_rotten.nut	contiene: Heavy Lamellar Armor
+Decayed Lamellar Harness	Arnés laminar deteriorado	objeto	scripts\items\legend_armor\plate\cr_leather_lamellar_harness_heavy_rotten.nut	contiene: Lamellar Harness
+Dryad Antler Whip	Látigo de asta de dríada	objeto	scripts\items\weapons\dryad\dryad_cleaver.nut	
+Dryad Archer's Helm	Yelmo de arquero dríada	objeto	scripts\items\legend_helmets\helm\dryad_helm_archer.nut	
+Dryad Bow	Arco de dríada	objeto	scripts\items\weapons\dryad\dryad_bow.nut	
+Dryad Gown	Vestido de dríada	objeto	scripts\items\legend_armor\cloth\dryad_cloth.nut	
+Dryad Horns	Cuernos de dríada	objeto	scripts\items\legend_helmets\hood\dryad_horns.nut	
+Dryad Shaman Helm	Yelmo de chamán dríada	objeto	scripts\items\legend_helmets\helm\dryad_helm_shaman.nut	
+Dryad Spear	Lanza de dríada	objeto	scripts\items\weapons\dryad\dryad_spear.nut	
+Dryad Staff	Bastón de dríada	objeto	scripts\items\weapons\dryad\dryad_staff.nut	
+Dryad Tamer's Helm	Yelmo de domador dríada	objeto	scripts\items\legend_helmets\helm\dryad_helm_tamer.nut	
+Dryad Warrior's Helm	Yelmo de guerrero dríada	objeto	scripts\items\legend_helmets\helm\dryad_helm_warrior.nut	
+Dryad's Mask	Máscara de dríada	objeto	scripts\items\legend_helmets\vanity\dryad_mask.nut	contiene: Mask
+Dryad's Thorned Flail	Mayal espinoso de dríada	objeto	scripts\items\weapons\dryad\dryad_flail.nut	contiene: Flail
+Dumet Full Helm	Yelmo completo de Dumet	objeto	scripts\items\legend_helmets\helm\cr_adorned_full_helm.nut	contiene: Full Helm
+Elixir of Potency	Elixir de potencia	objeto	scripts\items\misc\ssu_ap_potion_item.nut	
+Excellent Banquet	Banquete excelente	objeto	scripts\items\supplies\banquet_item.nut	
+Fang of Malice	Colmillo de la malicia	objeto	scripts\items\weapons\named\named_twinaxes.nut	contiene: Fang
+Fiery War Axes	Hachas de guerra ardientes	objeto	scripts\items\weapons\barbarians\twinaxes_t3.nut	contiene: Axes
+Flakes	Esquirlas	objeto	scripts\items\weapons\greenskins\cr_orc_spear.nut	
+Golden Dawn	Alba dorada	objeto	scripts\items\weapons\named\named_fan_axe.nut	
+Great Bunt	Gran pomazo	objeto	mod_sellswords\hooks\items\weapons\greenskins\legend_man_mangler.nut	
+Greenskin Killer Fullhelm	Yelmo completo de cazador de pieles verdes	objeto	scripts\items\legend_helmets\helm\cr_knightly_fullhelm.nut	
+Greenwood Archer's Breastplate	Coraza de arquero del bosque verde	objeto	scripts\items\legend_armor\plate\dryad_plate_archer.nut	
+Greenwood Archer's Cloak	Capa de arquero del bosque verde	objeto	scripts\items\legend_armor\cloak\dryad_cloak_archer.nut	
+Greenwood Archer's Gorget	Gola de arquero del bosque verde	objeto	scripts\items\legend_armor\chain\dryad_chain_archer.nut	
+Greenwood Archer's Pauldrons	Espaldares de arquero del bosque verde	objeto	scripts\items\legend_armor\armor_upgrades\dryad_pauldrons_archer.nut	
+Greenwood Breastplate	Coraza del bosque verde	objeto	scripts\items\legend_armor\plate\dryad_plate_grunt.nut	
+Greenwood Cloak	Capa del bosque verde	objeto	scripts\items\legend_armor\cloak\dryad_cloak_grunt.nut	
+Greenwood Gorget	Gola del bosque verde	objeto	scripts\items\legend_armor\chain\dryad_chain_grunt.nut	
+Greenwood Pauldrons	Espaldares del bosque verde	objeto	scripts\items\legend_armor\armor_upgrades\dryad_pauldrons_grunt.nut	
+Greenwood Shaman Cloak	Capa de chamán del bosque verde	objeto	scripts\items\legend_armor\cloak\dryad_cloak_shaman.nut	
+Greenwood Shaman Pauldrons	Espaldares de chamán del bosque verde	objeto	scripts\items\legend_armor\armor_upgrades\dryad_pauldrons_shaman.nut	
+Greenwood Shaman's Breastplate	Coraza de chamán del bosque verde	objeto	scripts\items\legend_armor\plate\dryad_plate_shaman.nut	
+Greenwood Shaman's Gorget	Gola de chamán del bosque verde	objeto	scripts\items\legend_armor\chain\dryad_chain_shaman.nut	
+Greenwood Tamer's Breastplate	Coraza de domador del bosque verde	objeto	scripts\items\legend_armor\plate\dryad_plate_tamer.nut	
+Greenwood Tamer's Cloak	Capa de domador del bosque verde	objeto	scripts\items\legend_armor\cloak\dryad_cloak_tamer.nut	
+Greenwood Tamer's Gorget	Gola de domador del bosque verde	objeto	scripts\items\legend_armor\chain\dryad_chain_tamer.nut	
+Greenwood Tamer's Pauldrons	Espaldares de domador del bosque verde	objeto	scripts\items\legend_armor\armor_upgrades\dryad_pauldrons_tamer.nut	
+Greenwood Warrior Cloak	Capa de guerrero del bosque verde	objeto	scripts\items\legend_armor\cloak\dryad_cloak_warrior.nut	
+Greenwood Warrior's Breastplate	Coraza de guerrero del bosque verde	objeto	scripts\items\legend_armor\plate\dryad_plate_warrior.nut	
+Greenwood Warrior's Gorget	Gola de guerrero del bosque verde	objeto	scripts\items\legend_armor\chain\dryad_chain_warrior.nut	
+Greenwood Warrior's Pauldrons	Espaldares de guerrero del bosque verde	objeto	scripts\items\legend_armor\armor_upgrades\dryad_pauldrons_warrior.nut	
+Grimwar's Staff	Bastón de Grimwar	objeto	scripts\items\weapons\named\named_staff.nut	
+Heavy Halberd	Alabarda pesada	objeto	scripts\items\weapons\spontoon03.nut	
+Horn Decorated Mace	Maza decorada con cuernos	objeto	scripts\items\weapons\barbarians\crbarbarian_mace.nut	contiene: Mace
+Hyena Helm	Yelmo de hiena	objeto	scripts\items\legend_helmets\vanity\hyena_helm.nut	contiene: Hyena
+Lindwurm Scaled Armour	Armadura de escamas de lindwurm	objeto	scripts\items\legend_armor\plate\cr_lindwurm_armor.nut	contiene: Lindwurm
+Lindwurm Scaled Helmet	Yelmo de escamas de lindwurm	objeto	scripts\items\legend_helmets\helm\cr_lindwurm_helmet.nut	contiene: Lindwurm; Helmet
+Lorekeeper's Headpiece	Tocado del Cronista	objeto	scripts\items\legend_helmets\vanity\necro_lorekeeper_head.nut	contiene: Headpiece
+Lorekeeper's Shawl	Chal del Cronista	objeto	scripts\items\legend_armor\cloak\necro_lorekeeper_body.nut	
+Lucerne Hammer	Martillo de Lucerna	objeto	scripts\items\weapons\legend_heavy_goedendag.nut	contiene: Hammer
+Militia Armband	Brazalete de la milicia	objeto	scripts\items\accessory\militia_armband_item.nut	contiene: Militia
+Mountain Armour	Armadura de montaña	objeto	scripts\items\legend_armor\plate\cr_mountain_armor.nut	
+Northern Berserker Band	Banda de berserker norteño	objeto	scripts\items\legend_helmets\top\legend_helmet_barbarian_berserker.nut	
+Orc Bear Helm	Yelmo de oso orco	objeto	scripts\items\legend_helmets\helm\cr_helmet_orc_bear_head_helm.nut	
+Orc Bone Stave	Bastón de hueso orco	objeto	scripts\items\weapons\greenskins\cr_orc_staff.nut	
+Orc Looted Bone Helm	Yelmo de hueso saqueado orco	objeto	scripts\items\legend_helmets\helm\cr_helmet_orc_bone_helm.nut	
+Orc Nasal Mask	Máscara nasal orca	objeto	scripts\items\legend_helmets\helm\cr_helmet_orc_faceplate_helm.nut	contiene: Mask
+Quiver of Fire Arrows	Carcaj de flechas de fuego	objeto	scripts\items\ammo\quiver_of_fire_arrows.nut	
+Quiver of Fire Bolts	Carcaj de virotes de fuego	objeto	scripts\items\ammo\quiver_of_fire_bolts.nut	
+Quiver of Freezing Arrows	Carcaj de flechas congelantes	objeto	scripts\items\ammo\quiver_of_freezing_arrows.nut	
+Quiver of Freezing bolts	Carcaj de virotes congelantes	objeto	scripts\items\ammo\quiver_of_freezing_bolts.nut	
+Quiver of Phantom Arrows	Carcaj de flechas fantasma	objeto	scripts\items\ammo\quiver_of_phantom_arrows.nut	
+Quiver of Phantom Bolts	Carcaj de virotes fantasma	objeto	scripts\items\ammo\quiver_of_phantom_bolts.nut	
+Quiver of Poisoned Arrows	Carcaj de flechas envenenadas	objeto	scripts\items\ammo\quiver_of_poisoned_arrows.nut	contiene: Poisoned
+Quiver of Poisoned Bolts	Carcaj de virotes envenenados	objeto	scripts\items\ammo\quiver_of_poisoned_bolts.nut	contiene: Poisoned
+Quiver of Serrated Arrows	Carcaj de flechas dentadas	objeto	scripts\items\ammo\quiver_of_bleeding_arrows.nut	
+Quiver of Serrated Bolts	Carcaj de virotes dentados	objeto	scripts\items\ammo\quiver_of_bleeding_bolts.nut	
+Raider Axe	Hacha de asaltante	objeto	scripts\items\weapons\greenskins\cr_goblin_axe.nut	
+Refined Longaxe	Hachalarga refinada	objeto	scripts\items\weapons\crlongaxe.nut	contiene: Longaxe
+Refined Pole Flail	Mayal de asta refinado	objeto	scripts\items\weapons\crranged_flail.nut	contiene: Flail
+Refined Polehammer	Martillo enastado refinado	objeto	scripts\items\weapons\crpolehammer.nut	
+Refined Polemace	Maza enastada refinada	objeto	scripts\items\weapons\crpolemace.nut	
+Refined Swordlance	Hoja enastada refinada	objeto	scripts\items\weapons\crswordlance.nut	
+Relic Ornament	Ornamento de reliquia	objeto	scripts\items\legend_helmets\vanity\cr_adorned_heavy_vanity.nut	
+Salad	Ensalada	objeto	scripts\items\supplies\salad_item.nut	
+Short Spear	Lanza corta	objeto	scripts\items\weapons\spontoon01.nut	
+Skin Ghoul Armour	Armadura de necrófago desollado	objeto	scripts\items\legend_armor\plate\cr_skin_armor.nut	
+Southern Wrap	Envoltura sureña	objeto	scripts\items\legend_helmets\vanity\cr_southern_wrap_vanity.nut	
+Spiked Mace	Maza con púas	objeto	scripts\items\weapons\greenskins\cr_orc_mace.nut	contiene: Mace
+Spontoon	Espontón	objeto	scripts\items\weapons\spontoon02.nut	
+Stollwurm's Acid Flask	Frasco de ácido de stollwurm	objeto	scripts\items\tools\acid_flask_item_02.nut	contiene: Acid Flask
+Stollwurm's Acid Flask (Used)	Frasco de ácido de stollwurm (usado)	objeto	scripts\items\tools\acid_flask_item_02.nut	contiene: Acid Flask
+Teeth of Ruin	Dientes de la ruina	objeto	scripts\items\weapons\named\named_broken_axe.nut	
+The Broken Savage	El salvaje roto	objeto	scripts\items\weapons\named\named_broken_sword.nut	
+Tribal's Honour	Honor tribal	objeto	scripts\items\weapons\named\named_broken_cleaver.nut	
+Twinned Barbarian Axes	Hachas bárbaras gemelas	objeto	scripts\items\weapons\barbarians\twinaxes_t2.nut	contiene: Axes
+Twinned Barbarian Cleavers	Cuchillas bárbaras gemelas	objeto	scripts\items\weapons\barbarians\twincleavers_t2.nut	
+Twinned Crude Axes	Hachas toscas gemelas	objeto	scripts\items\weapons\barbarians\twinaxes_t1.nut	contiene: Axes
+Twinned Crude Cleavers	Cuchillas toscas gemelas	objeto	scripts\items\weapons\barbarians\twincleavers_t1.nut	
+Two-Handed Miners Pickaxe	Pico de minero a dos manos	objeto	scripts\items\weapons\heavy_mining_pick.nut	
+Two-Handed Rusty Hammer	Martillo oxidado a dos manos	objeto	mod_sellswords\hooks\items\weapons\barbarians\skull_hammer.nut	contiene: Hammer
+Undead Transformation Potion: Skeleton	Poción de transformación en no muerto: Esqueleto	objeto	scripts\items\misc\necro_skeleton_potion.nut	
+Undead Transformation Potion: Zombie	Poción de transformación en no muerto: Zombi	objeto	scripts\items\misc\necro_zombie_potion.nut	
+Unhold Gutter	Destripatroles	objeto	scripts\items\weapons\greenskins\cr_orc_sword.nut	contiene: Unhold
+Dryad	Dríada	origen	scripts\scenarios\world\ssu_dryad_scenario.nut	
+Not So Lone Wolf	Lobo no tan solitario	origen	scripts\scenarios\world\lone_wolf_easy_scenario.nut	contiene: Lone Wolf
+Ablauffen	Ablauffen	perk	mod_sellswords\strings.nut	
+Ancient Dead	Muertos ancestrales	perk	mod_sellswords\config\necro_perk_trees.nut	
+Ancient Knowledge	Saber antiguo	perk	mod_sellswords\config\necro_perk_defs.nut	
+Assistance	Asistencia	perk	mod_sellswords\strings.nut	
+Audacious Charge	Carga audaz	perk	mod_sellswords\config\strings.nut	
+Battle Rhapsody	Rapsodia de batalla	perk	mod_sellswords\config\strings.nut	
+Beckon Woodland Protector	Convocar protector del bosque	perk	mod_sellswords\config\strings.nut	
+Before the Storm	Antes de la tormenta	perk	mod_sellswords\config\strings.nut	
+Blessing of the Forest	Bendición del bosque	perk	mod_sellswords\config\strings.nut	contiene: Forest
+Block Training	Entrenamiento de bloqueo	perk	mod_sellswords\config\strings.nut	
+Boneforge Mastery	Dominio de la forja de huesos	perk	mod_sellswords\config\necro_perk_defs.nut	
+Boxstep	Paso en cuadro	perk	mod_sellswords\strings.nut	
+Breath of the Swarm	Aliento del enjambre	perk	mod_sellswords\config\necro_perk_defs.nut	
+Call Verdant Hound	Llamar al sabueso frondoso	perk	mod_sellswords\config\strings.nut	
+Cloth Armor Mastery	Dominio de la Armadura de tela	perk	mod_sellswords\config\strings.nut	
+Complete Obedience	Obediencia absoluta	perk	mod_sellswords\config\necro_perk_defs.nut	
+Conjure Thicket Stalker	Conjurar acechador de la espesura	perk	mod_sellswords\config\strings.nut	
+Crossbow Mastery	Dominio de la Ballesta	perk	mod_sellswords\strings.nut	
+Cursed Body	Cuerpo maldito	perk	mod_sellswords\config\necro_perk_defs.nut	
+Cycled Breathing	Respiración cíclica	perk	mod_sellswords\config\strings.nut	
+Discipline	Disciplina	perk	mod_sellswords\config\strings.nut	
+Dryad Shaman	Chamán dríada	perk	mod_sellswords\hooks\config\z_perks_tree_magic.nut	
+Dryad Tamer	Domador dríada	perk	mod_sellswords\hooks\config\z_perks_tree_magic.nut	
+Etheral Agility	Agilidad etérea	perk	mod_sellswords\config\necro_perk_defs.nut	
+Evasive Maneuvers	Maniobras evasivas	perk	mod_sellswords\config\strings.nut	
+Feast On Flesh	Festín de carne	perk	mod_sellswords\config\necro_perk_defs.nut	
+Feral Reawakening	Despertar salvaje	perk	mod_sellswords\config\necro_perk_defs.nut	
+Firearm Mastery	Dominio de las Armas de fuego	perk	mod_sellswords\strings.nut	
+Flurry of Blows	Ráfaga de golpes	perk	mod_sellswords\config\strings.nut	
+Follow-up Maneuver	Maniobra de seguimiento	perk	mod_sellswords\config\strings.nut	
+Furinkazan	Furinkazan	perk	mod_sellswords\config\strings.nut	
+Grand Slam	Gran porrazo	perk	mod_sellswords\config\strings.nut	
+Heavy Armor Mastery	Dominio de la Armadura pesada	perk	mod_sellswords\config\strings.nut	contiene: Heavy Armor
+Honoured Heritage	Legado honrado	perk	mod_sellswords\config\strings.nut	
+Hybridization	Hibridación	perk	mod_sellswords\config\strings.nut	
+Infectious Bite	Mordida infecciosa	perk	mod_sellswords\config\necro_perk_defs.nut	
+Iron-hide	Piel de hierro	perk	mod_sellswords\config\strings.nut	
+Irresistible Impulse	Impulso irresistible	perk	mod_sellswords\config\strings.nut	
+Light Armor Mastery	Dominio de la Armadura ligera	perk	mod_sellswords\config\strings.nut	contiene: Light Armor
+Master Blocker	Bloqueo maestro	perk	mod_sellswords\config\strings.nut	
+Medium Armor Mastery	Dominio de la Armadura media	perk	mod_sellswords\config\strings.nut	contiene: Medium Armor
+Natural Regrowth	Regeneración natural	perk	mod_sellswords\config\strings.nut	
+Navigator	Navegante	perk	mod_sellswords\config\strings.nut	
+Osseous Resurrection	Resurrección ósea	perk	mod_sellswords\config\necro_perk_defs.nut	
+Perseverance	Perseverancia	perk	mod_sellswords\config\strings.nut	
+Phantasmal Composition	Composición fantasmal	perk	mod_sellswords\config\necro_perk_defs.nut	
+Phase Through	Traspasar	perk	mod_sellswords\config\necro_perk_defs.nut	
+Rapid March	Marcha rápida	perk	mod_sellswords\config\strings.nut	
+Reinforced Framework	Armazón reforzado	perk	mod_sellswords\config\necro_perk_defs.nut	
+Retrofitted Hooks	Ganchos adaptados	perk	mod_sellswords\config\strings.nut	
+Signature Move	Movimiento distintivo	perk	mod_sellswords\config\strings.nut	
+Skilled Blocker	Bloqueo experto	perk	mod_sellswords\config\strings.nut	
+Soul Eater	Devoraalmas	perk	mod_sellswords\config\necro_perk_defs.nut	
+Spectral Shift	Cambio espectral	perk	mod_sellswords\config\necro_perk_defs.nut	
+Stoic Focus	Concentración estoica	perk	mod_sellswords\config\strings.nut	
+Summon Forest Avatar	Invocar avatar del bosque	perk	mod_sellswords\config\strings.nut	contiene: Forest
+Take Aim	Apuntar	perk	mod_sellswords\strings.nut	
+The Ace of Aces	El as de ases	perk	mod_sellswords\config\strings.nut	
+Thriving in Chaos	Prosperar en el caos	perk	mod_sellswords\config\strings.nut	
+Too Stubborn to Die	Demasiado terco para morir	perk	mod_sellswords\config\strings.nut	
+Total Cover	Cobertura total	perk	mod_sellswords\config\strings.nut	
+Trump Card	Baza ganadora	perk	mod_sellswords\config\strings.nut	
+Undead Rebirth	Renacer no muerto	perk	mod_sellswords\config\necro_perk_defs.nut	
+Undying Resilience	Resistencia imperecedera	perk	mod_sellswords\config\necro_perk_defs.nut	
+Unpredictible Attacker	Atacante impredecible	perk	mod_sellswords\config\strings.nut	
+Vengeful Spirit	Espíritu vengativo	perk	mod_sellswords\config\necro_perk_trees.nut	
+Zornhau	Zornhau	perk	mod_sellswords\strings.nut	
+Ancient Honour Guard	Guardia de honor ancestral	trasfondo	scripts\skills\backgrounds\necro_ancient_honour_guard.nut	
+Dryad Archer	Arquero dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_archer_background.nut	
+Dryad Avatar	Avatar dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_avatar_background.nut	
+Dryad Warrior	Guerrero dríada	trasfondo	scripts\skills\backgrounds\ssu_dryad_warrior_background.nut	
+Veteran Sellsword	Mercenario veterano	trasfondo	scripts\skills\backgrounds\crsellsword_background.nut	contiene: Veteran
+King Gob	Rey Gob	entidad	mod_sellswords\strings.nut	9.1.5; «Gob» se queda como apodo
+King Gob's Big Chukka	Gran Lanzapinchoz del Rey Gob	objeto	mod_sellswords\strings.nut	9.1.5; guiño a los orcos de Warhammer
+Afarit, Desert's Soul	Afarit, Alma del Desierto	entidad	mod_sellswords\strings.nut	9.1.5
+Holy Leader	Líder santo	entidad	mod_sellswords\strings.nut	9.1.5; como Cruzado santo
+Nomad Blessed	Bendecido nómada	entidad	mod_sellswords\strings.nut	9.1.5
+Blessed Ifrit	Ifrit bendecido	entidad	mod_sellswords\strings.nut	9.1.5
+Brigand Pirate	Pirata bandido	entidad	mod_sellswords\strings.nut	9.1.5; como Matón bandido
+Brigand Pirate Captain	Capitán pirata bandido	entidad	mod_sellswords\strings.nut	9.1.5
+Frostbound Madman	Loco escarchado	entidad	mod_sellswords\strings.nut	9.1.5
+Bone Shaman	Chamán de huesos	general	mod_sellswords\strings.nut	9.1.5
+Rebels	Rebeldes	general	mod_sellswords\strings.nut	9.1.5; el contrato dice «rebelión»
+Preservation	Conservación	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Puppetry	Titiritería	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Reanimation	Reanimación	general	mod_sellswords\strings.nut	9.1.5; árbol de ventajas
+Shellshocked	Conmocionado	habilidad	mod_sellswords\strings.nut	9.1.5; el verbo, «conmocionar»
+Pecking Order	Orden de picoteo	habilidad	mod_sellswords\strings.nut	9.1.5
+Piercing Beak	Pico perforante	habilidad	mod_sellswords\strings.nut	9.1.5
+Loping Gait	Zancada larga	habilidad	mod_sellswords\strings.nut	9.1.5
+Tearing Bite	Mordida desgarradora	habilidad	mod_sellswords\strings.nut	9.1.5
+Run Down	Dar caza	habilidad	mod_sellswords\strings.nut	9.1.5
+Ageless	Sin edad	habilidad	mod_sellswords\strings.nut	9.1.5
+of Legend	de Leyenda	general	mod_sellswords\strings.nut	9.1.5; serie de armas: El Hacha de Leyenda, La Cuchilla de Leyenda
+Higgarian steel	acero higgariano	general	mod_sellswords\strings.nut	9.1.7; las montañas siguen siendo Higgarian, como en el juego base
