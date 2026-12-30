@@ -109,6 +109,11 @@ local pairs = [
     // "Barbarian" es también el prefijo de objeto famoso ("de bárbaros"): el
     // trasfondo salía "Trasfondo: de bárbaros". Lo sacó la batería el 29/12.
     {id = "scripts/skills/backgrounds/barbarian_background.Name", es = "Bárbaro"}
+    // "The Guardian" es un título de personaje en Legends y en Sellswords ("la
+    // Guardiana") y "Stalwart" un prefijo de objeto famoso ("leal"). El árbol de
+    // ventajas también mira estos pares (nombreVentaja, en piezas.nut).
+    {id = "scripts/skills/perks/perk_ssu_guardian.Name", es = "El guardián"}
+    {id = "scripts/skills/perks/perk_stalwart.Name", es = "Imperturbable"}
     // Los rasgos de raza que Reforged enseña en la ficha del enemigo. "Orc" da
     // "orco" para las frases y "Spider" es id de tropa en el propio mod.
     {id = "scripts/skills/racial/rf_orc_racial.Name", es = "Orco"}

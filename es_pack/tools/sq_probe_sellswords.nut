@@ -93,6 +93,13 @@ foreach (caso in ["-26%[/color] Damage", "-26%[/color] Initiative", "-26%[/color
     comprueba(caso + " -> " + es, es != en && es.find("-" + caso.slice(1, 3) + "%") != null, true);
 }
 
+print("=== el nombre de una ventaja en el árbol, por id ===\n");
+local arbol = @(_n, _script) ::Rosetta.translatePerk({ID = "perk.x", Script = _script, Name = _n, Tooltip = ""}).Name;
+comprueba("no es el título de personaje", arbol("The Guardian", "scripts/skills/perks/perk_ssu_guardian"), "El guardián");
+comprueba("ni el prefijo de objeto", arbol("Stalwart", "scripts/skills/perks/perk_stalwart"), "Imperturbable");
+comprueba("sin par por id, el literal", arbol("Take Aim", "scripts/skills/perks/perk_ssu_take_aim"), "Apuntar");
+comprueba("el título sigue igual", ::Rosetta._("The Guardian"), "la Guardiana");
+
 print("=== textos compuestos ===\n");
 
 foreach (c in ::casos) {

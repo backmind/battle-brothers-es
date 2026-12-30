@@ -55,7 +55,7 @@ Probado el 28/12 con el pack y Sellswords puestos, en tres partidas; el log no t
 - [x] Campaña nueva: las descripciones de los orígenes, sobre todo «Tribu nómada» (lleva dos frases de Sellswords) y los cuatro del grupo Sellswords Updated, al final de la lista.
 - [x] «El viejo maestro espadachín» (el origen de La Hoja): el primer evento con su alumno y la elección de ventaja.
 - [x] Ficha de personaje, pestaña de ventajas: Adrenalina, Adaptación rápida, Manos ágiles y Ágil en castellano (el 28/12 las 86 de Sellswords salían en inglés). Que lleven cifras de color, y una de Legends que Sellswords cambia (Ligero, con maza).
-- [ ] Un combate con arma de fuego: recarga, Apuntar y los mensajes del registro («Obtienes…», el nombre de la ventaja traducido dentro de la frase).
+- [x] (30/12, con la 9.1.6) Un combate con arma de fuego: recarga, Apuntar y los mensajes del registro («Obtienes…», el nombre de la ventaja traducido dentro de la frase).
 - [ ] Contratos: rebeliones, infección y búsqueda de tesoros. En este último, el objetivo tiene que decir «de tipo arma», «escudo», «armadura» o «casco», nunca «weapon».
 - [ ] El evento del alce destruido, si se llega: el párrafo del final en castellano.
 - [ ] Si se usa la Llama sagrada contra esqueletos: la ficha del enemigo dice «Consagrado» y «-1 Punto de acción». Desde la 9.1.6 Sellswords usa el efecto de Legends.

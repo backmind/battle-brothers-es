@@ -98,7 +98,7 @@ Las cifras del juego base y sus expansiones salen del corpus de este repositorio
 | Pares distribuidos | 15.498 |
 | De ellos, patrones con variables | 1.313 |
 | De ellos, nacidos fuera de la extracción (composición, MSU, QA) | 231 |
-| Pares por id (homógrafos) | 34 |
+| Pares por id (homógrafos) | 36 |
 | En cuarentena de patrones | 0 |
 | Sin traducir | 0 |
 | Claves internas adjudicadas | 767 |

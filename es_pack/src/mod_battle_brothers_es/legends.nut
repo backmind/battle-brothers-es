@@ -309,7 +309,7 @@ mod.hookTree("scripts/entity/tactical/legends_player_horserider", function (q) {
     local copia = function (_p, _campos) {
         local c = clone _p;
         foreach (k in _campos)
-            if (k in c && typeof c[k] == "string") c[k] = k == "Tooltip" ? profesion(c[k]) : ::Rosetta._(c[k]);
+            if (k in c && typeof c[k] == "string") c[k] = k == "Tooltip" ? profesion(c[k]) : ::BattleBrothersEs.nombreVentaja(c, c[k]);
         return c;
     }
     local arbol = function (r) {

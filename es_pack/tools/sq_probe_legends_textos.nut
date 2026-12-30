@@ -988,12 +988,30 @@ print("=== pantallas que Legends rehace o añade ===\n");
         ["Has [color=%positive%]+%_hitChanceBonus%%[/color] chance to hit, and [color=%negative%]%_additionalHitchance%[/color] per tile of distance",
          "Tiene un [color=%positive%]+%_hitChanceBonus%%[/color] de probabilidad de acertar, y [color=%negative%]%_additionalHitchance%[/color] por casilla de distancia"],
         ["Injuries Treated ... 3 of 5\n33.5% of Brazo roto healed", "Heridas tratadas ... 3 de 5\nTratamiento de Brazo roto: 33.5%"],
+        // El parte del campamento: el hospital une las suyas con </br>, y los
+        // porcentajes llevan decimales (partida del 30/12).
+        ["Injuries Treated ... 2 of 2</br>Health points ... 100%", "Heridas tratadas ... 2 de 2</br>Puntos de vida ... 100%"],
+        ["Injuries Treated ... 0 of 2\n43.62% of Costillas expuestas healed</br>Health points ... 87%",
+         "Heridas tratadas ... 0 de 2\nTratamiento de Costillas expuestas: 43.62%</br>Puntos de vida ... 87%"],
+        ["Hunting Boar ... 2 hours", "Cazando Jabalí ... 2 horas"],
+        ["Hunting Hexen ... 1 hour", "Cazando Hexen ... 1 hora"],
+        ["Hunted Webknecht! ... 3 hours", "¡Caza de Webknecht completada! ... 3 horas"],
+        ["Repaired ... 45.47%", "Reparado ... 45.47%"],
+        ["Repaired ... 45.47%(No tools left!)", "Reparado ... 45.47% (¡No quedan herramientas!)"],
+        ["Current Fatigue is reduced by [color=%positive%]69.12%[/color] of maximum fatigue",
+         "La Fatiga actual se reduce en un [color=%positive%]69.12%[/color] de la Fatiga máxima"],
+        ["Reputation: Notorious (30)", "Reputación: Infame (30)"],
+        ["Reputation: Cruel (15)", "Reputación: Cruel (15)"],
+        ["Reputation: Neutral (50)", "Reputación: Neutral (50)"],
+        // «the Wolf» es también el apellido de los lobos amaestrados.
+        ["Sir Albrecht's Helmet of the Wolf", "Yelmo de Lobo de Sir Albrecht"],
+        ["Spike the Wolf", "Spike el Lobo"],
         ["Ballesta Ammo: 3 / 10 " + ICONO, "Ballesta Munición: 3 / 10 " + ICONO],
         ["[color=%negative%]-35%[/color] " + ICONO + ", unable to move, [color=%negative%]10-20[/color] " + ICONO + " every turn",
          "[color=%negative%]-35%[/color] " + ICONO + ", no puede moverse, [color=%negative%]10-20[/color] " + ICONO + " cada turno"],
         [ICONO + " to Zone of Control if " + ICONO + " < [color=%positive%]50%[/color]",
          ICONO + " a la Zona de Control si " + ICONO + " < [color=%positive%]50%[/color]"],
-    ]) comprueba("suma: " + caso[1].slice(0, 30), t(caso[0]), caso[1]);
+    ]) comprueba("suma: " + caso[0], t(caso[0]), caso[1]);
     local s = "Assorted tools and supplies to keep your weapons, armor, helmets, and shields in good condition. Running out of supplies may result in weapons breaking during combat and will leave your armor damaged and useless. More tools can be purchased in town or salvaged from equipment while camping."
         + "\n\nItems can be repaired while camping or out in the open. However, in that case, only one item can be repaired at a time per bro."
         + "\n\nYou can carry [color=%positive%]150[/color] units at most."

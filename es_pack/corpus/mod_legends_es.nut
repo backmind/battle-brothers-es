@@ -64307,12 +64307,8 @@ local pairs = [
     // en = "Your renown is your repute as a professional mercenary company and reflects how reliable and competent people judge you to be. The higher your renown, the higher-paid and more difficult contracts people will entrust you with. Renown increases on successfully completing ambitions and contracts, and winning battles, and decreases on failing to do so."
     // en base_es
     // context: tooltip_events.o.general_queryUIElementTooltipData.text
-    {
-        // text = "Reputation: " + this.World.Assets.getMoralReputationAsText() + " (" + this.World.Assets.getMoralReputation() + ")"
-        mode = "pattern"
-        en = "Reputation: <rep:str> (<val:str>)"
-        es = "Reputación: <rep> (<val>)"
-    }
+    // en = "Reputation: <rep:str> (<val:str>)"
+    // cubierto por piezas.nut: el paréntesis se separa y lo demás tiene par en base_es
     // en = "Your reputation reflects how people in the world judge your mercenary company to conduct itself based on past actions. Do you show mercy to your enemies? Do you burn down farmsteads and massacre the peasantry? Based on your reputation, people may offer you different kinds of contracts, and both contracts and events may play out differently."
     // en base_es
     // en = "Cancel Ambition"
@@ -73999,10 +73995,11 @@ local pairs = [
     }
     // context: healer_building.getUpdateText
     {
-        // ret += "\n" +  injPercent + "% of " + injName + " healed";
+        // ret += "\n" + percent + "% of " + activeInjury.Injury.getName() + " healed";
+        // Las líneas las une piezas.nut.
         mode = "pattern"
-        en = "\n<percent:str>% of <injury:str> healed"
-        es = "\nTratamiento de <injury>: <percent>%"
+        en = "<percent:val> of <injury:str> healed"
+        es = "Tratamiento de <injury>: <percent>"
     }
     // context: healer_building.update.healText
     {
@@ -74023,12 +74020,6 @@ local pairs = [
     {
         en = "Auto"
         es = "Auto"
-    }
-    // context: healer_building.getUpdateText.ret (las dos líneas)
-    {
-        mode = "pattern"
-        en = "Injuries Treated ... <healed:int> of <total:int>\n<percent:val> of <injury:str> healed"
-        es = "Heridas tratadas ... <healed> de <total>\nTratamiento de <injury>: <percent>"
     }
     // context: healer_building.getDescription
     {
@@ -108832,6 +108823,14 @@ local pairs = [
         en = "Hunting <target:str> ... <hours:int> hour<plural:str>"
         es = "Cazando <target:t> ... <hours> hora<plural>"
     }
+    {
+        // Goblin, Hexen y Webknecht son iguales en los dos idiomas: con :t la
+        // regla no vale y entra esta, como en «House X».
+        // @composicion
+        mode = "pattern"
+        en = "Hunting <igual:str> ... <hours:int> hour<plural:str>"
+        es = "Cazando <igual> ... <hours> hora<plural>"
+    }
     // context: hunter_building.getUpdateText.text.push()
     {
         // text.push("Foraged " + this.m.PreviousTarget.Text + "! ... " + hours + " hour" + plural);
@@ -108845,6 +108844,12 @@ local pairs = [
         mode = "pattern"
         en = "Hunted <target:str>! ... <hours:int> hour<plural:str>"
         es = "¡Caza de <target:t> completada! ... <hours> hora<plural>"
+    }
+    {
+        // @composicion
+        mode = "pattern"
+        en = "Hunted <igual:str>! ... <hours:int> hour<plural:str>"
+        es = "¡Caza de <igual> completada! ... <hours> hora<plural>"
     }
     // FILE: scripts\entity\world\settlements\situations\legends_off_book_deal_situation.nut
     // context: legends_off_book_deal_situation.create.m.Description

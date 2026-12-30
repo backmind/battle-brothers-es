@@ -143,9 +143,10 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     }
 
     // El dueño lo pone la regla «<bowyer:str>'s <name:str>» del corpus, menos en
-    // tres casos: el dueño de lista sin traducir («The Robber Baron», en partidas
-    // de antes del pack), el que lleva artículo («de El Barón») y el nombre que
-    // es igual en los dos idiomas («Zweihander»), con el que la regla no salta.
+    // cuatro casos: el dueño de lista sin traducir («The Robber Baron», en partidas
+    // de antes del pack), el que lleva artículo («de El Barón»), el nombre que
+    // es igual en los dos idiomas («Zweihander»), con el que la regla no salta, y
+    // «Helmet of the Wolf», que se lo quedaba la del lobo amaestrado («X the Wolf»).
     local conDuenio = function (_str, _strs) {
         local i = _str.len() > 80 ? null : _str.find("'s ");
         if (i == null) return null;
@@ -155,7 +156,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         nombre = mayusculas(nombre);
         if (duenio.find("The ") == 0 && duenio in _strs) duenio = _strs[duenio];
         if (duenio.find("El ") == 0) return nombre + " del " + duenio.slice(3);
-        return duenio.find("La ") == 0 || nombre == en ? nombre + " de " + duenio : null;
+        return duenio.find("La ") == 0 || nombre == en || en.find(" the ") != null ? nombre + " de " + duenio : null;
     }
 
     // Lo que se ve de un grupo de enemigos: una cantidad y el nombre en plural
@@ -312,8 +313,17 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         }
         if (fines.len() == 0) return null;
         fines.push(n);
-        // inicio: de la línea solo se han copiado etiquetas y cifras.
-        local lineas = _str.find("\n") != null, inicio = true, ret = "", trozos = 0;
+        // inicio: de la línea solo se han copiado etiquetas y cifras. Una línea
+        // acaba en \n o en <br>, que el hospital de Legends escribe </br>.
+        local lineas = _str.find("\n") != null || _str.find("br>") != null, inicio = true, ret = "", trozos = 0;
+        local finDeLinea = function (_i) {
+            local ret = null;
+            foreach (s in ["\n", "<br>", "</br>"]) {
+                local j = _str.find(s, _i);
+                if (j != null && (ret == null || j < ret)) ret = j;
+            }
+            return ret;
+        }
         local parte = function (_t) {  // null si se queda igual
             local es, fallo = null;
             dentro = true;
@@ -325,7 +335,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         i = 0;
         while (i < n) {
             local fin = null;
-            if (i > 0 && _str[i - 1] == '\n') inicio = true;
+            if (i > 0 && _str[i - 1] == '\n' || i > 3 && _str.slice(i - 3, i) == "br>") inicio = true;
             for (local k = fines.len() - 1; k >= 0 && fines[k] > i; k--) {
                 local t = _str.slice(i, fines[k]);
                 local es = t in _strs ? _strs[t] : "";
@@ -338,8 +348,8 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
                 break;
             }
             if (fin == null && inicio && !dentro && (lineas || i > 0) && _str[i] != '\n') {
-                local j = _str.find("\n", i), t = _str.slice(i, j == null ? n : j), es = parte(t);
-                if (es == null && j != null) { es = parte(t + "\n"); if (es != null) t += "\n"; }
+                local j = finDeLinea(i), t = _str.slice(i, j == null ? n : j), es = t == "" ? null : parte(t);
+                if (es == null && j != null && _str[j] == '\n') { es = parte(t + "\n"); if (es != null) t += "\n"; }
                 while (es == null && t.len() > 0 && (t[t.len() - 1] == ']' || t[t.len() - 1] == '>') && _str[i] != '[' && _str[i] != '<') {  // «"lema"[/i]», «...</div>»
                     local c = null, abre = t[t.len() - 1] == ']' ? "[/" : "</";
                     for (local k = t.find(abre); k != null; k = t.find(abre, k + 1)) c = k;
@@ -413,6 +423,10 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
     };
     if ("Rosetta" in getroottable() && "subRes" in ::Rosetta) {
         local tipos = ::Rosetta.subRes;
+        // Lo que parece entero en el código sale a veces con decimales: «45.47%»
+        // de lo reparado, «69.12%» de la Fatiga. Las capturas de entero los aceptan.
+        tipos.int = regexp(@"[+\-]?\d+(?:\.\d+)?");
+        tipos.int_tag = regexp(@"\[[^\]]+\][+\-]?\d+(?:\.\d+)?\[/[^\]]+\]");
         tipos.int_tag = conColorONo(tipos.int_tag, tipos.int);
         tipos.val_tag = conColorONo(tipos.val_tag, tipos.val);
         ::Rosetta.subRes.bbes <- {
@@ -430,6 +444,20 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
             modId = "mod_battle_brothers_es", mode = "pattern", en = "<todo:bbes>",
             parts = [{name = "todo", sub = "bbes"}],
             use = @(_str, _matches) ultimo
+        };
+    }
+    // El nombre de una ventaja, con el par por id de su habilidad si lo tiene: en
+    // el árbol «The Guardian» salía «la Guardiana», que es un título de personaje.
+    ::BattleBrothersEs.nombreVentaja <- function (_ventaja, _en) {
+        return ::Rosetta.translate(_en, "Script" in _ventaja ? _ventaja.Script + ".Name" : null);
+    }
+    if ("Rosetta" in getroottable() && "translatePerk" in ::Rosetta) {
+        local ventaja = ::Rosetta.translatePerk;
+        ::Rosetta.translatePerk = function (_perk) {
+            local en = _perk == null || _perk in this.perksCache ? null : _perk.Name;
+            local ret = ventaja.call(this, _perk);
+            if (en != null) ret.Name = ::BattleBrothersEs.nombreVentaja(ret, en);
+            return ret;
         };
     }
     // Una línea de tooltip puede llevar otras dentro (children), y Rosetta solo

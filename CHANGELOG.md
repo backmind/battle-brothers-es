@@ -20,6 +20,7 @@ Algunas frases no están escritas enteras en ningún sitio: el juego las monta p
 - **El final de los contratos** de los cazadores furtivos y de las arañas de Legends, el veneno de araña, el aturdimiento y el descanso en el campamento.
 - **Los grupos de enemigos** de Legends y de Sellswords concuerdan con su cantidad («Unos pocos gatos», «Muchas hexen»), donde salían con mayúscula, sin concordar o en inglés.
 - **Las líneas que van dentro de otra línea** en una descripción, como las listas de Reforged al pasar el ratón por un enemigo o por una casilla.
+- **El parte del campamento** en el mapa (heridas tratadas, puntos de vida, reparaciones y caza) y otras cifras con decimales, como la Fatiga que quita «Recuperarse».
 - **El trasfondo Bárbaro**, que en la ficha del hermano se leía «Trasfondo: de bárbaros».
 - **Del juego base**, dos líneas del historial de los asentamientos («Fracasó en defender…», «Saqueó…»), el alcance de algunas armas y los días que tarda en sanar una herida.
 
