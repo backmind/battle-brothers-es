@@ -186,7 +186,7 @@ def cabecera(mod_id="vanilla", version=GAME_VERSION):
     return (
         'if (!("Rosetta" in getroottable())) return;\n'
         'if (::Hooks.SQClass.ModVersion(::Rosetta.Version) '
-        '< ::Hooks.SQClass.ModVersion("0.5.0")) return;\n\n'
+        '< ::Hooks.SQClass.ModVersion("0.6.0")) return;\n\n'
         "local rosetta = {\n"
         '    mod = {id = "%s", version = "%s"}\n'
         '    author = "comunidad hispana de Battle Brothers"\n'
