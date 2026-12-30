@@ -179,6 +179,8 @@ Antes de abrir una, mira si ya es un caso conocido, para no gastar tu tiempo. Si
 
 El inventario completo está en [es_pack/tools/README.md](es_pack/tools/README.md): qué hace cada una, cuándo se usa y con qué comando. Las tres que se usan a diario son `build_dist.py` para generar el pack, `checks.py` para los avisos de calidad (ya va dentro del build) y `check_ui_drift.py`, que hay que pasar después de cada actualización del juego.
 
+Los comentarios del código van en inglés y los documentos, en español.
+
 No se editan los archivos de `vendor/rosetta/`. Son una copia del framework de hackflow, y cómo se actualiza está en su [ORIGEN.md](vendor/rosetta/ORIGEN.md); los cambios al framework van como pull request a [Suor/battle-brothers-rosetta](https://github.com/Suor/battle-brothers-rosetta).
 
 ## Convivencia

@@ -13,6 +13,8 @@
 [![MSU](https://img.shields.io/github/v/release/MSUTeam/MSU?label=MSU&color=555)](https://github.com/MSUTeam/MSU)
 [![Licencia](https://img.shields.io/badge/licencia-por%20piezas-555)](#licencias)
 
+*Translating the game into another language? Here is [what you can reuse from this pack](OTHER_LANGUAGES.md), in English.*
+
 Traducción al español de Battle Brothers, de todas sus expansiones y de cinco de sus mods grandes: Legends, Reforged, Stronghold, Sellswords y Fantasy Brothers. Eventos, contratos, combate, interfaz y tooltips, en español neutro para todo el ámbito hispanohablante. No toca ningún archivo del juego, así que un parche no la rompe.
 
 **Novedad en la 6.0.0: cuatro mods más en castellano.** Reforged, Stronghold, Sellswords y Fantasy Brothers se suman a Legends, que se pone al día con su 20.0.13. Son unas 8900 frases nuevas, y el pack traduce ya más de 1,2 millones de palabras. Todo va en el mismo zip, y cada mod sale en castellano en cuanto lo instalas. Si ves algo en inglés, puedes [traducirlo tú en cinco minutos](CONTRIBUTING.md#traduce-una-frase-en-cinco-minutos).
