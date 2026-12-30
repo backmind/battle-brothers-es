@@ -11,14 +11,14 @@
 //
 // With the real runtime, the packs just as they go into the zip and in the
 // order of the preload (base, ids, rule order, activate, translate() memo,
-// keys, Legends, rule order), it passes each literal "es" value and each id
+// keys, the mods, rule order), it passes each literal "es" value and each id
 // value again through ::Rosetta._, which is Rosetta's original translate. It
 // counts as a failure if the value changes, if it goes over SONDA_TOPE calls to
 // translate() or if it throws an error.
 //
 // Usage (run by test_build_dist.py):
 //   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
-//   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
+//   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;the pack of each mod>
 //   SONDA_ORDEN=<ordenaReglas from the preload> SONDA_MEMO=<memo from the preload>
 //   SONDA_TOPE=<calls> sq.exe <this probe>
 // At the end it prints "FALLOS: <n>".

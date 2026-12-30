@@ -1,4 +1,5 @@
-"""Quality checks of the corpus: warnings, never blocking.
+"""Quality checks of the corpus. This script only warns; build_dist.py --estricto
+fails if a count goes above its baseline.
 
 Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/checks.py
@@ -20,7 +21,7 @@ does not go unnoticed again:
              to look at, not a proven defect: the ones left are legitimate
              convergences, two English forms that give a single one in Spanish
              ("An " and "A " both give "Un ", 'Desert' and 'of the Desert' both
-             give "del Desierto"), or pairs where the English repeats itself with
+             give "del desierto"), or pairs where the English repeats itself with
              a typo. The count does not go down to zero, and it must not: taking
              it to zero would mean inventing differences Spanish does not have.
   VARIANTES  the {a|b|c} block of the Spanish does not have the same structure as
@@ -29,20 +30,20 @@ does not go unnoticed again:
              compares ENGLISH against SPANISH, not the internal balance of the
              Spanish: the game itself has texts with unpaired braces (21 of the
              23 cases that looked broken were already so in English).
-             The remaining warnings are 19 and none is debt: 15 ADD a branch,
+             The remaining warnings are 6 and none is debt: 4 ADD a branch,
              gone over one by one and legitimate (the translators put in variety
              of their own, and even a nod to The Witcher in the Dragonslayer's
-             son); and 4 have the same branches with the braces distributed in
+             son); and 2 have the same branches with the braces distributed in
              another way, which in practice changes nothing because a brace with
              no separator inside returns its content as is. There were 22, and
              not all harmless: after 1.0.0 a player saw a loose [color] in the
              contract to find a location, which had lost its inner braces, and
              two other similar cases were in this pile. Since then ETIQUETAS
              looks at what the brace count does not see.
-             There was a third pile, 37 texts that LOST a branch, and it was the
-             debt in es_pack/TAREA-ramas-perdidas.md. It is closed: the 54
-             branches were recovered and the count of that pile is 0. If one
-             shows up again, it is a regression, not pending work.
+             There was a third pile, 37 texts that LOST a branch, the ones
+             ramas_perdidas.py lists. It is closed: the 54 branches were
+             recovered and the count of that pile is 0. If one shows up again, it
+             is a regression, not pending work.
   TOKENS     the Spanish deforms a %token% or uses one that the English of the
              same text never mentions. The game replaces them on the fly, so a
              deformed one is shown raw to the player, and one the event does not
@@ -57,8 +58,8 @@ does not go unnoticed again:
              a whole scene and takes its %SPEECH_ON% with it. It was split from
              TOKENS because it is not repaired by touching a marker, but by
              translating what is missing. When branches are missing too, the
-             warning is not issued: VARIANTES already counts that and it is the
-             same debt counted twice (see es_pack/TAREA-ramas-perdidas.md).
+             warning is not issued: VARIANTES already counts that and it would be
+             the same debt counted twice.
   PUNTUACION closing mark without its opening one (? without ¿, ! without ¡).
   TILDES     word without an accent mark that the rest of the corpus writes with
              one, with a list of protected homographs to avoid false positives.
@@ -326,8 +327,9 @@ PROTEGIDAS = {"asesino", "disparo", "perdida", "perdidas", "ultimo", "publico",
               # adjectives that coincide with an accented verb form
               "sabia", "sabias", "continua", "continuas",
               # "canon" is a word, and it also holds up a joke: the thief asks
-              # that his execution "no sea canon" ("not be canon"), which is
-              # 'cañón' (cannon) written with one-
+              # that his execution "no sea canon" ("not be canon") and is cut off
+              # while he explains it: "Eso es «cañón» escrito con una-" ("That is
+              # 'cannon' spelled with one-")
               "canon",
               # preterites of reír and criar, without an accent mark since 2010;
               # they are not "río" ("river")
@@ -776,8 +778,8 @@ def revisar(datos, corpus=CORPUS):
 
     # TILDES: the form without the accent mark is only suspicious if it is a RARE
     # case compared with the accented one. If it appears many times, it is a
-    # different, legitimate word (contrato/contrato, trabajo/trabajo,
-    # celebro/celebro...) and is not reported.
+    # different, legitimate word (contrato/contrató, trabajo/trabajó,
+    # celebro/celebró...) and is not reported.
     acentuadas, planas = Counter(), Counter()
     for _, es in datos:
         for w in WORD_RE.findall(sin_marcadores(es)):

@@ -47,9 +47,9 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
           + esc("" + _obtenido) + "\"\n           esperado: \"" + esc("" + _esperado) + "\"") + "\n");
 }
 
-// Test pairs for what the corpus does not translate yet (Reforged and UPD are
-// waiting for the batch translation). They are loaded separately, with their own
-// id.
+// Test pairs of Reforged and UPD, from before their corpora existed. They are
+// loaded separately, with their own id, and after the packs, so the checks below
+// expect these translations.
 ::Rosetta.add({mod = {id = "sonda", version = "0"}, author = "sonda", lang = "es"}, [
     {en = "Gain [Resolve|Concept.Bravery] during your [turn|Concept.Turn].",
      es = "Gana [Resolución|Concept.Bravery] durante tu [turno|Concept.Turn]."}
@@ -234,8 +234,8 @@ foreach (en, es in amap.strs) {
 comprueba("descripciones de origen con la línea de Reforged", n, 4);
 
 // The magic mirror of the witch event: Reforged touches up two screens of the base
-// game. The keys come from the base corpus and the fragments, from the real
-// source.
+// game. The keys come from the base corpus. The fragments are copied from the real
+// source, and test_build_dist.py checks that they still match it.
 foreach (c in [["You bid the witch adieu", true], ["The witch folds her fingers and nods", false]]) {
     local en = null;
     foreach (k, v in amap.strs) if (k.find("event_115.png[/img]{" + c[0]) != null) en = k;

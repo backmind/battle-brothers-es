@@ -776,12 +776,6 @@
 		});
 	}
 
-	// Notice in the top bar when camping: the container measures 12.8rem and
-	// "ACAMPANDO" does not fit, so the line overflowed to the right (text-align
-	// does not center a line that overflows). The box is widened and centered with
-	// a negative margin, (12.8 - width) / 2. The line break of the heading is made
-	// explicit: in HTML the \n is a space.
-	//
 	// The day in the map bar. Legends 20 has its own copy of the module, which
 	// wins over the pack's, and onTimeInformation writes "Day n" at every change
 	// of hour. Wrapping onTimeInformation does not work: the module's constructor
@@ -806,6 +800,11 @@
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'createDIV', function () { traduceDia(this); });
 	try { traduceDia(Screens.WorldScreen.mTopbarDayTimeModule); } catch (e) {}
 
+	// Notice in the top bar when camping: the container measures 12.8rem and
+	// "ACAMPANDO" does not fit, so the line overflowed to the right (text-align
+	// does not center a line that overflows). The box is widened and centered with
+	// a negative margin, (12.8 - width) / 2. The line break of the heading is made
+	// explicit: in HTML the \n is a space.
 	if (typeof WorldScreenTopbarDayTimeModule !== 'undefined')
 		envuelve(WorldScreenTopbarDayTimeModule.prototype, 'showMessage', function ()
 		{

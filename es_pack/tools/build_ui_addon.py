@@ -30,13 +30,14 @@ the log").
 
 The corpus pairs are a soft dependency: if the game changes, Rosetta leaves the
 new sentences in English and breaks nothing. These `.js` files **replace** game
-files, so an update that touches one of these modules is silently covered up by
-our copy. That is what `check_ui_drift.py` is for, and it has to be run after
-each game update.
+files (all except the ones in `ui/mods/`, which are ours and wrap the screens
+without replacing them), so an update that touches one of these modules is
+silently covered up by our copy. That is what `check_ui_drift.py` is for, and
+it has to be run after each game update.
 
 ## Where it comes from
 
-The 36 `.js` files in `es_pack/src/ui/` come from `trad303.zip` (sha256
+36 of the `.js` files in `es_pack/src/ui/` come from `trad303.zip` (sha256
 2aa289097ff590094eeee5b501bf9805ae7ff888ef7091b2dabebfdfb170da0b), which had
 38. The permission to redistribute them is granted by the maintainers of the
 original translation; the credits are in the README.

@@ -20,7 +20,7 @@ BattleBrothersEsDepuracion.pareceIngles = function (_t)
 	var m = _t.match(BattleBrothersEsDepuracion.INGLES);
 	if (m === null) return false;
 	// With accent marks, only if there are two: "Move to Ciudad Fantasía" yes,
-	// "Cielo y Tierra the X" no.
+	// "Compañía the X" no.
 	if (/[áéíóúñ¿¡]/i.test(_t)) return m.length >= 2;
 	return m.length >= 2 || (m.length === 1 && _t.split(/\s+/).length >= 3);
 };

@@ -54,7 +54,7 @@ def pendientes():
 
 
 def ramas(texto):
-    """Splits by the top-level separator, keeping the rest intact."""
+    """Splits at every bar, whatever its brace level, keeping the rest intact."""
     return texto.split("|")
 
 

@@ -35,11 +35,11 @@ if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
 ::logInfo <- function ( _s ) {};
 ::logWarning <- function ( _s ) {};
 ::logError <- function ( _s ) {};
-// matchParts() in !rosetta.nut calls assert() with a message (two arguments),
-// and the native assert() of this sq.exe (3.0.7) and of the game takes only
-// one: "wrong number of parameters" as soon as a :str capture is followed by
-// another one. It is not replaced: the probe has to fail where the game fails
-// (build_dist sends those rules to quarantine).
+// matchParts() in rosetta/core.nut calls assert() with a message (two
+// arguments), and the native assert() of this sq.exe (3.0.7) and of the game
+// takes only one: "wrong number of parameters" as soon as a :str capture is
+// followed by another one. It is not replaced: the probe has to fail where the
+// game fails (build_dist sends those rules to quarantine).
 ::Const <- {
     UI = {
         Color = {PositiveValue = "#00ff00", NegativeValue = "#ff0000", DamageValue = "#ff0000"}

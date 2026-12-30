@@ -4,8 +4,11 @@
 // Reason: scripts/items/weapons/named/named_weapon.nut builds the name of the
 // legendary items by concatenating two lists from config/item_names.nut,
 // PrefixList[i] + " " + NameList[j]. The resulting string ("Glorious Sword")
-// does not exist as a literal in any game file, so translating "Glorious" and
-// "Sword" separately is useless. This file proves it instead of arguing it.
+// does not exist as a literal in any game file, so with Rosetta alone
+// translating "Glorious" and "Sword" separately is useless. This file proves
+// it instead of arguing it. In the pack, piezas.nut builds those names from
+// the pairs of the pieces, and sq_probe_nombres_de_pila.nut checks it; this
+// probe does not load it.
 //
 // Usage (see es_pack/tools/sq_bootstrap.nut for the variables):
 //   STDLIB_DIR=... ROSETTA_DIR=... sq.exe es_pack/tools/sq_probe.nut
@@ -27,7 +30,7 @@ function comprueba( _titulo, _entrada, _esperado ) {
 }
 ::probe_fallos <- 0;
 
-// The pieces, just as they are in the corpus.
+// The pieces, with example translations (not always the ones in the corpus).
 def.add(meta, [
     {en = "Glorious", es = "glorioso"}
     {en = "Sword", es = "Espada recta"}

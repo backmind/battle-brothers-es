@@ -223,8 +223,8 @@ mod.queue(">mod_stronghold", ">mod_rosetta", ">mod_msu", function () {
 
 // Fantasy Brothers registers with the old mod_hooks, which Modern Hooks
 // emulates, and queues itself after Legends: this queue goes after it (and after
-// Legends, if present). fantasybro.nut wraps ::buildTextFromTemplate in a chain.
-// The skill guide is a separate mod with its own window: its hook goes after it.
+// Legends, if present). The skill guide is a separate mod with its own window:
+// its hook goes after it.
 mod.queue(">mod_fantasybro", ">mod_fantasy_skill_guide", ">mod_rosetta", function () {
     if (!::Hooks.hasMod("mod_fantasybro")) return;
     ::include("mod_battle_brothers_es/claves");

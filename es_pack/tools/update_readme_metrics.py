@@ -1,6 +1,6 @@
 """Fills in the figures of the front page README from the real corpus.
 
-It maintains two blocks of README.md, each one between its markers:
+It maintains three blocks of README.md, each one between its markers:
 
 - INSIGNIAS: the row of badges of the pack and of the base game. The ones that depend on
   the repo (verified game build, coverage) come from the constants of build_dist.py; the

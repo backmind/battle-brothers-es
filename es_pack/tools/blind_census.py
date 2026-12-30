@@ -173,10 +173,10 @@ def lee_registro():
     not fail loudly: it would take as judged what is not, and would bring up again what
     has already been seen.
 
-    It is not hypothetical: `TAREA-cobertura.md` measures which literals of the game
-    the corpus does not cover, and its precedent (`d5b9e1f`) added 23 pairs. The index
-    is kept in the file because it helps to read it and to talk about an entry, but it
-    does not decide.
+    It is not hypothetical: `measure_coverage.py` finds the literals of the game that
+    the corpus does not cover, and the first round of that kind added 23 pairs. The
+    index is kept in the file because it helps to read it and to talk about an entry,
+    but it does not decide.
     """
     if not REGISTRO.is_file():
         return {}

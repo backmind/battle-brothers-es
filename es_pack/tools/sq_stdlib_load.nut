@@ -36,8 +36,9 @@ local ROOT = getenv("STDLIB_DIR");
 };
 
 // The sq.exe of the game's tools is Squirrel 3.0.7, whose native assert()
-// takes only one argument; matchParts() in !rosetta.nut uses the form with two
-// (message), 3.2 syntax. Same shim as sq_bootstrap.nut.
+// takes only one argument; matchParts() in rosetta/core.nut uses the form with
+// two (message), 3.2 syntax. sq_bootstrap.nut does not have this shim on
+// purpose, so that the probes fail where the game fails.
 ::assert <- function ( _cond, _msg = null ) {
     if (!_cond) throw _msg == null ? "assertion failed" : _msg;
 };

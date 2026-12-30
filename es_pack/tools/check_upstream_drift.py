@@ -35,7 +35,8 @@ compared with the `SUBS` constant of `build_dist.py`.
 with its original. There the hash of the function body is pinned and a warning is
 given when it changes, so that someone goes and reads what changed. It is the case
 of `validateRule` and of the two functions that define the pattern syntax
-`classify()` takes for granted.
+`classify()` takes for granted. `translate` is pinned as well, because the preload
+wraps it with its memo.
 
 A hash that changes does not mean something is broken: it may be a comment. It
 means "go and read it". Once it has been read and it does not affect us, the pinned

@@ -10,10 +10,9 @@ the pairs of the corpus itself. Since the great majority are correct, the model 
 the real correspondences (blade->hoja, crowns->coronas...). Then each pair is scored: the
 ones in the tail of improbability are candidates for being shifted or mistranslated.
 
-It combines high-precision signals that do not depend on the model:
+It combines two high-precision signals that do not depend on the model with the model's
+own score (the %x% markers are checked by checks.py):
   NUMEROS   figures present in the English that do not appear in the Spanish
-  TOKENS    %x% markers that do not match (already covered by qa_mech, repeated
-            here to give the reviewer context)
   LONGITUD  es/en length ratio outside a reasonable range
   LEXICO    the model's score per word (the main signal)
 

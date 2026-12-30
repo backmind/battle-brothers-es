@@ -5,7 +5,7 @@ The .cnut files come encrypted inside the .dat files; bbsq.exe -d decrypts them
 in place, and from there the Squirrel bytecode stores each literal as a length (4
 bytes little endian) plus the text. That is all it takes to compare the corpus
 with THE GAME instead of with the reference tree, which is a mirror that can get
-old (that is how the five DLC files and this event of the cultist origin were
+old (that is how the five DLC files and an event of the cultist origin were
 lost).
 
 Usage:

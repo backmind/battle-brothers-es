@@ -1,6 +1,6 @@
 // Probe of the translate() hang (4.0.1): with the real Rosetta runtime, the
-// pack and its memo (the final block of the preload
-// mod_battle_brothers_es.nut, which the test copies separately), no
+// pack and its memo (the block of the preload mod_battle_brothers_es.nut that
+// starts with "Memoria de translate()", which the test copies separately), no
 // translation may trigger the exponential recursion of the greedy rules with
 // :t ("<actor:str> has <name:str>" and the like).
 //

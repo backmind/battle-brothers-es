@@ -3,8 +3,8 @@ the corpus.
 
 The build says "dist 15410, wip 0" and it sounds like 100%, but that measures
 something else: that everything the extractor found has a translation. There
-are three ways a line can come out in English on screen, and only the first one
-shows in the usual metrics:
+are three ways a line can come out in English on screen, and none of them shows
+in the usual metrics:
 
   A. UNIVERSE. The string is in a file that the reference tree does not have,
      so the extraction never saw it. It appears neither in the corpus nor in

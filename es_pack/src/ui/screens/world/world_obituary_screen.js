@@ -92,7 +92,7 @@ WorldObituaryScreen.prototype.createDIV = function (_parentDiv)
 
     // The last three headers carry their position inline. The CSS of the game
     // puts them at 40rem, 53rem and 63rem: ten of slack for the "Kills" one,
-    // enough for that word but not for "Abatidos", which is four letters
+    // enough for that word but not for "Abatidos", which is three letters
     // longer. In play, the "C" of "Causa" landed on top of the "s" of
     // "Abatidos" (QA of 30 Aug). The width is shared out again (38 / 51.5 / 65)
     // and fixed here, not in the CSS, to avoid adding another game file to the

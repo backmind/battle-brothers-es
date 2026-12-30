@@ -2,17 +2,18 @@
 
 The corpus is its own dictionary: it is 15,000 pairs and a million and a half
 characters of Spanish, so a correct word appears many times and a typo appears
-only once. That is the rule: a word that appears once or twice and that
-resembles (one edit away) another that appears many times is a typo candidate.
+only once. That is the rule: a word that appears once or twice and that is one
+slip away from another that appears many times is a typo candidate.
 
 That is how "suficietnes" for suficientes, "siemrpe" for siempre, "hueargo" for
 huargo and "Danzarínes" for Danzarines turned up, which no previous sweep saw
 because the checks looked at specific classes (accent marks, duplicates,
 tokens) and not at the vocabulary.
 
-The index is the SymSpell trick: for each frequent word its variants with one
-letter less are stored, and a rare word matches a frequent one if they share
-any of those variants.
+The slips are three: an extra letter, two adjacent letters swapped and a
+missing accent mark. For the first two, the rare word is tried with one letter
+less and with each pair of letters swapped, and the result is looked up among
+the frequent ones.
 
 Usage:
     PYTHONUTF8=1 uv run python es_pack/tools/erratas.py [minimo_frecuente]

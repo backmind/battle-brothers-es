@@ -1,10 +1,10 @@
 """Sweep E: the text the game pushes to the interface from OUTSIDE the screens.
 
-Class B of cobertura.py looks at `scripts/ui/screens/`, which is where one expects to
-find the labels. But the game also composes interface tables in the logic:
+Class B of cobertura.py looks at `scripts/ui/`, which is where one expects to find the
+labels. But the game also composes interface tables in the logic:
 `skill.getHitFactors()` returns the rows of why you are more or less likely to hit,
 `party.getTooltip()` the card of a map party, `world_entity.getTroopComposition()` the
-list of troops. None of them is in `ui/screens/`, none goes through a translated
+list of troops. None of them is in `scripts/ui/`, none goes through a translated
 getter, and so the previous sweep saw none of them. That is how "Surrounded", "Armed
 with shield" and "Distance of 2" got past us, which had their pair in the corpus from
 the start (QA 30 Aug).
@@ -71,8 +71,9 @@ CUBIERTO = [
 
 # Functions that the generic tooltip text path already covers by their name: the
 # runtime's onQuery*TooltipData returns their rows and translateTooltip translates
-# their `text`. CAREFUL: only the first level one. Whatever hangs from `children` is
-# NOT translated, and that is how the hit factors of getHitFactors slipped through.
+# their `text`. CAREFUL: only the first level one. Rosetta 0.6.0 does NOT translate
+# whatever hangs from `children`, and that is how the hit factors of getHitFactors
+# slipped through. Today piezas.nut wraps translateTooltip and does.
 PORNOMBRE = {
     "getTooltip": "lo recoge onQuery*TooltipData y lo pasa por translateTooltip",
     "getRosterTooltip": "igual, por la consulta de tooltip del sequito",

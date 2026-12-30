@@ -2,12 +2,13 @@
 load_ref (rosetta.py 0.4.0) parses safely.
 
 It also re-encodes inner double quotes as \\x22 and stray braces as \\x7b /
-\\x7d: upstream's reference tokenizer ("[^"]+") is not aware of escapes and
-truncates at the first quote, even if it is escaped; and stray { } braces
-inside a value throw load_ref's block counter out of step (there is no
-dedicated token branch for "es = ...", it falls to the catch-all "other", which
-excludes { }). \\x22/\\x7b/\\x7d are valid in Python (ast.literal_eval) and in
-Squirrel's lexer, and avoid both problems at the root.
+\\x7d: the reference tokenizer of 0.4.0 ("[^"]+") was not aware of escapes and
+truncated at the first quote, even if it was escaped; and stray { } braces
+inside a value threw load_ref's block counter out of step (there was no
+dedicated token branch for "es = ...", it fell to the catch-all "other", which
+excluded { }). Upstream has fixed both since, and the vendored version reads
+whole strings. \\x22/\\x7b/\\x7d are valid in Python (ast.literal_eval) and in
+Squirrel's lexer, and avoided both problems at the root.
 """
 import ast
 import re

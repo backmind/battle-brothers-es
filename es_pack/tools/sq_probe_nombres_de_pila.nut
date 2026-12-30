@@ -10,7 +10,7 @@
 //
 // Usage (run by test_build_dist.py):
 //   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
-//   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
+//   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;the pack of each mod>
 //   SONDA_ORDEN=<ordenaReglas from the preload> SONDA_MEMO=<piezas.nut and translate()
 //   from the preload> sq.exe <this probe>
 // At the end it prints "FALLOS: <n>".

@@ -273,9 +273,9 @@ mod.queue(">mod_rosetta", function () {
             // Added on 29 Aug: the troop list too. world_state.nut:2351 composes
             // each Name as "A " + EntityName or as quantity + EntityNamePlural,
             // and nobody looks that table up in Rosetta: in play "A few Brigand
-            // Thugs" came out under a text already in Spanish. The quantity
-            // patterns of the corpus ("A few <troops:t>") resolve the name
-            // inside. The row is copied so as not to change the one of the game.
+            // Thugs" came out under a text already in Spanish. The quantity and
+            // the name are translated by cantidad(), in piezas.nut. The row is
+            // copied so as not to change the one of the game.
             if (typeof _entities == "array") {
                 local trad = [];
                 foreach (e in _entities) {
@@ -345,9 +345,8 @@ mod.queue(">mod_rosetta", function () {
     // Case 19: the tavern. queryData composes title, subtitle, the payment texts
     // (patterns with a price) and the rumor. onQueryRumor and onDrink return the
     // paid rumor and the result of the round. The rumor arrives as an envelope
-    // "intro\n\n[color]rumor[/color]\n\n" and is matched by the envelope pattern
-    // of the corpus (the intro with :t; the rumor piece arrives ALREADY in
-    // Spanish because of Case 20 and goes raw). The lines of the round ("X is
+    // "intro\n\n[color]rumor[/color]\n\n" and arrives here already in Spanish:
+    // Case 20 translates the rumor and the intro. The lines of the round ("X is
     // now drunk", "X gets eager") match their corpus patterns. The name of the
     // brother already arrives translated and the rules insert it raw.
     local trTavern = function (ret) {
@@ -375,15 +374,15 @@ mod.queue(">mod_rosetta", function () {
     // first use (with Rosetta already active), raw template against literal
     // pair, which is the same design that events and contracts use with the
     // runtime wrapper. They are read by value (extend and random pick), never by
-    // index, so changing them breaks nothing. PayTavernRumorsIntro stays IN
-    // ENGLISH on purpose: the :t of the envelope pattern resolves it, and
-    // translating it beforehand would kill that :t (the lesson of the guard).
-    // Update of 29 Aug: the fixed list of five tables fell short. The tavern
-    // also mixes in RumorsItemsOrcs/Goblins/Bandits/Undead/Barbarians/Nomads
-    // (arrays of arrays, indexed by category) and the Rumors*Settlement of each
-    // terrain. In play two rumors of RumorsItemsBandits came out in English (QA
-    // 29 Aug). Now Const.Strings is traversed and EVERYTHING that starts with
-    // "Rumors" is translated, with one level of nesting.
+    // index, so changing them breaks nothing. At first PayTavernRumorsIntro was
+    // left in English on purpose, so that the :t of the envelope pattern would
+    // resolve it (see the correction of 30 Aug). Update of 29 Aug: the fixed
+    // list of five tables fell short. The tavern also mixes in
+    // RumorsItemsOrcs/Goblins/Bandits/Undead/Barbarians/Nomads (arrays of
+    // arrays, indexed by category) and the Rumors*Settlement of each terrain. In
+    // play two rumors of RumorsItemsBandits came out in English (QA 29 Aug). Now
+    // Const.Strings is traversed and EVERYTHING that starts with "Rumors" is
+    // translated, with one level of nesting.
     //
     // Correction of 30 Aug: the idea of leaving PayTavernRumorsIntro in English
     // so that the :t of the envelope pattern would resolve it was wrong. That
@@ -545,12 +544,10 @@ mod.queue(">mod_rosetta", function () {
     // pair), and for each faction the name ("House X" matches the corpus
     // pattern, "Free City of X" its own), the motto (the list in strings.nut is
     // whole in the corpus) and the relation ("Neutral", "Friendly"..., with a
-    // pair). The description is NOT touched on purpose: it already arrives in
-    // Spanish through the world generation wrapper (or merged in English inside
-    // the save) and passing it through the rules again is the failure mode of
-    // the re-render. Legends 20 replaces the function without calling the
-    // original (this hook goes outside theirs) and adds the traits of each noble
-    // house (Traits[].Name, "Ambitious"...).
+    // pair). The description is translated too, since 29 Aug (see below).
+    // Legends 20 replaces the function without calling the original (this hook
+    // goes outside theirs) and adds the traits of each noble house
+    // (Traits[].Name, "Ambitious"...).
     porFueraDeLegends("scripts/ui/screens/world/world_relations_screen", function (q) {
         q.convertFactionsToUIData = @(__original) function () {
             local ret = __original();

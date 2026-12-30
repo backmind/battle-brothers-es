@@ -24,9 +24,8 @@ one:
     d[i] = puntuacion(en[i], es[i+k]) - puntuacion(en[i], es[i])
 
 A continuous stretch with a clearly positive `d` is a shift: the Spanish of those
-entries fits the English of another one better. Stretches of a single entry are
-discarded, because one isolated entry that scores better when displaced is normal
-noise in tables of synonyms.
+entries fits the English of another one better. A stretch may be a single entry (see
+`MINIMO_TRAMO`), so some of what comes out is the normal noise of tables of synonyms.
 
 ## Why the support filter is needed
 

@@ -17,7 +17,7 @@ const { $, J, comprobador } = require('./js_mini_jquery.js');
 const [popupJs, conexionJs, fpsJs, msuEs] = process.argv.slice(2);
 const { comprueba, fallos } = comprobador();
 
-// $(document).ready stores the function: the MH screen is created by hand.
+// $(document).ready ignores the function: the MH screen is created by hand.
 J.prototype.ready = function () { return this; };
 const creaContexto = () =>
 {

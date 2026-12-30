@@ -6,14 +6,14 @@ Usage:  PYTHONUTF8=1 uv run python es_pack/tools/build_dist.py
         es_pack/corpus/<id_del_mod>_es.nut, one per mod in MODS
  Writes:
   es_pack/build/mod_battle_brothers_es/base_es.nut          valid pairs
+  es_pack/build/mod_battle_brothers_es/ids_es.nut           pairs by id
   es_pack/build/mod_battle_brothers_es/<id_del_mod>_es.nut  those of each mod
   es_pack/build/mod_battle_brothers_es/titulos_es.nut       feminine titles
   es_pack/build/patterns_wip.nut                         quarantine (Phase 4)
   es_pack/build/scripts/!mods_preload/mod_battle_brothers_es.nut
   es_pack/build/mod_battle_brothers_es_<version>.zip
 
-Classification rules per pair (the real contract of validateRule in
-scripts/!mods_preload/!rosetta.nut):
+Classification rules per pair (the real contract of validateRule in vendor/rosetta/rosetta/core.nut):
   drop  with no translation (es = "")
   wip   some placeholder <...> that is not <nombre:tipo> in en or
         <nombre[:flag]> in es; or an unsupported sub type (subRes);
@@ -114,7 +114,7 @@ LINEA_BASE = {"DUP_ES": 1, "DUP_VECINO": 23, "TILDES": 3, "TOKENS": 0, "VARIANTE
 # on base_es.nut and follows the base game's.
 # - TOKENS 735: the 235 new ones are all Spanish gender tokens (%o_x%, %art_x%,
 #   %hombre_x%...) that the English does not have, among them the ones for the female
-#   vizier.
+#   vizier. 730 since 28 Dec with 20.0.11.
 # - RECORTE 1011: of the 363 new ones, 354 are Legends' English pronouns (%they%,
 #   %their%, %person%, %partner%...) that Spanish does not need, and 9 are gendered
 #   nouns (%noble%, %offspring%, %swordsman%, %viscount%) that go with the Spanish
@@ -164,8 +164,8 @@ ES_PLACE_RE = re.compile(r"^<\w+(:\w+)?>$")
 # (Legends: <span style="color:...;">).
 HTML_TAG_RE = re.compile(r"^</?(?:br|b|i|u|p|em|strong|hr|(?:span|div)(?:\s[^<>]*)?)\s*/?>$", re.I)
 
-# Sub types supported by subRes in scripts/!mods_preload/!rosetta.nut (validateRule throws "Label
-# type '%s' is not supported" for any other).
+# Sub types supported by subRes in vendor/rosetta/rosetta/core.nut (validateRule throws "Label type
+# '%s' is not supported" for any other).
 SUBS = {"int", "val", "word", "str", "line", "tag", "img",
         "int_tag", "val_tag", "str_tag"}
 
@@ -474,8 +474,9 @@ def problemas_estrictos(sintaxis_ok, avisos, wip, linea=LINEA_BASE, vacios=0):
 
 
 def avisar_sintaxis():
-    """Compiles the generated pack if there is a Squirrel interpreter. Informative: a failure is
-    announced loudly but does not break the build, same as the quality warnings."""
+    """Compiles the generated pack if there is a Squirrel interpreter. Locally it is informative: a
+    failure is announced loudly but does not break the build, same as the quality warnings. With
+    --estricto both of them do."""
     try:
         from check_syntax import artefactos, comprueba
         interprete, fallos = comprueba(artefactos())
@@ -494,9 +495,9 @@ def avisar_sintaxis():
 
 
 def avisar_calidad(blocks, corpus=""):
-    """Quality warnings of the corpus: informative, they never block the build. If the checks module
-    fails, the build goes ahead anyway. Each mod gives its own count and --estricto measures it
-    against LINEA_BASE_MODS."""
+    """Quality warnings of the corpus. Locally they are informative and the build goes ahead, even if
+    the checks module fails. Each mod gives its own count, and with --estricto the build fails if one
+    goes above its baseline (LINEA_BASE_MODS) or if they could not be computed."""
     try:
         from checks import revisar  # deferred import: checks imports this module
         datos = [(get_field(b, "en"), get_field(b, "es")) for b in blocks]

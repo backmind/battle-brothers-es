@@ -42,21 +42,21 @@ the probing; this module prepares its data and aggregates its output):
 
 ## The four cases of the corpus, and where each one comes in here
 
-A literal with no pair at all (case 1 of TAREA-cobertura.md) comes out as HUECO (gap). A
-pair with an empty `es` (case 2, "drop") is not in the loaded pack, so a literal that
-only has that pair also comes out as HUECO here; to avoid mistaking it for real absence,
-this module crosses the gaps against the "drop" and "wip" buckets that
-`build_dist.classify()` already computes over the whole corpus, and records the ones that
-already have an unshipped pair as translation debt, not coverage debt. Case 3 (a pair
-translated to itself) is already measured and exhausted (23 Aug 2026) and is not repeated
-here. Case 4 (a correct pair that the game never looks up because a hook is missing) is
-INVISIBLE to this method by construction: the literal is covered, and it really is; see
-the notice about this limit in the report.
+A literal with no pair at all (case 1) comes out as HUECO (gap). A pair with an empty
+`es` (case 2, "drop") is not in the loaded pack, so a literal that only has that pair
+also comes out as HUECO here; to avoid mistaking it for real absence, this module crosses
+the gaps against the "drop" and "wip" buckets that `build_dist.classify()` already
+computes over the whole corpus, and records the ones that already have an unshipped pair
+as translation debt, not coverage debt. Case 3 (a pair translated to itself) is already
+measured and exhausted (23 Aug 2026) and is not repeated here. Case 4 (a correct pair
+that the game never looks up because a hook is missing) is INVISIBLE to this method by
+construction: the literal is covered, and it really is; see the notice about this limit
+in the report.
 
 ## Scope: only the Squirrel side
 
-`rosetta.py -les` only processes `*.nut`, so the 36 `.js` modules of the interface addon
-(case closed in TAREA-js-addon.md) never enter the list of literals: there is no need to
+`rosetta.py -les` only processes `*.nut`, so the `.js` modules of the interface addon
+(cobertura_js.py looks at those) never enter the list of literals: there is no need to
 set them aside by hand, the extractor itself does not see them. The labels drawn by the
 C++ engine (map region) are almost never `.nut` literals themselves either, but if the
 source name DOES live in a Squirrel literal (entity tables, faction names), it may appear
@@ -170,8 +170,8 @@ def localiza_stdlib_dir():
 def extrae(scripts_dir):
     """Runs `rosetta.py -les <scripts_dir>` as a subprocess and saves its raw output. It
     goes through a subprocess and not through an import to measure exactly what the
-    documented command produces (TAREA-cobertura.md), without a difference between using
-    the library and using the CLI slipping into the figure."""
+    command produces, without a difference between using the library and using the CLI
+    slipping into the figure."""
     env = dict(os.environ, PYTHONUTF8="1")
     r = subprocess.run(
         [sys.executable, str(REPO / "vendor" / "rosetta" / "rosetta.py"), "-les", str(scripts_dir)],

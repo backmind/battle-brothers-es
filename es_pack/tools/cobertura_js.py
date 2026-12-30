@@ -2,8 +2,10 @@
 
 The three classes of cobertura.py look at the Squirrel side. But part of the
 game's labels (buttons, column titles, fixed messages) is written by hand in
-the .js files of the interface, which Rosetta CANNOT touch: they are only
-translated by replacing the whole file, which is what the pack's ui addon does.
+the .js files of the interface, which Rosetta 0.6.0 CANNOT touch: the pack's ui
+addon translates the game's by replacing the whole file. The ones of the mods
+are changed without replacing anything, by the files in src/ui/mods/, and this
+sweep does not look at them.
 
 This sweep takes from each .js of the game the literals that look like
 user-facing text, checks whether the pack replaces that file and, if it does,

@@ -110,7 +110,7 @@ def test_decode_preserves_literal_backslash_x22():
     assert decode_hex_escapes(r'"a\x22"') == r'"a\""'
 
 
-# --- F1: the runtime's real contract (validateRule in !rosetta.nut) ---
+# --- F1: the runtime's real contract (validateRule in rosetta/core.nut) ---
 
 def test_classify_valid_typed_pattern_is_dist():
     block = ('{\n mode = "pattern"\n'
@@ -719,8 +719,8 @@ Modulo.prototype.crea = function ()
 
 def test_drift_calla_si_solo_cambia_el_texto(tmp_path):
     """Translating changes literals, and that is not drift. If this did not stay
-    quiet, the tool would warn about all 36 files and nobody would look at it
-    again."""
+    quiet, the tool would warn about every translated file and nobody would look
+    at it again."""
     import zipfile
 
     from check_ui_drift import revisa
@@ -1122,8 +1122,8 @@ def test_ventanas_solapadas_con_k_distinto_quedan_en_conflicto():
 def test_censo_reconcilia_por_en_y_no_por_indice(tmp_path, monkeypatch):
     """The census record cannot depend on the position of the pair: as soon as
     someone adds an entry to a file, everything after it moves and the verdicts
-    would point to the wrong entries, without failing loudly. TAREA-cobertura
-    measures precisely that, and its precedent added 23 pairs."""
+    would point to the wrong entries, without failing loudly. The first coverage
+    round did exactly that, with 23 new pairs."""
     import blind_census as bc
 
     registro = tmp_path / "CENSO.tsv"
@@ -1144,7 +1144,7 @@ def test_censo_reconcilia_por_en_y_no_por_indice(tmp_path, monkeypatch):
 
 
 def test_censo_escapa_los_saltos_de_linea_al_ir_y_al_volver():
-    """The corpus values carry real line breaks, not the \n sequence, because
+    """The corpus values carry real line breaks, not the \\n sequence, because
     get_field interprets them when reading. Without escaping them, a single pair
     with a line break splits the TSV row and the tail becomes unreadable."""
     from blind_census import desescapa, escapa
@@ -1228,8 +1228,8 @@ def test_medida_corpus_pendiente_separa_estatico_de_patron_por_cubo():
 
 def test_medida_sin_mod_carga_solo_el_base_y_con_mod_el_base_y_el_suyo():
     """A Legends pair cannot inflate the figure of the base game; measuring
-    Legends needs both, because Legends reuses texts from the game, and\n
-    claves.nut before its own, as in the preload."""
+    Legends needs both, because Legends reuses texts from the game, and claves.nut
+    before its own, as in the preload."""
     import pytest
 
     import build_dist
@@ -2263,7 +2263,7 @@ def test_las_sumas_estaticas_de_legends_salen_en_castellano(tmp_path):
 
 
 # Minimal emulation of the runtime's rule index (_ruleKey, _iterKeys and
-# matchParts of !rosetta.nut) for the test below.
+# matchParts of rosetta/core.nut) for the test below.
 _PARADAS = set("a the of in at to as is be are do has have having not and or"
                " it it's its this that he she his her him ah eh , .".split())
 _ETIQUETAS_RE = re.compile(r"\[img[^\]]*\][^\[]+\[/img\w*\]|\[[^\]]+]|&\w+;|<[^>]+>")
@@ -3025,9 +3025,9 @@ def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
 
 
 def _packs_como_en_el_zip(tmp_path):
-    """The base game and Legends packs just as they go into the zip, in the order
-    of the preload, and next to them orden.nut and memo.nut, the rule order and
-    the translate() memo that the preload carries inside."""
+    """The packs of the base game and of all the mods just as they go into the
+    zip, in the order of the preload, and next to them orden.nut and memo.nut, the
+    rule order and the translate() memo that the preload carries inside."""
     from build_dist import (CORPUS, IDS, REPO, SRC, cabecera, corpus_del_pack, emit,
                             es_golosa, literalizar)
 
@@ -3058,7 +3058,7 @@ def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
     King's Bounty" came out as "Recompensa de El King"). It runs
     sq_probe_doble_pasada.nut with the real runtime, the packs as in the zip and
     the order and memo from the preload: no literal or id value of the base game
-    or of Legends changes, goes over the cap on calls or throws an error, except
+    or of the mods changes, goes over the cap on calls or throws an error, except
     for the exceptions written down in the probe. With no Squirrel interpreter or
     no stdlib, it is skipped."""
     import os
@@ -3094,7 +3094,7 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
     """Grim, Violent and Cord are character names in Legends and pieces of the
     weapon names. It runs sq_probe_nombres_de_pila.nut with the real runtime and
     the packs as in the zip: the standalone name stays and "Grim Sword" comes out
-    as "Espada recta de mal gesto". With no Squirrel interpreter or no stdlib, it
+    as "Espada Recta de Mal Gesto". With no Squirrel interpreter or no stdlib, it
     is skipped; that there is no standalone pair is always checked."""
     import os
     import subprocess

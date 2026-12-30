@@ -1,16 +1,16 @@
 // Checks whether the `id` pair mechanism solves homographs.
 //
 // A homograph is a single English literal that the game uses in two places that
-// need different translations. The real case in this pack: "Dagger" is the name
-// of the weapon type (scripts/items/weapons/dagger.nut) and also an entry in
-// the list of legendary names (Const.Strings.DaggerNames). With a single
+// need different translations. The case that brought it up: "Dagger" is the
+// name of the weapon type (scripts/items/weapons/dagger.nut) and also an entry
+// in the list of legendary names (Const.Strings.DaggerNames). With a single
 // literal pair per `en`, one of the two uses comes out wrong.
 //
 // Rosetta already has the piece that is needed: translate(_str, _id) looks
 // first in the id map, and rosetta/hooks.nut has makeGetter(_field), which
-// composes the id as "<script path>.<field>". What is missing is for item and
-// skill names to use it: today they go with simpleGetter, which does not pass
-// an id.
+// composes the id as "<script path>.<field>". Since 0.5.0 item and skill names
+// use it. The pack settled "Dagger" with a single pair, "Daga"; the pairs of
+// this probe are only an example.
 //
 // Usage (see es_pack/tools/sq_bootstrap.nut for the variables):
 //   STDLIB_DIR=... ROSETTA_DIR=... sq.exe es_pack/tools/sq_probe_ids.nut

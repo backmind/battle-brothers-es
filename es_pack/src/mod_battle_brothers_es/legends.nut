@@ -86,7 +86,8 @@ mod.hookTree("scripts/entity/tactical/actor", function (q) {
 // the main menu, perk_tooltips.nut passes each description again, which already
 // has its "From the X perk group" line. That line is set aside and returned as it
 // is, so that the wrapper does not see it: Legends looks for it in English to
-// rebuild it, and the corpus rule translates it when the tooltip is shown.
+// rebuild it, and ::BattleBrothersEs.grupos, below, translates it when the
+// tooltip is shown.
 local tooltip = ::Legends.tooltip, GRUPO = "[color=#0b0084]From the ";
 // The color of the perk names (%perk%, #008060) was hard to read on the parchment
 // of the tooltip (test of 25 Oct): a darker one is used, which is not confused
@@ -207,9 +208,9 @@ local terreno = @(_n) _n == "Desert" ? "Desierto" : ::Rosetta._(_n);
 // not work for the group. In the tooltip of the groups the character knows
 // (extendKnownPerksTooltip, which Legends adds to character_background), they are
 // given their group name here, before Rosetta sees them. In the group line of
-// each perk the corpus rules do it. Swordsman and Trained have no global pair
-// (Swordsman is also the name of a token). They go with the name that the rules
-// of the group line give them.
+// each perk, ::BattleBrothersEs.grupos does it with this same table. Swordsman
+// and Trained have no global pair (Swordsman is also the name of a token). Their
+// name is only here.
 local GRUPOS = {Sword = "Espada", Polearm = "Arma de asta", Sturdy = "Recio",
                 Swordsman = "Espadachín", Trained = "Entrenado"};
 // The last line of each perk: "From the Sparring, Trained, Fast, Juggler or Agile
@@ -895,7 +896,7 @@ mod.hook("scripts/encounters/encounter", function (q) {
 // (legend_armor.nut and legend_helmet.nut, makeName), and the pieces already
 // arrive in Spanish through the Rosetta getters. The corpus solved it with the
 // rule "<upgrade:str> on <armor:str>", which matched any English sentence with an
-// " on " inside. Here only the joint is changed.
+// " on " inside. Here only the joint is changed. The rule is still in the corpus.
 foreach (clase in ["scripts/items/legend_armor/legend_armor", "scripts/items/legend_helmets/legend_helmet"])
     mod.hookTree(clase, function (q) {
         q.makeName = @(__original) function () {

@@ -1,8 +1,8 @@
 // Minimal jQuery for the JS probes with node (js_probe_legends_ui.js,
-// js_probe_popups.js): elements with classes, html, children, data and events,
-// and just enough of the game's controls (text, tab and image buttons,
-// scrolling lists, dialogs). It is not a DOM: it is enough to call the real
-// methods of the mods and read what they leave painted.
+// js_probe_popups.js and others): elements with classes, html, children, data
+// and events, and just enough of the game's controls (text, tab and image
+// buttons, scrolling lists, dialogs). It is not a DOM: it is enough to call the
+// real methods of the mods and read what they leave painted.
 'use strict';
 
 function Nodo(_tag, _clases, _html)
