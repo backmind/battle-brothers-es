@@ -270,8 +270,10 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         return false;
     }
     local tieneRegla = function (_str) {
-        local reglas = ::Rosetta.maps.es.rules;
-        foreach (clave in ::Rosetta._iterKeys(_str)) {
+        local reglas = ::Rosetta.maps.es.rules, claves;
+        if ("_iterKeys" in ::Rosetta) claves = ::Rosetta._iterKeys(_str);
+        else { claves = ::Rosetta._words(_str); claves.push(""); }  // desde la 0.7.0
+        foreach (clave in claves) {
             if (!(clave in reglas)) continue;
             foreach (r in reglas[clave]) {
                 if (r == ::BattleBrothersEs.ReglaPropia) continue;
@@ -443,8 +445,18 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
         ::BattleBrothersEs.ReglaPropia <- {
             modId = "mod_battle_brothers_es", mode = "pattern", en = "<todo:bbes>",
             parts = [{name = "todo", sub = "bbes"}],
-            use = @(_str, _matches) ultimo
+            use = @(_str, _matches) ultimo,
+            // Lo que Rosetta 0.7.0 apunta en cada regla: su trozo literal más largo
+            // y cuánto texto propio tiene, que es el orden en que las prueba.
+            lit = null, own = 0x7FFFFFFF
         };
+        // Y antes de probar una captura mira su primer carácter.
+        if ("_mayStart" in ::Rosetta) {
+            local puede = ::Rosetta._mayStart;
+            ::Rosetta._mayStart = @(_sub, _char) _sub == "bbes"
+                || (_sub == "int_tag" || _sub == "val_tag") && (_char == '0' || _char == '1' || _char == '+')
+                || puede.call(this, _sub, _char);
+        }
     }
     // El nombre de una ventaja, con el par por id de su habilidad si lo tiene: en
     // el árbol «The Guardian» salía «la Guardiana», que es un título de personaje.

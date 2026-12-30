@@ -39,7 +39,7 @@ local getUIData = ::MSU.Class.SettingsPanel.getUIData;
 // frase, que inserta tal cual un hueco sin la bandera t. Si lo capturado no
 // tiene traducción, la regla falla igual que con <x:t>.
 local useRule = ::Rosetta.useRule;
-::Rosetta.useRule = function (_rule, _str, _matches) {
+::Rosetta.useRule = function (_rule, _str, _matches, ...) {
     if (!("minuscula" in _rule)) {
         _rule.minuscula <- [];
         foreach (v in _rule)
@@ -52,7 +52,9 @@ local useRule = ::Rosetta.useRule;
         if (tt == t && this._isInteresting(t)) return null;
         _matches[k] = tt.slice(0, 1).tolower() + tt.slice(1);
     }
-    return useRule.call(this, _rule, _str, _matches);
+    local args = [this, _rule, _str, _matches];
+    args.extend(vargv);  // desde Rosetta 0.7.0 llega un argumento más
+    return useRule.acall(args);
 }
 
 // La pantalla de la base manda al JS las definiciones del mod
