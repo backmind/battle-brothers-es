@@ -1,10 +1,11 @@
-// Pulsa todos los botones de la página de pruebas del zip de depuración con un
-// juego de mentira: que ninguno falle, que el dinero y el renombre no pasen por
-// las funciones que dan logros, que una pieza sin nombre o sin icono no llegue
-// al inventario (cerró el juego el 28/12) y que la batería escriba cada grupo.
+// Presses all the buttons on the test page of the debug zip with a fake game:
+// that none fails, that money and renown do not go through the functions that
+// grant achievements, that an item with no name or no icon does not reach the
+// inventory (it closed the game on 28 Dec) and that the battery writes each
+// group.
 //
-// Uso: ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage: ROSETTA_DIR=<repo root> STDLIB_DIR=<stdlib> sq.exe <this probe> At the
+// end it prints "FALLOS: <n>".
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 
 local fallos = 0, log = [], botones = {};
@@ -35,7 +36,8 @@ local ajuste = @(_id, _nombre) {getID = @() _id, getName = @() _nombre, getDescr
 ::Math <- {rand = @(_a, _b) _a};
 ::Stronghold <- {GeneralSettings = {PriceMult = 1000}, Misc = {RenownCost = 500}};
 
-// Como en el juego, las funciones son heredadas: «"getTooltip" in objeto» da falso.
+// As in the game, the functions are inherited: `"getTooltip" in objeto` gives
+// false.
 local cosa = null, historias = 0;
 cosa = @(_nombre) {
     m = {Screens = [{ID = "A", Title = "Known", Text = "Pending & <b>", Options = [{Text = "Known"}, {Text = "Option"}]}], Buildings = [], NameList = ["Hoja"], Name = "", Skills = []},
@@ -60,7 +62,7 @@ local bolsa = [], dadas = 0;
     return hereda(ret);
 };
 ::IO <- {enumerateFiles = function (_d) {
-    if (_d == "scripts/encounters/") return null;  // la carpeta es de Legends
+    if (_d == "scripts/encounters/") return null;  // the folder belongs to Legends
     local ret = [_d + "una", _d + "rota"];
     if (_d == "scripts/items/") {
         ret.extend([_d + "named_sin_icono", _d + "named_sin_id", _d + "named_rota", _d + "armor/named/coraza"]);
@@ -114,8 +116,8 @@ botones.Casas();
 comprueba("casas reconciliadas", casa.r > 25.0);
 botones.Stronghold();
 comprueba("Stronghold barato", ::Stronghold.GeneralSettings.PriceMult == 1 && ::Stronghold.Misc.RenownCost == 0);
-// Las capturas: con el inventario lleno no mete nada; con sitio, cada arma una
-// vez, y el evento espera a que no quede ningún menú abierto.
+// The screenshots button (Capturas): with a full inventory it adds nothing;
+// with room, each weapon once, and the event waits until no menu is left open.
 botones.Capturas();
 comprueba("capturas: no se pasa del inventario", bolsa.len() == 30);
 bolsa.clear();
@@ -154,7 +156,7 @@ comprueba("conceptos, propios y simples", dice("[es-bateria] concepto | mod_x.Co
     && dice("[es-bateria] concepto | mod_x.Suelta | Suelta") && !dice("[es-bateria] concepto | mod_x.Skill | no se pide"));
 comprueba("los ajustes, sin repetir el id de una raya", dice("[es-bateria] ajuste | Uno | Primero | para Uno") && dice("[es-bateria] ajuste | raya | para raya"));
 comprueba("las ventajas de Legends", dice("[es-bateria] ventaja | perk.x | Ventaja | texto"));
-// PerkDefObjects es de Legends: sin él, las ventajas están en LookupMap.
+// PerkDefObjects belongs to Legends: without it, the perks are in LookupMap.
 delete ::Const.Perks.PerkDefObjects;
 ::Const.Perks.LookupMap <- {["perk.y"] = {ID = "perk.y", Name = "Otra", Tooltip = "texto"}};
 log.clear();

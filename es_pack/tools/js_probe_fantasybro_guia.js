@@ -1,10 +1,11 @@
-// Comprueba con node y el guide.js real de la guía de habilidades de Fantasy
-// Brothers que fantasybro_guia_es.js deja los encabezados en castellano sin que
-// pierdan su formato de encabezado, y no toca nada más.
+// Checks with node and the real guide.js of the Fantasy Brothers skill guide
+// that fantasybro_guia_es.js leaves the headings in Spanish without them losing
+// their heading format, and touches nothing else.
 //
-// Uso (lo lanza test_build_dist.py):
-//   node js_probe_fantasybro_guia.js <guide.js del mod> <fantasybro_guia_es.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it):
+//   node js_probe_fantasybro_guia.js <the mod's guide.js> <fantasybro_guia_es.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const vm = require('vm');
@@ -13,7 +14,7 @@ const { $, J, comprobador } = require('./js_mini_jquery.js');
 const [guiaJs, guiaEs] = process.argv.slice(2);
 const { comprueba, fallos } = comprobador();
 
-// Lo que usa renderList y el jQuery mínimo no trae.
+// What renderList uses and the minimal jQuery does not have.
 J.prototype.val = function () { return ''; };
 J.prototype.scrollTop = function () { return 0; };
 J.prototype.toggleClass = function (_c, _si) { return _si ? this.addClass(_c) : this.removeClass(_c); };

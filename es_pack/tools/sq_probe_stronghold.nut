@@ -1,20 +1,21 @@
-// Comprueba contra el runtime real de Rosetta y los packs construidos que las
-// frases que Stronghold compone en ejecución salen en castellano: el texto del
-// evento de entrada (bienvenida, requisitos con coloredText(), puerto y cierre,
-// que llegan juntos en una sola cadena), el nombre de la base (compañía + "'s "
-// + nivel) y los patrones que reciben un nivel, una calidad o una dirección.
-// Cada frase se monta aquí como la monta la fuente del mod.
+// Checks against the real Rosetta runtime and the built packs that the
+// sentences Stronghold composes at run time come out in Spanish: the text of
+// the intro event (welcome, requirements with coloredText(), port and closing,
+// which arrive together in a single string), the name of the base (company +
+// "'s " + level) and the patterns that receive a level, a quality or a
+// direction. Each sentence is built here the way the mod's source builds it.
 //
-// Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
+// Usage (run by test_build_dist.py, which builds the packs in a temporary
+// folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;mod_stronghold_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload, en un .nut> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+//   SONDA_ORDEN=<ordenaReglas from the preload, in a .nut> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
-// Como el preload: las reglas golosas, al final de su clave.
+// Like the preload: the greedy rules, at the end of their key.
 ::BattleBrothersEs <- {};
 dofile(getenv("SONDA_ORDEN"), true);
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
@@ -40,11 +41,11 @@ local function iguales( _titulo, _obtenido, _esperado ) {
           + _obtenido + "\"\n           esperado: \"" + _esperado + "\"") + "\n");
 }
 
-// src/mod_battle_brothers_es/stronghold.nut, con lo poco de Modern Hooks, MSU
-// y Stronghold que toca. Cada enganche se guarda y se llama a mano con un
-// original falso, como en sq_probe_legends_textos.nut. Se carga antes de las
-// frases porque pone el envoltorio de Rosetta que pasa a minúscula los huecos
-// <x:m> (el nivel de la base dentro de una frase).
+// src/mod_battle_brothers_es/stronghold.nut, with the little of Modern Hooks,
+// MSU and Stronghold that it touches. Each hook is stored and called by hand
+// with a fake original, as in sq_probe_legends_textos.nut. It is loaded before
+// the sentences because it sets the Rosetta wrapper that turns the <x:m> slots
+// to lowercase (the base level inside a sentence).
 local enganches = {};
 if (!("Hooks" in getroottable())) ::Hooks <- {};
 ::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }};
@@ -58,8 +59,9 @@ class Panel {
     }
 }
 ::MSU <- {Class = {SettingsPanel = Panel}};
-// Las definiciones que la pantalla manda al JS, que stronghold.nut traduce en
-// su sitio al cargarse. animos hace de ::Const.MoodStateName.
+// The definitions that the screen sends to the JS, which stronghold.nut
+// translates in place when it loads. animos stands in for
+// ::Const.MoodStateName.
 local animos = ["Content", "Angry"];
 local validez = @(_town) true;
 ::Stronghold <- {ID = "mod_stronghold",
@@ -73,7 +75,7 @@ local validez = @(_town) true;
 };
 dofile(raiz + "/es_pack/src/mod_battle_brothers_es/stronghold.nut", true);
 
-// stronghold_intro_event.create, con los colores del juego.
+// stronghold_intro_event.create, with the game's colors.
 local verde = "#135213", rojo = "#8f1e1e";
 local function coloredText( _text, _condition = true ) {
     return "[color=" + (_condition ? verde : rojo) + "]" + _text + "[/color]";
@@ -116,7 +118,7 @@ comprueba("se puede construir, en la costa", intro(true, true), introEs(true, tr
 comprueba("no se puede construir, tierra adentro", intro(false, false), introEs(false, false));
 comprueba("botón", "Yes, build a Outpost here", "Sí, construir aquí un puesto avanzado");
 
-// stronghold_player_base.defineName: "' " si la compañía acaba en s.
+// stronghold_player_base.defineName: "' " if the company ends in s.
 print("=== nombre de la base ===\n");
 comprueba("'s + Fort", "Los Halcones Negros de Ivo's Fort", "Fuerte de Los Halcones Negros de Ivo");
 comprueba("' + Stronghold", "Battle Brothers' Stronghold", "Bastión de Battle Brothers");
@@ -140,7 +142,7 @@ comprueba("victoria", "[img]gfx/ui/events/event_24.png[/img]You have defeated al
 comprueba("dirección", "[img]gfx/ui/events/event_10.png[/img]Your scouts have informed you that the enemies are imminent, hailing from the north",
     "[img]gfx/ui/events/event_10.png[/img]Tus exploradores te informan de que los enemigos están a punto de llegar, procedentes del norte");
 
-// Los candidatos de patrón de measure_coverage.py: frases con valores reales.
+// The pattern candidates of measure_coverage.py: sentences with real values.
 print("=== candidatos de patrón ===\n");
 foreach (caso in [
     ["Maximum amount of buildings for this base level: 2 / 4", "Número máximo de edificios para este nivel de base: 2 / 4"],
@@ -159,7 +161,7 @@ foreach (en in [
     print((ok ? "  ok     " : "  FALLO  ") + en + " -> " + es + "\n");
 }
 
-// stronghold_free_trainer_contract.nut está en cp1252: su raya es el byte 0x97.
+// stronghold_free_trainer_contract.nut is in cp1252: its dash is byte 0x97.
 print("=== texto en cp1252 ===\n");
 local cp1252 = "[img]gfx/ui/events/event_135.png[/img]{Under thunderous cheers by the northmen, your champions are cut down by the Lord of War and his chosen. The old swordmaster sneers: he knew this would happen. You leave the Fields of War, having achieved nothing \x97 aside from losing some of your best men.}";
 local ok = cp1252 in ::Rosetta.maps.es.strs;
@@ -168,7 +170,7 @@ print((ok ? "  ok     " : "  FALLO  ") + "la clave lleva el byte 0x97\n");
 
 print("=== enganche (stronghold.nut) ===\n");
 iguales("pestaña de MSU del mod: Stronghold", Panel("mod_stronghold", "Stronghold").getUIData().name, "Stronghold");
-// Los dos literales que comparte con Legends, cuyo corpus se carga aquí también.
+// The two literals it shares with Legends, whose corpus is also loaded here.
 iguales("Legends: el rasgo Collector", ::Rosetta.translate("Collector"), "Coleccionista");
 iguales("Legends: la habilidad Incoming!", ::Rosetta.translate("Incoming!"), "¡A cubierto!");
 iguales("ajustes: el edificio", Panel("mod_stronghold", "Stronghold").getUIData().pages[0].settings[0].name, "Recolector");

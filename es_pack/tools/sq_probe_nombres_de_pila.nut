@@ -1,18 +1,19 @@
-// Sonda de los nombres de pila que coinciden con una pieza de arma con nombre.
+// Probe of the first names that coincide with a piece of a named weapon.
 //
-// Grim, Violent y Cord son nombres de personaje en Legends y también piezas de
-// item_names.nut («Grim Sword», «Violent Axe», «Sir Donatus's Cord»). Rosetta
-// traduce por literal global, así que un par suelto llamaba «de mal gesto» a
-// un hermano. Con el runtime real y los packs del zip, comprueba que el nombre
-// suelto se queda y que dentro del nombre del arma se traduce. De paso, los
-// nombres de pieza famosa que el juego monta en marcha (piezas.nut).
+// Grim, Violent and Cord are character names in Legends and also pieces of
+// item_names.nut ("Grim Sword", "Violent Axe", "Sir Donatus's Cord"). Rosetta
+// translates by global literal, so a standalone pair called a brother "de mal
+// gesto" ("grim-faced"). With the real runtime and the packs of the zip, it
+// checks that the standalone name stays and that inside the weapon name it is
+// translated. It also covers the famed item names that the game builds on the
+// fly (piezas.nut).
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload> SONDA_MEMO=<piezas.nut y translate()
-//   del preload> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+//   SONDA_ORDEN=<ordenaReglas from the preload> SONDA_MEMO=<piezas.nut and translate()
+//   from the preload> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 
@@ -25,13 +26,13 @@ dofile(getenv("SONDA_MEMO"), true);
 
 local fallos = 0;
 foreach (caso in [
-    // Sueltos: el nombre de pila.
+    // Standalone: the first name.
     ["Grim", "Grim"],
     ["Violent", "Violent"],
     ["Cord", "Cord"],
     ["Amira", "Amira"],
     ["Dahab", "Dahab"],
-    // Dentro del nombre del arma.
+    // Inside the weapon name.
     ["Grim Sword", "Espada Recta de Mal Gesto"],
     ["Grim Blade", "Hoja de Mal Gesto"],
     ["Grim Axe", "Hacha de Mal Gesto"],
@@ -42,17 +43,18 @@ foreach (caso in [
     ["Violent Hammer", "Martillo de Furia"],
     ["Violent Bulwark", "Reducto de Furia"],
     ["Sir Donatus's Cord", "Cuerda de Sir Donatus"],
-    // El dueño se llama como la pieza.
+    // The owner has the same name as the piece.
     ["Grim's Sword", "Espada recta de Grim"],
     ["Cord's Cord", "Cuerda de Cord"],
-    // Los demás prefijos siguen por su regla.
+    // The other prefixes still go by their rule.
     ["Famed Sword", "Espada Recta de Renombre"],
-    // Vistos en partida el 28/12, en inglés o a medias.
+    // Seen in play on 28 Dec, in English or half translated.
     ["Lethal Crescent", "Creciente Letal"],
     ["Well-crafted Beak", "Pico de Cuervo de Buena Hechura"],
     ["Bleak Wolf's Treefrog", "Rana Arborícola del Lobo Sombrío"],
     ["El Barón Ladrón's Rampart", "Parapeto del Barón Ladrón"],
-    // Artículo, plural, sufijo, y las reglas que se quedaban el nombre a medias.
+    // Article, plural, suffix, and the rules that took the name and left it
+    // half translated.
     ["The Crescent", "El Creciente"],
     ["The Skin", "La Piel"],
     ["The Axe", "El Hacha"],
@@ -65,21 +67,22 @@ foreach (caso in [
     ["Unbreakable Shield", "Escudo Inquebrantable"],
     ["The Robber Baron's Rampart", "Parapeto del Barón Ladrón"],
     ["Sir Roderick's Ochsenherde", "Ochsenherde de Sir Roderick"],
-    // Lo que no es una pieza sigue igual.
+    // What is not a piece stays the same.
     ["Hans the Quick", "Hans the Quick"],
     ["Old Annika", "Vieja Annika"],
     ["Hans's Bag", "Bolsa de Hans"]
 ]) {
-    // Los dos caminos: «_» es el de los nombres de objeto y no pasa por el preload.
+    // The two routes: "_" is the one for item names and does not go through the
+    // preload.
     foreach (via, r in {_ = ::Rosetta._(caso[0]), translate = ::Rosetta.translate(caso[0])}) {
         if (r == caso[1]) continue;
         fallos++;
         print("  FALLO por " + via + " \"" + caso[0] + "\": «" + r + "», y tenía que ser «" + caso[1] + "»\n");
     }
 }
-// Lo que ve el jugador, desde el getName de la pieza: nombre propio, y artículo
-// si es una palabra sola de su lista. Dos pasadas, porque el enganche corre en
-// cada clase de la herencia.
+// What the player sees, from the item's getName: a proper name, and with an
+// article if it is a single word from its list. Two passes, because the hook
+// runs in each class of the inheritance.
 local lista = ["Alms", "Scales", "Honor", "Faith", "Zweihander", "Triturus", "Steel Countenance", "Treefrog", "Rapture"];
 foreach (caso in [
     ["Alms", "La Limosna"], ["Scales", "Las Escamas"], ["Honor", "El Honor"], ["Faith", "La Fe"], ["Rapture", "El Éxtasis"],
@@ -93,8 +96,9 @@ foreach (caso in [
     fallos++;
     print("  FALLO en la pieza \"" + caso[0] + "\": «" + r + "» y «" + otra + "», y tenía que ser «" + caso[1] + "»\n");
 }
-// El texto de la ambición en la barra del mapa: con contador o estado, la regla
-// de los contratos («Destroy <x>») se lo quedaba a medias (batería del 28/12).
+// The text of the ambition in the map bar: with a counter or a status, the
+// contracts rule ("Destroy <x>") took it and left it half translated (battery
+// of 28 Dec).
 foreach (caso in [
     ["Destroy locations controlled by orcs (0/4)", "Destruir lugares controlados por orcos (0/4)"],
     ["End the war between noble houses (Almost Over)", "Terminar la guerra entre casas nobles (Casi terminada)"],

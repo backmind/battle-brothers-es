@@ -1,14 +1,14 @@
-// Comprueba con node que msu_es.js traduce las dos ventanas de avisos: la de
-// MSU (popup.js, con las actualizaciones que monta msu_connection.js) y la de
-// errores de Modern Hooks (fps_module.js), con sus JS reales.
+// Checks with node that msu_es.js translates the two notice windows: the MSU one (popup.js, with the
+// updates that msu_connection.js builds) and the Modern Hooks error one (fps_module.js), with their real
+// JS files.
 //
-// En el juego las dos ventanas pueden estar ya dibujadas cuando carga
-// msu_es.js (registerLateJS va después de que MSU y MH registren sus
-// pantallas), o dibujarse después: se prueban los dos órdenes.
+// In the game both windows may already be drawn when msu_es.js loads (registerLateJS comes after MSU and
+// MH register their screens), or be drawn later: both orders are tested.
 //
-// Uso (lo lanza test_build_dist.py):
-//   node js_probe_popups.js <popup.js de MSU> <msu_connection.js de MSU> <fps_module.js de MH> <msu_es.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it):
+//   node js_probe_popups.js <MSU popup.js> <MSU msu_connection.js> <MH fps_module.js> <msu_es.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const vm = require('vm');
@@ -17,7 +17,7 @@ const { $, J, comprobador } = require('./js_mini_jquery.js');
 const [popupJs, conexionJs, fpsJs, msuEs] = process.argv.slice(2);
 const { comprueba, fallos } = comprobador();
 
-// $(document).ready guarda la función: la pantalla de MH se crea a mano.
+// $(document).ready stores the function: the MH screen is created by hand.
 J.prototype.ready = function () { return this; };
 const creaContexto = () =>
 {
@@ -25,9 +25,9 @@ const creaContexto = () =>
 		$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
 		document: {}, engine: { call: () => {} }, setTimeout: () => {}, SQ: { call: () => {} },
 		openURL: () => {}, Screens: {},
-		// La base de MSUConnection (backend_connection.js): no hace falta nada suyo.
+		// The base of MSUConnection (backend_connection.js): nothing of it is needed.
 		MSUBackendConnection: function () {},
-		// La del main.html del juego, que fps_module.js guarda y sustituye.
+		// The one in the game's main.html, which fps_module.js stores and replaces.
 		registerScreens: function () {}
 	};
 	contexto.registerScreen = (_nombre, _pantalla) => { contexto.Screens[_nombre] = _pantalla; };
@@ -38,7 +38,7 @@ const creaContexto = () =>
 	contexto.carga(conexionJs);
 	contexto.carga(fpsJs);
 	contexto.MSU = { Popup: contexto.Screens.MSUPopup };
-	// setState anima con velocity: no hace falta para leer los textos.
+	// setState animates with velocity: it is not needed to read the texts.
 	contexto.Screens.MSUPopup.setState = () => {};
 	contexto.Screens.ModernHooksConnection = new contexto.ModernHooksConnection();
 	return contexto;
@@ -69,7 +69,7 @@ console.log('=== MSU: ventana dibujada antes de cargar msu_es.js ===');
 	p.setSmallContainerInfo('1 mod checked<br>2 updates');
 	comprueba('recuento en singular y plural', p.mSmallContainerInfo.html(), '1 mod comprobado<br>2 actualizaciones');
 
-	// Una actualización con notas, montada por el showModUpdates real.
+	// An update with notes, built by the real showModUpdates.
 	new c.MSUConnection().showModUpdates({
 		mod_es: { UpdateInfo: { name: 'Mod ES', currentVersion: '1.0.0', availableVersion: '1.1.0', updateType: 'MINOR', sources: [], changes: 'Arreglos', isNew: true } }
 	});

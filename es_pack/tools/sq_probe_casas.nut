@@ -1,16 +1,16 @@
-// Sonda de los nombres de casa noble, los del base y los de Legends.
+// Probe of the noble house names, those of the base game and those of Legends.
 //
-// Rosetta traduce por literal global, y hay casas que se llaman como un arma,
-// un pueblo o una región («Lance», «Schwarzburg», «Everwinter»). Con el runtime
-// real, los packs del zip y el fichero de hooks, comprueba en todas las formas
-// en que el juego compone el nombre de una casa que sale el castellano de
-// legends/casas_nobles.tsv, y no el de otro texto ni el inglés «House X».
+// Rosetta translates by global literal, and there are houses named like a weapon, a
+// town or a region ("Lance", "Schwarzburg", "Everwinter"). With the real runtime, the
+// packs of the zip and the hooks file, it checks, in every form in which the game
+// composes the name of a house, that the Spanish of legends/casas_nobles.tsv comes
+// out, and not that of another text nor the English "House X".
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload> SONDA_CASAS=<casas.nut> sq.exe <esta sonda>
-// Al final imprime "CASAS: <n>" y "FALLOS: <n>".
+//   SONDA_ORDEN=<ordenaReglas from the preload> SONDA_CASAS=<casas.nut> sq.exe <this probe>
+// At the end it prints "CASAS: <n>" and "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -19,7 +19,8 @@ dofile(getenv("SONDA_ORDEN"), true);
 ::BattleBrothersEs.ordenaReglas();
 ::Rosetta.activate("es");
 
-// Lo poco de Modern Hooks y del juego que toca el fichero de hooks al cargarse.
+// The little of Modern Hooks and of the game that the hooks file touches while
+// loading.
 local enganches = {};
 local modo = {
     require = function (...) {}
@@ -47,8 +48,8 @@ local function iguales(_en, _obtenido, _esperado) {
 }
 local _ = @(_s) ::Rosetta._(_s);
 local plantilla = @(_clave, _valor) ::buildTextFromTemplate("[%" + _clave + "%]", [[_clave, _valor]]);
-// El tooltip de un grupo del mapa y el de un asentamiento, con lo que Legends
-// pega al nombre de la casa, y después el conducto genérico de Rosetta.
+// The tooltip of a map party and that of a settlement, with what Legends appends to
+// the house name, and then Rosetta's generic text path.
 local function tooltip(_src, _texto) {
     local orig = @() [{id = 50, type = "hint", text = _texto}];
     foreach (f in enganches[_src]) {
@@ -71,16 +72,16 @@ foreach (r in ["Friendly", "Hostile"]) {
 }
 foreach (c in casas) {
     local en = c[0], es = c[1], casa = "House " + en, bien = "Casa " + es;
-    // noble_faction.getName y el título de sus nobles.
+    // noble_faction.getName and the title of its nobles.
     iguales(casa, _(casa), bien);
-    // Con nombre castellano, «de»; con el suyo de siempre, «von».
+    // With a Spanish name, "de"; with its usual one, "von".
     local von = (en == es ? "von " : "de ") + es;
     iguales("von " + en, _("von " + en), von);
     iguales("From " + casa, tooltip(PARTY, "From " + casa), "Desde " + bien);
     iguales("Hired by " + casa, tooltip(PARTY, "Hired by " + casa), "Contratados por " + bien);
     iguales("From + lema " + casa, tooltip(PARTY, "From " + casa + lema), "Desde " + bien + lemaEs);
-    // Lo que se compone con getName: ejércitos, relaciones y objetivos.
-    // El ejército va siempre numerado (faction.getUniqueName).
+    // What is composed with getName: armies, relations and objectives. The army is
+    // always numbered (faction.getUniqueName).
     foreach (o in [["1st", "Primer"], ["2nd", "Segundo"], ["3rd", "Tercer"], ["4th", "Cuarto"],
                    ["5th", "Quinto"], ["6th", "Sexto"]])
         iguales(o[0] + " " + casa + " Army", _(o[0] + " " + casa + " Army"), o[1] + " Ejército de " + bien);
@@ -89,7 +90,7 @@ foreach (c in casas) {
     iguales("return", _("Return to any town of " + casa), "Regresa a cualquier ciudad de " + bien);
     iguales("return paid", _("Return to any town of " + casa + " to get paid"),
             "Regresa a cualquier ciudad de " + bien + " para cobrar");
-    // Los valores de plantilla, con getNameOnly y con getName.
+    // The template values, with getNameOnly and with getName.
     foreach (k in ["noblehousename", "othernoblehouse", "randomnoblehouse", "noblehouse", "noblehouse1",
                    "noblehouse2", "enemynoblehouse"]) {
         iguales(k + " " + en, plantilla(k, en), "[" + es + "]");
@@ -98,7 +99,7 @@ foreach (c in casas) {
     iguales("rivalhouse " + casa, plantilla("rivalhouse", casa), "[" + bien + "]");
     iguales("noble " + en, plantilla("noble", "Ulrich von " + en), "[Ulrich " + von + "]");
 }
-// Una casa o un pueblo sin par siguen valiendo en las reglas que comparten.
+// A house or a town with no pair still works in the rules they share.
 iguales("sin par", _("House Xyzzyburg"), "Casa Xyzzyburg");
 iguales("sin par", _("Your relations to Xyzzyburg improve"), "Tus relaciones con Xyzzyburg han mejorado");
 iguales("sin par", _("Return to any town of Xyzzyburg"), "Regresa a cualquier ciudad de Xyzzyburg");

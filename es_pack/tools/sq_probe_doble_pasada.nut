@@ -1,37 +1,38 @@
-// Sonda de la doble pasada: un texto ya en castellano no cambia si vuelve a
-// pasar por el traductor.
+// Double pass probe: a text already in Spanish does not change if it goes
+// through the translator again.
 //
-// Le pasa a menudo. Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._
-// (hooks.nut), y en Legends 20 cada línea de tooltip, ya traducida, pasa por
-// patchTooltip -> ::Legends.tooltip -> ::buildTextFromTemplate. Si un «es»
-// casa con el «en» de otro par o con una regla, el jugador lee la segunda
-// traducción: «El King's Bounty» salía «Recompensa de El King», porque el «'s»
-// casaba con la regla del posesivo.
+// That happens to it often. Rosetta wraps ::buildTextFromTemplate with
+// ::Rosetta._ (hooks.nut), and in Legends 20 each tooltip line, already
+// translated, goes through patchTooltip -> ::Legends.tooltip ->
+// ::buildTextFromTemplate. If an "es" matches the "en" of another pair or a
+// rule, the player reads the second translation: "El King's Bounty" came out as
+// "Recompensa de El King" ("Bounty of El King"), because the "'s" matched the
+// possessive rule.
 //
-// Con el runtime real, los packs tal como van al zip y en el orden del
-// preload (base, ids, orden de reglas, activar, memoria de translate(),
-// claves, Legends, orden de reglas), pasa cada valor «es» literal y cada
-// valor por id otra vez por ::Rosetta._, que es el translate original de
-// Rosetta. Cuenta como fallo que el valor cambie, que pase de SONDA_TOPE
-// llamadas a translate() o que lance un error.
+// With the real runtime, the packs just as they go into the zip and in the
+// order of the preload (base, ids, rule order, activate, translate() memo,
+// keys, Legends, rule order), it passes each literal "es" value and each id
+// value again through ::Rosetta._, which is Rosetta's original translate. It
+// counts as a failure if the value changes, if it goes over SONDA_TOPE calls to
+// translate() or if it throws an error.
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
 //   SONDA_PACKS=<base_es.nut;ids_es.nut;claves.nut;mod_legends_es.nut>
-//   SONDA_ORDEN=<ordenaReglas del preload> SONDA_MEMO=<memoria del preload>
-//   SONDA_TOPE=<llamadas> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+//   SONDA_ORDEN=<ordenaReglas from the preload> SONDA_MEMO=<memo from the preload>
+//   SONDA_TOPE=<calls> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 
-// Excepciones: valores que cambian al volver a pasar y no estorban, cada uno
-// con su motivo.
+// Exceptions: values that change when passed again and do no harm, each one
+// with its reason.
 local EXCEPCIONES = {
-    // «no» es Const.Strings.AmountC[0] («No», el %numberC% del contrato de la
-    // arena) y como en es la clave de Amount[0] («no» -> «ningún», su
-    // %number%). Ninguna línea de tooltip ni de texto del juego o de Legends es
-    // exactamente «No», y dentro de una frase no casa: el literal pide el texto
-    // entero.
+    // "no" is Const.Strings.AmountC[0] ("No", the %numberC% of the arena
+    // contract) and as en it is the key of Amount[0] ("no" -> "ningún", its
+    // %number%). No tooltip line or text line of the game or of Legends is
+    // exactly "No", and inside a sentence it does not match: a literal only
+    // matches the whole text.
     ["no"] = "ningún"
 };
 

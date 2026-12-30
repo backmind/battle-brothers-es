@@ -1,8 +1,8 @@
-// jQuery mínimo para las sondas de JS con node (js_probe_legends_ui.js,
-// js_probe_popups.js): elementos con clases, html, hijos, data y eventos, y lo
-// justo de los controles del juego (botones de texto, de pestaña y de imagen,
-// listas con scroll, diálogos). No es un DOM: basta para llamar a los métodos
-// reales de los mods y leer lo que dejan pintado.
+// Minimal jQuery for the JS probes with node (js_probe_legends_ui.js,
+// js_probe_popups.js): elements with classes, html, children, data and events,
+// and just enough of the game's controls (text, tab and image buttons,
+// scrolling lists, dialogs). It is not a DOM: it is enough to call the real
+// methods of the mods and read what they leave painted.
 'use strict';
 
 function Nodo(_tag, _clases, _html)
@@ -50,7 +50,7 @@ const $ = function (_x)
 	if (_x instanceof Nodo) return new J([_x]);
 	if (typeof _x === 'string')
 	{
-		// <div/>, <div>...</div> y <div> sin cerrar, que jQuery también acepta.
+		// <div/>, <div>...</div> and unclosed <div>, which jQuery also accepts.
 		const m = /^\s*<(\w+)([^>]*?)(?:\/>|>([\s\S]*)<\/\1>|>)\s*$/.exec(_x);
 		if (m)
 		{
@@ -85,7 +85,7 @@ const adopta = (_padre, _nodos) => { _nodos.forEach((n) => { n.padre = _padre; }
 J.prototype.append = function (_x) { if (primero(this)) primero(this).hijos.push(...adopta(primero(this), $(_x).nodos)); return this; };
 J.prototype.prepend = function (_x) { if (primero(this)) primero(this).hijos.unshift(...adopta(primero(this), $(_x).nodos)); return this; };
 J.prototype.parent = function () { return new J(primero(this) && primero(this).padre ? [primero(this).padre] : []); };
-// closest solo con «.clase», que es lo que usan los .js del pack.
+// closest only with ".clase", which is what the pack's .js files use.
 J.prototype.closest = function (_s)
 {
 	let n = primero(this);
@@ -127,8 +127,8 @@ J.prototype.empty = function () { this.nodos.forEach((n) => { n.interior = ''; n
 J.prototype.bindTooltip = function () { return this; };
 J.prototype.unbindTooltip = function () { return this; };
 J.prototype.enableButton = function () { return this; };
-// Eventos: on, off y trigger como en jQuery; click(fn) y mousedown(fn) enlazan,
-// click() sin argumento dispara. Los manejadores reciben el nodo como this.
+// Events: on, off and trigger as in jQuery; click(fn) and mousedown(fn) bind,
+// click() with no argument fires. The handlers receive the node as this.
 J.prototype.on = function (_evento, _f)
 {
 	this.nodos.forEach((n) => { (n.eventos[_evento] = n.eventos[_evento] || []).push(_f); });
@@ -142,9 +142,9 @@ J.prototype.trigger = function (_evento)
 };
 J.prototype.click = function (_f) { return typeof _f === 'function' ? this.on('click', _f) : this.trigger('click'); };
 J.prototype.mousedown = function (_f) { return this.on('mousedown', _f); };
-// Controles del juego: un botón es un nodo con un .label dentro; el callback
-// recibe el botón, como en controls/button.js, y va enlazado como click (off
-// lo quita, como en el juego).
+// Game controls: a button is a node with a .label inside. The callback receives
+// the button, as in controls/button.js, and is bound as a click (off removes
+// it, as in the game).
 const creaBoton = function (_texto, _callback, _clases)
 {
 	const boton = $('<div class="ui-control button"/>');
@@ -187,8 +187,9 @@ const dialogo = () =>
 	return d;
 };
 
-// Recuento de comprobaciones: comprueba(título, obtenido, esperado) imprime
-// «ok» o «FALLO» con los dos valores, y fallos() da el total.
+// Count of checks: comprueba(título, obtenido, esperado) (title, obtained,
+// expected) prints "ok" or "FALLO" with the two values, and fallos() gives the
+// total.
 const comprobador = () =>
 {
 	let fallos = 0;

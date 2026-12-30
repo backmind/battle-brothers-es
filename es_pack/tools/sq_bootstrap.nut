@@ -1,19 +1,19 @@
-// Arranque minimo para ejecutar codigo de Rosetta fuera del juego.
+// Minimal startup to run Rosetta code outside the game.
 //
-// El test.nut del repo espera un load.nut que solo existe en el arbol de
-// desarrollo de stdlib; el zip que se instala en el juego no lo trae. Esto
-// hace su trabajo: monta los pocos globales del juego que stdlib y Rosetta
-// tocan al cargarse, define ::include con dos raices (la de stdlib y la del
-// repo) y carga ::std.
+// The repo's test.nut expects a load.nut that only exists in the stdlib
+// development tree; the zip installed in the game does not include it. This
+// file does its job: it sets up the few game globals that stdlib and Rosetta
+// touch while loading, defines ::include with two roots (the stdlib one and the
+// repo one) and loads ::std.
 //
-// Uso, con el interprete Squirrel del arbol de herramientas del juego:
+// Usage, with the Squirrel interpreter from the game's tools tree:
 //
-//   STDLIB_DIR=<raiz_stdlib_descomprimido> ROSETTA_DIR=<raiz_repo> \
+//   STDLIB_DIR=<unzipped stdlib> ROSETTA_DIR=<repo root> \
 //     sq.exe es_pack/tools/sq_probe.nut
 //
-// donde <raiz_stdlib_descomprimido> es donde se haya descomprimido
-// stdlib.zip (el que va en la carpeta data del juego) y contiene
-// scripts/config/!stdlib.nut y stdlib/*.nut.
+// where <unzipped stdlib> is the folder where stdlib.zip (the one in the game's
+// data folder) was unzipped, which contains scripts/config/!stdlib.nut and
+// stdlib/*.nut.
 
 ::SQ_STDLIB <- getenv("STDLIB_DIR");
 ::SQ_ROSETTA <- getenv("ROSETTA_DIR");
@@ -21,10 +21,11 @@ if (::SQ_STDLIB == null || ::SQ_STDLIB == "") throw "falta STDLIB_DIR";
 if (::SQ_ROSETTA == null || ::SQ_ROSETTA == "") throw "falta ROSETTA_DIR";
 if (::SQ_STDLIB.slice(::SQ_STDLIB.len() - 1) != "/") ::SQ_STDLIB += "/";
 if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
-// El framework vive vendorizado, con su estructura relativa (vendor/rosetta/ORIGEN.md).
+// The framework is vendored, with its relative structure
+// (vendor/rosetta/ORIGEN.md).
 ::SQ_VENDOR <- ::SQ_ROSETTA + "vendor/rosetta/";
 
-// Globales del juego que stdlib y Rosetta usan al cargarse.
+// Game globals that stdlib and Rosetta use while loading.
 ::Math <- {
     function max( _a, _b ) { return _a > _b ? _a : _b; }
     function min( _a, _b ) { return _a < _b ? _a : _b; }
@@ -34,11 +35,11 @@ if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
 ::logInfo <- function ( _s ) {};
 ::logWarning <- function ( _s ) {};
 ::logError <- function ( _s ) {};
-// matchParts() en !rosetta.nut llama assert() con mensaje (dos argumentos),
-// y el assert() nativo de este sq.exe (3.0.7) y del juego solo admite uno:
-// "wrong number of parameters" en cuanto una captura :str va seguida de otra.
-// No se sustituye: la sonda tiene que fallar donde falla el juego (build_dist
-// manda esas reglas a cuarentena).
+// matchParts() in !rosetta.nut calls assert() with a message (two arguments),
+// and the native assert() of this sq.exe (3.0.7) and of the game takes only
+// one: "wrong number of parameters" as soon as a :str capture is followed by
+// another one. It is not replaced: the probe has to fail where the game fails
+// (build_dist sends those rules to quarantine).
 ::Const <- {
     UI = {
         Color = {PositiveValue = "#00ff00", NegativeValue = "#ff0000", DamageValue = "#ff0000"}
@@ -46,8 +47,8 @@ if (::SQ_ROSETTA.slice(::SQ_ROSETTA.len() - 1) != "/") ::SQ_ROSETTA += "/";
     }
 };
 
-// El juego resuelve ::include contra su raiz de datos. Aqui hay dos raices. Y
-// como el juego, cada fichero se ejecuta una sola vez.
+// The game resolves ::include against its data root. Here there are two roots.
+// And as in the game, each file runs only once.
 local incluidos = {};
 ::include <- function ( _p ) {
     if (_p in incluidos) return;
@@ -60,12 +61,13 @@ dofile(::SQ_STDLIB + "scripts/config/!stdlib.nut", true);
 dofile(::SQ_VENDOR + "mocks.nut", true);
 dofile(::SQ_VENDOR + "scripts/!mods_preload/!rosetta.nut", true);
 
-// Desde la 0.6.0, Rosetta deja pendientes los pares de un mod que Modern Hooks
-// aún no ha registrado y los carga desde su cola (addPending), que los mocks no
-// ejecutan. Las sondas cargan los packs como si eso ya hubiera pasado: la cola
-// cerrada y todo mod cuyos pares llegan, registrado (con versión 0.0.0, para
-// que Rosetta no avise de que el instalado es más nuevo que los pares). Lo que
-// el juego hace de verdad en ese orden lo comprueba sq_probe_preload.nut.
+// Since 0.6.0, Rosetta leaves pending the pairs of a mod that Modern Hooks has
+// not registered yet and loads them from its queue (addPending), which the
+// mocks do not run. The probes load the packs as if that had already happened:
+// the queue closed and every mod whose pairs arrive, registered (with version
+// 0.0.0, so that Rosetta does not warn that the installed one is newer than the
+// pairs). What the game really does in that order is checked by
+// sq_probe_preload.nut.
 if ("pending" in ::Rosetta) {
     ::Rosetta.pending = null;
     ::Hooks.hasMod = function ( _id ) {

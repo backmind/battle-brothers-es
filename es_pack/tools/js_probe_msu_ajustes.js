@@ -1,16 +1,16 @@
-// Comprueba con node que la pantalla de ajustes de mods dice «Ajustes de mods»
-// y «Aceptar», y que la página de campaña nueva de Legends 20 dice «Nueva
-// campaña» y «Empezar campaña» y esconde la lista de mods, sea cual sea el
-// orden en que el juego cargue msu_es.js y el msu_new_campaign_dialog.js real
-// de Legends. El nombre de la página llega traducido («Campaña»), como lo
-// manda Rosetta desde getUIData; el id no.
+// Checks with node that the mod settings screen says "Ajustes de mods" ("Mod settings") and "Aceptar"
+// ("OK"), and that the new campaign page of Legends 20 says "Nueva campaña" ("New campaign") and "Empezar
+// campaña" ("Start campaign") and hides the list of mods, whatever the order in which the game loads
+// msu_es.js and the real msu_new_campaign_dialog.js of Legends. The page name arrives translated
+// ("Campaña"), as Rosetta sends it from getUIData; the id does not.
 //
-// La pantalla es un simulacro con el flujo de MSU: show() llama a
-// switchToPage(), que es lo que Legends envuelve. Los elementos son un
-// registro por selector, con lo justo de jQuery que usan los dos ficheros.
+// The screen is a mock with the MSU flow: show() calls switchToPage(), which is what Legends wraps. The
+// elements are a registry by selector, with just the bits of jQuery the two files use.
 //
-// Uso (lo lanza test_build_dist.py): node js_probe_msu_ajustes.js <msu_es.js> <msu_new_campaign_dialog.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it): node js_probe_msu_ajustes.js <msu_es.js>
+// <msu_new_campaign_dialog.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const vm = require('vm');
@@ -55,7 +55,7 @@ Registro.prototype.get = function (_sel)
 	return this.elementos[_sel];
 };
 
-// MSU: createDIV pinta los textos en inglés; show y switchToPage cambian de página.
+// MSU: createDIV paints the texts in English; show and switchToPage change the page.
 function ModSettingsScreen() { this.registro = new Registro(); }
 ModSettingsScreen.prototype.createDIV = function ()
 {
@@ -101,7 +101,7 @@ const escenario = (_titulo, _ficheros) =>
 	p.switchToPage(otroPanel, general);
 	comprueba('página de otro mod: título', titulo(), 'Ajustes de mods');
 	comprueba('página de otro mod: botón', boton(), 'Aceptar');
-	// Una segunda apertura no envuelve otra vez.
+	// A second opening does not wrap again.
 	const antes = contexto.ModSettingsScreen.prototype.switchToPage;
 	p.show(legendsPanel, campania);
 	comprueba('segunda apertura: título', titulo(), 'Nueva campaña');

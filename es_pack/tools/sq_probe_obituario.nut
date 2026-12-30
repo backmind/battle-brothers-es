@@ -1,18 +1,18 @@
-// Comprueba la columna «Causa» del obituario (caso 38 de
-// mod_battle_brothers_es_hooks.nut) con las dos formas en que llega guardada:
+// Checks the "Causa" ("Cause") column of the obituary (Case 38 of
+// mod_battle_brothers_es_hooks.nut) with the two forms in which it arrives saved:
 //
-// - Hasta Rosetta 0.5.x, verbo inglés + " by " + matador: "Assaulted by X".
-// - Desde Rosetta 0.6.0 (818eff5), que traduce getKilledString, el verbo ya en
-//   castellano: "Asaltado by X". El «by» del juego sigue en inglés.
+// - Up to Rosetta 0.5.x, English verb + " by " + killer: "Assaulted by X".
+// - Since Rosetta 0.6.0 (818eff5), which translates getKilledString, the verb already
+//   in Spanish: "Asaltado by X". The game's "by" stays in English.
 //
-// Las dos tienen que salir «Asaltado por X». Carga los pares del juego base y
-// el fichero de hooks con un ::Hooks que corre las colas al momento y guarda
-// los enganches, y llama al del obituario.
+// Both have to come out as "Asaltado por X". It loads the base game pairs and the hooks file
+// with a ::Hooks that runs the queues immediately and stores the hooks, and calls the obituary
+// one.
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
-//   SONDA_PACKS=<base_es.nut> SONDA_HOOKS=<mod_battle_brothers_es_hooks.nut> sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
+//   SONDA_PACKS=<base_es.nut> SONDA_HOOKS=<mod_battle_brothers_es_hooks.nut> sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);
@@ -26,7 +26,7 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
           + _obtenido + "\"\n           esperado: \"" + _esperado + "\"") + "\n");
 }
 
-// Los enganches del fichero de hooks, por script; las colas corren al momento.
+// The hooks of the hooks file, by script; the queues run immediately.
 local enganches = {};
 local registerBase = ::Hooks.register;
 ::Hooks.register = function ( _id, _version, _name ) {
@@ -42,17 +42,17 @@ local registerBase = ::Hooks.register;
         function rawHookTree( _src, _f ) {}
     };
 };
-// Lo poco del juego que el fichero de hooks toca fuera de sus enganches.
+// The little of the game that the hooks file touches outside its hooks.
 ::buildTextFromTemplate <- @(_text, _vars) _text;
 dofile(getenv("ROSETTA_DIR") + "/es_pack/src/mod_battle_brothers_es/piezas.nut", true);
 dofile(getenv("SONDA_HOOKS"), true);
 
-// El q de Modern Hooks admite «q.f = @(__original) ...» sobre una función que ya
-// existe; aquí basta con que la clave esté.
+// The q of Modern Hooks allows "q.f = @(__original) ..." on a function that already exists; here
+// it is enough for the key to be there.
 local q = {convertFallenToUIData = null};
 enganches["scripts/ui/screens/world/world_obituary_screen"](q);
-// Como el juego: cada llamada devuelve una tabla nueva que apunta al array de
-// caídos de las estadísticas de la partida.
+// Like the game: each call returns a new table that points to the array of the fallen in the
+// campaign statistics.
 local guardado = [
     {Name = "Hans", KilledBy = "Assaulted by un bandido"}
     {Name = "Otto", KilledBy = "Asaltado by un bandido"}
@@ -63,7 +63,7 @@ comprueba("verbo inglés (partidas de Rosetta 0.5.x)", ui.Fallen[0].KilledBy, "A
 comprueba("verbo ya traducido (Rosetta 0.6.0)", ui.Fallen[1].KilledBy, "Asaltado por un bandido");
 comprueba("causa entera sin matador", ui.Fallen[2].KilledBy, ::Rosetta.translate("Left to die"));
 comprueba("el guardado no se toca", guardado[1].KilledBy, "Asaltado by un bandido");
-// Las formas largas de antes de la 5.2.0, guardadas en las partidas.
+// The long forms from before 5.2.0, stored in the saved games.
 foreach (c in [
     ["Golpeado hasta la muerte by un thrall bárbaro", "Muerto a golpes por un thrall bárbaro"],
     ["Clubbed to death by un thrall bárbaro", "Muerto a golpes por un thrall bárbaro"],

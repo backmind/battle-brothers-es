@@ -1,9 +1,10 @@
-// Comprueba con node que la causa de muerte del obituario cabe en su columna:
-// anchos_es.js sobre el world_obituary_screen.js real, el del pack o el de
-// Legends (que tiene más columnas y deja menos sitio).
+// Checks with node that the cause of death in the obituary fits in its column: anchos_es.js on the real
+// world_obituary_screen.js, the pack's or the Legends one (which has more columns and leaves less room).
 //
-// Uso (lo lanza test_build_dist.py): node js_probe_obituario.js <world_obituary_screen.js> <anchos_es.js> <ancho en rem>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it): node js_probe_obituario.js <world_obituary_screen.js>
+// <anchos_es.js> <width in rem>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const vm = require('vm');

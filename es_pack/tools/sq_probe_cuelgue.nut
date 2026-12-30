@@ -1,24 +1,24 @@
-// Sonda del cuelgue de translate() (4.0.1): con el runtime real de Rosetta, el
-// pack y su memoria (el bloque final del preload mod_battle_brothers_es.nut,
-// que el test copia aparte), ninguna traducción
-// puede disparar la recursión exponencial de las reglas golosas con :t
-// ("<actor:str> has <name:str>" y compañía).
+// Probe of the translate() hang (4.0.1): with the real Rosetta runtime, the
+// pack and its memo (the final block of the preload
+// mod_battle_brothers_es.nut, which the test copies separately), no
+// translation may trigger the exponential recursion of the greedy rules with
+// :t ("<actor:str> has <name:str>" and the like).
 //
-// Cuenta las llamadas a translate() de cada texto, memoria incluida, y corta
-// en SONDA_TOPE: así la sonda falla en segundos en vez de colgarse si la
-// memoria falta o deja de funcionar. Mide dos cosas:
-//   - una frase inglesa sin par con "has" y "had" alternos (sin memoria, doce
-//     separadores ya eran 150 000 llamadas y 15 s);
-//   - cada texto ya traducido del pack pasado otra vez por translate(), como
-//     cuando el juego vuelve a pintar algo que ya salió en castellano (sin
-//     memoria, el tooltip de la moral eran 13 700 llamadas y 4 s).
+// It counts the calls to translate() for each text, memo included, and cuts
+// off at SONDA_TOPE: that way the probe fails in seconds instead of hanging if
+// the memo is missing or stops working. It measures two things:
+//   - an English sentence with no pair and alternating "has" and "had" (without
+//     the memo, twelve separators were already 150,000 calls and 15 s);
+//   - each already translated text of the pack passed again through translate(), as
+//     when the game repaints something that already came out in Spanish (without
+//     the memo, the morale tooltip was 13,700 calls and 4 s).
 //
-// Uso (lo lanza test_build_dist.py):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
-//   SONDA_PACKS=<base_es.nut;...> SONDA_MEMO=<ese bloque, en un .nut>
-//   SONDA_TOPE=<llamadas> sq.exe <esta sonda>
-// SONDA_MEMO vacío carga el pack sin memoria (para ver la sonda fallar).
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
+//   SONDA_PACKS=<base_es.nut;...> SONDA_MEMO=<that block, in a .nut>
+//   SONDA_TOPE=<calls> sq.exe <this probe>
+// An empty SONDA_MEMO loads the pack without the memo (to see the probe fail).
+// At the end it prints "FALLOS: <n>".
 
 dofile(getenv("ROSETTA_DIR") + "/es_pack/tools/sq_bootstrap.nut", true);
 foreach (p in split(getenv("SONDA_PACKS"), ";")) dofile(p, true);

@@ -1,17 +1,16 @@
-// Comprueba contra el runtime real de Rosetta y los packs construidos que los
-// textos que Sellswords Updated monta en ejecución salen en castellano: las
-// descripciones de ventajas que retoca (el enganche de ::Legends.tooltip en
-// src/mod_battle_brothers_es/sellswords.nut) y los patrones de los textos que
-// compone a trozos (arena, Muscularity, Sobrecarga).
+// Checks against the real Rosetta runtime and the built packs that the texts Sellswords
+// Updated builds at run time come out in Spanish: the perk descriptions it touches up (the
+// ::Legends.tooltip hook in src/mod_battle_brothers_es/sellswords.nut) and the patterns of
+// the texts it composes from fragments (arena, Muscularity, Encumbrance).
 //
-// Los casos los calcula test_build_dist.py a partir de los corpus: cada uno es
-// [título, texto inglés, castellano esperado, "ventaja" o "patron"].
+// The cases are computed by test_build_dist.py from the corpora: each one is [title,
+// English text, expected Spanish, "ventaja" or "patron"] ("perk" or "pattern").
 //
-// Uso (lo lanza test_build_dist.py, que construye los packs en un temporal):
-//   ROSETTA_DIR=<raiz_repo> STDLIB_DIR=<stdlib descomprimido>
-//   SONDA_PACKS=<packs separados por ;> SONDA_ORDEN=<ordenaReglas> SONDA_CASOS=<casos.nut>
-//   sq.exe <esta sonda>
-// Al final imprime "FALLOS: <n>".
+// Usage (run by test_build_dist.py, which builds the packs in a temporary folder):
+//   ROSETTA_DIR=<repo root> STDLIB_DIR=<unzipped stdlib>
+//   SONDA_PACKS=<packs separated by ;> SONDA_ORDEN=<ordenaReglas> SONDA_CASOS=<casos.nut>
+//   sq.exe <this probe>
+// At the end it prints "FALLOS: <n>".
 
 local raiz = getenv("ROSETTA_DIR");
 dofile(raiz + "/es_pack/tools/sq_bootstrap.nut", true);
@@ -34,11 +33,11 @@ local function comprueba( _titulo, _obtenido, _esperado ) {
           + esc("" + _obtenido) + "\"\n           esperado: \"" + esc("" + _esperado) + "\"") + "\n");
 }
 
-// ::Legends.tooltip falso: devuelve el texto que le llega, para ver qué le
-// pasa el enganche de Sellswords.
+// Fake ::Legends.tooltip: it returns the text it receives, to see what the Sellswords hook
+// passes to it.
 ::Legends <- {tooltip = function ( _text, ... ) { return _text; }};
 local original = ::Legends.tooltip;
-// ::SSU.text como en mod_sellswords/strings.nut de la 9.1.5.
+// ::SSU.text as in mod_sellswords/strings.nut of 9.1.5.
 dofile(getenv("SONDA_CASOS"), true);
 ::SSU <- {
     Strings = ::ssuStrings,
@@ -53,7 +52,7 @@ dofile(getenv("SONDA_CASOS"), true);
         return _text;
     }
 };
-// Modern Hooks falso: guarda cada enganche para aplicarlo a mano.
+// Fake Modern Hooks: it stores each hook to apply it by hand.
 local enganches = {};
 ::Hooks.getMod <- @(_id) {hook = function ( _src, _f ) { enganches[_src] <- _f; }};
 ::buildTextFromTemplate <- @(_text, _vars) _vars[0][1] + "/" + _vars[1][1];

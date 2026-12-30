@@ -1,15 +1,15 @@
-// Comprueba con node que legends_es.js traduce lo que los JS reales de Legends
-// escriben en inglés después de dibujar la pantalla (en cada actualización, con
-// .html() o con un texto que llega de Squirrel), y que no estropea lo que
-// Legends decide por un texto.
+// Checks with node that legends_es.js translates what the real Legends JS files write in English after
+// drawing the screen (on each update, with .html() or with a text that comes from Squirrel), and that it
+// does not spoil what Legends decides based on a text.
 //
-// Carga los ficheros de Legends del zip (como el juego, antes que el pack: el
-// pack registra su JS con registerLateJS) y después legends_es.js, en un
-// contexto con el jQuery mínimo de js_mini_jquery.js. Llama a los métodos
-// reales de Legends sobre un objeto con los miembros que usan.
+// It loads the Legends files from the zip (like the game, before the pack: the pack registers its JS
+// with registerLateJS) and then legends_es.js, in a context with the minimal jQuery of
+// js_mini_jquery.js. It calls the real Legends methods on an object with the members they use.
 //
-// Uso (lo lanza test_build_dist.py): node js_probe_legends_ui.js <carpeta ui de Legends> <legends_es.js>
-// Al final imprime "FALLOS: <n>".
+// Usage (test_build_dist.py launches it): node js_probe_legends_ui.js <Legends ui folder>
+// <legends_es.js>
+//
+// At the end it prints "FALLOS: <n>".
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -19,14 +19,14 @@ const { $, dialogo, comprobador } = require('./js_mini_jquery.js');
 const [dirUi, legendsEs] = process.argv.slice(2);
 const { comprueba, fallos } = comprobador();
 
-// --- Contexto con los JS de Legends y después legends_es.js ---------------
+// --- Context with the Legends JS files and then legends_es.js -------------
 const contexto = {
 	$: $, jQuery: $, console: console, Path: { GFX: 'coui://gfx/' },
 	WorldScreenTopbarIdentifier: { TimeInformation: { Day: 'day', Time: 'time', Degree: 'degree' } },
 	WorldScreenTopbarDatasourceIdentifier: { TimeInformation: { Updated: 'topbar.time-information.updated' } },
 	Asset: {},
 	CharacterScreenDatasourceIdentifier: { InventoryMode: { BattlePreparation: 0, Stash: 1, Ground: 2 } },
-	// La pantalla del menú, que Legends no trae en JS: setLMOTD guarda lo que recibe.
+	// The menu screen, which Legends does not have in JS: setLMOTD stores what it receives.
 	MainMenuScreen: function () {}
 };
 contexto.MainMenuScreen.prototype.setMOTD = function (_d) { this.motd = _d; };
@@ -49,9 +49,9 @@ const carga = (_f) => vm.runInContext(fs.readFileSync(_f, 'utf8'), contexto, { f
 ].forEach((f) => carga(path.join(dirUi, f)));
 const nuevo = (_clase, _miembros) => Object.assign(Object.create(contexto[_clase].prototype), _miembros);
 
-// Lo que en el juego ya existe cuando llega legends_es.js: screens.js construye
-// las pantallas (y sus módulos registran sus manejadores con jQuery.proxy en el
-// constructor) y el menú principal pinta los orígenes al conectarse.
+// What already exists in the game when legends_es.js arrives: screens.js builds the screens (and their
+// modules register their handlers with jQuery.proxy in the constructor) and the main menu paints the
+// origins when it connects.
 const alConstruir = {};
 const datosBarra = { addListener: (_canal, _f) => { alConstruir[_canal] = _f; } };
 const campaniaPintada = nuevo('NewCampaignMenuModule', {
@@ -72,16 +72,16 @@ contexto.Screens = {
 };
 carga(legendsEs);
 
-// --- Casos ------------------------------------------------------------------
+// --- Cases ------------------------------------------------------------------
 console.log('=== fabricación: los filtros salen con el título traducido ===');
 {
-	// Squirrel (legends.nut) manda el título traducido y el inglés en TitleEn.
+	// Squirrel (legends.nut) sends the translated title and the English one in TitleEn.
 	const filtros = { a: $('<div class="display-none"/>'), b: $('<div class="display-none"/>') };
 	const m = nuevo('CampScreenCraftingDialogModule', { mDialogContainer: dialogo(), mCraftingFilters: filtros });
 	m.loadFromData({ Title: 'Fabricación', TitleEn: 'Crafting', SubTitle: 'Fabricación' });
 	comprueba('filtros visibles', filtros.a.hasClass('display-block') && !filtros.a.hasClass('display-none'), true);
 	comprueba('título en castellano', m.mDialogContainer.findDialogTitle().html(), 'Fabricación');
-	// Otro título (la misma clase sirve a otras tiendas): sin filtros.
+	// Another title (the same class serves other camp tents): no filters.
 	m.loadFromData({ Title: 'Otra tienda', TitleEn: 'Other' });
 	comprueba('otra tienda: filtros ocultos', filtros.a.hasClass('display-none'), true);
 	comprueba('otra tienda: título', m.mDialogContainer.findDialogTitle().html(), 'Otra tienda');
@@ -89,8 +89,8 @@ console.log('=== fabricación: los filtros salen con el título traducido ===');
 
 console.log('=== barra del mapa: el día ===');
 {
-	// El módulo se construyó antes de cargar legends_es.js y se dibuja después, al
-	// entrar en el mapa. La hora llega por el manejador registrado al construirlo.
+	// The module was built before loading legends_es.js and is drawn later, on entering the map. The time
+	// arrives through the handler registered when it was built.
 	const m = contexto.Screens.WorldScreen.mTopbarDayTimeModule;
 	const registrados = Object.values(alConstruir);
 	comprueba('el constructor registra un manejador', registrados.length, 1);
@@ -177,14 +177,14 @@ console.log('=== campamento: configuración de la recolección ===');
 	comprueba('tras pulsar: minería activada', botones.eq(1).find('.label').text(), 'Minería: sí');
 	comprueba('tras pulsar: el ID sigue en inglés', botones.eq(1).data('ID'), 'Mining');
 	comprueba('a Squirrel le llega el modo en inglés', pulsados.join(), 'Mining toggleMode');
-	// Fuera de la ventana, createTextButton vuelve a ser el de siempre.
+	// Outside the window, createTextButton is the usual one again.
 	comprueba('createTextButton restaurado', $('<div/>').createTextButton('Mining: ON').find('.label').text(), 'Mining: ON');
 }
 
 console.log('=== anchos: lo que no cabe con la letra del original ===');
 {
-	// El botón de la tienda: 17.5rem con su marco. Los nombres largos bajan de
-	// letra y los cortos recuperan la suya.
+	// The tent button: 17.5rem with its frame. Long names go down in font size and short ones get theirs
+	// back.
 	const hueco = $('<div class="l-tent-button-175-43"/>');
 	const boton = hueco.createTextButton('Building');
 	const letra = (_b) => parseFloat(_b.find('.label').css('font-size') || '1.8');
@@ -207,8 +207,8 @@ console.log('=== anchos: lo que no cabe con la letra del original ===');
 
 console.log('=== desglose de costes: el rótulo de cada pantalla ===');
 {
-	// Al contratar hay además un pago diario; en el taxidermista, uno solo. El
-	// séquito de Legends no lleva rótulo. createDIV es el de Legends.
+	// When hiring there is also a daily payment; at the taxidermist, a single one. The Legends retinue has
+	// no label. createDIV is the Legends one.
 	$.fn.createDialog = function ()
 	{
 		const d = dialogo();
@@ -255,8 +255,8 @@ console.log('=== diálogo previo al combate (20.0.11) ===');
 
 console.log('=== menú: aviso de DLC que faltan ===');
 {
-	// El texto que monta mod_legends/hooks/ui/screens/menu/main_menu_screen.nut
-	// en la 20 (sin DLC) y en la 19.
+	// The text that mod_legends/hooks/ui/screens/menu/main_menu_screen.nut builds in version 20 (without
+	// DLC) and in 19.
 	const m = new contexto.MainMenuScreen();
 	m.setLMOTD("You are missing critical files!\nLegends extensively uses features and assets from all official DLCs. We would not be able to offer this mod's experience without all the awesome work from Overhype.\nMissing 'Beasts and Exploration' DLC\nMissing 'Warriors of the North' DLC\nMissing 'Blazing Deserts' DLC");
 	comprueba('Legends 20', m.lmotd, "¡Te faltan archivos esenciales!\nLegends usa extensamente funciones y recursos de todos los DLC oficiales. No podríamos ofrecer la experiencia de este mod sin todo el increíble trabajo de Overhype.\nFalta el DLC 'Beasts and Exploration'\nFalta el DLC 'Warriors of the North'\nFalta el DLC 'Blazing Deserts'");
