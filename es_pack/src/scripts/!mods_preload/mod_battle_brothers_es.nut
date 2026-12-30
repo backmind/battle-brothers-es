@@ -1,8 +1,9 @@
 // Translation of the base game Battle Brothers into Spanish, through Rosetta.
-// Requires: Modern Hooks, MSU >= 1.6.0, stdlib >= 2.5, Rosetta >= 0.5.0 (the
-// hooks pack removed its copies of the text paths that 0.5.0 already has, so
-// with an older runtime whole screens would go dark). Strings with no registered
-// pair are shown in English: this mod does not break with game updates.
+// Requires: Modern Hooks, MSU >= 1.6.0, stdlib >= 2.5, Rosetta >= 0.6.0 (the
+// version it is tested against; the hooks pack also removed its copies of the
+// text paths Rosetta already has, so with an old runtime whole screens would go
+// dark). Strings with no registered pair are shown in English: this mod does not
+// break with game updates.
 if (!("Rosetta" in getroottable())) return;
 
 local def = {
@@ -19,7 +20,7 @@ local def = {
     ReforgedVersion = "0.10.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("mod_rosetta >= 0.5.0");
+mod.require("mod_rosetta >= 0.6.0");
 
 // Styles for base game screens where the Spanish does not fit.
 ::Hooks.registerLateJS("ui/mods/mod_battle_brothers_es/anchos_es.js");
@@ -120,8 +121,7 @@ if (!("BattleBrothersEs" in getroottable())) ::BattleBrothersEs <- {};
 // ::Rosetta.maps.es does not exist yet. 5.1.0 called ordenaReglas() at this
 // point: the preload aborted and the whole game came out in English. This queue
 // goes in First, after the Rosetta one, and therefore before that of Legends and
-// any other in Normal. With Rosetta 0.5.x the pairs are already loaded and it
-// makes no difference.
+// any other in Normal.
 //
 // The installed game is in English, so the language autodetection of Rosetta
 // (which looks at strings already translated) does not apply: we activate es.

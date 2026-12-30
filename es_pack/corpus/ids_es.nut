@@ -19,7 +19,7 @@
 // contraparte, que el valor no pertenezca ya a otro uso.
 if (!("Rosetta" in getroottable())) return;
 if (::Hooks.SQClass.ModVersion(::Rosetta.Version)
-    < ::Hooks.SQClass.ModVersion("0.5.0")) return;
+    < ::Hooks.SQClass.ModVersion("0.6.0")) return;
 
 // El id es el del juego base registrado en Modern Hooks: desde Rosetta 0.6.0
 // (b281095) los pares de un mod.id no instalado no se cargan, y un id

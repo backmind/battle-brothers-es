@@ -96,9 +96,8 @@ change."""
 
 VERSION_ESPERADA = "0.6.0"
 """The adopted version: the vendored one, against which the pinned hashes have been
-read. The pack still requires 0.5.0 in its header and works with both (since 0.6.0
-the base_es pairs are loaded in Rosetta's queue, and the preload waits for it). A
-runtime newer than this calls for reviewing what it brings."""
+read. It is also the minimum the pack requires. A runtime newer than this calls for
+reviewing what it brings."""
 
 
 def lee_runtime(origen=None, ref=None):
@@ -209,7 +208,7 @@ def revisa(texto):
         avisos.append(("VERSION", "Version",
                        "el runtime declara %s y la versión adoptada es %s. "
                        "Si es mayor, toca revisar qué trae y adoptarla; si es "
-                       "menor que la 0.5.0 que exige la cabecera, el pack no "
+                       "menor que la 0.6.0 que exige la cabecera, el pack no "
                        "cargaría."
                        % (v, VERSION_ESPERADA)))
     return avisos

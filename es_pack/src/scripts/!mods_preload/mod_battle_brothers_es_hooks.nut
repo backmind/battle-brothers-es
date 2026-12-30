@@ -16,11 +16,11 @@
 // engine during world generation, that is, through the same wrapper) and the
 // template of the harbor ship. Keeping a copy next to the wrapper is not
 // harmless redundancy: the second pass retranslates text that is already in
-// Spanish and a greedy rule can corrupt it (the "goza de" failure mode). That is
-// why the removal is tied to the 0.5.0 require below: with an older runtime,
-// these screens would go dark. What is left of Batch 2 is in Suor's plan
-// (docs/more-hooks-plan.md) but not in a release: each piece will be removed
-// when a release has it.
+// Spanish and a greedy rule can corrupt it (the "goza de" failure mode). With a
+// runtime older than 0.5.0 these screens would go dark, and the require below,
+// which asks for the version the pack is tested against, rules that out. What is
+// left of Batch 2 is in Suor's plan (docs/more-hooks-plan.md) but not in a
+// release: each piece will be removed when a release has it.
 if (!("Rosetta" in getroottable())) return;
 
 // Probe for Case 3 (campaign and scenario titles in the main menu): the upstream
@@ -37,7 +37,7 @@ local def = {
     Version = "6.0.0"
 }
 local mod = ::Hooks.register(def.ID, def.Version, def.Name);
-mod.require("mod_rosetta >= 0.5.0");
+mod.require("mod_rosetta >= 0.6.0");
 
 // Modern Hooks applies the hooks of each class in registration order, and
 // Legends registers its own in its queue, which goes after this one. Where
