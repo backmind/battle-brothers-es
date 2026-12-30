@@ -339,7 +339,7 @@ comprueba("fila con otro tipo", t("<span style=\"color:#8f1e1e\">Guarnición des
 comprueba("botón de la vista: opción activa", t(verde("Overlay: Labels next to opponents.")), verde("Capa: etiquetas junto a los oponentes."));
 comprueba("botón de la vista: otra opción", t("Off: No hit chances are shown."), "Desactivada: no se muestra ninguna probabilidad de acertar.");
 comprueba("previstas en su casilla", t("Predicted chances for Ana de Berg at his current tile."), "Probabilidades previstas para Ana de Berg en su casilla actual.");
-comprueba("previstas con habilidad", t("Predicted chances for Ana de Berg at his current tile using Slash."), "Probabilidades previstas para Ana de Berg en su casilla actual al usar Slash.");
+comprueba("previstas con habilidad", t("Predicted chances for Ana de Berg at his current tile using Slash."), "Probabilidades previstas para Ana de Berg en su casilla actual al usar Corte.");
 comprueba("previstas al moverse", t("Predicted chances for Ana at the tile he is about to move to."), "Probabilidades previstas para Ana en la casilla a la que está a punto de moverse.");
 local tajo = "[$ $|Skill+slash,entityId:3]", lanza = "[$ $|Skill+thrust,entityId:9]";
 comprueba("movimiento: solo el propio", t(verde("65%") + " with " + tajo), verde("65%") + " con " + tajo);

@@ -1451,7 +1451,15 @@ local pairs = [
         // los otros dos valores de `where` (sin captura) van a mano.
         mode = "pattern"
         en = "Predicted chances for <name:str> at his current tile using <skill:str>."
-        es = "Probabilidades previstas para <name> en su casilla actual al usar <skill>."
+        es = "Probabilidades previstas para <name> en su casilla actual al usar <skill:t>."
+    }
+    // context: ::Reforged.HitchanceOverlay.getLabelTooltip.ret.text.format()
+    {
+        // La misma, para una habilidad sin par o que ya llega en castellano: con ella la de arriba no salta.
+        // @composicion
+        mode = "pattern"
+        en = "Predicted chances for <name:str> at his current tile using <igual:str>."
+        es = "Probabilidades previstas para <name> en su casilla actual al usar <igual>."
     }
     // context: ::Reforged.HitchanceOverlay.getLabelTooltip.skillLink
     {
