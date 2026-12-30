@@ -1,6 +1,6 @@
 # Hoja de ruta
 
-Hacia dónde va el pack. El detalle de cada tarea está en las [issues](https://github.com/backmind/battle-brothers-es/issues), agrupadas por [milestone](https://github.com/backmind/battle-brothers-es/milestones); este documento solo marca la dirección.
+Qué está hecho, quién lo mantiene y qué queda abierto. Los fallos y las erratas se siguen en las [incidencias](https://github.com/backmind/battle-brothers-es/issues).
 
 ## Hecho: el juego base y cinco mods
 
@@ -12,13 +12,13 @@ La 6.0.0 suma otros cuatro: [Reforged](https://www.nexusmods.com/battlebrothers/
 
 ## Ahora: mantenerlos
 
-Las versiones 6.x mantienen el base y los mods traducidos: erratas y textos que se cuelan en inglés o no caben en pantalla. Traducir lo que traiga cada parche del juego o cada versión de los mods queda en manos de la comunidad, como cuenta [la guía para colaborar](CONTRIBUTING.md#tomar-el-relevo). Lo pendiente está en las [issues](https://github.com/backmind/battle-brothers-es/issues).
+Las versiones 6.x mantienen el base y los mods traducidos: erratas y textos que se cuelan en inglés o no caben en pantalla. Traducir lo que traiga cada parche del juego o cada versión de los mods queda en manos de la comunidad, como cuenta [la guía para colaborar](CONTRIBUTING.md#tomar-el-relevo).
 
 Las versiones de prueba, cuando las haya, se publican como *pre-release* en la página de [releases](https://github.com/backmind/battle-brothers-es/releases), así que el aviso de actualizaciones de MSU no se las ofrece a quien tiene la versión estable; para probar una, hay que bajarla de esa página a mano.
 
 ## Rosetta
 
-El pack se apoya en [Rosetta](https://github.com/Suor/battle-brothers-rosetta), y algunas limitaciones del framework se resuelven hoy con arreglos propios del pack. Les hemos propuesto cambios a sus autores. Cuando una versión publicada de Rosetta incluya uno, el pack retira su arreglo y sube la versión mínima de Rosetta que exige. Nunca se retira contra la rama principal de Rosetta, solo contra una release.
+El pack se apoya en [Rosetta](https://github.com/Suor/battle-brothers-rosetta), y algunas limitaciones del framework se resuelven hoy con arreglos propios del pack. Les hemos propuesto cambios a sus autores. Cuando una versión publicada de Rosetta incluya uno, quien esté poniendo al día el pack puede retirar el arreglo y subir la versión mínima de Rosetta que se exige. Mientras el cambio esté solo en la rama principal de Rosetta, el arreglo se queda.
 
 | Propuesta en Rosetta | Qué cambiaría en el pack |
 |---|---|
@@ -32,6 +32,6 @@ El pack se apoya en [Rosetta](https://github.com/Suor/battle-brothers-rosetta), 
 | [#9](https://github.com/Suor/battle-brothers-rosetta/issues/9): contracciones del español («a el» → «al») | Algunas reglas podrían componer texto sin preocuparse de la contracción. |
 | [#17](https://github.com/Suor/battle-brothers-rosetta/issues/17), [#12](https://github.com/Suor/battle-brothers-rosetta/issues/12) y [#2](https://github.com/Suor/battle-brothers-rosetta/issues/2) | Otros fallos y límites del extractor y del runtime; cada uno resolvería textos que hoy se tratan a mano. |
 
-## Después: otros mods
+## Otros mods
 
-Cada mod se traduce en su propio corpus, junto al del juego base, y se carga solo si el mod está instalado. Para elegir el siguiente cuentan cuánta gente lo juega, cuánto texto tiene y que sus autores estén de acuerdo. Si quieres proponer uno, abre una issue.
+No hay más mods previstos, pero el pack está preparado para llevarlos: cada uno va en su propio corpus, junto al del juego base, y se carga solo si está instalado. Si quieres traducir uno, [la guía](CONTRIBUTING.md#traducir-un-mod) explica cómo. Lo primero es el permiso de sus autores.
