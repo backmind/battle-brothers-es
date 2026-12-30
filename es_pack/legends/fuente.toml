@@ -1,11 +1,11 @@
-# Se extrae del zip publicado, en DATA_DIR, y no del repositorio: al árbol de la
-# 20.0.10 le faltaban ficheros que sí van en el zip.
+# Extracted from the published zip, in DATA_DIR, and not from the repository:
+# the 20.0.10 tree was missing files that are in the zip.
 zip = "mod_legends-20.0.13.zip"
 sha256 = "e6251e87eecfe6062babe0b89fcfafaf89ab7da1d95c4f32eb092a199677a468"
 etiqueta = "20.0.13"
 rutas = ["scripts", "mod_legends"]
 mod_id = "mod_legends"
-# Su fila en la tabla del README (update_readme_metrics.py).
+# Its row in the README table (update_readme_metrics.py).
 nombre = "Legends"
 pagina = "https://github.com/Battle-Brothers-Legends/Legends-public"
 releases = "Battle-Brothers-Legends/Legends-public"

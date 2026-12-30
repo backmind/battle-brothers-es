@@ -1,17 +1,18 @@
-# Al empujar una etiqueta 1.2.3 (semver puro, sin v: lo exige el aviso de
-# actualizaciones de MSU): pasa las comprobaciones, construye el
-# zip y crea la release de GitHub con el apartado del CHANGELOG. Los builds
-# son deterministas: el zip lleva los mismos ficheros, con el mismo contenido,
-# que el que sale en local, aunque la compresión puede dejar bytes distintos.
-# Una versión previa (5.0.0-beta.1, también semver) sale como pre-release y sin
-# marca de última, porque el aviso de MSU consulta /releases/latest y no debe
-# ofrecer la beta a quien tiene la estable. El patrón de la etiqueta ya la admite.
+# When a 1.2.3 tag is pushed (pure semver, without the v: MSU's update notice
+# requires it), this runs the checks, builds the zip and creates the GitHub
+# release with the matching section of the CHANGELOG. The builds are
+# deterministic: the zip holds the same files, with the same content, as the one
+# built locally, although compression may leave different bytes. A preliminary
+# version (5.0.0-beta.1, also semver) comes out as a pre-release and is not marked
+# as latest, because MSU's notice queries /releases/latest and must not offer the
+# beta to people on the stable version. The tag pattern already accepts it.
 name: release
 on:
   push:
     tags: ["[0-9]*.[0-9]*.[0-9]*"]
 
-# Solo lectura por defecto; el trabajo que publica pide escritura él solo.
+# Read only by default. The job that publishes asks for write access just for
+# itself.
 permissions:
   contents: read
 

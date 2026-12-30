@@ -1,5 +1,5 @@
-# Todo el texto del repo va en LF, también en Windows. Sin esto, un colaborador
-# con autocrlf convierte el corpus entero y el diff se vuelve ilegible.
+# All the text in the repo uses LF, on Windows too. Without this, a contributor
+# with autocrlf converts the whole corpus and the diff becomes unreadable.
 * text=auto eol=lf
 
 *.png binary

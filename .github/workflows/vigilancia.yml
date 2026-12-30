@@ -1,7 +1,7 @@
-# Cada lunes mira si el juego, MSU o Rosetta han publicado algo que toque lo que el pack
-# usa de ellos, y pasa los tests con la Rosetta que aún no ha salido. No construye ni
-# publica nada: si encuentra algo, abre una issue (o comenta en la que ya esté abierta)
-# con el informe.
+# Every Monday it looks at whether the game, MSU or Rosetta have published anything that
+# touches what the pack uses from them, and runs the tests against the Rosetta that is
+# not out yet. It builds and publishes nothing: if it finds something, it opens an issue
+# (or comments on the one already open) with the report.
 name: vigilancia
 on:
   schedule:
@@ -19,8 +19,8 @@ jobs:
       issues: write
     env:
       PYTHONUTF8: "1"
-    # El token puede escribir issues y «Rosetta sin publicar» ejecuta código ajeno:
-    # solo lo reciben los pasos que llaman a gh.
+    # The token can write issues and "Rosetta sin publicar" (unreleased Rosetta) runs
+    # third-party code: only the steps that call gh receive it.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      # La última release de MSU, que es lo que instalan los jugadores.
+      # The latest MSU release, which is what players install.
       - name: MSU
         env:
           GH_TOKEN: ${{ github.token }}
@@ -44,8 +44,8 @@ jobs:
             echo '```'
           } >> informe.md || true
 
-      # La etiqueta semver más alta de Rosetta es la versión que instalan los
-      # jugadores. Se clona entera: desde la 0.6.0 el runtime son varios ficheros.
+      # Rosetta's highest semver tag is the version players install. It is cloned in
+      # full: since 0.6.0 the runtime is several files.
       - name: Rosetta
         run: |
           git clone --quiet https://github.com/Suor/battle-brothers-rosetta .rosetta
@@ -58,7 +58,7 @@ jobs:
             echo '```'
           } >> informe.md || true
 
-      # El mismo Squirrel, y la misma clave de caché, que ci.yml.
+      # The same Squirrel, and the same cache key, as ci.yml.
       - name: Squirrel en caché
         id: cache-sq
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -73,10 +73,10 @@ jobs:
           cmake -S .squirrel -B .squirrel/b > /dev/null
           cmake --build .squirrel/b -j4 --target sq_static > /dev/null
 
-      # La próxima Rosetta: los tests del pack con el master de Suor en el sitio
-      # de la copia de vendor/. Avisa de lo que se rompería antes de que lo
-      # publique; la 0.6.0 dejó el juego en inglés y lo supimos por un jugador.
-      # Solo el runtime: rosetta.py es herramienta nuestra y cambia al adoptarla.
+      # The next Rosetta: the pack's tests with Suor's master in place of the copy in
+      # vendor/. It warns of what would break before he publishes it. 0.6.0 left the
+      # game in English and we found out from a player. Only the runtime: rosetta.py is
+      # a tool of ours and changes when we adopt the new version.
       - name: Rosetta sin publicar
         env:
           SQ_BIN: ${{ github.workspace }}/.squirrel/b/bin/sq_static
@@ -95,9 +95,9 @@ jobs:
           } >> informe.md || true
           git checkout --quiet -- vendor
 
-      # Steam solo publica un número de build; GOG publica la versión tal cual
-      # la muestra el juego. Se toma la última build pública (sin rama beta)
-      # y se compara con GAME_VERSION, la build contra la que se verificó.
+      # Steam only publishes a build number, while GOG publishes the version exactly as
+      # the game shows it. The latest public build (with no beta branch) is taken and
+      # compared with GAME_VERSION, the build the pack was verified against.
       - name: Juego
         run: |
           ultima=$(curl -sf "https://content-system.gog.com/products/1590012242/os/windows/builds?generation=2" \

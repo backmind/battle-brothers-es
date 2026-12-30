@@ -1,7 +1,7 @@
-// Los rótulos de la interfaz que tienen ficha al pasar el ratón: los «case» de
-// onQueryUIElementTooltipData en el juego y en los mods que lleva el pack, sacados
-// de sus tooltip_events.nut el 29/12/2026. Los de un mod que no está puesto no
-// devuelven nada y la batería se los salta.
+// The interface labels that have a tooltip on mouse over: the "case" entries of
+// onQueryUIElementTooltipData in the game and in the mods the pack covers, taken
+// from their tooltip_events.nut on 29 Dec 2026. Those of a mod that is not
+// installed return nothing and the battery skips them.
 ::BattleBrothersEsInterfaz <- [
     "Concept.Reach",
     "Name",

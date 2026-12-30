@@ -1,10 +1,10 @@
-// La página «Pruebas» de los ajustes de mods: botones para llegar pronto a lo
-// que hay que ver. Hacen falta una campaña abierta y una partida de pruebas,
-// porque lo que cambian se queda en ella.
+// The "Pruebas" (tests) page of the mod settings: buttons to get quickly to what
+// has to be looked at. They need an open campaign, and one kept for testing,
+// because what they change stays in it.
 //
-// Nada de esto desbloquea logros: el dinero y el renombre se escriben directos,
-// sin addMoney ni addBusinessReputation, y con este zip puesto la función que
-// los concede queda anulada, porque los concedería el siguiente contrato.
+// None of this unlocks achievements: money and renown are written directly, without
+// addMoney or addBusinessReputation, and while this zip is installed the function
+// that grants them is disabled, because the next contract would grant them.
 if ("updateAchievement" in getroottable()) ::updateAchievement = function (...) {};
 
 local ID = "mod_battle_brothers_es_depuracion";
@@ -20,12 +20,13 @@ local boton = function (_id, _nombre, _texto, _hace) {
     });
 };
 
-// ---- Preparar la partida -------------------------------------------------
+// ---- Setting up the campaign ---------------------------------------------
 
-// Veinte piezas al azar entre todas las del juego y los mods. Se entregan solo
-// las acabadas: las plantillas de las que heredan no tienen nombre, icono o id, y
-// una (legend_named_glove) cerró el juego el 28/12 al arrastrarla. Con Legends
-// se saltan las armaduras y yelmos de una pieza, que allí van por capas.
+// Twenty random items out of all those in the game and the mods. Only finished ones
+// are given: the templates they inherit from have no name, icon or id, and one of
+// them (legend_named_glove) crashed the game on 28 Dec when it was dragged. With
+// Legends, one-piece armors and helmets are skipped, because there they go in
+// layers.
 local daPiezas = function () {
     local bolsa = ::World.Assets.getStash(), rutas = [], dadas = 0;
     foreach (f in ::IO.enumerateFiles("scripts/items/"))
@@ -38,7 +39,7 @@ local daPiezas = function () {
         try {
             local pieza = ::new(f);
             if (!pieza.isItemType(::Const.Items.ItemType.Named)) continue;
-            pieza.onAddedToStash("");  // aquí se le pone el nombre
+            pieza.onAddedToStash("");  // the name is set here
             if (pieza.getName() == "" || pieza.getIcon() == "" || pieza.getID() == "") continue;
             bolsa.add(pieza);
             avisa("pieza: " + f + " | " + pieza.getName());
@@ -67,13 +68,14 @@ if (::Hooks.hasMod("mod_stronghold"))
         ::Stronghold.Misc.RenownCost = 0;
     });
 
-// Lo de Sellswords que se enseña en las capturas: unas armas, la ventaja Apuntar
-// en el árbol y la presentación de La Hoja, que vale para cualquier compañía. Un
-// evento no se abre con un menú delante: se espera a que se vuelva al mapa.
+// The Sellswords content shown in the screenshots: some weapons, the perk Apuntar
+// (Take Aim) in the tree and the introduction of La Hoja (the Blade), which works
+// for any company. An event does not open with a menu in front: it waits until the
+// player is back on the map.
 if (::Hooks.hasMod("mod_sellswords")) {
     local vez = 0, presenta = null;
     presenta = function (_vez) {
-        // Se ha vuelto a pulsar el botón, o ya no hay campaña.
+        // The button has been pressed again, or there is no campaign any more.
         if (_vez != vez || !("State" in ::World) || ::World.State == null || ::World.State.isNull()) return;
         local pantalla = ::World.State.getEventScreen();
         if (::World.State.getMenuStack().hasBacksteps() || pantalla.isVisible() || pantalla.isAnimating())
@@ -94,17 +96,18 @@ if (::Hooks.hasMod("mod_sellswords")) {
     });
 }
 
-// ---- Batería de textos ---------------------------------------------------
-// Pide al juego el nombre y la ficha de todo lo que encuentra, por las mismas
-// funciones que la interfaz, y escribe el resultado en el log, una línea por
-// cosa: «[es-bateria] grupo | id | texto | texto...». De lo que solo se lee en
-// crudo (eventos, contratos, tablas de cadenas) anota lo que no tiene traducción.
-// No cambia la partida: nada de lo que crea se mete en el inventario, en un
-// personaje ni en el mundo. El log se lee con es_pack/tools/lee_bateria.py.
+// ---- Text battery --------------------------------------------------------
+// Asks the game for the name and the tooltip of everything it finds, through the
+// same functions as the interface, and writes the result to the log, one line per
+// thing: "[es-bateria] grupo | id | texto | texto...". For what can only be read
+// raw (events, contracts, string tables) it writes down what has no translation. It
+// does not change the campaign: nothing it creates is put in the stash, on a
+// character or in the world. The log is read with es_pack/tools/lee_bateria.py.
 //
-// Nada de «"getTooltip" in objeto»: con los objetos del juego da falso si la
-// función es heredada, y las 1.547 habilidades salieron vacías el 28/12 sin que
-// nada avisara. Se llama y punto; por eso cada grupo cuenta también los vacíos.
+// No `"getTooltip" in objeto` here: with the game's objects it gives false if the
+// function is inherited, and the 1,547 skills came out empty on 28 Dec with no
+// warning at all. The function is just called. That is why each group also counts
+// the empty ones.
 
 local cambia = @(_t, _de, _a) ::std.Str.replace(_t, _de, _a);
 local plano = @(_t) cambia(cambia(cambia(cambia("" + _t, "\r", "(CR)"), "\n", "\\n"), "&", "&amp;"), "<", "&lt;");
@@ -125,9 +128,9 @@ textosDe = function (_ficha) {
     }
     return ret;
 };
-// La ficha como la ve el jugador: Legends pasa cada línea por ::Legends.tooltip
-// (patchTooltip, en su tooltip_events) y después la recoge Rosetta. Los edificios
-// tienen por ficha una cadena, y algunos ninguna.
+// The tooltip as the player sees it: Legends passes each line through
+// ::Legends.tooltip (patchTooltip, in its tooltip_events) and then Rosetta picks it
+// up. Buildings have a string as their tooltip, and some have none.
 local _ = ::Rosetta._;
 local compuesto = @(_t, _con = []) "Legends" in getroottable() && "tooltip" in ::Legends ? ::Legends.tooltip(_t, _con) : _t;
 local ficha = function (_que, _conNombre = false, _filas = null) {
@@ -140,7 +143,7 @@ local ficha = function (_que, _conNombre = false, _filas = null) {
     return ret;
 };
 local eventos = @() ::TooltipScreen.m.TooltipEvents;
-// Las cadenas de una tabla, por dentro, que se quedan como estaban al traducirlas.
+// The strings inside a table, at any depth, that stay as they were when translated.
 local sinTraducir = null;
 sinTraducir = function (_x, _ret, _fondo = 0) {
     if (typeof _x == "string") { if (_x != "" && _(_x) == _x) _ret.push(_x); }
@@ -148,8 +151,8 @@ sinTraducir = function (_x, _ret, _fondo = 0) {
         foreach (y in _x) sinTraducir(y, _ret, _fondo + 1);
     return _ret;
 };
-// Las pantallas de un evento, un contrato o un encuentro, en crudo: la plantilla
-// se traduce antes de rellenarla. Lo que suma su start() no está aquí.
+// The screens of an event, a contract or an encounter, raw: the template is
+// translated before it is filled in. What its start() adds is not here.
 local pantallas = function (_x) {
     local ret = [];
     foreach (s in _x.m.Screens) {
@@ -163,12 +166,12 @@ local porFichero = @(_carpeta, _hace) function (_prueba) {
     if (rutas != null) foreach (ruta in rutas) { local f = ruta; _prueba(f, @() _hace(::new(f))); }
 };
 
-// Lo que más código del juego toca (habilidades, contratos) va al final: si algo
-// lo cerrase, lo anterior ya estaría en el log.
+// What touches the most game code (skills, contracts) goes at the end: if something
+// crashed the game, everything before it would already be in the log.
 local GRUPOS = [
     ["objeto", porFichero("scripts/items/", function (_it) {
         local nombres = [];
-        // Las piezas famosas sortean el nombre: cuatro sorteos.
+        // Famed items draw their name at random: four draws.
         if (_it.isItemType(::Const.Items.ItemType.Named))
             for (local i = 0; i < 4; i++) {
                 _it.m.Name = "";
@@ -179,8 +182,9 @@ local GRUPOS = [
         return nombres;
     })],
     ["ventaja", function (_prueba) {
-        // Sin preguntar a la interfaz, que solo sabe de las que tiene el personaje.
-        // PerkDefObjects es de Legends; en los demás casos están en LookupMap.
+        // Without asking the interface, which only knows about the ones the
+        // character has. PerkDefObjects belongs to Legends. In all other cases they
+        // are in LookupMap.
         foreach (p in "PerkDefObjects" in ::Const.Perks ? ::Const.Perks.PerkDefObjects : ::Const.Perks.LookupMap) if (p != null) {
             local v = p;
             _prueba(v.ID, function () {
@@ -210,7 +214,7 @@ local GRUPOS = [
             foreach (x in a.getAttachedLocations()) { local y = x; _prueba(a.getName() + "/ubicación", @() ficha(y)); }
         }
     }],
-    // Todas las que existen, no solo las que haya hoy en el mapa.
+    // All the ones that exist, not only those on the map today.
     ["situación", porFichero("scripts/entity/world/settlements/situations/", @(_s) ficha(_s, true))],
     ["lugar", function (_prueba) {
         foreach (l in ::World.EntityManager.getLocations()) { local x = l; _prueba("" + x.getTypeID(), @() ficha(x)); }
@@ -245,8 +249,8 @@ local GRUPOS = [
     ["origen", function (_prueba) {
         foreach (o in ::Const.ScenarioManager.getScenariosForUI()) { local x = o; _prueba(x.ID, @() [_(x.Name), _(x.Description)]); }
     }],
-    // Las descripciones emergentes que los mods registran en MSU: los conceptos de
-    // Reforged y las simples. Las demás piden un personaje o un objeto concreto.
+    // The tooltips that mods register in MSU: the Reforged concepts and the simple
+    // ones. The rest ask for a specific character or item.
     ["concepto", function (_prueba) {
         local recorre = null;
         recorre = function (_tabla, _ruta) {
@@ -272,11 +276,12 @@ local GRUPOS = [
         foreach (e in ::World.Events.m.Events) { local x = e; _prueba(x.getID(), @() pantallas(x)); }
     }, true],
     ["habilidad", function (_prueba) {
-        // Se le presta el personaje para que calcule sus cifras, sin dársela.
+        // The character is lent to the skill so that it can work out its figures,
+        // without giving the skill to the character.
         local de = ::World.getPlayerRoster().getAll()[0].getSkills();
         porFichero("scripts/skills/", function (_h) {
             _h.setContainer(de);
-            // Un trasfondo escribe su historia al estrenarlo.
+            // A background writes its story the first time it is used.
             if (_h.isType(::Const.SkillType.Background)) _h.buildDescription();
             local ret = [_(_h.getName()), _(_h.getDescription())];
             try { ret.extend(ficha(_h)); } catch (e) { ret.push("(sin ficha: " + e + ")"); }
@@ -292,8 +297,9 @@ if (::Hooks.hasMod("mod_dynamic_perks"))
         foreach (g in ::DynamicPerks.PerkGroups.getAll()) { local x = g; _prueba(x.getID(), @() ficha(x)); }
     }]);
 
-// Un grupo con el tercer valor puesto escribe solo lo que falla: que salga vacío
-// es lo bueno. En los demás, un grupo todo vacío es que no se ha mirado nada.
+// A group with the third value set writes only what fails: coming out empty is the
+// good result. In the others, a group that is all empty means that nothing was
+// looked at.
 boton("Bateria", "Batería de textos", "Recorre objetos, ventajas, habilidades, interfaz, mapa, eventos, contratos y demás, y lo deja en el log. El juego se queda parado mientras dura.", function () {
     foreach (g in GRUPOS) {
         local grupo = g[0], bien = 0, vacios = 0, mal = 0;

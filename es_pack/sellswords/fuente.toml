@@ -1,12 +1,13 @@
-# Sellswords Updated (SSU), continuación de EmoUsedHM01 y colaboradores del
-# Sellswords de Chiru (Nexus mods/606). Submod de Legends: exige Legends 20.0.9,
-# MSU 1.9.0 y Modern Hooks 0.5.4. Etiqueta = la última release publicada (30/12/2026).
+# Sellswords Updated (SSU), the continuation by EmoUsedHM01 and contributors of
+# Chiru's Sellswords (Nexus mods/606). A submod of Legends: it requires Legends
+# 20.0.9, MSU 1.9.0 and Modern Hooks 0.5.4. Tag = the latest published release (30 Dec
+# 2026).
 repo = "https://github.com/EmoUsedHM01/Sellswords-Updated"
 etiqueta = "9.1.7"
 commit = "d326e4e5d6cebc9108b11c0bab985cc4f95214e6"
 rutas = ["scripts", "mod_sellswords", "ui"]
 mod_id = "mod_sellswords"
-# Su fila en la tabla del README (update_readme_metrics.py).
+# Its row in the README table (update_readme_metrics.py).
 nombre = "Sellswords"
 pagina = "https://github.com/EmoUsedHM01/Sellswords-Updated"
 releases = "EmoUsedHM01/Sellswords-Updated"

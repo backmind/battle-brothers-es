@@ -1,9 +1,9 @@
-# Stronghold de TaroEld, tal como lo baja Nexus (mods/324); el zip se busca en DATA_DIR.
+# Stronghold by TaroEld, as downloaded from Nexus (mods/324). The zip is looked up in DATA_DIR.
 zip = "mod_stronghold-324-2-18-1-1777832897.zip"
 sha256 = "de49aed889f489170ee5d1eb0fddec8091a1fa979fb1284c4a2a89d479dd0358"
 etiqueta = "2.18.1"
 rutas = ["scripts", "mod_stronghold"]
 mod_id = "mod_stronghold"
-# Su fila en la tabla del README (update_readme_metrics.py).
+# Its row in the README table (update_readme_metrics.py).
 nombre = "Stronghold"
 pagina = "https://www.nexusmods.com/battlebrothers/mods/324"
