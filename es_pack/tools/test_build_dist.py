@@ -44,8 +44,8 @@ def test_load_blocks_and_classify(tmp_path):
     blocks = load_blocks(f)
     assert len(blocks) == 4
     kinds = [classify(b) for b in blocks]
-    # literal traducido -> dist; vacio -> drop; placeholder crudo -> wip;
-    # patron tipado valido -> dist
+    # translated literal -> dist; empty -> drop; raw placeholder -> wip; valid
+    # typed pattern -> dist
     assert kinds == ["dist", "drop", "wip", "dist"]
 
 
@@ -75,10 +75,10 @@ local pairs = [
 
 
 def test_load_blocks_is_repeatable(tmp_path):
-    # Dos ficheros DISTINTOS: si los globals de rosetta no se limpiaran
-    # entre cargas, la segunda carga arrastraria los bloques de la
-    # primera (en distintos, sin dedup por REF_BLOCKS[en]) y el conteo
-    # no seria el propio del segundo fichero (3).
+    # Two DIFFERENT files: if the rosetta globals were not cleared between loads,
+    # the second load would drag along the blocks of the first one (being
+    # different, with no dedup by REF_BLOCKS[en]) and the count would not be the
+    # second file's own (3).
     f1 = tmp_path / "fixture_es.nut"
     f1.write_text(FIXTURE, encoding="utf-8")
     f2 = tmp_path / "fixture2_es.nut"
@@ -110,7 +110,7 @@ def test_decode_preserves_literal_backslash_x22():
     assert decode_hex_escapes(r'"a\x22"') == r'"a\""'
 
 
-# --- F1: contrato real del runtime (validateRule en !rosetta.nut) ---
+# --- F1: the runtime's real contract (validateRule in !rosetta.nut) ---
 
 def test_classify_valid_typed_pattern_is_dist():
     block = ('{\n mode = "pattern"\n'
@@ -120,7 +120,7 @@ def test_classify_valid_typed_pattern_is_dist():
 
 
 def test_classify_es_label_renamed_is_wip():
-    # Shape valida en ambos lados, pero la label de es no existe en en
+    # Valid shape on both sides, but the es label does not exist in en
     # (validateRule: "Label '%s' is in '%s' but not in 'en'").
     block = ('{\n mode = "pattern"\n'
              ' en = "Has a range of <range:int> tiles"\n'
@@ -129,15 +129,15 @@ def test_classify_es_label_renamed_is_wip():
 
 
 def test_classify_es_placeholder_without_en_is_wip():
-    # en sin placeholders, es con uno: la label no puede existir en en
-    # (labels vacio) y antes llegaba a dist, abortando el pack entero.
+    # en without placeholders, es with one: the label cannot exist in en (labels
+    # is empty) and it used to reach dist, aborting the whole pack.
     block = '{\n en = "Your Task"\n es = "Tu <tarea>"\n}'
     assert classify(block) == "wip"
 
 
 def test_classify_unsupported_sub_type_is_wip():
-    # "integer" no esta en SUBS/subRes -> validateRule lanzaria
-    # "Label type 'integer' is not supported".
+    # "integer" is not in SUBS/subRes -> validateRule would throw "Label type
+    # 'integer' is not supported".
     block = ('{\n mode = "pattern"\n'
              ' en = "Has <x:integer> value"\n'
              ' es = "Tiene <x> valor"\n}')
@@ -153,8 +153,8 @@ def test_classify_adjacent_str_placeholders_is_wip():
 
 
 def test_classify_str_seguido_de_otro_hueco_is_wip():
-    # matchParts llega a assert(cond, "msg"), y el assert del juego solo admite
-    # un argumento: "wrong number of parameters" con cualquier texto de la clave.
+    # matchParts reaches assert(cond, "msg"), and the game's assert takes only one
+    # argument: "wrong number of parameters" with any text of the key.
     block = ('{\n mode = "pattern"\n'
              ' en = "<desc:str><c:tag>From the Sword perk group[/color]"\n'
              ' es = "<desc><c>Del grupo de ventajas Espada[/color]"\n}')
@@ -162,15 +162,15 @@ def test_classify_str_seguido_de_otro_hueco_is_wip():
 
 
 def test_classify_val_seguido_de_porcentaje_is_wip():
-    # El sub val termina en %? y matchParts no retrocede: "25%" entero va al
-    # hueco y el "%" literal ya no casa.
+    # The val sub ends in %? and matchParts does not backtrack: the whole "25%"
+    # goes into the slot and the literal "%" no longer matches.
     block = ('{\n mode = "pattern"\n'
              ' en = "Deal [color=%positive%]<bonus:val>%[/color] more damage"\n'
              ' es = "Inflige un [color=%positive%]<bonus>%[/color] más de daño"\n}')
     assert classify(block) == "wip"
 
 
-# --- F4: cuarentena no debe ser un pack cargable ---
+# --- F4: the quarantine must not be a loadable pack ---
 
 def test_emit_wip_has_no_rosetta_add(tmp_path):
     from build_dist import emit_wip
@@ -298,7 +298,7 @@ def test_checks_participio_con_token_de_genero_no_es_vosotros():
 
 
 def _corpus_falso(tmp_path, secciones):
-    """secciones: [(fichero, [(en, es), ...]), ...] -> ruta a un corpus minimo."""
+    """secciones: [(fichero, [(en, es), ...]), ...] -> path to a minimal corpus."""
     lineas = []
     for fichero, pares in secciones:
         lineas.append("    // FILE: scripts\\config\\%s" % fichero)
@@ -310,7 +310,7 @@ def _corpus_falso(tmp_path, secciones):
 
 
 def test_dup_vecino_detecta_valor_del_vecino_en_la_misma_tabla(tmp_path):
-    """La firma real: Lindwurms se quedo con "Trols", el valor de Unholds."""
+    """The real signature: Lindwurms was left with "Trols", the value of Unholds."""
     from checks import dup_vecino
     ruta = _corpus_falso(tmp_path, [("strings.nut", [
         ("Direwolves", "Lobos huargo"),
@@ -323,11 +323,11 @@ def test_dup_vecino_detecta_valor_del_vecino_en_la_misma_tabla(tmp_path):
 
 
 def test_dup_vecino_ve_el_duplicado_que_una_tilde_tapaba(tmp_path):
-    """Dos entradas que solo se diferencian en una tilde son la misma traduccion
-    con una errata en alguna de las dos, no dos distintas. El comparador pliega
-    los acentos para que salgan sin corregir el acento primero. Caso real:
-    Nomad Camp y Nomad Encampment decian los dos "Campamento nomada", una con
-    tilde y otra sin ella."""
+    """Two entries that differ only in an accent mark are the same translation
+    with a typo in one of the two, not two different ones. The comparer folds the
+    accents so that they show up without fixing the accent first. Real case: Nomad
+    Camp and Nomad Encampment both said "Campamento nomada", one with the accent
+    mark and the other without it."""
     from checks import dup_vecino
 
     ruta = _corpus_falso(tmp_path, [("strings.nut", [
@@ -341,8 +341,8 @@ def test_dup_vecino_ve_el_duplicado_que_una_tilde_tapaba(tmp_path):
 
 
 def test_dup_vecino_no_pliega_la_caja(tmp_path):
-    """La caja se usa a proposito para distinguir las variantes en mayuscula que
-    el juego mantiene aparte, asi que "el Perro" y "El Perro" NO son duplicado."""
+    """Case is used on purpose to tell apart the capitalized variants that the
+    game keeps separately, so "el Perro" and "El Perro" are NOT a duplicate."""
     from checks import dup_vecino
 
     ruta = _corpus_falso(tmp_path, [("character_names.nut", [
@@ -353,7 +353,8 @@ def test_dup_vecino_no_pliega_la_caja(tmp_path):
 
 
 def test_dup_vecino_ignora_tablas_distintas(tmp_path):
-    """Compartir traduccion entre ficheros distintos es normal y no se avisa."""
+    """Sharing a translation between different files is normal and gives no
+    warning."""
     from checks import dup_vecino
     ruta = _corpus_falso(tmp_path, [
         ("strings.nut", [("Unholds", "Trols")]),
@@ -363,9 +364,10 @@ def test_dup_vecino_ignora_tablas_distintas(tmp_path):
 
 
 def test_tildes_avisa_siempre_de_las_formas_que_no_son_palabra():
-    """El filtro de rareza deja escapar la forma mala cuando se repite mucho:
-    "barbaro" salia 7 veces frente a 71 de "barbaro" con tilde y no se avisaba.
-    Estas formas no son palabra en espaniol, asi que se avisan siempre."""
+    """The rarity filter lets the wrong form through when it is repeated a lot:
+    "barbaro" appeared 7 times against 71 of "barbaro" with its accent mark and
+    there was no warning. These forms are not words in Spanish, so they always
+    give a warning."""
     from checks import revisar
 
     datos = [("A barbarian camp", "Campamento barbaro %d" % i) for i in range(20)]
@@ -375,8 +377,8 @@ def test_tildes_avisa_siempre_de_las_formas_que_no_son_palabra():
 
 
 def test_variantes_avisa_de_rama_perdida():
-    """El juego elige una rama al azar dentro de {a|b|c}. Si el espaniol tiene
-    menos, la eleccion se descoloca."""
+    """The game picks a random branch inside {a|b|c}. If the Spanish has fewer,
+    the choice is thrown off."""
     from checks import revisar
 
     datos = [("{one|two|three}", "{uno|dos}")]
@@ -385,9 +387,9 @@ def test_variantes_avisa_de_rama_perdida():
 
 
 def test_variantes_no_avisa_si_el_ingles_ya_viene_desparejado():
-    """El propio juego trae textos con llaves desparejadas. Lo que importa es que
-    el espaniol tenga la MISMA estructura que el ingles, no que este equilibrado:
-    21 de 23 casos que parecian rotos lo estaban ya en ingles."""
+    """The game itself has texts with unbalanced braces. What matters is that the
+    Spanish has the SAME structure as the English, not that it is balanced: 21 of
+    23 cases that looked broken were already broken in English."""
     from checks import revisar
 
     datos = [("{a|b", "{a|b")]
@@ -395,7 +397,7 @@ def test_variantes_no_avisa_si_el_ingles_ya_viene_desparejado():
 
 
 def test_variantes_cuenta_las_llaves_codificadas():
-    """El corpus guarda las llaves como \\x7b y \\x7d."""
+    """The corpus stores the braces as \\x7b and \\x7d."""
     from checks import revisar
 
     datos = [("\\x7bone|two\\x7d", "{uno|dos}")]
@@ -403,24 +405,24 @@ def test_variantes_cuenta_las_llaves_codificadas():
 
 
 def test_tokens_avisa_de_deformado_y_de_indefinido():
-    """Un %token% deformado se le muestra crudo al jugador, y uno que el ingles
-    no usa nunca no tiene con que rellenarse. Nadie lo vigilaba y un barrido de
-    tildes dejo %región% por %region%."""
+    """A malformed %token% is shown raw to the player, and one that the English
+    never uses has nothing to be filled with. Nobody was watching this, and a
+    sweep of accent marks left %región% in place of %region%."""
     from checks import revisar
 
     deformado = revisar([("Near %region%", "Cerca de %región%")])["TOKENS"]
     indefinido = revisar([("You see %name%", "Ves a %name% en %townname%")])["TOKENS"]
     assert len(deformado) == 1 and "%región%" in deformado[0]
     assert len(indefinido) == 1 and "%townname%" in indefinido[0]
-    # el token deformado no cuenta ademas como texto recortado: el bueno no
-    # falta, esta ahi mismo mal escrito
+    # the malformed token does not also count as trimmed text: the good one is not
+    # missing, it is right there, misspelled
     assert revisar([("Near %region%", "Cerca de %región%")])["RECORTE"] == []
 
 
 def test_tokens_calla_si_el_ingles_ya_usa_ese_token():
-    """Repetir un token que el ingles usa en otra rama es seguro: el evento lo
-    define. A veces es el espaniol corrigiendo al ingles, que en event_162
-    escribe 'you meet with employer' sin los signos de porcentaje."""
+    """Repeating a token that the English uses in another branch is safe: the
+    event defines it. Sometimes it is the Spanish correcting the English, which in
+    event_162 writes 'you meet with employer' without the percent signs."""
     from checks import revisar
 
     datos = [("Meet employer. | %employer% pays you",
@@ -429,9 +431,10 @@ def test_tokens_calla_si_el_ingles_ya_usa_ese_token():
 
 
 def test_recorte_separa_la_rama_resumida_de_la_rama_perdida():
-    """Perder un token con las ramas cuadradas es la firma de una rama traducida
-    en resumen, y se repara traduciendo, no tocando marcadores. Si ademas faltan
-    ramas, el aviso no se emite: eso ya lo cuenta VARIANTES."""
+    """Losing a token with the branches matching is the signature of a branch
+    translated as a summary, and it is fixed by translating, not by touching
+    markers. If branches are missing as well, the warning is not issued: VARIANTES
+    already covers that."""
     from checks import revisar
 
     resumida = revisar([("He speaks.%SPEECH_ON%Hello.%SPEECH_OFF%Then leaves.",
@@ -451,10 +454,10 @@ def test_tokens_calla_cuando_coinciden():
 
 
 def test_tildes_no_mira_dentro_de_los_marcadores():
-    """El interior de <captura>, %token% y [color=...] es sintaxis, no prosa.
-    Avisar de que le falta una tilde lleva a romper el par: el nombre de la
-    captura tiene que coincidir literalmente con el del ingles. Paso dos veces
-    con <vision>."""
+    """The inside of <captura>, %token% and [color=...] is syntax, not prose.
+    Warning that it lacks an accent mark leads to breaking the pair: the name of
+    the capture has to match the English one literally. It happened twice with
+    <vision>."""
     from checks import revisar
 
     datos = [("Vision <vision:val_tag>", "Visión <vision>")] * 5
@@ -462,8 +465,9 @@ def test_tildes_no_mira_dentro_de_los_marcadores():
 
 
 def test_tildes_no_avisa_de_homografos_protegidos():
-    """"perdida" es participio y es correcta sin tilde; no debe avisarse aunque
-    exista "perdida" con tilde como sustantivo."""
+    """"perdida" ("lost") is a participle and is correct without an accent mark;
+    there must be no warning even though "perdida" with an accent mark ("loss")
+    exists as a noun."""
     from checks import revisar
 
     datos = [("Lost crypt", "Cripta perdida")]
@@ -471,26 +475,27 @@ def test_tildes_no_avisa_de_homografos_protegidos():
 
 
 def test_tildes_calla_con_el_subjuntivo_detras_de_una_subordinada():
-    """"dondequiera que los encontraran" es subjuntivo y va sin tilde;
-    "los encontraran maniana" seria futuro y la llevaria. Solo la subordinada
-    los distingue, y sin esta regla dieciocho de veinte avisos eran formas
-    perfectamente escritas que enterraban los dos defectos de verdad."""
+    """"dondequiera que los encontraran" ("wherever they found them") is
+    subjunctive and takes no accent mark; "los encontraran maniana" ("they will
+    find them tomorrow") would be future and would take one. Only the subordinate
+    clause tells them apart, and without this rule eighteen of twenty warnings
+    were perfectly written forms that buried the two real defects."""
     from checks import revisar
 
-    # el canon se construye con lo que aparece diez veces o mas
+    # the canon is built from what appears ten times or more
     ruido = [("x", "Los encontrarán mañana en el bosque profundo")] * 10
     subjuntivo = [("Wherever", "Juraron vencerlos dondequiera que los encontraran")]
     assert revisar(ruido + subjuntivo)["TILDES"] == []
 
-    # sin subordinada delante, el aviso sigue saliendo
+    # with no subordinate clause before it, the warning still comes out
     suelto = [("Later", "Los encontraran en el bosque profundo mañana")]
     assert len(revisar(ruido + suelto)["TILDES"]) == 1
 
 
 def test_gt_align_empareja_anclas_y_sustituciones_del_mismo_tamano():
-    """Dentro de un bloque igual, i con i. Dentro de un bloque sustituido del
-    mismo tamano, tambien. Un hueco de tamanos distintos NO se empareja: eso es
-    lo que evita resolver por descarte, que ya demostro ser conjetura."""
+    """Inside an equal block, i with i. Inside a replaced block of the same size,
+    too. A gap of different sizes is NOT paired: that is what avoids solving by
+    elimination, which already proved to be guesswork."""
     from gt_align import alinea
 
     a = ["Ancla1", "Cambia", "Ancla2"]
@@ -506,13 +511,14 @@ def test_gt_align_no_empareja_huecos_de_tamano_distinto():
     a = ["Ancla1", "Uno", "Ancla2"]
     b = ["Ancla1", "Uno-a", "Uno-b", "Ancla2"]
     pares, ambiguos = alinea(a, b)
-    assert (1, 1) not in pares          # el hueco no se resuelve
-    assert (0, 0) in pares and (2, 3) in pares   # las anclas si
+    assert (1, 1) not in pares          # the gap is not resolved
+    assert (0, 0) in pares and (2, 3) in pares   # the anchors are
     assert ambiguos == 1
 
 
 def test_dup_vecino_ignora_entradas_lejanas(tmp_path):
-    """Fuera de la ventana ya no son vecinas: es sinonimia, no desplazamiento."""
+    """Outside the window they are no longer neighbors: it is synonymy, not
+    displacement."""
     from checks import dup_vecino
     from checks import VENTANA_VECINO
     relleno = [("relleno %d" % i, "relleno %d" % i) for i in range(VENTANA_VECINO + 5)]
@@ -522,8 +528,8 @@ def test_dup_vecino_ignora_entradas_lejanas(tmp_path):
 
 
 def test_check_syntax_acepta_nut_valido_y_rechaza_roto(tmp_path):
-    """Si hay interprete Squirrel, debe distinguir un .nut valido de uno roto.
-    Sin interprete la comprobacion no aplica y el test se salta."""
+    """If there is a Squirrel interpreter, it must tell a valid .nut from a broken
+    one. With no interpreter the check does not apply and the test is skipped."""
     import pytest
 
     from check_syntax import comprueba, localiza_interprete
@@ -542,12 +548,12 @@ def test_check_syntax_acepta_nut_valido_y_rechaza_roto(tmp_path):
 
 
 def test_load_blocks_devuelve_el_parser_como_estaba(tmp_path):
-    """load_blocks toma prestados los globales de modulo de rosetta.py, asi que
-    tiene que dejarlos como los encontro.
+    """load_blocks borrows the module globals of rosetta.py, so it has to leave
+    them as it found them.
 
-    Si no lo hace, el parser se queda en lang="es" con los acumuladores llenos y
-    la suite de upstream falla al correr en el mismo proceso que la nuestra: sus
-    tests esperan el idioma por defecto y un KNOWN_WORDS limpio.
+    If it does not, the parser is left in lang="es" with the accumulators full and
+    the upstream suite fails when it runs in the same process as ours: its tests
+    expect the default language and a clean KNOWN_WORDS.
     """
     import rosetta
 
@@ -599,9 +605,9 @@ local pairs = [
 
 
 def test_load_blocks_conserva_el_recuento_de_dups(tmp_path):
-    """El recuento de `en` repetidos que informa el build tiene que sobrevivir a
-    la restauracion del parser: rosetta.DUP_BLOCKS vuelve a su valor previo al
-    salir del contexto, asi que el dato se guarda dentro."""
+    """The count of repeated `en` that the build reports has to survive the
+    restoration of the parser: rosetta.DUP_BLOCKS goes back to its previous value
+    on leaving the context, so the figure is stored inside it."""
     from build_dist import DUPS_DEL_ULTIMO_LOAD
 
     f = tmp_path / "dups_es.nut"
@@ -613,11 +619,11 @@ def test_load_blocks_conserva_el_recuento_de_dups(tmp_path):
 
 
 def test_ui_addon_lleva_solo_ui_y_ningun_directorio(tmp_path):
-    """El criterio que se verifico en partida: el zip del addon contiene solo
-    ui/. Las fuentes van en carpeta suelta gfx/ porque el renderizador las carga
-    por ruta de disco; metidas en el zip, el error de entrada/salida persiste
-    (KNOWN_ISSUES, «Ruido en el log»). Sin entradas de directorio: el contenido del zip es
-    exactamente la lista de ficheros."""
+    """The criterion that was verified in play: the addon zip contains only ui/.
+    The fonts go in a loose gfx/ folder because the renderer loads them by disk
+    path; inside the zip, the input/output error persists (KNOWN_ISSUES, "Ruido en
+    el log"). No directory entries: the content of the zip is exactly the list of
+    files."""
     import zipfile
 
     from build_ui_addon import construye
@@ -634,9 +640,9 @@ def test_ui_addon_lleva_solo_ui_y_ningun_directorio(tmp_path):
 
 
 def test_ui_addon_es_determinista(tmp_path):
-    """Mismos fuentes, mismo artefacto byte a byte: las entradas llevan fecha
-    fija. Asi se puede afirmar que lo construido es lo que se verifico, en vez
-    de suponerlo."""
+    """Same sources, same artifact byte for byte: the entries carry a fixed date.
+    That makes it possible to state that what was built is what was verified,
+    instead of assuming it."""
     from build_ui_addon import construye
 
     a, b = tmp_path / "a.zip", tmp_path / "b.zip"
@@ -646,8 +652,8 @@ def test_ui_addon_es_determinista(tmp_path):
 
 
 def test_ui_addon_rechaza_lo_que_no_es_ui(tmp_path):
-    """Empaquetar algo que no sea ui/ tiene que romper el build, no colarse: el
-    fallo solo se nota jugando."""
+    """Packaging something that is not ui/ has to break the build, not slip in:
+    the failure is only noticed while playing."""
     import pytest
 
     from build_ui_addon import construye
@@ -660,10 +666,9 @@ def test_ui_addon_rechaza_lo_que_no_es_ui(tmp_path):
 
 
 def test_ui_addon_no_distribuye_los_ficheros_excluidos(tmp_path):
-    """Los dos .js que no se distribuyen no pueden reaparecer en src/ui: uno le
-    quita al jugador el cuarto boton de velocidad del mapa y el otro es identico
-    al del juego. Volver a meterlos es un fallo de construccion, no una
-    regresion silenciosa."""
+    """The two .js files that are not distributed cannot reappear in src/ui: one
+    takes away the player's fourth map speed button and the other is identical to
+    the game's. Putting them back is a build failure, not a silent regression."""
     import pytest
 
     from build_ui_addon import EXCLUIDOS, construye, ficheros
@@ -671,7 +676,7 @@ def test_ui_addon_no_distribuye_los_ficheros_excluidos(tmp_path):
     presentes = {arco for _, arco in ficheros()}
     assert not (presentes & set(EXCLUIDOS)), "un excluido volvio a src/ui"
 
-    # y si vuelve, el build aborta en vez de empaquetarlo
+    # and if it comes back, the build aborts instead of packaging it
     arco = next(iter(EXCLUIDOS))
     suelto = tmp_path / "vuelto.js"
     suelto.write_text("// da igual el contenido", encoding="utf-8")
@@ -680,7 +685,7 @@ def test_ui_addon_no_distribuye_los_ficheros_excluidos(tmp_path):
 
 
 def _juego_falso(tmp_path, ficheros):
-    """Un .dat de juego de mentira: un zip con las rutas ui/ que se le pidan."""
+    """A fake game .dat: a zip with the ui/ paths it is asked for."""
     import zipfile
 
     dat = tmp_path / "data_001.dat"
@@ -691,7 +696,7 @@ def _juego_falso(tmp_path, ficheros):
 
 
 def _capa(tmp_path, ficheros):
-    """Un src/ui de mentira con los .js que se le pidan."""
+    """A fake src/ui with the .js files it is asked for."""
     raiz = tmp_path / "src" / "ui"
     for arco, texto in ficheros.items():
         p = raiz.parent / arco
@@ -713,8 +718,9 @@ Modulo.prototype.crea = function ()
 
 
 def test_drift_calla_si_solo_cambia_el_texto(tmp_path):
-    """Traducir cambia literales, y eso no es deriva. Si esto no callara, la
-    herramienta avisaria de los 36 ficheros y nadie la volveria a mirar."""
+    """Translating changes literals, and that is not drift. If this did not stay
+    quiet, the tool would warn about all 36 files and nobody would look at it
+    again."""
     import zipfile
 
     from check_ui_drift import revisa
@@ -726,8 +732,8 @@ def test_drift_calla_si_solo_cambia_el_texto(tmp_path):
 
 
 def test_drift_ve_el_codigo_que_le_falta_a_nuestra_copia(tmp_path):
-    """El fallo real que hay que cazar: el juego gana un boton y nuestra copia,
-    mas vieja, lo tapa. Es lo que paso con el reloj de la barra superior."""
+    """The real failure to catch: the game gains a button and our copy, which is
+    older, hides it. That is what happened with the clock in the top bar."""
     import zipfile
 
     from check_ui_drift import CODIGO, revisa
@@ -747,8 +753,8 @@ def test_drift_ve_el_codigo_que_le_falta_a_nuestra_copia(tmp_path):
 
 
 def test_drift_avisa_del_fichero_que_ya_no_traduce_nada(tmp_path):
-    """Identico al del juego: peso muerto que congela esa copia en la siguiente
-    actualizacion. Es el caso de character_screen_paperdoll_module.js."""
+    """Identical to the game's: dead weight that freezes that copy at the next
+    update. This is the case of character_screen_paperdoll_module.js."""
     import zipfile
 
     from check_ui_drift import SIN_TRADUCIR, revisa
@@ -760,7 +766,7 @@ def test_drift_avisa_del_fichero_que_ya_no_traduce_nada(tmp_path):
 
 
 def test_drift_avisa_del_fichero_que_el_juego_ya_no_tiene(tmp_path):
-    """Si el juego renombra o quita el modulo, nuestra copia no sustituye nada."""
+    """If the game renames or removes the module, our copy replaces nothing."""
     import zipfile
 
     from check_ui_drift import AUSENTE, revisa
@@ -771,22 +777,22 @@ def test_drift_avisa_del_fichero_que_el_juego_ya_no_tiene(tmp_path):
 
 
 def test_drift_solo_acepta_el_aviso_con_las_cuentas_que_se_juzgaron():
-    """Un aviso ya juzgado no vuelve a sonar, o se aprende a ignorar la
-    herramienta. Pero si el juego mueve OTRA VEZ ese fichero, las cuentas
-    cambian y tiene que reaparecer: por eso van fijadas."""
+    """A warning that has already been judged does not sound again, or people
+    learn to ignore the tool. But if the game changes that file AGAIN, the counts
+    change and it has to reappear: that is why they are pinned."""
     from check_ui_drift import ACEPTADOS, CODIGO, SIN_TRADUCIR, esta_aceptado
 
     arco, (cuentas, motivo) = next(iter(ACEPTADOS.items()))
     assert motivo.strip(), "un aceptado sin motivo escrito no vale"
     assert esta_aceptado(CODIGO, arco, *cuentas)
     assert not esta_aceptado(CODIGO, arco, cuentas[0] + 1, cuentas[1])
-    # y aceptar una divergencia de codigo no perdona las otras clases
+    # and accepting a code divergence does not forgive the other classes
     assert not esta_aceptado(SIN_TRADUCIR, arco, 0, 0)
 
 
 def test_drift_no_hay_deriva_en_la_capa_que_se_distribuye():
-    """La capa del repo cuadra con el juego, o el aviso esta juzgado. Si no hay
-    juego a mano el test no aplica: no se puede comparar con nada."""
+    """The repo's layer matches the game, or the warning has been judged. If there
+    is no game at hand the test does not apply: there is nothing to compare with."""
     import pytest
 
     from check_ui_drift import abre_datos, data_dir_del_env, esta_aceptado, revisa
@@ -800,22 +806,22 @@ def test_drift_no_hay_deriva_en_la_capa_que_se_distribuye():
 
 
 def test_los_dos_zips_y_los_dos_preloads_declaran_la_misma_version():
-    """Una sola version del pack para todo lo que se distribuye. Si un preload
-    se queda atras, el juego y MSU reportan una version que no es la del zip."""
+    """A single pack version for everything that is distributed. If a preload lags
+    behind, the game and MSU report a version that is not the one of the zip."""
     import re as _re
 
     from build_dist import PACK_VERSION, SRC
     from build_ui_addon import UI_VERSION
 
     assert UI_VERSION == PACK_VERSION
-    # semver: X.Y.Z, con etiqueta de prerelease opcional (5.0.0-beta.1)
+    # semver: X.Y.Z, with an optional prerelease tag (5.0.0-beta.1)
     assert _re.fullmatch(r"\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?", PACK_VERSION), PACK_VERSION
     preloads = sorted((SRC / "scripts" / "!mods_preload").glob("*.nut"))
     assert len(preloads) == 2, preloads
     for p in preloads:
         m = _re.search(r'Version = "([^"]+)"', p.read_text(encoding="utf-8"))
         assert m and m.group(1) == PACK_VERSION, (p.name, m and m.group(1))
-    # Y la línea del menú principal, que la escribe en JS
+    # And the main menu line, which is written in JS
     portada = (SRC / "ui" / "mods" / "mod_battle_brothers_es" / "portada_es.js").read_text(encoding="utf-8")
     m = _re.search(r"var VERSION = '([^']+)'", portada)
     assert m and m.group(1) == PACK_VERSION, ("portada_es.js", m and m.group(1))
@@ -830,8 +836,8 @@ def test_la_ficha_de_msu_declara_la_version_del_juego_y_de_cada_mod():
 
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     assert _re.search(r'GameVersion = "([^"]+)"', t).group(1) == GAME_VERSION
-    # Uno por mod, y ninguno olvidado: la 6.0.0 añadió tres y la ficha seguía
-    # hablando solo de Legends y Stronghold.
+    # One per mod, and none forgotten: 6.0.0 added three and the info page still
+    # talked only about Legends and Stronghold.
     for mod_id in ("legends", "stronghold", "sellswords", "fantasybro", "reforged"):
         etiqueta = tomllib.loads(MODS["mod_" + mod_id].read_text(encoding="utf-8"))["etiqueta"]
         clave = mod_id.capitalize() + "Version"
@@ -875,10 +881,10 @@ def _runtime(tipos=("int", "val", "word", "str", "line", "tag", "img"),
 
 
 def test_upstream_los_tipos_de_sub_del_runtime_real_son_los_que_build_dist_cree():
-    """El espejo que de verdad importa. build_dist.SUBS es una copia a mano del
-    subRes del runtime, y si upstream anade un tipo, el build empieza a mandar a
-    cuarentena pares validos sin decir nada. Esto lo deriva del runtime y
-    compara, asi que la copia no puede quedarse atras en silencio."""
+    """The mirror that really matters. build_dist.SUBS is a handmade copy of the
+    runtime's subRes, and if upstream adds a type, the build starts sending valid
+    pairs to quarantine without saying anything. This derives it from the runtime
+    and compares, so the copy cannot fall behind in silence."""
     from build_dist import SUBS
     from check_upstream_drift import lee_runtime, subs_del_runtime
 
@@ -887,8 +893,8 @@ def test_upstream_los_tipos_de_sub_del_runtime_real_son_los_que_build_dist_cree(
 
 
 def test_upstream_ve_un_tipo_de_sub_nuevo():
-    """Upstream anade un tipo: hay que enterarse, porque los pares que lo usen
-    estan yendo a cuarentena siendo validos."""
+    """Upstream adds a type: we have to find out, because the pairs that use it
+    are going to quarantine while being valid."""
     from check_upstream_drift import revisa
 
     avisos = revisa(_runtime(tipos=("int", "val", "word", "str", "line",
@@ -900,9 +906,9 @@ def test_upstream_ve_un_tipo_de_sub_nuevo():
 
 
 def test_upstream_ve_un_tipo_de_sub_retirado():
-    """El caso peligroso, y el mensaje tiene que decir por que: distribuiriamos
-    pares que el runtime rechaza al cargar, y eso aborta la traduccion entera en
-    la partida de quien lo instale."""
+    """The dangerous case, and the message has to say why: we would distribute
+    pairs that the runtime rejects while loading, and that aborts the whole
+    translation in the game of whoever installs it."""
     from check_upstream_drift import revisa
 
     avisos = revisa(_runtime(tipos=("int", "val", "word", "str", "line", "tag")))
@@ -913,9 +919,9 @@ def test_upstream_ve_un_tipo_de_sub_retirado():
 
 
 def test_upstream_ve_que_validateRule_ha_cambiado():
-    """No se puede comparar una logica reimplementada con su original, asi que
-    se fija el hash y se avisa. Un cambio no significa roto: significa ir a
-    leerlo."""
+    """Reimplemented logic cannot be compared with its original, so the hash is
+    pinned and a warning is given. A change does not mean broken: it means go and
+    read it."""
     from check_upstream_drift import revisa
 
     avisos = revisa(_runtime(extra="if (algo) throw 'regla nueva';"))
@@ -924,8 +930,8 @@ def test_upstream_ve_que_validateRule_ha_cambiado():
 
 
 def test_upstream_ve_la_version_declarada_distinta():
-    # Una version cualquiera que no sea la esperada, para que el test no
-    # caduque cada vez que la adopcion de una release mueva el pin.
+    # Any version that is not the expected one, so that the test does not expire
+    # every time adopting a release moves the pinned version.
     from check_upstream_drift import revisa
 
     avisos = revisa(_runtime(version="9.9.9"))
@@ -933,9 +939,9 @@ def test_upstream_ve_la_version_declarada_distinta():
 
 
 def test_upstream_falla_a_gritos_si_no_reconoce_el_bloque_subRes():
-    """Un espejo que se queda a medias en silencio es peor que un error: manda
-    pares buenos a cuarentena sin avisar. Si upstream reestructura ese bloque,
-    esto tiene que romper."""
+    """A mirror that stays half done in silence is worse than an error: it sends
+    good pairs to quarantine without warning. If upstream restructures that block,
+    this has to break."""
     import pytest
 
     from check_upstream_drift import subs_del_runtime
@@ -944,11 +950,11 @@ def test_upstream_falla_a_gritos_si_no_reconoce_el_bloque_subRes():
         subs_del_runtime("::Rosetta <- { Version = \"0.4.0\" }")
 
 
-# --- shift_detect: deteccion de ventanas de corrimiento ---
+# --- shift_detect: detection of shift windows ---
 
 def test_shift_tramos_agrupa_indices_seguidos_y_respeta_el_margen():
-    """Un corrimiento aparece a saltos, no en bloque, asi que un hallazgo de un
-    solo indice vale. Los que no llegan al margen no entran."""
+    """A shift shows up in jumps, not as a block, so a finding with a single index
+    is valid. The ones that do not reach the margin are left out."""
     from shift_detect import tramos_positivos
 
     deltas = {0: 20.0, 1: 18.0, 2: 0.5, 3: 17.0, 4: None, 5: 16.0}
@@ -957,9 +963,9 @@ def test_shift_tramos_agrupa_indices_seguidos_y_respeta_el_margen():
 
 
 def test_shift_puntua_ignora_los_enlaces_sin_apoyo():
-    """El modelo se entrena con el corpus, corrimientos incluidos. Si una pareja
-    de palabras sale de un solo par, ese par se avalaria a si mismo. Solo cuentan
-    los enlaces atestiguados en dos pares o mas."""
+    """The model is trained with the corpus, shifts included. If a pair of words
+    comes from a single pair, that pair would vouch for itself. Only the links
+    attested in two or more pairs count."""
     from shift_detect import APOYO_MIN, PISO, puntua
 
     t = {"madness": {"locura": 0.9, "escultor": 0.9}}
@@ -973,8 +979,9 @@ def test_shift_puntua_ignora_los_enlaces_sin_apoyo():
     assert puntua(t, apoyo, [], ["locura"]) is None
 
 
-# Bloque de contexto: da apoyo cruzado a lobo/wolf y zorro/fox desde fuera de la
-# tabla, que es lo que permite juzgarla sin que se avale a si misma.
+# Context block: it gives cross support to lobo/wolf and zorro/fox from outside
+# the table, which is what allows the table to be judged without vouching for
+# itself.
 CONTEXTO = [
     ("the wolf hunts alone tonight", "el lobo caza solo esta noche"),
     ("a wolf crosses the frozen river", "un lobo cruza el rio helado"),
@@ -986,9 +993,9 @@ CONTEXTO = [
 
 
 def test_shift_detecta_una_tabla_con_los_valores_cruzados():
-    """La prueba que importa: dos entradas de una tabla con el valor de la otra.
-    Es la firma del corrimiento, y el detector tiene que verla apoyandose en el
-    lexico que aprendio FUERA de esa tabla."""
+    """The test that matters: two entries of a table with each other's value. It
+    is the signature of the shift, and the detector has to see it relying on the
+    lexicon it learned OUTSIDE that table."""
     from shift_detect import modelo, revisa
 
     tabla = [("Wolf", "Zorro"), ("Fox", "Lobo")]
@@ -1002,7 +1009,7 @@ def test_shift_detecta_una_tabla_con_los_valores_cruzados():
 
 
 def test_shift_calla_con_una_tabla_bien_alineada():
-    """Y no puede gritar cuando la tabla esta bien, o no sirve de nada."""
+    """And it cannot shout when the table is right, or it is useless."""
     from shift_detect import modelo, revisa
 
     tabla = [("Wolf", "Lobo"), ("Fox", "Zorro")]
@@ -1012,7 +1019,7 @@ def test_shift_calla_con_una_tabla_bien_alineada():
     assert [h for h in revisa(grupos, t, apoyo) if h["fichero"] == "tabla.nut"] == []
 
 
-# --- shift_window: ampliacion de hits hasta sus fronteras reales ---
+# --- shift_window: extension of hits up to their real boundaries ---
 
 CONTEXTO_VENTANA = [
     ("the wolf hunts alone", "el lobo caza solo"),
@@ -1025,14 +1032,14 @@ CONTEXTO_VENTANA = [
     ("a young deer grazes", "un ciervo joven pasta"),
 ]
 
-# Corrimiento k=-1 sobre 1..3: el valor de cada una esta en la anterior.
-# "Qux" y "Plonk" son unicos en el corpus: entradas ciegas, como Bloodthirster.
+# Shift k=-1 over 1..3: the value of each one is in the previous one. "Qux" and
+# "Plonk" are unique in the corpus: blind entries, like Bloodthirster.
 TABLA_CORRIDA = [
-    ("Bear", "Oso"),      # 0 bien alineada
-    ("Qux", "Lobo"),      # 1 ciega para si misma, fuente de la 2
-    ("Wolf", "Zorro"),    # 2 corrida: su valor esta en 1
-    ("Fox", "Plonk"),     # 3 corrida: su valor esta en 2
-    ("Deer", "Ciervo"),   # 4 bien alineada: la recuperacion
+    ("Bear", "Oso"),      # 0 well aligned
+    ("Qux", "Lobo"),      # 1 blind for itself, source of 2
+    ("Wolf", "Zorro"),    # 2 shifted: its value is in 1
+    ("Fox", "Plonk"),     # 3 shifted: its value is in 2
+    ("Deer", "Ciervo"),   # 4 well aligned: the recovery
 ]
 
 
@@ -1050,10 +1057,10 @@ def _ventana_sobre(tabla, semilla, k):
 
 
 def test_ventana_atraviesa_ciegos_y_para_en_la_recuperacion():
-    """El corazon de la idea: el crecimiento cruza entradas sin senial (la 1,
-    'Qux', es ciega) y solo se detiene ante evidencia POSITIVA de que el vecino
-    esta bien alineado (la 4, Deer/Ciervo, atestiguada). Ausencia de senial no
-    es frontera."""
+    """The heart of the idea: the growth crosses entries with no signal (number 1,
+    'Qux', is blind) and stops only at POSITIVE evidence that the neighbor is well
+    aligned (number 4, Deer/Ciervo, attested). Absence of signal is not a
+    boundary."""
     from shift_window import APOYA, CIEGO, crece  # noqa: F401
 
     v = _ventana_sobre(TABLA_CORRIDA, semilla=2, k=-1)
@@ -1064,10 +1071,10 @@ def test_ventana_atraviesa_ciegos_y_para_en_la_recuperacion():
 
 
 def test_reparacion_distingue_fuente_firme_incierta_y_sobrante():
-    """La leccion de la primera aceptacion: a Madness (57) se le declaraba
-    huerfana con 'Locura' ahi mismo, en la extension. Una fuente en zona
-    incierta se propone, marcada para ratificar; huerfana es solo cuando la
-    fuente cae en territorio bien alineado."""
+    """The lesson of the first acceptance run: Madness (57) was declared an orphan
+    with 'Locura' right there, in the extension. A source in an uncertain zone is
+    proposed, marked for confirmation; orphan is only for when the source falls in
+    well aligned territory."""
     from shift_window import reparacion
 
     v = _ventana_sobre(TABLA_CORRIDA, semilla=2, k=-1)
@@ -1079,16 +1086,16 @@ def test_reparacion_distingue_fuente_firme_incierta_y_sobrante():
 
 
 def test_reparacion_declara_huerfana_cuando_la_fuente_es_de_otro():
-    """Semilla manual (estilo censo) pegada a una frontera firme: la fuente de
-    la entrada corrida pertenece a un vecino bien alineado y NO se puede tomar.
-    Eso si es huerfana: su texto correcto no existe en el fichero."""
+    """Manual seed (census style) next to a firm boundary: the source of the
+    shifted entry belongs to a well aligned neighbor and can NOT be taken. That
+    one is an orphan: its correct text does not exist in the file."""
     from shift_window import reparacion
 
     tabla = [
-        ("Deer", "Ciervo"),   # 0 bien alineada
-        ("Bear", "Oso"),      # 1 bien alineada: su valor no es de nadie mas
-        ("Wolf", "Zorro"),    # 2 semilla manual, k=-1: fuente en 1, vetada
-        ("Fox", "Un zorro rojo huye"),  # relleno para que 3 no dispare
+        ("Deer", "Ciervo"),   # 0 well aligned
+        ("Bear", "Oso"),      # 1 well aligned: its value belongs to nobody else
+        ("Wolf", "Zorro"),    # 2 manual seed, k=-1: source in 1, vetoed
+        ("Fox", "Un zorro rojo huye"),  # filler so that 3 does not trigger
     ]
     v = _ventana_sobre(tabla, semilla=2, k=-1)
     rep = reparacion(v, tabla)
@@ -1098,9 +1105,9 @@ def test_reparacion_declara_huerfana_cuando_la_fuente_es_de_otro():
 
 
 def test_ventanas_solapadas_con_k_distinto_quedan_en_conflicto():
-    """Una insercion no produce dos desplazamientos distintos sobre el mismo
-    tramo: si dos ventanas se solapan con k distinto, una es coincidencia
-    semantica (el caso Sellsword's/Mercenary's) y decide el censo."""
+    """One insertion does not produce two different displacements over the same
+    stretch: if two windows overlap with different k, one is a semantic
+    coincidence (the Sellsword's/Mercenary's case) and the census decides."""
     from shift_window import APOYA, CIEGO, marca_conflictos
 
     a = {"fichero": "f.nut", "k": -1, "estados": {5: APOYA, 6: CIEGO}}
@@ -1113,10 +1120,10 @@ def test_ventanas_solapadas_con_k_distinto_quedan_en_conflicto():
 
 
 def test_censo_reconcilia_por_en_y_no_por_indice(tmp_path, monkeypatch):
-    """El registro del censo no puede depender de la posicion del par: en cuanto
-    alguien anada una entrada a un fichero, todo lo que va detras se desplaza y
-    los veredictos apuntarian a entradas equivocadas, sin fallar a gritos.
-    TAREA-cobertura mide precisamente eso y su precedente anadio 23 pares."""
+    """The census record cannot depend on the position of the pair: as soon as
+    someone adds an entry to a file, everything after it moves and the verdicts
+    would point to the wrong entries, without failing loudly. TAREA-cobertura
+    measures precisely that, and its precedent added 23 pairs."""
     import blind_census as bc
 
     registro = tmp_path / "CENSO.tsv"
@@ -1129,17 +1136,17 @@ def test_censo_reconcilia_por_en_y_no_por_indice(tmp_path, monkeypatch):
     hecho = bc.lee_registro()
     assert hecho == {("item_names.nut", "Sword"): "ok"}
 
-    # La misma entrada, ahora en la posicion 9 porque se anadieron dos pares
-    # antes. Tiene que seguir contando como juzgada.
+    # The same entry, now at position 9 because two pairs were added before it. It
+    # has to keep counting as judged.
     filas = [("item_names.nut", 9, "Sword", "Espada", "juzgar"),
              ("item_names.nut", 10, "Axe", "Hacha", "juzgar")]
     assert bc.ventanas(filas, "item_names.nut", hecho) == [[10]]
 
 
 def test_censo_escapa_los_saltos_de_linea_al_ir_y_al_volver():
-    """Los valores del corpus llevan saltos de linea de verdad, no la secuencia
-    \n, porque get_field los interpreta al leer. Sin escaparlos, un solo par con
-    salto parte la fila del TSV y la cola se vuelve ilegible."""
+    """The corpus values carry real line breaks, not the \n sequence, because
+    get_field interprets them when reading. Without escaping them, a single pair
+    with a line break splits the TSV row and the tail becomes unreadable."""
     from blind_census import desescapa, escapa
 
     crudo = "linea uno\nlinea dos\tcon tabulador\\y barra"
@@ -1147,12 +1154,12 @@ def test_censo_escapa_los_saltos_de_linea_al_ir_y_al_volver():
     assert desescapa(escapa(crudo)) == crudo
 
 
-# measure_coverage.py necesita el arbol del juego, stdlib descomprimido y un
-# interprete Squirrel para su medida real (como check_ui_drift.py y
-# gt_align.py, es una excepcion a "ninguna necesita recursos externos"), asi
-# que aqui solo se prueban las partes que no dependen de ellos: la
-# agrupacion por familia, el parseo de la extraccion, y el cruce contra los
-# cubos drop/wip del corpus (que si esta siempre disponible en el repo).
+# measure_coverage.py needs the game tree, an unzipped stdlib and a Squirrel
+# interpreter for its real measurement (like check_ui_drift.py and gt_align.py, it
+# is an exception to "none needs external resources"), so only the parts that do
+# not depend on them are tested here: the grouping by family, the parsing of the
+# extraction, and the cross-check against the drop/wip buckets of the corpus
+# (which is always available in the repo).
 
 EXTRACCION_FIXTURE = '''    // FILE: /juego/scripts/items/weapons/dagger.nut
     {
@@ -1178,7 +1185,8 @@ def test_medida_familia_es_el_primer_directorio_bajo_scripts():
     scripts_dir = Path("/juego/scripts")
     assert familia("/juego/scripts/items/weapons/dagger.nut", scripts_dir) == "items"
     assert familia("/juego/scripts/ui/screens/x.nut", scripts_dir) == "ui"
-    # con separador de Windows, que es como los da rosetta.py -les en este repo
+    # with a Windows separator, which is how rosetta.py -les gives them in this
+    # repo
     assert familia(r"D:\juego\scripts\config\strings.nut",
                    Path(r"D:\juego\scripts")) == "config"
 
@@ -1195,18 +1203,18 @@ def test_medida_parsea_fichero_familia_modo_y_en_en_orden():
 
 
 def test_medida_corpus_pendiente_separa_estatico_de_patron_por_cubo():
-    """Reusa el clasificador real de build_dist (dist/wip/drop), no una regla
-    propia: si el corpus o build_dist cambian de forma, esto se entera por el
-    mismo camino que build_dist en vez de quedarse ciego en silencio."""
+    """Reuses the real classifier of build_dist (dist/wip/drop), not a rule of its
+    own: if the corpus or build_dist change shape, this finds out by the same
+    route as build_dist instead of going blind in silence."""
     import build_dist
     from measure_coverage import corpus_pendiente
 
     static_en, drop_pattern_en, wip_pattern_en = corpus_pendiente()
-    # Anclado al clasificador real, no a una cadena concreta: el caso que
-    # usaba antes (Aalbek, toponimo en drop) dejo de ser pendiente cuando la
-    # adjudicacion de vacios del 27/08 lo resolvio con es = en, y cualquier
-    # otra cadena concreta caducaria igual. La invariante que si es estable:
-    # los tres cubos juntos son exactamente los bloques no-dist con en.
+    # Anchored to the real classifier, not to a specific string: the case it used
+    # before (Aalbek, a place name in drop) stopped being pending when the ruling
+    # on empty pairs of 27 Aug settled it with es = en, and any other specific
+    # string would expire the same way. The invariant that is stable: the three
+    # buckets together are exactly the non-dist blocks with en.
     bloques = build_dist.load_blocks(build_dist.CORPUS)
     no_dist = [b for b in bloques
                if build_dist.classify(b) != "dist"
@@ -1219,8 +1227,9 @@ def test_medida_corpus_pendiente_separa_estatico_de_patron_por_cubo():
 
 
 def test_medida_sin_mod_carga_solo_el_base_y_con_mod_el_base_y_el_suyo():
-    """Un par de Legends no puede inflar la cifra del juego base; al medir
-    Legends hacen falta los dos, porque Legends reutiliza textos del juego, y\n    claves.nut delante del suyo, como en el preload."""
+    """A Legends pair cannot inflate the figure of the base game; measuring
+    Legends needs both, because Legends reuses texts from the game, and\n
+    claves.nut before its own, as in the preload."""
     import pytest
 
     import build_dist
@@ -1235,8 +1244,9 @@ def test_medida_sin_mod_carga_solo_el_base_y_con_mod_el_base_y_el_suyo():
 
 
 def test_la_sonda_de_cobertura_carga_todos_los_packs_que_se_le_pasan(tmp_path, monkeypatch):
-    """Con el runtime real: un literal de cada pack sale cubierto y uno que no
-    está en ninguno sale hueco. Sin intérprete Squirrel o sin stdlib, se salta."""
+    """With the real runtime: a literal from each pack comes out covered and one
+    that is in neither comes out as a gap. With no Squirrel interpreter or no
+    stdlib, it is skipped."""
     import pytest
 
     import measure_coverage
@@ -1260,9 +1270,9 @@ def test_la_sonda_de_cobertura_carga_todos_los_packs_que_se_le_pasan(tmp_path, m
 
 
 def test_las_entradas_de_zip_no_dependen_del_sistema():
-    """La CI construye en Linux los zips de la release, y tienen que ser los
-    mismos byte a byte que los de Windows. zipfile rellena el sistema de origen
-    segun la plataforma y la fecha segun el fichero; entrada_zip fija las dos."""
+    """The CI builds the release zips on Linux, and they have to be the same byte
+    for byte as the Windows ones. zipfile fills in the system of origin according
+    to the platform and the date according to the file; entrada_zip fixes both."""
     from build_dist import FECHA_FIJA, entrada_zip
 
     info = entrada_zip("mod_battle_brothers_es/base_es.nut")
@@ -1272,9 +1282,9 @@ def test_las_entradas_de_zip_no_dependen_del_sistema():
 
 
 def test_el_modo_estricto_falla_solo_por_lo_que_debe():
-    """La CI pasa --estricto. Tiene que fallar si sube un aviso, si hay
-    cuarentena o pares sin traducir, o si no se pudo comprobar la sintaxis, y
-    nada mas."""
+    """The CI passes --estricto. It has to fail if a warning count goes up, if
+    there is quarantine or untranslated pairs, or if the syntax could not be
+    checked, and nothing else."""
     from build_dist import LINEA_BASE, problemas_estrictos
 
     assert problemas_estrictos(True, dict(LINEA_BASE), 0) == []
@@ -1289,9 +1299,10 @@ def test_el_modo_estricto_falla_solo_por_lo_que_debe():
 
 
 def test_ningun_corpus_tiene_pares_vacios():
-    """Un bloque con es = "" es una frase que sale en ingles. Hasta la 6.0.0
-    doce de Legends y tres de Sellswords se quedaron asi, con su duda anotada,
-    porque nada fallaba. Lo que no se muestra va como linea // en = "..."."""
+    """A block with es = "" is a sentence that comes out in English. Until 6.0.0
+    twelve from Legends and three from Sellswords stayed that way, with their
+    doubt written down, because nothing failed. What is not shown goes as a line
+    // en = "..."."""
     from build_dist import corpus_del_pack
 
     for c in corpus_del_pack():
@@ -1300,10 +1311,11 @@ def test_ningun_corpus_tiene_pares_vacios():
 
 
 def test_frases_compuestas(tmp_path):
-    """Las frases que un mod arma por trozos, tal como llegan a la pantalla, con
-    el Rosetta real y el orden de reglas del preload: su nota decia que un patron
-    las cubria y no era asi, o el patron de otra se adelantaba y las dejaba a
-    medias. La lista crece con lo que encuentre barrido_frases.py."""
+    """The sentences that a mod puts together from fragments, just as they reach
+    the screen, with the real Rosetta and the preload's rule order: their note
+    said that a pattern covered them and it was not so, or the pattern of another
+    one got ahead and left them half translated. The list grows with what
+    barrido_frases.py finds."""
     import pytest
     from barrido_frases import traduce
     from build_dist import IDS, REPO, cabecera, corpus_del_pack, emit
@@ -1331,10 +1343,10 @@ def test_frases_compuestas(tmp_path):
 
 
 def test_los_finales_de_linea_de_windows_no_dejan_textos_en_ingles(tmp_path):
-    """Visto en partida el 28/12: el zip de Sellswords trae strings.nut con
-    finales de línea de Windows y sus descripciones de ventajas, que son cadenas
-    @"..." de varias líneas, llegan con \\r\\n. El corpus las tiene con \\n y
-    salían todas en inglés. El arreglo está en la regla de piezas.nut."""
+    """Seen in play on 28 Dec: the Sellswords zip has strings.nut with Windows
+    line endings, and its perk descriptions, which are multi-line @"..." strings,
+    arrive with \\r\\n. The corpus has them with \\n and they all came out in
+    English. The fix is in the rule of piezas.nut."""
     import pytest
     from barrido_frases import traduce
     from build_dist import REPO, cabecera, corpus_del_pack, emit
@@ -1362,14 +1374,14 @@ def test_los_finales_de_linea_de_windows_no_dejan_textos_en_ingles(tmp_path):
 
 
 def test_el_modo_estricto_mide_cada_mod_contra_su_linea_base():
-    """Issue #11: los avisos de Legends tienen su propia linea base."""
+    """Issue #11: the Legends warnings have their own baseline."""
     from build_dist import LINEA_BASE_MODS, problemas_estrictos
 
     leg = LINEA_BASE_MODS["mod_legends"]
     assert problemas_estrictos(True, dict(leg), 0, leg) == []
     subido = dict(leg, RECORTE=leg["RECORTE"] + 1)
     assert len(problemas_estrictos(True, subido, 0, leg)) == 1
-    # Las cifras de Legends no caben en la linea base del juego base.
+    # The Legends figures do not fit in the baseline of the base game.
     assert problemas_estrictos(True, dict(leg), 0) != []
 
 
@@ -1395,9 +1407,9 @@ def test_la_vigilancia_de_msu_ve_piezas_que_faltan_y_textos_sin_par(tmp_path):
 
 
 def test_cada_mod_tiene_su_corpus_y_el_preload_lo_carga_solo_si_esta():
-    """El build mete en el zip un corpus por mod de MODS; si el preload no lo
-    incluye, o lo incluye sin mirar si el mod está, la traducción no llega o
-    se carga en partidas sin ese mod."""
+    """The build puts one corpus per mod of MODS in the zip; if the preload does
+    not include it, or includes it without checking whether the mod is there, the
+    translation does not arrive or is loaded in games without that mod."""
     import re as _re
 
     from build_dist import CORPUS, MODS, SRC, corpus_del_pack
@@ -1408,17 +1420,18 @@ def test_cada_mod_tiene_su_corpus_y_el_preload_lo_carga_solo_si_esta():
     t = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
     for c in corpus[1:]:
         assert c["ruta"].is_file(), c["ruta"]
-        # «7.2b» vale: Rosetta se queda con el número de delante al compararla.
+        # "7.2b" is valid: Rosetta keeps the leading number when comparing it.
         assert _re.fullmatch(r"\d+(\.\d+)*[a-z]?", c["version"]), c["version"]
-        # Tras el mod, o antes si el mod compone sus textos mientras carga
-        # (Reforged): la cola que lo nombra con > o < y que incluye su corpus.
+        # After the mod, or before it if the mod composes its texts while loading
+        # (Reforged): the queue that names it with > or < and that includes its
+        # corpus.
         bloque = _re.search(r'mod\.queue\([^\n]*"[<>]%s"[^\n]*\n(?:(?!\n\}\);).)*?'
                             r'::include\("mod_battle_brothers_es/%s"\).*?\n\}\);'
                             % (c["id"], c["ruta"].stem), t, _re.S)
         assert bloque, "el preload no encola nada junto a %s" % c["id"]
         assert '::Hooks.hasMod("%s")' % c["id"] in bloque.group(0)
         assert '::include("mod_battle_brothers_es/%s")' % c["ruta"].stem in bloque.group(0)
-    # El corpus base se sigue cargando siempre, fuera de cualquier cola.
+    # The base corpus is still always loaded, outside any queue.
     assert '\n::include("mod_battle_brothers_es/base_es");' in t
 
 
@@ -1436,16 +1449,16 @@ def test_feminizar_titulos():
     from titulos import feminizar
 
     casos = {
-        "el Valiente": "la Valiente",          # -e, solo cambia el artículo
+        "el Valiente": "la Valiente",          # -e, only the article changes
         "el Viejo": "la Vieja",                # -o
         "el Sanador": "la Sanadora",           # -or
         "el Soplón": "la Soplona",             # -ón
         "el Charlatán": "la Charlatana",       # -án
         "el Bailarín": "la Bailarina",         # -ín
         "el Lobo Solitario": "la Loba Solitaria",
-        "el Cazador de Brujas": "la Cazadora de Brujas",  # corta en la preposición
+        "el Cazador de Brujas": "la Cazadora de Brujas",  # stops at the preposition
         "el Hijo Secreto": "la Hija Secreta",
-        "el Secreto": "la Secreto",            # sustantivo, invariable
+        "el Secreto": "la Secreto",            # noun, invariable
         "El Torbellino": "La Torbellino",
         "el Que no Muere": "la Que no Muere",
         "el Sin Techo": "la Sin Techo",
@@ -1454,9 +1467,9 @@ def test_feminizar_titulos():
         "el Hombre Cabra": "la Mujer Cabra",
         "el Mayor": "la Mayor",                # invariable
         "el Martillo": "la Martillo",
-        "el Buitre Dorado": "la Buitre Dorado",  # tras una invariable, se corta
-        "el Águila": "el Águila",              # a tónica: no cambia
-        "El Lobo Solitario": "La Loba Solitaria",  # «The X» de las listas
+        "el Buitre Dorado": "la Buitre Dorado",  # after an invariable one, it stops
+        "el Águila": "el Águila",              # stressed a: it does not change
+        "El Lobo Solitario": "La Loba Solitaria",  # "The X" from the lists
         "El Titán": "La Titán",
         "El Águila": "El Águila",
     }
@@ -1467,11 +1480,11 @@ def test_feminizar_titulos():
 
 
 def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
-    """Cada excepción tiene que corresponder a un título que existe: si el
-    corpus cambia y deja de usarla, sobra; y la tabla no recoge pares que no
-    sean «the X» → «el X» o «The X» → «El X». Los 27 títulos de caballero
-    errante que Legends toma de LadyTitles entran en masculino y salen en
-    femenino (duda 4 de la revisión de listas)."""
+    """Each exception has to correspond to a title that exists: if the corpus
+    changes and stops using it, it is not needed; and the table does not pick up
+    pairs that are not "the X" -> "el X" or "The X" -> "El X". The 27 hedge knight
+    titles that Legends takes from LadyTitles go in as masculine and come out as
+    feminine (doubt 4 of the list review)."""
     from build_dist import corpus_del_pack
     from titulos import EXCEPCIONES, INVARIABLES, tabla
 
@@ -1480,13 +1493,13 @@ def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
     t = tabla(pares)
     assert t["el Valiente"] == "la Valiente"
     assert t["el Penitente"] == "la Penitente"
-    assert t["el Blanco"] == "la Blanca"  # «the White», de la vidente de Legends
+    assert t["el Blanco"] == "la Blanca"  # "the White", of the Legends seer
     assert t["El Centinela"] == "La Centinela"
     assert t["El Misericordioso"] == "La Misericordiosa"
     assert t["El Unicornio"] == "La Unicornio"
     assert all((m.startswith("el ") and f.startswith("la ")) or (m.startswith("El ") and f.startswith("La "))
                for m, f in t.items())
-    assert not any("." in m for m in t)  # las frases que empiezan por «El» no entran
+    assert not any("." in m for m in t)  # sentences that start with "El" are left out
     palabras = {p for m in t for p in m.split(" ")}
     assert set(EXCEPCIONES) - palabras == set()
     assert INVARIABLES <= {es for _, es in pares}
@@ -1495,10 +1508,10 @@ def test_la_tabla_de_titulos_sale_de_los_corpus_y_sus_excepciones_se_usan():
 
 
 def test_sonda_del_enganche_con_legends(tmp_path):
-    """Corre sq_probe_legends.nut: los tokens castellanos salen con el género
-    de cada personaje del código real de Legends, y los títulos solo pasan a
-    femenino para las mujeres. Necesita la fuente de Legends (lotes.py extraer)
-    y un intérprete Squirrel; sin ellos, se salta."""
+    """Runs sq_probe_legends.nut: the Spanish tokens come out with the gender of
+    each character from the real Legends code, and the titles switch to the
+    feminine only for women. It needs the Legends source (lotes.py extraer) and a
+    Squirrel interpreter; without them, it is skipped."""
     import os
     import subprocess
 
@@ -1526,11 +1539,12 @@ def test_sonda_del_enganche_con_legends(tmp_path):
 
 
 def test_los_enganches_de_clase_base_aceptan_clases_sin_m():
-    """Corre sq_probe_legends_herencia.nut. Legends 20 tiene hijas de skill que
-    no declaran m, y los ::mods_hookBaseClass de legends.nut leían o.m al subir
-    por la herencia: el error impedía cargar esos scripts de Legends
-    (legend_demon_hound_aura_source_effect, legend_rss_radiance_effect). No
-    necesita la fuente de Legends; sin intérprete Squirrel, se salta."""
+    """Runs sq_probe_legends_herencia.nut. Legends 20 has children of skill that
+    do not declare m, and the ::mods_hookBaseClass calls of legends.nut read o.m
+    while climbing the inheritance: the error prevented those Legends scripts from
+    loading (legend_demon_hound_aura_source_effect, legend_rss_radiance_effect).
+    It does not need the Legends source; with no Squirrel interpreter, it is
+    skipped."""
     import os
     import subprocess
 
@@ -1550,8 +1564,8 @@ def test_los_enganches_de_clase_base_aceptan_clases_sin_m():
 
 
 def _stdlib_descomprimido(destino):
-    """stdlib para la sonda con el runtime real: STDLIB_DIR, o el stdlib.zip de la
-    carpeta data del juego (DATA_DIR) descomprimido en un temporal."""
+    """stdlib for the probe with the real runtime: STDLIB_DIR, or the stdlib.zip
+    of the game's data folder (DATA_DIR) unzipped into a temporary folder."""
     import zipfile
 
     from measure_coverage import _valor_env
@@ -1569,10 +1583,10 @@ def _stdlib_descomprimido(destino):
 
 
 def test_sonda_de_las_frases_que_compone_stronghold(tmp_path):
-    """Corre sq_probe_stronghold.nut con el runtime real de Rosetta y los pares
-    que irían al zip: el texto entero del evento de entrada, el nombre de la base
-    y los patrones con nivel o dirección salen en castellano. Necesita un
-    intérprete Squirrel y stdlib; sin ellos, se salta."""
+    """Runs sq_probe_stronghold.nut with the real Rosetta runtime and the pairs
+    that would go into the zip: the whole text of the intro event, the name of the
+    base and the patterns with a level or a direction come out in Spanish. It
+    needs a Squirrel interpreter and stdlib; without them, it is skipped."""
     import os
     import subprocess
 
@@ -1610,10 +1624,10 @@ def test_sonda_de_las_frases_que_compone_stronghold(tmp_path):
 
 
 def test_sonda_de_los_nombres_con_titulo(tmp_path):
-    """Corre sq_probe_titulos.nut con el runtime real de Rosetta y los pares que
-    irían al zip: los nombres que el juego compone con el título pegado (caso
-    44 de los hooks) salen con el título en castellano. Necesita un intérprete
-    Squirrel y stdlib; sin ellos, se salta."""
+    """Runs sq_probe_titulos.nut with the real Rosetta runtime and the pairs that
+    would go into the zip: the names that the game composes with the title
+    attached (Case 44 of the hooks) come out with the title in Spanish. It needs a
+    Squirrel interpreter and stdlib; without them, it is skipped."""
     import os
     import subprocess
 
@@ -1645,11 +1659,12 @@ def test_sonda_de_los_nombres_con_titulo(tmp_path):
 
 
 def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
-    """Corre js_probe_stronghold.js con node: ninguna hoja de Stronghold.Text
-    (ui/mods/const/stronghold_text.js del mod) sigue en inglés tras cargar
-    stronghold_es.js, cada traducción conserva sus marcas y la tabla castellana
-    no tiene claves que el mod ya no tenga. La tabla sale del zip fijado en
-    es_pack/stronghold/fuente.toml. Sin node o sin el zip en DATA_DIR, se salta."""
+    """Runs js_probe_stronghold.js with node: no leaf of Stronghold.Text (the
+    mod's ui/mods/const/stronghold_text.js) is still in English after loading
+    stronghold_es.js, each translation keeps its markup and the Spanish table has
+    no keys that the mod no longer has. The table comes from the zip pinned in
+    es_pack/stronghold/fuente.toml. Without node or without the zip in DATA_DIR,
+    it is skipped."""
     import shutil
     import subprocess
     import tomllib
@@ -1679,8 +1694,8 @@ def test_la_capa_js_de_stronghold_cubre_su_tabla_de_textos(tmp_path):
 
 
 def test_la_pausa_de_reforged_sale_en_castellano():
-    """Corre js_probe_reforged.js con node y el JS del mod. Sin node o sin la
-    fuente de Reforged (lotes.py extraer), se salta."""
+    """Runs js_probe_reforged.js with node and the mod's JS. Without node or
+    without the Reforged source (lotes.py extraer), it is skipped."""
     import shutil
     import subprocess
 
@@ -1699,12 +1714,12 @@ def test_la_pausa_de_reforged_sale_en_castellano():
 
 
 def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
-    """Corre sq_probe_sellswords.nut con el runtime real de Rosetta y los pares
-    que irían al zip: las descripciones de ventajas que Sellswords retoca (las
-    Spec*, Ligero) salen con el castellano de sus trozos, las plantillas de
-    ::SSU.text se rellenan en castellano, y los textos que compone a trozos (arena, Muscularity, Sobrecarga)
-    casan con su patrón. Necesita un intérprete Squirrel y stdlib; sin ellos,
-    se salta."""
+    """Runs sq_probe_sellswords.nut with the real Rosetta runtime and the pairs
+    that would go into the zip: the perk descriptions that Sellswords touches up
+    (the Spec* ones, Ligero ("Nimble")) come out with the Spanish of their
+    fragments, the ::SSU.text templates are filled in Spanish, and the texts it
+    composes from fragments (arena, Muscularity, Encumbrance) match their pattern.
+    It needs a Squirrel interpreter and stdlib; without them, it is skipped."""
     import json
     import os
     import subprocess
@@ -1738,7 +1753,8 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
     leg = {b.contexto: b for b in bloques((corpus / "mod_legends_es.nut").read_text(encoding="utf-8")) if b.es}
     sq_str = lambda s: json.dumps(s, ensure_ascii=False)
     casos = []
-    # Spec*: la frase que SSU cambia, en inglés y en el castellano de Legends.
+    # Spec*: the sentence that SSU changes, in English and in the Spanish of
+    # Legends.
     for spec in ("SpecAxe", "SpecHammer", "SpecMace", "SpecPolearm", "SpecSpear"):
         b = leg["::Const.Strings.PerkDescription." + spec]
         en = b.en.replace("no longer has a penalty", "has a reduced penalty").replace(
@@ -1758,7 +1774,7 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
                   ligero.es.replace("por encima de 15.", "por encima de 15, y desaparece al llegar a 20."), "ventaja"])
     assert casos[-1][1] != ligero.en and casos[-1][2] != ligero.es
     cabeza = leg["::Const.Strings.PerkDescription.SpecAxe"]
-    # Los textos que SSU suma al crear el evento del alce y el origen nómada.
+    # The texts that SSU appends when creating the elk event and the nomad origin.
     ssu = {b.contexto: b for b in bloques((corpus / "mod_sellswords_es.nut").read_text(encoding="utf-8"))}
     cadena = lambda k: ssu["::SSU.Strings." + k]
     pista = cadena("tundra_elk_destroyed_event.Hint")
@@ -1772,10 +1788,10 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
     casos += [["alce de la tundra con la pista de SSU", alce.en + pista.en, alce.es + pista.es, "patron"],
               ["origen nómada con las frases de SSU", monta(nomada.en, viejo.en, nueva.en, sucios.en),
                monta(nomada.es, viejo.es, nueva.es, sucios.es), "nomada"]]
-    # Sin par, el texto sigue entero en inglés, sin mezclar.
+    # With no pair, the text stays entirely in English, with no mixing.
     sin_par = cabeza.en + "\n\n\n• Otra cola sin par.\n"
     casos.append(["texto de ventaja sin par se queda igual", sin_par, sin_par, "ventaja"])
-    # Patrones de los textos compuestos.
+    # Patterns of the composed texts.
     pos, neg = "[color=%positive%]", "[color=%negative%]"
     casos += [[t, en, es, "patron"] for t, en, es in [
         ("arena, días y horas", "New fight in 2 days and 5 hours", "Nuevo combate en 2 días y 5 horas"),
@@ -1808,13 +1824,13 @@ def test_sonda_de_los_textos_que_monta_sellswords(tmp_path):
 
 
 def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
-    """Corre sq_probe_msu_avisos.nut con el runtime real de Rosetta, los pares
-    que irían al zip y el compat.nut real de Legends 20: los avisos de mods
-    incompatibles de la ventana de MSU salen en castellano, también con la
-    frase de recambio detrás, aunque se manden antes de instalar el enganche.
-    El popup es el popup.nut real de MSU, una tabla y no una instancia.
-    Necesita la fuente de Legends 20, mod_msu.zip en DATA_DIR, un intérprete
-    Squirrel y stdlib."""
+    """Runs sq_probe_msu_avisos.nut with the real Rosetta runtime, the pairs that
+    would go into the zip and the real compat.nut of Legends 20: the notices about
+    incompatible mods in the MSU window come out in Spanish, also with the
+    replacement sentence after them, even if they are sent before the hook is
+    installed. The popup is MSU's real popup.nut, a table and not an instance. It
+    needs the Legends 20 source, mod_msu.zip in DATA_DIR, a Squirrel interpreter
+    and stdlib."""
     import os
     import subprocess
     import zipfile
@@ -1856,11 +1872,11 @@ def test_sonda_de_los_avisos_de_compatibilidad_de_legends(tmp_path):
 
 
 def test_sonda_de_la_cadena_de_enganches_con_legends():
-    """Corre sq_probe_cadena_legends.nut: con el fichero de hooks real del pack
-    y los .nut reales de Legends 20 que tocan sus clases, en el orden de
-    registro de Modern Hooks, ninguna función del pack queda debajo de una
-    sustitución de Legends ni envuelta por Legends sin un motivo anotado en la
-    sonda. Necesita la fuente de Legends 20 y un intérprete Squirrel."""
+    """Runs sq_probe_cadena_legends.nut: with the pack's real hooks file and the
+    real Legends 20 .nut files that touch its classes, in Modern Hooks
+    registration order, no function of the pack ends up under a Legends
+    replacement nor wrapped by Legends without a reason written down in the probe.
+    It needs the Legends 20 source and a Squirrel interpreter."""
     import os
     import re
     import subprocess
@@ -1878,8 +1894,8 @@ def test_sonda_de_la_cadena_de_enganches_con_legends():
         pytest.skip("sin la fuente de Legends 20 (lotes.py extraer)")
     hooks = REPO / "es_pack" / "src" / "scripts" / "!mods_preload" / "mod_battle_brothers_es_hooks.nut"
     clases = set(re.findall(r'"scripts/([\w/]+)"', hooks.read_text(encoding="utf-8")))
-    # Los directorios en el orden de mod_legends/load.nut; load.nut al final,
-    # que registra su enganche de main_menu_screen después de incluirlos.
+    # The directories in the order of mod_legends/load.nut; load.nut at the end,
+    # because it registers its main_menu_screen hook after including them.
     ficheros, vistos = [], set()
     for d in ["!!config", "!config/outfit", "!config", "config", "helper", "system", "register", "hooks"]:
         for f in sorted((legends / d).rglob("*.nut"), key=lambda p: p.as_posix().lower()):
@@ -1900,11 +1916,12 @@ def test_sonda_de_la_cadena_de_enganches_con_legends():
 
 
 def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
-    """Corre js_probe_msu_ajustes.js con node: con el msu_new_campaign_dialog.js
-    real de Legends (de su zip en DATA_DIR), la pantalla de ajustes dice
-    «Ajustes de mods» y «Aceptar», y la página de campaña nueva «Nueva campaña»
-    y «Empezar campaña» con la lista de mods oculta, en los dos órdenes de carga
-    de los JS. Necesita node y el zip de Legends; sin ellos, se salta."""
+    """Runs js_probe_msu_ajustes.js with node: with the real
+    msu_new_campaign_dialog.js of Legends (from its zip in DATA_DIR), the settings
+    screen says "Ajustes de mods" ("Mod settings") and "Aceptar" ("OK"), and the
+    new campaign page says "Nueva campaña" ("New campaign") and "Empezar campaña"
+    ("Start campaign") with the mod list hidden, in both load orders of the JS
+    files. It needs node and the Legends zip; without them, it is skipped."""
     import shutil
     import subprocess
     import zipfile
@@ -1931,11 +1948,11 @@ def test_sonda_de_la_pantalla_de_ajustes_con_legends(tmp_path):
 
 
 def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
-    """Corre js_probe_popups.js con node sobre popup.js y msu_connection.js de
-    MSU y fps_module.js de Modern Hooks (de sus zips en DATA_DIR) y msu_es.js:
-    la ventana de avisos de MSU (título, botón, recuento y actualizaciones) y la
-    de errores de MH salen en castellano, estén dibujadas antes o después de
-    cargar msu_es.js. Necesita node y los dos zips; sin ellos, se salta."""
+    """Runs js_probe_popups.js with node on popup.js and msu_connection.js from
+    MSU and fps_module.js from Modern Hooks (from their zips in DATA_DIR) and
+    msu_es.js: the MSU notice window (title, button, count and updates) and the MH
+    error one come out in Spanish, whether they are drawn before or after loading
+    msu_es.js. It needs node and the two zips; without them, it is skipped."""
     import shutil
     import subprocess
     import zipfile
@@ -1970,10 +1987,10 @@ def test_sonda_de_las_ventanas_de_avisos_de_msu_y_modern_hooks(tmp_path):
 
 
 def test_sonda_de_los_anchos_del_juego_base():
-    """Corre js_probe_anchos.js con node: con los módulos reales del puerto y de
-    la tienda y anchos_es.js, los destinos van en una sola línea, el aviso de
-    venta admite nombres de dos y las pestañas largas bajan de letra. Necesita
-    node; sin él, se salta."""
+    """Runs js_probe_anchos.js with node: with the real modules of the port and
+    the shop and anchos_es.js, the destinations go on a single line, the sale
+    notice allows two-line names and the long tabs drop in font size. It needs
+    node; without it, it is skipped."""
     import shutil
     import subprocess
 
@@ -1992,10 +2009,10 @@ def test_sonda_de_los_anchos_del_juego_base():
 
 
 def test_el_rotulo_del_coste_es_el_de_cada_pantalla():
-    """«Up Front», lo que se paga por delante en el desglose de costes, es
-    «Inicial» al contratar en la ciudad, donde después viene el pago diario, y
-    «Total» donde se paga una sola vez. Con Legends lo comprueba
-    js_probe_legends_ui.js sobre sus JS."""
+    """"Up Front", what is paid in advance in the cost breakdown, is "Inicial"
+    when hiring in town, where the daily pay comes afterwards, and "Total" where
+    it is paid only once. With Legends it is checked by js_probe_legends_ui.js on
+    its JS."""
     import re
 
     from build_dist import SRC
@@ -2011,11 +2028,10 @@ def test_el_rotulo_del_coste_es_el_de_cada_pantalla():
 
 
 def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
-    """Corre js_probe_legends_ui.js con node sobre los JS reales de Legends (de su
-    zip en DATA_DIR) y legends_es.js: lo que Legends reescribe en cada
-    actualización sale en castellano, y lo que decide por un texto que el pack
-    traduce sigue funcionando. Necesita node y el zip de Legends; sin ellos, se
-    salta."""
+    """Runs js_probe_legends_ui.js with node on the real Legends JS files (from
+    its zip in DATA_DIR) and legends_es.js: what Legends rewrites on each update
+    comes out in Spanish, and what it decides by a text that the pack translates
+    keeps working. It needs node and the Legends zip; without them, it is skipped."""
     import shutil
     import subprocess
     import zipfile
@@ -2043,9 +2059,9 @@ def test_sonda_de_los_textos_que_escribe_el_js_de_legends(tmp_path):
 @pytest.mark.parametrize("ruta", ["legends/fuente/mod_legends/register/modsettings.nut",
                                   "reforged/fuente/mod_reforged/msu_systems/mod_settings.nut"])
 def test_los_valores_de_las_listas_de_ajustes_tienen_traduccion(ruta):
-    """Los botones de los ajustes de lista enseñan el valor en inglés, y
-    msu_es.js solo lo traduce si todos los valores del ajuste están en su
-    mapa `ajustes`. Cada EnumSetting del mod tiene que estar entero."""
+    """The buttons of the list settings show the value in English, and msu_es.js
+    only translates it if all the values of the setting are in its `ajustes` map.
+    Each EnumSetting of the mod has to be there in full."""
     import ast
 
     from build_dist import REPO, SRC
@@ -2068,8 +2084,9 @@ def test_los_valores_de_las_listas_de_ajustes_tienen_traduccion(ruta):
 
 
 def test_el_espejo_del_evento_de_la_bruja_se_escribe_como_en_reforged():
-    """reforged.nut y su sonda copian los dos párrafos que Reforged suma al evento
-    de la bruja. Si Reforged los cambia, la suma deja de salir en castellano."""
+    """reforged.nut and its probe copy the two paragraphs that Reforged adds to
+    the witch event. If Reforged changes them, the concatenation stops coming out
+    in Spanish."""
     from build_dist import REPO, SRC
 
     ruta = "reforged/fuente/mod_reforged/hooks/events/events/dlc2/location/witchhut_destroyed_event.nut"
@@ -2086,13 +2103,13 @@ def test_el_espejo_del_evento_de_la_bruja_se_escribe_como_en_reforged():
 
 
 def test_sonda_de_los_textos_que_monta_legends(tmp_path):
-    """Corre sq_probe_legends_textos.nut con el runtime real de Rosetta, los pares
-    que irían al zip y el código real de Legends: las descripciones de ventajas y
-    de runas salen con su par (el enganche de ::Legends.tooltip), la línea de
-    grupos sale en castellano y una sola vez, también al volver al menú
-    principal, los mensajes compuestos de las tiendas casan, y las reglas que
-    casaban con cualquier frase ya no lo hacen. Necesita la fuente de Legends,
-    un intérprete Squirrel y stdlib; sin ellos, se salta."""
+    """Runs sq_probe_legends_textos.nut with the real Rosetta runtime, the pairs
+    that would go into the zip and the real Legends code: the descriptions of
+    perks and runes come out with their pair (the ::Legends.tooltip hook), the
+    group line comes out in Spanish and only once, also when returning to the main
+    menu, the composed messages of the tents match, and the rules that matched any
+    sentence no longer do so. It needs the Legends source, a Squirrel interpreter
+    and stdlib; without them, it is skipped."""
     import os
     import re
     import subprocess
@@ -2117,7 +2134,7 @@ def test_sonda_de_los_textos_que_monta_legends(tmp_path):
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs.append(p)
     packs.insert(1, IDS)
-    # como el preload: claves.nut va justo antes del corpus de Legends
+    # like the preload: claves.nut goes right before the Legends corpus
     packs.insert(2, REPO / "es_pack" / "src" / "mod_battle_brothers_es" / "claves.nut")
     env = dict(os.environ, ROSETTA_DIR=str(REPO), STDLIB_DIR=str(stdlib), LEGENDS_DIR=str(legends),
                SONDA_PACKS=";".join(str(p) for p in packs))
@@ -2131,13 +2148,13 @@ def test_sonda_de_los_textos_que_monta_legends(tmp_path):
 
 
 def test_sonda_de_los_enganches_de_reforged(tmp_path):
-    """Corre sq_probe_reforged.nut con el runtime real de Rosetta, los pares que
-    irían al zip y el código real de Nested Tooltips y UPD: parseString traduce
-    antes de codificar, los nombres dinámicos salen traducidos, UPD compone con
-    cabeceras en castellano y pasa sus ventajas vanilla por Rosetta, "Reach
-    Advantage" cambia con Reforged y las coletillas casan. Necesita las fuentes
-    (lotes.py --mod nested_tooltips|upd extraer), un intérprete Squirrel y
-    stdlib; sin ellos, se salta."""
+    """Runs sq_probe_reforged.nut with the real Rosetta runtime, the pairs that
+    would go into the zip and the real code of Nested Tooltips and UPD:
+    parseString translates before encoding, the dynamic names come out translated,
+    UPD composes with headers in Spanish and passes its vanilla perks through
+    Rosetta, "Reach Advantage" changes with Reforged and the tails match. It needs
+    the sources (lotes.py --mod nested_tooltips|upd extraer), a Squirrel
+    interpreter and stdlib; without them, it is skipped."""
     import os
     import subprocess
 
@@ -2160,7 +2177,7 @@ def test_sonda_de_los_enganches_de_reforged(tmp_path):
     packs = []
     for c in corpus_del_pack():
         if c["id"] == "mod_legends":
-            continue  # no convive con Reforged
+            continue  # it does not coexist with Reforged
         p = tmp_path / c["ruta"].name
         emit(p, [b for b in load_blocks(c["ruta"]) if classify(b) == "dist"], cabecera(c["id"], c["version"]))
         packs += [p] if c["id"] == "vanilla" else [claves, p]
@@ -2178,9 +2195,9 @@ def test_sonda_de_los_enganches_de_reforged(tmp_path):
 
 
 def test_los_origenes_llevan_todos_el_mismo_formato():
-    """Los orígenes con cabeceras doradas van como en el juego base: entradilla,
-    línea en blanco, y un salto simple antes de cada cabecera siguiente. Legends
-    mezcla formatos, y al copiarlos se veían distintos unos de otros."""
+    """The origins with golden headers go as in the base game: intro, blank line,
+    and a single line break before each following header. Legends mixes formats,
+    and when they were copied they looked different from one another."""
     import re
 
     from build_dist import REPO
@@ -2201,11 +2218,12 @@ def test_los_origenes_llevan_todos_el_mismo_formato():
 
 
 def test_las_sumas_estaticas_de_legends_salen_en_castellano(tmp_path):
-    """Las descripciones de las tiendas del campamento y dos intros de eventos se
-    montan sumando literales, y Rosetta ve la suma: o la tiene el corpus entera o
-    la resuelve la regla de las sumas (piezas.nut). Si Legends cambia un trozo,
-    sale en inglés y esto lo dice. Necesita la fuente de Legends, un intérprete
-    Squirrel y stdlib; sin ellos, se salta."""
+    """The descriptions of the camp tents and two event intros are built by
+    concatenating literals, and Rosetta sees the concatenation: either the corpus
+    has it whole or the concatenation rule (piezas.nut) resolves it. If Legends
+    changes a fragment, it comes out in English and this says so. It needs the
+    Legends source, a Squirrel interpreter and stdlib; without them, it is
+    skipped."""
     import ast
     import re
 
@@ -2231,7 +2249,7 @@ def test_las_sumas_estaticas_de_legends_salen_en_castellano(tmp_path):
         texto = (fuente / "entity/world/camp/buildings" / (t + "_building.nut")).read_text(encoding="utf-8")
         cuerpo = re.search(r"function getDescription\(\)\s*\{(.*?)return desc;", texto, re.S)
         if cuerpo is None:
-            continue  # Legends 20 devuelve un solo literal, que el extractor ya ve
+            continue  # Legends 20 returns a single literal, which the extractor already sees
         sumas[t] = "".join(cadena(m.group(1)) for m in re.finditer(r"desc\s*(?:\+=|=\s*desc\s*\+)\s*" + lit,
                                                                    cuerpo.group(1)))
     for rel, img, nombre, n in [("legend_escaped_slaves_intro_event.nut", "event_161", "introText", 5),
@@ -2244,8 +2262,8 @@ def test_las_sumas_estaticas_de_legends_salen_en_castellano(tmp_path):
     assert [k for k, (clase, _) in zip(sumas, salen) if clase != "OK"] == []
 
 
-# Emulación mínima del índice de reglas del runtime (_ruleKey, _iterKeys y
-# matchParts de !rosetta.nut) para el test de abajo.
+# Minimal emulation of the runtime's rule index (_ruleKey, _iterKeys and
+# matchParts of !rosetta.nut) for the test below.
 _PARADAS = set("a the of in at to as is be are do has have having not and or"
                " it it's its this that he she his her him ah eh , .".split())
 _ETIQUETAS_RE = re.compile(r"\[img[^\]]*\][^\[]+\[/img\w*\]|\[[^\]]+]|&\w+;|<[^>]+>")
@@ -2254,12 +2272,13 @@ _SUBS_RE = {"int": r"[+\-]?\d+", "val": r"[+\-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\
             "tag": r"\[[^\]]+\]", "img": r"\[img\][^\]]+\[/img\]"}
 
 
-# patternKeyRe: la captura se lleva lo que tiene pegado, salvo < = >.
+# patternKeyRe: the capture takes whatever is attached to it, except < = >.
 _CLAVE_RE = re.compile(r"([\w!-;?-~]*)<\w+:(\w+)>([\w!-;?-~]*)")
 
 
 def _clave_de_regla(en, salta_trozos=False):
-    """La clave del runtime; con salta_trozos, la de claves.nut (corpus de mods)."""
+    """The runtime's key; with salta_trozos, the one from claves.nut (mod
+    corpora)."""
     sin = _CLAVE_RE.sub(lambda m: m.group(1) + " " + m.group(3) if m.group(2).endswith("tag") else "", en)
     for w in _ETIQUETAS_RE.sub(" ", sin).lower().split():
         if w not in _PARADAS and not w[0].isdigit() and not (salta_trozos and ("[" in w or "]" in w)):
@@ -2268,11 +2287,11 @@ def _clave_de_regla(en, salta_trozos=False):
 
 
 def test_ninguna_regla_de_mod_queda_bajo_una_clave_imposible():
-    """Una regla cuya clave es un trozo de etiqueta ("[color=") no se prueba
-    nunca. Las de los mods las rescata claves.nut, y esto comprueba que lo
-    consigue. En el juego base, que se carga antes de claves.nut, no puede
-    haber ninguna (la última, el sobre del rumor de taberna, se retiró en la
-    4.0.1: la cubre el gancho de la taberna)."""
+    """A rule whose key is a fragment of a tag ("[color=") is never tried. The
+    ones from the mods are rescued by claves.nut, and this checks that it manages
+    to. In the base game, which is loaded before claves.nut, there cannot be any
+    (the last one, the envelope of the tavern rumor, was removed in 4.0.1: the
+    tavern hook covers it)."""
     from build_dist import corpus_del_pack, is_rule_pair
 
     imposibles = {"base": [], "mods": []}
@@ -2288,9 +2307,9 @@ def test_ninguna_regla_de_mod_queda_bajo_una_clave_imposible():
 
 
 def test_cada_corpus_de_mod_se_carga_con_claves_delante():
-    """claves.nut rescata las reglas con la captura dentro de una etiqueta. Si
-    solo lo carga la cola de Legends, los otros mods las pierden cuando se
-    juega sin él: pasó con Fantasy Brothers y Stronghold hasta la 6.0.0."""
+    """claves.nut rescues the rules with the capture inside a tag. If only the
+    Legends queue loads it, the other mods lose them when playing without it: that
+    happened with Fantasy Brothers and Stronghold until 6.0.0."""
     from build_dist import MODS, SRC
 
     preload = (SRC / "scripts" / "!mods_preload" / "mod_battle_brothers_es.nut").read_text(encoding="utf-8")
@@ -2329,21 +2348,21 @@ def _regex_de_regla(en):
 
 
 def test_ningun_par_sin_capturas_queda_tapado_por_una_regla_anterior():
-    """Un par con mode="pattern" y sin capturas solo casa su cadena exacta,
-    pero el runtime lo archiva con las reglas, bajo su primera palabra y en
-    orden de carga. Si una regla anterior con la misma clave casa también esa
-    cadena, gana ella. Así salían dos rumores de taberna a medias: "From
-    <f:str>" (el remitente de una carta) se comía "From what I've heard,
-    %settlement% is flooded..." y el jugador leía "Desde what I've heard...".
-    Un par literal no tiene el problema, porque el runtime mira los literales
-    antes que las reglas.
+    """A pair with mode="pattern" and no captures only matches its exact string,
+    but the runtime files it with the rules, under its first word and in load
+    order. If an earlier rule with the same key also matches that string, the
+    earlier one wins. That is how two tavern rumors came out half translated:
+    "From <f:str>" (the sender of a letter) swallowed "From what I've heard,
+    %settlement% is flooded..." and the player read "Desde what I've heard...". A
+    literal pair does not have the problem, because the runtime looks at the
+    literals before the rules.
 
-    shortcut: la emulación solo compara reglas de la misma clave, que es
-    donde cae una regla con el mismo arranque literal; una regla cuya clave
-    sea otra palabra de la cadena se probaría después y no tapa nada. Y no
-    cuenta las reglas con alguna captura <x:t> en el es: el runtime las
-    abandona si lo capturado no tiene traducción, que es lo que pasa con un
-    trozo de frase ("Some <troops:str>" frente a "Some witch hunters...").
+    shortcut: the emulation only compares rules with the same key, which is where
+    a rule with the same literal start falls; a rule whose key is another word of
+    the string would be tried later and hides nothing. And it does not count the
+    rules with some <x:t> capture in the es: the runtime abandons them if what was
+    captured has no translation, which is what happens with a fragment of a
+    sentence ("Some <troops:str>" against "Some witch hunters...").
     """
     from build_dist import CORPUS, is_rule_pair
 
@@ -2372,22 +2391,23 @@ def test_la_emulacion_del_indice_ve_el_rumor_tapado():
 
 
 def test_ancho_mide_con_la_fuente_del_juego():
-    """La línea inglesa más ancha de los botones de ambición (discover unique
-    locations) mide 71.6 rem con la fuente real; el token cuenta igual en los
-    dos idiomas."""
+    """The widest English line of the ambition buttons (discover unique locations)
+    measures 71.6 rem with the real font; the token counts the same in both
+    languages."""
     from checks import BOTON_FUENTE, ancho_rem
     linea = "The wilds are teeming with hidden treasures that others are not bold enough to claim."
     assert 71.0 < ancho_rem(linea, BOTON_FUENTE) < 72.0
     assert ancho_rem("[color=#bcad8c]Hola[/color] %name%", 1.0) == ancho_rem("Hola Hans", 1.0)
-    # la línea que en partida quedaba pegada al icono ya no cabe en el presupuesto
+    # the line that in play ended up touching the icon no longer fits in the
+    # budget
     from checks import BOTON_REM
     pegada = "No estaremos a la altura del Joven Anselm si nos obsesionan los asuntos mundanos."
     assert ancho_rem(pegada, BOTON_FUENTE) > BOTON_REM
 
 
 def test_ancho_avisa_del_boton_sin_salto_y_de_la_descripcion_larga(tmp_path):
-    """El caso del jugador: el juramento había perdido el \\n del inglés y el
-    botón, que no parte línea, se cortaba por los dos lados."""
+    """The player's case: the oath had lost the \\n of the English and the button,
+    which does not wrap lines, was cut off on both sides."""
     from checks import ancho_recuadros
     en_boton = "Evil-doers skulk and hide away from the walls of the just.\\nLet us take an Oath of Fortification and bring those walls to them!"
     largo = ("Los malhechores se ocultan y se esconden lejos de las murallas de los justos. "
@@ -2426,8 +2446,8 @@ def test_literalizar_solo_quita_el_modo_a_los_pares_sin_capturas():
 
 
 def test_literalizar_no_cambia_el_cubo_de_ningun_par_del_corpus():
-    """Lo emitido cambia de forma, pero no de cubo: el recuento dist/wip/drop
-    por par es el mismo que el del corpus fuente."""
+    """What is emitted changes shape, but not bucket: the dist/wip/drop count per
+    pair is the same as that of the source corpus."""
     from build_dist import CORPUS, is_rule_pair, literalizar
     bloques = load_blocks(CORPUS)
     assert [classify(literalizar(b)) for b in bloques] == [classify(b) for b in bloques]
@@ -2436,8 +2456,9 @@ def test_literalizar_no_cambia_el_cubo_de_ningun_par_del_corpus():
 
 
 def test_registro_ve_el_imperativo_de_vosotros_con_clitico():
-    """«Decidles», «Degolladlos» y «Dadle» se le escapaban: la palabra no acaba
-    en -d. La raíz se valida con el infinitivo o el participio del corpus."""
+    """"Decidles", "Degolladlos" and "Dadle" slipped past it: the word does not
+    end in -d. The root is validated with the infinitive or the participle from
+    the corpus."""
     from checks import revisar
     diccionario = [("x", "Hay que decir algo."), ("x", "Lo han degollado."), ("x", "Ya está dado."),
                    ("x", "No te vayas a preocupar.")]
@@ -2451,16 +2472,17 @@ def test_registro_ve_el_imperativo_de_vosotros_con_clitico():
 
 
 def test_etiquetas_ve_el_color_suelto_de_las_llaves_perdidas():
-    """El caso del jugador (contrato de buscar un lugar): el inglés anida un
-    bloque de ramas dentro de un %SPEECH_ON%...%SPEECH_OFF% y el español
-    perdió esas llaves, de modo que una rama abría el [color] y otra lo
-    cerraba sin abrirlo."""
+    """The player's case (the contract to search for a location): the English
+    nests a block of branches inside a %SPEECH_ON%...%SPEECH_OFF% and the Spanish
+    lost those braces, so that one branch opened the [color] and another closed it
+    without opening it."""
     from checks import etiquetas_rotas, revisar
     en = "{A.%SPEECH_ON%B.%SPEECH_OFF% | C.%SPEECH_ON%{D | E}%SPEECH_OFF%}"
     roto = "{A.%SPEECH_ON%B.%SPEECH_OFF% | C.%SPEECH_ON%D | E%SPEECH_OFF%}"
     assert etiquetas_rotas(en) == set()
     assert etiquetas_rotas(roto) == {"color"}
-    # el intro de la negociación abre en sus ramas y cierra en el pago: cuadra
+    # the negotiation intro opens in its branches and closes in the payment: it
+    # balances
     assert etiquetas_rotas("{a%SPEECH_ON%x | %SPEECH_ON%y} {b | c} pago.%SPEECH_OFF%") == set()
     assert etiquetas_rotas("llave { suelta %SPEECH_START%hola%SPEECH_OFF%") == set()
     avisos = revisar([(en, roto), (en, en.replace("B", "Be"))])["ETIQUETAS"]
@@ -2469,22 +2491,22 @@ def test_etiquetas_ve_el_color_suelto_de_las_llaves_perdidas():
 
 def test_etiquetas_ve_el_orden_las_otras_etiquetas_y_las_llaves():
     from checks import etiquetas_rotas, revisar
-    # cierra antes de abrir: el saldo cuadra, el orden no
+    # it closes before opening: the balance is right, the order is not
     assert etiquetas_rotas("[/color]a[color=#fff]") == {"color"}
     assert etiquetas_rotas("{[b]a | b}[/b]") == {"b"}
     assert etiquetas_rotas("[i]{a | b}[/i] [u]c[/u]") == set()
-    datos = [("[b]A[/b]", "[b]A"),                    # negrita sin cerrar
-             ("{A | B}", "{A | B"),                    # llave sin cerrar
-             ("[color=x]A", "[color=x]A"),             # el inglés ya viene así
+    datos = [("[b]A[/b]", "[b]A"),                    # unclosed bold
+             ("{A | B}", "{A | B"),                    # unclosed brace
+             ("[color=x]A", "[color=x]A"),             # the English already comes like this
              ("[u]A[/u] {B | C}", "[u]A[/u] {B | C}")]
     avisos = revisar(datos)["ETIQUETAS"]
     assert len(avisos) == 2 and "llaves" in avisos[1]
 
 
 def test_ancho_ve_el_origen_que_en_partida_se_salia(tmp_path):
-    """Los Desertores de la primera 1.0.1 se salían una palabra por abajo en
-    partida: con el presupuesto calibrado ocupan 14 renglones y avisa; con la
-    versión recortada, no."""
+    """The Deserters of the first 1.0.1 overflowed by one word at the bottom in
+    play: with the calibrated budget they take 14 lines and it warns; with the
+    trimmed version, it does not."""
     from checks import ORIGEN_FUENTE, ORIGEN_REM, ORIGEN_RENGLONES, renglones
     img = "[p=c][img]gfx/ui/events/event_88.png[/img][/p][p]"
     c, f = "[color=#bcad8c]", "[/color]"
@@ -2499,11 +2521,12 @@ def test_ancho_ve_el_origen_que_en_partida_se_salia(tmp_path):
 
 
 def test_el_final_de_partida_solo_recorta_la_cola_de_cada_trozo():
-    """El hook del caso 39 parte el texto del final de partida y construye cada
-    trozo crudo aparte. Los párrafos de cierre empiezan por "\\n\\n{...}" y así
-    los tiene el corpus; si el hook les quita también el borde inicial, el
-    último párrafo del retiro sale en inglés. Se ejecuta la función real del
-    hook con el intérprete, y se comprueba que el corpus guarda ese borde."""
+    """The Case 39 hook splits the text of the end-of-campaign screen and builds
+    each raw fragment separately. The closing paragraphs start with "\\n\\n{...}"
+    and that is how the corpus has them; if the hook also strips their leading
+    edge, the last paragraph of the retirement comes out in English. The hook's
+    real function is run with the interpreter, and the test checks that the corpus
+    keeps that edge."""
     import subprocess
     import pytest
     from build_dist import CORPUS, SRC
@@ -2528,10 +2551,10 @@ def test_el_final_de_partida_solo_recorta_la_cola_de_cada_trozo():
 
 
 def test_el_gancho_de_eventos_solo_toca_el_nombre_de_la_compania():
-    """Las intros titulan "The " + nombre y seis eventos listan "X leaves the " o
-    "X joins the " + nombre, ya concatenado. El gancho de event los traduce solo
-    si acaban exactamente en el nombre de la compañía; cualquier otra frase con
-    "leaves the" pasa intacta (antes una regla golosa se la comía)."""
+    """The intros are titled "The " + name and six events list "X leaves the " or
+    "X joins the " + name, already concatenated. The event hook translates them
+    only if they end exactly in the name of the company; any other sentence with
+    "leaves the" passes intact (before, a greedy rule swallowed it)."""
     import subprocess
     import pytest
     from build_dist import SRC
@@ -2562,9 +2585,9 @@ def test_el_gancho_de_eventos_solo_toca_el_nombre_de_la_compania():
 
 
 def test_las_reglas_golosas_se_emiten_detras_de_las_concretas():
-    """"<ailing:str> gains <trait:str>", sin :t, casa con cualquier "X gains Y"
-    y se adelantaba a "<bro:str> gains Deathwish" y compañía. Se reconoce como
-    golosa y el build la emite al final; las que llevan :t no se mueven."""
+    """"<ailing:str> gains <trait:str>", without :t, matches any "X gains Y" and
+    got ahead of "<bro:str> gains Deathwish" and company. It is recognized as
+    greedy and the build emits it at the end; the ones with :t do not move."""
     from build_dist import CORPUS, es_golosa
     regla = '{\n        mode = "pattern"\n        en = "%s"\n        es = "%s"\n    }'
     golosa = regla % ("<ailing:str> gains <trait:str>", "<ailing> ahora es <trait>")
@@ -2572,24 +2595,25 @@ def test_las_reglas_golosas_se_emiten_detras_de_las_concretas():
     con_t = regla % ("<actor:str> has <name:str>", "<actor> goza de <name:t>")
     assert es_golosa(golosa) and not es_golosa(concreta) and not es_golosa(con_t)
     assert sorted([golosa, concreta, con_t], key=es_golosa) == [concreta, con_t, golosa]
-    # la de "gains" ya no existe: hay una regla por cada rasgo que dan los eventos
+    # the "gains" one no longer exists: there is a rule for each trait that the
+    # events give
     todos = [get_field(b, "en") for b in load_blocks(CORPUS)]
-    # ni las de "leaves the"/"joins the": las traduce el gancho de los eventos
+    # nor the "leaves the"/"joins the" ones: the event hook translates them
     assert not any(e.endswith((" leaves the <assets:str>", " joins the <company:str>")) for e in todos if e)
     assert "<ailing:str> gains <trait:str>" not in todos
     assert "<ailing:str> gains Temerario" in todos
 
 
 def test_ninguna_traduccion_dispara_la_recursion_de_las_reglas_con_t(tmp_path):
-    """Las reglas golosas con :t ("<actor:str> has <name:str>", "had", "'s"...)
-    traducen la cola para decidir si valen, y la cola vuelve a casar con ellas:
-    sin memoria, las llamadas crecen de forma exponencial con los separadores
-    (un evento largo de Legends colgaba translate() más de 14 minutos, y una
-    frase de 86 caracteres con doce has/had tardaba 15 s). Corre
-    sq_probe_cuelgue.nut con el runtime real, los pares que irían al zip y
-    la memoria de translate() del preload, con un tope de llamadas por texto: sin
-    la memoria falla en segundos en vez de colgarse. Sin intérprete Squirrel o
-    sin stdlib, se salta."""
+    """The greedy rules with :t ("<actor:str> has <name:str>", "had", "'s"...)
+    translate the tail to decide whether they apply, and the tail matches them
+    again: without the memo, the calls grow exponentially with the separators (a
+    long Legends event hung translate() for more than 14 minutes, and an
+    86-character sentence with twelve has/had took 15 s). It runs
+    sq_probe_cuelgue.nut with the real runtime, the pairs that would go into the
+    zip and the preload's translate() memo, with a cap on calls per text: without
+    the memo it fails in seconds instead of hanging. With no Squirrel interpreter
+    or no stdlib, it is skipped."""
     import os
     import subprocess
 
@@ -2622,8 +2646,8 @@ def test_ninguna_traduccion_dispara_la_recursion_de_las_reglas_con_t(tmp_path):
 
 
 def test_la_opcion_se_mide_por_su_rama_mas_ancha():
-    """ANCHO de opciones: cada {a | b} cuenta por su rama más ancha, con las
-    llaves de dentro primero, y no por la suma de todas."""
+    """ANCHO (width) of options: each {a | b} counts by its widest branch, with
+    the inner braces first, and not by the sum of all of them."""
     from checks import ancho_rem, BOTON_FUENTE, linea_mas_ancha
     larga = "Una rama bastante más larga"
     assert linea_mas_ancha("{Sí | %s}" % larga) == ancho_rem(larga, BOTON_FUENTE)
@@ -2631,12 +2655,12 @@ def test_la_opcion_se_mide_por_su_rama_mas_ancha():
 
 
 def test_una_regla_golosa_no_tapa_a_otra_mas_concreta(tmp_path):
-    """Rosetta prueba las reglas de cada clave en orden de carga, y una con
-    <x:str> abierto ("You gain <item:str>") casaba antes que las concretas que
-    venían detrás, también las de Legends («Ganas 5 Crowns and 3 Experience»).
-    ordenaReglas del preload las pone al final de su clave. Corre
-    sq_probe_orden.nut con el runtime real, los pares del zip y ese bloque.
-    Sin intérprete Squirrel o sin stdlib, se salta."""
+    """Rosetta tries the rules of each key in load order, and one with an open
+    <x:str> ("You gain <item:str>") matched before the specific ones that came
+    after it, also those of Legends ("Ganas 5 Crowns and 3 Experience"). The
+    preload's ordenaReglas puts them at the end of their key. It runs
+    sq_probe_orden.nut with the real runtime, the pairs of the zip and that block.
+    With no Squirrel interpreter or no stdlib, it is skipped."""
     import os
     import subprocess
 
@@ -2689,12 +2713,12 @@ def test_una_regla_golosa_no_tapa_a_otra_mas_concreta(tmp_path):
 
 
 def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
-    """En el juego, "vanilla" se registra después del preload del pack, y desde
-    Rosetta 0.6.0 los pares de un mod sin registrar esperan a la cola de
-    Rosetta. La 5.1.0 leía ::Rosetta.maps.es en el preload, que abortaba antes
-    de activar el castellano: todo en inglés. Corre sq_probe_preload.nut con el
-    preload real y los pares del zip en un data/ mínimo. Sin intérprete
-    Squirrel o sin stdlib, se salta."""
+    """In the game, "vanilla" is registered after the pack's preload, and since
+    Rosetta 0.6.0 the pairs of an unregistered mod wait for Rosetta's queue. 5.1.0
+    read ::Rosetta.maps.es in the preload, which aborted before activating
+    Spanish: everything in English. It runs sq_probe_preload.nut with the real
+    preload and the pairs of the zip in a minimal data/. With no Squirrel
+    interpreter or no stdlib, it is skipped."""
     import os
     import shutil
     import subprocess
@@ -2728,9 +2752,9 @@ def test_el_preload_traduce_con_el_orden_de_carga_del_juego(tmp_path):
 
 
 def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
-    """La causa de muerte tiene que caber en su columna con el nombre del
-    matador detrás. Cada verbo del base tiene dos pares, el suelto y el patrón
-    con « by <killed:str>», y los dos dicen lo mismo."""
+    """The cause of death has to fit in its column with the name of the killer
+    after it. Each base game verb has two pairs, the standalone one and the
+    pattern with " by <killed:str>", and both say the same."""
     from build_dist import CORPUS
 
     texto = CORPUS.read_text(encoding="utf-8")
@@ -2745,14 +2769,14 @@ def test_los_verbos_del_obituario_son_cortos_y_dicen_lo_mismo_con_matador():
 
 
 def test_la_causa_del_obituario_cabe_en_su_columna(tmp_path):
-    """Corre js_probe_obituario.js con node sobre la pantalla del pack. Sin
-    node, se salta."""
+    """Runs js_probe_obituario.js with node on the pack's screen. Without node, it
+    is skipped."""
     _sonda_obituario(tmp_path, con_legends=False)
 
 
 def test_la_causa_del_obituario_cabe_en_la_columna_de_legends(tmp_path):
-    """Lo mismo sobre la pantalla real de Legends, de su zip en DATA_DIR. Sin
-    node o sin el zip, se salta."""
+    """The same on the real Legends screen, from its zip in DATA_DIR. Without node
+    or without the zip, it is skipped."""
     _sonda_obituario(tmp_path, con_legends=True)
 
 
@@ -2785,11 +2809,11 @@ def _sonda_obituario(tmp_path, con_legends):
 
 
 def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp_path):
-    """La causa de muerte se guarda como verbo + " by " + matador. Hasta Rosetta
-    0.5.x el verbo llegaba en inglés; desde la 0.6.0 llega ya traducido
-    ("Asaltado by un bandido") y el caso 38 la dejaba con el «by». Corre
-    sq_probe_obituario.nut con los pares del base y el fichero de hooks. Sin
-    intérprete Squirrel o sin stdlib, se salta."""
+    """The cause of death is saved as verb + " by " + killer. Up to Rosetta 0.5.x
+    the verb arrived in English; since 0.6.0 it arrives already translated
+    ("Asaltado by un bandido") and Case 38 left it with the "by". It runs
+    sq_probe_obituario.nut with the base game pairs and the hooks file. With no
+    Squirrel interpreter or no stdlib, it is skipped."""
     import os
     import subprocess
 
@@ -2817,9 +2841,9 @@ def test_el_obituario_traduce_la_causa_con_el_verbo_en_ingles_o_ya_traducido(tmp
 
 
 def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
-    """Desde la 5.0.0 hay un solo zip: los .js de src/ui van dentro del zip
-    del pack, con las mismas rutas que llevaba el addon suelto, y no hay más
-    ui/ que esas."""
+    """Since 5.0.0 there is a single zip: the .js files of src/ui go inside the
+    pack's zip, with the same paths the separate addon had, and there is no other
+    ui/ than those."""
     import zipfile
 
     from build_dist import BUILD, PACK_VERSION, main
@@ -2833,9 +2857,9 @@ def test_el_zip_del_pack_lleva_la_capa_de_interfaz():
 
 
 def test_el_preload_carga_fantasybro_tras_el_mod():
-    """Fantasy Brothers: su corpus y su enganche se cargan en una cola que va
-    tras mod_fantasybro y Rosetta, solo si el mod está, y el enganche después
-    del corpus (lee sus pares al cargarse)."""
+    """Fantasy Brothers: its corpus and its hook are loaded in a queue that goes
+    after mod_fantasybro and Rosetta, only if the mod is there, and the hook after
+    the corpus (it reads its pairs while loading)."""
     from build_dist import MODS, SRC
 
     assert "mod_fantasybro" in MODS
@@ -2848,15 +2872,15 @@ def test_el_preload_carga_fantasybro_tras_el_mod():
     corpus = b.index('::include("mod_battle_brothers_es/mod_fantasybro_es")')
     assert b.index('::include("mod_battle_brothers_es/fantasybro")') > corpus
     assert (SRC / "mod_battle_brothers_es" / "fantasybro.nut").is_file()
-    # La guía de habilidades es un mod aparte: su enganche, solo si está.
+    # The skill guide is a separate mod: its hook, only if it is there.
     guia = b.index('::Hooks.hasMod("mod_fantasy_skill_guide")')
     assert b.index('::include("mod_battle_brothers_es/fantasybro_guia")') > guia > corpus
     assert b.index("fantasybro_guia_es.js") > guia
 
 
 def test_lo_que_registra_el_preload_va_en_el_zip():
-    """Un .js o .css registrado que no se empaqueta no da error en el juego: solo
-    deja de hacer efecto."""
+    """A registered .js or .css that is not packaged gives no error in the game:
+    it just stops having any effect."""
     import re
 
     from build_dist import SRC
@@ -2870,7 +2894,7 @@ def test_lo_que_registra_el_preload_va_en_el_zip():
 
 
 def _guia_de_habilidades():
-    """El skillbooklist descomprimido (es_pack/fantasybro/fuente/<n>), o salta."""
+    """The unzipped skillbooklist (es_pack/fantasybro/fuente/<n>), or skips."""
     import pytest
 
     from build_dist import REPO
@@ -2882,8 +2906,8 @@ def _guia_de_habilidades():
 
 
 def test_sonda_de_los_encabezados_de_la_guia_de_habilidades():
-    """Corre js_probe_fantasybro_guia.js con node y el guide.js real. Sin node o
-    sin la fuente del mod, se salta."""
+    """Runs js_probe_fantasybro_guia.js with node and the real guide.js. Without
+    node or without the mod's source, it is skipped."""
     import shutil
     import subprocess
 
@@ -2904,17 +2928,17 @@ def test_sonda_de_los_encabezados_de_la_guia_de_habilidades():
 
 
 def test_sonda_de_la_guia_de_habilidades(tmp_path):
-    """Corre sq_probe_fantasybro_guia.nut con el código real de la guía: lo que
-    manda a su ventana sale en castellano."""
+    """Runs sq_probe_fantasybro_guia.nut with the real code of the guide: what it
+    sends to its window comes out in Spanish."""
     _sonda_fantasybro(tmp_path, "sq_probe_fantasybro_guia.nut", GUIA_DIR=str(_guia_de_habilidades()))
 
 
 def test_sonda_de_lo_que_compone_fantasybro(tmp_path):
-    """Corre sq_probe_fantasybro.nut con el runtime real de Rosetta y los pares
-    que irían al zip: la descripción de un recluta de Fantasy Town (dos
-    fragmentos pegados), la facción del pueblo y las coletillas de nombres
-    tácticos salen en castellano. Necesita un intérprete Squirrel y stdlib; sin
-    ellos, se salta."""
+    """Runs sq_probe_fantasybro.nut with the real Rosetta runtime and the pairs
+    that would go into the zip: the description of a Fantasy Town recruit (two
+    fragments joined together), the town's faction and the tails of the tactical
+    names come out in Spanish. It needs a Squirrel interpreter and stdlib; without
+    them, it is skipped."""
     _sonda_fantasybro(tmp_path, "sq_probe_fantasybro.nut")
 
 
@@ -2955,8 +2979,9 @@ def _sonda_fantasybro(tmp_path, sonda, **entorno):
     assert "FALLOS: 0" in salida, salida[-6000:]
 
 
-# Const.Strings.ShipNames: los 43 del juego base (scripts/config/strings.nut) y
-# los 20 que Legends añade al redefinir la lista (mod_legends/hooks/config/strings.nut).
+# Const.Strings.ShipNames: the 43 of the base game (scripts/config/strings.nut)
+# and the 20 that Legends adds when redefining the list
+# (mod_legends/hooks/config/strings.nut).
 BARCOS_BASE = (
     "Summer Daze", "Merry Mist", "Howl of the Sea", "Coral Secret", "Sandy Bay",
     "Lady of the Sea", "Solitaire", "Brunhild", "Mathilda", "Comet", "Tetrarch",
@@ -2976,12 +3001,13 @@ BARCOS_LEGENDS = (
 
 
 def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
-    """El juego mete el nombre en «un barco llamado '%shipname%'», y el inglés
-    no lleva artículo: el «El» de navío que se añadía sobraba. Solo lo lleva
-    el que en inglés empieza por «The». Tampoco queda un «'s» inglés, que
-    además casa con la regla del posesivo cuando un tooltip ya traducido
-    vuelve a pasar por el traductor («El King's Bounty» salía «Recompensa de
-    El King»). Todos los nombres de la lista tienen par."""
+    """The game puts the name in "un barco llamado '%shipname%'" ("a ship
+    called"), and the English has no article: the "El" ("The") that used to be
+    added to ship names was not needed. Only the one that starts with "The" in
+    English has it. No English "'s" is left either, which also matches the
+    possessive rule when an already translated tooltip goes through the translator
+    again ("El King's Bounty" came out as "Recompensa de El King"). All the names
+    in the list have a pair."""
     from build_dist import CORPUS
 
     pares = {}
@@ -2999,9 +3025,9 @@ def test_los_nombres_de_barco_no_llevan_articulo_ni_posesivo_ingles():
 
 
 def _packs_como_en_el_zip(tmp_path):
-    """Los packs del base y de Legends como van al zip, en el orden del preload,
-    y al lado orden.nut y memo.nut, el orden de reglas y la memoria de
-    translate() que el preload lleva dentro."""
+    """The base game and Legends packs just as they go into the zip, in the order
+    of the preload, and next to them orden.nut and memo.nut, the rule order and
+    the translate() memo that the preload carries inside."""
     from build_dist import (CORPUS, IDS, REPO, SRC, cabecera, corpus_del_pack, emit,
                             es_golosa, literalizar)
 
@@ -3026,15 +3052,15 @@ def _packs_como_en_el_zip(tmp_path):
 
 
 def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
-    """Rosetta envuelve ::buildTextFromTemplate con ::Rosetta._, y en Legends 20
-    cada línea de tooltip ya traducida vuelve a pasar por ahí: si un «es» casa
-    con otro par o con una regla, el jugador lee la segunda traducción («El
-    King's Bounty» salía «Recompensa de El King»). Corre
-    sq_probe_doble_pasada.nut con el runtime real, los packs como en el zip y
-    el orden y la memoria del preload: ningún valor literal ni por id del base
-    o de Legends cambia, pasa del tope de llamadas o lanza un error, salvo las
-    excepciones anotadas en la sonda. Sin intérprete Squirrel o sin stdlib, se
-    salta."""
+    """Rosetta wraps ::buildTextFromTemplate with ::Rosetta._, and in Legends 20
+    each already translated tooltip line goes through there again: if an "es"
+    matches another pair or a rule, the player reads the second translation ("El
+    King's Bounty" came out as "Recompensa de El King"). It runs
+    sq_probe_doble_pasada.nut with the real runtime, the packs as in the zip and
+    the order and memo from the preload: no literal or id value of the base game
+    or of Legends changes, goes over the cap on calls or throws an error, except
+    for the exceptions written down in the probe. With no Squirrel interpreter or
+    no stdlib, it is skipped."""
     import os
     import subprocess
 
@@ -3057,19 +3083,19 @@ def test_un_texto_ya_traducido_no_cambia_al_volver_a_traducirse(tmp_path):
     r = subprocess.run([str(sq), str(REPO / "es_pack" / "tools" / "sq_probe_doble_pasada.nut")],
                        capture_output=True, env=env, timeout=600)
     salida = (r.stdout + r.stderr).decode("utf-8", errors="replace")
-    # sq.exe vuelca la pila de cada excepción, también de las que la sonda
-    # captura: las líneas de la sonda son las que empiezan por dos espacios.
+    # sq.exe dumps the stack of every exception, also of the ones the probe
+    # catches: the probe's own lines are the ones that start with two spaces.
     propias = "\n".join(l for l in salida.splitlines() if l.startswith(("  ", "FALLOS")))
     print(propias[-3000:])
     assert "FALLOS: 0" in salida, propias[-6000:] or salida[-6000:]
 
 
 def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
-    """Grim, Violent y Cord son nombres de personaje en Legends y piezas de los
-    nombres de arma. Corre sq_probe_nombres_de_pila.nut con el runtime real y
-    los packs como en el zip: el nombre suelto se queda y «Grim Sword» sale
-    «Espada recta de mal gesto». Sin intérprete Squirrel o sin stdlib, se
-    salta; que no hay par suelto se comprueba siempre."""
+    """Grim, Violent and Cord are character names in Legends and pieces of the
+    weapon names. It runs sq_probe_nombres_de_pila.nut with the real runtime and
+    the packs as in the zip: the standalone name stays and "Grim Sword" comes out
+    as "Espada recta de mal gesto". With no Squirrel interpreter or no stdlib, it
+    is skipped; that there is no standalone pair is always checked."""
     import os
     import subprocess
 
@@ -3098,10 +3124,10 @@ def test_un_nombre_de_pila_no_se_traduce_como_pieza_de_arma(tmp_path):
 
 
 def test_los_modificadores_de_las_piezas_famosas_estan_todos_y_traducidos():
-    """piezas.nut monta el nombre de las piezas famosas con los modificadores de
-    config/item_names.nut y los que añaden los mods. Cada uno tiene par (o va en
-    PROPIOS), no cambia de género («empapado») y, si están las fuentes, no falta
-    ninguno."""
+    """piezas.nut builds the name of the famed items with the modifiers of
+    config/item_names.nut and the ones the mods add. Each one has a pair (or goes
+    in PROPIOS), does not change with gender ("empapado", "soaked", would) and, if
+    the sources are there, none is missing."""
     from build_dist import REPO, SRC, corpus_del_pack
     from rutas import ARBOLES
 
@@ -3127,9 +3153,9 @@ def test_los_modificadores_de_las_piezas_famosas_estan_todos_y_traducidos():
 
 
 def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
-    """Corre sq_probe_pruebas.nut: todos los botones con un juego de mentira. El
-    de las piezas no entrega plantillas (legend_named_glove cerró el juego el
-    28/12) y la batería recorre todos los grupos sin fallos."""
+    """Runs sq_probe_pruebas.nut: all the buttons with a fake game. The one for
+    the items does not hand out templates (legend_named_glove closed the game on
+    28 Dec) and the battery goes through all the groups without failures."""
     import os
     import subprocess
 
@@ -3151,8 +3177,9 @@ def test_los_botones_de_prueba_del_zip_de_depuracion(tmp_path):
 
 
 def test_el_lector_de_la_bateria_avisa_de_lo_que_se_escapaba(tmp_path):
-    """El 28/12 la batería dejó en el log los oficios de una situación en inglés y
-    un grupo entero sin mirar, y ninguna de las dos cosas se vio al leerlo."""
+    """On 28 Dec the battery left in the log the professions of a situation in
+    English and a whole group unchecked, and neither of the two things was noticed
+    when reading it."""
     import lee_bateria as lb
 
     corpus = tmp_path / "x_es.nut"
@@ -3175,9 +3202,9 @@ def test_el_lector_de_la_bateria_avisa_de_lo_que_se_escapaba(tmp_path):
 
 
 def test_las_casas_que_no_cambian_llevan_su_von_escrito():
-    """Rosetta, después de la 0.6.0, da por traducido un par idéntico: la regla
-    «von <name:t>» sacaría «de Kaltenborn» para las casas que conservan su
-    nombre y lo tienen como par en el base. Cada una necesita su literal."""
+    """Rosetta, after 0.6.0, takes an identical pair as translated: the rule "von
+    <name:t>" would give "de Kaltenborn" for the houses that keep their name and
+    have it as a pair in the base corpus. Each one needs its literal."""
     from build_dist import CORPUS, REPO
 
     tabla = (REPO / "es_pack" / "legends" / "casas_nobles.tsv").read_text(encoding="utf-8")
@@ -3189,12 +3216,12 @@ def test_las_casas_que_no_cambian_llevan_su_von_escrito():
 
 
 def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
-    """Las casas nobles se nombran con literales que a veces son también un arma
-    o un pueblo. Corre sq_probe_casas.nut con el runtime real, los packs como en
-    el zip y el fichero de hooks: cada casa de casas_nobles.tsv sale con su
-    castellano en todas las formas en que el juego la compone. Si están las
-    fuentes del juego o de Legends, comprueba además que no falta ninguna. Sin
-    intérprete Squirrel o sin stdlib, se salta la parte de la sonda."""
+    """The noble houses are named with literals that are sometimes also a weapon
+    or a town. It runs sq_probe_casas.nut with the real runtime, the packs as in
+    the zip and the hooks file: each house of casas_nobles.tsv comes out with its
+    Spanish in all the forms in which the game composes it. If the game or Legends
+    sources are there, it also checks that none is missing. With no Squirrel
+    interpreter or no stdlib, the probe part is skipped."""
     import os
     import subprocess
 
@@ -3235,13 +3262,13 @@ def test_ninguna_casa_noble_toma_la_traduccion_de_otro_texto(tmp_path):
 
 
 def _fallos_resaltado(es):
-    """Lo que incumple la regla de resaltado en la descripción de un origen."""
+    """What breaks the highlight rule in the description of an origin."""
     fallos = ["color %s" % c for c in re.findall(r"\[color=([^\]]*)\]", es)
               if c not in ("#dda21f", "#1e861e", "#a22424")]
-    # El dorado es de las cabeceras: solo al empezar una línea.
+    # Gold belongs to the headers: only at the start of a line.
     fallos += ["dorado a mitad de línea: " + m[1] for m in re.finditer(r"\[color=#dda21f\](.*?)\[/color\]", es)
                if not re.search(r"(^|\n|\[p\])\s*$", es[:m.start()])]
-    # Los datos van en verde o rojo: aquí se quitan y no debe quedar ninguno.
+    # The data go in green or red: here they are removed and none must be left.
     resto = re.sub(r"\[color=#(1e861e|a22424)\].*?\[/color\]", "", es)
     fallos += ["sin marcar: " + m for m in re.findall(r"\d+ ?%|\+\d+", resto)]
     fallos += ["ventaja sin marcar: " + m for m in re.findall(r"\bla ventaja «?[A-ZÁÉÍÓÚÑ]\w*", resto)]
@@ -3249,9 +3276,10 @@ def _fallos_resaltado(es):
 
 
 def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
-    """Descripciones de los orígenes (decisión de Yass del 22/12): cabeceras en
-    dorado, y en verde o rojo la cifra o la ventaja que favorece o perjudica.
-    Si el color es el que toca, o si falta un dato sin cifra, no lo ve el test."""
+    """Descriptions of the origins (Yass's decision of 22 Dec): headers in gold,
+    and in green or red the figure or the perk that helps or harms. Whether the
+    color is the right one, or whether a detail without a figure is missing, the
+    test does not see."""
     from build_dist import CORPUS
     from lotes import bloques
 
@@ -3263,7 +3291,7 @@ def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
     vistos, malos = 0, []
     for nombre in ("base_es.nut", "mod_legends_es.nut", "mod_sellswords_es.nut", "mod_reforged_es.nut"):
         for b in bloques((CORPUS.parent / nombre).read_text(encoding="utf-8")):
-            # Sellswords guarda los textos de sus orígenes en strings.nut.
+            # Sellswords keeps the texts of its origins in strings.nut.
             de_origen = "scenarios\\world\\" in b.file or "_scenario.Description" in (b.contexto or "")
             if (not de_origen or not b.es or "[color=" not in b.es
                     or (b.contexto and not b.contexto.endswith(("m.Description", "_scenario.Description")))):
@@ -3275,10 +3303,11 @@ def test_los_origenes_resaltan_solo_los_datos_y_con_tres_colores():
 
 
 def test_las_marcas_de_color_de_legends_solo_van_donde_el_ingles_las_lleva():
-    """%positive%, %perk% y las demás las sustituye Legends al montar el texto con
-    ::Legends.tooltip. Si el inglés no lleva ninguna, su texto no pasa por ahí:
-    la marca llega tal cual al BBCode, que pinta en negro el color que no
-    entiende (lo vio un jugador en las descripciones de los orígenes)."""
+    """%positive%, %perk% and the others are replaced by Legends when building the
+    text with ::Legends.tooltip. If the English has none, its text does not go
+    through there: the tag reaches the BBCode as is, which paints in black the
+    color it does not understand (a player saw it in the descriptions of the
+    origins)."""
     from build_dist import CORPUS
     marcas = re.compile(r"\[color=%\w+%\]")
     malos = []

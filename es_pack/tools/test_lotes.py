@@ -69,7 +69,7 @@ def test_cribar_identificadores_de_pantalla():
 
 
 def test_cribar_identificadores_con_puntos():
-    # Dynamic Spawns (Reforged) nombra sus unidades "Unit.RF.BanditThug".
+    # Dynamic Spawns (Reforged) names its units "Unit.RF.BanditThug".
     ids = FIXTURE.replace('en = "Already done"', 'en = "Unit.RF.BanditThug"')
     texto, n = cribar(ids, set())
     assert n == 1
@@ -92,9 +92,9 @@ def test_extraer_se_niega_con_traducciones(tmp_path, monkeypatch):
 
 
 def test_extraer_carpeta_usa_la_etiqueta_y_no_la_version_de_otro_mod(tmp_path):
-    # Legends 20 registra mod_hooks con versión flotante en su primer preload;
-    # sin -v, el extractor la tomaba por la de la fuente y paraba al compararla
-    # con la «...» de la cabecera de base_es.nut.
+    # Legends 20 registers mod_hooks with a float version in its first preload;
+    # without -v, the extractor took it for the version of the source and
+    # stopped when comparing it with the "..." in the header of base_es.nut.
     preload = tmp_path / "scripts" / "!mods_preload"
     preload.mkdir(parents=True)
     (preload / "!!redirect.nut").write_text(
@@ -103,9 +103,9 @@ def test_extraer_carpeta_usa_la_etiqueta_y_no_la_version_de_otro_mod(tmp_path):
         'this.m.Name = "Zorblax the Unlikely Test Sword";\n', encoding="utf-8")
     texto = lotes.extraer_carpeta(tmp_path, {"rutas": ["scripts"], "etiqueta": "20.0.9"})
     assert "Zorblax the Unlikely Test Sword" in texto
-    # Un solo grupo: base_es.nut es la criba, no una versión anterior del mod,
-    # y con versión en la referencia Rosetta 0.6.0 repartía la salida en
-    # grupos ">=20.0.9" y "<20.0.9" que sobre_corpus no lee.
+    # A single group: base_es.nut is the filter, not an earlier version of the
+    # mod, and with a version in the reference Rosetta 0.6.0 split the output
+    # into ">=20.0.9" and "<20.0.9" groups that sobre_corpus does not read.
     assert texto.count("::Rosetta.add(") == 1
     assert '">=' not in texto and '"<' not in texto
 
@@ -125,10 +125,11 @@ COLA = ''']
 LARGO_VIEJO = "The old knight raises his sword and swears to defend the village until dawn."
 LARGO_NUEVO = "The old knight raises her sword and swears to defend the hamlet until dawn."
 
-# Corpus traducido sobre la versión vieja: un par igual con su comentario
-# suelto, una pista ya convertida en patrón, otra cuyo código cambiará, un
-# marcado interno, un texto que cambiará, un par que desaparece de la fuente,
-# otro que ahora traduce el base y uno de un fichero que ya no existe.
+# Corpus translated over the old version: an equal pair with its loose comment,
+# a hint already turned into a pattern, another one whose code will change, an
+# internal string marked as such, a text that will change, a pair that
+# disappears from the source, another one that the base corpus now translates
+# and one from a file that no longer exists.
 VIEJO = CABECERA % "19.4.22" + '''    // FILE: scripts\\a.nut
     // Comentario del pack que acompaña al par.
     // context: a.create.m.Name
@@ -168,7 +169,7 @@ VIEJO = CABECERA % "19.4.22" + '''    // FILE: scripts\\a.nut
     }
 ''' % (LARGO_VIEJO, "El viejo caballero alza su espada y jura defender la aldea hasta el alba.") + COLA
 
-# Extracción cruda de la versión nueva, ya cribada.
+# Raw extraction of the new version, already filtered.
 NUEVO = CABECERA % "20.0.9" + '''    // FILE: scripts\\a.nut
     // context: a.create.m.Name
     {
@@ -210,18 +211,18 @@ NUEVO = CABECERA % "20.0.9" + '''    // FILE: scripts\\a.nut
 def test_sobre_corpus_conserva_lo_traducido_y_marca_lo_cambiado():
     texto, cuenta = lotes.sobre_corpus(NUEVO, VIEJO, {"Ahora en el base"})
     b = {x.en: x for x in bloques(texto)}
-    # Igual por `en`, con el comentario suelto que lo acompañaba.
+    # Equal by `en`, with the loose comment that went with it.
     assert b["Hand Axe"].es == "Hacha de mano"
     assert "    // Comentario del pack que acompaña al par.\n" in texto
-    # Pista con el mismo código: vale el patrón del corpus.
+    # Hint with the same code: the corpus pattern is valid.
     assert b["Travel to <dest:str>"].es == "Viaja a <dest>"
-    # Pista cuyo código cambió (this.Math -> ::Math) pero no su texto.
+    # Hint whose code changed (this.Math -> ::Math) but not its text.
     assert b["Lasts <n:int> turns"].es == "Dura <n> turnos"
     assert "Lasts <::Math.max(1, this.m.Turns)> turns" not in b
-    # Marcado interno: sigue marcado, no vuelve como pendiente.
+    # Marked as internal: it stays marked, it does not come back as pending.
     assert '    // en = "Nest1"  // identificador de pantalla\n' in texto and "Nest1" not in b
-    # Texto cambiado: pendiente, con la versión vieja delante del par; el par
-    # viejo sigue justo detrás, por si su texto aún sale en partida.
+    # Changed text: pending, with the old version in front of the pair; the old
+    # pair stays right behind, in case its text still shows in play.
     assert b[LARGO_NUEVO].es == ""
     assert b[LARGO_NUEVO].antes == "    // antes: en=%s es=%s" % (
         lotes.literal(LARGO_VIEJO), lotes.literal("El viejo caballero alza su espada y jura defender la aldea hasta el alba."))
@@ -229,11 +230,11 @@ def test_sobre_corpus_conserva_lo_traducido_y_marca_lo_cambiado():
     assert orden[orden.index(LARGO_NUEVO) + 1] == LARGO_VIEJO
     assert b[LARGO_VIEJO].es.startswith("El viejo caballero")
     assert b["Brand new line"].es == "" and b["Brand new line"].antes is None
-    # Desaparecido de la fuente: se conserva en su fichero (Legends 20 genera
-    # nombres en ejecución que ya no están como literal).
+    # Gone from the source: it is kept in its file (Legends 20 generates at run
+    # time names that no longer exist as a literal).
     assert b["Horse Kick"].es == "Coz de caballo" and b["Horse Kick"].file == "scripts\\a.nut"
     assert b["Gone with its file"].file == "scripts\\borrado.nut"
-    # Lo que ahora traduce el base sale del corpus.
+    # What the base corpus now translates leaves the corpus.
     assert "Ya no hace falta" not in texto
     assert b["New file text"].file == "scripts\\nuevo.nut"
     assert duplicados(texto) == []
@@ -243,9 +244,10 @@ def test_sobre_corpus_conserva_lo_traducido_y_marca_lo_cambiado():
 
 
 def test_sobre_corpus_marca_la_pista_que_ya_cubre_un_patron():
-    # Dos pistas nuevas con el mismo texto y otros huecos: la primera toma el
-    # patrón y la segunda ya la cubre ese patrón en partida. Traducirla daría
-    # el mismo `en` de patrón dos veces, así que sale marcada.
+    # Two new hints with the same text and other gaps: the first one takes the
+    # pattern and the second one is already covered by that pattern in play.
+    # Translating it would give the same pattern `en` twice, so it comes out
+    # marked.
     nuevo = NUEVO.replace('''    {
         en = "Brand new line"''', '''    {
         // return "Lasts " + this.m.Other + " turns";
@@ -264,10 +266,10 @@ def test_sobre_corpus_marca_la_pista_que_ya_cubre_un_patron():
 
 
 def test_sobre_corpus_la_pista_antes_no_se_lleva_el_par_viejo():
-    # El corpus viejo amplió a mano el fragmento crudo " feels ready for a
-    # fight" a un patrón con el nombre, y la versión nueva vuelve a dar el
-    # fragmento. Es la pista `antes` del fragmento, pero el patrón sigue
-    # haciendo falta en partida (Legends 20, tienda de entrenamiento).
+    # The old corpus extended by hand the raw fragment " feels ready for a
+    # fight" to a pattern with the name, and the new version gives the fragment
+    # again. It is the `antes` hint of the fragment, but the pattern is still
+    # needed in play (Legends 20, training tent).
     viejo = VIEJO.replace('''    {
         en = "Horse Kick"''', '''    // context: a.m.Descriptors.A
     {
@@ -294,8 +296,9 @@ def test_sobre_corpus_la_pista_antes_no_se_lleva_el_par_viejo():
 
 
 def test_sobre_corpus_busca_la_pista_fuera_si_el_texto_se_ha_mudado():
-    # Sellswords 9 reordenó sus carpetas: el texto retocado sale en un fichero
-    # nuevo y sin contexto, y la pista tiene que encontrar igual el par viejo.
+    # Sellswords 9 reordered its folders: the reworked text shows up in a new
+    # file and with no context, and the hint has to find the old pair all the
+    # same.
     mudado = LARGO_NUEVO.replace("the hamlet", "the old mill")
     nuevo = NUEVO.replace('en = "New file text"', 'en = "%s"' % mudado).replace(
         '    {\n        en = "%s"\n        es = ""\n    }\n' % LARGO_NUEVO, "")
@@ -304,17 +307,17 @@ def test_sobre_corpus_busca_la_pista_fuera_si_el_texto_se_ha_mudado():
     assert LARGO_NUEVO not in b
     assert b[mudado].file == "scripts\\nuevo.nut" and b[mudado].es == ""
     assert b[mudado].antes.startswith("    // antes: en=%s" % lotes.literal(LARGO_VIEJO))
-    # El par viejo se muda detrás de su pista, y no se queda también en su sitio.
+    # The old pair moves behind its hint, and does not also stay in its place.
     assert b[LARGO_VIEJO].file == "scripts\\nuevo.nut" and b[LARGO_VIEJO].es
     assert duplicados(texto) == []
     assert cuenta["mudados"] == 1 and cuenta["cambiados"] == 0
-    # Un texto que no se parece a nada sigue siendo nuevo.
+    # A text that resembles nothing is still new.
     assert b["Brand new line"].antes is None
 
 
 def test_sobre_corpus_el_del_fichero_va_antes_que_el_mudado():
-    # El fichero nuevo va delante y su texto también se parece al par viejo,
-    # pero el par es del texto que sigue en su fichero.
+    # The new file goes first and its text also resembles the old pair, but the
+    # pair belongs to the text that is still in its file.
     delante = '''    // FILE: scripts\\aa_antes.nut
     {
         en = "%s"
@@ -329,7 +332,7 @@ def test_sobre_corpus_el_del_fichero_va_antes_que_el_mudado():
 
 
 def _fuente_con_scripts(raiz):
-    """Fuente de Legends mínima: un script por cada caso de nombre de def."""
+    """Minimal Legends source: one script for each case of def name."""
     ficheros = {
         "mod_legends/scripts/skills/actives/legend_full_draw_skill.nut":
             "this.m.x = ::Legends.Actives.onCreate(this, ::Legends.Active.LegendFullDraw);\n",
@@ -395,26 +398,28 @@ def test_nombres_lleva_al_corpus_los_nombres_de_los_defs_sin_par(tmp_path, monke
     cuenta = lotes.nombres()
     texto = corpus.read_text(encoding="utf-8")
     b = {x.en: x for x in bloques(texto)}
-    # Sale en partida y no tiene par: pendiente, con su fichero de defs.
+    # It shows in play and has no pair: pending, with its defs file.
     assert b["Full Draw"].es == "" and b["Full Draw"].file == "mod_legends\\!!config\\actives_defs.nut"
     assert b["Full Draw"].contexto == "actives_defs.LegendFullDraw.Name"
-    # Solo cambia la grafía de un par traducido: toma su traducción, una vez
-    # aunque lo generen dos defs.
+    # Only the spelling of a translated pair changes: it takes its translation,
+    # once even if two defs generate it.
     assert b["Hold the Line"].es == "Mantener la línea"
-    # La grafía cambia en la inicial: no vale la traducción de en medio de frase.
+    # The spelling changes in the first letter: the translation from the middle
+    # of a sentence is not valid.
     assert b["Tailoring"].es == ""
-    # Lo pone un enganche de Legends con onCreate sobre un script del juego base.
+    # Set by a Legends hook with onCreate over a base game script.
     assert b["Crucified"].es == ""
-    # No sale en partida: marcado con su motivo.
+    # It does not show in play: marked with its reason.
     assert '    // en = "Named Block"  // oculto (m.IsHidden)\n' in texto
     assert '    // en = "Muladi"  // el script pone su propio m.Name\n' in texto
     assert '    // en = "Teamplayer"  // el nombre lo pone el script del juego base\n' in texto
-    # Ya en un corpus (par, marcado o en el base) o texto de ::Const.Strings: fuera.
+    # Already in a corpus (pair, marked or in the base one) or ::Const.Strings
+    # text: out.
     for en in ("Adrenaline", "Spartan", "::Const.Strings.PerkName.Captain"):
         assert texto.count(en) <= 1 and en not in b
     assert duplicados(texto) == [] and texto.endswith(COLA)
     assert cuenta == {"pendientes": 3, "con la traducción de otra grafía": 1, "marcados": 3}
-    # Otra vez: no añade nada.
+    # Again: it adds nothing.
     assert lotes.nombres() == {}
     assert corpus.read_text(encoding="utf-8") == texto
 
@@ -429,11 +434,11 @@ def test_la_sonda_de_defs_lee_los_nombres_reales_de_legends():
     defs = lotes.defs_legends(lotes.FUENTE)
     nombres = {(f, c): n for f, c, n, _ in defs}
     assert len(defs) > 1000
-    # convertToDisplayName: palabras menores en minúscula salvo la primera.
+    # convertToDisplayName: minor words in lowercase except the first one.
     assert nombres[("actives_defs.nut", "LegendHoldTheLine")] == "Hold the Line"
-    # Las runas no siguen la regla general.
+    # The runes do not follow the general rule.
     assert nombres[("effects_defs.nut", "LegendRswPoison")] == "Rune Sigil: Poison"
-    # Los trasfondos y oficios van sangrados con espacios, no con tabuladores.
+    # The backgrounds and professions are indented with spaces, not with tabs.
     assert nombres[("professions_defs.nut", "LegendAlcoholPreparation")] == "Alcohol Preparation"
 
 
@@ -505,7 +510,8 @@ def test_unir_quita_repetidos_y_conserva_lo_nuevo():
     b = bloques(unido)
     assert [x.en for x in b] == ["Hand Axe", "A crude axe", "Already done",
                                  "Has a range of <range:int> tiles", "Only in addon"]
-    # Gana el primero; el nuevo conserva su FILE y no arrastra contextos ni FILE vacíos.
+    # The first one wins; the new one keeps its FILE and does not drag along
+    # empty contexts or FILE lines.
     assert b[0].file == "scripts\\items\\a.nut" and b[0].contexto == "a.create.m.Name"
     assert b[4].file == "scripts\\items\\z.nut" and b[4].contexto is None
     assert unido.count("// FILE: scripts\\skills\\b.nut") == 1
@@ -554,7 +560,8 @@ def test_grupo_por_contexto():
     assert lotes.grupo(_b("Seance", contexto="activesDefs.push().Name")) == "termino"
     assert lotes.grupo(_b("Join us!", contexto="x.create.m.Screens.push().Options.Text")) == "resto"
     assert lotes.grupo(_b("Cat")) == "resto"
-    # Reforged: ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo = "Tempo"})
+    # Reforged: ::MSU.Table.merge(::Const.Strings.PerkName, {RF_Tempo =
+    # "Tempo"})
     assert lotes.grupo(_b("Tempo", contexto="::MSU.Table.merge().RF_Tempo")) == "termino"
     assert lotes.grupo(_b("Gain", contexto="::MSU.Table.merge().RF_Tempo.::UPD.getDescription().Fluff")) == "resto"
 
@@ -570,8 +577,9 @@ def test_categoria():
 
 
 def test_terminos_conserva_los_ya_traducidos(tmp_path, monkeypatch):
-    # Al subir de versión, el glosario de la anterior ya está traducido y
-    # aplicado; sus términos siguen sirviendo en la cabecera de cada lote.
+    # When moving up a version, the glossary of the previous one is already
+    # translated and applied; its terms are still useful in the header of each
+    # batch.
     glosario, base = tmp_path / "glosario_legends.tsv", tmp_path / "glosario_base.tsv"
     lotes.escribir_glosario(glosario, [lotes.Termino("Profession", "Profesión", "general", "a.nut")])
     lotes.escribir_glosario(base, [])
@@ -619,7 +627,7 @@ def test_termino_util_del_base():
 
 
 def _bloques_de(ficheros):
-    """[(file, n, palabras)] -> bloques pendientes con `palabras` palabras cada uno."""
+    """[(file, n, palabras)] -> pending blocks with `palabras` words each."""
     res = []
     for file, n, palabras in ficheros:
         for i in range(n):
@@ -815,7 +823,8 @@ def _formales(en, es):
 
 
 def test_enlace_anidado_no_es_variante():
-    # Nested Tooltips (Reforged): [texto visible|Concept.X]; la barra no es de variante.
+    # Nested Tooltips (Reforged): [visible text|Concept.X]; the bar is not a
+    # variant bar.
     en = "Gain [Resolve|Concept.Bravery] and [$ $|Perk+perk_nimble] {a | b}."
     assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a | b}.") == []
     assert _formales(en, "Gana [Resolución|Concept.Bravery] y [$ $|Perk+perk_nimble] {a|b}.") != []
@@ -889,11 +898,12 @@ def test_aviso_glosario_no_rechaza(entorno, capsys):
 
 
 def test_forma_flexible_con_termino_que_acaba_en_puntuacion():
-    # «Sigamos.» o «Relájate...»: tras la puntuación no hay límite de palabra.
+    # "Sigamos." or "Relájate...": after the punctuation there is no word
+    # boundary.
     for es, texto in (("Sigamos.", "El perro es nuestro. Sigamos."), ("Trabajo mejor solo.", "Trabajo mejor solo.\\n"),
                       ("Después de la batalla...", "Después de la batalla...")):
         assert lotes.forma_flexible(es).search(lotes.plegar(texto)), es
-    # Sigue exigiendo el borde: «hach» + hasta 3 letras, no más.
+    # It still requires the edge: "hach" + up to 3 letters, no more.
     assert not lotes.forma_flexible("hacha").search(lotes.plegar("hachazos"))
     assert not lotes.forma_flexible("hacha").search(lotes.plegar("rehacha"))
 
@@ -952,11 +962,12 @@ def test_pareja_y_vizconde_sustituyen_a_partner_y_viscount():
         par = "    {\n        en = %s\n        es = %s\n    }" % (lotes.literal(en), lotes.literal(es))
         return lotes.problemas_formales(en, es, par)
 
-    # Legends 20: "%their% %partner% died" es "su %pareja% murió".
+    # Legends 20: "%their% %partner% died" is "su %pareja% murió".
     assert problemas("%their% %partner% died.", "su %pareja% murió.") == []
     assert problemas("A %viscount% of the realm.", "%Un% %vizconde% del reino.") == []
     assert problemas("%their_bro% %partner_bro% left.", "%Pareja_bro% se fue.") == []
-    # Con el sufijo de otro personaje, o sin pronombre en el inglés, no.
+    # With the suffix of another character, or with no pronoun in the English,
+    # it is rejected.
     assert problemas("%their_bro% %partner_bro% left.", "%pareja% se fue.") == ["sobran tokens ['%pareja%']"]
     assert problemas("%name% left.", "%name% dejó a su %pareja%.") == ["sobran tokens ['%pareja%']"]
 
@@ -984,8 +995,8 @@ def test_acepta_patron_desde_porcentaje_s():
 
 
 def test_acepta_pista_convertida_en_capturas_y_texto():
-    # Texto literal dentro de un color (Reforged): <o:tag>texto<c:tag>, como pide
-    # la guía de Rosetta; el texto de alrededor de la pista no cambia.
+    # Literal text inside a color (Reforged): <o:tag>texto<c:tag>, as the
+    # Rosetta guide asks; the text around the hint does not change.
     orig = lotes.bloques(_mini('        en = "<::MSU.Text.colorNegative(This perk cannot be refunded.)>"\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "<o:tag>This perk cannot be refunded.<c:tag>"\n'
                                       '        es = "<o>Esta ventaja no se puede reembolsar.<c>"'))
@@ -997,9 +1008,9 @@ def test_acepta_pista_convertida_en_capturas_y_texto():
 
 
 def test_acepta_huecos_pegados_en_un_solo_tramo():
-    # Dos huecos sin texto entre ellos (artículo y nombre, o %s y un <br> de
-    # HTML) pueden pasar a un solo tramo: el runtime no admite dos :str
-    # seguidos ni un <br> literal en un patrón.
+    # Two gaps with no text between them (article and name, or %s and an HTML
+    # <br>) can become a single stretch: the runtime does not allow two :str in
+    # a row or a literal <br> in a pattern.
     casos = [("<name><br>is NOT compatible.", "<x:str>is NOT compatible.", "<x>NO es compatible."),
              ("Will spawn <::getArticle(n)><n> here", "Will spawn an <e:str> here", "Hace aparecer un <e> aquí"),
              ("<name>(<mod.ID>)<br>is NOT", "<name:str>(<id:str>)<br:str>is NOT", "<name>(<id>)<br>NO es")]
@@ -1039,7 +1050,7 @@ def test_rechaza_patron_desde_porcentaje_s_que_cambia_el_texto():
 
 
 def test_acepta_el_porcentaje_doble_de_format_como_uno():
-    # format() deja "20%" en partida donde el código escribe "20%%".
+    # In play, format() leaves "20%" where the code writes "20%%".
     orig = lotes.bloques(_mini('        mode = "pattern"\n        en = "Pay 20%% more to <perk>."\n        es = ""'))
     nuevo = lotes.entradas_lote(_mini('        mode = "pattern"\n        en = "Pay 20% more to <perk:str>."\n        es = "Paga un 20% más a <perk>."'))
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
@@ -1060,7 +1071,7 @@ def test_porcentaje_s_no_confunde_tokens_que_empiezan_por_s():
     assert lotes.validar(orig, nuevo, set(), [])[0] == []
 
 
-# --- Lotes publicados para voluntarios: traducir/<mod>/NNNN.nut ---
+# --- Batches published for volunteers: traducir/<mod>/NNNN.nut ---
 
 BASE_P = '''local pairs = [
     {
@@ -1114,7 +1125,8 @@ local pairs = [
 
 @pytest.fixture
 def publicados(tmp_path, monkeypatch):
-    """Un repo de juguete: corpus de legends y de stronghold, base y traducir/."""
+    """A toy repo: legends and stronghold corpora, the base corpus and
+    traducir/."""
     legends = tmp_path / "es_pack" / "legends"
     legends.mkdir(parents=True)
     (legends / "fuente.toml").write_bytes(b'etiqueta = "20.0.9"\n')
@@ -1158,14 +1170,15 @@ def test_publicar_escribe_lotes_sin_orig_con_cabecera_para_voluntarios(publicado
     assert lotes.GUIA in t and "// GLOSARIO:" in t
     assert not list((tmp_path / "traducir").rglob("*.orig.nut"))
     ens = [b.en for b in lotes.bloques(t)]
-    # La pista del extractor pide convertir el par en patrón: no es para un voluntario.
+    # The extractor's hint requires turning the pair into a pattern: it is not
+    # for a volunteer.
     assert ens == ["%name% swings the axe at the foe.", "A crude axe", "Range of <range:int> tiles"]
 
 
 def test_publicar_corta_por_tamano_y_no_repite_lo_ya_publicado(publicados):
     tmp_path, _ = publicados
     assert len(_publica(tmp_path, tamano=2)) == 2
-    assert len(_publica(tmp_path, tamano=2)) == 2  # nada nuevo que publicar
+    assert len(_publica(tmp_path, tamano=2)) == 2  # nothing new to publish
 
 
 def test_publicar_salta_lo_que_traducen_los_lotes_internos(publicados):
@@ -1182,7 +1195,8 @@ def test_publicar_pone_las_parecidas_de_la_memoria(publicados):
     t = _publica(tmp_path)[0].read_text(encoding="utf-8")
     assert '    // parecida: "The axe swings at the foe." = "El hacha golpea al enemigo."' in t
     assert '    // parecida: "A crude axe, well worn" = "Un hacha tosca, muy gastada"' in t
-    # Las parecidas van fuera del bloque: no cambian su en ni su es.
+    # The similar pairs go outside the block: they change neither its en nor
+    # its es.
     assert [b.es for b in lotes.bloques(t)] == ["", "", ""]
 
 
@@ -1231,13 +1245,13 @@ def test_comprobar_rechaza_lo_traducido_con_otro_es(publicados, capsys):
     ruta = _publica(tmp_path)[0]
     c = corpus["legends"]
     c.write_bytes(c.read_bytes().replace(b'en = "A crude axe"\n        es = ""', b'en = "A crude axe"\n        es = "Hacha basta"'))
-    assert lotes.comprobar([ruta]) == 0  # vacío en el lote: vale
+    assert lotes.comprobar([ruta]) == 0  # empty in the batch: valid
     _rellena(ruta, "A crude axe", "Un hacha tosca")
     assert lotes.comprobar([ruta]) == 1
     assert "ya está traducido" in capsys.readouterr().out
     t = ruta.read_text(encoding="utf-8").replace('es = "Un hacha tosca"', 'es = "Hacha basta"')
     ruta.write_bytes(t.encode("utf-8"))
-    assert lotes.comprobar([ruta]) == 0  # el mismo es que el corpus: ya fusionado
+    assert lotes.comprobar([ruta]) == 0  # the same es as the corpus: already merged
 
 
 def test_comprobar_acepta_crlf_del_editor_web(publicados):
